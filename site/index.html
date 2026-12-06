@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The Bible</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>The Bible</h1>
+    <div class="controls">
+      <select id="book" aria-label="Book"></select>
+      <select id="chapter" aria-label="Chapter"></select>
+      <select id="version" aria-label="Translation"></select>
+      <select id="compare" aria-label="Compare with"></select>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main id="reader" aria-live="polite">Loading…</main>
+
+    <aside id="study" aria-label="Study tools">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="word" aria-selected="true">Word study</button>
+        <button role="tab" data-tab="notes" aria-selected="false">Notes</button>
+        <button role="tab" data-tab="backup" aria-selected="false">Backup</button>
+      </div>
+
+      <section id="tab-word">
+        <form id="lookup">
+          <input id="q" type="text" placeholder="Word or Strong's number (H430, G26)" aria-label="Word or Strong's number" autocomplete="off">
+          <button type="submit" class="btn">Look up</button>
+        </form>
+        <div id="result"><p class="muted">Select any word in the text, or search above.</p></div>
+      </section>
+
+      <section id="tab-notes" hidden>
+        <label for="note" class="muted">Note for this chapter</label>
+        <textarea id="note" rows="12"></textarea>
+        <p class="muted">Saved in this browser only.</p>
+      </section>
+
+      <section id="tab-backup" hidden>
+        <p class="muted">Notes and highlights live in this browser. Export them to keep a copy or move to another device.</p>
+        <button id="export" class="btn" type="button">Export notes</button>
+        <label class="btn">Import notes<input id="import" type="file" accept="application/json" hidden></label>
+        <p id="backup-msg" class="muted" role="status"></p>
+      </section>
+    </aside>
+  </div>
+</body>
+</html>

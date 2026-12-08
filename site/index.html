@@ -5,51 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>The Bible</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/app.css">
-  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/main.js"></script>
 </head>
-<body>
-  <header class="bar">
+<body data-side="right">
+  <a class="skip" href="#panes">Skip to the workspace</a>
+  <header class="top">
     <h1>The Bible</h1>
-    <div class="controls">
-      <select id="book" aria-label="Book"></select>
-      <select id="chapter" aria-label="Chapter"></select>
-      <select id="version" aria-label="Translation"></select>
-      <select id="compare" aria-label="Compare with"></select>
+    <form id="goto" role="search">
+      <input id="ref" list="booklist" type="text" aria-label="Go to a passage" placeholder="Go to a passage, e.g. John 3:16" autocomplete="off">
+      <button class="btn" type="submit">Go</button>
+    </form>
+    <div class="nav">
+      <button id="prev" class="btn" type="button" aria-label="Previous chapter" title="Previous chapter">&#8249;</button>
+      <button id="next" class="btn" type="button" aria-label="Next chapter" title="Next chapter">&#8250;</button>
+    </div>
+    <div class="tools">
+      <button id="share" class="btn" type="button">Copy link</button>
+      <button id="libbtn" class="btn" type="button">Library</button>
+      <button id="setbtn" class="btn" type="button" aria-label="Settings">Settings</button>
     </div>
   </header>
-
-  <div class="layout">
-    <main id="reader" aria-live="polite">Loading…</main>
-
-    <aside id="study" aria-label="Study tools">
-      <div class="tabs" role="tablist">
-        <button role="tab" data-tab="word" aria-selected="true">Word study</button>
-        <button role="tab" data-tab="notes" aria-selected="false">Notes</button>
-        <button role="tab" data-tab="backup" aria-selected="false">Backup</button>
-      </div>
-
-      <section id="tab-word">
-        <form id="lookup">
-          <input id="q" type="text" placeholder="Word or Strong's number (H430, G26)" aria-label="Word or Strong's number" autocomplete="off">
-          <button type="submit" class="btn">Look up</button>
-        </form>
-        <div id="result"><p class="muted">Select any word in the text, or search above.</p></div>
-      </section>
-
-      <section id="tab-notes" hidden>
-        <label for="note" class="muted">Note for this chapter</label>
-        <textarea id="note" rows="12"></textarea>
-        <p class="muted">Saved in this browser only.</p>
-      </section>
-
-      <section id="tab-backup" hidden>
-        <p class="muted">Notes and highlights live in this browser. Export them to keep a copy or move to another device.</p>
-        <button id="export" class="btn" type="button">Export notes</button>
-        <label class="btn">Import notes<input id="import" type="file" accept="application/json" hidden></label>
-        <p id="backup-msg" class="muted" role="status"></p>
-      </section>
-    </aside>
+  <div id="settings-panel" hidden></div>
+  <div class="shell">
+    <main id="panes" aria-label="Workspace"><p class="muted">Loading…</p></main>
+    <aside id="library" aria-label="Library"></aside>
   </div>
+  <datalist id="booklist"></datalist>
 </body>
 </html>

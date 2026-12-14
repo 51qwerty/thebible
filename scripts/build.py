@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
+from convert import LIMIT
+from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -53,7 +55,7 @@ def loose_json(path):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
+            "region", "script", "managed", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -86,6 +88,21 @@ def read_text(path):
     return out
 
 
+def move_red(red, places):
+    """Red-letter entries follow their verses when numbering is converted. A verse that lands after other words
+    (merged) keeps its ranges, shifted by the words now in front of it."""
+    out = {}
+    for ref, value in red.items():
+        new, offset = places.get(ref, (ref, 0))
+        if offset and value == 1:
+            value = [[offset, 100000]]
+        elif offset:
+            value = [[a + offset, z + offset] for a, z in value]
+        old = out.get(new)
+        out[new] = value if old is None else 1 if 1 in (old, value) else old + value
+    return out
+
+
 def build_text(m, conc):
     f = m["_dir"] / m.get("file", "text.json")
     if not f.exists():
@@ -96,7 +113,17 @@ def build_text(m, conc):
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
+    labels, places = {}, {}
+    if m.get("versification"):
+        try:
+            books, labels, places = to_english(books, m["versification"])
+        except Exception as e:  # noqa: BLE001
+            ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
+            return None
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
+    odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
+    if odd > 40 and not m.get("versification"):
+        WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
     h, tagged = hashlib.sha1(), False
     for b in order:
         dump(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
@@ -111,16 +138,24 @@ def build_text(m, conc):
                                 ref = f"{b}.{ci}.{vi}"
                                 if not refs or refs[-1] != ref:
                                     refs.append(ref)
+    bad = sorted({sid for chapters in books.values() for ch in chapters for v in ch if isinstance(v, list)
+                  for t in v if len(t) > 2 for sid in t[2].split() if not 0 < int(sid[1:]) <= LIMIT[sid[0]]})
+    if bad:
+        ERR.append(f"{m['type']}/{m['id']}: {len(bad)} Strong's numbers outside the lexicon, e.g. {', '.join(bad[:5])}")
     feats = {"tagged": tagged}
     red = m["_dir"] / m.get("redfile", "redletter.json")
     if red.exists():
         try:
             r = json.loads(red.read_text(encoding="utf-8"))
             assert isinstance(r, dict)
+            r = move_red(r, places)
             dump(OUT / "text" / m["id"] / "red.json", r, h)
             feats["red"] = True
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: redletter.json invalid ({e})")
+    if labels:
+        dump(OUT / "text" / m["id"] / "native.json", labels, h)
+        feats["native"] = True
     if m["type"] == "original":
         feats["conc"] = True
     m["_chapters"] = {b: len(books[b]) for b in order}

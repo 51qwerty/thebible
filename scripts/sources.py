@@ -73,7 +73,7 @@ def patterns(item):
     if item.get("sparse"):
         return list(item["sparse"])
     path = item["path"].strip("/")
-    is_dir = item["format"] in ("fordham-json", "freebible-json", "morphgnt")
+    is_dir = item["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb")
     pats = ["/" + path + ("/" if is_dir and path != "." else "")]
     return pats + ["/" + p for p in item.get("extra_files", [])]
 
@@ -166,7 +166,7 @@ def coverage(tagged):
 def blob_url(reg, it):
     base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
     sha = reg["repos"][it["repo"]]["ref"]
-    kind = "tree" if it["format"] in ("fordham-json", "freebible-json", "morphgnt") else "blob"
+    kind = "tree" if it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
     return f"{base}/{kind}/{sha}" + ("" if it["path"] == "." else "/" + it["path"])
 
 
@@ -215,6 +215,8 @@ def import_item(reg, it, force=False, adopt=False):
             print(f"    note: {w}")
     elif fmt == "fordham-json":
         tagged = convert.fordham_to_tagged(src)
+    elif fmt == "morphhb":
+        tagged = convert.morphhb_to_tagged(src)
     elif fmt == "freebible-json":
         tagged = convert.freebible_to_tagged(src)
     elif fmt == "morphgnt":
@@ -246,7 +248,7 @@ def import_item(reg, it, force=False, adopt=False):
 
     r = reg["repos"][it["repo"]]
     meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
-                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order") if k in it}
+                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification") if k in it}
     meta.update(
         source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
         source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
@@ -336,6 +338,10 @@ def cmd_notices(a):
     if mt:
         out += ["", "## Machine translations", "",
                 "Made by the free-bible project with large language models, not by a translation committee: " + ", ".join(i["name"] for i in mt) + "."]
+    out += ["", "## Verse numbering tables", "",
+            "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
+            "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "
+            "(data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0)."]
     out += ["", "## Credit lines", ""]
     for it in sorted(its, key=lambda i: i["name"]):
         if it.get("attribution"):

@@ -191,7 +191,8 @@ function flash(uidv) {
   if (!x) return;
   x.root.classList.remove('min');
   x.pane.min = false;
-  x.root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  document.body.classList.remove('lib-open'); // on a phone the Library covers the panes
+  x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
   x.root.classList.add('flash');
   setTimeout(() => x.root.classList.remove('flash'), 900);
 }
@@ -277,7 +278,7 @@ function wire() {
   });
   bus.on('word', () => {
     const lex = lexicon('strongs');
-    if (lex && !S.panes.some((p) => p.item === lex.id)) open(lex.id);
+    if (lex) open(lex.id); // opens it, or brings the open one into view
   });
   window.addEventListener('hashchange', () => {
     const h = fromHash(location.hash);

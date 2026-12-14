@@ -37,6 +37,10 @@ Always run `python3 scripts/admin.py check` (or just push; the build fails loudl
 
 `id` must equal the folder name (lowercase letters, digits, `-`, `_`) and be unique across all types. `short` is the tab label. `order` sorts within a group.
 
+## Verse numbering
+
+If a text numbers verses differently from the KJV (Psalm titles counted as verses, Joel with four chapters, Vulgate psalm numbers), add `"versification": "org"` or `"vul"` to its `meta.json`, or to its entry in `config/sources.json`. See [SOURCES.md](SOURCES.md#verse-numbering). Check a few known verses afterwards, such as Psalm 23:1 and Joel 2:28.
+
 ## Recipes
 
 ### A. An English Bible version
@@ -104,7 +108,7 @@ python3 scripts/admin.py add commentary --id my-notes --name "My commentary" --l
 python3 scripts/admin.py add map --id my-places --name "My places" --file places.json \
     --basemap ~/Downloads/basemap.png --bounds 26,10,44,50      # south,west,north,east
 ```
-Use a basemap you have the right to publish.
+The starter map's base image is drawn from the public-domain Natural Earth files in `sources/natural-earth/`. After changing the map's `bounds`, run `python3 scripts/basemap.py`. If you use a different image, it must be one you have the right to publish.
 
 ### H. Manuscript notes and images
 ```bash
@@ -119,7 +123,8 @@ Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek 
 ## Before you publish
 
 - **Licenses.** Everything under `site/data/` is public and downloadable. Only add texts whose license allows republishing, and fill in `license` and `source`. The old project holds some texts (RSV, ISV, LEB, NSB and others) that may not be redistributable. For share-alike (CC BY-SA) texts the license has to travel with the data; SOURCES.md explains what that means here. `license_url` and `attribution` in `meta.json` appear under the verses and in the Sources and Licenses pane.
-- **Greek tagging.** The Nestle 1904 text is old, but the morphological tagging in a given file may carry its own license. Confirm it.
+- **Tagging licenses.** A text can be public domain while its morphological tagging is not. The Nestle 1904 morphology is CC0 (`sources/nestle1904/`); check any file you add.
+- **Strong's numbers.** The build fails on a number outside the lexicon (above G5624 or H8674). Such numbers are usually grammar codes.
 - **Size.** GitHub warns at 50 MB and blocks at 100 MB per file. The build fails if any generated file passes 2.5 MB. The whole site must stay under about 475 MB, because production and stage are published together (DEPLOY.md).
 
 ## Troubleshooting

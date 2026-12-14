@@ -24,7 +24,6 @@ The site already fits the goal: plain HTML, CSS and JavaScript reading JSON that
    - `greek.js` says CC BY-SA; the lexicon's `meta.json` says public domain.
    - `webster1828` appears to be the 1913 Webster's.
    - WLC tagging likely requires CC BY attribution.
-   - The Nestle 1904 tagging license is unverified.
    - `asv`, `darby`, `web`, `ylt` and `vulgate` have no source recorded.
 4. **Small bugs:** verse ranges that cross chapters show no text (`refs.js` `parseOsis`, `reflist.js`); `manuscripts.js` matches `John.1` against `John.10`.
 5. **Repository cleanup**, only after a good deploy: `Backup/` is about 320 MB; `DEPLOY.md` and `SOURCES.md` are duplicated at the root. The repository is meant to be self-contained: upstream files are in `sources/` and converted texts are committed.

@@ -19,7 +19,7 @@ The original request, followed by findings from three role reviews of https://51
   - [ ] Static route or movement maps
   - [ ] Google Maps style view of places and areas (for example Naphtali)
 - [ ] Expanded Greek, Hebrew and Aramaic source materials. **Partly done:** the Hebrew was re-imported with morphology and the Greek codes were fixed. No Aramaic tagging or further editions yet.
-- [ ] View copies of the original source texts. **Partly done:** the source files are in `sources/` and the Sources pane links to many of them. No manuscript images.
+- [x] View copies of the original source texts. **Done:** manuscript page images for parts of the Bible (Chester Beatty papyri, Bezae, Nash, Washington), and links to the holders of the rest. No Hebrew Bible codex can be shown without permission.
 - [ ] Make licensing and provenance easy to understand for each version. **Partly done:** there is a Sources pane; see the licensing item under "Professor / researcher".
 
 ## About the reviews

@@ -400,7 +400,9 @@ def cmd_notices(a):
            "(markup, headings, footnotes and cross references are dropped; verse text, and where present Strong's numbers and red-letter marks, are kept). "
            "Share-alike texts keep their license when redistributed here.", "",
            "When the site is built, leftover footnotes and markup are removed, encoding damage is repaired (Italian, Hungarian) "
-           "and psalm titles printed at the end of the previous psalm are moved to their own (`scripts/cleanup.py`).", "",
+           "and psalm titles printed at the end of the previous psalm are moved to their own (`scripts/cleanup.py`). "
+           "Strong's numbers that came with a translation are checked against the Hebrew and Greek of the same verse, and those that "
+           "cannot be relied on are left out, often more than half (`scripts/tags.py`).", "",
            "## Repositories", ""]
     for k, r in reg["repos"].items():
         out += [f"- **[{r['url'].split('github.com/')[-1]}]({r['url']})** at `{r['ref'][:12]}` ({r.get('commit_date', '')}). {r.get('license_note', '')}"]

@@ -8,6 +8,7 @@ content/<type>/<id>/meta.json describes each item; see docs/ADMIN.md.
 """
 import argparse
 import collections
+import functools
 import gzip
 import hashlib
 import json
@@ -19,6 +20,7 @@ from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import cleanup
+import tags
 from convert import LIMIT
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from versify import kjv_counts, to_english
@@ -76,6 +78,8 @@ SITE_LIMIT_MB = 475  # production and staging are published together and GitHub 
 WORD = re.compile(r"[^\W\d_]+(?:['\u2019-][^\W\d_]+)*")  # as site/js/core/text.js
 VOCABULARY = {}  # language -> words met in its Bible texts, for the languages that have a word dictionary
 HEBREW_TOKENS = collections.Counter()  # (written form, Strong's numbers)
+# Strong's numbers of each verse of the Hebrew and Greek, against which a translation's own tags are checked (tags.py)
+ORIGINAL_IDS, NATIVE_IDS = {}, {}  # under English verse numbers, and under the original's own
 
 
 def collect(m, books):
@@ -150,6 +154,45 @@ def fix_quotes(books):
                         token[0] = fix(token[0])
 
 
+def add_ids(target, books):
+    for ref, ids in tags.verse_ids(books).items():
+        target.setdefault(ref, set()).update(ids)
+
+
+@functools.lru_cache(maxsize=None)
+def renderings():
+    """{Strong's number: stems of the words the King James renders it by}."""
+    out, folder = {}, CONTENT / "lexicon" / "strongs"
+    def add(sid, use):
+        primary, weak = usage_heads(use)
+        out[sid] = {tags.stem(w) for w in primary + weak}
+    if (folder / "hebrew.json").exists():
+        d = loose_json(folder / "hebrew.json")
+        for key, e in d.get("dict", d).items():
+            add(f"H{num(key[1:])}", clean(e.get("usage")))
+    if (folder / "greek.js").exists():
+        for key, e in loose_json(folder / "greek.js").items():
+            digits = re.sub(r"\D", "", key)
+            if digits:
+                add(f"G{int(digits)}", re.sub(r"^:--\s*", "", clean(e.get("kjv_def") or e.get("usage"))))
+    return out
+
+
+def check_source_tags(m, books):
+    """A translation's own Strong's numbers: drop the unreliable ones, and stop the build if too much is still wrong."""
+    lang = (m.get("lang") or "").split("-")[0]
+    before, kept, seen, right = tags.filter_tags(books, lang, ORIGINAL_IDS, NATIVE_IDS, renderings())
+    if not before:
+        return
+    if not ORIGINAL_IDS:
+        WARN.append(f"{m['type']}/{m['id']}: no tagged Hebrew or Greek text to check its Strong's numbers against, so all were dropped")
+    print(f"  {m['id']}: kept {kept * 100 // before}% of the source's {before:,} Strong's numbers"
+          + (f"; {right * 100 / seen:.1f}% of {seen:,} test words carry their own" if seen else ""))
+    if seen >= 200 and right < tags.FLOOR * seen:
+        ERR.append(f"{m['type']}/{m['id']}: Strong's numbers are unreliable (only {right * 100 // seen}% of test words carry their own); "
+                   "remove them from the text")
+
+
 def build_text(m, conc):
     f = m["_dir"] / m.get("file", "text.json")
     if not f.exists():
@@ -160,6 +203,8 @@ def build_text(m, conc):
         cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
         cleanup.psalm_titles(books)
         fix_quotes(books)
+        if m["type"] == "original":
+            add_ids(NATIVE_IDS, books)
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
@@ -170,6 +215,10 @@ def build_text(m, conc):
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
             return None
+    if m["type"] == "original":
+        add_ids(ORIGINAL_IDS, books)
+    else:
+        check_source_tags(m, books)
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
     holes = [f"{b}.{ci}.{vi}" for b in order for ci, ch in enumerate(books[b], 1) for vi, v in enumerate(ch, 1)
              if isinstance(v, str) and PLACEHOLDER in v.lower()]
@@ -624,8 +673,12 @@ def main(argv=None):
     words = lambda m: str(m.get("file", "")).endswith(".json.gz")  # noqa: E731
     VOCABULARY.clear()
     HEBREW_TOKENS.clear()
+    ORIGINAL_IDS.clear()
+    NATIVE_IDS.clear()
+    renderings.cache_clear()
     VOCABULARY.update({m["lang"]: set() for m in items if words(m)})
-    for m in sorted(items, key=words):  # word dictionaries last: they need the words of the texts
+    # originals first, to check other texts' Strong's numbers; word dictionaries last: they need the words of the texts
+    for m in sorted(items, key=lambda m: (words(m), m["type"] != "original")):
         t = m["type"]
         if t in TEXT_TYPES:
             r = build_text(m, conc)

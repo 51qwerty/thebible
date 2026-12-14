@@ -1,15 +1,42 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance, wordDicts, lookupWord, wordPrefix } from '../core/data.js';
+import { item, itemsOf, getStrongs, getGlosses, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance, wordDicts, lookupWord, wordPrefix } from '../core/data.js';
 import { baseLang, isRtl, langName } from '../core/lang.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
+import { verseMatches } from '../core/align.js';
 
 const sourceNote = {
-  tagged: 'This word carries its Strong’s number in the text itself, so the link is exact.',
-  matched: 'The text you clicked is not word-tagged. These were matched by finding original words in this verse whose KJV usage includes the English word, so treat them as a strong hint, not a certainty.',
-  possible: 'This verse’s original text has no word that matches, so these are only possibilities based on KJV usage.',
+  tagged: 'This word is in the Hebrew or Greek text, which carries its Strong’s number.',
+  bridge: 'This Greek text has no Strong’s numbers of its own; this one was linked through the word’s dictionary form.',
+  source: 'This number comes with the translation’s file, which was tagged automatically. Numbers that fail a check against the Hebrew or Greek are left out, but the rest have not been proofread and some are wrong.',
+  matched: 'The word you clicked has no Strong’s number. These are words of this verse’s original that the lexicon connects with the English word, so treat them as a strong hint, not a certainty.',
+  unmatched: 'No word of this verse’s original could be connected with the English word. Choose from the verse’s own words below.',
+  possible: 'No original text covers this word here, so these are only possibilities based on KJV usage.',
 };
+
+// How far to trust the number a clicked word already carries.
+function carried(layer) {
+  const it = layer ? item(layer) : null;
+  if (!it) return null; // typed into the search box
+  if (it.type !== 'original') return 'source';
+  return it.tagging === 'bridge' ? 'bridge' : 'tagged';
+}
+
+const idsOf = (t) => (t[2] || '').split(' ').filter(Boolean);
+
+// The verse's original words as buttons, each opening its lexicon entry below.
+function verseWords(ctx, verse, glosses, layer) {
+  const out = el('div');
+  const words = verse.filter((t) => idsOf(t).length);
+  const lang = words.some((t) => idsOf(t)[0][0] === 'H') ? 'he' : 'grc';
+  const list = el('ul', { class: 'plist' }, ...words.map((t) => {
+    const id = idsOf(t)[0];
+    return el('li', {}, el('button', { class: 'link', type: 'button', onclick: async () => out.replaceChildren(await entryCard(ctx, id, layer)) },
+      el('span', { class: 'orig', lang, dir: lang === 'he' ? 'rtl' : 'ltr' }, t[0]), ` ${glosses[id]?.[0] || ''} `, el('span', { class: 'sn' }, id)));
+  }));
+  return [list, out];
+}
 
 function bibleSelect(onchange) {
   const opts = itemsOf('bible', 'translation');
@@ -67,13 +94,17 @@ function study(ctx) {
     const my = ++seq;
     body.replaceChildren(el('p', { class: 'muted' }, 'Looking up…'));
     let ids = [];
-    let mode = 'tagged';
+    let mode = null;
+    let inVerse = null; // the verse's original words, to choose from when none could be matched
+    let order = []; // matched words as they stand in the verse, when there is more than one
+    let glosses = {};
     const layerPick = bibleSelect((e) => { layer = e.target.value; body.querySelectorAll('.reflist').forEach((r) => r.refresh()); });
     layerPick.value = layer;
 
     const lang = w.typed ? 'en' : baseLang(w.lang || 'en');
     if (w.strongs?.length) {
       ids = w.strongs;
+      mode = carried(w.layer);
     } else if (!['en', 'he', 'grc'].includes(lang)) {
       const found = await otherDictionaries(ctx, w, lang);
       if (my !== seq) return;
@@ -84,22 +115,21 @@ function study(ctx) {
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
       let matched = [];
       if (verse) {
-        // Original words of this verse whose KJV renderings include the clicked English word.
-        const here = [...new Set(verse.flatMap((t) => (t[2] || '').split(' ').filter(Boolean)))];
-        const gl = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
-        const st = stem(w.text);
-        const hit = (id, k) => (gl[id]?.[k] || []).some((h) => stem(h) === st);
-        const strong = here.filter((id) => hit(id, 2));
-        matched = strong.length ? strong : here.filter((id) => hit(id, 3));
+        const here = [...new Set(verse.flatMap(idsOf))];
+        glosses = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
+        const entries = Object.fromEntries(await Promise.all(here.map(async (id) => [id, await getStrongs(id)])));
+        matched = verseMatches(w.text, verse, glosses, entries);
+        if (!matched.length && here.length) inVerse = verse;
       }
       if (matched.length) {
         ids = matched.slice(0, 4);
         mode = 'matched';
+        if (ids.length > 1) order = verse.flatMap((t) => idsOf(t).filter((id) => ids.includes(id)).map((id) => ({ text: t[0], id })));
       } else {
         const testament = w.ref ? bookOf(parseOsis(w.ref).b)?.t : null; // Old Testament verses only suggest Hebrew, New Testament only Greek
         const L = testament === 'OT' ? 'H' : testament === 'NT' ? 'G' : null;
         ids = (await reverse(w.text)).filter((id) => !L || id[0] === L).slice(0, 6);
-        mode = 'possible';
+        mode = inVerse ? 'unmatched' : 'possible';
       }
     }
     const cards = await Promise.all(ids.map((id) => entryCard(ctx, id, () => layer)));
@@ -110,8 +140,16 @@ function study(ctx) {
 
     const out = [el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null, layerPick)];
     if (w.gloss) out.push(el('p', {}, el('strong', {}, 'In this verse: '), w.gloss));
-    if (ids.length) {
-      out.push(el('p', { class: 'basis' }, sourceNote[mode]), ...cards);
+    if (inVerse) {
+      out.push(el('p', { class: 'basis' }, sourceNote.unmatched), ...verseWords(ctx, inVerse, glosses, () => layer));
+      if (cards.length) out.push(el('details', { class: 'dict' }, el('summary', {}, 'Not found in this verse: words the KJV sometimes renders this way'), ...cards));
+    } else if (ids.length) {
+      if (mode) out.push(el('p', { class: 'basis' }, sourceNote[mode]));
+      if (order.length > 1) {
+        out.push(el('p', {}, 'In the order of this verse: ', ...order.flatMap((o, i) => [i ? ', ' : '',
+          el('span', { class: 'orig', lang: o.id[0] === 'H' ? 'he' : 'grc' }, o.text), ' ', el('span', { class: 'sn' }, o.id)])));
+      }
+      out.push(...cards);
     } else if (!w.typed || !dict) {
       out.push(el('p', { class: 'muted' }, 'No original-language match found. Try the Webster’s entry below, or look up a Strong’s number directly.'));
     }

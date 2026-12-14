@@ -79,9 +79,9 @@ True word-for-word alignment between English and Hebrew or Greek needs a text th
 
 ## Third-party texts and stage/production
 
-**Texts from other projects are described, not copied.** `config/sources.json` pins each repository to a commit and records license, credit and notes per text; `sources.py` fetches those files, converts them into the same tagged format everything else uses, and the converted output is rebuilt rather than committed. A reader can see where every text came from and under what license (the Sources and Licenses pane, the credit line under the verses), and a scholar can rely on a text not changing silently. Texts are grouped by language in the library, and only languages and scripts the site has been checked with are rendered with word lookups: plain, non-English text is not made clickable, because the Strong's lookup there would be wrong.
+**Texts from other projects are described and kept.** `config/sources.json` pins each repository to a commit and records license, credit and notes per text; the files used are committed under `sources/`, and `sources.py` converts them into the same tagged format everything else uses; the converted output is committed too. A reader can see where every text came from and under what license (the Sources and Licenses pane, the credit line under the verses), and a scholar can rely on a text not changing silently. Texts are grouped by language in the library, and only languages and scripts the site has been checked with are rendered with word lookups: plain, non-English text is not made clickable, because the Strong's lookup there would be wrong.
 
-**Production and stage share one Pages site** (`/` and `/stage/`) because Pages cannot hold two independent deployments. Each deploy rebuilds both from git, one from the tag just pushed, the other from the commit it last published (a bookmark tag), so neither can change by accident. Stage has its own storage keys and cache name for the same reason.
+**Production and stage share one Pages site** (`/` and `/staging/`) because Pages cannot hold two independent deployments. Each deploy rebuilds both from git, production from the `prod` tag and stage from the `stage` tag. Stage has its own storage keys and cache name.
 
 ## What is not finished
 

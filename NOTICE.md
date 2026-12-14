@@ -38,13 +38,11 @@ Every text below is fetched from the named repository at the pinned commit and c
 | Reina-Valera 1909 (`rv1909`) | es | Public Domain | [spa-rv1909.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-rv1909.usfx.xml) |
 | Spoken Spanish (Open Source Español) (`oses`) | es | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [generate/bibles_raw/oses](https://github.com/flogvit/free-bible/tree/50e07365dfcbee9f1f0e1247cbf27db76e2e721e/generate/bibles_raw/oses) |
 | Versión Biblia Libre / Spanish Free Bible Version (`vbl`) | es | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [spa-vbl.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-vbl.usfx.xml) |
-| Finnish Bible (`finnish`) | fi | Public Domain | [fin-biblia.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/fin-biblia.osis.xml) |
 | SBL Greek New Testament (MorphGNT) (`sblgnt`) | grc | [CC BY 4.0 (text) / CC BY-SA 3.0 (morphology)](https://sblgnt.com/license/) | [morphgnt-sblgnt](https://github.com/morphgnt/sblgnt/tree/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d) |
 | Hebrew Leningrad Codex (tanach.us text) (`hlc`) | he | [Free to copy; cite version 26.0](http://www.tanach.us/License.html) | [heb-leningrad.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/heb-leningrad.usfx.xml) |
 | Hungarian Károli Bible (`karoli`) | hu | Public Domain | [hun-karoli.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/hun-karoli.osis.xml) |
 | Italian Riveduta (Luzzi, 1924) (`riveduta`) | it | Public Domain | [ita-riveduta.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/ita-riveduta.osis.xml) |
 | Japanese Bungo (Classical) (`bungo`) | ja | Public Domain | [jpn-bungo.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/jpn-bungo.osis.xml) |
-| Japanese Kougo (Colloquial) (`kougo`) | ja | Public Domain | [jpn-kougo.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/jpn-kougo.osis.xml) |
 | Korean Revised Version (1952/1961) (`krv`) | ko | Public Domain | [kor-korean.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/kor-korean.osis.xml) |
 | Clementine Vulgate (`clementine`) | la | Public Domain | [lat-clementine.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/lat-clementine.usfx.xml) |
 | Spoken Norwegian Bokmål (Open Source Norsk Bokmål) (`osnb`) | nb | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [generate/bibles_raw/osnb](https://github.com/flogvit/free-bible/tree/50e07365dfcbee9f1f0e1247cbf27db76e2e721e/generate/bibles_raw/osnb) |
@@ -56,14 +54,11 @@ Every text below is fetched from the named repository at the pinned commit and c
 | Biblica® Open Nova Bíblia Viva 2007 (`onbv`) | pt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [por-onbv.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/por-onbv.usfx.xml) |
 | Bíblia Desbloqueada Literal (`bdl`) | pt | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [por-bdl.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/por-bdl.usfx.xml) |
 | Bíblia Portuguesa Mundial (`bpm`) | pt | Public Domain | [por-bpm.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/por-bpm.usfx.xml) |
-| Protestant Romanian Corrected Cornilescu Version (`rccv`) | ro | Public Domain | [ron-rccv.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/ron-rccv.usfx.xml) |
 | Russian Synodal Translation (`synodal`) | ru | Public Domain | [rus-synodal.zefania.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/rus-synodal.zefania.xml) |
 | Swedish Bible (`swedish`) | sv | Public Domain | [swe-swedish.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/swe-swedish.osis.xml) |
 | Swahili Bible (`swahili`) | sw | Public Domain | [swa-swahili.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/swa-swahili.osis.xml) |
 | Tagalog Bible (Ang Dating Biblia) (`tagalog`) | tl | Public Domain | [tgl-tagalog.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/tgl-tagalog.osis.xml) |
 | Vietnamese Cadman Bible 1934 (`cadman`) | vi | Public Domain | [vie-cadman.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/vie-cadman.osis.xml) |
-| Chinese Union Version (Simplified) (`cuv-simp`) | zh | Public Domain | [chi-cuv-simp.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/chi-cuv-simp.usfx.xml) |
-| Chinese Union Version (Traditional) (`cuv`) | zh | Public Domain | [chi-cuv.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/chi-cuv.usfx.xml) |
 
 ## Share-alike texts
 

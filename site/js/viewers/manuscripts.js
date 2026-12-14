@@ -47,11 +47,14 @@ function collate(ctx) {
       pick(() => cfg.a, (v) => { cfg.a = v; }, eds.filter((e) => pairs.includes(e.lang)), 'First edition'),
       pick(() => cfg.b, (v) => { cfg.b = v; }, others(), 'Second edition')));
   }
+  let seq = 0;
   async function draw() {
+    const my = ++seq;
     const p = ctx.passage();
     const a = A();
     const b = eds.find((e) => e.id === cfg.b);
     const [ra, rb] = await Promise.all([getChapter(a.id, p.b, p.c), getChapter(b.id, p.b, p.c)]);
+    if (my !== seq) return;
     const blocks = [el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`)];
     if (!ra.length || !rb.length) blocks.push(el('p', { class: 'note' }, 'One of these editions does not include this book.'));
     let same = 0;
@@ -78,9 +81,13 @@ function card(ctx) {
   const out = el('div', { class: 'ws' }, el('h2', {}, it.name), it.description ? el('p', {}, it.description) : null,
     el('p', { class: 'muted' }, [it.source, it.license].filter(Boolean).join(' · ')));
   host.append(out);
+  let seq = 0;
   async function draw() {
+    const my = ++seq;
     const p = ctx.passage();
-    const imgs = (await getImages(it.id)).filter((i) => !i.ref || i.ref.startsWith(`${p.b}.${p.c}`));
+    const inChapter = (ref) => ref === `${p.b}.${p.c}` || ref.startsWith(`${p.b}.${p.c}.`); // John.1 is not John.10
+    const imgs = (await getImages(it.id)).filter((i) => !i.ref || inChapter(i.ref));
+    if (my !== seq) return;
     out.querySelectorAll('.gallery').forEach((g) => g.remove());
     if (imgs.length) out.append(el('div', { class: 'gallery' }, ...imgs.map((i) => el('figure', {}, el('img', { src: i.url, alt: i.label || '', loading: 'lazy' }), el('figcaption', {}, i.label || '')))));
   }

@@ -1,6 +1,6 @@
-// Which deployment is this page? The deploy workflow serves production at /<repo>/ and stage at /<repo>/stage/.
+// Which deployment is this page? The deploy workflow serves production at /<repo>/ and stage at /<repo>/staging/.
 // Both live on the same origin, so anything kept in localStorage or the cache gets a stage suffix.
-export const IS_STAGE = /\/stage\/(?:index\.html)?$/.test(location.pathname);
+export const IS_STAGE = /\/staging\/(?:index\.html)?$/.test(location.pathname);
 export const suffix = IS_STAGE ? ':stage' : '';
 
 let info = null;

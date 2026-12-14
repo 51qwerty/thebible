@@ -1,11 +1,12 @@
 import { el, iconButton, MIME, norm, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { item, itemsOf, isText, getChapter, getBook, getRed, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
 import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
+import { createScroller } from './scroller.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 // Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
@@ -23,17 +24,18 @@ export default {
     cfg.mode ??= isOrig(ctx.item) ? 'inter' : 'stack';
     cfg.red ??= true;
     cfg.xref ??= false;
-    let seq = 0;
+    cfg.scroll ??= true; // continuous reading across chapters and books
     let searchSeq = 0;
-    let view = { p: ctx.passage(), rows: [] };
+    const views = new WeakMap(); // chapter section -> { p, rows }, for the verse menu and cross-reference buttons
 
     const chips = el('div', { class: 'chips' });
     const opts = el('div', { class: 'opts' });
     const searchBar = el('form', { class: 'searchbar', hidden: true });
     const results = el('div', { class: 'results', hidden: true });
     const text = el('div', { class: 'text' });
-    bar.append(chips, opts, searchBar);
-    host.append(results, text);
+    bar.append(chips, opts, searchBar, results);
+    host.append(text);
+    host.tabIndex = 0; // so the keyboard can scroll the text
 
     // ---- toolbar ---------------------------------------------------------------------------------------------
     function buildBar() {
@@ -65,6 +67,7 @@ export default {
           ...MODES.map(([v, l]) => el('option', { value: v, selected: cfg.mode === v, disabled: v === 'inter' && !anyTokens }, l))),
         anyRed ? toggle('Red letters', 'red') : null,
         itemsOf('crossrefs').length ? toggle('Cross references', 'xref') : null,
+        toggle('Continuous scrolling', 'scroll'),
         el('button', { class: 'btn', type: 'button', onclick: () => { searchBar.hidden = !searchBar.hidden; if (!searchBar.hidden) searchBar.querySelector('input').focus(); } }, 'Search'),
       );
       if (!searchBar.children.length) {
@@ -93,7 +96,8 @@ export default {
     function changed(rebuild = true) {
       ctx.save();
       if (rebuild) buildBar();
-      render();
+      markScrolling();
+      render(true);
     }
     function addLayer(id) {
       const it = item(id);
@@ -146,26 +150,30 @@ export default {
         el('button', { class: 'link', type: 'button', onclick: () => ctx.open('sources') }, 'All sources and licenses'));
     }
 
-    async function render() {
-      const my = ++seq;
-      const p = ctx.passage();
+    // One chapter as its own section. `p` is { b, c }; the focused verse comes from the shared passage.
+    async function buildChapter(p) {
+      const cur = ctx.passage();
+      const focused = cur.b === p.b && cur.c === p.c ? cur : {};
       const ids = cfg.layers.filter((id) => item(id));
-      const rows = await Promise.all(ids.map(async (id) => ({ id, it: item(id), v: await getChapter(id, p.b, p.c) })));
+      const load = async (id) => {
+        // getBook returns null on a failed fetch, which must not read as "this text lacks the book".
+        if (hasBook(id, p.b) && !(await getBook(id, p.b))) throw new Error(`could not load ${id} ${p.b}`);
+        return getChapter(id, p.b, p.c);
+      };
+      const rows = await Promise.all(ids.map(async (id) => ({ id, it: item(id), v: await load(id) })));
       let tokenRow = cfg.mode === 'inter' ? rows.find((r) => isOrig(r.it) && r.v.some(isTokens)) : null;
       if (cfg.mode === 'inter' && !tokenRow) { // no Hebrew/Greek layer covers this book: use the matching original text automatically
         const o = originalFor(p.b);
-        const v = o ? await getChapter(o.id, p.b, p.c) : [];
+        const v = o ? await load(o.id) : [];
         if (v.some(isTokens)) { tokenRow = { id: o.id, it: o, v }; rows.unshift(tokenRow); }
       }
       const reds = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.id, await getRed(r.id)])));
       const xr = cfg.xref && xrefSet() ? await getXrefs(xrefSet(), p.b) : {};
       const gl = tokenRow ? await getGlosses(tokenRow.it.lang === 'he' ? 'H' : 'G') : {};
-      if (my !== seq) return;
 
       const hl = store.highlights();
       const live = rows.filter((r) => r.v.length);
       const missing = rows.filter((r) => !r.v.length && r !== tokenRow);
-      view = { p, rows: live };
       const out = [heading(p)];
       if (missing.length) {
         out.push(el('p', { class: 'note' }, `${missing.map((r) => r.it.short).join(', ')} ${missing.length > 1 ? 'do' : 'does'} not include ${bookOf(p.b)?.name || p.b}.`));
@@ -176,7 +184,7 @@ export default {
       for (let n = 1; n <= count; n++) {
         if (live.every((r) => r.v[n - 1] == null)) continue; // verse absent from every selected text
         const ref = `${p.b}.${p.c}.${n}`;
-        const focus = p.v && n >= p.v && n <= (p.ve || p.v);
+        const focus = focused.v && n >= focused.v && n <= (focused.ve || focused.v);
         const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}`, dataset: { ref } });
         row.append(el('button', { class: 'num', type: 'button', 'aria-label': `Verse ${n}, options`, 'aria-pressed': !!hl[ref], dataset: { n } }, n));
         if (xr[ref]?.length) row.append(el('button', { class: 'xr', type: 'button', title: `${xr[ref].length} cross references`, 'aria-label': `Cross references for verse ${n}`, dataset: { n } }, '↗'));
@@ -203,16 +211,32 @@ export default {
         out.push(row);
       }
       if (live.length) out.push(credits(live.map((r) => r.it)));
-      text.replaceChildren(...out);
-      const f = text.querySelector('.focus');
-      if (f) f.scrollIntoView({ block: 'center' }); else host.scrollTop = 0;
+      const section = el('section', { class: 'chapter', 'aria-label': `${bookOf(p.b)?.name || p.b} ${p.c}` }, ...out);
+      views.set(section, { p, rows: live });
+      return section;
     }
+
+    // ---- scrolling -------------------------------------------------------------------------------------------
+    // Books that none of this pane's texts include are passed over while scrolling.
+    const covered = (b) => cfg.layers.some((id) => hasBook(id, b));
+    const scroller = createScroller({
+      host, container: text,
+      build: buildChapter,
+      step: (p, dir) => step(p, dir, covered),
+      enabled: () => cfg.scroll,
+      limit: () => (cfg.mode === 'inter' ? 3 : 5),
+      onRead: (p) => { closeMenu(); ctx.scrolled(p); },
+      errorNode: (retry) => el('p', { class: 'note' }, 'This chapter could not be loaded. ', el('button', { class: 'link', type: 'button', onclick: retry }, 'Try again')),
+    });
+    const markScrolling = () => host.closest('.pane')?.classList.toggle('continuous', cfg.scroll);
+    const render = (keep = false) => scroller.show(ctx.passage(), { keep });
 
     // ---- interaction -----------------------------------------------------------------------------------------
     const closeMenu = () => document.querySelectorAll('.menu').forEach((m) => m.remove());
+    const viewOf = (node) => views.get(node.closest('.chapter'));
     function verseMenu(btn) {
       closeMenu();
-      const { p, rows } = view;
+      const { p, rows } = viewOf(btn);
       const n = +btn.dataset.n;
       const ref = `${p.b}.${p.c}.${n}`;
       bus.emit('focusVerse', { b: p.b, c: p.c, v: n });
@@ -240,7 +264,8 @@ export default {
       if (num) return verseMenu(num);
       const x = e.target.closest('.xr');
       if (x) {
-        bus.emit('focusVerse', { b: view.p.b, c: view.p.c, v: +x.dataset.n });
+        const { p } = viewOf(x);
+        bus.emit('focusVerse', { b: p.b, c: p.c, v: +x.dataset.n });
         return ctx.open(xrefSet());
       }
       const w = e.target.closest('.w, .cell');
@@ -312,7 +337,13 @@ export default {
     }
 
     buildBar();
+    markScrolling();
     render();
-    return { refresh: render, addLayer, destroy: closeMenu };
+    return {
+      refresh: () => render(),
+      follow: () => scroller.follow(ctx.passage()),
+      addLayer,
+      destroy() { closeMenu(); scroller.destroy(); },
+    };
   },
 };

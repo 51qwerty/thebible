@@ -197,3 +197,8 @@ details.credits summary { cursor: pointer; font-weight: 600; } details.credits p
   .num, .xr { min-height: 2.5rem; align-self: start; }
   .xr { font-size: calc(1.1rem * var(--size)); line-height: 2.5rem; }
 }
+
+/* compare original editions */
+.cmp-opt { display: inline-flex; align-items: center; gap: .3rem; font-size: calc(.9rem * var(--size)); }
+.cmp-signs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .8rem; margin: .5rem 0; font-size: calc(.9rem * var(--size)); }
+.cmp-signs dt { font-family: var(--greek); } .cmp-signs dd { margin: 0; }

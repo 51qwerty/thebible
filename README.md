@@ -22,7 +22,14 @@ python3 scripts/serve.py        # open http://localhost:8000
 
 ## Publish
 
-Settings > Pages > Source: **GitHub Actions**. Each push to `main` rebuilds `site/data/` and deploys `site/`.
+Settings > Pages > Source: **GitHub Actions**. Under Settings > Environments > github-pages, allow the tags `stage` and `prod` to deploy.
+
+Moving the `prod` tag publishes the site; moving the `stage` tag publishes a staging copy under `/staging/`:
+
+```bash
+git tag -f prod  <commit> && git push -f origin prod
+git tag -f stage <commit> && git push -f origin stage
+```
 
 ## Layout
 

@@ -1,7 +1,13 @@
 name: Deploy site
+
+# Move a tag to release:  git tag -f stage <commit> && git push -f origin stage
+#                         git tag -f prod  <commit> && git push -f origin prod
+# GitHub Pages serves one site per repo and each deploy replaces all of it, so every run
+# rebuilds both: the "prod" tag at /, the "stage" tag at /staging/.
+
 on:
   push:
-    branches: [main]
+    tags: [stage, prod]
   workflow_dispatch:
 
 permissions:
@@ -11,21 +17,36 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # both tags are needed
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/build.py --strict
+      - name: Build production and staging
+        run: |
+          has_tag() { git rev-parse -q --verify "refs/tags/$1" >/dev/null; }
+          build() { # build <tag> <destination>
+            git worktree add --detach "$RUNNER_TEMP/$1" "refs/tags/$1"
+            python "$RUNNER_TEMP/$1/scripts/build.py" --strict
+            cp -r "$RUNNER_TEMP/$1/site" "$2"
+          }
+          if ! has_tag prod; then
+            echo "::error::No 'prod' tag. Push one first, or this deploy would remove the production site."
+            exit 1
+          fi
+          build prod _site
+          if has_tag stage; then build stage _site/staging; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
 
   deploy:
     needs: build

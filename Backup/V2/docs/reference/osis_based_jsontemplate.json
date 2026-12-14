@@ -1,0 +1,42 @@
+{
+  "work": { "osisID": "KJV", "type": "Bible" },
+  "books": [
+    {
+      "osisID": "Gen",
+      "chapters": [
+        {
+          "osisID": "Gen.1",
+          "content": [
+            { "type": "title", "text": "The First Book of Moses" },
+            { "type": "milestone", "marker": "paragraph_start" },
+            {
+              "type": "verse",
+              "osisID": "Gen.1.1",
+              "text": "In the beginning God created the heaven and the earth.",
+              "annotations": [
+                { "pos": 0, "lemma": ["strong:H7225"], "morph": ["oshm:HR"] },
+                { "pos": 2, "lemma": ["strong:H430"] },
+                { "pos": 5, "divineName": true }
+              ],
+              "notes": [
+                { "pos": 2, "noteType": "crossReference", "osisRef": "John.1.1", "content": "Jn 1:1" }
+              ],
+              "quotes": [
+                { "start": 0, "end": 8, "who": "Jesus" }
+              ]
+            },
+            {
+              "type": "verse",
+              "osisID": "Gen.1.2",
+              "text": "And the earth was without form, and void.",
+              "annotations": [
+                { "pos": 3, "italic": true, "transChange": "added" }
+              ]
+            },
+            { "type": "milestone", "marker": "paragraph_end" }
+          ]
+        }
+      ]
+    }
+  ]
+}

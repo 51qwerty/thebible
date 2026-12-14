@@ -77,9 +77,15 @@ True word-for-word alignment between English and Hebrew or Greek needs a text th
 2. **Clicking an English word** in an untagged version is matched to the original words *of that verse* whose KJV renderings include the English word. Renderings that appear only in parentheses in Strong's ("God (gods)") rank below main renderings, and long parenthetical notes are ignored so that words such as "the" do not attach to unrelated entries. This is usually decisive (God in Genesis 1:1 resolves to H430) but is labeled as inferred.
 3. **If an English text is word-tagged** (import a Strong's-tagged KJV; see ADMIN.md), clicks become exact and the labels say so.
 
+## Third-party texts and stage/production
+
+**Texts from other projects are described, not copied.** `config/sources.json` pins each repository to a commit and records license, credit and notes per text; `sources.py` fetches those files, converts them into the same tagged format everything else uses, and the converted output is rebuilt rather than committed. A reader can see where every text came from and under what license (the Sources and Licenses pane, the credit line under the verses), and a scholar can rely on a text not changing silently. Texts are grouped by language in the library, and only languages and scripts the site has been checked with are rendered with word lookups: plain, non-English text is not made clickable, because the Strong's lookup there would be wrong.
+
+**Production and stage share one Pages site** (`/` and `/stage/`) because Pages cannot hold two independent deployments. Each deploy rebuilds both from git, one from the tag just pushed, the other from the commit it last published (a bookmark tag), so neither can change by accident. Stage has its own storage keys and cache name for the same reason.
+
 ## What is not finished
 
-- The KJV is not word-tagged yet. Exact English-to-original links need a Strong's-tagged English text, which has to be supplied (ADMIN.md, recipe E).
+- The KJV you already have is not word-tagged. Several of the added English texts (BSB, WEB British, Douay-Rheims) carry Strong's tags from their sources, but those are noisy and are labeled so (SOURCES.md).
 - Red-letter data ships only for a few demonstration verses. Full data must be supplied.
 - Cross references ship as a six-verse sample. Importing the OpenBible.info set is a one-line command.
 - The map has no coastline: without a basemap image places appear on a coordinate grid. About twenty well-known places are included as a starter.

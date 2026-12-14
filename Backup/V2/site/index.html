@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The Bible</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body data-side="right">
+  <a class="skip" href="#panes">Skip to the workspace</a>
+  <header class="top">
+    <h1>The Bible</h1>
+    <form id="goto" role="search">
+      <input id="ref" list="booklist" type="text" aria-label="Go to a passage" placeholder="Go to a passage, e.g. John 3:16" autocomplete="off">
+      <button class="btn" type="submit">Go</button>
+    </form>
+    <div class="nav">
+      <button id="prev" class="btn" type="button" aria-label="Previous chapter" title="Previous chapter">&#8249;</button>
+      <button id="next" class="btn" type="button" aria-label="Next chapter" title="Next chapter">&#8250;</button>
+    </div>
+    <div class="tools">
+      <button id="share" class="btn" type="button">Copy link</button>
+      <button id="libbtn" class="btn" type="button">Library</button>
+      <button id="setbtn" class="btn" type="button" aria-label="Settings">Settings</button>
+    </div>
+  </header>
+  <div id="settings-panel" hidden></div>
+  <div class="shell">
+    <main id="panes" aria-label="Workspace"><p class="muted">Loading…</p></main>
+    <aside id="library" aria-label="Library"></aside>
+  </div>
+  <datalist id="booklist"></datalist>
+</body>
+</html>

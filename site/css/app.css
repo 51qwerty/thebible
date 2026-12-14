@@ -135,3 +135,26 @@ textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
 }
 @media (prefers-reduced-motion: no-preference) { .pane.flash { transition: outline-color .6s; } }
 .gl.lex { font-style: italic; color: var(--muted); }
+
+/* languages, scripts and the library's language groups */
+:lang(chr) { font-family: "Plantagenet Cherokee", "Noto Sans Cherokee", var(--serif); }
+.line:lang(zh), .line:lang(ja), .line:lang(ko) { line-height: 1.9; }
+.line:lang(he) { font-family: var(--hebrew); font-size: 1.15em; }
+.line:lang(ar), .line:lang(fa) { font-size: 1.15em; line-height: 1.9; }
+.group li.lang { display: block; }
+.lh2 { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; padding: .3rem .5rem; cursor: pointer; font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: var(--rail-muted); }
+.lh2[aria-expanded=false]::before { content: "▸"; margin-right: .35rem; } .lh2[aria-expanded=true]::before { content: "▾"; margin-right: .35rem; } .lh2 span:first-child { flex: 1; }
+.lh2:hover { color: var(--rail-ink); }
+.it .bd { font-size: .62rem; border: 1px solid var(--rail-rule); border-radius: 999px; padding: 0 .4rem; color: var(--rail-muted); white-space: nowrap; align-self: center; }
+
+/* attribution under a Bible text, and the sources pane */
+details.credits { margin: 1.25rem 0 .5rem; padding-top: .6rem; border-top: 1px solid var(--rule); font-size: .82rem; color: var(--muted); }
+details.credits summary { cursor: pointer; font-weight: 600; } details.credits p { margin: .35rem 0; } details.credits .attr, .src .attr { display: block; font-size: .8rem; }
+.srcs h2 { font: 600 1rem var(--sans); margin: 1.4rem 0 .4rem; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); }
+.src { padding: .6rem .4rem; border-radius: 8px; } .src.on { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); outline: 2px solid var(--accent); }
+.src h3 { margin: 0 0 .2rem; font: 600 1rem var(--sans); } .src h3 .muted { font-weight: 400; } .src p { margin: .25rem 0; font-size: .9rem; } .src code { font-size: .8rem; }
+.src .attr { color: var(--muted); }
+
+/* stage deployment marker */
+.envtag { position: fixed; right: .75rem; bottom: .75rem; z-index: 70; background: var(--red); color: #fff; font: 500 .75rem var(--sans); padding: .3rem .75rem; border-radius: 999px; box-shadow: 0 2px 8px #0004; }
+.envtag a { color: #fff; }

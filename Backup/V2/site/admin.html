@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add content - The Bible</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/app.css">
+  <style>
+    main.adm { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 4rem; }
+    main.adm h1 { font: 500 1.8rem var(--serif); }
+    .adm label { display: block; margin: .8rem 0 .2rem; font-weight: 600; font-size: .9rem; }
+    .adm input, .adm select, .adm textarea { width: 100%; }
+    .adm pre, .adm output { display: block; white-space: pre-wrap; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: .75rem; font: .85rem/1.4 ui-monospace, monospace; }
+    .adm .ok { color: var(--accent); } .adm .bad { color: var(--red); }
+    .adm ol li { margin: .4rem 0; }
+  </style>
+  <script type="module" src="js/admin.js"></script>
+</head>
+<body>
+  <main class="adm">
+    <h1>Add content</h1>
+    <p>This page prepares everything an item needs: a <code>meta.json</code> description, the exact folder it belongs in, and a check of your data file. Nothing is uploaded from here; you add the files to the repository, and the site rebuilds itself. <a href="./">Back to the Bible</a></p>
+
+    <label for="type">What are you adding?</label>
+    <select id="type"></select>
+    <p id="help" class="muted"></p>
+
+    <label for="id">Short id (lowercase letters, numbers, - and _)</label><input id="id" type="text" placeholder="web">
+    <label for="name">Full name</label><input id="name" type="text" placeholder="World English Bible">
+    <label for="short">Short label (shown on tabs)</label><input id="short" type="text" placeholder="WEB">
+    <label for="lang">Language code (en, es, la, he for Hebrew, grc for Greek)</label><input id="lang" type="text" placeholder="en">
+    <label for="license">License</label><input id="license" type="text" placeholder="Public domain">
+    <label for="source">Source (where it came from)</label><input id="source" type="text">
+    <label for="description">Description (one or two sentences)</label><textarea id="description" rows="2"></textarea>
+    <label for="order">Sort order (1 appears first in its group)</label><input id="order" type="text" inputmode="numeric" placeholder="10">
+    <div id="map-extra" hidden>
+      <label for="bounds">Basemap bounds: south,west,north,east (only if you add a basemap image)</label><input id="bounds" type="text" placeholder="26,10,44,50">
+    </div>
+
+    <label for="file">Check your data file (optional, stays in your browser)</label>
+    <input id="file" type="file">
+    <output id="check" class="muted">No file chosen.</output>
+
+    <h2>Your meta.json</h2>
+    <pre id="meta"></pre>
+    <p class="row"><button id="dl" class="btn" type="button">Download meta.json</button><button id="cp" class="btn" type="button">Copy</button></p>
+
+    <h2>Then</h2>
+    <ol id="steps"></ol>
+    <p class="muted">Prefer the command line? Use this instead:</p>
+    <pre id="cli"></pre>
+  </main>
+</body>
+</html>

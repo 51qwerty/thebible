@@ -5,9 +5,13 @@ import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
+import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
-const hasTokens = (it) => !!it && (it.type === 'original' || !!it.features?.tagged);
+// Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
+// (WEBBE, BSB, Spanish BES ...): their words are clickable, but they read as ordinary lines.
+const isOrig = (it) => it?.type === 'original';
+const hasTokens = (it) => !!it && (isOrig(it) || !!it.features?.tagged);
 const xrefSet = () => itemsOf('crossrefs')[0]?.id;
 const MODES = [['stack', 'Stacked lines'], ['cols', 'Side by side'], ['inter', 'Word by word']];
 
@@ -16,7 +20,7 @@ export default {
     const { pane, host, bar } = ctx;
     const cfg = (pane.cfg ??= {});
     cfg.layers ??= [ctx.item.id];
-    cfg.mode ??= hasTokens(ctx.item) ? 'inter' : 'stack';
+    cfg.mode ??= isOrig(ctx.item) ? 'inter' : 'stack';
     cfg.red ??= true;
     cfg.xref ??= false;
     let seq = 0;
@@ -54,7 +58,7 @@ export default {
         ids.length > 1 ? el('button', { class: 'x', type: 'button', 'aria-label': `Remove ${item(id).name}`, onclick: () => removeLayer(id) }, '×') : null)),
         addSelect(),
       );
-      const anyTokens = ids.some((id) => hasTokens(item(id))) || itemsOf('original').length > 0;
+      const anyTokens = ids.some((id) => isOrig(item(id))) || itemsOf('original').length > 0;
       const anyRed = ids.some((id) => item(id).features?.red);
       opts.replaceChildren(
         el('select', { 'aria-label': 'Layout', onchange: (e) => { cfg.mode = e.target.value; changed(false); } },
@@ -95,14 +99,14 @@ export default {
       const it = item(id);
       if (!isText(it) || cfg.layers.includes(id)) return;
       cfg.layers.push(id);
-      if (hasTokens(it)) cfg.mode = 'inter';
+      if (isOrig(it)) cfg.mode = 'inter';
       else if (cfg.layers.length === 2) cfg.mode = 'stack';
       changed();
     }
     function removeLayer(id) {
       if (cfg.layers.length < 2) return;
       cfg.layers = cfg.layers.filter((x) => x !== id);
-      if (cfg.mode === 'inter' && !cfg.layers.some((x) => hasTokens(item(x)))) cfg.mode = 'stack';
+      if (cfg.mode === 'inter' && !cfg.layers.some((x) => isOrig(item(x)))) cfg.mode = 'stack';
       changed();
     }
 
@@ -119,6 +123,8 @@ export default {
       const mk = (t, k, s = '') => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}`, dataset: { l: r.id, s } }, t);
       if (isTokens(v)) {
         v.forEach((t, k) => f.append(mk(t[0], k, t[2] || ''), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
+      } else if (baseLang(r.it.lang) !== 'en' && !(red === 1 || Array.isArray(red))) {
+        f.append(v); // no word data for this language: plain text, not thousands of clickable spans
       } else {
         let i = 0;
         v.split(WORD).forEach((s, j) => (j % 2 ? f.append(mk(s, i++)) : f.append(s)));
@@ -126,12 +132,26 @@ export default {
       return f;
     }
 
+    // Attribution stays in view under the text: who made it, under what license, and where it came from.
+    function credits(its) {
+      const lines = its.map((i) => el('p', {},
+        el('strong', {}, i.short), ' · ', i.name, ' · ',
+        i.license_url ? el('a', { href: i.license_url, target: '_blank', rel: 'noopener noreferrer' }, i.license || 'license') : (i.license || 'license not recorded'),
+        i.source_url ? [' · ', el('a', { href: i.source_url, target: '_blank', rel: 'noopener noreferrer' }, 'source')] : null,
+        i.machine_translation ? ' · machine translation' : null,
+        i.attribution ? el('span', { class: 'attr' }, ` ${i.attribution}`) : null));
+      return el('details', { class: 'credits' },
+        el('summary', {}, `Sources and licenses${its.length > 1 ? ` (${its.length})` : ''}`),
+        ...lines,
+        el('button', { class: 'link', type: 'button', onclick: () => ctx.open('sources') }, 'All sources and licenses'));
+    }
+
     async function render() {
       const my = ++seq;
       const p = ctx.passage();
       const ids = cfg.layers.filter((id) => item(id));
       const rows = await Promise.all(ids.map(async (id) => ({ id, it: item(id), v: await getChapter(id, p.b, p.c) })));
-      let tokenRow = cfg.mode === 'inter' ? rows.find((r) => hasTokens(r.it) && r.v.some(isTokens)) : null;
+      let tokenRow = cfg.mode === 'inter' ? rows.find((r) => isOrig(r.it) && r.v.some(isTokens)) : null;
       if (cfg.mode === 'inter' && !tokenRow) { // no Hebrew/Greek layer covers this book: use the matching original text automatically
         const o = originalFor(p.b);
         const v = o ? await getChapter(o.id, p.b, p.c) : [];
@@ -164,15 +184,15 @@ export default {
         for (const r of live) {
           const v = r.v[n - 1];
           if (r === tokenRow && isTokens(v)) {
-            const eng = live.find((x) => x !== tokenRow && !hasTokens(x.it) && x.v[n - 1] != null);
+            const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
             const cg = contextGlosses(v, gl, eng ? plain(eng.v[n - 1]) : '');
-            lines.append(el('div', { class: 'cells', lang: r.it.lang, dir: r.it.lang === 'he' ? 'rtl' : 'ltr' },
+            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
               ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
                 el('span', { class: 'orig' }, t[0]),
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
-            const line = el('p', { class: 'line', lang: r.it.lang, dir: r.it.lang === 'he' ? 'rtl' : null });
+            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && baseLang(r.it.lang) !== 'en' && v != null ? 'Word lookups work in English texts and in texts with Strong’s numbers.' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (v == null) line.append(el('span', { class: 'muted' }, '—'));
             else line.append(words(v, r, reds[r.id][ref]));
@@ -182,6 +202,7 @@ export default {
         row.append(lines);
         out.push(row);
       }
+      if (live.length) out.push(credits(live.map((r) => r.it)));
       text.replaceChildren(...out);
       const f = text.querySelector('.focus');
       if (f) f.scrollIntoView({ block: 'center' }); else host.scrollTop = 0;

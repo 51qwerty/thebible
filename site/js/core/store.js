@@ -1,5 +1,6 @@
 // Personal data (highlights and notes) in this browser's localStorage, with export/import.
-const KEY = 'thebible:v2';
+import { suffix } from './env.js';
+const KEY = `thebible:v2${suffix}`;
 const empty = () => ({ highlights: {}, notes: {} });
 function read() {
   try { return { ...empty(), ...JSON.parse(localStorage.getItem(KEY)) }; } catch { return empty(); }

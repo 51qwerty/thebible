@@ -7,6 +7,7 @@
 content/<type>/<id>/meta.json describes each item; see docs/ADMIN.md.
 """
 import argparse
+import collections
 import hashlib
 import json
 import re
@@ -185,8 +186,9 @@ def build_commentary(m):
         WARN.append(f"commentary/{m['id']}: {f.name} not found, item skipped")
         return None
     data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
-    for b, chapters in data.items():
-        dump(OUT / "commentary" / m["id"] / f"{b}.json", chapters, h)
+    for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
+        for c, entries in chapters.items():
+            dump(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
     return public(m, h=h.hexdigest()[:8], books=sorted(data))
 
 
@@ -242,16 +244,62 @@ def usage_heads(use):
     return primary, list(dict.fromkeys(w for w in weak if w not in primary))
 
 
+# A tagged English text used to choose the short meaning of each Greek word. Its absence only makes glosses cruder.
+GLOSS_TEXT = ROOT / "content" / "bible" / "webbe"
+NOT_A_MEANING = {"of", "and", "also", "be", "it", "one", "the", "to"}  # allowed only when nothing else fits
+
+
+def english_usage():
+    """{Strong's id: Counter of the English words that carry it} in GLOSS_TEXT."""
+    counts = {}
+    meta = GLOSS_TEXT / "meta.json"
+    if not meta.exists():
+        return counts
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    for chapters in read_text(GLOSS_TEXT / m.get("file", "text.json")).values():
+        for chapter in chapters:
+            for verse in chapter:
+                for t in verse if isinstance(verse, list) else []:
+                    word = t[0].strip(".,;:!?\"'()[]“”‘’—")
+                    for sid in (t[2].split() if len(t) > 2 else []):
+                        if word:
+                            counts.setdefault(sid, collections.Counter())[word] += 1
+    return counts
+
+
+def greek_gloss(e, primary, weak, seen):
+    """Strong's lists KJV renderings alphabetically, so the first one is no guide to the meaning. Prefer the
+    commonest English rendering that the lexicon entry itself allows."""
+    definition = e.get("def", "").strip()
+    quoted = re.findall(r"[a-z]+", " ".join(re.findall(r'"([^"]+)"', definition)).lower())
+    allowed = set(primary) | set(weak) | set(quoted) | set(re.findall(r"[a-z]+", re.sub(r"\([^)]*\)", "", definition).lower()))
+    total = collections.Counter()
+    for w, n in seen.items():
+        total[w.lower()] += n
+    # "the", "and" and the like are a real meaning when the definition leads with them (the article, "and" itself)
+    lead = set(quoted[:1]) | set(re.findall(r"[a-z]+", definition.lower())[:1])
+    for skip in (NOT_A_MEANING - lead, set()):
+        hits = [w for w, _ in total.most_common() if w in allowed and w not in skip]
+        if hits:
+            w = hits[0]
+            # keep a capital only for names: a word that is rarely written in lower case
+            return w if seen[w] * 5 >= total[w] else max((x for x in seen if x.lower() == w), key=seen.get)
+    return quoted[0] if quoted else ""
+
+
 def build_strongs(m):
     files = {"H": m.get("files", {}).get("hebrew", "hebrew.json"), "G": m.get("files", {}).get("greek", "greek.js")}
     entries, gloss, rev, top = {}, {"H": {}, "G": {}}, {}, {"H": 0, "G": 0}
     h = hashlib.sha1()
+    usage = english_usage()
 
     def add(L, n, e, raw_gloss=None):
         sid = f"{L}{n}"
         use = e.get("use", "")
         primary, weak = usage_heads(use)
         g = re.sub(r"[×\[\]]", "", re.sub(r"^:--\s*", "", raw_gloss or "")).strip(" .-")
+        if not g and L == "G":
+            g = greek_gloss(e, primary, weak, usage.get(sid, collections.Counter()))
         g = (g or (primary[0] if primary else (weak[0] if weak else "")))[:28]
         if sid == "H853":
             g = "(object marker)"

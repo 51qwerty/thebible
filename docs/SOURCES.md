@@ -90,6 +90,12 @@ python3 scripts/serve.py                 # and view it at http://localhost:8000
 
 `sources/morphhb/` holds the Open Scriptures Hebrew Bible (text public domain, lemma and morphology CC BY 4.0), which the `wlc` Hebrew text is made from.
 
+## Commentary
+
+`sources/mhenry/` holds [lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete), a markdown edition of Matthew Henry's complete commentary, dedicated CC0 1.0 (the work itself is public domain). It is registered in `config/sources.json` like the Bible texts and converted by `scripts/commentary.py` into `content/commentary/mhenry/`.
+
+It was checked for coverage: all 66 books and 1,189 chapters, every verse, plus book introductions and volume prefaces. The repository does not say which transcription it was made from. Seven chapters (Genesis 3, Ruth 1, Psalm 23, Isaiah 53, John 1, John 3, Romans 8) were compared with the [CCEL](https://ccel.org/ccel/henry) text on 2026-12-14: at least 99.9% of words match in order, and the differences seen were in how Bible references are written.
+
 ## Verse numbering
 
 The site uses English (KJV) references. A text numbered differently declares `"versification"` (`org` Hebrew and Nestle-Aland, `vul` Latin Vulgate, `wlc` the Hebrew source), and `build.py` converts it with the tables in `sources/versification/` ([Copenhagen Alliance](https://github.com/Copenhagen-Alliance/versification-specification), data CC BY-SA 4.0) or `sources/morphhb/wlc/VerseMap.xml`. Content files keep their source's numbering. Where a number changes, the reader shows the original beside the verse. The build warns about an undeclared text whose verse counts differ widely.

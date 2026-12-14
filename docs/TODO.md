@@ -38,13 +38,23 @@ Numbers from G5627 to G5772 are tense codes, not Strong's entries. They are on 2
 
 ## Step 4: commentaries
 
-- [ ] Choose a transcription of the full Matthew Henry first, then JFB and Spurgeon's *Treasury of David*; read each one's terms
-- [ ] Keep the files in `sources/` at a pinned version, and teach `sources.py` to handle commentary as well as Bible texts
-- [ ] Convert to the existing commentary format, with English references
-- [ ] `scripts/build.py`: split commentary by chapter and compress large files
-- [ ] `site/js/viewers/commentary.js`: chapter introductions, source and license line, search within a work
-- [ ] Add "Commentary" to the verse menu
-- [ ] Check the total size: production and staging together must stay under 1 GB
+Matthew Henry (built, needs a browser check)
+
+- [x] Choose a transcription of the full Matthew Henry and read its terms (`lyteword/mhenry-complete`, CC0)
+- [x] Keep the files in `sources/` at a pinned version; `sources.py` handles commentary
+- [x] Convert to the commentary format, with English references
+- [x] `scripts/build.py`: split commentary by chapter (GitHub Pages compresses the files itself)
+- [x] Viewer: introductions, source and license line, filter within a chapter
+- [x] "Commentary" in the verse menu
+- [x] Total size: about 694 MB for production and staging together (limit 1 GB)
+- [ ] On stage: open a verse's menu and choose "Commentary: Matthew Henry"; try Genesis 1, Psalm 119, John 3:16
+- [x] Compare a few chapters with CCEL (seven chapters, 99.9% or better)
+
+Later
+
+- [ ] JFB and Spurgeon's *Treasury of David* (there is room for about one more work this size in two environments)
+- [ ] Search across a whole commentary
+- [ ] Make the Bible references inside comments clickable
 
 **Done when:** choosing a verse opens Matthew Henry's comment on it, with its source and license shown.
 

@@ -167,6 +167,9 @@ export default {
         const v = o ? await load(o.id) : [];
         if (v.some(isTokens)) { tokenRow = { id: o.id, it: o, v }; rows.unshift(tokenRow); }
       }
+      // Meanings in the word-by-word view follow the English verse beside it, or the KJV when none is open.
+      const english = tokenRow && !rows.some((r) => r !== tokenRow && !isOrig(r.it) && baseLang(r.it.lang) === 'en' && r.v.length) && hasBook('kjv', p.b)
+        ? await load('kjv') : [];
       const reds = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.id, await getRed(r.id)])));
       const nat = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.id, await getNative(r.id)])));
       const xr = cfg.xref && xrefSet() ? await getXrefs(xrefSet(), p.b) : {};
@@ -196,7 +199,7 @@ export default {
           const ownTag = own && v != null ? el('span', { class: 'nat', title: `Numbered ${own} in ${r.it.name}` }, own) : null;
           if (r === tokenRow && isTokens(v)) {
             const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
-            const cg = contextGlosses(v, gl, eng ? plain(eng.v[n - 1]) : '');
+            const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
             lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
               ownTag,
               ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
@@ -253,6 +256,7 @@ export default {
         btn.setAttribute('aria-pressed', on);
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
+      for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => ctx.open(c.id));
       add('Add a note', () => ctx.open('notes'));
       const first = rows[0];
       if (first) add('Copy verse', () => copy(`“${plain(first.v[n - 1])}” — ${fmtRef({ ...p, v: n, ve: undefined })} (${first.it.short})`));
@@ -281,6 +285,7 @@ export default {
       bus.emit('word', {
         text: w.dataset.t || w.textContent, ref: w.closest('.verse').dataset.ref, layer: lid,
         lang: item(lid)?.lang, strongs: w.dataset.s ? w.dataset.s.split(' ') : null,
+        gloss: w.querySelector('.gl:not(.lex)')?.textContent || null, // the meaning shown for this verse
       });
     });
 

@@ -28,7 +28,7 @@ async function entryCard(ctx, sid, layer) {
       el('span', { class: 'sn' }, sid), e.xlit ? el('span', { class: 'muted' }, ` ${e.xlit}`) : null),
     e.pron || e.pos ? el('p', { class: 'muted' }, [e.pron, e.pos].filter(Boolean).join(' · ')) : null,
     e.def ? el('p', {}, e.def) : null,
-    e.use ? el('p', {}, el('strong', {}, 'Rendered in the KJV as: '), e.use) : null,
+    e.use ? el('p', {}, el('strong', {}, 'All KJV renderings (alphabetical, not by frequency): '), e.use) : null,
     e.src ? el('p', { class: 'muted' }, `Origin: ${e.src}`) : null,
   ].filter(Boolean));
   const conc = el('div', { class: 'conc' });
@@ -103,6 +103,7 @@ function study(ctx) {
     if (my !== seq) return;
 
     const out = [el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null, layerPick)];
+    if (w.gloss) out.push(el('p', {}, el('strong', {}, 'In this verse: '), w.gloss));
     if (ids.length) {
       out.push(el('p', { class: 'basis' }, sourceNote[mode]), ...cards);
     } else if (!w.typed || !dict) {

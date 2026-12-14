@@ -33,6 +33,12 @@
    "ref": "db6c5c9b46b8f39346f10915ddb1a70dcd429901",
    "commit_date": "2026-11-14",
    "license_note": "The text of the Westminster Leningrad Codex is public domain; the lemma and morphology data are CC BY 4.0 (LICENSE.md)."
+  },
+  "mhenry": {
+   "url": "https://github.com/lyteword/mhenry-complete",
+   "ref": "bc3dd92423981e924a77d3e2f714b68472a4b79d",
+   "commit_date": "2026-12-11",
+   "license_note": "Matthew Henry's commentary (1706-1721) is public domain; the repository dedicates its markdown edition under CC0 1.0 (LICENSE). It does not say which transcription it was made from."
   }
  },
  "items": [
@@ -930,6 +936,25 @@
    "description": "The Hebrew and Aramaic text with a Strong's number and morphology on each word. Used for word-by-word view and concordance.",
    "versification": "wlc",
    "type": "original",
+   "enabled": true,
+   "order": 1
+  },
+  {
+   "id": "mhenry",
+   "repo": "mhenry",
+   "path": ".",
+   "sparse": [
+    "/volume-*/"
+   ],
+   "format": "mhenry-md",
+   "type": "commentary",
+   "name": "Matthew Henry: Commentary on the Whole Bible",
+   "short": "Matthew Henry",
+   "lang": "en",
+   "year": 1706,
+   "license": "Public Domain (CC0 1.0 edition)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "description": "The complete commentary, with book introductions and the volume prefaces. Comments follow the King James Version.",
    "enabled": true,
    "order": 1
   }

@@ -25,6 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import commentary  # noqa: E402
 import convert  # noqa: E402
 from canon import NAMES, OT, ORDER  # noqa: E402
 
@@ -35,6 +36,11 @@ RAW = ROOT / "sources"  # committed copies of the upstream files
 CONTENT = ROOT / "content"
 GEN = "text.generated.json"
 GENRED = "redletter.generated.json"
+GENCOMM = "commentary.generated.json"
+
+
+def generated(item):
+    return GENCOMM if item["type"] == "commentary" else GEN
 
 
 # ---- registry ----------------------------------------------------------------------------------------------------
@@ -166,7 +172,7 @@ def coverage(tagged):
 def blob_url(reg, it):
     base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
     sha = reg["repos"][it["repo"]]["ref"]
-    kind = "tree" if it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
+    kind = "tree" if it["path"] == "." or it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
     return f"{base}/{kind}/{sha}" + ("" if it["path"] == "." else "/" + it["path"])
 
 
@@ -174,7 +180,7 @@ def build_key(reg, it):
     h = hashlib.sha1()
     h.update(json.dumps(it, sort_keys=True).encode())
     h.update(reg["repos"][it["repo"]]["ref"].encode())
-    for f in ("convert.py", "canon.py"):
+    for f in ("commentary.py" if it["type"] == "commentary" else "convert.py", "canon.py"):
         h.update((Path(__file__).resolve().parent / f).read_bytes())
     return h.hexdigest()[:12]
 
@@ -199,7 +205,7 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  SKIP {it['id']}: {mf.relative_to(ROOT)} was not created by this tool (use --adopt to replace it)")
         return False
     key = build_key(reg, it)
-    if not force and old.get("build_key") == key and (d / GEN).exists():
+    if not force and old.get("build_key") == key and (d / generated(it)).exists():
         print(f"  {it['id']}: up to date")
         return True
     src = source_path(it)
@@ -207,8 +213,19 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  SKIP {it['id']}: not in sources/ at the pinned commit (run `python3 scripts/sources.py fetch {it['id']}`)")
         return False
 
-    red, extra = {}, {}
     fmt = it["format"]
+    if it["type"] == "commentary":
+        if fmt != "mhenry-md":
+            sys.exit(f"{it['id']}: unknown commentary format {fmt}")
+        data = commentary.mhenry_to_commentary(src)
+        d.mkdir(parents=True, exist_ok=True)
+        write_json(d / GENCOMM, data)
+        chapters = sum(len(c) for c in data.values())
+        write_meta(reg, it, mf, key, GENCOMM, coverage=f"{len(data)} books, {chapters} chapters")
+        print(f"  {it['id']}: {len(data)} books, {chapters} chapters, {(d / GENCOMM).stat().st_size / 1e6:.1f} MB")
+        return True
+
+    red, extra = {}, {}
     if fmt in ("usfx", "zefania", "osis"):
         tagged, red, info = convert.convert_bible(src, fmt)
         for w in info["warnings"][:3]:
@@ -246,20 +263,23 @@ def import_item(reg, it, force=False, adopt=False):
         if s.exists():
             shutil.copyfile(s, d / "upstream-license.json")
 
+    write_meta(reg, it, mf, key, GEN, coverage=cov, partial=partial, **({"redfile": GENRED} if red else {}), **extra)
+    nred = f", {len(red)} red-letter verses" if red else ""
+    print(f"  {it['id']}: {cov}{nred}, {(d / GEN).stat().st_size / 1e6:.1f} MB")
+    return True
+
+
+def write_meta(reg, it, mf, key, file, **extra):
     r = reg["repos"][it["repo"]]
     meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
                               "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification") if k in it}
     meta.update(
         source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
         source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
-        coverage=cov, partial=partial, managed="sources", build_key=key, file=GEN,
-        **({"redfile": GENRED} if red else {}), **extra)
+        managed="sources", build_key=key, file=file, **extra)
     if it.get("note"):
         meta["note"] = (meta.get("note", "") + " " + it["note"]).strip()
     write_json(mf, {k: v for k, v in meta.items() if v not in (None, "")})
-    nred = f", {len(red)} red-letter verses" if red else ""
-    print(f"  {it['id']}: {cov}{nred}, {(d / GEN).stat().st_size / 1e6:.1f} MB")
-    return True
 
 
 def cmd_import(a, reg=None):
@@ -284,7 +304,7 @@ def cmd_status(a):
         state = "-"
         if mf.exists():
             m = json.loads(mf.read_text(encoding="utf-8"))
-            state = "yes" if m.get("build_key") == build_key(reg, it) and (mf.parent / GEN).exists() else "stale"
+            state = "yes" if m.get("build_key") == build_key(reg, it) and (mf.parent / generated(it)).exists() else "stale"
         print(f"{it['id']:16} {it['type']:11} {it['lang']:5} {'yes' if it.get('enabled', True) else 'no':3} {it['repo'] + '@' + r['ref'][:7]:26} {state:9} {it['license']}")
     print("\nRepositories:")
     for k, r in reg["repos"].items():
@@ -317,7 +337,7 @@ def cmd_pin(a):
 def cmd_notices(a):
     reg = load()
     its = [i for i in reg["items"] if i.get("enabled", True)]
-    out = ["# Notices: third-party Bible texts", "",
+    out = ["# Notices: third-party texts", "",
            "Generated by `python3 scripts/sources.py notices` from `config/sources.json`. Do not edit by hand.", "",
            "Every text below is fetched from the named repository at the pinned commit and converted without changing its wording "
            "(markup, headings, footnotes and cross references are dropped; verse text, and where present Strong's numbers and red-letter marks, are kept). "

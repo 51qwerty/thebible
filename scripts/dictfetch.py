@@ -19,6 +19,8 @@ FILES = {  # name under sources/dictionaries/ (stored gzipped), where it comes f
     "figueiredo.txt": GUTEN + "Novo-dicion-rio-da-l-ngua-portuguesa_31552/94549a6db10e2760d82fc4a8cf18f9952aeeffd0/31552-0.txt",
     "calderon.txt": GUTEN + "Diccionario-Ingles-Espa-ol-Tagalog--13-Con-partes-de-la-oracion-y-pronunciacion-figurada_20738/"
                     "4899a8755a95381733362668bcdf5bde582b30a8/20738-8.txt",
+    # OCR of the Internet Archive's own scan of the 1914 printing, not proofread
+    "rae1914.txt": "https://archive.org/download/diccionariodelal0000unse_q9u2/diccionariodelal0000unse_q9u2_djvu.txt",
     "Swe1917Of.zip": "https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Swe1917Of.zip",
 }
 RADAK = "radak.jsonl"  # Sefaria has no single file: one request per entry, following "next"

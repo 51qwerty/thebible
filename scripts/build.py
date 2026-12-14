@@ -20,7 +20,7 @@ from pathlib import Path
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import cleanup
 from convert import LIMIT
-from lang_rules import candidates, fold, hebrew_roots, old_spelling
+from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -509,8 +509,10 @@ def text_forms(entries, lang, absent=()):
             continue
         key, keys = fold(word, lang), []
         found = candidates(word, lang)
-        if lang == "pt":
-            if any(e[0].lower() == word.lower() for e in entries.get(key, [])):
+        if lang in ("pt", "es"):
+            # (in Spanish a word spelled like a headword may still be an irregular form too: vino, era)
+            if (any(e[0].lower() == word.lower() for e in entries.get(key, [])) and not (lang == "es" and key in ES_FORMS
+                    and word.lower() not in ES_CLOSED)):
                 plain.add(key)  # spelled like a headword: it is that word
                 hit += 1
                 continue
@@ -523,10 +525,15 @@ def text_forms(entries, lang, absent=()):
             if len(keys) >= 3:
                 break
         hit += bool(keys)
+        if lang == "es" and keys:  # este and esté share a key: keep what each leads to
+            keys = list(dict.fromkeys(forms.get(key, []) + keys))
         if keys and keys[:3] != [key]:
             forms[key] = keys[:3]
     for key in plain:  # another spelling sharing the key must not send the headword's own spelling elsewhere
-        forms.pop(key, None)
+        if lang == "es" and key in forms and key not in ES_CLOSED:  # but envío and envió: show the noun and the verb
+            forms[key] = list(dict.fromkeys([key, *forms[key]]))[:3]
+        else:
+            forms.pop(key, None)
     if words:
         print(f"    {hit * 100 // len(words)}% of the distinct words of the {lang} texts lead to an entry")
     return forms

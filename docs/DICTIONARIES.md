@@ -4,10 +4,11 @@ Researched 2026-12-14. Research and planning only: no code or content was change
 
 ## Implementation status (2026-12-14)
 
-Built from the plan below: the groundwork and the proofread works.
+Built from the plan below: the groundwork, the proofread works and one scanned work (Spanish).
 
 | Language | Work | Words in our Bibles that lead to an entry | Notes |
 |---|---|---|---|
+| Spanish | Real Academia Española, 14th ed. 1914 | 85% of distinct words (96% of running words) | Uncorrected OCR. About 60,600 entries; some headwords and entries are misread or lost. `content/lexicon/rae1914/fixes.tsv` holds hand corrections of headwords. In Reina-Valera 1909, 47% of the tagged spans hold several words (`los cielos`), and the word click looks up the whole span, so it finds no dictionary entry for them |
 | Portuguese | Figueiredo 1913 | 81% of distinct words | This digital copy has no entry for some basic words (`de`, `para`, `filho`, `dia`, `pai`…); the importer lists them in `meta.json` as `absent` and the site says so. Project Gutenberg's current copy has the same gap |
 | Tagalog | Calderón 1915, reversed | 56% of distinct words | Shows the English words a Tagalog word translated, not a definition |
 | Hebrew | Radak, *Sefer HaShorashim* | 87% of all words | Arranged by root; found through the Strong's number of each word, so a root can be wrong |
@@ -19,7 +20,7 @@ The percentages say a word leads to some entry, not that it is the right one. No
 
 All the domains listed at the end of this report were reachable when re-tested on 2026-12-14.
 
-Still to do: Greek (Abbott-Smith), the scanned works (Phases 2 and 3), Japanese.
+Still to do: Greek (Abbott-Smith), the other scanned works (Phases 2 and 3), Japanese.
 
 ## Summary
 
@@ -131,9 +132,10 @@ Check the editors' death dates for *Folkskolans ordlista* before using it.
 
 **Real Academia Española, *Diccionario de la lengua castellana*, 14th edition, 1914.** Monolingual.
 
-- `IA:diccionariodelal00realuoft` (University of Toronto scan), 12.7 MB, NOT_IN_COPYRIGHT.
-- Sample: `Franco, ca. ... adj. Liberal, dadivoso, bizarro y galante. || Desembarazado, libre y sin impedimento alguno.` Definitions read well; etymologies and abbreviations have many errors.
-- Fit: excellent for Reina-Valera 1909, which has the same accent habits (`á`, `dió`). The modern texts need accent folding.
+- **Used:** `IA:diccionariodelal0000unse_q9u2` (the Internet Archive's own scan of the 1914 printing, Tesseract OCR), 11 MB of text. The item states no licence or copyright status; the work is public domain by its date.
+- **Not used:** `IA:diccionariodelal00realuoft` (University of Toronto scan, marked NOT_IN_COPYRIGHT). It was tried first: its OCR loses or garbles basic headwords (`Camino`, `Haber`, `Hijo`, `Bueno`, `Santo` among those not found).
+- The importer finds entries by the shape of their first line, keeps the alphabetical run (`ch` and `ll` are letters), and repairs common misreadings of a headword (`Atear` to `Afear`) where that restores the order. What is left wrong: etymologies, Greek and Hebrew letters, abbreviations, and some headwords.
+- Not in the dictionary because of its date: later words such as `líder`, `clan`, `control`.
 
 No proofread public-domain alternative was found.
 
@@ -380,7 +382,7 @@ No Finnish (Finno-Ugric) text is enabled; Hungarian is the case that matters.
 - [ ] Optional: Easton beside Smith
 
 ### Phase 2: good OCR, monolingual (one at a time, each with a quality report)
-- [ ] Spanish: RAE 1914
+- [x] Spanish: RAE 1914 (quality notes above; no Spanish speaker has proofread it)
 - [ ] Italian: Zingarelli 1922
 - [ ] Polish: Arct 1916
 - [ ] Hungarian: Ballagi (find the second volume)
@@ -419,7 +421,7 @@ All were blocked from the research sandbox unless noted.
 
 ## Not verified
 
-- No scan was read beyond a small sample; no OCR work has been parsed, so headword counts and clean-up effort for Phases 2 and 3 are unknown.
+- Apart from RAE 1914, no scan was read beyond a small sample or parsed, so headword counts and clean-up effort for Phases 2 and 3 are unknown.
 - Items I could not sample because a download host did not resolve: Dalin 1850, Petrocchi 1912, Aasen 1873, Larsen 1910, Czuczor's link file, Madan's second scan, Mooney. Items found only in search results are not proposed.
 - Public-domain status rests on the source's own label or on publication and death dates, not on legal review. Editors and co-authors of the Nynorsk 1920 list, *Folkskolans ordlista*, RAE 1914 and Arct were not researched.
 - Gzipped site sizes for works not yet downloaded are extrapolated from the two measured.

@@ -104,6 +104,7 @@ Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).
 - **Calderón: Tagalog to English (reverse lookup, 1915).** Public domain. Sofronio G. Calderón, Diccionario Inglés-Español-Tagalog (Manila, 1915), reversed.
 - **Figueiredo: Novo Diccionário da Língua Portuguesa (1913).** Public domain. Cândido de Figueiredo, Novo Diccionário da Língua Portuguesa (1913).
 - **Radak: Sefer HaShorashim (Hebrew roots).** Public domain. David Kimhi, Sefer HaShorashim (Berlin 1847). Digital text: Sefaria (Public Domain).
+- **Real Academia Española: Diccionario de la lengua castellana (1914).** Public domain. Real Academia Española, Diccionario de la lengua castellana, 14th edition (Madrid, 1914). Uncorrected OCR of the Internet Archive's scan of the 1914 printing.
 - **Ordförklaringar till 1917 års Bibel.** Public domain. Ordförklaringar och sakupplysningar (Swedish Bible, 1917). CrossWire module Swe1917Of.
 
 ## Verse numbering tables

@@ -8,6 +8,7 @@ Each dictionary is content/lexicon/<id>/dictionary.json.gz: a list of [headword,
 *words* are emphasis. A reverse dictionary (Tagalog) is made by turning a dictionary inside out. Reports how much of the
 Bible text of its language each one covers when built (scripts/build.py).
 """
+import bisect
 import gzip
 import json
 import re
@@ -149,7 +150,120 @@ def radak():
             yield final_form(head), body, ""
 
 
+# ---- Real Academia Española 1914 (OCR) -----------------------------------------------------------------------
+RAE_HEAD = re.compile(
+    r"(?m)^(?:[*»•■♦'|‘’¡“”«_·$~+.0-9-]|[A-ZÍ] (?=[A-ZÁÉÍÓÚÑ][a-z])| ){0,4}([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑa-záéíóúñü]*)((?:,\s*[a-záéíóúñA-ZÁÉÍÓÚÑ]{1,8}){0,4})"
+    r"(?:(?P<sure>[.,!](?=\s*\(|\s+(?:adj|adv|amb|art|com|conj|expr|interj|prep|pron|[mfanr]|p\. ?[ap])\s?\.))"
+    r"|\.(?=\s+[A-ZÁÉÍÓÚÑ]|\s*$))")
+# abbreviations that open a line inside an entry and could pass for a headword
+RAE_ABBR = set("Anat Ant Arq Astrol Astron Bot Carp Cir Com Del Dep Fam Farm Fig Fil For Fort Fís Geod Geog Geol Geom Germ Gram "
+               "Impr Mar Mat Med Met Mil Min Mit Mont Mús Persp Pint Poét Quím Ret Teol Topogr Usáb Zool Ú".split())
+# "||" parts two senses; the OCR also reads it as [| |] 1] Il and the like
+RAE_SENSE = re.compile(r"\s*(?:[\[\]¡!1{(]?\|[|\]\)¡!}]?|1\]|\[\]|(?<=[.:]) (?:Il|ll|li|Ii)(?= ))\s*")
+
+
+def spanish_order(word):
+    """The alphabet of 1914: ch and ll are letters of their own, after c and l; ñ follows n."""
+    return fold(word, "es").replace("ch", "c{").replace("ll", "l{").replace("ñ", "n{")
+
+
+def in_order(keys):
+    """Indexes of a longest run (not necessarily unbroken) that is in alphabetical order."""
+    tails, at, back = [], [], []
+    for i, key in enumerate(keys):
+        n = bisect.bisect_right(tails, key)
+        tails[n:n + 1] = [key]
+        at[n:n + 1] = [i]
+        back.append(at[n - 1] if n else None)
+    out, i = set(), at[-1] if at else None
+    while i is not None:
+        out.add(i)
+        i = back[i]
+    return out
+
+
+# letters the OCR takes for one another in the bold type of the headwords: (what it read, what is printed)
+RAE_MISREAD = ((r"atf$", "ar"), (r"(?<=[aei])f$", "r"), (r"tf", "f"), (r"[tñí]", "f"), (r"(?<=[aeiouil])[ií](?![aeiouáéíóú])", "l"), (r"ii", "u"), (r"rn", "m"))
+
+
+def repair(word, low, high):
+    """A headword that is out of alphabetical order, with one misread letter put right if that puts it between its
+    neighbours; otherwise unchanged."""
+    for read, printed in RAE_MISREAD:
+        for m in re.finditer(read, word, re.I):
+            new = word[:m.start()] + (printed if m.start() else printed.upper()) + word[m.end():]
+            if low <= spanish_order(new) <= high:
+                return new
+    return word
+
+
+def rae_heads(part):
+    """[(match, headword)] of the entries in one alphabet."""
+    heads = list(RAE_HEAD.finditer(part))
+    keys = [spanish_order(m.group(1)) for m in heads]
+    good = in_order(keys)
+    high, after = [None] * len(heads), "}"
+    for i in reversed(range(len(heads))):
+        high[i] = after
+        after = keys[i] if i in good else after
+    out, low = [], ""
+    for i, m in enumerate(heads):
+        word = m.group(1)
+        word = word[0] + word[1:].lower()  # the OCR mixes capitals in: AñO
+        # a line that certainly opens an entry starts one even out of order (a misread headword, a scrambled column),
+        # so that its text is not added to the entry before it
+        if i in good:
+            low = keys[i]
+            # an abbreviation is the word of that spelling only where an etymology or its own heading follows
+            if word not in RAE_ABBR or m.group("sure") and (word == "Del" or part[m.end():].lstrip().startswith("(")):
+                out.append((m, word))
+        elif m.group("sure") and word not in RAE_ABBR and word != "Ú":
+            out.append((m, repair(word, low, high[i])))
+    return out
+
+
+def rae_clean(text):
+    text = re.sub(r"(?m)^[ \t]*(?:[A-ZÁÉÍÓÚÑ]{2,4}|\d{1,4})[ \t.]*$", "", text)  # running heads and page numbers
+    text = re.sub(r"(?<=[a-záéíóúñü])-[ \t]*\n\s*(?=[a-záéíóúñü])", "", text)
+    text = " ".join(text.split()).translate(str.maketrans("{}*", "()'"))
+    junk = r"""^(?:[\s'’‘"»«•■♦►^°>)\]\[\\<.,;:?+*|0-9-]|¡(?=[\s0-9]))+"""  # what is left of a sense number
+    senses = (re.sub(junk, "", x) for x in RAE_SENSE.split(text))
+    return "\n".join(x for x in senses if x)
+
+
+def fixes(name):
+    """Hand corrections of misread headwords, kept beside the dictionary so that a new import keeps them."""
+    path = LEXICON / name / "fixes.tsv"
+    rows = path.read_text(encoding="utf-8").splitlines() if path.exists() else []
+    return dict(row.split("\t") for row in rows if row and not row.startswith("#"))
+
+
+def rae():
+    text = dictfetch.read("rae1914.txt").decode("utf-8").replace("\r", "")
+    text = text[re.search(r"(?m)^A\.\s+f\.\s", text).start():  # past the title pages
+                text.index("\nREGLAS PARA LA FORMACIÓN")]  # before the rules and errata at the back
+    cut = re.search(r"\n\s*Acechanza\. f\.", text).start()  # the supplement starts its own alphabet
+    fixed = fixes("rae1914")
+    for part in (text[:cut], text[cut:]):
+        heads = [(m, fixed.get(word, word)) for m, word in rae_heads(part)]
+        for (m, word), after in zip(heads, heads[1:] + [None]):
+            fem = " ".join(m.group(2).lstrip(",").split()).lower()  # Bueno, na; Nuestro, tra, tros, tras
+            body = rae_clean(part[m.end(): after[0].start() if after else len(part)])
+            if not body or not re.search("[a-záéíóúñ]", word) and len(word) > 1:
+                continue
+            what = re.sub(r"^\([^)]{0,200}\)\s*", "", body)
+            verb = re.search(r"(?:[aeií]r)(?:se)?$", word.lower()) and not re.match(r"(?:m|f|adj|adv)\s?\.", what)
+            yield word, (f"*{word}, {fem}.* " if fem else "") + body, "v" if verb else ""
+
+
 WORKS = {
+    "rae1914": (rae, {
+        "name": "Real Academia Española: Diccionario de la lengua castellana (1914)", "short": "RAE 1914", "lang": "es",
+        "gloss_lang": "es", "order": 9,
+        "description": "Spanish dictionary of the Royal Spanish Academy, 14th edition. Read by machine from a scan and not "
+                       "proofread: expect misread letters, above all in etymologies and abbreviations.",
+        "attribution": "Real Academia Española, Diccionario de la lengua castellana, 14th edition (Madrid, 1914). "
+                       "Uncorrected OCR of the Internet Archive's scan of the 1914 printing."}),
     "figueiredo": (figueiredo, {
         "name": "Figueiredo: Novo Diccionário da Língua Portuguesa (1913)", "short": "Figueiredo", "lang": "pt", "gloss_lang": "pt",
         "order": 10, "description": "Portuguese dictionary by Cândido de Figueiredo, in the spelling of its day.",

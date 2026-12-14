@@ -151,6 +151,183 @@ def swedish(word):
     return [(x, "") for x in out]
 
 
+# ---- Spanish ---------------------------------------------------------------------------------------------------
+# keys as fold() makes them: no accents, ñ kept
+ES_IRREGULAR = {
+    "ser": "soy eres es somos sois son era eras eramos erais eran fui fuiste fue fuimos fuisteis fueron fuera fueras fueramos "
+           "fuerais fueran fuese fueses fuesemos fueseis fuesen fuere fueres fueremos fuereis fueren sea seas seamos seais sean "
+           "sere seras sera seremos sereis seran seria serias seriamos seriais serian sido siendo sed",
+    "estar": "estoy estas esta estamos estais estan estuve estuviste estuvo estuvimos estuvisteis estuvieron estuviera "
+             "estuvieras estuvieran estuviese estuviesen estuviere estuvieres estuvieren este estes esten",
+    "haber": "he has ha hemos habeis han hay hube hubiste hubo hubimos hubisteis hubieron habre habras habra habremos habreis "
+             "habran habria habrias habrian haya hayas hayamos hayais hayan hubiera hubieras hubieran hubiese hubiesen hubiere "
+             "hubieres hubieren",
+    "tener": "tengo tienes tiene tienen tuve tuviste tuvo tuvimos tuvisteis tuvieron tendre tendras tendra tendremos tendreis "
+             "tendran tendria tendrias tendrian tenga tengas tengamos tengais tengan tuviera tuvieras tuvieran tuviese tuviesen "
+             "tuviere tuvieres tuvieren ten",
+    "hacer": "hago haces hace hacen hice hiciste hizo hicimos hicisteis hicieron hare haras hara haremos hareis haran haria "
+             "harias harian haga hagas hagamos hagais hagan hiciera hicieras hicieran hiciese hiciesen hiciere hicieres "
+             "hicieren haz hecho hecha hechos hechas",
+    "decir": "digo dices dice dicen dije dijiste dijo dijimos dijisteis dijeron dire diras dira diremos direis diran diria "
+             "dirias dirian diga digas digamos digais digan dijera dijeras dijeran dijese dijesen dijere dijeres dijeren di "
+             "diciendo dicho dicha dichos dichas",
+    "ir": "voy vas va vamos vais van iba ibas ibamos ibais iban fui fuiste fue fuimos fuisteis fueron vaya vayas vayamos vayais "
+          "vayan fuera fueran fuese fuesen fuere fueres fueren ire iras ira iremos ireis iran iria irian yendo ido id ve",
+    "venir": "vengo vienes viene vienen vine viniste vino vinimos vinisteis vinieron vendre vendras vendra vendremos vendreis "
+             "vendran vendria vendrian venga vengas vengamos vengais vengan viniera vinieras vinieran viniese viniesen viniere "
+             "vinieres vinieren ven viniendo",
+    "ver": "veo ves ve vemos veis ven veia veias veiamos veiais veian vi viste vio vimos visteis vieron vea veas veamos veais "
+           "vean viera vieras vieran viese viesen viere vieres vieren visto vista vistos vistas viendo ved vere veras vera veremos "
+           "vereis veran veria verias veriamos veriais verian",
+    "dar": "doy das da damos dais dan di diste dio dimos disteis dieron de des deis den diera dieras dieran diese diesen diere "
+           "dieres dieren daba dabas dabamos dabais daban dando dado dada dados dadas dare daras dara daremos dareis daran daria "
+           "darias dariamos dariais darian dad dar",
+    "poder": "puedo puedes puede pueden pude pudiste pudo pudimos pudisteis pudieron podre podras podra podremos podreis "
+             "podran podria podrias podrian pueda puedas puedan pudiera pudieran pudiese pudiesen pudiere pudieren pudiendo",
+    "querer": "quiero quieres quiere quieren quise quisiste quiso quisimos quisisteis quisieron querre querras querra querremos "
+              "querreis querran querria querrian quiera quieras quieran quisiera quisieran quisiese quisiesen quisiere quisieren",
+    "saber": "se sabes supe supiste supo supimos supisteis supieron sabre sabras sabra sabremos sabreis sabran sabria sabrian "
+             "sepa sepas sepamos sepais sepan supiera supieran supiese supiesen supiere supieren",
+    "poner": "pongo puse pusiste puso pusimos pusisteis pusieron pondre pondras pondra pondremos pondreis pondran pondria "
+             "pondrian ponga pongas pongamos pongais pongan pusiera pusieran pusiese pusiesen pusiere pusieren pon puesto "
+             "puesta puestos puestas",
+    "traer": "traigo traje trajiste trajo trajimos trajisteis trajeron traiga traigas traigamos traigais traigan trajera "
+             "trajeran trajese trajesen trajere trajeren trayendo",
+    "andar": "anduve anduviste anduvo anduvimos anduvisteis anduvieron anduviera anduvieran anduviese anduviesen anduviere "
+             "anduvieren",
+    "caer": "caigo cayo cayeron caiga caigas caigamos caigais caigan cayera cayeran cayese cayesen cayere cayeren cayendo",
+    "oir": "oigo oyes oye oyen oyo oyeron oiga oigas oigamos oigais oigan oyera oyeran oyese oyesen oyere oyeren oyendo oid "
+           "oi oiste oimos oisteis oia oias oiamos oiais oian oido oida oidos oidas oire oiras oira oiremos oireis oiran oiria "
+           "oirias oirian oyereis",
+    "salir": "salgo saldre saldras saldra saldremos saldreis saldran saldria saldrian salga salgas salgamos salgais salgan sal",
+    "valer": "valgo valdre valdra valdran valdria valga valgas valgan",
+    "caber": "quepo cupe cupo cupieron cabra cabran quepa quepan",
+    "morir": "muerto muerta muertos muertas",
+    "escribir": "escrito escrita escritos escritas",
+    "abrir": "abierto abierta abiertos abiertas",
+    "cubrir": "cubierto cubierta cubiertos cubiertas",
+    "volver": "vuelto vuelta vueltos vueltas",
+    "romper": "roto rota rotos rotas",
+    "reir": "rio ries rie rien rieron riendo riera riese",
+    "jugar": "juego juegas juega juegan juegue juegues jueguen",
+}
+ES_FORMS = {}
+for _lemma, _forms in ES_IRREGULAR.items():
+    for _f in _forms.split():
+        _more = [_f]
+        if _f.endswith(("era", "ese", "ria")):  # the we and you-all forms of those tenses: hubiéramos, habríais
+            _more += [_f + "mos", _f + "is"]
+        for _x in _more:
+            if _lemma not in ES_FORMS.setdefault(_x, []):
+                ES_FORMS[_x].append(_lemma)
+# compounds conjugate like their verb: contuvo is contener, bendijo bendecir
+ES_COMPOUNDS = ("tener", "hacer", "decir", "venir", "poner", "traer", "caer", "salir", "valer", "ver", "volver", "cubrir", "escribir")
+ES_PREFIX = set("a abs ante ben bene com con contra de des dis en entre ex im inter man mal ob pos pre pro re retro sa satis "
+                "sobre sobren sos su sub super sus tra tran trans".split())
+# small words that are nothing but themselves: "de" is not a form of "dar"
+ES_CLOSED = set("a al de del en el la lo los un y e o u que no ni si se me te le les su mi tu nos os con por para sin mas ya "
+                "como porque pero".split())
+# forms of pronouns and articles, which are listed under the masculine singular
+ES_FIXED = {"las": "los", "una": "uno", "unas": "uno", "unos": "uno", "toda": "todo", "todas": "todo", "todos": "todo",
+            "esto": "este", "estos": "este", "esta": "este estar", "estas": "este estar", "esa": "ese", "esas": "ese",
+            "esos": "ese", "eso": "ese", "mis": "mi", "tus": "tu", "sus": "su", "les": "le", "ellas": "el", "ella": "el",
+            "ellos": "el", "aquella": "aquel", "aquellas": "aquel", "aquellos": "aquel", "aquello": "aquel",
+            "nosotras": "nosotros", "vosotras": "vosotros", "nuestra": "nuestro", "vuestra": "vuestro", "nuestras": "nuestro", "vuestras": "vuestro"}
+ES_ENDINGS = {
+    "ar": "o as a amos ais an aba abas abamos abais aban e aste asteis aron are aras ara aremos areis aran aria arias ariamos "
+          "ariais arian es emos eis en aramos arais ase ases asemos aseis asen ares aren ad ando ado ada ados adas ar",
+    "er": "o es e emos eis en ia ias iamos iais ian i iste io imos isteis ieron ere eras era eremos ereis eran eria erias "
+          "eriamos eriais erian a as amos ais an iera ieras ieramos ierais ieran iese ieses iesemos ieseis iesen iere ieres "
+          "ieremos iereis ieren ed iendo ido ida idos idas yo yeron yera yeran yese yesen yere yeren yendo er",
+    "ir": "o es e imos is en ia ias iamos iais ian i iste io isteis ieron ire iras ira iremos ireis iran iria irias iriamos "
+          "iriais irian a as amos ais an iera ieras ieramos ierais ieran iese ieses iesemos ieseis iesen iere ieres ieremos "
+          "iereis ieren id iendo ido ida idos idas yo yeron yera yeran yese yesen yere yeren yendo ir",
+}
+ES_VERB = sorted(((len(e), e, inf) for inf, ends in ES_ENDINGS.items() for e in set(ends.split())), reverse=True)
+ES_CLITIC = re.compile("(me|te|se|nos|os|le|les|lo|la|los|las)$")
+
+
+def spanish_stems(stem, end, inf):
+    """The stem as the infinitive might have it: vowel changes (tiemblo, duermo, pido) and spelling (busqué, conozco)."""
+    out = [stem]
+    swaps = [("ie", "e"), ("ue", "o"), ("ue", "u"), ("ye", "e"), ("hue", "o")]
+    if inf == "ir":
+        swaps += [("i", "e"), ("u", "o")]
+    for old, new in swaps:
+        at = stem.rfind(old)
+        if at >= 0:
+            out.append(stem[:at] + new + stem[at + len(old):])
+    spelled = []
+    for s in out:
+        if end[0] == "e":
+            spelled += [s[: -len(a)] + b for a, b in (("qu", "c"), ("gu", "g"), ("c", "z")) if s.endswith(a)]
+        if end[0] in "ao":
+            spelled += [s[: -len(a)] + b for a, b in (("zc", "c"), ("z", "c"), ("j", "g"), ("g", "gu")) if s.endswith(a)]
+        if s.endswith("y") and inf == "ir":  # huyo: huir
+            spelled.append(s[:-1])
+        if s.endswith("duj"):  # condujo: conducir
+            spelled.append(s[:-1] + "c")
+    return out + spelled
+
+
+def spanish_verb(w):
+    """Infinitives a verb form might come from, best first."""
+    out = list(ES_FORMS.get(w, []))
+    for lemma in ES_COMPOUNDS:
+        for f in ES_IRREGULAR[lemma].split():
+            if w.endswith(f) and w[: -len(f)] in ES_PREFIX:
+                out.append(w[: -len(f)] + lemma)
+    if w in ES_FORMS:  # an irregular form is not also read by the regular endings: fue is not from fuir
+        return out
+    for n, end, inf in ES_VERB:
+        if w.endswith(end) and len(w) > n + 1:
+            out += [s + inf for s in spanish_stems(w[:-n], end, inf)]
+    return out
+
+
+def spanish(word):
+    """[(key, part of speech the key must have, or '')]"""
+    w = fold(word, "es")
+    if str(word).lower() in ES_CLOSED:
+        return [(w, "")]
+    if w in ES_FIXED:
+        return [(x, "") for x in ES_FIXED[w].split()]
+    out = [(w, "")]
+
+    def verbs(found):
+        for v in found:
+            out.extend([(v, "v"), (v + "se", "v")])
+
+    verbs(ES_FORMS.get(w, []))
+    for old, new in (("ces", "z"), ("es", ""), ("s", ""), ("as", "o"), ("a", "o"), ("as", ""), ("a", ""), ("isimo", "o"),
+                     ("isima", "o"), ("isimos", "o"), ("isimas", "o"), ("ito", "o"), ("ita", "a"), ("itos", "o"), ("itas", "a"),
+                     ("illo", "o"), ("illa", "a"), ("illos", "o"), ("illas", "a"), ("amente", "o"), ("mente", "")):
+        # a bare "a" falls away only after the consonants that take it (señora, leona, española), not in any word
+        if w.endswith(old) and len(w) > len(old) + 1 and (old not in ("a", "as") or new or w[: -len(old)][-1] in "rnls"):
+            out.append((w[: -len(old)] + new, ""))
+    # pronouns written on to the verb: díjole, levantóse, dárselo, haciéndonos
+    enclitic, s = [], w
+    for _ in range(2):
+        m = ES_CLITIC.search(s)
+        if not m or len(s) - len(m.group(1)) < 2:
+            break
+        s = s[: m.start()]
+        enclitic.append(s)
+        if m.group(1) == "nos" and s.endswith("mo"):  # vámonos: vamos
+            enclitic.append(s + "s")
+        if m.group(1) == "os" and s.endswith(("a", "e", "i")):  # levantaos: levantad
+            enclitic.append(s + "d")
+    accented = str(word).lower() != w
+    attached = [x for s in enclitic for x in ([s] if s.endswith(("r", "ndo")) or s in ES_FORMS or accented else [])]
+    for s in attached:
+        verbs([s] if s.endswith("r") else spanish_verb(s))
+    verbs(spanish_verb(w))
+    for s in enclitic:  # the rest, where nothing else was found: hablole without its accent
+        if s not in attached:
+            verbs(spanish_verb(s))
+    return out
+
+
 # ---- Hebrew ----------------------------------------------------------------------------------------------------
 FINALS = str.maketrans("ךםןףץ", "כמנפצ")
 UNFINAL = {"כ": "ך", "מ": "ם", "נ": "ן", "פ": "ף", "צ": "ץ"}
@@ -191,6 +368,8 @@ def hebrew_roots(lemma, expand=True):
 def candidates(word, lang):
     if lang == "pt":
         return portuguese(word)
+    if lang == "es":
+        return spanish(word)
     if lang == "tl":
         return tagalog(word)
     if lang == "sv":

@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
-"""Fetch, convert and document the Bible texts listed in config/sources.json. Standard library + git only.
+"""Keep, convert and document the Bible texts listed in config/sources.json. Standard library + git only.
 
   python3 scripts/sources.py status               what is configured, pinned, fetched and imported
-  python3 scripts/sources.py sync                 fetch (at the pinned commits) and import every enabled item
-  python3 scripts/sources.py fetch [id ...]       download only
-  python3 scripts/sources.py import [id ...]      convert only (needs a previous fetch)
+  python3 scripts/sources.py sync                 download anything missing from sources/, then import every enabled item
+  python3 scripts/sources.py fetch [id ...]       download again into sources/
+  python3 scripts/sources.py import [id ...]      convert from sources/ (no network)
   python3 scripts/sources.py pin [--repo KEY]     move the pinned commit to the upstream's current HEAD (then review the diff)
   python3 scripts/sources.py notices              rewrite NOTICE.md from the registry
 
-Every upstream file is fetched with `git` at a pinned commit, so a build today and a build next year read the same
-bytes, and the license and source links written into each content/<type>/<id>/meta.json point at that exact commit.
-To use your own fork instead of the upstream, set its URL under "forks" in config/sources.json (see docs/SOURCES.md).
+The upstream files are kept in this repository under sources/<repo>/, so converting and building never depend on
+the upstream still existing. The network is only needed to add a text or to move to a newer pinned commit: `git`
+fetches it into .cache/ and the files are copied into sources/. The license and source links written into each
+content/<type>/<id>/meta.json point at the pinned commit. To fetch from your own fork, set its URL under "forks" in
+config/sources.json (see docs/SOURCES.md).
 """
 import argparse
 import datetime
@@ -28,7 +30,8 @@ from canon import NAMES, OT, ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "config" / "sources.json"
-CACHE = ROOT / ".cache" / "sources"
+CACHE = ROOT / ".cache" / "sources"  # scratch git clones, only used while downloading
+RAW = ROOT / "sources"  # committed copies of the upstream files
 CONTENT = ROOT / "content"
 GEN = "text.generated.json"
 GENRED = "redletter.generated.json"
@@ -76,7 +79,7 @@ def patterns(item):
 
 
 def source_path(item):
-    return CACHE / item["repo"] / ("" if item["path"] == "." else item["path"])
+    return RAW / item["repo"] / ("" if item["path"] == "." else item["path"])
 
 
 # ---- fetch -------------------------------------------------------------------------------------------------------
@@ -92,7 +95,8 @@ def fetch_repo(reg, key, items):
         git("remote", "set-url", "origin", url, cwd=d)
     else:
         git("remote", "add", "origin", url, cwd=d)
-    pats = sorted({p for it in items for p in patterns(it)})
+    # README and license files travel with the data: they are the record of what the upstream allowed.
+    pats = sorted({p for it in items for p in patterns(it)} | {"/README*", "/LICENSE*"})
     git("sparse-checkout", "set", "--no-cone", *pats, cwd=d)
     if git("cat-file", "-e", f"{sha}^{{commit}}", cwd=d, check=False).returncode:
         print(f"  {key}: fetching {sha[:10]} from {url}")
@@ -104,19 +108,36 @@ def fetch_repo(reg, key, items):
     head = git("rev-parse", "HEAD", cwd=d).stdout.strip()
     if head != sha:
         sys.exit(f"{key}: checked out {head}, expected {sha}")
+    vendor(key, sha)
     missing = [it["id"] for it in items if not source_path(it).exists()]
     if missing:
         sys.exit(f"{key}: path not found at the pinned commit for: {', '.join(missing)}. Check `path` in config/sources.json.")
 
 
-def cmd_fetch(a, reg=None):
+def vendor(key, sha):
+    """Replace sources/<repo> with the files just checked out, and record the commit they came from."""
+    shutil.rmtree(RAW / key, ignore_errors=True)
+    shutil.copytree(CACHE / key, RAW / key, ignore=shutil.ignore_patterns(".git"))
+    (RAW / key / "COMMIT").write_text(sha + "\n", encoding="utf-8")
+
+
+def vendored_commit(key):
+    f = RAW / key / "COMMIT"
+    return f.read_text(encoding="utf-8").strip() if f.exists() else None
+
+
+def cmd_fetch(a, reg=None, only_missing=False):
     reg = reg or load()
-    by = {}
-    for it in pick(reg, a.ids):
-        by.setdefault(it["repo"], []).append(it)
-    for key, items in by.items():
-        fetch_repo(reg, key, items)
-    print(f"Fetched {sum(len(v) for v in by.values())} item(s) from {len(by)} repo(s) into {CACHE.relative_to(ROOT)}")
+    wanted = pick(reg, a.ids)
+    if only_missing:
+        wanted = [i for i in wanted if vendored_commit(i["repo"]) != reg["repos"][i["repo"]]["ref"] or not source_path(i).exists()]
+    repos = sorted({i["repo"] for i in wanted})
+    for key in repos:
+        # sources/<repo> is replaced as a whole, so fetch every enabled text of that repo, not only the ones asked for
+        asked = [i for i in wanted if i["repo"] == key]
+        enabled = [i for i in reg["items"] if i["repo"] == key and i.get("enabled", True)]
+        fetch_repo(reg, key, list({i["id"]: i for i in enabled + asked}.values()))
+    print(f"Fetched {len(repos)} repo(s) into {RAW.relative_to(ROOT)}/" if repos else f"{RAW.relative_to(ROOT)}/ is complete: nothing to download")
 
 
 # ---- import ------------------------------------------------------------------------------------------------------
@@ -182,8 +203,8 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  {it['id']}: up to date")
         return True
     src = source_path(it)
-    if not src.exists():
-        print(f"  SKIP {it['id']}: not fetched yet (run `python3 scripts/sources.py fetch {it['id']}`)")
+    if not src.exists() or vendored_commit(it["repo"]) != reg["repos"][it["repo"]]["ref"]:
+        print(f"  SKIP {it['id']}: not in sources/ at the pinned commit (run `python3 scripts/sources.py fetch {it['id']}`)")
         return False
 
     red, extra = {}, {}
@@ -219,7 +240,7 @@ def import_item(reg, it, force=False, adopt=False):
     if red:
         write_json(d / GENRED, red)
     for rel in it.get("extra_files", []):
-        s = CACHE / it["repo"] / rel
+        s = RAW / it["repo"] / rel
         if s.exists():
             shutil.copyfile(s, d / "upstream-license.json")
 
@@ -247,7 +268,7 @@ def cmd_import(a, reg=None):
 
 def cmd_sync(a):
     reg = load()
-    cmd_fetch(a, reg)
+    cmd_fetch(a, reg, only_missing=True)
     cmd_import(a, reg)
 
 
@@ -326,8 +347,8 @@ def cmd_notices(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn, helptext in (("fetch", cmd_fetch, "download at the pinned commits"), ("import", cmd_import, "convert into content/"),
-                               ("sync", cmd_sync, "fetch + import")):
+    for name, fn, helptext in (("fetch", cmd_fetch, "download at the pinned commits into sources/"), ("import", cmd_import, "convert into content/"),
+                               ("sync", cmd_sync, "download what is missing, then import")):
         p = sub.add_parser(name, help=helptext)
         p.add_argument("ids", nargs="*")
         p.add_argument("--force", action="store_true", help="re-convert even if up to date")

@@ -1,11 +1,11 @@
 # Third-party Bible texts: where they come from and how they get in
 
-The site carries 49 Bible texts from four public GitHub repositories. None of their files are copied into this repository. Instead:
+The site carries 44 Bible texts from four public GitHub repositories. The files used are kept in this repository under `sources/`, so converting and building do not depend on those repositories staying online or unchanged:
 
 1. `config/sources.json` (the **registry**) names each repository, the exact **commit** it is pinned to, and for every text its file, format, license, credit line and notes.
-2. `python3 scripts/sources.py sync` downloads only the files listed, at those commits, into `.cache/sources/` (git-ignored).
-3. The same command converts each file into the site's own format under `content/<type>/<id>/`. A small `meta.json` is committed; the converted `text.generated.json` is git-ignored and rebuilt every time.
-4. `python3 scripts/build.py` shards everything into `site/data/`, and the deploy workflow does steps 2 to 4 for you.
+2. `python3 scripts/sources.py fetch` downloads only the files listed (plus each repository's README and license files), at those commits, and copies them into `sources/<repo>/` with a `COMMIT` file. Commit that folder.
+3. `python3 scripts/sources.py sync` converts them into the site's own format under `content/<type>/<id>/`, downloading only what `sources/` is missing. Commit the results, including `text.generated.json`: the deploy builds from them.
+4. `python3 scripts/build.py` shards everything into `site/data/`. The deploy workflow runs only this step.
 
 Because the commit is pinned, a build today and a build next year produce the same text, and nothing changes until you decide to update (see [Updating](#updating)).
 
@@ -15,12 +15,12 @@ Every text shows its license and a link back to its source in the **Sources and 
 
 | Repository | What we take | Pinned commit | License |
 |---|---|---|---|
-| [seven1m/open-bibles](https://github.com/seven1m/open-bibles) | 41 texts in USFX, Zefania and OSIS XML, in 23 language codes | `3c3298f0e12b` (2026-11-27) | **No LICENSE file.** The README's table gives each text its own license; the registry repeats it per text |
+| [seven1m/open-bibles](https://github.com/seven1m/open-bibles) | 36 texts in USFX, Zefania and OSIS XML, in 20 languages | `3c3298f0e12b` (2026-11-27) | **No LICENSE file.** The README's table gives each text its own license; the registry repeats it per text |
 | [FordhamRamFan/public-domain-bible-translations](https://github.com/FordhamRamFan/public-domain-bible-translations) | ASV, Darby, Luther 1912 as JSON | `5da94bf8efc7` (2026-09-04) | **No LICENSE file.** The README says all are public domain; it gives no provenance per text |
 | [flogvit/free-bible](https://github.com/flogvit/free-bible) | Open Source English, Español, Norsk Bokmål, Norsk Nynorsk | `50e07365dfcb` (2026-12-01) | Code MIT; each translation CC BY 4.0 in its own `license.json` |
 | [morphgnt/sblgnt](https://github.com/morphgnt/sblgnt) | The SBL Greek New Testament with parsing and lemmas | `aaed91e57c8e` (2024-01-21) | Text CC BY 4.0 from its publishers; MorphGNT's parsing CC BY-SA 3.0 (see the flag below) |
 
-Open-bibles also contains texts you did not ask for. `chi-cuv-simp` (Simplified Chinese) is switched on because the Traditional one is; `nor-norwegian`, `por-blivre` (CC BY 3.0 BR) and `por-blt` (CC BY-SA 4.0) are in the registry with `"enabled": false`.
+Open-bibles also contains texts you did not ask for. `nor-norwegian`, `por-blivre` (CC BY 3.0 BR) and `por-blt` (CC BY-SA 4.0) are in the registry with `"enabled": false`.
 
 Everything else in each repository is ignored, so the downloads are small (a sparse, partial fetch of just the files named).
 
@@ -32,9 +32,13 @@ Id is the folder name under `content/` and the tab label in the app. Sizes are w
 
 **Original languages.** `sblgnt` (Greek NT with morphology), `hlc` Hebrew Leningrad Codex (plain text), `clementine` Latin Vulgate.
 
-**Other languages.** Chinese `cuv`, `cuv-simp`; Cherokee `cherokee`; Czech `bkr`; Danish `danish`; Dutch `statenvertaling`; Finnish `finnish`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`, `kougo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Romanian `rccv`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
+**Other languages.** Cherokee `cherokee`; Czech `bkr`; Danish `danish`; Dutch `statenvertaling`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
 
 Run `python3 scripts/sources.py status` for the full list with license, state and pinned commit.
+
+### Turned off for unclear rights
+
+`rccv` (Romanian), `cuv` and `cuv-simp` (Chinese), `finnish` and `kougo` (Japanese) are in the registry with `"enabled": false` and a `disabled_reason`. Their files were removed on 2026-12-14. Do not enable one without confirmation from its publisher. Earlier commits still contain the converted texts.
 
 ### Names that already exist
 
@@ -70,17 +74,19 @@ The Hebrew Leningrad Codex file in open-bibles has no word breaks and no Strong'
 
 ```bash
 python3 scripts/sources.py status        # every item: type, language, enabled, pinned commit, up to date, license
-python3 scripts/sources.py sync          # fetch at the pinned commits, then convert (skips anything already current)
+python3 scripts/sources.py sync          # download what sources/ lacks, then convert (skips anything already current)
 python3 scripts/sources.py sync bsb kjv-ob       # only these
 python3 scripts/sources.py sync --force          # reconvert everything
-python3 scripts/sources.py import        # convert only (when .cache/sources is already filled)
+python3 scripts/sources.py import        # convert only, from sources/ (no network)
 python3 scripts/sources.py pin           # move every repo to its latest commit (see Updating)
 python3 scripts/sources.py notices       # rewrite NOTICE.md from the registry
 python3 scripts/build.py                 # then build site/data
 python3 scripts/serve.py                 # and view it at http://localhost:8000
 ```
 
-`sync` only writes into folders it created (their `meta.json` carries `"managed": "sources"`). It will not overwrite one you made by hand with `admin.py` unless you pass `--adopt`. A full first sync takes about two minutes and downloads about 470 MB (the open-bibles XML files are large; the pinned commit means you only pay it once, and the deploy workflow caches it).
+`sync` only writes into folders it created (their `meta.json` carries `"managed": "sources"`). It will not overwrite one you made by hand with `admin.py` unless you pass `--adopt`. The upstream files in `sources/` take about 350 MB, including the Hebrew source (the open-bibles XML files are large).
+
+`sources/morphhb/` holds the Open Scriptures Hebrew Bible (text public domain, lemma and morphology CC BY 4.0), kept for the Hebrew re-import. It is not in the registry and nothing converts it yet.
 
 ## Adding another text from one of these repositories
 
@@ -99,7 +105,7 @@ A text from some other place: download the file and use `python3 scripts/admin.p
 
 ## Do I need to fork?
 
-**No.** The default needs no forks: the site fetches the pinned commit from the original repository, and a commit stays available for as long as upstream keeps it (which is the one reason to fork, below).
+**No.** The files are already kept in `sources/`, so the site does not need the upstream to stay available. A fork only matters if you want to move to a newer commit after the original has disappeared.
 
 Fork a repository only if you want to:
 
@@ -175,7 +181,7 @@ Read the compare link before you accept an update: a license in the README table
 
 ## Size
 
-49 texts add about 258 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 330 MB per site, and production plus stage is about 660 MB against GitHub Pages' roughly 1 GB limit per site.
+44 texts add about 237 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 310 MB per site, and production plus stage is about 625 MB against GitHub Pages' roughly 1 GB limit per site.
 
 To make room, in order of effort:
 

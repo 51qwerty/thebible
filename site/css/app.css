@@ -209,3 +209,66 @@ details.credits summary { cursor: pointer; font-weight: 600; } details.credits p
 .bybook summary { cursor: pointer; font-size: calc(.9rem * var(--size)); }
 .bookcounts { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
 .bookcounts .btn[aria-pressed=true] { background: var(--accent); color: var(--surface); }
+
+/* bookmarks, verse selection, column headings */
+.verse.marked .num::before { content: "\2605 "; }
+.verse.picked .lines { outline: 2px solid var(--accent); outline-offset: 1px; border-radius: 4px; background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.selbar { position: fixed; left: 50%; bottom: .75rem; transform: translateX(-50%); z-index: 3050; width: max-content; max-width: calc(100% - 1rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem .6rem; background: var(--surface); border: 2px solid var(--accent); border-radius: 12px; padding: .5rem .75rem; box-shadow: 0 8px 24px #0004; }
+.selbar .muted { flex-basis: 100%; text-align: center; margin: 0; }
+body:has(#back) .selbar { bottom: 4.5rem; }
+.chead .sharebtn { margin-left: auto; }
+.colheads { display: grid; grid-template-columns: calc(2.2rem * var(--size)) minmax(0, 1fr); column-gap: .4rem; position: sticky; top: -.85rem; z-index: 1; background: var(--surface); border-bottom: 1px solid var(--rule); margin-bottom: .5rem; padding: .25rem 0; font-size: calc(.8rem * var(--size)); color: var(--accent); }
+/* side by side: the heading names each column, so the tag on every line is left for screen readers */
+.mode-cols .tag { display: block; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.lines.mode-cols > * { position: relative; min-width: 0; overflow-wrap: break-word; }
+
+/* my places, private notes, backups */
+.private-note { border-inline-start: 3px solid var(--red); padding-inline-start: .6rem; margin-bottom: .6rem; }
+.unmark { margin-left: .5rem; font-size: calc(.8rem * var(--size)); }
+.passform input { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .6rem; }
+.backupnote { position: fixed; top: 4rem; left: 50%; transform: translateX(-50%); z-index: 3090; width: min(36rem, calc(100% - 1rem)); display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; background: var(--surface); border: 2px solid var(--accent); border-radius: 8px; padding: .6rem .8rem; box-shadow: 0 8px 24px #0004; }
+
+/* reading plans and handouts */
+.plans progress { width: 100%; }
+.plans .days { columns: 1; } .days li { display: flex; gap: .4rem; align-items: baseline; margin: .2rem 0; }
+.hitems { padding-left: 1.4rem; } .hitems li { border-top: 1px solid var(--rule); padding: .4rem 0; } .hitems p { margin: .2rem 0; } .hitems .row { margin: .3rem 0 0; }
+.htitle { width: 100%; font-weight: 600; } .hitems input[type=text] { width: 100%; font-weight: 600; }
+.paper { display: none; }
+
+@media (max-width: 56rem) {
+  .colheads { grid-template-columns: calc(2.5rem * var(--size)) minmax(0, 1fr); }
+  .mode-cols { gap: .6rem; }
+  /* narrow columns: name each one on every verse as well */
+  .lines.mode-cols .tag { position: static; width: auto; height: auto; clip-path: none; }
+}
+
+@media print {
+  :root { --bg: #fff; --surface: #fff; --ink: #000; --muted: #333; --rule: #999; --accent: #000; --mark: #eee; --red: #8b0000; --size: 1 !important; color-scheme: light; }
+  body { background: #fff; overflow: visible !important; font-size: 11pt; }
+  .top, .skip, #library, #settings-panel, .pbar, .grip, .phead .ib, .toast, .menu, .selbar, .backbar, .savefail, .backupnote, .envtag, .welcome .row,
+  .xr, .sharebtn, .chead .ib, .results, .print-skip, .pane.min, .private-note, .passform, .handout,
+  .pbody .btn, .pbody select, .pbody input[type=search], .pbody progress { display: none !important; }
+  .shell, body[data-side=left] .shell { display: block; min-height: 0; }
+  #panes { margin: 0; min-height: 0 !important; }
+  .pane, .pane.continuous:not(.min), .pane.t-lexicon:not(.min) { position: static !important; width: auto !important; height: auto !important; min-height: 0; overflow: visible; border: 0; border-radius: 0; margin: 0 0 1.5rem; box-shadow: none; outline: 0; }
+  .pbody { overflow: visible; max-height: none; padding: .5rem 0; }
+  .phead { padding: 0; }
+  .colheads { position: static; }
+  .lines.mode-cols .tag { position: static; width: auto; height: auto; clip-path: none; }
+  .verse, .chead, .hitems li, .sheet blockquote { break-inside: avoid; }
+  .chead, .sheet h2 { break-after: avoid; }
+  .verse.hl .lines { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .num { color: #000; }
+  .cell { border-color: #bbb; }
+  textarea { border: 0; resize: none; overflow: visible; }
+  .paper { display: block; }
+  .sheet h1 { font: 600 18pt var(--serif); margin: 0 0 1rem; } .sheet h2 { font: 600 13pt var(--serif); margin: 1.2rem 0 .4rem; }
+  .sheet blockquote { margin: .6rem 0; font-family: var(--serif); } .sheet blockquote p { margin: .15rem 0; }
+  /* the day's readings are buttons, and belong on paper */
+  .pbody .readings .btn { display: inline-block !important; border: 0; padding: 0; color: #000; }
+  .privacy, .ntabs, .unmark, .ws textarea ~ .tog { display: none !important; }
+  .sheet footer { border-top: 1px solid #999; margin-top: 1.5rem; font-size: 8.5pt; }
+  /* a handout printed by its own button prints alone */
+  body.print-one .pane:not(.printme) { display: none !important; }
+  body.print-one .printme .phead { display: none; }
+}

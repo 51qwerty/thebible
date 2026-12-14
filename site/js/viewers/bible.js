@@ -7,6 +7,7 @@ import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote } from '../co
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
+import { createSelection } from './select.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 // Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
@@ -135,6 +136,7 @@ export default {
     }
 
     function changed(rebuild = true) {
+      selection.clear();
       ctx.save();
       if (rebuild) buildBar();
       markScrolling();
@@ -159,7 +161,8 @@ export default {
     const heading = (p) => el('div', { class: 'chead' },
       iconButton('prev', 'Previous chapter', () => go(step(p, -1))),
       el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`),
-      iconButton('next', 'Next chapter', () => go(step(p, 1))));
+      iconButton('next', 'Next chapter', () => go(step(p, 1))),
+      iconButton('share', 'Share this passage', (e) => selection.shareChapter(e.currentTarget), 'sharebtn'));
     const go = (r) => r && ctx.goto(r);
 
     // Plain words are worth clicking only where a dictionary can answer.
@@ -221,6 +224,7 @@ export default {
 
       const hl = store.highlights();
       const notes = store.notes();
+      const marks = store.bookmarks();
       const live = rows.filter((r) => r.v.length);
       const missing = rows.filter((r) => !r.v.length && r !== tokenRow);
       const out = [heading(p)];
@@ -230,11 +234,16 @@ export default {
       const count = Math.max(0, ...live.map((r) => r.v.length));
       if (!count) out.push(el('p', { class: 'note' }, 'There is nothing to show for this passage in the selected texts.'));
 
+      if (cfg.mode === 'cols' && live.length > 1) {
+        out.push(el('div', { class: 'colheads', 'aria-hidden': true }, el('span', {}),
+          el('div', { class: 'mode-cols', style: `--cols:${live.length}` }, ...live.map((r) => el('strong', { title: r.it.name }, r.it.short)))));
+      }
+
       for (let n = 1; n <= count; n++) {
         if (live.every((r) => r.v[n - 1] == null)) continue; // verse absent from every selected text
         const ref = `${p.b}.${p.c}.${n}`;
         const focus = focused.v && n >= focused.v && n <= (focused.ve || focused.v);
-        const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}${notes[ref] ? ' noted' : ''}`, dataset: { ref } });
+        const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}${notes[ref] ? ' noted' : ''}${marks[ref] ? ' marked' : ''}`, dataset: { ref } });
         row.append(el('button', { class: 'num', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': false, 'aria-label': `Verse ${n}${notes[ref] ? ', has a note' : ''}, options`, 'aria-pressed': !!hl[ref], title: notes[ref] ? 'Has a note' : null, dataset: { n } }, n));
         if (xr[ref]?.length) row.append(el('button', { class: 'xr', type: 'button', title: `${xr[ref].length} cross references`, 'aria-label': `Cross references for verse ${n}`, dataset: { n } }, '↗'));
         const lines = el('div', { class: `lines mode-${cfg.mode}`, style: `--cols:${live.length}` });
@@ -266,6 +275,7 @@ export default {
       if (live.length) out.push(credits(live.map((r) => r.it)));
       const section = el('section', { class: 'chapter', 'aria-label': `${bookOf(p.b)?.name || p.b} ${p.c}` }, ...out);
       views.set(section, { p, rows: live });
+      selection.paint(section);
       section.querySelectorAll('.cell').forEach((c) => setStop(c, false));
       const stop = ((focused.v && section.querySelector(`[data-ref="${p.b}.${p.c}.${focused.v}"]`)) || section).querySelector(WORDS);
       if (stop) setStop(stop, true);
@@ -289,6 +299,7 @@ export default {
 
     // ---- interaction -----------------------------------------------------------------------------------------
     const viewOf = (node) => views.get(node.closest('.chapter'));
+    const selection = createSelection({ host, ctx, layers: () => cfg.layers, viewOf });
     function verseMenu(btn) {
       closeMenu();
       const { p, rows } = viewOf(btn);
@@ -325,6 +336,7 @@ export default {
       if (range) copies(`verses ${range[0]}–${range[1]}`, ...range);
       add('Copy link', () => copy(ctx.link({ ...p, v: n, ve: undefined })));
       if (range) add(`Copy link to verses ${range[0]}–${range[1]}`, () => copy(ctx.link({ ...p, v: range[0], ve: range[1] })));
+      selection.menu(add, { p, rows, n, btn });
       // A screen reader takes the arrow keys for itself while reading, so the verse's words are offered here as well.
       const line = btn.closest('.verse').querySelector(WORDS)?.closest('.line, .cells');
       if (line) {
@@ -401,6 +413,7 @@ export default {
     });
 
     host.addEventListener('click', (e) => {
+      if (selection.tap(e)) return;
       const num = e.target.closest('.num');
       if (num) return verseMenu(num);
       const x = e.target.closest('.xr');
@@ -617,7 +630,7 @@ export default {
       refresh: () => render(),
       follow: () => scroller.follow(ctx.passage()),
       addLayer,
-      destroy() { closeMenu(); scroller.destroy(); },
+      destroy() { closeMenu(); selection.destroy(); scroller.destroy(); },
     };
   },
 };

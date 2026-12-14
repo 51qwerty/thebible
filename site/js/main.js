@@ -2,11 +2,12 @@ import { $, el, iconButton, copy } from './core/dom.js';
 import * as bus from './core/bus.js';
 import { loadManifest, item as dataItem, itemsOf, lexicon, isText } from './core/data.js';
 import { setBooks, books, parseRef, fmtRef, step } from './core/refs.js';
-import { load, save, toHash, fromHash } from './core/state.js';
+import { load, save, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
+import { IS_STAGE, buildInfo } from './core/env.js';
 import { buildLibrary } from './ui/library.js';
 import { viewerFor, BUILTIN } from './viewers/index.js';
 
-const APP_VERSION = '2.5';
+const APP_VERSION = '3.0';
 const S = load();
 const live = new Map(); // uid -> { pane, root, inst }
 let lib;
@@ -111,7 +112,7 @@ function mountPane(p) {
   const it = itemOf(p.item);
   const viewer = it && viewerFor(it);
   if (!viewer) return false;
-  const passageAware = it.type !== 'lexicon';
+  const passageAware = !['lexicon', 'about'].includes(it.type);
   const bar = el('div', { class: 'pbar' });
   const body = el('div', { class: 'pbody' });
   const linkBtn = iconButton(p.linked ? 'link' : 'unlink', '', () => {
@@ -232,13 +233,13 @@ function buildSettings() {
   const side = (v, label) => el('label', {}, el('input', { type: 'radio', name: 'side', value: v, checked: S.settings.side === v, onchange: () => { S.settings.side = v; applySettings(); persist(); } }), ` ${label}`);
   panel.replaceChildren(
     el('h2', {}, 'Settings'),
-    el('p', { class: 'muted' }, `App version ${APP_VERSION}`),
+    el('p', { class: 'muted', id: 'about-build' }, `App version ${APP_VERSION}`),
     el('fieldset', {}, el('legend', {}, 'Library position'), side('right', 'Right'), side('left', 'Left')),
     el('div', { class: 'row' }, el('span', {}, 'Text size'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => { S.settings.size = Math.max(0.8, +(S.settings.size - 0.1).toFixed(1)); applySettings(); persist(); } }, 'A−'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Larger text', onclick: () => { S.settings.size = Math.min(1.8, +(S.settings.size + 0.1).toFixed(1)); applySettings(); persist(); } }, 'A+')),
     el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); $('#settings-panel').hidden = true; } }, 'Arrange panes')),
-    el('button', { class: 'btn', type: 'button', onclick: () => { localStorage.removeItem('thebible:ws:v2'); location.hash = ''; location.reload(); } }, 'Reset workspace'));
+    el('button', { class: 'btn', type: 'button', onclick: () => { localStorage.removeItem(WS_KEY); location.hash = ''; location.reload(); } }, 'Reset workspace'));
 }
 
 function wire() {
@@ -269,6 +270,20 @@ function wire() {
     if (h.open && h.open.map((a) => a.join('+')).join(',') !== have) { location.reload(); return; }
     if (h.passage && books().some((b) => b.id === h.passage.b)) setPassage(h.passage);
   });
+}
+
+// Stage and production are separate deployments of the same code (see docs/DEPLOY.md). Say which one this is.
+async function showEnvironment() {
+  const b = await buildInfo();
+  const stage = IS_STAGE || b.env === 'stage';
+  const detail = [b.tag, b.sha && b.sha.slice(0, 7), b.built].filter(Boolean).join(' · ');
+  const other = new URL(IS_STAGE ? '../' : 'stage/', location.href).href;
+  const about = $('#about-build');
+  if (about) about.replaceChildren(`App version ${APP_VERSION} · ${stage ? 'stage' : b.env || 'local'} build${detail ? ` (${detail})` : ''} · `, el('a', { href: other }, stage ? 'open production' : 'open stage'));
+  if (!stage) return;
+  document.title = `[STAGE] ${document.title}`;
+  document.body.append(el('div', { class: 'envtag', role: 'note', title: 'This is the stage deployment, not the production site.' },
+    el('strong', {}, 'STAGE'), detail ? ` ${detail}` : '', ' · ', el('a', { href: other }, 'production')));
 }
 
 // ---- start -------------------------------------------------------------------------------------------------
@@ -309,6 +324,7 @@ function wire() {
     fit();
   });
   persist();
+  showEnvironment();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })().catch((err) => {
   panesEl.replaceChildren(el('section', { class: 'welcome' }, el('h2', {}, 'No content found'),

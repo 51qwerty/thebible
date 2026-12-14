@@ -1,0 +1,21 @@
+{"places":[
+{"id":"jerusalem","name":"Jerusalem","lat":31.778,"lon":35.235,"type":"city","refs":["Matt.2.1"],"desc":"The city of David and the temple."},
+{"id":"bethlehem","name":"Bethlehem","lat":31.705,"lon":35.207,"type":"town","refs":["Matt.2.1","Mic.5.2"],"desc":"Birthplace of Jesus and of David."},
+{"id":"nazareth","name":"Nazareth","lat":32.699,"lon":35.303,"type":"town","refs":["Luke.1.26"],"desc":"Where Jesus grew up."},
+{"id":"capernaum","name":"Capernaum","lat":32.881,"lon":35.575,"type":"town","refs":["Matt.4.13"],"desc":"Base of Jesus' Galilean ministry."},
+{"id":"galilee","name":"Sea of Galilee","lat":32.82,"lon":35.59,"type":"water","refs":["Matt.4.18"],"desc":"Freshwater lake in northern Israel."},
+{"id":"jericho","name":"Jericho","lat":31.871,"lon":35.444,"type":"city","refs":["Josh.6.1"],"desc":"First city taken in Canaan."},
+{"id":"hebron","name":"Hebron","lat":31.53,"lon":35.098,"type":"city","refs":["Gen.23.2"],"desc":"Burial place of the patriarchs."},
+{"id":"damascus","name":"Damascus","lat":33.513,"lon":36.292,"type":"city","refs":["Acts.9.3"],"desc":"Where Saul met the risen Christ."},
+{"id":"babylon","name":"Babylon","lat":32.536,"lon":44.421,"type":"city","refs":["Dan.1.1","2Kgs.24.1"],"desc":"Capital of the exile."},
+{"id":"nineveh","name":"Nineveh","lat":36.359,"lon":43.153,"type":"city","refs":["Jonah.1.2"],"desc":"Assyrian capital to which Jonah was sent."},
+{"id":"ur","name":"Ur","lat":30.963,"lon":46.103,"type":"city","refs":["Gen.11.31"],"desc":"Abraham's home city."},
+{"id":"memphis","name":"Memphis (Noph)","lat":29.849,"lon":31.255,"type":"city","refs":["Isa.19.13"],"desc":"Ancient capital of Egypt."},
+{"id":"tarsus","name":"Tarsus","lat":36.918,"lon":34.893,"type":"city","refs":["Acts.9.11"],"desc":"Paul's home city."},
+{"id":"antioch","name":"Antioch (Syria)","lat":36.202,"lon":36.16,"type":"city","refs":["Acts.11.26"],"desc":"Where disciples were first called Christians."},
+{"id":"ephesus","name":"Ephesus","lat":37.939,"lon":27.341,"type":"city","refs":["Acts.19.1"],"desc":"Major city of Paul's third journey."},
+{"id":"philippi","name":"Philippi","lat":41.013,"lon":24.286,"type":"city","refs":["Acts.16.12"],"desc":"First European church."},
+{"id":"corinth","name":"Corinth","lat":37.906,"lon":22.879,"type":"city","refs":["Acts.18.1"],"desc":"Paul's base for eighteen months."},
+{"id":"athens","name":"Athens","lat":37.984,"lon":23.728,"type":"city","refs":["Acts.17.16"],"desc":"Paul preached at the Areopagus."},
+{"id":"rome","name":"Rome","lat":41.893,"lon":12.483,"type":"city","refs":["Acts.28.14"],"desc":"Where Paul's journey ended."}
+]}

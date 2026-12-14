@@ -240,6 +240,8 @@ def build_manuscript(m):
     if f.exists():
         dump(OUT / "manuscript" / m["id"] / "images.json", json.loads(f.read_text(encoding="utf-8")), h)
         extra["features"] = {"images": True}
+    if m.get("links"):
+        extra["links"] = m["links"]
     return public(m, h=h.hexdigest()[:8], **extra)
 
 

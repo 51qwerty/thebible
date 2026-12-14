@@ -396,6 +396,9 @@ def cmd_notices(a):
     if mt:
         out += ["", "## Machine translations", "",
                 "Made by the free-bible project with large language models, not by a translation committee: " + ", ".join(i["name"] for i in mt) + "."]
+    shown = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("manuscript/*/meta.json"))]
+    out += ["", "## Manuscript images", "", "Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are in `sources/manuscripts/`.", ""]
+    out += [f"- **{m['name']}.** {m['license']}. {m.get('attribution', '')}" for m in shown if m.get("license")]
     out += ["", "## Verse numbering tables", "",
             "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
             "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "

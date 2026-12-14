@@ -112,7 +112,7 @@ The starter map's base image is drawn from the public-domain Natural Earth files
 python3 scripts/admin.py add manuscript --id codex-a --name "Codex Alexandrinus" --description "..." \
     --license "..." --file images.json
 ```
-`images.json`: `[{"label": "Page 1", "url": "https://.../page1.jpg", "ref": "John.1"}]`. `ref` is optional and limits the image to that chapter.
+`images.json`: `[{"label": "Page 1", "url": "https://.../page1.jpg", "thumb": "...", "page": "...", "ref": ["John.1", "John.2"]}]`. `ref` (one chapter or a list) is optional and limits the image to those chapters; `near` (a list) shows it under "Neighbouring pages" for chapters it might carry; `thumb` and `page` (the holder's page) are optional. An item may also carry `"links"` in `meta.json`: `[{"name", "url", "books": ["Gen"], "note"}]`. The manuscripts already included are made by `scripts/manuscripts.py`; see [MANUSCRIPTS.md](MANUSCRIPTS.md).
 
 ### I. Lexicons
 Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek greek.js`. Dictionary: `add lexicon --id webster1828 --kind dictionary --file dictionary.json` (an object of word to definition, or a list of `{word, definition}`).

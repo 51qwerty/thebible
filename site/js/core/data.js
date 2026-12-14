@@ -109,6 +109,8 @@ const dictKey = (d, w) => {
   const k = `${w}__`.slice(0, 2);
   return d.features?.split?.includes(k) ? `${w}___`.slice(0, 3) : k;
 };
+// [[heading, key]] for a work whose headings can be several words.
+export const dictionaryIndex = (dictId) => getJSON(url('dict', dictId, '_index.json'));
 export async function getDictionary(word, dictId) {
   const d = dictOf(dictId);
   if (!d) return null;

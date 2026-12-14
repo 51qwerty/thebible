@@ -126,3 +126,54 @@ The live site and /staging/ could not be reached from the review machine (DNS fa
 - [ ] P2. A list of all notes and highlights with search and Markdown or Word export, plus notes on a verse range or single word and tags; today export is JSON for everything or Markdown for one chapter (`viewers/notes.js`). (local, confirmed by reading)
 - [ ] P2. Keep what the converter drops and scholars need: translators' footnotes, KJV italics, psalm superscriptions (KJV Ps 3:1 has none), headings and paragraphing. (local, confirmed)
 - [ ] P3. Copy or export the interlinear (original, transliteration, parsing, gloss) as a table for handouts and papers. (local)
+
+## Second review round (2026-12-14)
+
+Full reports: [professor](docs/reviews/professor.md), [pastor](docs/reviews/pastor.md), [lay reader](docs/reviews/layman.md). No reviewer used a real browser, so layout, touch and printing are unchecked. They reviewed before the fixes marked done below.
+
+### 1. Wrong text on screen (affects the live site)
+
+- [x] "dummy verses inserted by amos" showed as Scripture in WEB and all three ASVs. **Done:** the three WEB verses are omitted as in the other WEB edition; ASV 1 Sam 17:20 is restored from CrossWire; the build now rejects the phrase.
+- [x] `darby` was shifted (six stray gaps, blank verses, and a wrong numbering setting). **Done:** it now matches `darby-ob` verse for verse.
+- [ ] The converter chooses numbering per book and moves verses that were right (Károli Isa 9:6, Statenvertaling Isa 64, Luther 1 Chr 12, Danish Dan 4). (Professor)
+- [ ] Greek 2 Cor 13:14 is missing and 13:13 mispaired. (Professor)
+- [ ] Riveduta apostrophes are broken in 18,639 verses; Swedish shows `<b>` tags; stray codes in `osen`, `oses`, `swahili`. (Professor)
+- [ ] Add a fuller text check to `build.py --strict` (markup, control characters, blank verses). The placeholder phrase is checked. (Professor)
+- [ ] In `asv`, `asv-ob`, `asv-fr` and `web`, 117 psalms end with the next psalm's heading stuck to the last verse.
+
+### 2. Doctrine and pastoral care (owner's decisions)
+
+- [x] Clarke's caveat on the eternal Sonship was only a hover tooltip. **Done:** printed at the top of his pane. (All three)
+- [x] Spanish `vbl`: **owner decided to keep it** (2026-12-14). Background in [the review](docs/reviews/adventist.md).
+- [ ] A "Find help" page (anxiety, grief, despair, guilt, fear, illness) with reviewed passages; Torrey's lists are study lists, not pastoral care. (Pastor, lay reader)
+- [ ] Say in the pane that Torrey states one position on some disputed matters (for example divorce). (Pastor)
+
+### 3. Using the study tools
+
+- [x] A word tap replaced the open Torrey or Smith entry. **Done.**
+- [x] Verse ranges in topics went to the first verse only. **Done** for ranges within a chapter.
+- [x] Topic entries and Clarke showed no credit. **Done.**
+- [x] Clarke's manuscript symbols were read as italics; one Smith reference pointed to the wrong book; Torrey lines broke mid-sentence. **Done.**
+- [ ] "Commentary" on a verse should open that verse's comment, also inside Henry's long sections. (Pastor, lay reader)
+- [ ] A reference tapped on a phone should show the Bible pane, with a way back. (Pastor, lay reader)
+- [ ] "worry", "anxiety" and "grief" find nothing in the top box, KJV search or Torrey. OpenBible.info topic votes (CC BY 4.0) would help; review the lists first. (All three)
+- [ ] Give topics and dictionaries their own Library group; list them in Sources. (Pastor, lay reader)
+- [ ] "Webster's 1828" is a later Webster: rename it or replace it. (Professor, pastor)
+- [ ] Kennicott captions are more precise than the estimate: one Psalms page was a psalm out. Add reference points for every Psalms page. (Professor)
+- [ ] Copied citations of renumbered editions use KJV numbers. (Professor)
+- [ ] Smith: separate same-named entries; some references are wrong in the source (Gen 14:13 given as 4:13, and others). (Professor)
+- [ ] Make Clarke's coded references clickable. (Professor)
+- [ ] Still open from round one: verse sharing and handouts, search scope and limits, notes safety, printing, keyboard access, offline use, a first-visit screen.
+
+### 4. Resources suggested
+
+Check each licence before adding. Staging and production together are already near 780 MB of the 1 GB limit.
+
+| Resource | Suggested by | Note |
+|---|---|---|
+| Nicene and Athanasian creeds, then Westminster or 1689 confessions | Pastor | Small; the site's own doctrinal yardstick |
+| SBLGNT apparatus; Byzantine Majority Text | Professor | Gives meaning to the signs on screen and a second Greek text |
+| Abbott-Smith, Brown-Driver-Briggs, Dodson lexicons | Professor | Better than Strong's glosses; small |
+| OpenBible.info topic votes and place data | Lay reader, professor | CC BY 4.0 |
+| Daily Light; a reading plan | Pastor, lay reader | Daily Light is Scripture only |
+| Tyndale Open Study Notes | Lay reader | Plain modern notes; CC BY-SA, unverified |

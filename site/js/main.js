@@ -25,7 +25,7 @@ function persist() {
 // ---- passage -----------------------------------------------------------------------------------------------
 // A reference tapped in a study pane shows a Bible, which on a phone may be far off screen, and offers the way back.
 let back = null; // { uid, passage }
-const STUDY = ['lexicon', 'crossrefs', 'map'];
+const STUDY = ['lexicon', 'crossrefs', 'map', 'builtin']; // builtin: links in My notes
 
 function dropBack() {
   back = null;
@@ -196,6 +196,13 @@ function mountPane(p) {
   const grip = el('div', { class: 'grip', title: 'Drag to resize' });
   const root = el('section', { class: `pane t-${it.type}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
   root.addEventListener('pointerdown', () => { root.style.zIndex = ++zTop; if (isText(it)) lastBible = p.uid; });
+  root.addEventListener('keydown', (e) => {
+    const from = live.get(p.uid)?.from;
+    if (e.key !== 'Escape' || !from?.isConnected) return;
+    e.stopPropagation();
+    live.get(p.uid).from = null;
+    from.focus();
+  });
   panesEl.querySelector('.welcome')?.remove();
   panesEl.append(root);
   live.set(p.uid, { pane: p, root, inst: null });
@@ -219,12 +226,23 @@ function mountPane(p) {
   return true;
 }
 
+// Move keyboard and screen-reader focus to a pane; Escape there goes back to `from`.
+function focusPane(uidv, from) {
+  const x = live.get(uidv);
+  if (!x) return;
+  x.from = from;
+  x.root.tabIndex = -1;
+  x.root.focus({ preventScroll: true }); // flash() does the scrolling
+}
+
 function flash(uidv) {
   const x = live.get(uidv);
   if (!x) return;
+  const covered = narrow() && $('#library').contains(document.activeElement); // the Library is about to be hidden
   x.root.classList.remove('min');
   x.pane.min = false;
   document.body.classList.remove('lib-open'); // on a phone the Library covers the panes
+  if (covered) focusPane(uidv);
   x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
   x.root.classList.add('flash');
   setTimeout(() => x.root.classList.remove('flash'), 900);
@@ -289,7 +307,12 @@ function buildSettings() {
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => { S.settings.size = Math.max(0.8, +(S.settings.size - 0.1).toFixed(1)); applySettings(); persist(); } }, 'A−'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Larger text', onclick: () => { S.settings.size = Math.min(1.8, +(S.settings.size + 0.1).toFixed(1)); applySettings(); persist(); } }, 'A+')),
     el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); $('#settings-panel').hidden = true; } }, 'Arrange panes')),
-    el('button', { class: 'btn', type: 'button', onclick: () => { localStorage.removeItem(WS_KEY); location.hash = ''; location.reload(); } }, 'Reset workspace'));
+    el('button', { class: 'btn', type: 'button', onclick: () => {
+      if (!window.confirm('Reset the workspace? This closes every pane and goes back to the starting passage and settings.\n\nYour notes and highlights are kept.')) return;
+      localStorage.removeItem(WS_KEY);
+      location.hash = '';
+      location.reload();
+    } }, 'Reset workspace'));
 }
 
 function wire() {
@@ -306,16 +329,26 @@ function wire() {
   $('#prev').onclick = () => { const r = step(S.passage, -1); if (r) setPassage(r); };
   $('#next').onclick = () => { const r = step(S.passage, 1); if (r) setPassage(r); };
   $('#share').onclick = () => copy(location.href, 'Link to this workspace copied');
-  $('#libbtn').onclick = () => document.body.classList.toggle('lib-open');
+  $('#libbtn').onclick = (e) => {
+    const shown = document.body.classList.toggle('lib-open') || !narrow(); // wide screens always show it
+    if (e.detail === 0 && shown) $('#library input').focus(); // it comes after the whole chapter in tab order
+  };
   $('#setbtn').onclick = () => { const p = $('#settings-panel'); p.hidden = !p.hidden; };
   document.addEventListener('click', (e) => { if (!e.target.closest('#settings-panel, #setbtn')) $('#settings-panel').hidden = true; });
   document.addEventListener('keydown', (e) => {
     if (e.key === '/' && !/input|textarea|select/i.test(e.target.tagName)) { e.preventDefault(); $('#ref').focus(); $('#ref').select(); }
-    if (e.key === 'Escape') { $('#settings-panel').hidden = true; document.body.classList.remove('lib-open'); }
+    if (e.key === 'Escape') {
+      // Hiding what holds the focus would drop it, so hand it back to the button that opens it.
+      if ($('#settings-panel').contains(document.activeElement)) $('#setbtn').focus();
+      else if ($('#library').contains(document.activeElement)) $('#libbtn').focus();
+      $('#settings-panel').hidden = true;
+      document.body.classList.remove('lib-open');
+    }
   });
-  bus.on('word', () => {
+  bus.on('word', (w) => {
     const lex = lexicon('strongs');
-    if (lex) open(lex.id); // opens it, or brings the open one into view
+    const p = lex && open(lex.id); // opens it, or brings the open one into view
+    if (p && w.keys) focusPane(p.uid, w.from);
   });
   window.addEventListener('hashchange', () => {
     const h = fromHash(location.hash);
@@ -379,9 +412,15 @@ async function showEnvironment() {
   });
   persist();
   showEnvironment();
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+  // The first visit reads its data before the worker is in control, so hand it the addresses to store (see sw.js).
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
+    new PerformanceObserver((list) => reg.active.postMessage({ keep: list.getEntries().map((e) => e.name) })).observe({ type: 'resource', buffered: true });
+  }).catch(() => {});
 })().catch((err) => {
-  panesEl.replaceChildren(el('section', { class: 'welcome' }, el('h2', {}, 'No content found'),
-    el('p', {}, `Could not load the site data (${err.message}).`),
-    el('p', {}, 'Run python3 scripts/build.py to regenerate site/data/, then reload this page (a hard refresh, Cmd+Shift+R, clears the old copy).')));
+  console.error(err);
+  const developer = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  panesEl.replaceChildren(el('section', { class: 'welcome', role: 'alert' },
+    el('h2', {}, 'Could not load, check your connection'),
+    el('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, 'Retry'),
+    developer ? el('p', { class: 'muted' }, `Developer: ${err.message}. If site/data/ is missing or old, run python3 scripts/build.py.`) : null));
 });

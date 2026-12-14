@@ -577,6 +577,22 @@ def discover():
     return items
 
 
+def write_shell():
+    """List the files the app needs in data/shell.json, for site/sw.js to store for offline use. Everything in site/
+    is taken, so a new module cannot be forgotten. The version changes whenever one of them (or the manifest) does."""
+    site, h = ROOT / "site", hashlib.sha1()
+    files = []
+    for p in sorted(site.rglob("*")):
+        rel = p.relative_to(site)
+        if (p.is_file() and rel.parts[0] != "data" and rel.as_posix() not in ("sw.js", "build-info.json")
+                and not any(x.startswith(".") for x in rel.parts)):
+            files.append(rel.as_posix())
+            h.update(f"{rel.as_posix()}\0".encode() + p.read_bytes())
+    files.append("data/manifest.json")
+    h.update((OUT / "manifest.json").read_bytes())
+    dump(OUT / "shell.json", {"version": h.hexdigest()[:12], "files": files})
+
+
 def main(argv=None):
     global OUT
     ap = argparse.ArgumentParser()
@@ -650,6 +666,7 @@ def main(argv=None):
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "books": books, "items": [r for _, r in built]})
+    write_shell()
 
     files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []
     if files:

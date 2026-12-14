@@ -40,7 +40,7 @@ git add -A && git commit -m "..."
 scripts/release.sh stage      # pushes the branch and moves only "stage"
 ```
 
-Then open `/staging/` (with the trailing slash) and look for the red STAGE badge. Reload twice if it looks unchanged. Production stays on whatever commit `prod` points to.
+Then open `/staging/` (with the trailing slash) and look for the red STAGE badge. A reload shows the new version. Production stays on whatever commit `prod` points to.
 
 - Merge into `main` and run `scripts/release.sh prod` only after stage looks right.
 - If `/` and `/staging/` look the same, both tags point at the same commit. Check with `git ls-remote --tags origin`.
@@ -65,4 +65,4 @@ A published Pages site may be no larger than 1 GB. Each copy is about 310 MB, so
 | Deploy job: *Tag ... is not allowed to deploy to github-pages* | Setup step 2. |
 | Nothing runs after pushing a tag | The tag must be named exactly `stage` or `prod`. |
 | *No 'prod' tag* | Publish production once: `scripts/release.sh prod`. |
-| Old page after a deploy | The service worker serves the previous version once. Reload twice. |
+| Old page after a deploy | The new copy did not download completely. Reload while online. |

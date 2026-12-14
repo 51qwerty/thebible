@@ -16,6 +16,42 @@ const hasTokens = (it) => !!it && (isOrig(it) || !!it.features?.tagged);
 const xrefSet = () => itemsOf('crossrefs')[0]?.id;
 const MODES = [['stack', 'Stacked lines'], ['cols', 'Side by side'], ['inter', 'Word by word']];
 
+// Words are not all tab stops: each chapter has one, and the arrow keys move it (a "roving" tabindex).
+const WORDS = '.w, .cell';
+function setStop(n, on) {
+  if (n.classList.contains('cell')) n.setAttribute('tabindex', on ? '0' : '-1'); // a button either way
+  else if (on) {
+    n.setAttribute('tabindex', '0');
+    n.setAttribute('role', 'button');
+    n.setAttribute('aria-description', 'Look up this word. Arrow keys move to other words.');
+  } else for (const a of ['tabindex', 'role', 'aria-description']) n.removeAttribute(a);
+}
+function rove(n) {
+  for (const o of n.closest('.chapter').querySelectorAll(WORDS)) if (o !== n && o.getAttribute('tabindex') === '0') setStop(o, false);
+  setStop(n, true);
+}
+
+// The verse menu that is open, if any (only one at a time, whichever pane it came from).
+let menu = null; // { m, btn, outside }
+function closeMenu(refocus) {
+  if (!menu) return;
+  const { m, btn, outside } = menu;
+  menu = null;
+  document.removeEventListener('click', outside);
+  const had = m.contains(document.activeElement);
+  m.remove();
+  btn.setAttribute('aria-expanded', 'false');
+  if (refocus || had) btn.focus({ preventScroll: true });
+}
+function menuKeys(e) {
+  const all = [...menu.m.querySelectorAll('button')];
+  const i = all.indexOf(document.activeElement);
+  const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
+  if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
+  else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+  else if (e.key === 'Tab') closeMenu(true); // Tab then carries on from the verse number
+}
+
 export default {
   mount(ctx) {
     const { pane, host, bar } = ctx;
@@ -179,6 +215,7 @@ export default {
       const gl = tokenRow ? await getGlosses(tokenRow.it.lang === 'he' ? 'H' : 'G') : {};
 
       const hl = store.highlights();
+      const notes = store.notes();
       const live = rows.filter((r) => r.v.length);
       const missing = rows.filter((r) => !r.v.length && r !== tokenRow);
       const out = [heading(p)];
@@ -192,8 +229,8 @@ export default {
         if (live.every((r) => r.v[n - 1] == null)) continue; // verse absent from every selected text
         const ref = `${p.b}.${p.c}.${n}`;
         const focus = focused.v && n >= focused.v && n <= (focused.ve || focused.v);
-        const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}`, dataset: { ref } });
-        row.append(el('button', { class: 'num', type: 'button', 'aria-label': `Verse ${n}, options`, 'aria-pressed': !!hl[ref], dataset: { n } }, n));
+        const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}${notes[ref] ? ' noted' : ''}`, dataset: { ref } });
+        row.append(el('button', { class: 'num', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': false, 'aria-label': `Verse ${n}${notes[ref] ? ', has a note' : ''}, options`, 'aria-pressed': !!hl[ref], title: notes[ref] ? 'Has a note' : null, dataset: { n } }, n));
         if (xr[ref]?.length) row.append(el('button', { class: 'xr', type: 'button', title: `${xr[ref].length} cross references`, 'aria-label': `Cross references for verse ${n}`, dataset: { n } }, '↗'));
         const lines = el('div', { class: `lines mode-${cfg.mode}`, style: `--cols:${live.length}` });
         for (const r of live) {
@@ -224,6 +261,9 @@ export default {
       if (live.length) out.push(credits(live.map((r) => r.it)));
       const section = el('section', { class: 'chapter', 'aria-label': `${bookOf(p.b)?.name || p.b} ${p.c}` }, ...out);
       views.set(section, { p, rows: live });
+      section.querySelectorAll('.cell').forEach((c) => setStop(c, false));
+      const stop = ((focused.v && section.querySelector(`[data-ref="${p.b}.${p.c}.${focused.v}"]`)) || section).querySelector(WORDS);
+      if (stop) setStop(stop, true);
       return section;
     }
 
@@ -243,7 +283,6 @@ export default {
     const render = (keep = false) => scroller.show(ctx.passage(), { keep });
 
     // ---- interaction -----------------------------------------------------------------------------------------
-    const closeMenu = () => document.querySelectorAll('.menu').forEach((m) => m.remove());
     const viewOf = (node) => views.get(node.closest('.chapter'));
     function verseMenu(btn) {
       closeMenu();
@@ -251,8 +290,8 @@ export default {
       const n = +btn.dataset.n;
       const ref = `${p.b}.${p.c}.${n}`;
       bus.emit('focusVerse', { b: p.b, c: p.c, v: n });
-      const m = el('div', { class: 'menu', role: 'menu' });
-      const add = (label, fn) => m.append(el('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(); fn(); } }, label));
+      const m = el('div', { class: 'menu', role: 'menu', 'aria-label': `Verse ${n}`, onkeydown: menuKeys });
+      const add = (label, fn) => m.append(el('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(true); fn(); } }, label));
       add(store.highlights()[ref] ? 'Remove highlight' : 'Highlight', () => {
         const on = store.toggleHighlight(ref);
         btn.closest('.verse').classList.toggle('hl', on);
@@ -260,17 +299,85 @@ export default {
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
-      add('Add a note', () => ctx.open('notes'));
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
+      add('Add a note', () => { ctx.open('notes'); bus.emit('noteAt', { b: p.b, c: p.c, v: n, layer: first?.id }); });
       if (first) add('Copy verse', () => copy(`“${plain(first.v[n - 1])}” — ${fmtRef({ ...p, v: n, ve: undefined })} (${first.it.short})`));
       add('Copy link', () => copy(ctx.link({ ...p, v: n, ve: undefined })));
+      // A screen reader takes the arrow keys for itself while reading, so the verse's words are offered here as well.
+      const line = btn.closest('.verse').querySelector(WORDS)?.closest('.line, .cells');
+      if (line) {
+        m.append(el('button', { type: 'button', role: 'menuitem', onclick: (e) => { e.stopPropagation(); listWords(m, line, btn); } }, 'Look up a word'));
+      }
       document.body.append(m);
+      const outside = (e) => { if (!m.contains(e.target)) closeMenu(); };
+      menu = { m, btn, outside };
+      btn.setAttribute('aria-expanded', 'true');
+      placeMenu(m, btn);
+      m.querySelector('button').focus();
+      setTimeout(() => { if (menu?.outside === outside) document.addEventListener('click', outside); });
+    }
+    function placeMenu(m, btn) {
       const r = btn.getBoundingClientRect();
       m.style.top = `${r.bottom + window.scrollY + 4}px`;
-      m.style.left = `${Math.min(r.left + window.scrollX, window.innerWidth - m.offsetWidth - 8)}px`;
-      setTimeout(() => document.addEventListener('click', closeMenu, { once: true }));
+      m.style.left = `${Math.max(8, Math.min(r.left + window.scrollX, window.innerWidth - m.offsetWidth - 8))}px`;
     }
+    function listWords(m, line, btn) {
+      m.classList.add('words');
+      m.setAttribute('aria-label', 'Look up a word');
+      m.replaceChildren(...[...line.querySelectorAll(WORDS)].map((w) => el('button', {
+        type: 'button', role: 'menuitem', lang: line.getAttribute('lang'),
+        onclick: () => { closeMenu(true); select(w, true, btn); },
+      }, w.querySelector('.orig') ? `${w.querySelector('.orig').textContent} ${w.querySelector('.gl').textContent}` : w.textContent)));
+      placeMenu(m, btn);
+      m.querySelector('button').focus();
+    }
+
+    // Look a word up. `keys` is set when the keyboard or a screen reader did it, so focus can follow to Word Study.
+    function select(w, keys, from = w) {
+      rove(w);
+      host.querySelectorAll('.sel').forEach((s) => s.classList.remove('sel'));
+      w.classList.add('sel');
+      const lid = w.dataset.l;
+      bus.emit('word', {
+        text: w.dataset.t || w.textContent, ref: w.closest('.verse').dataset.ref, layer: lid,
+        lang: item(lid)?.lang, strongs: w.dataset.s ? w.dataset.s.split(' ') : null,
+        gloss: w.querySelector('.gl:not(.lex)')?.textContent || null, // the meaning shown for this verse
+        keys, from,
+      });
+    }
+
+    // Where an arrow, Home or End key leads from a word: undefined for other keys, null at either end.
+    function neighbor(w, key) {
+      const line = w.closest('.line, .cells');
+      if (key === 'Home' || key === 'End') {
+        const all = line.querySelectorAll(WORDS);
+        return all[key === 'Home' ? 0 : all.length - 1];
+      }
+      if (key === 'ArrowUp' || key === 'ArrowDown') {
+        const verses = [...text.querySelectorAll('.verse')];
+        const dir = key === 'ArrowUp' ? -1 : 1;
+        for (let i = verses.indexOf(w.closest('.verse')) + dir; i >= 0 && i < verses.length; i += dir) {
+          const first = verses[i].querySelector(WORDS);
+          if (first) return first;
+        }
+        return null;
+      }
+      if (key !== 'ArrowLeft' && key !== 'ArrowRight') return undefined;
+      const all = [...text.querySelectorAll(WORDS)];
+      const forward = (key === 'ArrowRight') !== (line.getAttribute('dir') === 'rtl');
+      return all[all.indexOf(w) + (forward ? 1 : -1)] || null;
+    }
+    host.addEventListener('keydown', (e) => {
+      const w = e.target.closest(WORDS);
+      if (!w || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      // A cell is a real button; a word is a span and needs Enter and Space itself.
+      if ((e.key === 'Enter' || e.key === ' ') && !w.classList.contains('cell')) { e.preventDefault(); select(w, true); return; }
+      const next = neighbor(w, e.key);
+      if (next === undefined) return;
+      e.preventDefault();
+      if (next) { rove(next); next.focus(); }
+    });
 
     host.addEventListener('click', (e) => {
       const num = e.target.closest('.num');
@@ -281,16 +388,8 @@ export default {
         bus.emit('focusVerse', { b: p.b, c: p.c, v: +x.dataset.n });
         return ctx.open(xrefSet());
       }
-      const w = e.target.closest('.w, .cell');
-      if (!w) return;
-      host.querySelectorAll('.sel').forEach((s) => s.classList.remove('sel'));
-      w.classList.add('sel');
-      const lid = w.dataset.l;
-      bus.emit('word', {
-        text: w.dataset.t || w.textContent, ref: w.closest('.verse').dataset.ref, layer: lid,
-        lang: item(lid)?.lang, strongs: w.dataset.s ? w.dataset.s.split(' ') : null,
-        gloss: w.querySelector('.gl:not(.lex)')?.textContent || null, // the meaning shown for this verse
-      });
+      const w = e.target.closest(WORDS);
+      if (w) select(w, e.detail === 0); // a click with no pointer comes from the keyboard or a screen reader
     });
 
     // Drag a library item onto this pane to add it as another layer.

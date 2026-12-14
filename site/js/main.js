@@ -56,7 +56,8 @@ function setPassage(r, from) {
   const study = from && from.linked && STUDY.includes(itemOf(from.item)?.type);
   if (study && back?.uid !== from.uid) back = { uid: from.uid, passage: { ...S.passage } };
   if (!from) dropBack(); // the reader has moved on by other means
-  const next = { b: r.b, c: r.c, v: r.v ?? null, ve: r.ve };
+  // a range that ends in a later chapter (r.ec) marks only its first verse: its end is not a verse of this chapter
+  const next = { b: r.b, c: r.c, v: r.v ?? null, ve: r.ec ? undefined : r.ve };
   if (from && !from.linked) {
     from.local = next;
     live.get(from.uid)?.inst.refresh?.();

@@ -1,9 +1,9 @@
-import { el, iconButton, MIME, norm, copy } from '../core/dom.js';
+import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
-import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
+import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
@@ -15,6 +15,10 @@ const isOrig = (it) => it?.type === 'original';
 const hasTokens = (it) => !!it && (isOrig(it) || !!it.features?.tagged);
 const xrefSet = () => itemsOf('crossrefs')[0]?.id;
 const MODES = [['stack', 'Stacked lines'], ['cols', 'Side by side'], ['inter', 'Word by word']];
+const PAGE = 100; // search results added at a time
+const TESTAMENT = { OT: 'the Old Testament', NT: 'the New Testament', AP: 'the Apocrypha' };
+const count = (n) => n.toLocaleString('en');
+const SCRIPTS = [[/\p{sc=Greek}/u, 'Greek', 'grc'], [/\p{sc=Hebrew}/u, 'Hebrew', 'he']];
 
 // Words are not all tab stops: each chapter has one, and the arrow keys move it (a "roving" tabindex).
 const WORDS = '.w, .cell';
@@ -108,9 +112,10 @@ export default {
       );
       if (!searchBar.children.length) {
         searchBar.append(
-          el('input', { type: 'search', placeholder: 'Words, "a phrase", or H430 / G26', 'aria-label': 'Search this text' }),
+          el('input', { type: 'search', placeholder: 'Words, "a phrase", or H430 / G26', 'aria-label': 'Search the texts in this pane' }),
           el('select', { 'aria-label': 'Search scope' },
-            el('option', { value: 'book' }, 'This book'), el('option', { value: 'test' }, 'This testament'), el('option', { value: 'all' }, 'Whole Bible')),
+            el('option', { value: 'book' }, 'This book'), el('option', { value: 'test' }, 'This testament'), el('option', { value: 'all', selected: true }, 'Whole Bible')),
+          el('label', { class: 'tog' }, el('input', { type: 'checkbox', checked: cfg.whole, onchange: (e) => { cfg.whole = e.target.checked; ctx.save(); } }), 'Whole words'),
           el('button', { class: 'btn', type: 'submit' }, 'Find'),
         );
         searchBar.addEventListener('submit', (e) => { e.preventDefault(); runSearch(searchBar.querySelector('input').value, searchBar.querySelector('select').value); });
@@ -302,8 +307,24 @@ export default {
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
       add('Add a note', () => { ctx.open('notes'); bus.emit('noteAt', { b: p.b, c: p.c, v: n, layer: first?.id }); });
-      if (first) add('Copy verse', () => copy(`“${plain(first.v[n - 1])}” — ${fmtRef({ ...p, v: n, ve: undefined })} (${first.it.short})`));
+      // A range chosen in the reference box or a link ("John 3:16-18") can be copied whole from any of its verses.
+      const cur = ctx.passage();
+      const range = cur.b === p.b && cur.c === p.c && cur.ve > cur.v && n >= cur.v && n <= cur.ve ? [cur.v, cur.ve] : null;
+      const texts = cfg.layers.map((id) => rows.find((r) => r.id === id)).filter(Boolean);
+      const quoted = (list, from, to) => list.map((r) => {
+        const q = quote(r.v, from, to);
+        return q && `“${q.text}” — ${fmtRef({ b: p.b, c: p.c, v: q.from, ve: q.to > q.from ? q.to : undefined })} (${r.it.short})`;
+      }).filter(Boolean).join('\n\n');
+      const copies = (what, from, to) => {
+        if (!first) return;
+        add(`Copy ${what}`, () => copy(quoted([first], from, to)));
+        const all = texts.filter((r) => quote(r.v, from, to));
+        if (all.length > 1) add(`Copy ${what} in all ${all.length} texts`, () => copy(quoted(all, from, to)));
+      };
+      copies('verse', n, n);
+      if (range) copies(`verses ${range[0]}–${range[1]}`, ...range);
       add('Copy link', () => copy(ctx.link({ ...p, v: n, ve: undefined })));
+      if (range) add(`Copy link to verses ${range[0]}–${range[1]}`, () => copy(ctx.link({ ...p, v: range[0], ve: range[1] })));
       // A screen reader takes the arrow keys for itself while reading, so the verse's words are offered here as well.
       const line = btn.closest('.verse').querySelector(WORDS)?.closest('.line, .cells');
       if (line) {
@@ -402,51 +423,191 @@ export default {
     });
 
     // ---- search ----------------------------------------------------------------------------------------------
-    async function runSearch(query, scope) {
+    // The texts on screen for a book: the pane's own, plus the Hebrew or Greek that word-by-word view adds by itself.
+    function textsFor(b) {
+      const its = cfg.layers.map((id) => item(id)).filter((i) => i && hasBook(i.id, b));
+      const o = cfg.mode === 'inter' && !its.some(isOrig) && originalFor(b);
+      return o ? [...its, o] : its;
+    }
+
+    // Start again with a wider search, from a button in the results.
+    function widen(query, scope, whole) {
+      searchBar.querySelector('select').value = scope;
+      searchBar.querySelector('.tog input').checked = whole;
+      cfg.whole = whole;
+      ctx.save();
+      runSearch(query, scope, true);
+    }
+
+    async function runSearch(query, scope, refocus = false) {
       query = query.trim();
       if (!query) return;
       const my = ++searchSeq;
-      const it = item(cfg.layers[0]);
       const p = ctx.passage();
       const sid = parseStrongs(query);
-      const phrase = /^"(.+)"$/.exec(query);
-      const terms = (phrase ? [phrase[1]] : query.split(/\s+/)).map(norm);
-      const test = sid && hasTokens(it)
-        ? (v) => isTokens(v) && v.some((t) => (t[2] || '').split(' ').includes(sid.id))
-        : (v) => { const s = norm(plain(v)); return terms.every((t) => s.includes(t)); };
+      const whole = !sid && !!cfg.whole;
+      const match = matcher(query, whole);
       const testament = bookOf(p.b)?.t;
-      const scoped = books().filter((b) => it.books.includes(b.id) && (scope === 'all' || (scope === 'book' ? b.id === p.b : b.t === testament)));
-      const status = el('p', { class: 'muted' }, 'Searching…');
+      const inScope = books().filter((b) => scope === 'all' || (scope === 'book' ? b.id === p.b : b.t === testament));
+      const where = scope === 'all' ? 'the whole Bible' : scope === 'book' ? bookOf(p.b)?.name || p.b : TESTAMENT[testament] || 'this testament';
+      const what = sid ? sid.id : `“${query.replace(/^["“](.+)["”]$/, '$1')}”`;
+      // A Strong's number can be found only in word-tagged texts, and in an original only of its own language.
+      const lang = sid && (sid.L === 'H' ? 'he' : 'grc');
+      const canFind = (i) => !sid || (hasTokens(i) && (!isOrig(i) || i.lang === lang));
+      const scoped = inScope.filter((b) => textsFor(b.id).some(canFind));
+      const onScreen = [...new Set(inScope.flatMap((b) => textsFor(b.id)))];
+      const searched = [...new Set(scoped.flatMap((b) => textsFor(b.id).filter(canFind)))];
+      const names = (its) => its.map((i) => i.short).join(', ');
+
+      const progress = el('p', { class: 'muted' }, 'Searching…');
+      const summary = el('p', { class: 'summary', role: 'status', tabindex: -1 });
+      const notesBox = el('div', {});
+      const byBook = el('div', {});
       const list = el('ul', { class: 'hits' });
+      const more = el('div', { class: 'row' });
       results.hidden = false;
-      results.replaceChildren(el('div', { class: 'rhead' }, status, el('button', { class: 'btn', type: 'button', onclick: () => { searchSeq++; results.hidden = true; } }, 'Close results')), list);
-      let found = 0;
-      for (let i = 0; i < scoped.length && found < 300; i++) {
-        const b = await getBook(it.id, scoped[i].id);
-        if (my !== searchSeq) return;
-        status.textContent = `Searching ${it.short}… ${i + 1} of ${scoped.length} books, ${found} found`;
-        (b?.c || []).forEach((ch, ci) => ch.forEach((v, vi) => {
-          if (v == null || found >= 300 || !test(v)) return;
-          found++;
-          const r = { b: scoped[i].id, c: ci + 1, v: vi + 1 };
-          const snippet = el('span', { class: 'rt' });
-          plain(v).split(WORD).forEach((s, j) => (j % 2 && terms.some((t) => norm(s).includes(t)) ? snippet.append(el('mark', {}, s)) : snippet.append(s)));
-          list.append(el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(r) }, fmtRef(r)), ' ', snippet));
-        }));
+      results.replaceChildren(
+        el('div', { class: 'rhead' }, el('div', {}, progress, summary), el('button', { class: 'btn', type: 'button', onclick: () => { searchSeq++; results.hidden = true; } }, 'Close results')),
+        notesBox, byBook, list, more);
+      if (refocus) summary.focus();
+      if (!sid && !match.terms.length) { progress.hidden = true; summary.textContent = 'Type a word, a "phrase" or a Strong\'s number.'; return; }
+
+      const hits = []; // { r, found: [{ it, v }] }, in Bible order
+      const failed = new Set();
+      const loose = new Set(); // texts in which whole words could not be told apart
+      let only = null; // the one book chosen from the counts
+      let shown = 0;
+      const chosen = () => (only ? hits.filter((h) => h.r.b === only) : hits);
+
+      function snippet({ it, v }) {
+        const s = plain(v);
+        const marks = sid ? (isTokens(v) ? tokenRanges(v, (t) => (t[2] || '').split(' ').includes(sid.id)) : []) : match.ranges(s);
+        const out = el('span', { class: 'rt', lang: htmlLang(it), dir: isRtl(it.lang) ? 'rtl' : 'ltr' });
+        let end = 0;
+        for (const [a, z] of marks) { out.append(s.slice(end, a), el('mark', {}, s.slice(a, z))); end = z; }
+        out.append(s.slice(end));
+        return out;
       }
-      const note = sid && !hasTokens(it) ? ' This text is not word-tagged, so use the Word Study pane to find every use of a Strong\'s number.' : '';
-      status.textContent = found ? `${found}${found >= 300 ? '+' : ''} verses found in ${it.short}.` : `No matches in ${it.short}.${note}`;
-      if (sid && !hasTokens(it) && !found) {
+      const line = ({ r, found }) => el('li', {},
+        el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ ...r }) }, fmtRef(r)), ' ',
+        ...found.map((f) => (searched.length > 1 ? el('span', { class: 'hit' }, el('span', { class: 'tag' }, f.it.short), snippet(f)) : snippet(f))));
+      function page(n) {
+        const all = chosen();
+        const added = all.slice(shown, shown + n).map(line);
+        shown += added.length;
+        list.append(...added);
+        return added;
+      }
+      function paintMore() {
+        const left = chosen().length - shown;
+        const next = (n) => () => { const added = page(n); paintMore(); added[0]?.querySelector('button')?.focus(); };
+        more.replaceChildren(...(left > 0 ? [
+          el('button', { class: 'btn', type: 'button', onclick: next(PAGE) }, `Show ${count(Math.min(PAGE, left))} more`),
+          left > PAGE ? el('button', { class: 'btn', type: 'button', onclick: next(left) }, `Show all ${count(chosen().length)}`) : null,
+        ].filter(Boolean) : []));
+      }
+      function paintBooks() {
+        const per = new Map();
+        for (const h of hits) per.set(h.r.b, (per.get(h.r.b) || 0) + 1);
+        if (per.size < 2) return;
+        const buttons = [];
+        const pick = (id, label) => {
+          const btn = el('button', { class: 'btn', type: 'button', 'aria-pressed': id === only, onclick: () => {
+            only = id;
+            buttons.forEach(([k, x]) => x.setAttribute('aria-pressed', String(k === only)));
+            shown = 0;
+            list.replaceChildren();
+            page(PAGE);
+            paintMore();
+          } }, label);
+          buttons.push([id, btn]);
+          return btn;
+        };
+        byBook.replaceChildren(el('details', { class: 'bybook' }, el('summary', {}, `Verses by book (${per.size} books)`),
+          el('div', { class: 'bookcounts' }, pick(null, 'All books'), ...[...per].map(([id, n]) => pick(id, `${bookOf(id)?.name || id} ${count(n)}`)))));
+      }
+
+      function finish(source) {
+        progress.hidden = true;
+        const n = hits.length;
+        const how = whole ? ' (whole words)' : '';
+        const verb = sid ? (n === 1 ? 'uses' : 'use') : (n === 1 ? 'matches' : 'match');
+        const from = source || (searched.length ? ` Searched: ${names(searched)}.` : '');
+        summary.textContent = n ? `${count(n)} ${n === 1 ? 'verse' : 'verses'} in ${where} ${verb} ${what}${how}.${from}` : `No verses in ${where} ${verb} ${what}${how}.${from}`;
+        const notes = [];
+        if (!source && !searched.length) {
+          notes.push(sid && onScreen.length
+            ? `${names(onScreen)} cannot be searched for a Strong's number. Use the Word Study pane to find every use.`
+            : `The texts in this pane do not include ${where}.`);
+        }
+        const skipped = sid && !source && searched.length ? onScreen.filter((i) => !searched.includes(i)) : [];
+        if (skipped.length) notes.push(`Not searched for ${sid.id}: ${names(skipped)}.`);
+        if (failed.size) notes.push(`${failed.size === 1 ? '1 book' : `${failed.size} books`} could not be loaded, so results may be incomplete. Check your connection and search again.`);
+        if (whole && loose.size) notes.push(`Words are not separated in ${[...loose].join(', ')}, so parts of words match there.`);
+        if (!n && !sid) {
+          for (const [re, name, code] of SCRIPTS) {
+            if (re.test(query) && !searched.some((i) => i.lang === code)) notes.push(`None of the texts searched is in ${name}. Add a ${name} text to this pane to search it.`);
+          }
+          if (whole && /\p{sc=Hebrew}/u.test(query)) notes.push('In Hebrew, “and”, “the” and other prefixes are written as part of the word.');
+        }
+        const offers = [
+          scope !== 'all' ? el('button', { class: 'btn', type: 'button', onclick: () => widen(query, 'all', !!cfg.whole) }, 'Search the whole Bible') : null,
+          whole ? el('button', { class: 'btn', type: 'button', onclick: () => widen(query, scope, false) }, 'Match parts of words too') : null,
+        ].filter(Boolean);
+        notesBox.replaceChildren(...notes.map((t) => el('p', { class: 'muted' }, t)), offers.length ? el('div', { class: 'row' }, ...offers) : '');
+        paintBooks();
+        page(Math.max(0, PAGE - shown));
+        paintMore();
+      }
+
+      // With no tagged text on screen, the original's own index still says where a Strong's number is used.
+      if (sid && !searched.length) {
         const refs = await getConcordance(sid.id);
-        if (refs && my === searchSeq) {
-          status.textContent = `${refs.length} verses use ${sid.id} (from the original-language text).`;
-          refs.slice(0, 300).forEach((s) => {
+        if (my !== searchSeq) return;
+        if (refs) {
+          const wanted = new Set(inScope.map((b) => b.id));
+          for (const s of refs) {
             const [b, c, v] = s.split('.');
-            const r = { b, c: +c, v: +v };
-            list.append(el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(r) }, fmtRef(r))));
-          });
+            if (wanted.has(b)) hits.push({ r: { b, c: +c, v: +v }, found: [] });
+          }
+          return finish(` From the ${sid.L === 'H' ? 'Hebrew' : 'Greek'} text, as no text in this pane is word-tagged.`);
         }
       }
+
+      const SIDE_BY_SIDE = 6; // books fetched at once
+      for (let i = 0; i < scoped.length; i += SIDE_BY_SIDE) {
+        const batch = await Promise.all(scoped.slice(i, i + SIDE_BY_SIDE).map(async (b) => ({
+          b: b.id,
+          texts: await Promise.all(textsFor(b.id).filter(canFind).map(async (it) => ({ it, book: await getBook(it.id, b.id) }))),
+        })));
+        if (my !== searchSeq) return;
+        for (const { b, texts } of batch) {
+          if (texts.some((t) => !t.book)) failed.add(b);
+          const have = texts.filter((t) => t.book);
+          const chapters = Math.max(0, ...have.map((t) => t.book.c.length));
+          for (let c = 0; c < chapters; c++) {
+            const verses = Math.max(0, ...have.map((t) => t.book.c[c]?.length || 0));
+            for (let v = 0; v < verses; v++) {
+              const found = [];
+              for (const { it, book } of have) {
+                const verse = book.c[c]?.[v];
+                if (verse == null) continue;
+                if (sid) {
+                  if (isTokens(verse) && verse.some((t) => (t[2] || '').split(' ').includes(sid.id))) found.push({ it, v: verse });
+                } else {
+                  const s = plain(verse);
+                  if (whole && match.unspaced(s)) loose.add(it.short);
+                  if (match.test(s)) found.push({ it, v: verse });
+                }
+              }
+              if (found.length) hits.push({ r: { b, c: c + 1, v: v + 1 }, found });
+            }
+          }
+        }
+        progress.textContent = `Searching ${where}… ${Math.min(i + SIDE_BY_SIDE, scoped.length)} of ${scoped.length} books, ${count(hits.length)} found`;
+        if (shown < PAGE) page(PAGE - shown);
+      }
+      finish();
     }
 
     buildBar();

@@ -202,3 +202,10 @@ details.credits summary { cursor: pointer; font-weight: 600; } details.credits p
 .cmp-opt { display: inline-flex; align-items: center; gap: .3rem; font-size: calc(.9rem * var(--size)); }
 .cmp-signs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .8rem; margin: .5rem 0; font-size: calc(.9rem * var(--size)); }
 .cmp-signs dt { font-family: var(--greek); } .cmp-signs dd { margin: 0; }
+/* search results */
+.summary { margin: 0; font-size: calc(.9rem * var(--size)); } .rhead p { margin: 0; }
+.results .row { margin: .4rem 0; }
+.hit { display: block; }
+.bybook summary { cursor: pointer; font-size: calc(.9rem * var(--size)); }
+.bookcounts { display: flex; flex-wrap: wrap; gap: .3rem; margin: .4rem 0; }
+.bookcounts .btn[aria-pressed=true] { background: var(--accent); color: var(--surface); }

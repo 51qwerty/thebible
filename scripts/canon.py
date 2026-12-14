@@ -12,6 +12,13 @@ NAMES = dict(p.split(":") for p in (
     "2Thess:2 Thessalonians,1Tim:1 Timothy,2Tim:2 Timothy,Titus:Titus,Phlm:Philemon,Heb:Hebrews,Jas:James,"
     "1Pet:1 Peter,2Pet:2 Peter,1John:1 John,2John:2 John,3John:3 John,Jude:Jude,Rev:Revelation"
 ).split(","))
+APOCRYPHA = {
+    "Tob": "Tobit", "Jdt": "Judith", "Wis": "Wisdom of Solomon", "Sir": "Sirach", "Bar": "Baruch",
+    "1Macc": "1 Maccabees", "2Macc": "2 Maccabees", "3Macc": "3 Maccabees", "4Macc": "4 Maccabees",
+    "1Esd": "1 Esdras", "2Esd": "2 Esdras", "AddEsth": "Additions to Esther", "EpJer": "Letter of Jeremiah",
+    "PrAzar": "Prayer of Azariah", "Sus": "Susanna", "Bel": "Bel and the Dragon", "PrMan": "Prayer of Manasseh",
+    "Ps151": "Psalm 151",
+}
 ORDER = list(NAMES)
 OT = ORDER[:39]
 

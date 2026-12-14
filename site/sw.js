@@ -1,6 +1,6 @@
 // Offline support. Data files carry ?v=<hash>, so they never change under the same URL: cache first.
 // Pages, scripts and the manifest are network first, falling back to the cache when offline.
-const CACHE = 'thebible-2';
+const CACHE = 'thebible-3';
 const immutable = (u) => u.pathname.includes('/data/') && u.search.startsWith('?v=');
 
 async function cacheFirst(req) {
@@ -14,7 +14,7 @@ async function cacheFirst(req) {
 async function networkFirst(req) {
   const cache = await caches.open(CACHE);
   try {
-    const res = await fetch(req);
+    const res = await fetch(req, { cache: 'no-cache' }); // always revalidate, so an updated site is never served stale
     if (res.ok) cache.put(req, res.clone());
     return res;
   } catch (err) {

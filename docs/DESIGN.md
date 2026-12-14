@@ -63,6 +63,7 @@ site/                                          ← plain HTML, CSS and ES module
 ```
 
 - **Library** groups: Bible Versions, Word Study, Original Languages, Translations, Geography, Original Manuscripts (the sketch's order), then Cross References, Commentary and My Study.
+- **Panes** are free-form: drag a pane by its header, resize it from its corner, fit it to the full width, collapse it, or use Settings > Arrange panes to tidy them. Sizes and positions are remembered. On narrow screens panes stack.
 - **Viewers** are modules registered by content type. Each viewer has a toolbar with its own search and navigation and responds to a shared passage. A pane can be unlinked from the shared passage to browse separately.
 - **Loading:** `manifest.json` lists the library. A chapter is one file per book. A Strong's entry is one of ~100-entry shards. Webster's is sharded by first two letters (three for very common prefixes). The concordance is sharded by number. Files carry a content hash in the query string, so browsers and the service worker cache them for good.
 - **Client-side merge:** versions are joined by verse number; commentary entries are matched by verse-range overlap; the collation diff and the verse-constrained word matching are computed in the browser. The server never sees a query.
@@ -72,8 +73,8 @@ site/                                          ← plain HTML, CSS and ES module
 
 True word-for-word alignment between English and Hebrew or Greek needs a text that carries it. The old project's position-based alignment was found to be unreliable, so this design does not guess.
 
-1. **Word by word** uses the tagged Hebrew or Greek text directly: original word, gloss, Strong's number. Switching to "Word by word" picks the right original (Hebrew for the Old Testament, Greek for the New) automatically.
-2. **Clicking an English word** in an untagged version is matched to the original words *of that verse* whose KJV usage includes the English word. This is usually decisive (God in Genesis 1:1 resolves to H430) but is labeled as inferred.
+1. **Word by word** uses the tagged Hebrew or Greek text directly: original word, gloss, Strong's number. Switching to "Word by word" picks the right original (Hebrew for the Old Testament, Greek for the New) automatically. The gloss under each word is the English word *of the version you are reading* that renders it, found by comparing the KJV renderings in the lexicon with that verse's words ("God" under H430, "created" under H1254). When no English word of the verse matches, the dictionary meaning is shown in italics, and words with no English counterpart (such as the Hebrew object marker) are labeled as such.
+2. **Clicking an English word** in an untagged version is matched to the original words *of that verse* whose KJV renderings include the English word. Renderings that appear only in parentheses in Strong's ("God (gods)") rank below main renderings, and long parenthetical notes are ignored so that words such as "the" do not attach to unrelated entries. This is usually decisive (God in Genesis 1:1 resolves to H430) but is labeled as inferred.
 3. **If an English text is word-tagged** (import a Strong's-tagged KJV; see ADMIN.md), clicks become exact and the labels say so.
 
 ## What is not finished

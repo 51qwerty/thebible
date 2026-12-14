@@ -1,7 +1,7 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getStrongs, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, getConcordance } from '../core/data.js';
-import { parseOsis, fmtRef } from '../core/refs.js';
+import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, getConcordance } from '../core/data.js';
+import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 
 const sourceNote = {
@@ -73,11 +73,26 @@ function study(ctx) {
     if (w.strongs?.length) {
       ids = w.strongs;
     } else {
-      const cands = await reverse(w.text);
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
-      const inVerse = verse ? new Set(verse.flatMap((t) => (t[2] || '').split(' ').filter(Boolean))) : null;
-      const matched = inVerse ? cands.filter((c) => inVerse.has(c)) : [];
-      if (matched.length) { ids = matched.slice(0, 4); mode = 'matched'; } else { ids = cands.slice(0, 6); mode = 'possible'; }
+      let matched = [];
+      if (verse) {
+        // Original words of this verse whose KJV renderings include the clicked English word.
+        const here = [...new Set(verse.flatMap((t) => (t[2] || '').split(' ').filter(Boolean)))];
+        const gl = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
+        const st = stem(w.text);
+        const hit = (id, k) => (gl[id]?.[k] || []).some((h) => stem(h) === st);
+        const strong = here.filter((id) => hit(id, 2));
+        matched = strong.length ? strong : here.filter((id) => hit(id, 3));
+      }
+      if (matched.length) {
+        ids = matched.slice(0, 4);
+        mode = 'matched';
+      } else {
+        const testament = w.ref ? bookOf(parseOsis(w.ref).b)?.t : null; // Old Testament verses only suggest Hebrew, New Testament only Greek
+        const L = testament === 'OT' ? 'H' : testament === 'NT' ? 'G' : null;
+        ids = (await reverse(w.text)).filter((id) => !L || id[0] === L).slice(0, 6);
+        mode = 'possible';
+      }
     }
     const cards = await Promise.all(ids.map((id) => entryCard(ctx, id, () => layer)));
     const english = w.typed ? !w.strongs : w.lang === 'en';

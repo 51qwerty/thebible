@@ -52,4 +52,6 @@ echo
 echo "== Building site/data (replaces any build from the first scaffold)"
 python3 scripts/build.py
 echo
-echo "Next:  python3 scripts/serve.py   then open http://localhost:8000"
+echo "Next (optional): add the third-party Bible texts (about 470 MB download the first time):"
+echo "    python3 scripts/sources.py sync && python3 scripts/build.py"
+echo "Then:  python3 scripts/serve.py   and open http://localhost:8000"

@@ -1,0 +1,74 @@
+import { el } from '../core/dom.js';
+import * as bus from '../core/bus.js';
+import { manifest } from '../core/data.js';
+import { langName } from '../core/lang.js';
+
+// Every text in the library with where it came from and under what license it may be reused.
+const CLASSES = [
+  ['pd', 'Public domain or free to copy', (i) => /public domain|free to copy|cc0/i.test(i.license || '') && !/BY/.test(i.license || '')],
+  ['by', 'Creative Commons: attribution required', (i) => /CC BY/i.test(i.license || '') && !i.share_alike && !/BY-SA/i.test(i.license || '')],
+  ['sa', 'Creative Commons: share-alike (changes must stay under the same license)', (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
+  ['other', 'License not recorded', () => true],
+];
+const TEXTS = ['bible', 'translation', 'original'];
+
+const link = (href, text) => (href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text) : text);
+
+function entry(i) {
+  const notes = [];
+  if (i.machine_translation) notes.push('Machine translation (large language model), not a committee translation.');
+  if (i.tagging === 'source') notes.push('Strong’s numbers come from the source file. Word-level alignment varies, so treat single-word lookups as a pointer, not a proof.');
+  if (i.tagging === 'bridge') notes.push('Strong’s numbers are linked by lemma from the Nestle 1904 data, not supplied by the source.');
+  if (i.partial) notes.push('Partial edition.');
+  if (i.note) notes.push(i.note);
+  return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}`.toLowerCase() } },
+    el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${i.short} · ${langName(i.lang)}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
+    i.coverage ? el('p', { class: 'muted' }, i.coverage) : null,
+    el('p', {}, el('strong', {}, 'License: '), link(i.license_url, i.license || 'not recorded'), i.license_url_2 ? [' and ', link(i.license_url_2, 'CC BY-SA 3.0')] : null),
+    i.source_url
+      ? el('p', {}, el('strong', {}, 'Source: '), link(i.source_url, i.source || i.path), i.commit ? [' at commit ', el('code', {}, i.commit.slice(0, 10))] : null,
+        i.repo_url ? [' (', link(i.repo_url, 'repository'), ')'] : null)
+      : (i.source ? el('p', {}, el('strong', {}, 'Source: '), i.source) : null),
+    i.attribution ? el('p', { class: 'attr' }, i.attribution) : null,
+    ...notes.map((n) => el('p', { class: 'muted' }, n)));
+}
+
+export default {
+  mount(ctx) {
+    const { host, bar } = ctx;
+    const all = manifest().items.filter((i) => TEXTS.includes(i.type));
+    const input = el('input', { type: 'search', placeholder: 'Filter by name, language or license', 'aria-label': 'Filter sources', oninput: () => filter(input.value) });
+    bar.append(el('div', { class: 'searchbar' }, input));
+    const body = el('div', { class: 'srcs' });
+    const left = new Set();
+    const sections = [];
+    for (const [key, title, test] of CLASSES) {
+      const its = all.filter((i) => !left.has(i.id) && test(i));
+      its.forEach((i) => left.add(i.id));
+      if (!its.length) continue;
+      sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${title} (${its.length})`), ...its.map(entry)));
+    }
+    body.append(
+      el('p', { class: 'muted' }, 'These texts are served from this site. Each is fetched from the repository named below at the exact commit shown, and converted without changing its wording. The full list with credit lines is in NOTICE.md in the repository.'),
+      ...sections);
+    host.append(body);
+
+    function filter(q) {
+      q = q.trim().toLowerCase();
+      body.querySelectorAll('.src').forEach((a) => { a.hidden = !!q && !a.dataset.find.includes(q); });
+      body.querySelectorAll('.srcgroup').forEach((s) => { s.hidden = ![...s.querySelectorAll('.src')].some((a) => !a.hidden); });
+    }
+    function focus(id) {
+      const a = id && body.querySelector(`#src-${CSS.escape(id)}`);
+      if (!a) return;
+      input.value = '';
+      filter('');
+      body.querySelectorAll('.src.on').forEach((x) => x.classList.remove('on'));
+      a.classList.add('on');
+      a.scrollIntoView({ block: 'start' });
+    }
+    const un = bus.on('source:focus', focus);
+    focus(bus.last('source:focus'));
+    return { refresh() {}, destroy: un };
+  },
+};

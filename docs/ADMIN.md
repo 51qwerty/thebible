@@ -10,6 +10,8 @@ content/<type>/<id>/
 
 Types: `bible`, `translation`, `original`, `lexicon`, `crossrefs`, `commentary`, `map`, `manuscript`.
 
+Bible texts that come from the public repositories listed in [SOURCES.md](SOURCES.md) are not added by hand: they are described in `config/sources.json` and created by `python3 scripts/sources.py sync` (their `meta.json` says `"managed": "sources"`). To turn one off, set `"enabled": false` in the registry; to add another from the same repositories, see SOURCES.md. Everything below is for content you bring yourself.
+
 ## Two ways to add content
 
 **1. Command line** (handles conversion for you):
@@ -78,7 +80,14 @@ The TSV needs the header `BCV, text, func_morph, form_morph, strongs, lemma, nor
 ```bash
 python3 scripts/admin.py add bible --id kjv --file kjv-with-strongs.xml
 ```
-The converter supports OSIS with container-style `<verse osisID="...">` elements. If your file uses milestone verses it says so; send the error and the converter can be extended. Existing metadata and `redletter.json` are kept.
+The converter reads **OSIS** (container or milestone verses), **USFX** and **Zefania** XML, and works out which one a `.xml` file is (force it with `--format osis-xml|usfx|zefania`). Strong's numbers are taken from `<w lemma="strong:H430">` (OSIS) or `<w s="H430">` (USFX). Red letters (`<q who="Jesus">` or `<wj>`) are written to `redletter.json` when the folder does not already have one. Existing metadata and `redletter.json` are kept.
+
+### E2. A whole Bible from a USFX, Zefania or OSIS file
+```bash
+python3 scripts/admin.py add bible --id bsb-local --name "Berean Standard Bible" --short BSB --lang en \
+    --license "Public domain" --file ~/Downloads/eng-bsb.usfx.xml
+```
+Add `--lang` as an ISO code (`es`, `ja`, `zh-Hant`); the site uses it for the language group, fonts and text direction. For a text that other people publish and keep up to date, prefer the registry (SOURCES.md): it pins the version and keeps the credit.
 
 ### F. Commentary
 A JSON file: book id, then chapter, then entries.
@@ -109,9 +118,9 @@ Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek 
 
 ## Before you publish
 
-- **Licenses.** Everything under `site/data/` is public and downloadable. Only add texts whose license allows republishing, and fill in `license` and `source`. The old project holds some texts (RSV, ISV, LEB, NSB and others) that may not be redistributable.
+- **Licenses.** Everything under `site/data/` is public and downloadable. Only add texts whose license allows republishing, and fill in `license` and `source`. The old project holds some texts (RSV, ISV, LEB, NSB and others) that may not be redistributable. For share-alike (CC BY-SA) texts the license has to travel with the data; SOURCES.md explains what that means here. `license_url` and `attribution` in `meta.json` appear under the verses and in the Sources and Licenses pane.
 - **Greek tagging.** The Nestle 1904 text is old, but the morphological tagging in a given file may carry its own license. Confirm it.
-- **Size.** GitHub warns at 50 MB and blocks at 100 MB per file. The build fails if any generated file passes 2.5 MB.
+- **Size.** GitHub warns at 50 MB and blocks at 100 MB per file. The build fails if any generated file passes 2.5 MB. The whole site must stay under about 475 MB, because production and stage are published together (DEPLOY.md).
 
 ## Troubleshooting
 
@@ -121,4 +130,5 @@ Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek 
 | `warning: ... item skipped` | The data file is missing; the item is left out. |
 | `No Bible text found` | No `bible` or `translation` item built; the site has no books to list. |
 | Item missing in the Library | Push, wait for the Actions run, and refresh (the service worker serves fresh pages when online). |
-| `No <verse osisID=...> containers found` | The OSIS file uses milestone-style verses. |
+| `No verses found` or very few | The file is not USFX, Zefania or OSIS, or uses a book code the converter does not know. Try `--format`. |
+| `sources.py`: `Could not fetch commit` | The pinned commit no longer exists upstream (or in the fork). Run `sources.py pin`. |

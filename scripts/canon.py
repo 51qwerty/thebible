@@ -17,7 +17,7 @@ APOCRYPHA = {
     "1Macc": "1 Maccabees", "2Macc": "2 Maccabees", "3Macc": "3 Maccabees", "4Macc": "4 Maccabees",
     "1Esd": "1 Esdras", "2Esd": "2 Esdras", "AddEsth": "Additions to Esther", "EpJer": "Letter of Jeremiah",
     "PrAzar": "Prayer of Azariah", "Sus": "Susanna", "Bel": "Bel and the Dragon", "PrMan": "Prayer of Manasseh",
-    "Ps151": "Psalm 151",
+    "Ps151": "Psalm 151", "EsthGr": "Esther (Greek)", "DanGr": "Daniel (Greek additions)",
 }
 ORDER = list(NAMES)
 OT = ORDER[:39]
@@ -43,3 +43,23 @@ def osis_id(name):
         return _BY_KEY[k]
     hits = [i for key, i in _BY_KEY.items() if key.startswith(k)] if len(k) >= 3 else []
     return hits[0] if hits and len(set(hits)) == 1 else None
+
+
+# USFM / USFX three-letter book ids -> OSIS ids (deuterocanon included)
+USFM_TO_OSIS = {
+    "GEN": "Gen", "EXO": "Exod", "LEV": "Lev", "NUM": "Num", "DEU": "Deut", "JOS": "Josh", "JDG": "Judg", "RUT": "Ruth",
+    "1SA": "1Sam", "2SA": "2Sam", "1KI": "1Kgs", "2KI": "2Kgs", "1CH": "1Chr", "2CH": "2Chr", "EZR": "Ezra", "NEH": "Neh",
+    "EST": "Esth", "JOB": "Job", "PSA": "Ps", "PRO": "Prov", "ECC": "Eccl", "SNG": "Song", "ISA": "Isa", "JER": "Jer",
+    "LAM": "Lam", "EZK": "Ezek", "DAN": "Dan", "HOS": "Hos", "JOL": "Joel", "AMO": "Amos", "OBA": "Obad", "JON": "Jonah",
+    "MIC": "Mic", "NAM": "Nah", "HAB": "Hab", "ZEP": "Zeph", "HAG": "Hag", "ZEC": "Zech", "MAL": "Mal",
+    "MAT": "Matt", "MRK": "Mark", "LUK": "Luke", "JHN": "John", "ACT": "Acts", "ROM": "Rom", "1CO": "1Cor", "2CO": "2Cor",
+    "GAL": "Gal", "EPH": "Eph", "PHP": "Phil", "COL": "Col", "1TH": "1Thess", "2TH": "2Thess", "1TI": "1Tim", "2TI": "2Tim",
+    "TIT": "Titus", "PHM": "Phlm", "HEB": "Heb", "JAS": "Jas", "1PE": "1Pet", "2PE": "2Pet", "1JN": "1John", "2JN": "2John",
+    "3JN": "3John", "JUD": "Jude", "REV": "Rev",
+    "TOB": "Tob", "JDT": "Jdt", "ESG": "AddEsth", "WIS": "Wis", "SIR": "Sir", "BAR": "Bar", "LJE": "EpJer", "S3Y": "PrAzar",
+    "SUS": "Sus", "BEL": "Bel", "1MA": "1Macc", "2MA": "2Macc", "3MA": "3Macc", "4MA": "4Macc", "1ES": "1Esd", "2ES": "2Esd",
+    "MAN": "PrMan", "PS2": "Ps151",
+    # spellings used by some sources (e.g. the Hebrew Leningrad Codex file in open-bibles)
+    "SOS": "Song", "SON": "Song", "JOE": "Joel", "EZE": "Ezek", "NAH": "Nah", "OBD": "Obad", "ZEP ": "Zeph", "PHI": "Phil",
+    "JAM": "Jas", "JUDE": "Jude", "MAR": "Mark", "MAT": "Matt", "MRK": "Mark", "JOH": "John", "PSL": "Ps",
+}

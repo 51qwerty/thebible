@@ -51,7 +51,9 @@ def loose_json(path):
 
 
 def public(m, **extra):
-    keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds")
+    keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
+            "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
+            "region", "script", "managed", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -110,7 +112,7 @@ def build_text(m, conc):
                                 if not refs or refs[-1] != ref:
                                     refs.append(ref)
     feats = {"tagged": tagged}
-    red = m["_dir"] / "redletter.json"
+    red = m["_dir"] / m.get("redfile", "redletter.json")
     if red.exists():
         try:
             r = json.loads(red.read_text(encoding="utf-8"))
@@ -360,20 +362,25 @@ def main(argv=None):
 
     order = {t: i for i, t in enumerate(TYPES)}
     built.sort(key=lambda x: (order[x[0]["type"]], x[0].get("order", 99), x[0]["name"]))
-    # Book list: the largest Bible version defines it (so a Latin Vulgate with extra books does not decide it
-    # for everyone); books found only in other texts (for example the deuterocanon) are appended after it.
+    # Book list: the text with the most canonical (66-book) books defines the order and chapter counts, so a Latin
+    # Vulgate or a Bible with deuterocanonical books does not decide it for everyone. Books found only in other
+    # texts (deuterocanon, extras) are appended after the canon in a fixed order.
     texts = [m for m, _ in built if "_chapters" in m]
     books = []
     if texts:
-        primary = next((max(c, key=lambda m: len(m["_chapters"])) for t in TEXT_TYPES
-                        if (c := [m for m in texts if m["type"] == t])), texts[0])
+        def canon_count(m):
+            return sum(1 for b in m["_chapters"] if b in NAMES)
+        rank = {t: i for i, t in enumerate(TEXT_TYPES)}
+        primary = max(texts, key=lambda m: (canon_count(m), -rank[m["type"]], len(m["_chapters"]) == canon_count(m)))
         chapters = dict(primary["_chapters"])
         for m in texts:
             for b, n in m["_chapters"].items():
                 chapters.setdefault(b, n)
         names = {**NAMES, **APOCRYPHA}
-        books = [{"id": b, "name": names.get(b, b), "ch": n, "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
-                 for b, n in chapters.items()]
+        known = [b for b in ORDER if b in chapters] + [b for b in APOCRYPHA if b in chapters]
+        known += sorted(b for b in chapters if b not in known)
+        books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
+                 for b in known]
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "books": books, "items": [r for _, r in built]})

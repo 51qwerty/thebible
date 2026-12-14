@@ -1,7 +1,13 @@
 // Offline support. Data files carry ?v=<hash>, so they never change under the same URL: cache first.
 // Pages, scripts and the manifest are network first, falling back to the cache when offline.
-const CACHE = 'thebible-3';
+// Production (/repo/) and stage (/repo/stage/) share one origin: each has its own worker and its own cache.
+const SCOPE = new URL(self.registration.scope).pathname;
+const STAGE = SCOPE.endsWith('/stage/');
+const CACHE = `thebible-4${STAGE ? '-stage' : ''}`;
+const mine = (key) => key.startsWith('thebible-') && key.endsWith('-stage') === STAGE;
 const immutable = (u) => u.pathname.includes('/data/') && u.search.startsWith('?v=');
+// The production worker's scope also covers /stage/; leave those requests to the stage worker.
+const foreign = (u) => !STAGE && u.pathname.startsWith(`${SCOPE}stage/`);
 
 async function cacheFirst(req) {
   const cache = await caches.open(CACHE);
@@ -25,9 +31,10 @@ async function networkFirst(req) {
 }
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(
-  caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
+  caches.keys().then((ks) => Promise.all(ks.filter((k) => mine(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || u.origin !== location.origin || foreign(u)) return;
+  if (u.pathname.endsWith('/build-info.json')) return; // always live
   e.respondWith(immutable(u) ? cacheFirst(e.request) : networkFirst(e.request));
 });

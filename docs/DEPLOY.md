@@ -32,6 +32,20 @@ git tag -f stage <commit>
 git push -f origin refs/tags/stage
 ```
 
+## Test a branch on stage before merging
+
+```bash
+git switch my-branch
+git add -A && git commit -m "..."
+scripts/release.sh stage      # pushes the branch and moves only "stage"
+```
+
+Then open `/staging/` (with the trailing slash) and look for the red STAGE badge. Reload twice if it looks unchanged. Production stays on whatever commit `prod` points to.
+
+- Merge into `main` and run `scripts/release.sh prod` only after stage looks right.
+- If `/` and `/staging/` look the same, both tags point at the same commit. Check with `git ls-remote --tags origin`.
+- Do not use `git push --tags`: it also sends your local `prod` tag.
+
 ## What happens on a tag
 
 `.github/workflows/deploy.yml` rebuilds **both** copies on every run, because Pages replaces the whole site on each deploy: the `prod` tag at `/`, and the `stage` tag (if there is one) at `/staging/`. Each is built with that commit's own `scripts/build.py --strict`. A run stops if there is no `prod` tag.

@@ -25,7 +25,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import commentary  # noqa: E402
 import convert  # noqa: E402
+import versify  # noqa: E402
 from canon import NAMES, OT, ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -35,6 +37,12 @@ RAW = ROOT / "sources"  # committed copies of the upstream files
 CONTENT = ROOT / "content"
 GEN = "text.generated.json"
 GENRED = "redletter.generated.json"
+GENCOMM = "commentary.generated.json"
+GENXREF = "xrefs.generated.json"
+
+
+def generated(item):
+    return {"commentary": GENCOMM, "crossrefs": GENXREF}.get(item["type"], GEN)
 
 
 # ---- registry ----------------------------------------------------------------------------------------------------
@@ -73,7 +81,7 @@ def patterns(item):
     if item.get("sparse"):
         return list(item["sparse"])
     path = item["path"].strip("/")
-    is_dir = item["format"] in ("fordham-json", "freebible-json", "morphgnt")
+    is_dir = item["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb")
     pats = ["/" + path + ("/" if is_dir and path != "." else "")]
     return pats + ["/" + p for p in item.get("extra_files", [])]
 
@@ -166,7 +174,7 @@ def coverage(tagged):
 def blob_url(reg, it):
     base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
     sha = reg["repos"][it["repo"]]["ref"]
-    kind = "tree" if it["format"] in ("fordham-json", "freebible-json", "morphgnt") else "blob"
+    kind = "tree" if it["path"] == "." or it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
     return f"{base}/{kind}/{sha}" + ("" if it["path"] == "." else "/" + it["path"])
 
 
@@ -174,9 +182,34 @@ def build_key(reg, it):
     h = hashlib.sha1()
     h.update(json.dumps(it, sort_keys=True).encode())
     h.update(reg["repos"][it["repo"]]["ref"].encode())
-    for f in ("convert.py", "canon.py"):
+    for f in ("commentary.py" if it["type"] == "commentary" else "convert.py", "canon.py"):
         h.update((Path(__file__).resolve().parent / f).read_bytes())
     return h.hexdigest()[:12]
+
+
+def kjv_refs(xrefs):
+    """The source follows newer English Bibles where they differ from the KJV's verse numbers."""
+    def one(ref):
+        parts = []
+        for r in ref.split("-"):
+            b, c, v = r.split(".")
+            b, c, v = versify.KJV_MOVES.get((b, int(c), int(v)), (b, int(c), int(v)))
+            parts.append(f"{b}.{c}.{v}")
+        return parts[0] if len(set(parts)) == 1 else "-".join(parts)
+
+    def per_book(ref):  # "2Chr.36.21-Ezra.1.2" becomes one range in each book
+        a, _, z = ref.partition("-")
+        if not z or a.split(".")[0] == z.split(".")[0]:
+            return [ref]
+        counts = versify.kjv_counts()
+        book, start = a.split(".")[0], z.split(".")[0]
+        last = max(c for b, c in counts if b == book)
+        return [one(f"{a}-{book}.{last}.{counts[(book, last)]}"), one(f"{start}.1.1-{z}")]
+    out = {}
+    for ref, targets in xrefs.items():
+        merged = out.setdefault(one(ref), [])
+        merged.extend(t for x in targets for t in per_book(one(x)) if t not in merged)
+    return out
 
 
 def find_content(item_id):
@@ -199,7 +232,7 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  SKIP {it['id']}: {mf.relative_to(ROOT)} was not created by this tool (use --adopt to replace it)")
         return False
     key = build_key(reg, it)
-    if not force and old.get("build_key") == key and (d / GEN).exists():
+    if not force and old.get("build_key") == key and (d / generated(it)).exists():
         print(f"  {it['id']}: up to date")
         return True
     src = source_path(it)
@@ -207,14 +240,38 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  SKIP {it['id']}: not in sources/ at the pinned commit (run `python3 scripts/sources.py fetch {it['id']}`)")
         return False
 
-    red, extra = {}, {}
     fmt = it["format"]
+    if it["type"] == "commentary":
+        if fmt != "mhenry-md":
+            sys.exit(f"{it['id']}: unknown commentary format {fmt}")
+        data = commentary.mhenry_to_commentary(src)
+        d.mkdir(parents=True, exist_ok=True)
+        write_json(d / GENCOMM, data)
+        chapters = sum(len(c) for c in data.values())
+        write_meta(reg, it, mf, key, GENCOMM, coverage=f"{len(data)} books, {chapters} chapters")
+        print(f"  {it['id']}: {len(data)} books, {chapters} chapters, {(d / GENCOMM).stat().st_size / 1e6:.1f} MB")
+        return True
+
+    if it["type"] == "crossrefs":
+        if fmt != "openbible":
+            sys.exit(f"{it['id']}: unknown cross-reference format {fmt}")
+        data = kjv_refs(convert.openbible_to_xrefs(src, top=None))  # every link with a positive vote, best first
+        d.mkdir(parents=True, exist_ok=True)
+        write_json(d / GENXREF, data)
+        links = sum(len(v) for v in data.values())
+        write_meta(reg, it, mf, key, GENXREF, coverage=f"{links:,} links from {len(data):,} verses")
+        print(f"  {it['id']}: {links:,} links from {len(data):,} verses, {(d / GENXREF).stat().st_size / 1e6:.1f} MB")
+        return True
+
+    red, extra = {}, {}
     if fmt in ("usfx", "zefania", "osis"):
         tagged, red, info = convert.convert_bible(src, fmt)
         for w in info["warnings"][:3]:
             print(f"    note: {w}")
     elif fmt == "fordham-json":
         tagged = convert.fordham_to_tagged(src)
+    elif fmt == "morphhb":
+        tagged = convert.morphhb_to_tagged(src)
     elif fmt == "freebible-json":
         tagged = convert.freebible_to_tagged(src)
     elif fmt == "morphgnt":
@@ -244,20 +301,23 @@ def import_item(reg, it, force=False, adopt=False):
         if s.exists():
             shutil.copyfile(s, d / "upstream-license.json")
 
-    r = reg["repos"][it["repo"]]
-    meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
-                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order") if k in it}
-    meta.update(
-        source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
-        source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
-        coverage=cov, partial=partial, managed="sources", build_key=key, file=GEN,
-        **({"redfile": GENRED} if red else {}), **extra)
-    if it.get("note"):
-        meta["note"] = (meta.get("note", "") + " " + it["note"]).strip()
-    write_json(mf, {k: v for k, v in meta.items() if v not in (None, "")})
+    write_meta(reg, it, mf, key, GEN, coverage=cov, partial=partial, **({"redfile": GENRED} if red else {}), **extra)
     nred = f", {len(red)} red-letter verses" if red else ""
     print(f"  {it['id']}: {cov}{nred}, {(d / GEN).stat().st_size / 1e6:.1f} MB")
     return True
+
+
+def write_meta(reg, it, mf, key, file, **extra):
+    r = reg["repos"][it["repo"]]
+    meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
+                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification") if k in it}
+    meta.update(
+        source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
+        source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
+        managed="sources", build_key=key, file=file, **extra)
+    if it.get("note"):
+        meta["note"] = (meta.get("note", "") + " " + it["note"]).strip()
+    write_json(mf, {k: v for k, v in meta.items() if v not in (None, "")})
 
 
 def cmd_import(a, reg=None):
@@ -282,7 +342,7 @@ def cmd_status(a):
         state = "-"
         if mf.exists():
             m = json.loads(mf.read_text(encoding="utf-8"))
-            state = "yes" if m.get("build_key") == build_key(reg, it) and (mf.parent / GEN).exists() else "stale"
+            state = "yes" if m.get("build_key") == build_key(reg, it) and (mf.parent / generated(it)).exists() else "stale"
         print(f"{it['id']:16} {it['type']:11} {it['lang']:5} {'yes' if it.get('enabled', True) else 'no':3} {it['repo'] + '@' + r['ref'][:7]:26} {state:9} {it['license']}")
     print("\nRepositories:")
     for k, r in reg["repos"].items():
@@ -315,7 +375,7 @@ def cmd_pin(a):
 def cmd_notices(a):
     reg = load()
     its = [i for i in reg["items"] if i.get("enabled", True)]
-    out = ["# Notices: third-party Bible texts", "",
+    out = ["# Notices: third-party texts", "",
            "Generated by `python3 scripts/sources.py notices` from `config/sources.json`. Do not edit by hand.", "",
            "Every text below is fetched from the named repository at the pinned commit and converted without changing its wording "
            "(markup, headings, footnotes and cross references are dropped; verse text, and where present Strong's numbers and red-letter marks, are kept). "
@@ -336,6 +396,10 @@ def cmd_notices(a):
     if mt:
         out += ["", "## Machine translations", "",
                 "Made by the free-bible project with large language models, not by a translation committee: " + ", ".join(i["name"] for i in mt) + "."]
+    out += ["", "## Verse numbering tables", "",
+            "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
+            "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "
+            "(data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0)."]
     out += ["", "## Credit lines", ""]
     for it in sorted(its, key=lambda i: i["name"]):
         if it.get("attribution"):

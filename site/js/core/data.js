@@ -25,8 +25,10 @@ export const hasBook = (id, b) => !!item(id)?.books?.includes(b);
 export const getBook = (id, b) => (hasBook(id, b) ? getJSON(url('text', id, `${b}.json`)).catch(() => null) : Promise.resolve(null));
 export async function getChapter(id, b, c) { return (await getBook(id, b))?.c[c - 1] || []; }
 export const getRed = (id) => (item(id)?.features?.red ? getJSON(url('text', id, 'red.json')).catch(() => ({})) : Promise.resolve({}));
+// Verses whose number in the text's own edition differs from the English one used by the site: { 'Ps.51.1': '51:1–3' }.
+export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text', id, 'native.json')).catch(() => ({})) : Promise.resolve({}));
 export const getXrefs = (id, b) => (item(id)?.books?.includes(b) ? getJSON(url('xrefs', id, `${b}.json`)).catch(() => ({})) : Promise.resolve({}));
-export const getCommentary = (id, b) => (item(id)?.books?.includes(b) ? getJSON(url('commentary', id, `${b}.json`)).catch(() => ({})) : Promise.resolve({}));
+export const getCommentary = (id, b, c) => (item(id)?.books?.includes(b) ? getJSON(url('commentary', id, `${b}/${c}.json`)).catch(() => []) : Promise.resolve([]));
 export const getPlaces = (id) => getJSON(url('map', id, 'places.json')).catch(() => ({ places: [] }));
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));
 

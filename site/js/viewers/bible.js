@@ -1,6 +1,6 @@
 import { el, iconButton, MIME, norm, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
 import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
@@ -167,7 +167,11 @@ export default {
         const v = o ? await load(o.id) : [];
         if (v.some(isTokens)) { tokenRow = { id: o.id, it: o, v }; rows.unshift(tokenRow); }
       }
+      // Meanings in the word-by-word view follow the English verse beside it, or the KJV when none is open.
+      const english = tokenRow && !rows.some((r) => r !== tokenRow && !isOrig(r.it) && baseLang(r.it.lang) === 'en' && r.v.length) && hasBook('kjv', p.b)
+        ? await load('kjv') : [];
       const reds = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.id, await getRed(r.id)])));
+      const nat = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.id, await getNative(r.id)])));
       const xr = cfg.xref && xrefSet() ? await getXrefs(xrefSet(), p.b) : {};
       const gl = tokenRow ? await getGlosses(tokenRow.it.lang === 'he' ? 'H' : 'G') : {};
 
@@ -191,10 +195,13 @@ export default {
         const lines = el('div', { class: `lines mode-${cfg.mode}`, style: `--cols:${live.length}` });
         for (const r of live) {
           const v = r.v[n - 1];
+          const own = nat[r.id][ref]; // this edition numbers the verse differently
+          const ownTag = own && v != null ? el('span', { class: 'nat', title: `Numbered ${own} in ${r.it.name}` }, own) : null;
           if (r === tokenRow && isTokens(v)) {
             const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
-            const cg = contextGlosses(v, gl, eng ? plain(eng.v[n - 1]) : '');
+            const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
             lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
+              ownTag,
               ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
                 el('span', { class: 'orig' }, t[0]),
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
@@ -202,6 +209,7 @@ export default {
           } else {
             const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && baseLang(r.it.lang) !== 'en' && v != null ? 'Word lookups work in English texts and in texts with Strong’s numbers.' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
+            if (ownTag) line.append(ownTag);
             if (v == null) line.append(el('span', { class: 'muted' }, '—'));
             else line.append(words(v, r, reds[r.id][ref]));
             lines.append(line);
@@ -248,8 +256,10 @@ export default {
         btn.setAttribute('aria-pressed', on);
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
+      for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => ctx.open(c.id));
       add('Add a note', () => ctx.open('notes'));
-      const first = rows[0];
+      // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
+      const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
       if (first) add('Copy verse', () => copy(`“${plain(first.v[n - 1])}” — ${fmtRef({ ...p, v: n, ve: undefined })} (${first.it.short})`));
       add('Copy link', () => copy(ctx.link({ ...p, v: n, ve: undefined })));
       document.body.append(m);
@@ -276,6 +286,7 @@ export default {
       bus.emit('word', {
         text: w.dataset.t || w.textContent, ref: w.closest('.verse').dataset.ref, layer: lid,
         lang: item(lid)?.lang, strongs: w.dataset.s ? w.dataset.s.split(' ') : null,
+        gloss: w.querySelector('.gl:not(.lex)')?.textContent || null, // the meaning shown for this verse
       });
     });
 

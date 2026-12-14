@@ -18,12 +18,8 @@ need() { [ -n "$1" ] && [ -f "$1" ] || { echo "MISS  $2  (source not found, skip
 echo "== English Bible versions"
 for v in $VERSIONS; do copy "$OLD/convertedJson/bibles/en/$v.json" "content/bible/$v/text.json"; done
 
-echo "== Translations"
-copy "$OLD/convertedJson/bibles/la/clvul.json" "content/translation/vulgate/text.json"
-
 echo "== Original languages (converted to word-tagged text)"
-src="$OLD/sourceMaterials/osis-bibles/he/osmhb.xml"
-need "$src" "Hebrew (osmhb.xml)" && python3 scripts/admin.py add original --id wlc --lang he --file "$src" --no-check
+# The Hebrew and the Latin Vulgate come from config/sources.json (scripts/sources.py), not from the old repo.
 src="$OLD/sourceMaterials/Nestle1904/Nestle1904.csv"
 need "$src" "Greek (Nestle1904.csv)" && python3 scripts/admin.py add original --id nestle1904 --lang grc --file "$src" --no-check
 

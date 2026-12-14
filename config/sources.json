@@ -27,6 +27,24 @@
    "ref": "aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d",
    "commit_date": "2024-01-21",
    "license_note": "Two licenses apply. The SBLGNT text: its publishers license it CC BY 4.0 (sblgnt.com/license), but this repository's README still points to the older SBLGNT license terms, so confirm at sblgnt.com/license before relying on it. MorphGNT's own parsing and lemmatisation: CC BY-SA 3.0. The files carry no Strong's numbers."
+  },
+  "morphhb": {
+   "url": "https://github.com/openscriptures/morphhb",
+   "ref": "db6c5c9b46b8f39346f10915ddb1a70dcd429901",
+   "commit_date": "2026-11-14",
+   "license_note": "The text of the Westminster Leningrad Codex is public domain; the lemma and morphology data are CC BY 4.0 (LICENSE.md)."
+  },
+  "mhenry": {
+   "url": "https://github.com/lyteword/mhenry-complete",
+   "ref": "bc3dd92423981e924a77d3e2f714b68472a4b79d",
+   "commit_date": "2026-12-11",
+   "license_note": "Matthew Henry's commentary (1706-1721) is public domain; the repository dedicates its markdown edition under CC0 1.0 (LICENSE). It does not say which transcription it was made from."
+  },
+  "scrollmapper": {
+   "url": "https://github.com/scrollmapper/bible_databases",
+   "ref": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "commit_date": "2026-12-14",
+   "license_note": "Used only for its copy of the OpenBible.info cross-reference export, whose header states CC-BY (dated 2024-11-04)."
   }
  },
  "items": [
@@ -167,7 +185,8 @@
    "year": 1899,
    "type": "bible",
    "enabled": true,
-   "order": 15
+   "order": 15,
+   "versification": "vul"
   },
   {
    "id": "oeb-cw",
@@ -222,7 +241,8 @@
    "machine_translation": true,
    "type": "bible",
    "enabled": true,
-   "order": 20
+   "order": 20,
+   "versification": "org"
   },
   {
    "id": "asv-fr",
@@ -274,7 +294,8 @@
    "tagging": "bridge",
    "bridge_from": "original/nestle1904",
    "year": 2010,
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "hlc",
@@ -290,7 +311,8 @@
    "description": "Plain text only. The source file has no spaces between words and no Strong's numbers, so it cannot be used word by word. The Westminster Leningrad Codex already in this site remains the interlinear Hebrew.",
    "note": "Words run together in the source file; morpheme breaks are marked with a slash.",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "clementine",
@@ -298,14 +320,15 @@
    "path": "lat-clementine.usfx.xml",
    "format": "usfx",
    "name": "Clementine Vulgate",
-   "short": "VUL-C",
+   "short": "VUL",
    "lang": "la",
    "license": "Public Domain",
    "license_url": null,
    "attribution": "",
    "description": "The 1592 Latin Vulgate, with the deuterocanon.",
    "type": "translation",
-   "enabled": true
+   "enabled": true,
+   "versification": "vul"
   },
   {
    "id": "cuv",
@@ -371,7 +394,8 @@
    "attribution": "",
    "description": "Czech Bible of Kralice.",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "danish",
@@ -386,7 +410,8 @@
    "attribution": "",
    "description": "",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "statenvertaling",
@@ -402,7 +427,8 @@
    "description": "",
    "year": 1637,
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "finnish",
@@ -434,7 +460,8 @@
    "description": "",
    "year": 1912,
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "luther1912-fr",
@@ -448,7 +475,8 @@
    "year": 1912,
    "description": "Second Luther source, kept for comparison with the open-bibles edition.",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "karoli",
@@ -463,7 +491,8 @@
    "attribution": "",
    "description": "",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "riveduta",
@@ -494,7 +523,8 @@
    "attribution": "",
    "description": "Classical Japanese. Ruby readings in the source are dropped.",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "kougo",
@@ -541,7 +571,8 @@
    "attribution": "",
    "description": "",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "arc1911",
@@ -657,7 +688,8 @@
    "description": "",
    "year": 1876,
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "bes",
@@ -726,7 +758,8 @@
    ],
    "machine_translation": true,
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "vbl",
@@ -773,7 +806,8 @@
    "attribution": "",
    "description": "",
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "tagalog",
@@ -823,7 +857,8 @@
    ],
    "machine_translation": true,
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "osnn",
@@ -842,7 +877,8 @@
    ],
    "machine_translation": true,
    "type": "bible",
-   "enabled": true
+   "enabled": true,
+   "versification": "org"
   },
   {
    "id": "norwegian",
@@ -891,6 +927,58 @@
    "enabled": false,
    "share_alike": true,
    "type": "bible"
+  },
+  {
+   "id": "wlc",
+   "repo": "morphhb",
+   "path": "wlc",
+   "format": "morphhb",
+   "name": "Hebrew Old Testament (WLC, Strong's tagged)",
+   "short": "Hebrew",
+   "lang": "he",
+   "license": "Public domain text; lemma and morphology CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb",
+   "description": "The Hebrew and Aramaic text with a Strong's number and morphology on each word. Used for word-by-word view and concordance.",
+   "versification": "wlc",
+   "type": "original",
+   "enabled": true,
+   "order": 1
+  },
+  {
+   "id": "mhenry",
+   "repo": "mhenry",
+   "path": ".",
+   "sparse": [
+    "/volume-*/"
+   ],
+   "format": "mhenry-md",
+   "type": "commentary",
+   "name": "Matthew Henry: Commentary on the Whole Bible",
+   "short": "Matthew Henry",
+   "lang": "en",
+   "year": 1706,
+   "license": "Public Domain (CC0 1.0 edition)",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "description": "The complete commentary, with book introductions and the volume prefaces. Comments follow the King James Version.",
+   "enabled": true,
+   "order": 1
+  },
+  {
+   "id": "openbible",
+   "repo": "scrollmapper",
+   "path": "sources/extras/cross_references.txt",
+   "format": "openbible",
+   "type": "crossrefs",
+   "name": "OpenBible.info cross references",
+   "short": "Cross refs",
+   "lang": "en",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Cross references from OpenBible.info (https://www.openbible.info/labs/cross-references/), CC BY.",
+   "description": "Links between verses, ordered by readers' votes. Built largely from the Treasury of Scripture Knowledge.",
+   "enabled": true,
+   "order": 1
   }
  ]
 }

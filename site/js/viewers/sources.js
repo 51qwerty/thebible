@@ -19,6 +19,7 @@ function entry(i) {
   if (i.machine_translation) notes.push('Machine translation (large language model), not a committee translation.');
   if (i.tagging === 'source') notes.push('Strong’s numbers come from the source file. Word-level alignment varies, so treat single-word lookups as a pointer, not a proof.');
   if (i.tagging === 'bridge') notes.push('Strong’s numbers are linked by lemma from the Nestle 1904 data, not supplied by the source.');
+  if (i.features?.native) notes.push('Verses are shown under English (KJV) numbers; where this edition numbers one differently, its own number appears beside it. Conversion tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); Hebrew: the Open Scriptures verse map (CC BY 4.0).');
   if (i.partial) notes.push('Partial edition.');
   if (i.note) notes.push(i.note);
   return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}`.toLowerCase() } },

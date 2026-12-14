@@ -1,6 +1,6 @@
 # Third-party Bible texts: where they come from and how they get in
 
-The site carries 44 Bible texts from four public GitHub repositories. The files used are kept in this repository under `sources/`, so converting and building do not depend on those repositories staying online or unchanged:
+The site carries 45 Bible texts from five public GitHub repositories. The files used are kept in this repository under `sources/`, so converting and building do not depend on those repositories staying online or unchanged:
 
 1. `config/sources.json` (the **registry**) names each repository, the exact **commit** it is pinned to, and for every text its file, format, license, credit line and notes.
 2. `python3 scripts/sources.py fetch` downloads only the files listed (plus each repository's README and license files), at those commits, and copies them into `sources/<repo>/` with a `COMMIT` file. Commit that folder.
@@ -86,7 +86,29 @@ python3 scripts/serve.py                 # and view it at http://localhost:8000
 
 `sync` only writes into folders it created (their `meta.json` carries `"managed": "sources"`). It will not overwrite one you made by hand with `admin.py` unless you pass `--adopt`. The upstream files in `sources/` take about 350 MB, including the Hebrew source (the open-bibles XML files are large).
 
-`sources/morphhb/` holds the Open Scriptures Hebrew Bible (text public domain, lemma and morphology CC BY 4.0), kept for the Hebrew re-import. It is not in the registry and nothing converts it yet.
+`sources/nestle1904/` holds the file the Nestle 1904 Greek text is made from (morphology CC0), and `sources/natural-earth/` the map layers.
+
+`sources/morphhb/` holds the Open Scriptures Hebrew Bible (text public domain, lemma and morphology CC BY 4.0), which the `wlc` Hebrew text is made from.
+
+## Cross references
+
+341,403 links from 29,323 verses, from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), export dated 2024-11-04. openbible.info was not reachable when this was added, so the file comes from the copy in [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) (`sources/scrollmapper/`). Compare it with a direct download when convenient. Links readers voted down to zero or below are left out. Ranges that run from one book into the next are split in two.
+
+## Punctuation
+
+The `web`, `asv` and `ylt` texts and their variants write apostrophes and single quotation marks as backticks. `build.py` turns them into ’ and ‘. The content files are unchanged.
+
+## Commentary
+
+`sources/mhenry/` holds [lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete), a markdown edition of Matthew Henry's complete commentary, dedicated CC0 1.0 (the work itself is public domain). It is registered in `config/sources.json` like the Bible texts and converted by `scripts/commentary.py` into `content/commentary/mhenry/`.
+
+It was checked for coverage: all 66 books and 1,189 chapters, every verse, plus book introductions and volume prefaces. The repository does not say which transcription it was made from. Seven chapters (Genesis 3, Ruth 1, Psalm 23, Isaiah 53, John 1, John 3, Romans 8) were compared with the [CCEL](https://ccel.org/ccel/henry) text on 2026-12-14: at least 99.9% of words match in order, and the differences seen were in how Bible references are written.
+
+## Verse numbering
+
+The site uses English (KJV) references. A text numbered differently declares `"versification"` (`org` Hebrew and Nestle-Aland, `vul` Latin Vulgate, `wlc` the Hebrew source), and `build.py` converts it with the tables in `sources/versification/` ([Copenhagen Alliance](https://github.com/Copenhagen-Alliance/versification-specification), data CC BY-SA 4.0) or `sources/morphhb/wlc/VerseMap.xml`. Content files keep their source's numbering. Where a number changes, the reader shows the original beside the verse. The build warns about an undeclared text whose verse counts differ widely.
+
+A few chapters in some texts still have different counts from the KJV. These are mostly edition differences, such as the Greek additions in the Vulgate or verses a modern edition omits.
 
 ## Adding another text from one of these repositories
 

@@ -1,4 +1,4 @@
-import { $, el, iconButton, copy } from './core/dom.js';
+import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
 import { loadManifest, item as dataItem, itemsOf, lexicon, isText } from './core/data.js';
 import { setBooks, books, parseRef, fmtRef, step } from './core/refs.js';
@@ -191,7 +191,8 @@ function flash(uidv) {
   if (!x) return;
   x.root.classList.remove('min');
   x.pane.min = false;
-  x.root.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  document.body.classList.remove('lib-open'); // on a phone the Library covers the panes
+  x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
   x.root.classList.add('flash');
   setTimeout(() => x.root.classList.remove('flash'), 900);
 }
@@ -262,7 +263,11 @@ function wire() {
   $('#goto').addEventListener('submit', (e) => {
     e.preventDefault();
     const r = parseRef($('#ref').value);
-    if (r) setPassage(r); else $('#ref').setAttribute('aria-invalid', 'true');
+    if (r) setPassage(r);
+    else {
+      $('#ref').setAttribute('aria-invalid', 'true');
+      toast(`Could not find “${$('#ref').value.trim()}”. Try a form like John 3:16.`);
+    }
   });
   $('#ref').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
   $('#prev').onclick = () => { const r = step(S.passage, -1); if (r) setPassage(r); };
@@ -277,7 +282,7 @@ function wire() {
   });
   bus.on('word', () => {
     const lex = lexicon('strongs');
-    if (lex && !S.panes.some((p) => p.item === lex.id)) open(lex.id);
+    if (lex) open(lex.id); // opens it, or brings the open one into view
   });
   window.addEventListener('hashchange', () => {
     const h = fromHash(location.hash);

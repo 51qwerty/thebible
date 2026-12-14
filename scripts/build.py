@@ -7,6 +7,7 @@
 content/<type>/<id>/meta.json describes each item; see docs/ADMIN.md.
 """
 import argparse
+import collections
 import hashlib
 import json
 import re
@@ -15,6 +16,8 @@ import sys
 from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
+from convert import LIMIT
+from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -53,7 +56,7 @@ def loose_json(path):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
+            "region", "script", "managed", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -86,6 +89,38 @@ def read_text(path):
     return out
 
 
+def move_red(red, places):
+    """Red-letter entries follow their verses when numbering is converted. A verse that lands after other words
+    (merged) keeps its ranges, shifted by the words now in front of it."""
+    out = {}
+    for ref, value in red.items():
+        new, offset = places.get(ref, (ref, 0))
+        if offset and value == 1:
+            value = [[offset, 100000]]
+        elif offset:
+            value = [[a + offset, z + offset] for a, z in value]
+        old = out.get(new)
+        out[new] = value if old is None else 1 if 1 in (old, value) else old + value
+    return out
+
+
+# A backtick in a source text is a flattened quote mark ("God`s", "said, `Let light be;`"). It opens a quotation
+# when a word follows it and none runs into it; otherwise it closes one or is an apostrophe.
+OPENING_QUOTE = re.compile(r'(?<![^\s(\[\-\u2014"\u201c\u2018])`(?=\S)')
+
+
+def fix_quotes(books):
+    fix = lambda s: OPENING_QUOTE.sub("\u2018", s).replace("`", "\u2019") if "`" in s else s  # noqa: E731
+    for chapters in books.values():
+        for chapter in chapters:
+            for i, verse in enumerate(chapter):
+                if isinstance(verse, str):
+                    chapter[i] = fix(verse)
+                else:
+                    for token in verse or []:
+                        token[0] = fix(token[0])
+
+
 def build_text(m, conc):
     f = m["_dir"] / m.get("file", "text.json")
     if not f.exists():
@@ -93,10 +128,21 @@ def build_text(m, conc):
         return None
     try:
         books = read_text(f)
+        fix_quotes(books)
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
+    labels, places = {}, {}
+    if m.get("versification"):
+        try:
+            books, labels, places = to_english(books, m["versification"])
+        except Exception as e:  # noqa: BLE001
+            ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
+            return None
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
+    odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
+    if odd > 40 and not m.get("versification"):
+        WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
     h, tagged = hashlib.sha1(), False
     for b in order:
         dump(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
@@ -111,16 +157,24 @@ def build_text(m, conc):
                                 ref = f"{b}.{ci}.{vi}"
                                 if not refs or refs[-1] != ref:
                                     refs.append(ref)
+    bad = sorted({sid for chapters in books.values() for ch in chapters for v in ch if isinstance(v, list)
+                  for t in v if len(t) > 2 for sid in t[2].split() if not 0 < int(sid[1:]) <= LIMIT[sid[0]]})
+    if bad:
+        ERR.append(f"{m['type']}/{m['id']}: {len(bad)} Strong's numbers outside the lexicon, e.g. {', '.join(bad[:5])}")
     feats = {"tagged": tagged}
     red = m["_dir"] / m.get("redfile", "redletter.json")
     if red.exists():
         try:
             r = json.loads(red.read_text(encoding="utf-8"))
             assert isinstance(r, dict)
+            r = move_red(r, places)
             dump(OUT / "text" / m["id"] / "red.json", r, h)
             feats["red"] = True
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: redletter.json invalid ({e})")
+    if labels:
+        dump(OUT / "text" / m["id"] / "native.json", labels, h)
+        feats["native"] = True
     if m["type"] == "original":
         feats["conc"] = True
     m["_chapters"] = {b: len(books[b]) for b in order}
@@ -150,8 +204,9 @@ def build_commentary(m):
         WARN.append(f"commentary/{m['id']}: {f.name} not found, item skipped")
         return None
     data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
-    for b, chapters in data.items():
-        dump(OUT / "commentary" / m["id"] / f"{b}.json", chapters, h)
+    for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
+        for c, entries in chapters.items():
+            dump(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
     return public(m, h=h.hexdigest()[:8], books=sorted(data))
 
 
@@ -207,16 +262,62 @@ def usage_heads(use):
     return primary, list(dict.fromkeys(w for w in weak if w not in primary))
 
 
+# A tagged English text used to choose the short meaning of each Greek word. Its absence only makes glosses cruder.
+GLOSS_TEXT = ROOT / "content" / "bible" / "webbe"
+NOT_A_MEANING = {"of", "and", "also", "be", "it", "one", "the", "to"}  # allowed only when nothing else fits
+
+
+def english_usage():
+    """{Strong's id: Counter of the English words that carry it} in GLOSS_TEXT."""
+    counts = {}
+    meta = GLOSS_TEXT / "meta.json"
+    if not meta.exists():
+        return counts
+    m = json.loads(meta.read_text(encoding="utf-8"))
+    for chapters in read_text(GLOSS_TEXT / m.get("file", "text.json")).values():
+        for chapter in chapters:
+            for verse in chapter:
+                for t in verse if isinstance(verse, list) else []:
+                    word = t[0].strip(".,;:!?\"'()[]“”‘’—")
+                    for sid in (t[2].split() if len(t) > 2 else []):
+                        if word:
+                            counts.setdefault(sid, collections.Counter())[word] += 1
+    return counts
+
+
+def greek_gloss(e, primary, weak, seen):
+    """Strong's lists KJV renderings alphabetically, so the first one is no guide to the meaning. Prefer the
+    commonest English rendering that the lexicon entry itself allows."""
+    definition = e.get("def", "").strip()
+    quoted = re.findall(r"[a-z]+", " ".join(re.findall(r'"([^"]+)"', definition)).lower())
+    allowed = set(primary) | set(weak) | set(quoted) | set(re.findall(r"[a-z]+", re.sub(r"\([^)]*\)", "", definition).lower()))
+    total = collections.Counter()
+    for w, n in seen.items():
+        total[w.lower()] += n
+    # "the", "and" and the like are a real meaning when the definition leads with them (the article, "and" itself)
+    lead = set(quoted[:1]) | set(re.findall(r"[a-z]+", definition.lower())[:1])
+    for skip in (NOT_A_MEANING - lead, set()):
+        hits = [w for w, _ in total.most_common() if w in allowed and w not in skip]
+        if hits:
+            w = hits[0]
+            # keep a capital only for names: a word that is rarely written in lower case
+            return w if seen[w] * 5 >= total[w] else max((x for x in seen if x.lower() == w), key=seen.get)
+    return quoted[0] if quoted else ""
+
+
 def build_strongs(m):
     files = {"H": m.get("files", {}).get("hebrew", "hebrew.json"), "G": m.get("files", {}).get("greek", "greek.js")}
     entries, gloss, rev, top = {}, {"H": {}, "G": {}}, {}, {"H": 0, "G": 0}
     h = hashlib.sha1()
+    usage = english_usage()
 
     def add(L, n, e, raw_gloss=None):
         sid = f"{L}{n}"
         use = e.get("use", "")
         primary, weak = usage_heads(use)
         g = re.sub(r"[×\[\]]", "", re.sub(r"^:--\s*", "", raw_gloss or "")).strip(" .-")
+        if not g and L == "G":
+            g = greek_gloss(e, primary, weak, usage.get(sid, collections.Counter()))
         g = (g or (primary[0] if primary else (weak[0] if weak else "")))[:28]
         if sid == "H853":
             g = "(object marker)"

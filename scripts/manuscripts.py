@@ -8,6 +8,7 @@ The images themselves stay on the holders' servers; the site links to them. Only
 without asking are shown as images. Everything else is a link (LINKS below). See docs/MANUSCRIPTS.md.
 Standard library only.
 """
+import bisect
 import json
 import re
 import sys
@@ -18,7 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canon import NAMES, ORDER  # noqa: E402
-from versify import kjv_counts  # noqa: E402
+from versify import kjv_counts, table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "manuscripts"
@@ -27,6 +28,10 @@ CUDL = "https://cudl.lib.cam.ac.uk"
 CBL = "https://viewer.cbl.ie/viewer"
 NC = "https://creativecommons.org/licenses/by-nc/4.0/"
 WASH = "facsimileofwashi02sand"
+SINAI = "per_the-ancient-biblical-manuscripts_codex-sinaiticus-new-te_helen-and-kirsopp-lake"
+BODLEIAN = "https://digital.bodleian.ox.ac.uk/objects/8c264b23-f6cc-4f18-98cf-9d75f7175b54"
+ANCHORS = ROOT / "config" / "kennicott-anchors.json"
+HEBREW = ROOT / "content" / "original" / "wlc" / "text.generated.json"
 
 FILES = {
     "bezae.json": f"{CUDL}/iiif/MS-NN-00002-00041",
@@ -34,6 +39,9 @@ FILES = {
     "nash.json": f"{CUDL}/iiif/MS-OR-00233",
     "washington.json": f"https://iiif.archive.org/iiif/{WASH}/manifest.json",
     "washington-ocr.xml": f"https://archive.org/download/{WASH}/{WASH}_djvu.xml",
+    "kennicott.json": "https://iiif.bodleian.ox.ac.uk/iiif/manifest/8c264b23-f6cc-4f18-98cf-9d75f7175b54.json",
+    "sinaiticus.json": f"https://iiif.archive.org/iiif/{SINAI}/manifest.json",
+    "sinaiticus-ntvmr.xml": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/liste/search/?docID=20001&detail=page",
 }
 CBL_QUERY = {"query": "PI:BP_* AND ISWORK:true", "count": 2000, "resultFields": ["PI", "LABEL"]}
 
@@ -250,7 +258,109 @@ def washington():
     return out
 
 
+# The Kennicott Bible has no published verse index. config/kennicott-anchors.json records what was read at the top of
+# the first column of about one page in eight; the pages between are placed by the length of the Hebrew text.
+KENNICOTT_ORDER = ("Gen Exod Lev Num Deut Josh Judg 1Sam 2Sam 1Kgs 2Kgs Isa Jer Ezek Hos Joel Amos Obad Jonah Mic Nah Hab "
+                   "Zeph Hag Zech Mal 1Chr 2Chr Ps Prov Job Ruth Song Eccl Lam Esth Dan Ezra Neh").split()
+FIRST_PAGE, LAST_PAGE = 21, 891  # canvas numbers of Genesis 1 and the end of Nehemiah
+NOT_TEXT = set(range(244, 253)) | {449, 647, 648, 719, 720}  # carpet pages and blanks
+# How far out an estimate is assumed to be, in pages. In tests on unseen pages the error was at most 0.13 of a page,
+# except one poetry page (Psalm 12) at 0.58.
+MARGIN, POETRY_MARGIN = 0.25, 0.75
+
+
+def kennicott_layout():
+    """(verses, starts): verses is [(offset, book, chapter, verse)] in manuscript order, in consonants from Genesis 1:1;
+    starts is {canvas: (offset of the page's first letter, read from the page or not)}, plus the end."""
+    books = {b["osisID"]: b for b in json.loads(HEBREW.read_text(encoding="utf-8"))["books"]}
+    verses, at, total = [], {}, 0
+    for b in KENNICOTT_ORDER:
+        for c in books[b]["chapters"]:
+            for v in c["verses"]:
+                verses.append((total, b, c["n"], v["n"]))
+                at[f"{b}.{c['n']}.{v['n']}"] = total
+                total += sum("\u05d0" <= ch <= "\u05ea" for w in v["w"] for ch in w[0])
+    pages = [i for i in range(FIRST_PAGE, LAST_PAGE + 1) if i not in NOT_TEXT]
+    known = {int(k): at[a["ref"]] + a["letter"] for k, a in json.loads(ANCHORS.read_text(encoding="utf-8")).items()}
+    marks = sorted((pages.index(i), offset) for i, offset in known.items()) + [(len(pages), total)]
+    starts = {}
+    for (a, x), (b, y) in zip(marks, marks[1:]):
+        for n in range(a, b):
+            starts[pages[n]] = (x + (y - x) * (n - a) / (b - a), n == a)
+    if pages[0] not in starts or any(starts[p][0] >= starts[q][0] for p, q in zip(pages, pages[1:])):
+        sys.exit("kennicott: the reference pages in config/kennicott-anchors.json are out of order")
+    return verses, pages, starts, total
+
+
+def kennicott():
+    verses, pages, starts, total = kennicott_layout()
+    offsets = [v[0] for v in verses]
+    english = table("wlc")
+    canvases = load("kennicott.json")["sequences"][0]["canvases"]
+    edge = [starts[p][0] for p in pages] + [total]
+
+    def span(a, b):
+        """English-numbered verses lying between two offsets."""
+        lo, hi = bisect.bisect_right(offsets, a) - 1, bisect.bisect_left(offsets, b)
+        return [english.get(v[1:], v[1:]) for v in verses[max(lo, 0):hi]]
+
+    out = []
+    for n, page in enumerate(pages):
+        here = span(edge[n], edge[n + 1])
+        exact = starts[page][1] and (n + 1 == len(pages) or starts[pages[n + 1]][1])
+        refs = list(dict.fromkeys(f"{b}.{c}" for b, c, _ in here))
+        slack = (POETRY_MARGIN if {b for b, _, _ in here} & {"Ps", "Prov", "Job"} else MARGIN) * total / len(pages)
+        near = [] if exact else [r for r in dict.fromkeys(
+            f"{b}.{c}" for b, c, _ in span(edge[n] - slack, edge[n + 1] + slack)) if r not in refs]
+        (b1, c1, v1), (b2, c2, v2) = here[0], here[-1]
+        last = f"{c2}:{v2}" if b1 == b2 else f"{NAMES[b2] if isinstance(NAMES[b2], str) else NAMES[b2][0]} {c2}:{v2}"
+        first = f"{NAMES[b1] if isinstance(NAMES[b1], str) else NAMES[b1][0]} {c1}:{v1}"
+        canvas = canvases[page]
+        service = canvas["images"][0]["resource"]["service"]["@id"]
+        surface = canvas["@id"].rsplit("/", 1)[-1].removesuffix(".json")
+        entry = {"ref": refs, "label": f"{canvas['label']}: {'' if exact else 'about '}{first} to {last}",
+                 "url": f"{service}/full/1400,/0/default.jpg", "thumb": f"{service}/full/400,/0/default.jpg",
+                 "page": f"{BODLEIAN}/surfaces/{surface}/"}
+        if near:
+            entry["near"] = near
+        out.append(entry)
+    return out
+
+
+def sinaiticus():
+    """The 1911 facsimile photographs the New Testament leaves in order, so the page index of the manuscript applies:
+    scan = index position + 34, and + 36 after two leaves that were photographed twice (scans 54 and 55)."""
+    canvases = load("sinaiticus.json")["items"]
+    out = []
+    for k, p in enumerate(ET.parse(RAW / "sinaiticus-ntvmr.xml").getroot().iter("page")):
+        content = p.get("indexContent") or ""
+        refs = chapters(content, greek_psalms=False)
+        n = k + (34 if k < 20 else 36)
+        if not refs or n >= len(canvases):
+            continue
+        base = canvases[n]["items"][0]["items"][0]["body"]["id"].split("/full/")[0]
+        if not base.startswith("https://iiif.archive.org/"):
+            continue
+        out.append({"ref": refs, "label": f"Folio {p.get('folio')}: {content}",
+                    "url": f"{base}/full/!1400,1400/0/default.jpg", "thumb": f"{base}/full/!400,400/0/default.jpg",
+                    "page": f"https://archive.org/details/{SINAI}/page/n{n}/mode/1up"})
+    return out
+
+
 ITEMS = [
+    ("kennicott-bible", kennicott, {
+        "name": "Kennicott Bible (1476): the whole Hebrew Old Testament", "short": "Kennicott", "lang": "he", "order": 0,
+        "description": "A Hebrew Bible written in Spain. The pages shown for a chapter are estimated: captions that begin "
+                       "\"about\" are within a fraction of a page, and a neighbouring page is shown where that could matter.",
+        "license": "CC BY-NC 4.0 (non-commercial use only)", "license_url": NC,
+        "attribution": "Photo: © Bodleian Libraries, University of Oxford. MS. Kennicott 1, CC BY-NC 4.0.",
+        "source_url": f"{BODLEIAN}/"}),
+    ("codex-sinaiticus", sinaiticus, {
+        "name": "Codex Sinaiticus (4th century): the whole New Testament", "short": "Sinaiticus", "lang": "grc", "order": 0.5,
+        "description": "The oldest complete New Testament, in photographs published in 1911.",
+        "license": "Public domain", "attribution": "Codex Sinaiticus Petropolitanus, photographic facsimile by H. and K. Lake (1911). "
+        "Scan: Internet Archive. Verse index: INTF New Testament Virtual Manuscript Room.",
+        "source_url": f"https://archive.org/details/{SINAI}"}),
     ("chester-beatty", beatty, {
         "name": "Chester Beatty Biblical Papyri (2nd to 4th century)", "short": "Beatty", "lang": "grc", "order": 1,
         "description": "Some of the oldest surviving copies: Gospels, Acts, Paul and Revelation, and parts of the Greek Old Testament.",
@@ -294,7 +404,9 @@ def write(item_id, meta, images=None):
 
 def build():
     for item_id, make, meta in ITEMS:
-        images = sorted(make(), key=order_key)
+        images = make()
+        if make not in (kennicott, sinaiticus):  # those two are already in page order
+            images.sort(key=order_key)
         if not images:
             sys.exit(f"{item_id}: no images found; check sources/manuscripts/ (run `fetch`)")
         write(item_id, meta, images)

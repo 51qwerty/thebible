@@ -81,6 +81,8 @@ Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are 
 - **Chester Beatty Biblical Papyri (2nd to 4th century).** CC BY 4.0. Images © The Trustees of the Chester Beatty Library, Dublin, CC BY 4.0.
 - **Codex Alexandrinus, New Testament (facsimile, 1909).** Public domain. British Museum facsimile (1909). Scan: Internet Archive.
 - **Codex Bezae (5th century): Gospels and Acts.** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Nn.2.41, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Codex Sinaiticus (4th century): the whole New Testament.** Public domain. Codex Sinaiticus Petropolitanus, photographic facsimile by H. and K. Lake (1911). Scan: Internet Archive. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Kennicott Bible (1476): the whole Hebrew Old Testament.** CC BY-NC 4.0 (non-commercial use only). Photo: © Bodleian Libraries, University of Oxford. MS. Kennicott 1, CC BY-NC 4.0.
 - **Nash Papyrus (about 2nd century BC).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Or.233, CC BY-NC 4.0.
 - **Washington Codex of the Gospels (facsimile, 1912).** Public domain. Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.
 

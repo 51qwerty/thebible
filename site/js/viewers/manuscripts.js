@@ -113,7 +113,9 @@ function card(ctx) {
     const imgs = it.features?.images ? await getImages(it.id) : [];
     if (my !== seq || shown === chapter) return;
     shown = chapter;
-    const here = imgs.filter((i) => !i.ref || [].concat(i.ref).some((r) => r === chapter || r.startsWith(`${chapter}.`)));
+    const on = (refs) => [].concat(refs || []).some((r) => r === chapter || r.startsWith(`${chapter}.`));
+    const here = imgs.filter((i) => !i.ref || on(i.ref));
+    const near = imgs.filter((i) => on(i.near));
     const links = (it.links || []).filter((l) => l.books.includes(p.b));
     const other = (it.links || []).filter((l) => !l.books.includes(p.b));
     const linkList = (ls) => el('ul', { class: 'plist' }, ...ls.map((l) => el('li', {}, external(l.url, l.name), l.note ? el('span', { class: 'muted' }, ` ${l.note}`) : '')));
@@ -122,7 +124,9 @@ function card(ctx) {
       it.description ? el('p', {}, it.description) : null,
       imgs.length ? el('h3', {}, `${bookName(p.b)} ${p.c}`) : null,
       here.length ? el('div', { class: 'gallery' }, ...here.map(figure)) : null,
-      imgs.length && !here.length ? el('p', { class: 'muted' }, 'No page of this manuscript is pictured for this chapter.') : null,
+      near.length ? el('p', { class: 'muted' }, 'Neighbouring pages, in case the estimate is out:') : null,
+      near.length ? el('div', { class: 'gallery' }, ...near.map(figure)) : null,
+      imgs.length && !here.length && !near.length ? el('p', { class: 'muted' }, 'No page of this manuscript is pictured for this chapter.') : null,
       imgs.length ? index(imgs) : null,
       links.length ? linkList(links) : null,
       it.links && !links.length ? el('p', { class: 'muted' }, `Nothing listed here contains ${bookName(p.b)}.`) : null,

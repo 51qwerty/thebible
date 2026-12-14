@@ -77,6 +77,10 @@ True word-for-word alignment between English and Hebrew or Greek needs a text th
 2. **Clicking an English word** in an untagged version is matched to the original words *of that verse* whose KJV renderings include the English word. Renderings that appear only in parentheses in Strong's ("God (gods)") rank below main renderings, and long parenthetical notes are ignored so that words such as "the" do not attach to unrelated entries. This is usually decisive (God in Genesis 1:1 resolves to H430) but is labeled as inferred.
 3. **If an English text is word-tagged** (import a Strong's-tagged KJV; see ADMIN.md), clicks become exact and the labels say so.
 
+## Verse numbering
+
+References are English (KJV) everywhere: passages, highlights, notes, cross references and the concordance. Texts keep their own numbering in `content/`, and the build converts it (`scripts/versify.py`), labelling each verse whose number changed.
+
 ## Third-party texts and stage/production
 
 **Texts from other projects are described and kept.** `config/sources.json` pins each repository to a commit and records license, credit and notes per text; the files used are committed under `sources/`, and `sources.py` converts them into the same tagged format everything else uses; the converted output is committed too. A reader can see where every text came from and under what license (the Sources and Licenses pane, the credit line under the verses), and a scholar can rely on a text not changing silently. Texts are grouped by language in the library, and only languages and scripts the site has been checked with are rendered with word lookups: plain, non-English text is not made clickable, because the Strong's lookup there would be wrong.
@@ -88,10 +92,9 @@ True word-for-word alignment between English and Hebrew or Greek needs a text th
 - The KJV you already have is not word-tagged. Several of the added English texts (BSB, WEB British, Douay-Rheims) carry Strong's tags from their sources, but those are noisy and are labeled so (SOURCES.md).
 - Red-letter data ships only for a few demonstration verses. Full data must be supplied.
 - Cross references ship as a six-verse sample. Importing the OpenBible.info set is a one-line command.
-- The map has no coastline: without a basemap image places appear on a coordinate grid. About twenty well-known places are included as a starter.
+- The map's base image shows modern coastlines, rivers and lakes (Natural Earth, drawn by `scripts/basemap.py`). About twenty well-known places are included as a starter.
 - Greek words in the Nestle data carry no punctuation, because the source has none.
 - Manuscript images are supported as links only; there is no zoomable image viewer.
-- The Greek tagging license must be verified before publishing (see ADMIN.md).
 - Words in the text can be clicked but not tabbed to; the lookup box is the keyboard path.
 
 ## Roadmap
@@ -100,5 +103,5 @@ True word-for-word alignment between English and Hebrew or Greek needs a text th
 2. Import the full cross-reference set.
 3. Add a Byzantine/Textus Receptus Greek edition to activate comparison.
 4. Add a print-friendly view and a large-text presentation mode.
-5. Add a basemap and more places.
+5. Add more places.
 6. Add commentary (the viewer is ready; data is needed).

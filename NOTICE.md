@@ -10,6 +10,7 @@ Every text below is fetched from the named repository at the pinned commit and c
 - **[FordhamRamFan/public-domain-bible-translations](https://github.com/FordhamRamFan/public-domain-bible-translations)** at `5da94bf8efc7` (2026-09-04). No LICENSE file. The README states every text is public domain; per-text provenance is not given, so treat the claim as the repository's own.
 - **[flogvit/free-bible](https://github.com/flogvit/free-bible)** at `50e07365dfcb` (2026-12-01). Code is MIT (LICENSE). The four translations are CC BY 4.0 and say so in their own license.json. They are machine (large language model) translations made by the project.
 - **[morphgnt/sblgnt](https://github.com/morphgnt/sblgnt)** at `aaed91e57c8e` (2024-01-21). Two licenses apply. The SBLGNT text: its publishers license it CC BY 4.0 (sblgnt.com/license), but this repository's README still points to the older SBLGNT license terms, so confirm at sblgnt.com/license before relying on it. MorphGNT's own parsing and lemmatisation: CC BY-SA 3.0. The files carry no Strong's numbers.
+- **[openscriptures/morphhb](https://github.com/openscriptures/morphhb)** at `db6c5c9b46b8` (2026-11-14). The text of the Westminster Leningrad Codex is public domain; the lemma and morphology data are CC BY 4.0 (LICENSE.md).
 
 ## Texts
 
@@ -40,6 +41,7 @@ Every text below is fetched from the named repository at the pinned commit and c
 | Versión Biblia Libre / Spanish Free Bible Version (`vbl`) | es | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [spa-vbl.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-vbl.usfx.xml) |
 | SBL Greek New Testament (MorphGNT) (`sblgnt`) | grc | [CC BY 4.0 (text) / CC BY-SA 3.0 (morphology)](https://sblgnt.com/license/) | [morphgnt-sblgnt](https://github.com/morphgnt/sblgnt/tree/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d) |
 | Hebrew Leningrad Codex (tanach.us text) (`hlc`) | he | [Free to copy; cite version 26.0](http://www.tanach.us/License.html) | [heb-leningrad.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/heb-leningrad.usfx.xml) |
+| Hebrew Old Testament (WLC, Strong's tagged) (`wlc`) | he | [Public domain text; lemma and morphology CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [wlc](https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc) |
 | Hungarian Károli Bible (`karoli`) | hu | Public Domain | [hun-karoli.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/hun-karoli.osis.xml) |
 | Italian Riveduta (Luzzi, 1924) (`riveduta`) | it | Public Domain | [ita-riveduta.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/ita-riveduta.osis.xml) |
 | Japanese Bungo (Classical) (`bungo`) | ja | Public Domain | [jpn-bungo.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/jpn-bungo.osis.xml) |
@@ -68,6 +70,10 @@ These are licensed CC BY-SA. If you copy, change or redistribute the text, you m
 
 Made by the free-bible project with large language models, not by a translation committee: Spoken English (Open Source English), Spoken Spanish (Open Source Español), Spoken Norwegian Bokmål (Open Source Norsk Bokmål), Spoken Norwegian Nynorsk (Open Source Norsk Nynorsk).
 
+## Verse numbering tables
+
+Used by `scripts/build.py` to show every text under English (KJV) verse numbers: [Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) (data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0).
+
 ## Credit lines
 
 **A Bíblia Sagrada, Tradução para Tradutores (NT).** Copyright © 2018 Ellis W. Deibler, Jr. CC BY-SA 4.0 (ebible.org/details.php?id=portft). New Testament; combined verse ranges are kept as in the source.
@@ -79,6 +85,8 @@ Made by the free-bible project with large language models, not by a translation 
 **Bíblia Desbloqueada Literal.** Wycliffe Associates, Brazilian Portuguese Unlocked Literal Bible 6.10 (door43.org), CC BY-SA 4.0. Converted from USFM to USFX by open-bibles; 2 Samuel 17:5-7 restored from an earlier revision.
 
 **Hebrew Leningrad Codex (tanach.us text).** Hebrew Leningrad Codex, tanach.us. "All biblical Hebrew text, in any format, may be viewed or copied without restriction. Citation...is appreciated. Please include the version number, 26.0, as a reference."
+
+**Hebrew Old Testament (WLC, Strong's tagged).** Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb
 
 **La Biblia en Español Sencillo.** © 2018 AudioBiblia.org / Irma Flores. La Biblia en Español Sencillo is published under CC BY 4.0 (creativecommons.org/licenses/by/4.0). It may be copied and redistributed with acknowledgment to AudioBiblia.org/Irma Flores. info@audiobiblia.org
 

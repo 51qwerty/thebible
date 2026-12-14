@@ -90,6 +90,10 @@ python3 scripts/serve.py                 # and view it at http://localhost:8000
 
 `sources/morphhb/` holds the Open Scriptures Hebrew Bible (text public domain, lemma and morphology CC BY 4.0), which the `wlc` Hebrew text is made from.
 
+## Punctuation
+
+The `web`, `asv` and `ylt` texts and their variants write apostrophes and single quotation marks as backticks. `build.py` turns them into ’ and ‘. The content files are unchanged.
+
 ## Commentary
 
 `sources/mhenry/` holds [lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete), a markdown edition of Matthew Henry's complete commentary, dedicated CC0 1.0 (the work itself is public domain). It is registered in `config/sources.json` like the Bible texts and converted by `scripts/commentary.py` into `content/commentary/mhenry/`.

@@ -1,4 +1,4 @@
-import { $, el, iconButton, copy } from './core/dom.js';
+import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
 import { loadManifest, item as dataItem, itemsOf, lexicon, isText } from './core/data.js';
 import { setBooks, books, parseRef, fmtRef, step } from './core/refs.js';
@@ -263,7 +263,11 @@ function wire() {
   $('#goto').addEventListener('submit', (e) => {
     e.preventDefault();
     const r = parseRef($('#ref').value);
-    if (r) setPassage(r); else $('#ref').setAttribute('aria-invalid', 'true');
+    if (r) setPassage(r);
+    else {
+      $('#ref').setAttribute('aria-invalid', 'true');
+      toast(`Could not find “${$('#ref').value.trim()}”. Try a form like John 3:16.`);
+    }
   });
   $('#ref').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
   $('#prev').onclick = () => { const r = step(S.passage, -1); if (r) setPassage(r); };

@@ -258,7 +258,8 @@ export default {
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => ctx.open(c.id));
       add('Add a note', () => ctx.open('notes'));
-      const first = rows[0];
+      // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
+      const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
       if (first) add('Copy verse', () => copy(`“${plain(first.v[n - 1])}” — ${fmtRef({ ...p, v: n, ve: undefined })} (${first.it.short})`));
       add('Copy link', () => copy(ctx.link({ ...p, v: n, ve: undefined })));
       document.body.append(m);

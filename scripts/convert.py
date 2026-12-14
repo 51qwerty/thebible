@@ -5,25 +5,37 @@ Tagged text ("tagged-1") is what the site reads for word-level data:
         {"n": 1, "verses": [{"n": 1, "w": [[text, post, strongs, morph, lemma], ...]}, {"n": 2, "t": "plain text"}]}]}]}
 A token is [text, post, strongs, morph, lemma]; trailing empty items are dropped. `post` is punctuation attached
 after the word. `strongs` is a space-separated list such as "H430" or "G976".
+
+Supported inputs (all verified against the files in github.com/seven1m/open-bibles):
+    USFX      <v id="1"/> ... <ve/> milestones, optional <w s="H430"> Strong's words, <wj> words of Jesus
+    Zefania   <BIBLEBOOK bnumber><CHAPTER cnumber><VERS vnumber>, optional <gr str="H430">
+    OSIS      container verses (<verse osisID>...</verse>) and milestone verses (sID/eID), <w lemma="strong:H430">,
+              <q who="Jesus"> for red letters
+convert_bible() sniffs the format and returns (tagged, red, info).
 """
 import csv
 import re
 import xml.etree.ElementTree as ET
 
-from canon import ORDER, osis_id
+from canon import APOCRYPHA, NAMES, ORDER, USFM_TO_OSIS, osis_id
 
-STRONG = re.compile(r"strong:([HG])0*(\d+)", re.I)
-MAQAF = "\u05be"
-OPENERS = set("“‘([«¿¡")
-SKIP = {"note", "rdg"}
+MAQAF = "־"
+OPENERS = set("“‘([«¿¡„‚")
+STRONG = re.compile(r"\b([HG])\s*0*(\d+)", re.I)
+LETTERWORD = re.compile(r"[^\W\d_][^\W\d_’'\-]*")
+LIMIT = {"H": 8674, "G": 5624}  # higher numbers in some modules are grammar codes, not lexicon entries
 
 
-def _ids(lemma):
+def _tag(e):
+    return e.tag.split("}")[-1]
+
+
+def strongs_ids(s):
+    """'H0430 G26a strong:H1' -> ['H430', 'G26', 'H1'] (leading zeros and letter suffixes dropped, junk ignored)."""
     out = []
-    for letter, n in STRONG.findall(lemma or ""):
+    for letter, n in STRONG.findall(s or ""):
         letter, n = letter.upper(), int(n)
-        # H8674+ / G5624+ in some modules are grammar codes, not lexicon entries
-        if 0 < n <= (8674 if letter == "H" else 5624):
+        if 0 < n <= LIMIT[letter]:
             out.append(f"{letter}{n}")
     return out
 
@@ -40,71 +52,428 @@ def render(tokens):
                    for t in tokens).strip()
 
 
-def _verse_tokens(verse):
-    toks, pend = [], [""]
+class Collector:
+    """Receives text / words / verse boundaries from a format-specific walker and builds tagged-1 data."""
 
-    def add_text(s):
-        for piece in (s or "").split():
-            if not any(c.isalnum() for c in piece):
+    def __init__(self):
+        self.books = {}       # osis -> chapter -> verse -> tokens
+        self.red = {}         # "Matt.5.3" -> set of token indexes in red
+        self.ranges = {}      # (osis, c, n) -> last verse of a combined range
+        self.book = self.chap = self.cur = None
+        self.pend = ""
+        self.red_depth = 0
+        self.glue = False     # True while the last thing emitted ended without whitespace
+        self.warnings = []
+
+    # -- structure
+    def start_book(self, osis):
+        self.book, self.chap, self.cur = osis, None, None
+
+    def start_chapter(self, n):
+        self.chap, self.cur, self.pend, self.glue = n, None, "", False
+
+    def start_verse(self, n, to=None):
+        self.cur, self.pend, self.glue = None, "", False
+        if self.book is None or self.chap is None or n < 1:
+            return
+        self.cur = (self.book, self.chap, n)
+        self.books.setdefault(self.book, {}).setdefault(self.chap, {}).setdefault(n, [])
+        if to and to > n:
+            self.ranges[(self.book, self.chap, n)] = to
+
+    def end_verse(self):
+        self.cur, self.pend, self.glue = None, "", False
+
+    # -- content
+    def _toks(self):
+        b, c, n = self.cur
+        return self.books[b][c][n]
+
+    def _mark(self):
+        if self.red_depth:
+            b, c, n = self.cur
+            self.red.setdefault(f"{b}.{c}.{n}", set()).add(len(self._toks()) - 1)
+
+    def text(self, s):
+        if self.cur is None or not s:
+            return
+        toks = self._toks()
+        pieces = s.split()
+        if not pieces:
+            self.glue = False
+            return
+        for i, piece in enumerate(pieces):
+            joined = i == 0 and self.glue and not s[0].isspace()
+            if not any(ch.isalnum() for ch in piece):
                 if piece in OPENERS or not toks:
-                    pend[0] += piece
+                    self.pend += piece
                 else:
                     toks[-1][1] += piece
+            elif joined and toks and not self.pend:
+                toks[-1][0] += piece  # same word split by markup, e.g. <w gloss="かみ">神</w>は
+                self._mark()
             else:
-                toks.append([pend[0] + piece, "", "", "", ""])
-                pend[0] = ""
+                toks.append([self.pend + piece, "", "", "", ""])
+                self.pend = ""
+                self._mark()
+        self.glue = not s[-1].isspace()
 
-    def walk(e):
-        add_text(e.text)
-        for c in e:
-            tag = c.tag.split("}")[-1]
-            if tag == "w":
-                word = "".join(c.itertext()).strip()
-                if word:
-                    toks.append([pend[0] + word, "", " ".join(_ids(c.get("lemma"))), c.get("morph", ""), ""])
-                    pend[0] = ""
-            elif tag not in SKIP:
-                walk(c)
-            add_text(c.tail)
+    def word(self, text, strongs="", morph="", lemma=""):
+        text = (text or "").strip()
+        if self.cur is None or not text:
+            return
+        self._toks().append([self.pend + text, "", strongs, morph, lemma])
+        self.pend = ""
+        self.glue = True
+        self._mark()
 
-    walk(verse)
-    return [_trim(t) for t in toks]
+    # -- result
+    def tagged(self):
+        if not self.books:
+            raise ValueError("No verses were found in this file.")
+        return _pack({b: {c: {n: [_trim(t) for t in v] for n, v in vs.items() if v} for c, vs in chs.items()}
+                      for b, chs in self.books.items()})
 
-
-def osis_xml_to_tagged(path):
-    """OSIS XML with container-style <verse osisID="Gen.1.1">...</verse> elements (as produced by ZefToOsis).
-    Word-level <w lemma="strong:H430"> tags become tokens; untagged text becomes plain verse text."""
-    root = ET.parse(path).getroot()
-    books = {}
-    for v in root.iter():
-        if v.tag.split("}")[-1] != "verse" or not v.get("osisID"):
-            continue
-        b, c, n = (v.get("osisID").split()[0].split(".") + ["", ""])[:3]
-        if not (b and c.isdigit() and n.isdigit()):
-            continue
-        toks = _verse_tokens(v)
-        if toks:
-            books.setdefault(b, {}).setdefault(int(c), {})[int(n)] = toks
-    if not books:
-        raise ValueError("No <verse osisID=...> containers found. Milestone-style OSIS (sID/eID) is not supported yet.")
-    return _pack(books)
+    def red_letter(self):
+        """{"Matt.5.3": 1} for whole verses, {"Matt.5.3": [[a, z], ...]} for part of a verse (word indexes, z exclusive).
+        Indexes follow what bible.js counts: token index for tagged verses, letter-run index for plain text."""
+        out = {}
+        for ref, idx in self.red.items():
+            b, c, n = ref.split(".")
+            toks = [t for t in self.books.get(b, {}).get(int(c), {}).get(int(n), [])]
+            if not toks:
+                continue
+            tagged = any(len(t) > 2 and t[2] for t in toks)
+            if tagged:
+                marks = sorted(idx)
+                total = len(toks)
+            else:  # plain text: re-count by letter runs in the rendered string
+                marks, k = [], 0
+                for i, t in enumerate(toks):
+                    for _ in LETTERWORD.finditer(t[0] + (t[1] if len(t) > 1 else "")):
+                        if i in idx:
+                            marks.append(k)
+                        k += 1
+                total = k
+            if not marks:
+                continue
+            if len(marks) >= total:
+                out[ref] = 1
+                continue
+            spans, a, z = [], marks[0], marks[0] + 1
+            for m in marks[1:]:
+                if m == z:
+                    z += 1
+                else:
+                    spans.append([a, z]); a, z = m, m + 1
+            spans.append([a, z])
+            out[ref] = spans
+        return out
 
 
 def _pack(books):
     out = []
-    for b in sorted(books, key=lambda x: ORDER.index(x) if x in ORDER else 999):
+    for b in sorted(books, key=lambda x: ORDER.index(x) if x in ORDER else 999 + list(APOCRYPHA).index(x) if x in APOCRYPHA else 2000):
         chapters = []
         for c in sorted(books[b]):
             verses = []
             for n in sorted(books[b][c]):
                 toks = books[b][c][n]
-                if any(len(t) > 2 and t[2] for t in toks):
+                if any(len(t) > 2 and t[2] or len(t) > 3 and (t[3] or (len(t) > 4 and t[4])) for t in toks):
                     verses.append({"n": n, "w": toks})
                 else:
                     verses.append({"n": n, "t": render(toks)})
             chapters.append({"n": c, "verses": verses})
         out.append({"osisID": b, "chapters": chapters})
     return {"format": "tagged-1", "books": out}
+
+
+# ---- USFX ------------------------------------------------------------------------------------------------------------
+USFX_SKIP = {"f", "fe", "x", "ef", "ex", "rem", "fig", "periph", "va", "vp", "ca", "cp", "cl", "sts", "ide", "toc", "h", "id"}
+
+
+def usfx_to_collector(path):
+    root = ET.parse(path).getroot()
+    C = Collector()
+
+    def walk(e):
+        C.text(e.text)
+        for c in e:
+            t = _tag(c)
+            if t in USFX_SKIP:
+                pass
+            elif t == "c":
+                try:
+                    C.start_chapter(int(re.match(r"\d+", c.get("id", "")).group()))
+                except (AttributeError, ValueError):
+                    pass
+            elif t == "v":
+                m = re.match(r"(\d+)\D*?(?:-|–|,)\s*(\d+)", c.get("id", "")) or re.match(r"(\d+)", c.get("id", ""))
+                if m:
+                    C.start_verse(int(m.group(1)), int(m.group(2)) if m.lastindex and m.lastindex > 1 else None)
+            elif t == "ve":
+                C.end_verse()
+            elif t == "w" and strongs_ids(c.get("s") or c.get("strong") or c.get("lemma")):
+                C.word("".join(c.itertext()), " ".join(strongs_ids(c.get("s") or c.get("strong") or c.get("lemma"))), c.get("morph", ""))
+            elif t == "wj":
+                C.red_depth += 1
+                walk(c)
+                C.red_depth -= 1
+            elif t == "book":
+                pass
+            else:
+                walk(c)
+            C.text(c.tail)
+
+    for book in root.iter("book"):
+        osis = USFM_TO_OSIS.get(book.get("id", "").upper())
+        if osis:
+            C.start_book(osis)
+            walk(book)
+            C.end_verse()
+        elif book.get("id", "").upper() not in ("FRT", "GLO", "TDX", "CNC", "BAK", "OTH", "INT", "XXA", "XXB", "XXC"):
+            C.warnings.append(f"book id {book.get('id')} not recognised, skipped")
+    return C
+
+
+# ---- Zefania ---------------------------------------------------------------------------------------------------------
+def zefania_to_collector(path):
+    root = ET.parse(path).getroot()
+    C = Collector()
+    drop = {"NOTE", "XREF", "REMARK", "CAPTION", "DIV"}
+
+    def walk(e):
+        C.text(e.text)
+        for c in e:
+            t = _tag(c)
+            if t in drop:
+                pass
+            elif t == "gr" and strongs_ids(c.get("str")):
+                C.word("".join(c.itertext()), " ".join(strongs_ids(c.get("str"))))
+            else:
+                walk(c)
+            C.text(c.tail)
+
+    for bb in root.iter("BIBLEBOOK"):
+        try:
+            num = int(bb.get("bnumber", "0"))
+        except ValueError:
+            num = 0
+        osis = ORDER[num - 1] if 1 <= num <= len(ORDER) else osis_id(bb.get("bsname") or "") or osis_id(bb.get("bname") or "")
+        if not osis:
+            C.warnings.append(f"book {bb.get('bname') or num} not recognised, skipped")
+            continue
+        C.start_book(osis)
+        for ch in bb.iter("CHAPTER"):
+            try:
+                C.start_chapter(int(ch.get("cnumber")))
+            except (TypeError, ValueError):
+                continue
+            for v in ch.iter("VERS"):
+                try:
+                    n = int(v.get("vnumber"))
+                except (TypeError, ValueError):
+                    continue
+                C.start_verse(n)
+                walk(v)
+                C.end_verse()
+    return C
+
+
+# ---- OSIS ------------------------------------------------------------------------------------------------------------
+OSIS_SKIP = {"note", "rdg", "reference", "header", "milestone", "index", "catchWord", "figure"}
+
+
+def osis_to_collector(path):
+    root = ET.parse(path).getroot()
+    C = Collector()
+    open_q = {}  # sID of a milestone <q who="Jesus"> -> True
+
+    def first_id(osis_ids):
+        ref = (osis_ids or "").split()[0] if osis_ids else ""
+        bits = ref.split(".")
+        if len(bits) >= 3 and bits[1].isdigit() and bits[2].isdigit():
+            return bits[0], int(bits[1]), int(bits[2])
+        return None
+
+    def begin(e):
+        got = first_id(e.get("osisID"))
+        if not got:
+            C.end_verse()
+            return
+        b, c, n = got
+        C.book, C.chap = b, c
+        refs = (e.get("osisID") or "").split()
+        last = first_id(refs[-1]) if len(refs) > 1 else None
+        C.start_verse(n, last[2] if last and last[:2] == (b, c) else None)
+
+    def walk(e):
+        C.text(e.text)
+        for c in e:
+            t = _tag(c)
+            if t == "verse":
+                if c.get("eID") and not c.get("osisID"):
+                    C.end_verse()
+                elif c.get("sID"):
+                    begin(c)
+                elif c.get("osisID"):  # container
+                    begin(c)
+                    walk(c)
+                    C.end_verse()
+            elif t == "q" and (c.get("sID") or c.get("eID")):
+                if c.get("sID") and c.get("who") == "Jesus":
+                    open_q[c.get("sID")] = True
+                    C.red_depth += 1
+                elif c.get("eID") and open_q.pop(c.get("eID"), None):
+                    C.red_depth -= 1
+            elif t == "q" and c.get("who") == "Jesus":
+                C.red_depth += 1
+                walk(c)
+                C.red_depth -= 1
+            elif t in OSIS_SKIP:
+                pass
+            elif t == "title":
+                if C.cur is not None and c.get("canonical") == "true":
+                    walk(c)
+            elif t == "w":
+                ids = strongs_ids(c.get("lemma")) if "strong" in (c.get("lemma") or "").lower() else []
+                if ids or c.get("morph"):
+                    C.word("".join(c.itertext()), " ".join(ids), c.get("morph", ""))
+                else:  # e.g. Japanese <w gloss="reading">: ruby text, not a word to tag
+                    walk(c)
+            elif t in ("lb", "l") and C.cur is not None:
+                walk(c)
+                C.text(" ")
+            else:
+                walk(c)
+            C.text(c.tail)
+
+    walk(root)
+    return C
+
+
+# ---- public API ------------------------------------------------------------------------------------------------------
+def sniff(path):
+    with open(path, "rb") as f:
+        head = f.read(4096).decode("utf-8", "ignore").lower()
+    if "<usfx" in head:
+        return "usfx"
+    if "<xmlbible" in head:
+        return "zefania"
+    if "<osis" in head:
+        return "osis"
+    raise ValueError("Unrecognised XML (expected USFX, Zefania or OSIS).")
+
+
+def convert_bible(path, fmt=None):
+    """Return (tagged, red_letter, info) for a USFX / Zefania / OSIS file."""
+    fmt = fmt or sniff(path)
+    C = {"usfx": usfx_to_collector, "zefania": zefania_to_collector, "osis": osis_to_collector}[fmt](path)
+    return C.tagged(), C.red_letter(), {"format": fmt, "warnings": C.warnings, "ranges": len(C.ranges)}
+
+
+def osis_xml_to_tagged(path):
+    return convert_bible(path, "osis")[0]
+
+
+def usfx_to_tagged(path):
+    return convert_bible(path, "usfx")[0]
+
+
+def zefania_to_tagged(path):
+    return convert_bible(path, "zefania")[0]
+
+
+# ---- directory-style sources ------------------------------------------------------------------------------------------
+def _book_from_number(n, abbr=""):
+    if 1 <= n <= len(ORDER):
+        return ORDER[n - 1]
+    return abbr if abbr in APOCRYPHA else osis_id(abbr)
+
+
+def fordham_to_tagged(folder):
+    """FordhamRamFan/public-domain-bible-translations: <Language>/<Translation>/NN-Abbr.json, one file per book.
+    Headings, psalm superscriptions and footnotes are not imported (verse text only)."""
+    import json
+    from pathlib import Path
+    books = {}
+    for f in sorted(Path(folder).glob("[0-9][0-9]*-*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        b = _book_from_number(int(d.get("number") or 0), d.get("abbreviation", ""))
+        if not b:
+            continue
+        for ch in d.get("chapters", []):
+            for v in ch.get("verses", []):
+                text = (v.get("text") or "").strip()
+                if text and v.get("verse"):
+                    books.setdefault(b, {}).setdefault(int(ch["chapter"]), {})[int(v["verse"])] = [[text, "", "", "", ""]]
+    if not books:
+        raise ValueError(f"No books found in {folder}")
+    return _pack(books)
+
+
+def freebible_to_tagged(folder):
+    """flogvit/free-bible: generate/bibles_raw/<id>/<bookId>/<chapterId>.json, each a list of verse objects.
+    Only `text` is imported (alternative readings and footnotes are left in the upstream repository)."""
+    import json
+    from pathlib import Path
+    books = {}
+    for f in Path(folder).glob("*/*.json"):
+        if not (f.parent.name.isdigit() and f.stem.isdigit()):
+            continue
+        b = _book_from_number(int(f.parent.name))
+        if not b:
+            continue
+        for v in json.loads(f.read_text(encoding="utf-8")):
+            text = (v.get("text") or "").strip()
+            if text and v.get("verseId"):
+                books.setdefault(b, {}).setdefault(int(v["chapterId"]), {})[int(v["verseId"])] = [[text, "", "", "", ""]]
+    if not books:
+        raise ValueError(f"No chapters found in {folder}")
+    return _pack(books)
+
+
+def strongs_bridge(tagged):
+    """lemma -> most frequent Strong's id, learned from an existing tagged original (e.g. Nestle 1904)."""
+    import collections
+    import unicodedata
+    votes = collections.defaultdict(collections.Counter)
+    for b in tagged.get("books", []):
+        for ch in b["chapters"]:
+            for v in ch["verses"]:
+                for t in v.get("w", []):
+                    if len(t) > 4 and t[2] and t[4]:
+                        votes[unicodedata.normalize("NFC", t[4])][t[2]] += 1
+    return {lemma: c.most_common(1)[0][0] for lemma, c in votes.items()}
+
+
+def morphgnt_to_tagged(folder, bridge=None):
+    """morphgnt/sblgnt: NN-Bk-morphgnt.txt, columns: ref(BBCCVV) pos parse text word normalized lemma.
+    `bridge` maps lemma -> Strong's id (see strongs_bridge) because MorphGNT carries no Strong's numbers.
+    Returns (tagged, stats)."""
+    import unicodedata
+    from pathlib import Path
+    books, n_words, n_linked = {}, 0, 0
+    for f in sorted(Path(folder).glob("[0-9][0-9]-*-morphgnt.txt")):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            c = line.split()
+            if len(c) < 7 or not re.fullmatch(r"\d{6}", c[0]):
+                continue
+            bk, ch, vs = int(c[0][:2]), int(c[0][2:4]), int(c[0][4:])
+            b = _book_from_number(39 + bk)
+            if not b:
+                continue
+            raw, word, lemma = c[3], c[4], c[6]
+            i = raw.find(word)
+            pre, post = (raw[:i], raw[i + len(word):]) if i >= 0 else ("", "")
+            sid = (bridge or {}).get(unicodedata.normalize("NFC", lemma), "")
+            n_words += 1
+            n_linked += bool(sid)
+            morph = (c[1].rstrip("-") + " " + c[2].strip("-")).strip()
+            books.setdefault(b, {}).setdefault(ch, {}).setdefault(vs, []).append(_trim([pre + word, post, sid, morph, lemma]))
+    if not books:
+        raise ValueError(f"No MorphGNT files found in {folder}")
+    return _pack(books), {"words": n_words, "linked": n_linked}
 
 
 def nestle_csv_to_tagged(path):

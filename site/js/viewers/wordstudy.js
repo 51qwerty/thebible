@@ -72,6 +72,9 @@ function study(ctx) {
 
     if (w.strongs?.length) {
       ids = w.strongs;
+    } else if (!w.typed && w.lang && w.lang !== 'en' && w.lang !== 'he' && w.lang !== 'grc') {
+      body.replaceChildren(el('p', { class: 'muted' }, 'Word lookups work in English texts and in texts that carry Strong’s numbers. Open the Hebrew or Greek text, or search a Strong’s number above.'));
+      return;
     } else {
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
       let matched = [];

@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""Fetch, convert and document the Bible texts listed in config/sources.json. Standard library + git only.
+
+  python3 scripts/sources.py status               what is configured, pinned, fetched and imported
+  python3 scripts/sources.py sync                 fetch (at the pinned commits) and import every enabled item
+  python3 scripts/sources.py fetch [id ...]       download only
+  python3 scripts/sources.py import [id ...]      convert only (needs a previous fetch)
+  python3 scripts/sources.py pin [--repo KEY]     move the pinned commit to the upstream's current HEAD (then review the diff)
+  python3 scripts/sources.py notices              rewrite NOTICE.md from the registry
+
+Every upstream file is fetched with `git` at a pinned commit, so a build today and a build next year read the same
+bytes, and the license and source links written into each content/<type>/<id>/meta.json point at that exact commit.
+To use your own fork instead of the upstream, set its URL under "forks" in config/sources.json (see docs/SOURCES.md).
+"""
+import argparse
+import datetime
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import convert  # noqa: E402
+from canon import NAMES, OT, ORDER  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+REG = ROOT / "config" / "sources.json"
+CACHE = ROOT / ".cache" / "sources"
+CONTENT = ROOT / "content"
+GEN = "text.generated.json"
+GENRED = "redletter.generated.json"
+
+
+# ---- registry ----------------------------------------------------------------------------------------------------
+def load():
+    return json.loads(REG.read_text(encoding="utf-8"))
+
+
+def save(reg):
+    REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def repo_url(reg, key):
+    return (reg.get("forks") or {}).get(key) or reg["repos"][key]["url"]
+
+
+def pick(reg, ids, include_disabled=False):
+    items = reg["items"]
+    if ids:
+        known = {i["id"] for i in items}
+        bad = [i for i in ids if i not in known]
+        if bad:
+            sys.exit(f"Unknown id(s): {', '.join(bad)}. Run `python3 scripts/sources.py status` for the list.")
+        return [i for i in items if i["id"] in ids]
+    return [i for i in items if i.get("enabled", True) or include_disabled]
+
+
+def git(*args, cwd=None, check=True):
+    p = subprocess.run(["git", *args], cwd=cwd, capture_output=True, text=True)
+    if check and p.returncode:
+        sys.exit(f"git {' '.join(args)} failed:\n{p.stderr.strip() or p.stdout.strip()}")
+    return p
+
+
+def patterns(item):
+    """Sparse-checkout patterns (gitignore style, anchored at the repo root) for one registry item."""
+    if item.get("sparse"):
+        return list(item["sparse"])
+    path = item["path"].strip("/")
+    is_dir = item["format"] in ("fordham-json", "freebible-json", "morphgnt")
+    pats = ["/" + path + ("/" if is_dir and path != "." else "")]
+    return pats + ["/" + p for p in item.get("extra_files", [])]
+
+
+def source_path(item):
+    return CACHE / item["repo"] / ("" if item["path"] == "." else item["path"])
+
+
+# ---- fetch -------------------------------------------------------------------------------------------------------
+def fetch_repo(reg, key, items):
+    sha = reg["repos"][key]["ref"]
+    url = repo_url(reg, key)
+    d = CACHE / key
+    d.mkdir(parents=True, exist_ok=True)
+    if not (d / ".git").exists():
+        git("init", "-q", cwd=d)
+        git("sparse-checkout", "init", "--no-cone", cwd=d)
+    if git("remote", cwd=d).stdout.split():
+        git("remote", "set-url", "origin", url, cwd=d)
+    else:
+        git("remote", "add", "origin", url, cwd=d)
+    pats = sorted({p for it in items for p in patterns(it)})
+    git("sparse-checkout", "set", "--no-cone", *pats, cwd=d)
+    if git("cat-file", "-e", f"{sha}^{{commit}}", cwd=d, check=False).returncode:
+        print(f"  {key}: fetching {sha[:10]} from {url}")
+        p = git("fetch", "-q", "--depth", "1", "--filter=blob:none", "origin", sha, cwd=d, check=False)
+        if p.returncode:
+            sys.exit(f"Could not fetch commit {sha} from {url}.\n{p.stderr.strip()}\n"
+                     "If this is a fork, make sure it contains that commit (sync the fork with its upstream first).")
+    git("checkout", "-q", "--detach", sha, cwd=d)
+    head = git("rev-parse", "HEAD", cwd=d).stdout.strip()
+    if head != sha:
+        sys.exit(f"{key}: checked out {head}, expected {sha}")
+    missing = [it["id"] for it in items if not source_path(it).exists()]
+    if missing:
+        sys.exit(f"{key}: path not found at the pinned commit for: {', '.join(missing)}. Check `path` in config/sources.json.")
+
+
+def cmd_fetch(a, reg=None):
+    reg = reg or load()
+    by = {}
+    for it in pick(reg, a.ids):
+        by.setdefault(it["repo"], []).append(it)
+    for key, items in by.items():
+        fetch_repo(reg, key, items)
+    print(f"Fetched {sum(len(v) for v in by.values())} item(s) from {len(by)} repo(s) into {CACHE.relative_to(ROOT)}")
+
+
+# ---- import ------------------------------------------------------------------------------------------------------
+def coverage(tagged):
+    """(human text, partial?) describing which books a text contains."""
+    ids = [b["osisID"] for b in tagged["books"]]
+    ot = sum(1 for b in ids if b in OT)
+    nt = sum(1 for b in ids if b in NAMES and b not in OT)
+    other = len(ids) - ot - nt
+    miss = lambda pool: [b for b in pool if b not in ids]  # noqa: E731
+    if ot == 39 and nt == 27:
+        return "Complete: 66 books" + (f" plus {other} deuterocanonical or other books" if other else ""), False
+    if ot == 0 and nt >= 1:
+        m = miss(ORDER[39:])
+        if nt == 27:
+            return "New Testament only (27 books)", False
+        return (f"New Testament only: {nt} of 27 books" + (f" (missing {', '.join(m)})" if 0 < len(m) <= 4 else "")), True
+    if nt == 0 and ot >= 1:
+        m = miss(OT)
+        if ot == 39:
+            return "Old Testament only (39 books)", False
+        return (f"Old Testament only: {ot} of 39 books" + (f" (missing {', '.join(m)})" if 0 < len(m) <= 4 else "")), True
+    return f"Partial: {ot} of 39 Old Testament and {nt} of 27 New Testament books", True
+
+
+def blob_url(reg, it):
+    base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
+    sha = reg["repos"][it["repo"]]["ref"]
+    kind = "tree" if it["format"] in ("fordham-json", "freebible-json", "morphgnt") else "blob"
+    return f"{base}/{kind}/{sha}" + ("" if it["path"] == "." else "/" + it["path"])
+
+
+def build_key(reg, it):
+    h = hashlib.sha1()
+    h.update(json.dumps(it, sort_keys=True).encode())
+    h.update(reg["repos"][it["repo"]]["ref"].encode())
+    for f in ("convert.py", "canon.py"):
+        h.update((Path(__file__).resolve().parent / f).read_bytes())
+    return h.hexdigest()[:12]
+
+
+def find_content(item_id):
+    return [p.parent for p in CONTENT.glob("*/*/meta.json") if p.parent.name == item_id]
+
+
+def write_json(path, obj):
+    path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
+def import_item(reg, it, force=False, adopt=False):
+    d = CONTENT / it["type"] / it["id"]
+    others = [p for p in find_content(it["id"]) if p != d]
+    if others:
+        print(f"  SKIP {it['id']}: id already used by {others[0].relative_to(ROOT)}; rename it in config/sources.json")
+        return False
+    mf = d / "meta.json"
+    old = json.loads(mf.read_text(encoding="utf-8")) if mf.exists() else {}
+    if old and old.get("managed") != "sources" and not adopt:
+        print(f"  SKIP {it['id']}: {mf.relative_to(ROOT)} was not created by this tool (use --adopt to replace it)")
+        return False
+    key = build_key(reg, it)
+    if not force and old.get("build_key") == key and (d / GEN).exists():
+        print(f"  {it['id']}: up to date")
+        return True
+    src = source_path(it)
+    if not src.exists():
+        print(f"  SKIP {it['id']}: not fetched yet (run `python3 scripts/sources.py fetch {it['id']}`)")
+        return False
+
+    red, extra = {}, {}
+    fmt = it["format"]
+    if fmt in ("usfx", "zefania", "osis"):
+        tagged, red, info = convert.convert_bible(src, fmt)
+        for w in info["warnings"][:3]:
+            print(f"    note: {w}")
+    elif fmt == "fordham-json":
+        tagged = convert.fordham_to_tagged(src)
+    elif fmt == "freebible-json":
+        tagged = convert.freebible_to_tagged(src)
+    elif fmt == "morphgnt":
+        bridge = {}
+        bf = CONTENT / it["bridge_from"] / "text.json" if it.get("bridge_from") else None
+        if bf and bf.exists():
+            bridge = convert.strongs_bridge(json.loads(bf.read_text(encoding="utf-8")))
+        elif bf:
+            print(f"    note: {bf.relative_to(ROOT)} not found, so Strong's numbers cannot be linked. Run the migration, then re-run this import.")
+        tagged, st = convert.morphgnt_to_tagged(src, bridge)
+        if st["linked"]:
+            extra["note"] = f"Strong's numbers were linked for {st['linked'] * 100 // st['words']}% of words by matching lemmas with the Nestle 1904 text."
+        else:
+            it = {**it, "tagging": "none"}
+    else:
+        sys.exit(f"{it['id']}: unknown format {fmt}")
+
+    cov, partial = coverage(tagged)
+    d.mkdir(parents=True, exist_ok=True)
+    write_json(d / GEN, tagged)
+    for stale in (d / GENRED,):
+        stale.unlink(missing_ok=True)
+    if red:
+        write_json(d / GENRED, red)
+    for rel in it.get("extra_files", []):
+        s = CACHE / it["repo"] / rel
+        if s.exists():
+            shutil.copyfile(s, d / "upstream-license.json")
+
+    r = reg["repos"][it["repo"]]
+    meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
+                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order") if k in it}
+    meta.update(
+        source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
+        source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
+        coverage=cov, partial=partial, managed="sources", build_key=key, file=GEN,
+        **({"redfile": GENRED} if red else {}), **extra)
+    if it.get("note"):
+        meta["note"] = (meta.get("note", "") + " " + it["note"]).strip()
+    write_json(mf, {k: v for k, v in meta.items() if v not in (None, "")})
+    nred = f", {len(red)} red-letter verses" if red else ""
+    print(f"  {it['id']}: {cov}{nred}, {(d / GEN).stat().st_size / 1e6:.1f} MB")
+    return True
+
+
+def cmd_import(a, reg=None):
+    reg = reg or load()
+    ok = sum(import_item(reg, it, a.force, a.adopt) for it in pick(reg, a.ids))
+    print(f"Imported {ok} item(s). Next: python3 scripts/build.py")
+
+
+def cmd_sync(a):
+    reg = load()
+    cmd_fetch(a, reg)
+    cmd_import(a, reg)
+
+
+# ---- status / pin / notices ----------------------------------------------------------------------------------------
+def cmd_status(a):
+    reg = load()
+    print(f"{'id':16} {'type':11} {'lang':5} {'on':3} {'repo@commit':26} {'imported':9} license")
+    for it in reg["items"]:
+        r = reg["repos"][it["repo"]]
+        mf = CONTENT / it["type"] / it["id"] / "meta.json"
+        state = "-"
+        if mf.exists():
+            m = json.loads(mf.read_text(encoding="utf-8"))
+            state = "yes" if m.get("build_key") == build_key(reg, it) and (mf.parent / GEN).exists() else "stale"
+        print(f"{it['id']:16} {it['type']:11} {it['lang']:5} {'yes' if it.get('enabled', True) else 'no':3} {it['repo'] + '@' + r['ref'][:7]:26} {state:9} {it['license']}")
+    print("\nRepositories:")
+    for k, r in reg["repos"].items():
+        fork = (reg.get("forks") or {}).get(k)
+        print(f"  {k:16} {r['url']} @ {r['ref'][:10]} ({r.get('commit_date', '?')})" + (f"  -> using fork {fork}" if fork else ""))
+
+
+def cmd_pin(a):
+    reg = load()
+    for key, r in reg["repos"].items():
+        if a.repo and key != a.repo:
+            continue
+        ref = a.ref or "HEAD"
+        url = repo_url(reg, key)   # follows the fork when one is configured
+        out = git("ls-remote", url, ref, check=False).stdout.split()
+        if not out:
+            print(f"  {key}: could not resolve {ref} at {url}")
+            continue
+        if out[0] == r["ref"]:
+            print(f"  {key}: already at {out[0][:10]}")
+            continue
+        print(f"  {key}: {r['ref'][:10]} -> {out[0][:10]}")
+        print(f"     review: {url}/compare/{r['ref'][:10]}...{out[0][:10]}")
+        r["ref"], r["commit_date"] = out[0], datetime.date.today().isoformat()
+    reg["checked"] = datetime.date.today().isoformat()
+    save(reg)
+    print("Registry updated. Re-run `sync`, check the texts, then commit config/sources.json.")
+
+
+def cmd_notices(a):
+    reg = load()
+    its = [i for i in reg["items"] if i.get("enabled", True)]
+    out = ["# Notices: third-party Bible texts", "",
+           "Generated by `python3 scripts/sources.py notices` from `config/sources.json`. Do not edit by hand.", "",
+           "Every text below is fetched from the named repository at the pinned commit and converted without changing its wording "
+           "(markup, headings, footnotes and cross references are dropped; verse text, and where present Strong's numbers and red-letter marks, are kept). "
+           "Share-alike texts keep their license when redistributed here.", "",
+           "## Repositories", ""]
+    for k, r in reg["repos"].items():
+        out += [f"- **[{r['url'].split('github.com/')[-1]}]({r['url']})** at `{r['ref'][:12]}` ({r.get('commit_date', '')}). {r.get('license_note', '')}"]
+    out += ["", "## Texts", "", "| Text | Language | License | Source (pinned) |", "|---|---|---|---|"]
+    for it in sorted(its, key=lambda i: (i["lang"], i["name"])):
+        lic = f"[{it['license']}]({it['license_url']})" if it.get("license_url") else it["license"]
+        out.append(f"| {it['name']} (`{it['id']}`) | {it['lang']} | {lic} | [{it['path'] if it['path'] != '.' else it['repo']}]({blob_url(reg, it)}) |")
+    sa = [i for i in its if i.get("share_alike")]
+    if sa:
+        out += ["", "## Share-alike texts", "",
+                "These are licensed CC BY-SA. If you copy, change or redistribute the text, you must credit the source, say what you changed, "
+                "and release your version under the same license: " + ", ".join(i["name"] for i in sa) + "."]
+    mt = [i for i in its if i.get("machine_translation")]
+    if mt:
+        out += ["", "## Machine translations", "",
+                "Made by the free-bible project with large language models, not by a translation committee: " + ", ".join(i["name"] for i in mt) + "."]
+    out += ["", "## Credit lines", ""]
+    for it in sorted(its, key=lambda i: i["name"]):
+        if it.get("attribution"):
+            out += [f"**{it['name']}.** {it['attribution']}", ""]
+    (ROOT / "NOTICE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    print("Wrote NOTICE.md")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name, fn, helptext in (("fetch", cmd_fetch, "download at the pinned commits"), ("import", cmd_import, "convert into content/"),
+                               ("sync", cmd_sync, "fetch + import")):
+        p = sub.add_parser(name, help=helptext)
+        p.add_argument("ids", nargs="*")
+        p.add_argument("--force", action="store_true", help="re-convert even if up to date")
+        p.add_argument("--adopt", action="store_true", help="replace items that were not created by this tool")
+        p.set_defaults(fn=fn)
+    sub.add_parser("status").set_defaults(fn=cmd_status)
+    p = sub.add_parser("pin")
+    p.add_argument("--repo")
+    p.add_argument("--ref", help="branch or tag to resolve (default: the upstream HEAD)")
+    p.set_defaults(fn=cmd_pin)
+    sub.add_parser("notices").set_defaults(fn=cmd_notices)
+    a = ap.parse_args()
+    a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

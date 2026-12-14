@@ -1,6 +1,6 @@
 # To-do
 
-Work through steps 1 to 4 in order. Each step is finished when its "Done when" line is true. Background is in [PLAN.md](PLAN.md), and all review findings are in [FEATURES.md](../FEATURES.md).
+Work through steps 1 to 4 in order. Each step is finished when its "Done when" line is true. Background is in [PLAN.md](PLAN.md), and the request and all review findings are in [FEATURE.md](../FEATURE.md).
 
 ## Step 1: phone Library and Word Study (built, needs a phone check)
 
@@ -66,7 +66,7 @@ Later
 
 - [x] Step 3: remove the legacy `vulgate` and use `clementine` (decided)
 - [x] Step 4: the full Matthew Henry (decided)
-- [ ] Any time: merge `FEATURES.md` into `FEATURE.md`, or keep both?
+- [x] Merge `FEATURES.md` into `FEATURE.md` (done)
 
 ## After step 4
 

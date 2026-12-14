@@ -16,7 +16,7 @@ export function el(tag, a, ...kids) {
 }
 
 // Case- and accent-insensitive form (also strips Hebrew points and Greek accents).
-export const norm = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const norm = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase();
 
 const ICONS = {
   link: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',

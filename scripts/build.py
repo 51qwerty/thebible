@@ -104,6 +104,23 @@ def move_red(red, places):
     return out
 
 
+# A backtick in a source text is a flattened quote mark ("God`s", "said, `Let light be;`"). It opens a quotation
+# when a word follows it and none runs into it; otherwise it closes one or is an apostrophe.
+OPENING_QUOTE = re.compile(r'(?<![^\s(\[\-\u2014"\u201c\u2018])`(?=\S)')
+
+
+def fix_quotes(books):
+    fix = lambda s: OPENING_QUOTE.sub("\u2018", s).replace("`", "\u2019") if "`" in s else s  # noqa: E731
+    for chapters in books.values():
+        for chapter in chapters:
+            for i, verse in enumerate(chapter):
+                if isinstance(verse, str):
+                    chapter[i] = fix(verse)
+                else:
+                    for token in verse or []:
+                        token[0] = fix(token[0])
+
+
 def build_text(m, conc):
     f = m["_dir"] / m.get("file", "text.json")
     if not f.exists():
@@ -111,6 +128,7 @@ def build_text(m, conc):
         return None
     try:
         books = read_text(f)
+        fix_quotes(books)
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None

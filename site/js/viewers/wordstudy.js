@@ -1,6 +1,6 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, getConcordance } from '../core/data.js';
+import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance } from '../core/data.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 
@@ -122,24 +122,61 @@ function study(ctx) {
   return { refresh() {}, destroy: un };
 }
 
+// Text of an entry: *words* are emphasis, {Ps.46.5|Ps 46:5} is a reference that moves the passage.
+function rich(ctx, text) {
+  return text.split(/\{([^|{}]+\|[^{}]*)\}|\*([^*]+)\*/).map((s, i) => {
+    if (s === undefined) return '';
+    if (i % 3 === 2) return el('em', {}, s);
+    if (i % 3 === 0) return s;
+    const [ref, label] = s.split('|');
+    const [b, c, verses] = ref.split('.');
+    const [v, ve] = (verses || '').split('-').map(Number);
+    return el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b, c: +c, ...(v ? { v } : {}), ...(ve ? { ve } : {}) }) }, label);
+  });
+}
+
 function dictionary(ctx) {
-  const { host, bar } = ctx;
+  const { host, bar, item } = ctx;
+  const indexed = !!item.features?.index; // headings listed and searched anywhere, not only from the first letter
   const list = el('div', { class: 'sugg' });
   const out = el('div', { class: 'ws' });
-  const input = el('input', { type: 'search', placeholder: 'Look up a word', 'aria-label': 'Look up a word', autocomplete: 'off' });
-  async function define(w) {
-    const d = await getDictionary(w, ctx.item.id);
-    out.replaceChildren(d ? el('article', { class: 'entry' }, el('h3', {}, d.word), ...d.text.split('\n').map((t) => el('p', {}, t)), el('p', { class: 'muted' }, d.source))
+  const input = el('input', { type: 'search', placeholder: indexed ? 'Search the headings' : 'Look up a word', 'aria-label': 'Look up a word', autocomplete: 'off' });
+  let headings = [];
+  const matching = (q) => {
+    const n = q.trim().toLowerCase();
+    if (!n) return headings;
+    const starts = headings.filter(([t]) => t.toLowerCase().startsWith(n));
+    return [...starts, ...headings.filter(([t]) => !t.toLowerCase().startsWith(n) && t.toLowerCase().includes(n))];
+  };
+  async function define(w, heading) {
+    const d = await getDictionary(w, item.id);
+    out.replaceChildren(d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, item.attribution || d.source))
       : el('p', { class: 'muted' }, `No entry for “${w}”.`));
+    host.scrollTop = 0;
   }
+  const choose = (title, key) => { list.replaceChildren(); input.value = title; define(key, title); };
+  const suggest = (pairs) => list.replaceChildren(...pairs.map(([t, k]) => el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t)));
   input.addEventListener('input', async () => {
-    const hits = await dictionaryPrefix(input.value, ctx.item.id);
-    list.replaceChildren(...hits.slice(0, 12).map((h) => el('button', { class: 'link', type: 'button', onclick: () => { input.value = h; list.replaceChildren(); define(h); } }, h)));
+    if (indexed) { suggest(input.value.trim() ? matching(input.value).slice(0, 30) : []); return; }
+    suggest((await dictionaryPrefix(input.value, item.id)).slice(0, 12).map((h) => [h, h]));
   });
-  bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); list.replaceChildren(); define(input.value); } }, input, el('button', { class: 'btn', type: 'submit' }, 'Define')));
+  bar.append(el('form', { class: 'searchbar', onsubmit: (e) => {
+    e.preventDefault();
+    const [first] = indexed ? matching(input.value) : [];
+    if (first && input.value.trim()) choose(...first); else { list.replaceChildren(); define(input.value); }
+  } }, input, el('button', { class: 'btn', type: 'submit' }, indexed ? 'Open' : 'Define')));
   host.append(list, out);
-  const un = bus.on('word', (w) => { if (!w.strongs && w.lang !== 'he' && w.lang !== 'grc') { input.value = w.text; define(w.text); } });
-  out.append(el('p', { class: 'muted' }, 'Type a word, or click a word in the text.'));
+  // A tapped word opens in a word dictionary. A work with headings keeps the entry being read.
+  const un = indexed ? () => {} : bus.on('word', (w) => { if (!w.strongs && w.lang !== 'he' && w.lang !== 'grc') { input.value = w.text; define(w.text); } });
+  out.append(el('p', { class: 'muted' }, indexed ? 'Search the headings above.' : 'Type a word, or click a word in the text.'));
+  if (indexed) {
+    dictionaryIndex(item.id).then((h) => {
+      headings = h;
+      if (input.value) return;
+      out.replaceChildren(el('p', { class: 'muted' }, `${item.name}. Search the headings above.`),
+        ...(h.length <= 1000 ? [el('ul', { class: 'plist' }, ...h.map(([t, k]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t))))] : []));
+    });
+  }
   return { refresh() {}, destroy: un };
 }
 

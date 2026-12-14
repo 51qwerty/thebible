@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""Works taken from CrossWire SWORD modules.
+
+    python3 scripts/sword.py fetch    # download the modules (only what is missing) into sources/sword/
+    python3 scripts/sword.py import   # write content/ from them
+
+The module zips are kept in the repository, with their SHA-256 in config/sword.json: CrossWire replaces files in
+place, so a changed download is refused. "Public domain" is CrossWire's statement about each module.
+Standard library only.
+"""
+import collections
+import hashlib
+import html
+import json
+import re
+import struct
+import sys
+import urllib.request
+import zipfile
+import zlib
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from canon import NAMES, ORDER  # noqa: E402
+from versify import kjv_counts  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "sources" / "sword"
+PINS = ROOT / "config" / "sword.json"
+BASE = "https://crosswire.org/ftpmirror/pub/sword/packages/rawzip"
+
+ITEMS = {
+    "torrey": ("Torrey", "lexicon", {
+        "kind": "dictionary", "name": "Torrey's New Topical Textbook", "short": "Torrey", "order": 3,
+        "description": "R. A. Torrey's topics (1897), each a list of points with the verses for them.",
+        "attribution": "R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module."}),
+    "smith": ("Smith", "lexicon", {
+        "kind": "dictionary", "name": "Smith's Bible Dictionary", "short": "Smith", "order": 4,
+        "description": "William Smith's dictionary of Bible people, places and things (1884 edition).",
+        "attribution": "Dr. William Smith. Digital text: CrossWire's Smith module."}),
+    "clarke": ("Clarke", "commentary", {
+        "name": "Adam Clarke: Commentary and Critical Notes", "short": "Clarke", "order": 2,
+        "description": "Methodist commentary on the whole Bible (1810-1826).",
+        "caveat": "Clarke affirmed the deity of Christ but rejected the doctrine of his eternal Sonship (see his note "
+                  "on Luke 1:35), which the Nicene Creed teaches. Other Methodists of his day disputed him on it.",
+        "attribution": "Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module."}),
+    "treasury-of-david": ("TDavid", "commentary", {
+        "name": "Spurgeon: The Treasury of David (Psalms)", "short": "Treasury of David", "order": 3,
+        "description": "C. H. Spurgeon on every psalm (1869-1885): his exposition, with notes gathered from other writers "
+                       "and hints for preachers folded beneath each verse. This digital text lacks the exposition of a few "
+                       "verses, among them the first of Psalms 71, 110 and 119.",
+        "attribution": "Charles H. Spurgeon. Digital text: archive.spurgeon.org (The Spurgeon Center), by way of "
+                       "CrossWire's TDavid module."}),
+}
+
+
+def fetch():
+    RAW.mkdir(parents=True, exist_ok=True)
+    pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.exists() else {}
+    for module, _, _ in ITEMS.values():
+        f = RAW / f"{module}.zip"
+        if not f.exists():
+            request = urllib.request.Request(f"{BASE}/{module}.zip", headers={"User-Agent": "static-bible-site/1.0"})
+            with urllib.request.urlopen(request, timeout=600) as r:
+                f.write_bytes(r.read())
+            print("  fetched", module)
+        digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        if pins.setdefault(module, digest) != digest:
+            sys.exit(f"{f.name} differs from the SHA-256 in config/sword.json. Review it, then remove that line to accept it.")
+    PINS.write_text(json.dumps(pins, indent=2) + "\n", encoding="utf-8")
+
+
+class Module:
+    def __init__(self, name):
+        f = RAW / f"{name}.zip"
+        if hashlib.sha256(f.read_bytes()).hexdigest() != json.loads(PINS.read_text(encoding="utf-8"))[name]:
+            sys.exit(f"{f.name} differs from the SHA-256 in config/sword.json")
+        self.zip = zipfile.ZipFile(f)
+
+    def read(self, ending):
+        return self.zip.read(next(n for n in self.zip.namelist() if n.endswith(ending)))
+
+    def dictionary(self):
+        """A RawLD module: [(headword, markup)]."""
+        index, data = self.read(".idx"), self.read(".dat")
+        for offset, size in struct.iter_unpack("<IH", index):
+            key, _, body = data[offset:offset + size].partition(b"\r\n")
+            yield decode(key), decode(body)
+
+    def verses(self):
+        """A zCom or zCom4 module compressed by book, KJV numbering: ((book, chapter, verse), markup). Chapter 0 and verse 0
+        are introductions."""
+        counts = kjv_counts()
+        record = "<III" if re.search(rb"(?m)^ModDrv=zCom4\s*$", self.read(".conf")) else "<IIH"  # size of an entry's length
+        for testament, books in (("ot", ORDER[:39]), ("nt", ORDER[39:66])):
+            slots = [None, None]  # module and testament headings
+            for b in books:
+                slots.append((b, 0, 0))
+                for c in range(1, max(c for x, c in counts if x == b) + 1):
+                    slots.extend((b, c, v) for v in range(counts[(b, c)] + 1))
+            sizes, data = self.read(f"{testament}.bzs"), self.read(f"{testament}.bzz")
+            index = list(struct.iter_unpack(record, self.read(f"{testament}.bzv")))
+            if len(index) != len(slots):
+                sys.exit(f"sword: {testament} has {len(index)} entries where KJV numbering needs {len(slots)}")
+            blocks = [zlib.decompress(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
+            for ref, (block, start, size) in zip(slots, index):
+                if ref and size:
+                    yield ref, decode(blocks[block][start:start + size])
+
+
+def decode(raw):
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", "replace")
+
+
+# ---- references --------------------------------------------------------------------------------------------------
+def _key(s):
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+BOOKS = {}
+for _b in ORDER[:66]:
+    _n = NAMES[_b] if isinstance(NAMES[_b], str) else NAMES[_b][0]
+    BOOKS[_key(_n)] = BOOKS[_key(_b)] = _b
+BOOKS.update({_key(k): v for k, v in {
+    "Ge": "Gen", "Ex": "Exod", "Le": "Lev", "Nu": "Num", "De": "Deut", "Jos": "Josh", "Jud": "Judg", "Jg": "Judg", "Ru": "Ruth",
+    "1Sa": "1Sam", "2Sa": "2Sam", "1Ki": "1Kgs", "2Ki": "2Kgs", "1Ch": "1Chr", "2Ch": "2Chr", "Ne": "Neh", "Es": "Esth", "Ezr": "Ezra",
+    "Ps": "Ps", "Psalm": "Ps", "Pr": "Prov", "Ec": "Eccl", "So": "Song", "Song of Solomon": "Song", "Isa": "Isa", "Jer": "Jer",
+    "La": "Lam", "Eze": "Ezek", "Da": "Dan", "Ho": "Hos", "Joe": "Joel", "Am": "Amos", "Ob": "Obad", "Jon": "Jonah", "Mic": "Mic",
+    "Na": "Nah", "Hab": "Hab", "Zep": "Zeph", "Hag": "Hag", "Zec": "Zech", "Mal": "Mal", "Mt": "Matt", "Mr": "Mark", "Mk": "Mark",
+    "Lu": "Luke", "Lk": "Luke", "Joh": "John", "Jn": "John", "Ac": "Acts", "Ro": "Rom", "1Co": "1Cor", "2Co": "2Cor", "Ga": "Gal",
+    "Eph": "Eph", "Php": "Phil", "Col": "Col", "1Th": "1Thess", "2Th": "2Thess", "1Ti": "1Tim", "2Ti": "2Tim", "Tit": "Titus",
+    "Phm": "Phlm", "Heb": "Heb", "Jas": "Jas", "1Pe": "1Pet", "2Pe": "2Pet", "1Jo": "1John", "2Jo": "2John", "3Jo": "3John",
+    "1Jn": "1John", "2Jn": "2John", "3Jn": "3John", "Jude": "Jude", "Re": "Rev", "Canticles": "Song", "Revelations": "Rev",
+}.items()})
+
+
+def links(passage, counts, tally):
+    """'Ps 46:5,7; 2Co 7:6' -> '{Ps.46.5|Ps 46:5}, {Ps.46.7|7}; {2Cor.7.6|2Co 7:6}'. What cannot be read stays text."""
+    out, book, chapter = [], None, None
+    for part in re.split(r"(\s*[;,]\s*)", " ".join(passage.replace("\xa0", " ").split())):
+        m = re.fullmatch(r"((?:[1-3] ?)?[A-Za-z][A-Za-z .]*?)?\.?\s*(\d+)(?::(\d+))?(\s*-\s*(?:\d+:)?\d+)?", part)
+        if not m:
+            out.append(part)
+            continue
+        if m.group(1):
+            book = BOOKS.get(_key(m.group(1)))
+            chapter = None
+        first, verse = int(m.group(2)), m.group(3) and int(m.group(3))
+        if verse:
+            chapter = first
+        elif (book, 2) not in counts and book:  # "Jude 6" is a verse
+            chapter, verse = 1, first
+        elif not m.group(1) and out and re.search(r",\s*$", out[-1]) and chapter:  # "46:5,7"
+            verse = first
+        else:
+            chapter = first
+        if book and (book, chapter) in counts and (not verse or verse <= counts[(book, chapter)]):
+            end = re.fullmatch(r"\s*-\s*(\d+)", m.group(4) or "")  # a range inside one chapter
+            end = f"-{end.group(1)}" if verse and end and verse < int(end.group(1)) <= counts[(book, chapter)] else ""
+            out.append("{%s.%s%s%s|%s}" % (book, chapter, f".{verse}" if verse else "", end, part))
+            tally["linked"] += 1
+        else:
+            out.append(part)
+            tally["left as text"] += 1
+    return "".join(out)
+
+
+# ---- the two kinds of work ---------------------------------------------------------------------------------------
+SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "toward", "under", "with"}
+
+
+def title_case(s):
+    words = s.lower().split()
+    return " ".join(w if i and w.strip(",.()") in SMALL else re.sub(r"[a-z]", lambda m: m.group().upper(), w, count=1)
+                    for i, w in enumerate(words))
+
+
+def entry_text(markup, counts, tally):
+    if "<br" in markup:  # Torrey marks its own breaks; the other line ends are only source wrapping
+        markup = markup.replace("\r", " ").replace("\n", " ")
+    s = re.sub(r"<scripRef(?:\s+passage=\"([^\"]*)\")?[^>]*>(.*?)</scripRef>",
+               lambda m: _ref(m.group(1), m.group(2), counts, tally), markup, flags=re.S)
+    s = re.sub(r"<li[^>]*>", "\n\n• ", s)
+    s = re.sub(r"<br\s*/?>|</?(?:p|ol|ul|div)\b[^>]*>", "\n", s)
+    s = re.sub(r"</?i\b[^>]*>", "*", s)
+    s = html.unescape(re.sub(r"<[^>]*>", "", s))
+    return "\n".join(re.sub(r"^- ", "• ", x) for x in (" ".join(line.split()) for line in s.split("\n")) if x)
+
+
+def _ref(passage, label, counts, tally):
+    label = " ".join(re.sub(r"<[^>]*>", "", label).replace("\xa0", " ").split())
+    if passage is None:  # Torrey: the text is the reference
+        return links(label, counts, tally)
+    tallied = collections.Counter()
+    linked = links(passage, counts, tallied)  # Smith: the attribute carries the book, the text may not
+    first = re.match(r"\{([^|}]+)\|", linked)  # if the first verse named does not exist, link nothing
+    tally.update(tallied)
+    return "{%s|%s}" % (first.group(1), label) if first else label
+
+
+def dictionary(module):
+    counts, tally = kjv_counts(), collections.Counter()
+    out = []
+    for key, markup in Module(module).dictionary():
+        text = entry_text(markup, counts, tally)
+        if key and text:
+            out.append({"word": title_case(key), "definition": text})
+    return out, f"{len(out)} entries, references: {tally['linked']} linked, {tally['left as text']} left as text"
+
+
+def plain(markup):
+    markup = markup.replace("*", "\u2217")  # an asterisk in the source is a manuscript symbol, not emphasis
+    s = re.sub(r"<title\b[^>]*>(.*?)</title>", r"\n\n\1\n\n", markup, flags=re.S)
+    s = re.sub(r"<div\b[^>]*x-p[^>]*>|<lb\s*/?>|<br\s*/?>|</?p\b[^>]*>|</?(?:row|table|list|item|l|lg)\b[^>]*>", "\n\n", s)
+    s = re.sub(r"<hi type=\"italic\">(.*?)</hi>", r"*\1*", s, flags=re.S)
+    s = html.unescape(re.sub(r"<[^>]*>", "", s))
+    return "\n\n".join(x for x in (" ".join(p.split()) for p in re.split(r"\n\s*\n", s)) if x)
+
+
+def commentary(module):
+    out = {}
+    marker = re.compile(r"<hi type=\"bold\">\s*Verses? [\d\s,\-]+</hi>")
+    for (b, c, v), markup in Module(module).verses():
+        chapter = out.setdefault(b, {}).setdefault(str(max(c, 1)), [])
+        if not c or not v:
+            text = plain(markup)
+            if text:
+                chapter.append({"kind": "intro", "title": "Introduction to this " + ("chapter" if c else "book"), "text": text})
+            continue
+        found = marker.search(markup)
+        if found:  # anything before "Verse N" is a preface or chapter introduction filed with the first verse
+            before, markup = plain(markup[:found.start()]), markup[found.end():]
+            if before:
+                chapter.append({"kind": "intro", "title": "Introduction", "text": before})
+        text = plain(markup)
+        if not text:
+            continue
+        last = chapter[-1] if chapter else None
+        if last and last.get("text") == text and "ve" in last:
+            last["ve"] = v
+        else:
+            chapter.append({"vs": v, "ve": v, "text": text})
+    out = {b: {c: e for c, e in chapters.items() if e} for b, chapters in out.items()}
+    return out, f"{len(out)} books, {sum(map(len, out.values()))} chapters"
+
+
+# The Treasury files each whole psalm in one block: sections under headings, verses marked at the start of paragraphs.
+SECTIONS = (("EXPOSITION", None, "Exposition"), ("EXPLANATORY", "notes", "Explanatory notes and quaint sayings"),
+            ("HINTS", "hints", "Hints to preachers"))
+VERSE = re.compile(r"^\*?(?:Verses|Verse|Vers|Ver)\b\.?\s*(\d+)((?:\s*(?:-|,|&|and|to)\s*\d+)*)")
+
+
+def treasury(module):
+    counts, out = kjv_counts(), {}
+    for (b, c, v), markup in Module(module).verses():
+        if b != "Ps" or not c or not v:
+            continue
+        front, verses, section, current = [], {}, None, None  # verses: (first, section number, last) -> paragraphs
+        pieces = re.split(r"<title\b[^>]*>(.*?)</title>", markup, flags=re.S)
+        for heading, body in zip([""] + pieces[1::2], pieces[0::2]):
+            name = plain(heading).upper()
+            found = next((n for n, (start, _, _) in enumerate(SECTIONS) if name.startswith(start)), None)
+            if found is not None:
+                section = found
+            elif name.startswith("WORKS") or (name and section is None):  # title, subject, division, list of books
+                section = None
+                front.append(plain(heading))
+            elif name:  # a sub-heading inside a section
+                body = heading + "\n\n" + body
+            if found is not None or section is None:
+                current = None
+            for p in filter(None, plain(body).split("\n\n")):
+                if re.fullmatch(r"Psalms? \d+:\d+\*?", p):  # stray anchors in the source
+                    continue
+                m = VERSE.match(p) if section is not None else None
+                if m and (current[0] if current else 1) <= int(m.group(1)) <= counts[("Ps", c)]:
+                    last = max([int(m.group(1))] + [int(x) for x in re.findall(r"\d+", m.group(2)) if int(x) <= counts[("Ps", c)]])
+                    current = (int(m.group(1)), section, last)
+                if current:
+                    verses.setdefault(current, []).append(p)
+                else:
+                    front.append(p)
+        entries = [{"kind": "intro", "title": "Overview", "text": "\n\n".join(front)}] if front else []
+        for (first, n, last), paragraphs in sorted(verses.items()):
+            _, kind, title = SECTIONS[n]
+            entry = {"vs": first, "ve": last, "title": title, "text": "\n\n".join(paragraphs)}
+            if kind:  # folded in the pane
+                label = f"Verse {first}" if first == last else f"Verses {first}-{last}"
+                entry.update(kind=kind, title=f"{label}: {title.lower()}")
+            entries.append(entry)
+        if entries:
+            out.setdefault("Ps", {})[str(c)] = entries
+    return out, f"{len(out.get('Ps', {}))} psalms, {sum(map(len, out.get('Ps', {}).values()))} entries"
+
+
+def build():
+    for item_id, (module, kind, meta) in ITEMS.items():
+        convert = treasury if module == "TDavid" else commentary if kind == "commentary" else dictionary
+        data, summary = convert(module)
+        d = ROOT / "content" / kind / item_id
+        d.mkdir(parents=True, exist_ok=True)
+        file = f"{kind if kind == 'commentary' else 'dictionary'}.generated.json"
+        full = {"id": item_id, "type": kind, "lang": "en", "license": "Public domain", **meta,
+                "source": f"CrossWire SWORD module {module}", "source_url": f"{BASE}/{module}.zip", "file": file}
+        if kind == "lexicon":
+            full["index"] = True  # the viewer lists and searches headings, not only single words
+        dump = lambda name, obj: (d / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731
+        dump("meta.json", full)
+        dump(file, data)
+        print(f"  {item_id}: {summary}")
+
+
+if __name__ == "__main__":
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    {"fetch": fetch, "import": build}.get(command, lambda: sys.exit(__doc__))()

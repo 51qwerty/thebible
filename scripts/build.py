@@ -56,7 +56,7 @@ def loose_json(path):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
+            "region", "script", "managed", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -64,6 +64,9 @@ def public(m, **extra):
 
 
 # ---- text (bible / translation / original) -------------------------------------------------------------------
+PLACEHOLDER = "dummy verses"  # found standing as Scripture in several source files
+
+
 def read_text(path):
     data = json.loads(path.read_text(encoding="utf-8"))
     out = {}
@@ -140,6 +143,10 @@ def build_text(m, conc):
             ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
             return None
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
+    holes = [f"{b}.{ci}.{vi}" for b in order for ci, ch in enumerate(books[b], 1) for vi, v in enumerate(ch, 1)
+             if isinstance(v, str) and PLACEHOLDER in v.lower()]
+    if holes:
+        ERR.append(f"{m['type']}/{m['id']}: placeholder text in place of {', '.join(holes[:5])}")
     odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
     if odd > 40 and not m.get("versification"):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
@@ -393,7 +400,14 @@ def build_dictionary(m):
     for k, sh in out.items():
         dump(OUT / "dict" / m["id"] / f"{k}.json", sh, h)
     print(f"  dictionary {m['id']}: {sum(len(sh) for sh in shards.values())} headwords, {len(split)} large prefixes split")
-    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split)})
+    if m.get("index"):  # headings as printed, with the key each one is filed under
+        titles = {}
+        for word, _ in (raw.items() if isinstance(raw, dict) else ((r.get("word"), r) for r in raw)):
+            key = re.sub(r"[^a-z]", "", str(word).lower())
+            if key:
+                titles.setdefault(key, str(word))
+        dump(OUT / "dict" / m["id"] / "_index.json", sorted(([t, k] for k, t in titles.items())), h)
+    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {})})
 
 
 # ---- main ----------------------------------------------------------------------------------------------------

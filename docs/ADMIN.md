@@ -115,7 +115,9 @@ python3 scripts/admin.py add manuscript --id codex-a --name "Codex Alexandrinus"
 `images.json`: `[{"label": "Page 1", "url": "https://.../page1.jpg", "thumb": "...", "page": "...", "ref": ["John.1", "John.2"]}]`. `ref` (one chapter or a list) is optional and limits the image to those chapters; `near` (a list) shows it under "Neighbouring pages" for chapters it might carry; `thumb` and `page` (the holder's page) are optional. An item may also carry `"links"` in `meta.json`: `[{"name", "url", "books": ["Gen"], "note"}]`. The manuscripts already included are made by `scripts/manuscripts.py`; see [MANUSCRIPTS.md](MANUSCRIPTS.md).
 
 ### I. Lexicons
-Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek greek.js`. Dictionary: `add lexicon --id webster1828 --kind dictionary --file dictionary.json` (an object of word to definition, or a list of `{word, definition}`).
+Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek greek.js`. Dictionary: `add lexicon --id webster1828 --kind dictionary --file dictionary.json` (an object of word to definition, or a list of `{word, definition}`). Add `"index": true` to `meta.json` when headings are phrases (topics, names): the pane then lists and searches them as printed. In an entry, `*text*` is emphasis and `{Ps.46.5|Ps 46:5}` is a clickable reference.
+
+Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept in `sources/sword/`: `python3 scripts/sword.py fetch` then `import`.
 
 ## Before you publish
 

@@ -1,0 +1,35 @@
+// A list of references with the verse text loaded on demand (used by concordance, cross references, search).
+import { el } from '../core/dom.js';
+import { getChapter } from '../core/data.js';
+import { parseOsis, fmtRef } from '../core/refs.js';
+import { plain } from '../core/text.js';
+
+export function refList(refs, { layer, onOpen, page = 20 }) {
+  const root = el('div', { class: 'reflist' });
+  const list = el('ul');
+  const more = el('button', { class: 'btn', type: 'button', onclick: () => add() }, 'Show more');
+  let shown = 0;
+
+  function row(s) {
+    const r = parseOsis(s);
+    const t = el('span', { class: 'rt' }, '…');
+    const li = el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => onOpen(r) }, fmtRef(r)), ' ', t);
+    li._fill = async () => {
+      const rows = await getChapter(layer(), r.b, r.c);
+      const parts = [];
+      for (let v = r.v; v <= (r.ve || r.v); v++) if (rows[v - 1] != null) parts.push(plain(rows[v - 1]));
+      t.textContent = parts.join(' ') || '(not in this text)';
+    };
+    li._fill();
+    return li;
+  }
+  function add() {
+    refs.slice(shown, shown + page).forEach((s) => list.append(row(s)));
+    shown = Math.min(refs.length, shown + page);
+    more.hidden = shown >= refs.length;
+  }
+  root.refresh = () => list.querySelectorAll('li').forEach((li) => li._fill());
+  root.append(list, more);
+  add();
+  return root;
+}

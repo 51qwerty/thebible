@@ -6,7 +6,7 @@ import { load, save, toHash, fromHash } from './core/state.js';
 import { buildLibrary } from './ui/library.js';
 import { viewerFor, BUILTIN } from './viewers/index.js';
 
-const PANE_MIME = 'text/x-thebible-pane';
+const APP_VERSION = '2.5';
 const S = load();
 const live = new Map(); // uid -> { pane, root, inst }
 let lib;
@@ -37,6 +37,75 @@ function setPassage(r, from) {
   bus.emit('passage', next);
 }
 
+// ---- free-form layout: each pane has a rectangle that can be moved and resized ----------------------------------
+const GAP = 16;
+const MIN = { w: 300, h: 160 };
+let zTop = 10;
+const narrow = () => window.matchMedia('(max-width: 56rem)').matches;
+const snap = (v) => Math.round(v / 8) * 8;
+
+function place(p) { // first free spot: the column whose last pane ends highest
+  const W = panesEl.clientWidth || 900;
+  const w = Math.min(p.rect?.w ?? 560, W - 2 * GAP);
+  const h = p.rect?.h ?? 540;
+  const cols = Math.max(1, Math.floor((W - GAP) / (w + GAP)));
+  let best = null;
+  for (let k = 0; k < cols; k++) {
+    const x = GAP + k * (w + GAP);
+    const y = Math.max(GAP, ...S.panes.filter((q) => q !== p && q.rect && x < q.rect.x + q.rect.w && x + w > q.rect.x).map((q) => q.rect.y + q.rect.h + GAP));
+    if (!best || y < best.y) best = { x, y };
+  }
+  p.rect = { x: best.x, y: best.y, w, h };
+}
+function applyRect(p) {
+  const root = live.get(p.uid)?.root;
+  if (!root || !p.rect) return;
+  Object.assign(root.style, { left: `${p.rect.x}px`, top: `${p.rect.y}px`, width: `${p.rect.w}px`, height: `${p.rect.h}px` });
+}
+function fit() { // let the workspace grow to hold the lowest pane
+  const bottom = Math.max(0, ...S.panes.filter((p) => p.rect).map((p) => p.rect.y + (p.min ? 44 : p.rect.h)));
+  panesEl.style.minHeight = `${Math.max(bottom + GAP, window.innerHeight * 0.6)}px`;
+}
+function tidy() {
+  for (const p of S.panes) p.rect = { x: -9999, y: -9999, w: p.rect?.w ?? 560, h: p.rect?.h ?? 540 };
+  for (const p of S.panes) { place(p); applyRect(p); }
+  fit();
+  persist();
+}
+// Pointer-driven move (header) and resize (corner grip). Listeners sit on the window rather than using
+// pointer capture, which behaves differently across browsers.
+function drag(handle, p, mode) {
+  handle.addEventListener('pointerdown', (e) => {
+    if (narrow() || e.button > 0 || e.target.closest('button, select, input, label')) return;
+    e.preventDefault();
+    const root = live.get(p.uid).root;
+    const start = { x: e.clientX, y: e.clientY, r: { ...p.rect } };
+    const W = panesEl.clientWidth;
+    root.classList.add('dragging');
+    document.body.classList.add('no-select');
+    root.style.zIndex = ++zTop;
+    const move = (ev) => {
+      const dx = ev.clientX - start.x;
+      const dy = ev.clientY - start.y;
+      if (mode === 'move') p.rect = { ...start.r, x: Math.max(0, Math.min(snap(start.r.x + dx), W - 120)), y: Math.max(0, snap(start.r.y + dy)) };
+      else p.rect = { ...start.r, w: Math.max(MIN.w, snap(start.r.w + dx)), h: Math.max(MIN.h, snap(start.r.h + dy)) };
+      applyRect(p);
+      fit();
+    };
+    const up = () => {
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
+      root.classList.remove('dragging');
+      document.body.classList.remove('no-select');
+      persist();
+    };
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+  });
+}
+
 // ---- panes -------------------------------------------------------------------------------------------------
 function mountPane(p) {
   const it = itemOf(p.item);
@@ -60,17 +129,32 @@ function mountPane(p) {
     linkBtn.replaceChildren(iconButton(p.linked ? 'link' : 'unlink', '', () => {}).firstChild);
   };
   paintLink();
-  const head = el('header', {
-    class: 'phead', draggable: 'true', title: 'Drag to reorder',
-    ondragstart: (e) => { e.dataTransfer.setData(PANE_MIME, p.uid); e.dataTransfer.effectAllowed = 'move'; },
-  }, el('h2', {}, it.name), passageAware ? linkBtn : null,
-  iconButton('wide', 'Make wider or narrower', () => { p.span = !p.span; root.classList.toggle('wide', !!p.span); persist(); }),
-  iconButton('min', 'Collapse or expand', () => { p.min = !p.min; root.classList.toggle('min', !!p.min); persist(); }),
-  iconButton('close', `Close ${it.name}`, () => close(p.uid)));
-  const root = el('section', { class: `pane t-${it.type}${p.span ? ' wide' : ''}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body);
-  root.addEventListener('pointerdown', () => { if (isText(it)) lastBible = p.uid; });
+  const SIZES = [[420, 420], [560, 540], [760, 680], [0, 680]]; // the last one fills the workspace width
+  const cycleSize = () => {
+    const W = panesEl.clientWidth;
+    const i = SIZES.findIndex(([sw, sh]) => Math.abs((sw || W - 2 * GAP) - p.rect.w) < 12 && Math.abs(sh - p.rect.h) < 12);
+    const [nw, nh] = SIZES[(i + 1) % SIZES.length];
+    p.rect = { ...p.rect, w: nw || W - 2 * GAP, h: nh };
+    if (!nw) p.rect.x = GAP; else p.rect.x = Math.max(0, Math.min(p.rect.x, W - p.rect.w));
+    applyRect(p);
+    fit();
+    persist();
+  };
+  const head = el('header', { class: 'phead', title: 'Drag to move' }, el('h2', {}, it.name), passageAware ? linkBtn : null,
+    iconButton('wide', 'Change size: small, medium, large, full width', cycleSize),
+    iconButton('min', 'Collapse or expand', () => { p.min = !p.min; root.classList.toggle('min', !!p.min); fit(); persist(); }),
+    iconButton('close', `Close ${it.name}`, () => close(p.uid)));
+  const grip = el('div', { class: 'grip', title: 'Drag to resize' });
+  const root = el('section', { class: `pane t-${it.type}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
+  root.addEventListener('pointerdown', () => { root.style.zIndex = ++zTop; if (isText(it)) lastBible = p.uid; });
   panesEl.querySelector('.welcome')?.remove();
   panesEl.append(root);
+  live.set(p.uid, { pane: p, root, inst: null });
+  if (!p.rect) place(p);
+  applyRect(p);
+  drag(head, p, 'move');
+  drag(grip, p, 'size');
+  fit();
 
   const ctx = {
     pane: p, item: it, host: body, bar,
@@ -80,7 +164,7 @@ function mountPane(p) {
     open: (id, cfg) => open(id, cfg),
     link: (r) => `${location.origin}${location.pathname}${toHash(S, r)}`,
   };
-  live.set(p.uid, { pane: p, root, inst: viewer.mount(ctx) });
+  live.get(p.uid).inst = viewer.mount(ctx);
   if (isText(it)) lastBible = p.uid;
   return true;
 }
@@ -114,6 +198,7 @@ function close(id) {
   x?.root.remove();
   live.delete(id);
   S.panes = S.panes.filter((p) => p.uid !== id);
+  fit();
   if (!S.panes.length) welcome();
   persist();
 }
@@ -137,19 +222,6 @@ function welcome() {
     el('p', { class: 'muted' }, 'Tip: drag a version from the Library onto a Bible pane to stack it line by line under the text.')));
 }
 
-// Reorder panes by dragging their headers.
-panesEl.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes(PANE_MIME)) e.preventDefault(); });
-panesEl.addEventListener('drop', (e) => {
-  const from = e.dataTransfer.getData(PANE_MIME);
-  const target = e.target.closest('.pane');
-  if (!from || !target || target.dataset.uid === from) return;
-  e.preventDefault();
-  const a = live.get(from).root;
-  target.before(a);
-  S.panes.sort((x, y) => [...panesEl.children].indexOf(live.get(x.uid).root) - [...panesEl.children].indexOf(live.get(y.uid).root));
-  persist();
-});
-
 // ---- chrome ------------------------------------------------------------------------------------------------
 function applySettings() {
   document.body.dataset.side = S.settings.side;
@@ -160,10 +232,12 @@ function buildSettings() {
   const side = (v, label) => el('label', {}, el('input', { type: 'radio', name: 'side', value: v, checked: S.settings.side === v, onchange: () => { S.settings.side = v; applySettings(); persist(); } }), ` ${label}`);
   panel.replaceChildren(
     el('h2', {}, 'Settings'),
+    el('p', { class: 'muted' }, `App version ${APP_VERSION}`),
     el('fieldset', {}, el('legend', {}, 'Library position'), side('right', 'Right'), side('left', 'Left')),
     el('div', { class: 'row' }, el('span', {}, 'Text size'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => { S.settings.size = Math.max(0.8, +(S.settings.size - 0.1).toFixed(1)); applySettings(); persist(); } }, 'A−'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Larger text', onclick: () => { S.settings.size = Math.min(1.8, +(S.settings.size + 0.1).toFixed(1)); applySettings(); persist(); } }, 'A+')),
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); $('#settings-panel').hidden = true; } }, 'Arrange panes')),
     el('button', { class: 'btn', type: 'button', onclick: () => { localStorage.removeItem('thebible:ws:v2'); location.hash = ''; location.reload(); } }, 'Reset workspace'));
 }
 
@@ -200,13 +274,25 @@ function wire() {
 // ---- start -------------------------------------------------------------------------------------------------
 (async () => {
   const M = await loadManifest();
+  if (!Array.isArray(M.items) || !Array.isArray(M.books)) throw new Error('site/data was made by an older build');
+  if (!M.books.length) throw new Error('the last build found no Bible text');
   setBooks(M.books);
   $('#booklist').replaceChildren(...M.books.map((b) => el('option', { value: b.name })));
   const h = fromHash(location.hash);
   if (h.passage && M.books.some((b) => b.id === h.passage.b)) S.passage = h.passage;
   if (!M.books.some((b) => b.id === S.passage.b)) S.passage = { b: M.books[0].id, c: 1, v: null };
-  if (h.open) S.panes = h.open.filter(([id]) => itemOf(id)).map(([id, ...extra]) => ({ uid: uid(), item: id, linked: true, cfg: extra.length ? { layers: [id, ...extra] } : {} }));
+  if (h.open) {
+    // A workspace link lists the panes; keep this browser's saved size and position for any pane it already had.
+    const saved = new Map(S.panes.map((p) => [p.item, p]));
+    S.panes = h.open.filter(([id]) => itemOf(id)).map(([id, ...extra]) => {
+      const old = saved.get(id);
+      const cfg = extra.length ? { ...(old?.cfg || {}), layers: [id, ...extra] } : (old?.cfg || {});
+      return old ? { ...old, cfg } : { uid: uid(), item: id, linked: true, cfg };
+    });
+  }
 
+  console.info(`The Bible, app version ${APP_VERSION}`);
+  panesEl.replaceChildren();
   applySettings();
   buildSettings();
   lib = buildLibrary($('#library'), { S, save: persist, open, addToBible, isOpen: (id) => S.panes.some((p) => p.item === id) });
@@ -217,9 +303,15 @@ function wire() {
   }
   $('#ref').value = fmtRef(S.passage);
   wire();
+  window.addEventListener('resize', () => {
+    const W = panesEl.clientWidth;
+    for (const p of S.panes) if (p.rect) { p.rect.x = Math.max(0, Math.min(p.rect.x, W - 120)); applyRect(p); }
+    fit();
+  });
   persist();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })().catch((err) => {
   panesEl.replaceChildren(el('section', { class: 'welcome' }, el('h2', {}, 'No content found'),
-    el('p', {}, `Could not load data/manifest.json (${err.message}). Run python3 scripts/build.py, then serve the site/ folder.`)));
+    el('p', {}, `Could not load the site data (${err.message}).`),
+    el('p', {}, 'Run python3 scripts/build.py to regenerate site/data/, then reload this page (a hard refresh, Cmd+Shift+R, clears the old copy).')));
 });

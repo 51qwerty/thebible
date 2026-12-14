@@ -36,12 +36,12 @@ export default {
       vb = { x: Math.min(Math.max(cx - (cx - vb.x) * (w / vb.w), -full.w * 0.1), full.w * 1.1 - w), y: Math.min(Math.max(cy - (cy - vb.y) * (h / vb.h), -full.h * 0.1), full.h * 1.1 - h), w, h };
       draw();
     };
-    bar.append(
+    bar.append(el('div', { class: 'searchbar' },
       el('input', { type: 'search', placeholder: 'Find a place', 'aria-label': 'Find a place', oninput: (e) => { q = e.target.value.toLowerCase(); draw(); } }),
       el('label', { class: 'tog' }, el('input', { type: 'checkbox', onchange: (e) => { here = e.target.checked; draw(); } }), 'Only this chapter'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom in', onclick: () => zoom(0.6) }, '+'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom out', onclick: () => zoom(1.6) }, '−'),
-      el('button', { class: 'btn', type: 'button', onclick: () => { vb = { ...full }; draw(); } }, 'Reset'));
+      el('button', { class: 'btn', type: 'button', onclick: () => { vb = { ...full }; draw(); } }, 'Reset')));
     host.append(svg, info, list);
 
     const inChapter = (p) => {
@@ -67,7 +67,7 @@ export default {
       }
       for (const p of shown) {
         parts.push(s('g', { class: `pt${inChapter(p) ? ' here' : ''}${sel === p ? ' sel' : ''}`, tabindex: 0, role: 'button', 'aria-label': p.name, onclick: () => pick(p), onkeydown: (e) => { if (e.key === 'Enter') pick(p); } },
-          s('circle', { cx: X(p.lon), cy: Y(p.lat), r: u * 0.7 }), s('text', { x: X(p.lon) + u, y: Y(p.lat) + u * 0.4, 'font-size': u * 1.5 }, p.name)));
+          s('circle', { cx: X(p.lon), cy: Y(p.lat), r: u * 0.7 }), s('text', { x: X(p.lon) + u, y: Y(p.lat) + u * 0.4, 'font-size': u * 1.5, 'stroke-width': u * 0.45 }, p.name)));
       }
       svg.replaceChildren(...parts);
       list.replaceChildren(...shown.map((p) => el('li', {}, el('button', { class: `link${sel === p ? ' on' : ''}`, type: 'button', onclick: () => pick(p) }, p.name), inChapter(p) ? el('span', { class: 'badge' }, 'this chapter') : null)));
@@ -76,7 +76,11 @@ export default {
         : [el('p', { class: 'muted' }, it.basemapUrl ? 'Select a place.' : 'Select a place. No basemap image is installed, so places are shown on a coordinate grid (see docs/ADMIN.md to add one).')]));
     }
     let drag = null;
-    svg.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, vb: { ...vb } }; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.pt')) return; // let a click on a place select it (pointer capture would swallow the click)
+      drag = { x: e.clientX, y: e.clientY, vb: { ...vb } };
+      svg.setPointerCapture(e.pointerId);
+    });
     svg.addEventListener('pointermove', (e) => {
       if (!drag) return;
       const r = svg.getBoundingClientRect();

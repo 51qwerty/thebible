@@ -1,0 +1,366 @@
+#!/usr/bin/env python3
+"""Validate content/ and build small, sharded static JSON into site/data/. Standard library only.
+
+    python3 scripts/build.py                # build
+    python3 scripts/build.py --strict       # also fail when a file exceeds --max-file-kb (used in CI)
+
+content/<type>/<id>/meta.json describes each item; see docs/ADMIN.md.
+"""
+import argparse
+import hashlib
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+from canon import NAMES, OT, ORDER
+
+ROOT = Path(__file__).resolve().parent.parent
+CONTENT = ROOT / "content"
+TEXT_TYPES = ("bible", "translation", "original")
+TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon")
+SHARD = 100
+TAG = re.compile(r"<[^>]+>")
+ERR, WARN = [], []
+ALL = hashlib.sha1()
+OUT = ROOT / "site" / "data"
+
+
+def dump(path, obj, h=None):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    path.write_bytes(data)
+    ALL.update(data)
+    if h is not None:
+        h.update(data)
+    return data
+
+
+def clean(s):
+    return re.sub(r"\s+", " ", TAG.sub("", s or "")).strip()
+
+
+def num(s):
+    return int(re.match(r"\d+", s).group())
+
+
+def loose_json(path):
+    text = path.read_text(encoding="utf-8")
+    return json.loads(text[text.index("{"): text.rindex("}") + 1])
+
+
+def public(m, **extra):
+    keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds")
+    d = {k: m[k] for k in keys if k in m}
+    d.setdefault("short", m["name"][:12])
+    d.update(extra)
+    return d
+
+
+# ---- text (bible / translation / original) -------------------------------------------------------------------
+def read_text(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for b in data["books"]:
+        chapters = []
+        for ch in b["chapters"]:
+            verses = []
+            if "content" in ch:  # OSIS verse JSON (convertedJson format)
+                n = num(ch["osisID"].split(".")[1])
+                for it in ch["content"]:
+                    if it.get("type") == "verse":
+                        vn = num(it["osisID"].split(".")[2])
+                        verses.extend([None] * (vn - len(verses)))
+                        verses[vn - 1] = it["text"].strip()
+            else:  # tagged-1
+                n = ch["n"]
+                for v in ch["verses"]:
+                    verses.extend([None] * (v["n"] - len(verses)))
+                    verses[v["n"] - 1] = v["w"] if "w" in v else v["t"]
+            chapters.extend([[]] * (n - len(chapters)))
+            chapters[n - 1] = verses
+        out[b["osisID"]] = chapters
+    return out
+
+
+def build_text(m, conc):
+    f = m["_dir"] / m.get("file", "text.json")
+    if not f.exists():
+        WARN.append(f"{m['type']}/{m['id']}: {f.name} not found, item skipped")
+        return None
+    try:
+        books = read_text(f)
+    except Exception as e:  # noqa: BLE001
+        ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
+        return None
+    order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
+    h, tagged = hashlib.sha1(), False
+    for b in order:
+        dump(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
+        for ci, ch in enumerate(books[b], 1):
+            for vi, v in enumerate(ch, 1):
+                if isinstance(v, list):
+                    tagged = True
+                    if m["type"] == "original":
+                        for t in v:
+                            for sid in (t[2].split() if len(t) > 2 else []):
+                                refs = conc.setdefault((m["id"], sid[0], (int(sid[1:]) - 1) // SHARD), {}).setdefault(sid, [])
+                                ref = f"{b}.{ci}.{vi}"
+                                if not refs or refs[-1] != ref:
+                                    refs.append(ref)
+    feats = {"tagged": tagged}
+    red = m["_dir"] / "redletter.json"
+    if red.exists():
+        try:
+            r = json.loads(red.read_text(encoding="utf-8"))
+            assert isinstance(r, dict)
+            dump(OUT / "text" / m["id"] / "red.json", r, h)
+            feats["red"] = True
+        except Exception as e:  # noqa: BLE001
+            ERR.append(f"{m['type']}/{m['id']}: redletter.json invalid ({e})")
+    if m["type"] == "original":
+        feats["conc"] = True
+    m["_chapters"] = {b: len(books[b]) for b in order}
+    return public(m, h=h.hexdigest()[:8], books=order, features=feats)
+
+
+# ---- other item types ----------------------------------------------------------------------------------------
+def build_xrefs(m):
+    f = m["_dir"] / m.get("file", "xrefs.json")
+    if not f.exists():
+        WARN.append(f"crossrefs/{m['id']}: {f.name} not found, item skipped")
+        return None
+    data, by_book, h = json.loads(f.read_text(encoding="utf-8")), {}, hashlib.sha1()
+    for ref, targets in data.items():
+        if not re.match(r"^[0-9A-Za-z]+\.\d+\.\d+$", ref) or not isinstance(targets, list):
+            WARN.append(f"crossrefs/{m['id']}: skipped malformed entry {ref!r}")
+            continue
+        by_book.setdefault(ref.split(".")[0], {})[ref] = targets
+    for b, d in by_book.items():
+        dump(OUT / "xrefs" / m["id"] / f"{b}.json", d, h)
+    return public(m, h=h.hexdigest()[:8], books=sorted(by_book), features={"verses": sum(len(d) for d in by_book.values())})
+
+
+def build_commentary(m):
+    f = m["_dir"] / m.get("file", "commentary.json")
+    if not f.exists():
+        WARN.append(f"commentary/{m['id']}: {f.name} not found, item skipped")
+        return None
+    data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
+    for b, chapters in data.items():
+        dump(OUT / "commentary" / m["id"] / f"{b}.json", chapters, h)
+    return public(m, h=h.hexdigest()[:8], books=sorted(data))
+
+
+def build_map(m):
+    f = m["_dir"] / m.get("file", "places.json")
+    if not f.exists():
+        WARN.append(f"map/{m['id']}: {f.name} not found, item skipped")
+        return None
+    h = hashlib.sha1()
+    data = json.loads(f.read_text(encoding="utf-8"))
+    for p in data.get("places", []):
+        if not all(k in p for k in ("id", "name", "lat", "lon")):
+            ERR.append(f"map/{m['id']}: place needs id, name, lat, lon: {p}")
+    dump(OUT / "map" / m["id"] / "places.json", data, h)
+    extra = {}
+    if m.get("basemap"):
+        src = m["_dir"] / m["basemap"]
+        if src.exists():
+            dst = OUT / "map" / m["id"] / src.name
+            shutil.copyfile(src, dst)
+            h.update(dst.read_bytes())
+            extra["basemapUrl"] = f"data/map/{m['id']}/{src.name}"
+        else:
+            ERR.append(f"map/{m['id']}: basemap {m['basemap']} not found")
+    return public(m, h=h.hexdigest()[:8], **extra)
+
+
+def build_manuscript(m):
+    h, extra = hashlib.sha1(), {}
+    f = m["_dir"] / "images.json"
+    if f.exists():
+        dump(OUT / "manuscript" / m["id"] / "images.json", json.loads(f.read_text(encoding="utf-8")), h)
+        extra["features"] = {"images": True}
+    return public(m, h=h.hexdigest()[:8], **extra)
+
+
+def build_strongs(m):
+    files = {"H": m.get("files", {}).get("hebrew", "hebrew.json"), "G": m.get("files", {}).get("greek", "greek.js")}
+    entries, gloss, rev, top = {}, {"H": {}, "G": {}}, {}, {"H": 0, "G": 0}
+    h = hashlib.sha1()
+
+    def add(L, n, e, raw_gloss=None):
+        sid = f"{L}{n}"
+        use = e.get("use", "")
+        g = re.sub(r"^:--\s*", "", raw_gloss or use)
+        g = re.split(r"[,;]", re.sub(r"\([^)]*\)", "", g))[0]
+        g = re.sub(r"[×\[\]]", "", g).strip(" .-")[:28]
+        entries.setdefault((L, (n - 1) // SHARD), {})[sid] = {k: v for k, v in e.items() if v}
+        gloss[L][sid] = [g, e.get("xlit", "")]
+        top[L] = max(top[L], n)
+        for w in set(re.findall(r"[a-z]{2,}", (use + " " + g).lower())):
+            rev.setdefault(w[:2], {}).setdefault(w, []).append(sid)
+
+    f = m["_dir"] / files["H"]
+    if f.exists():
+        d = loose_json(f)
+        for key, e in d.get("dict", d).items():
+            w = e.get("w", {})
+            dm = re.search(r"<def>(.*?)</def>", e.get("meaning", ""), re.S)
+            add("H", num(key[1:]), {"lemma": w.get("w"), "xlit": w.get("xlit"), "pron": w.get("pron"), "pos": w.get("pos"),
+                                    "src": clean(e.get("source")), "def": clean(e.get("meaning")), "use": clean(e.get("usage"))},
+                clean(dm.group(1)) if dm else None)
+    f = m["_dir"] / files["G"]
+    if f.exists():
+        for key, e in loose_json(f).items():
+            digits = re.sub(r"\D", "", key)
+            if digits:
+                add("G", int(digits), {"lemma": e.get("lemma"), "xlit": e.get("translit") or e.get("xlit"),
+                                       "src": clean(e.get("derivation")),
+                                       "def": clean(e.get("strongs_def") or e.get("def") or e.get("definition")),
+                                       "use": re.sub(r"^:--\s*", "", clean(e.get("kjv_def") or e.get("usage")))})
+    if not entries:
+        WARN.append(f"lexicon/{m['id']}: no Strong's entries found (expected {files['H']} and/or {files['G']}), item skipped")
+        return None
+    for (L, s), data in entries.items():
+        dump(OUT / "lex" / m["id"] / L / f"{s:03d}.json", data, h)
+    for L in "HG":
+        if gloss[L]:
+            dump(OUT / "lex" / m["id"] / f"gloss-{L}.json", gloss[L], h)
+    for k, d in rev.items():
+        dump(OUT / "lex" / m["id"] / "rev" / f"{k}.json", d, h)
+    print(f"  strongs {m['id']}: H{top['H']} G{top['G']}")
+    return public(m, h=h.hexdigest()[:8], features={"max": top})
+
+
+def build_dictionary(m):
+    f = m["_dir"] / m.get("file", "dictionary.json")
+    if not f.exists():
+        WARN.append(f"lexicon/{m['id']}: {f.name} not found, item skipped")
+        return None
+    raw, h, shards = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1(), {}
+    if isinstance(raw, dict):
+        pairs = raw.items()
+    else:
+        pick = lambda r, ks: next((r[k] for k in ks if k in r), "")  # noqa: E731
+        pairs = ((pick(r, ("word", "term", "name")), pick(r, ("definition", "def", "meaning", "text"))) for r in raw)
+    for word, d in pairs:
+        w = re.sub(r"[^a-z]", "", str(word).lower())
+        if w:
+            d = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
+            s = shards.setdefault((w + "__")[:2], {})
+            s[w] = s[w] + "\n" + d if w in s else d
+    # Common prefixes (e.g. "co") can be large; split any shard over ~400 KB by the first three letters.
+    split = {k for k, sh in shards.items() if len(json.dumps(sh, ensure_ascii=False).encode("utf-8")) > 400_000}
+    out = {}
+    for k, sh in shards.items():
+        if k in split:
+            for w, d in sh.items():
+                out.setdefault((w + "___")[:3], {})[w] = d
+        else:
+            out[k] = sh
+    for k, sh in out.items():
+        dump(OUT / "dict" / m["id"] / f"{k}.json", sh, h)
+    print(f"  dictionary {m['id']}: {sum(len(sh) for sh in shards.values())} headwords, {len(split)} large prefixes split")
+    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split)})
+
+
+# ---- main ----------------------------------------------------------------------------------------------------
+def discover():
+    items = []
+    for f in sorted(CONTENT.glob("*/*/meta.json")):
+        try:
+            m = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError as e:
+            ERR.append(f"{f.relative_to(ROOT)}: invalid JSON ({e})")
+            continue
+        typ, folder = f.parent.parent.name, f.parent.name
+        if typ not in TYPES:
+            WARN.append(f"{f.parent.relative_to(ROOT)}: unknown type folder, skipped")
+        elif not all(m.get(k) for k in ("id", "type", "name")):
+            ERR.append(f"{f.relative_to(ROOT)}: needs id, type and name")
+        elif m["id"] != folder or m["type"] != typ:
+            ERR.append(f"{f.relative_to(ROOT)}: id/type must match its folder ({typ}/{folder})")
+        elif not re.match(r"^[a-z0-9_-]+$", m["id"]):
+            ERR.append(f"{f.relative_to(ROOT)}: id may only use a-z 0-9 _ -")
+        else:
+            m["_dir"] = f.parent
+            items.append(m)
+    return items
+
+
+def main(argv=None):
+    global OUT
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--max-file-kb", type=int, default=2500)
+    ap.add_argument("--out", default=str(OUT))
+    args = ap.parse_args(argv)
+    OUT = Path(args.out)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+
+    items, built, conc = discover(), [], {}
+    ids = [m["id"] for m in items]
+    for dup in {i for i in ids if ids.count(i) > 1}:
+        ERR.append(f"duplicate id {dup!r}: every item id must be unique across all types")
+    print(f"Building {len(items)} content items")
+    for m in items:
+        t = m["type"]
+        if t in TEXT_TYPES:
+            r = build_text(m, conc)
+        elif t == "crossrefs":
+            r = build_xrefs(m)
+        elif t == "commentary":
+            r = build_commentary(m)
+        elif t == "map":
+            r = build_map(m)
+        elif t == "manuscript":
+            r = build_manuscript(m)
+        elif m.get("kind") == "strongs":
+            r = build_strongs(m)
+        elif m.get("kind") == "dictionary":
+            r = build_dictionary(m)
+        else:
+            ERR.append(f"lexicon/{m['id']}: kind must be 'strongs' or 'dictionary'")
+            r = None
+        if r:
+            built.append((m, r))
+            if t in TEXT_TYPES:
+                print(f"  {t} {m['id']}: {len(r['books'])} books{', word-tagged' if r['features']['tagged'] else ''}")
+
+    for (oid, L, s), data in conc.items():
+        dump(OUT / "conc" / oid / L / f"{s:03d}.json", data)
+
+    order = {t: i for i, t in enumerate(TYPES)}
+    built.sort(key=lambda x: (order[x[0]["type"]], x[0].get("order", 99), x[0]["name"]))
+    texts = [(m, r) for m, r in built if m["type"] in ("bible", "translation") and "_chapters" in m] or \
+            [(m, r) for m, r in built if "_chapters" in m]
+    books = []
+    if texts:
+        m = max(texts, key=lambda x: len(x[0]["_chapters"]))[0]
+        books = [{"id": b, "name": NAMES.get(b, b), "ch": n, "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
+                 for b, n in m["_chapters"].items()]
+    else:
+        ERR.append("No Bible text found. Add one with: python3 scripts/admin.py add bible ...")
+    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "books": books, "items": [r for _, r in built]})
+
+    files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []
+    if files:
+        print(f"\n{len(files)} files, {sum(s for s, _ in files) / 1e6:.1f} MB uncompressed. Largest:")
+        for size, p in files[:4]:
+            print(f"  {size / 1024:8.0f} KB  {p.relative_to(OUT)}")
+    for w in WARN:
+        print("warning:", w)
+    for e in ERR:
+        print("ERROR:", e)
+    if ERR:
+        sys.exit(1)
+    if args.strict and files and files[0][0] > args.max_file_kb * 1024:
+        sys.exit(f"File over {args.max_file_kb} KB budget: {files[0][1].relative_to(OUT)}")
+
+
+if __name__ == "__main__":
+    main()

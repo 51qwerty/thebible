@@ -49,7 +49,7 @@ big="$(find content -type f -size +50M)"
 [ -z "$big" ] && echo "No files over 50 MB." || { echo "Over 50 MB:"; echo "$big"; }
 
 echo
-echo "== Validating and building"
-python3 scripts/admin.py check
+echo "== Building site/data (replaces any build from the first scaffold)"
+python3 scripts/build.py
 echo
-echo "Next:  python3 -m http.server -d site 8000   then open http://localhost:8000"
+echo "Next:  python3 scripts/serve.py   then open http://localhost:8000"

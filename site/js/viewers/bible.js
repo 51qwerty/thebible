@@ -4,6 +4,7 @@ import { item, itemsOf, isText, getChapter, getBook, getRed, getXrefs, getGlosse
 import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
+import { contextGlosses } from '../core/align.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 const hasTokens = (it) => !!it && (it.type === 'original' || !!it.features?.tagged);
@@ -163,14 +164,13 @@ export default {
         for (const r of live) {
           const v = r.v[n - 1];
           if (r === tokenRow && isTokens(v)) {
+            const eng = live.find((x) => x !== tokenRow && !hasTokens(x.it) && x.v[n - 1] != null);
+            const cg = contextGlosses(v, gl, eng ? plain(eng.v[n - 1]) : '');
             lines.append(el('div', { class: 'cells', lang: r.it.lang, dir: r.it.lang === 'he' ? 'rtl' : 'ltr' },
-              ...v.map((t) => {
-                const sid = (t[2] || '').split(' ')[0];
-                return el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
-                  el('span', { class: 'orig' }, t[0]),
-                  el('span', { class: 'gl' }, (sid && gl[sid]?.[0]) || ''),
-                  el('span', { class: 'sn' }, t[2] || ''));
-              })));
+              ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
+                el('span', { class: 'orig' }, t[0]),
+                el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
+                el('span', { class: 'sn' }, t[2] || '')))));
           } else {
             const line = el('p', { class: 'line', lang: r.it.lang, dir: r.it.lang === 'he' ? 'rtl' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));

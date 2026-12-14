@@ -57,6 +57,17 @@ export function getGlosses(L) {
   return lex ? getJSON(url('lex', lex.id, `gloss-${L}.json`)).catch(() => ({})) : Promise.resolve({});
 }
 
+// A crude stem used on both sides of a comparison ("created" and "create" both become "creat").
+// A suffix is only removed when at least three letters remain, so "thing" is not confused with "the".
+export const stem = (w) => {
+  let x = String(w).toLowerCase().replace(/[^a-z]/g, '');
+  for (const re of [/ies$/, /(ing|ed|eth|est|es|s|ly)$/, /e$/, /(.)\1$/]) {
+    const y = x.replace(re, re.source.startsWith('ies') ? 'y' : re.source.startsWith('(.)') ? '$1' : '');
+    if (y.length >= 3) x = y;
+  }
+  return x;
+};
+
 // English word forms to try: "created" -> created, create; "heavens" -> heavens, heaven.
 export function forms(word) {
   const w = String(word).toLowerCase().replace(/[^a-z]/g, '');
@@ -67,15 +78,19 @@ export function forms(word) {
   return [...out].filter((x) => x.length > 1);
 }
 
-// Strong's numbers whose KJV usage includes this English word (a list of candidates, not a proof).
+// Strong's numbers whose KJV usage includes this English word (candidates, not proof). Primary renderings
+// come first; renderings that only appear in parentheses ("God (gods)") come last.
 export async function reverse(word) {
   const lex = lexicon('strongs');
-  const ids = new Set();
+  const strong = new Set();
+  const weak = new Set();
   if (!lex) return [];
   for (const f of forms(word)) {
-    try { ((await getJSON(url('lex', lex.id, `rev/${f.slice(0, 2)}.json`)))[f] || []).forEach((i) => ids.add(i)); } catch { /* none */ }
+    try {
+      for (const i of (await getJSON(url('lex', lex.id, `rev/${f.slice(0, 2)}.json`)))[f] || []) (i[0] === '~' ? weak.add(i.slice(1)) : strong.add(i));
+    } catch { /* none */ }
   }
-  return [...ids];
+  return [...strong, ...[...weak].filter((i) => !strong.has(i))];
 }
 
 export async function getConcordance(strongsId) {

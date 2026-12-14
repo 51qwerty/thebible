@@ -14,7 +14,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from canon import NAMES, OT, ORDER
+from canon import APOCRYPHA, NAMES, OT, ORDER
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -186,6 +186,25 @@ def build_manuscript(m):
     return public(m, h=h.hexdigest()[:8], **extra)
 
 
+def usage_heads(use):
+    """Split a KJV usage string into (primary, weak) English rendering words.
+    Short parentheticals such as "God (gods)" are weak renderings; long ones are notes and are dropped."""
+    weak = []
+
+    def grab(m):
+        for part in m.group(1).split(","):
+            part = part.strip().lower()
+            if part and not part.startswith("-") and not part.endswith("-"):
+                ws = re.findall(r"[a-z]{2,}", part)
+                if 0 < len(ws) <= 2:
+                    weak.extend(ws)
+        return " "
+
+    rest = re.sub(r"\(([^)]*)\)", grab, use.lower())
+    primary = list(dict.fromkeys(re.findall(r"[a-z]{2,}", rest)))
+    return primary, list(dict.fromkeys(w for w in weak if w not in primary))
+
+
 def build_strongs(m):
     files = {"H": m.get("files", {}).get("hebrew", "hebrew.json"), "G": m.get("files", {}).get("greek", "greek.js")}
     entries, gloss, rev, top = {}, {"H": {}, "G": {}}, {}, {"H": 0, "G": 0}
@@ -194,14 +213,19 @@ def build_strongs(m):
     def add(L, n, e, raw_gloss=None):
         sid = f"{L}{n}"
         use = e.get("use", "")
-        g = re.sub(r"^:--\s*", "", raw_gloss or use)
-        g = re.split(r"[,;]", re.sub(r"\([^)]*\)", "", g))[0]
-        g = re.sub(r"[×\[\]]", "", g).strip(" .-")[:28]
+        primary, weak = usage_heads(use)
+        g = re.sub(r"[×\[\]]", "", re.sub(r"^:--\s*", "", raw_gloss or "")).strip(" .-")
+        g = (g or (primary[0] if primary else (weak[0] if weak else "")))[:28]
+        if sid == "H853":
+            g = "(object marker)"
         entries.setdefault((L, (n - 1) // SHARD), {})[sid] = {k: v for k, v in e.items() if v}
-        gloss[L][sid] = [g, e.get("xlit", "")]
+        gloss[L][sid] = [g, e.get("xlit", ""), primary[:10], weak[:4]]
         top[L] = max(top[L], n)
-        for w in set(re.findall(r"[a-z]{2,}", (use + " " + g).lower())):
+        for w in dict.fromkeys(primary + re.findall(r"[a-z]{2,}", g.lower())):
             rev.setdefault(w[:2], {}).setdefault(w, []).append(sid)
+        for w in weak:
+            if w not in primary:
+                rev.setdefault(w[:2], {}).setdefault(w, []).append("~" + sid)
 
     f = m["_dir"] / files["H"]
     if f.exists():
@@ -336,15 +360,22 @@ def main(argv=None):
 
     order = {t: i for i, t in enumerate(TYPES)}
     built.sort(key=lambda x: (order[x[0]["type"]], x[0].get("order", 99), x[0]["name"]))
-    texts = [(m, r) for m, r in built if m["type"] in ("bible", "translation") and "_chapters" in m] or \
-            [(m, r) for m, r in built if "_chapters" in m]
+    # Book list: the largest Bible version defines it (so a Latin Vulgate with extra books does not decide it
+    # for everyone); books found only in other texts (for example the deuterocanon) are appended after it.
+    texts = [m for m, _ in built if "_chapters" in m]
     books = []
     if texts:
-        m = max(texts, key=lambda x: len(x[0]["_chapters"]))[0]
-        books = [{"id": b, "name": NAMES.get(b, b), "ch": n, "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
-                 for b, n in m["_chapters"].items()]
+        primary = next((max(c, key=lambda m: len(m["_chapters"])) for t in TEXT_TYPES
+                        if (c := [m for m in texts if m["type"] == t])), texts[0])
+        chapters = dict(primary["_chapters"])
+        for m in texts:
+            for b, n in m["_chapters"].items():
+                chapters.setdefault(b, n)
+        names = {**NAMES, **APOCRYPHA}
+        books = [{"id": b, "name": names.get(b, b), "ch": n, "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
+                 for b, n in chapters.items()]
     else:
-        ERR.append("No Bible text found. Add one with: python3 scripts/admin.py add bible ...")
+        ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "books": books, "items": [r for _, r in built]})
 
     files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []

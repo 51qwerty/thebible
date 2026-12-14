@@ -259,7 +259,7 @@ export default {
         btn.setAttribute('aria-pressed', on);
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
-      for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => ctx.open(c.id));
+      for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       add('Add a note', () => ctx.open('notes'));
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);

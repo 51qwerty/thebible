@@ -23,7 +23,39 @@ function persist() {
 }
 
 // ---- passage -----------------------------------------------------------------------------------------------
+// A reference tapped in a study pane shows a Bible, which on a phone may be far off screen, and offers the way back.
+let back = null; // { uid, passage }
+const STUDY = ['lexicon', 'crossrefs', 'map'];
+
+function dropBack() {
+  back = null;
+  $('#back')?.remove();
+}
+function showPassage(from) {
+  const reads = (x) => x && x.pane.linked && isText(itemOf(x.pane.item));
+  let target = reads(live.get(lastBible)) ? live.get(lastBible) : [...live.values()].find(reads);
+  if (!target) {
+    const first = itemsOf('bible')[0] || itemsOf('translation')[0];
+    const p = first && open(first.id);
+    target = p && live.get(p.uid);
+  }
+  if (target) flash(target.pane.uid);
+  $('#back')?.remove();
+  const name = itemOf(live.get(back.uid)?.pane.item)?.short || itemOf(live.get(back.uid)?.pane.item)?.name || 'study';
+  document.body.append(el('div', { id: 'back', class: 'backbar' },
+    el('button', { class: 'btn', type: 'button', onclick: () => {
+      const { uid: u, passage } = back;
+      dropBack();
+      setPassage(passage);
+      flash(u);
+    } }, `← Back to ${name}`),
+    el('button', { class: 'x', type: 'button', 'aria-label': 'Dismiss', onclick: dropBack }, '×')));
+}
+
 function setPassage(r, from) {
+  const study = from && from.linked && STUDY.includes(itemOf(from.item)?.type);
+  if (study && back?.uid !== from.uid) back = { uid: from.uid, passage: { ...S.passage } };
+  if (!from) dropBack(); // the reader has moved on by other means
   const next = { b: r.b, c: r.c, v: r.v ?? null, ve: r.ve };
   if (from && !from.linked) {
     from.local = next;
@@ -36,6 +68,7 @@ function setPassage(r, from) {
   for (const x of live.values()) if (x.pane.linked) x.inst.refresh?.();
   persist();
   bus.emit('passage', next);
+  if (study) showPassage(from);
 }
 
 // A pane was scrolled into another chapter: update the reference and bring the other linked panes along, without

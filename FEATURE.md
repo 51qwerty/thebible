@@ -154,8 +154,8 @@ Full reports: [professor](docs/reviews/professor.md), [pastor](docs/reviews/past
 - [x] Verse ranges in topics went to the first verse only. **Done** for ranges within a chapter.
 - [x] Topic entries and Clarke showed no credit. **Done.**
 - [x] Clarke's manuscript symbols were read as italics; one Smith reference pointed to the wrong book; Torrey lines broke mid-sentence. **Done.**
-- [ ] "Commentary" on a verse should open that verse's comment, also inside Henry's long sections. (Pastor, lay reader)
-- [ ] A reference tapped on a phone should show the Bible pane, with a way back. (Pastor, lay reader)
+- [x] "Commentary" on a verse opens that verse's comment. **Done:** inside a long section it starts at the first paragraph citing the verse (72% of such verses in Henry); otherwise it says which section holds it.
+- [x] A reference tapped in Word Study, Cross references or the map shows the Bible pane, with a "Back to …" button. **Done.** Not yet tried on a real phone. The phone's own Back button still leaves the site.
 - [ ] "worry", "anxiety" and "grief" find nothing in the top box, KJV search or Torrey. OpenBible.info topic votes (CC BY 4.0) would help; review the lists first. (All three)
 - [ ] Give topics and dictionaries their own Library group; list them in Sources. (Pastor, lay reader)
 - [ ] "Webster's 1828" is a later Webster: rename it or replace it. (Professor, pastor)

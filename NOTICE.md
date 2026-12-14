@@ -95,6 +95,15 @@ Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is
 - **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
 - **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.
 
+## Dictionaries for other languages
+
+Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).
+
+- **Calderón: Tagalog to English (reverse lookup, 1915).** Public domain. Sofronio G. Calderón, Diccionario Inglés-Español-Tagalog (Manila, 1915), reversed.
+- **Figueiredo: Novo Diccionário da Língua Portuguesa (1913).** Public domain. Cândido de Figueiredo, Novo Diccionário da Língua Portuguesa (1913).
+- **Radak: Sefer HaShorashim (Hebrew roots).** Public domain. David Kimhi, Sefer HaShorashim (Berlin 1847). Digital text: Sefaria (Public Domain).
+- **Ordförklaringar till 1917 års Bibel.** Public domain. Ordförklaringar och sakupplysningar (Swedish Bible, 1917). CrossWire module Swe1917Of.
+
 ## Verse numbering tables
 
 Used by `scripts/build.py` to show every text under English (KJV) verse numbers: [Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) (data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0).

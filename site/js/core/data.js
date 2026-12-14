@@ -1,4 +1,7 @@
 // Every fetch of static data goes through here. Paths must match scripts/build.py.
+import { fold } from './fold.js';
+import { baseLang } from './lang.js';
+
 const cache = new Map();
 let M;
 
@@ -103,7 +106,7 @@ export async function getConcordance(strongsId) {
 }
 
 // ---- Dictionary -----------------------------------------------------------------------------------------------
-const dictOf = (id) => (id ? item(id) : itemsOf('lexicon').find((i) => i.kind === 'dictionary'));
+const dictOf = (id) => (id ? item(id) : itemsOf('lexicon').find((i) => i.kind === 'dictionary' && baseLang(i.lang) === 'en'));
 // Shards are keyed by the first two letters; very common prefixes were split by three letters at build time.
 const dictKey = (d, w) => {
   const k = `${w}__`.slice(0, 2);
@@ -127,4 +130,64 @@ export async function dictionaryPrefix(prefix, dictId) {
   const p = String(prefix).toLowerCase().replace(/[^a-z]/g, '');
   if (!d || p.length < 2 || (d.features?.split?.includes(p.slice(0, 2)) && p.length < 3)) return [];
   try { return Object.keys(await getJSON(url('dict', d.id, `${dictKey(d, p)}.json`))).filter((k) => k.startsWith(p)).sort().slice(0, 30); } catch { return []; }
+}
+
+// ---- Word dictionaries for other languages (gzipped pieces, keyed by the first letters) ------------------------
+export const wordDicts = (lang) => itemsOf('lexicon').filter((i) => i.features?.words && baseLang(i.lang) === baseLang(lang));
+
+// The files are stored gzipped to save space; a server that unpacks them itself is fine too.
+async function getPacked(u) {
+  if (!cache.has(u)) {
+    cache.set(u, fetch(u).then(async (r) => {
+      if (!r.ok) throw new Error(`${r.status} ${u}`);
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));
+      return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+    }).catch((e) => { cache.delete(u); throw e; }));
+  }
+  return cache.get(u);
+}
+const shardList = (id) => getJSON(url('dict', id, 'shards.json'));
+const hex = (s) => [...s].map((c) => c.codePointAt(0).toString(16).padStart(4, '0')).join('-');
+// The piece holding a key is the one with the longest prefix of it.
+async function piece(id, part, key) {
+  const prefixes = (await shardList(id))[part];
+  const chars = [...key];
+  for (let n = chars.length; n > 0; n--) {
+    const p = chars.slice(0, n).join('');
+    if (prefixes.includes(p)) return getPacked(url('dict', id, `${part}/${hex(p)}.json.gz`));
+  }
+  return {};
+}
+const own = (obj, k) => (Object.prototype.hasOwnProperty.call(obj, k) ? obj[k] : null);
+
+// [{ head, text }] for a word met in a text. The build has worked out which headwords each word of the Bibles leads to;
+// a Hebrew word is found by its Strong's numbers.
+export async function lookupWord(word, dictId, strongs) {
+  const d = item(dictId);
+  const key = fold(word, baseLang(d?.lang));
+  const spelled = String(word).toLowerCase();
+  if (!d || !key || d.absent?.includes(spelled)) return [];
+  let keys = [];
+  const from = async (k) => own(await piece(d.id, 'f', k), k) || [];
+  for (const k of strongs || []) keys.push(...(await from(k)));
+  if (!keys.length) keys.push(...(await from(key))); // Strong's numbers, where given, are surer than the written form
+  if (!keys.length) keys = [key];
+  const out = [];
+  for (const k of [...new Set(keys)].slice(0, 3)) {
+    const all = own(await piece(d.id, 'e', k), k) || [];
+    const same = all.filter(([head]) => head.toLowerCase() === spelled); // Deus, not Déu
+    for (const [head, text] of same.length ? same : all) out.push({ head, text });
+  }
+  return out;
+}
+export async function wordPrefix(prefix, dictId) {
+  const d = item(dictId);
+  const p = fold(prefix, baseLang(d?.lang));
+  if (!d || [...p].length < 2) return [];
+  // Either one piece holds every key starting this way, or that range was split: then look in its first few parts.
+  const narrower = (await shardList(d.id)).e.filter((x) => x.startsWith(p)).sort().slice(0, 4);
+  const parts = await Promise.all([piece(d.id, 'e', p), ...narrower.map((x) => getPacked(url('dict', d.id, `e/${hex(x)}.json.gz`)))]);
+  const found = Object.assign({}, ...parts);
+  return Object.keys(found).filter((k) => k.startsWith(p)).sort().slice(0, 12).map((k) => found[k][0][0]);
 }

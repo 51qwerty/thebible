@@ -1,6 +1,7 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance } from '../core/data.js';
+import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance, wordDicts, lookupWord, wordPrefix } from '../core/data.js';
+import { baseLang, isRtl, langName } from '../core/lang.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 
@@ -70,10 +71,14 @@ function study(ctx) {
     const layerPick = bibleSelect((e) => { layer = e.target.value; body.querySelectorAll('.reflist').forEach((r) => r.refresh()); });
     layerPick.value = layer;
 
+    const lang = w.typed ? 'en' : baseLang(w.lang || 'en');
     if (w.strongs?.length) {
       ids = w.strongs;
-    } else if (!w.typed && w.lang && w.lang !== 'en' && w.lang !== 'he' && w.lang !== 'grc') {
-      body.replaceChildren(el('p', { class: 'muted' }, 'Word lookups work in English texts and in texts that carry Strong’s numbers. Open the Hebrew or Greek text, or search a Strong’s number above.'));
+    } else if (!['en', 'he', 'grc'].includes(lang)) {
+      const found = await otherDictionaries(ctx, w, lang);
+      if (my !== seq) return;
+      body.replaceChildren(el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null),
+        ...(found.length ? found : [el('p', { class: 'muted' }, `No public-domain ${langName(lang)} dictionary is installed. Open the Hebrew or Greek text, or search a Strong’s number above.`)]));
       return;
     } else {
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
@@ -100,6 +105,7 @@ function study(ctx) {
     const cards = await Promise.all(ids.map((id) => entryCard(ctx, id, () => layer)));
     const english = w.typed ? !w.strongs : w.lang === 'en';
     const dict = english ? await getDictionary(w.text) : null;
+    const others = lang === 'en' ? [] : await otherDictionaries(ctx, w, lang); // Hebrew roots, beside Strong's
     if (my !== seq) return;
 
     const out = [el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null, layerPick)];
@@ -112,7 +118,7 @@ function study(ctx) {
     if (dict) {
       out.push(el('details', { class: 'dict', open: !ids.length }, el('summary', {}, `${dict.word} in ${dict.source}`), ...dict.text.split('\n').map((t) => el('p', {}, t))));
     }
-    body.replaceChildren(...out);
+    body.replaceChildren(...out, ...others);
   }
 
   const un = bus.on('word', show);
@@ -135,9 +141,28 @@ function rich(ctx, text) {
   });
 }
 
+// Entries of a dictionary in another language, written in that language's direction.
+const articles = (ctx, d, found) => found.map((e) => el('article', { class: 'entry' },
+  el('h3', { lang: d.lang, dir: isRtl(d.lang) ? 'rtl' : 'ltr' }, e.head),
+  ...e.text.split('\n').map((t) => el('p', { lang: d.gloss_lang || d.lang, dir: isRtl(d.gloss_lang || d.lang) ? 'rtl' : 'ltr' }, ...rich(ctx, t)))));
+
+async function otherDictionaries(ctx, w, lang) {
+  const out = [];
+  for (const d of wordDicts(lang)) {
+    let found = [];
+    try { found = await lookupWord(w.text, d.id, w.strongs); } catch { out.push(el('p', { class: 'muted' }, `${d.name} could not be loaded.`)); continue; }
+    out.push(found.length
+      ? el('details', { class: 'dict', open: !out.length }, el('summary', {}, `${w.text} in ${d.short}`), ...articles(ctx, d, found), el('p', { class: 'muted' }, d.attribution || d.name))
+      : el('p', { class: 'muted' }, `No entry for “${w.text}” in ${d.short}.${d.absent?.includes(w.text.toLowerCase()) ? ' The digital copy of this dictionary lacks some basic words.' : ''}`));
+  }
+  return out;
+}
+
 function dictionary(ctx) {
   const { host, bar, item } = ctx;
   const indexed = !!item.features?.index; // headings listed and searched anywhere, not only from the first letter
+  const foreign = !!item.features?.words; // a dictionary of another language
+  const lang = baseLang(item.lang || 'en');
   const list = el('div', { class: 'sugg' });
   const out = el('div', { class: 'ws' });
   const input = el('input', { type: 'search', placeholder: indexed ? 'Search the headings' : 'Look up a word', 'aria-label': 'Look up a word', autocomplete: 'off' });
@@ -148,7 +173,14 @@ function dictionary(ctx) {
     const starts = headings.filter(([t]) => t.toLowerCase().startsWith(n));
     return [...starts, ...headings.filter(([t]) => !t.toLowerCase().startsWith(n) && t.toLowerCase().includes(n))];
   };
-  async function define(w, heading) {
+  async function define(w, heading, strongs) {
+    if (foreign) {
+      const found = await lookupWord(w, item.id, strongs);
+      out.replaceChildren(...(found.length ? [...articles(ctx, item, found), el('p', { class: 'muted' }, item.attribution || item.name)]
+        : [el('p', { class: 'muted' }, `No entry for “${w}”.`)]));
+      host.scrollTop = 0;
+      return;
+    }
     const d = await getDictionary(w, item.id);
     out.replaceChildren(d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, item.attribution || d.source))
       : el('p', { class: 'muted' }, `No entry for “${w}”.`));
@@ -158,7 +190,7 @@ function dictionary(ctx) {
   const suggest = (pairs) => list.replaceChildren(...pairs.map(([t, k]) => el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t)));
   input.addEventListener('input', async () => {
     if (indexed) { suggest(input.value.trim() ? matching(input.value).slice(0, 30) : []); return; }
-    suggest((await dictionaryPrefix(input.value, item.id)).slice(0, 12).map((h) => [h, h]));
+    suggest((foreign ? await wordPrefix(input.value, item.id) : (await dictionaryPrefix(input.value, item.id)).slice(0, 12)).map((h) => [h, h]));
   });
   bar.append(el('form', { class: 'searchbar', onsubmit: (e) => {
     e.preventDefault();
@@ -167,7 +199,12 @@ function dictionary(ctx) {
   } }, input, el('button', { class: 'btn', type: 'submit' }, indexed ? 'Open' : 'Define')));
   host.append(list, out);
   // A tapped word opens in a word dictionary. A work with headings keeps the entry being read.
-  const un = indexed ? () => {} : bus.on('word', (w) => { if (!w.strongs && w.lang !== 'he' && w.lang !== 'grc') { input.value = w.text; define(w.text); } });
+  // Only a word of the dictionary's own language; a tagged Hebrew word is found by its Strong's numbers.
+  const un = indexed ? () => {} : bus.on('word', (w) => {
+    if (baseLang(w.lang || 'en') !== lang || (w.strongs && !foreign)) return;
+    input.value = w.text;
+    define(w.text, null, w.strongs);
+  });
   out.append(el('p', { class: 'muted' }, indexed ? 'Search the headings above.' : 'Type a word, or click a word in the text.'));
   if (indexed) {
     dictionaryIndex(item.id).then((h) => {

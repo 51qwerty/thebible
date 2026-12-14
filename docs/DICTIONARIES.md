@@ -2,6 +2,25 @@
 
 Researched 2026-12-14. Research and planning only: no code or content was changed. The working tree was being edited while this was written, so check the code statements against the current files.
 
+## Implementation status (2026-12-14)
+
+Built from the plan below: the groundwork and the proofread works.
+
+| Language | Work | Words in our Bibles that lead to an entry | Notes |
+|---|---|---|---|
+| Portuguese | Figueiredo 1913 | 81% of distinct words | This digital copy has no entry for some basic words (`de`, `para`, `filho`, `dia`, `pai`…); the importer lists them in `meta.json` as `absent` and the site says so. Project Gutenberg's current copy has the same gap |
+| Tagalog | Calderón 1915, reversed | 56% of distinct words | Shows the English words a Tagalog word translated, not a definition |
+| Hebrew | Radak, *Sefer HaShorashim* | 87% of all words | Arranged by root; found through the Strong's number of each word, so a root can be wrong |
+| Swedish | 1917 Bible notes | 3% of distinct words | A short glossary of hard words; 14 of 344 entries are unreadable in the module |
+
+How it works: `scripts/dictfetch.py` pins the originals in `sources/dictionaries/`; `scripts/dictionaries.py import` writes `content/lexicon/<id>/`; `scripts/lang_rules.py` folds words and applies the inflection rules (`site/js/core/fold.js` mirrors the folding); `build.py` writes gzipped pieces plus a word-to-headword table. The build fails above 475 MB.
+
+The percentages say a word leads to some entry, not that it is the right one. No speaker of these languages has checked the matching.
+
+All the domains listed at the end of this report were reachable when re-tested on 2026-12-14.
+
+Still to do: Greek (Abbott-Smith), the scanned works (Phases 2 and 3), Japanese, Károli's `õ`/`û`.
+
 ## Summary
 
 | Status | Languages |

@@ -136,3 +136,12 @@ Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept
 | Item missing in the Library | Push, wait for the Actions run, and refresh (the service worker serves fresh pages when online). |
 | `No verses found` or very few | The file is not USFX, Zefania or OSIS, or uses a book code the converter does not know. Try `--format`. |
 | `sources.py`: `Could not fetch commit` | The pinned commit no longer exists upstream (or in the fork). Run `sources.py pin`. |
+
+## Dictionaries for other languages
+
+```
+python3 scripts/dictionaries.py fetch    # originals into sources/dictionaries/, SHA-256 in config/dictionaries.json
+python3 scripts/dictionaries.py import   # writes content/lexicon/<id>/
+```
+
+A dictionary appears for every Bible whose `lang` matches the dictionary's. After changing the folding rules in `scripts/lang_rules.py`, change `site/js/core/fold.js` to match.

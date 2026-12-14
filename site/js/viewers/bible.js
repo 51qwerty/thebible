@@ -1,6 +1,6 @@
 import { el, iconButton, MIME, norm, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
@@ -121,13 +121,16 @@ export default {
       iconButton('next', 'Next chapter', () => go(step(p, 1))));
     const go = (r) => r && ctx.goto(r);
 
+    // Plain words are worth clicking only where a dictionary can answer.
+    const clickable = (it) => baseLang(it.lang) === 'en' || wordDicts(it.lang).length > 0;
+
     function words(v, r, red) {
       const f = document.createDocumentFragment();
       const isRed = (k) => red === 1 || (Array.isArray(red) && red.some(([a, z]) => k >= a && k < z));
       const mk = (t, k, s = '') => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}`, dataset: { l: r.id, s } }, t);
       if (isTokens(v)) {
         v.forEach((t, k) => f.append(mk(t[0], k, t[2] || ''), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
-      } else if (baseLang(r.it.lang) !== 'en' && !(red === 1 || Array.isArray(red))) {
+      } else if (!clickable(r.it) && !(red === 1 || Array.isArray(red))) {
         f.append(v); // no word data for this language: plain text, not thousands of clickable spans
       } else {
         let i = 0;
@@ -207,7 +210,7 @@ export default {
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
-            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && baseLang(r.it.lang) !== 'en' && v != null ? 'Word lookups work in English texts and in texts with Strong’s numbers.' : null });
+            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (ownTag) line.append(ownTag);
             if (v == null) line.append(el('span', { class: 'muted' }, '—'));

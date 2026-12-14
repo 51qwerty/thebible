@@ -18,6 +18,9 @@ export default {
     let seq = 0;
     let shown = ''; // what is on screen, so that an unchanged passage keeps the reader's place
 
+    // Something a reader should know before relying on the work: printed in the pane, where a phone shows it too.
+    const caveat = () => (item.caveat ? el('p', { class: 'basis' }, item.caveat) : '');
+
     function article(e) {
       const title = [verses(e), e.title].filter(Boolean).join(' · ') || 'This chapter';
       // Prefaces and book introductions are long: folded away until asked for.
@@ -39,15 +42,16 @@ export default {
       const rest = p.v && entries.length < all.length;
       out.replaceChildren(
         el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}${p.v ? `:${p.v}` : ''}`),
+        caveat(),
         ...(entries.length ? entries.map(article) : [el('p', { class: 'muted' }, q ? 'Nothing in this chapter matches.' : 'No commentary for this passage in this work.')]),
         rest ? el('button', { class: 'btn', type: 'button', onclick: () => { shown = ''; drawChapter(all, p); } }, 'Show the whole chapter') : '',
-        el('p', { class: 'muted' }, `${item.name}. ${item.license || ''}`, item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, 'source')] : ''),
+        el('p', { class: 'muted' }, `${item.name}. ${item.attribution || ''} ${item.license || ''}`, item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, 'source')] : ''),
       );
       shown = want;
       host.scrollTop = 0;
     }
     function drawChapter(all, p) {
-      out.replaceChildren(el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`), ...all.map(article));
+      out.replaceChildren(el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`), caveat(), ...all.map(article));
       shown = `${p.b}.${p.c}.${p.v || ''}.${p.ve || ''}.${q}`; // stays until the passage changes
       host.scrollTop = 0;
     }

@@ -187,6 +187,20 @@ def build_key(reg, it):
     return h.hexdigest()[:12]
 
 
+def apply_errata(tagged, errata):
+    """Replace verses the source file has wrong: {"1Sam.17.20": "text"} in config/sources.json."""
+    left = dict(errata)
+    for b in tagged["books"]:
+        for ch in b["chapters"]:
+            for v in ch["verses"]:
+                text = left.pop(f"{b['osisID']}.{ch['n']}.{v['n']}", None)
+                if text is not None:
+                    v.pop("w", None)
+                    v["t"] = text
+    if left:
+        sys.exit(f"errata for verses the source does not have: {', '.join(left)}")
+
+
 def kjv_refs(xrefs):
     """The source follows newer English Bibles where they differ from the KJV's verse numbers."""
     def one(ref):
@@ -289,6 +303,7 @@ def import_item(reg, it, force=False, adopt=False):
     else:
         sys.exit(f"{it['id']}: unknown format {fmt}")
 
+    apply_errata(tagged, it.get("errata", {}))
     cov, partial = coverage(tagged)
     d.mkdir(parents=True, exist_ok=True)
     write_json(d / GEN, tagged)
@@ -399,6 +414,13 @@ def cmd_notices(a):
     shown = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("manuscript/*/meta.json"))]
     out += ["", "## Manuscript images", "", "Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are in `sources/manuscripts/`.", ""]
     out += [f"- **{m['name']}.** {m['license']}. {m.get('attribution', '')}" for m in shown if m.get("license")]
+    sword = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("*/*/meta.json"))]
+    sword = [m for m in sword if str(m.get("source", "")).startswith("CrossWire")]
+    out += ["", "## From CrossWire SWORD modules", "", "Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.", ""]
+    out += [f"- **{m['name']}.** {m.get('attribution', '')}" for m in sword]
+    words = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("lexicon/*/meta.json"))]
+    out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]
+    out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}" for m in words if m.get("managed") == "dictionaries"]
     out += ["", "## Verse numbering tables", "",
             "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
             "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "

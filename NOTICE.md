@@ -86,6 +86,24 @@ Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are 
 - **Nash Papyrus (about 2nd century BC).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Or.233, CC BY-NC 4.0.
 - **Washington Codex of the Gospels (facsimile, 1912).** Public domain. Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.
 
+## From CrossWire SWORD modules
+
+Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.
+
+- **Adam Clarke: Commentary and Critical Notes.** Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module.
+- **Spurgeon: The Treasury of David (Psalms).** Charles H. Spurgeon. Digital text: archive.spurgeon.org (The Spurgeon Center), by way of CrossWire's TDavid module.
+- **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
+- **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.
+
+## Dictionaries for other languages
+
+Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).
+
+- **Calderón: Tagalog to English (reverse lookup, 1915).** Public domain. Sofronio G. Calderón, Diccionario Inglés-Español-Tagalog (Manila, 1915), reversed.
+- **Figueiredo: Novo Diccionário da Língua Portuguesa (1913).** Public domain. Cândido de Figueiredo, Novo Diccionário da Língua Portuguesa (1913).
+- **Radak: Sefer HaShorashim (Hebrew roots).** Public domain. David Kimhi, Sefer HaShorashim (Berlin 1847). Digital text: Sefaria (Public Domain).
+- **Ordförklaringar till 1917 års Bibel.** Public domain. Ordförklaringar och sakupplysningar (Swedish Bible, 1917). CrossWire module Swe1917Of.
+
 ## Verse numbering tables
 
 Used by `scripts/build.py` to show every text under English (KJV) verse numbers: [Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) (data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0).

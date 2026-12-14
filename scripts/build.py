@@ -8,15 +8,18 @@ content/<type>/<id>/meta.json describes each item; see docs/ADMIN.md.
 """
 import argparse
 import collections
+import gzip
 import hashlib
 import json
 import re
 import shutil
 import sys
+import unicodedata
 from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
 from convert import LIMIT
+from lang_rules import candidates, fold, hebrew_roots, old_spelling
 from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -56,7 +59,7 @@ def loose_json(path):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2")
+            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -64,6 +67,28 @@ def public(m, **extra):
 
 
 # ---- text (bible / translation / original) -------------------------------------------------------------------
+PLACEHOLDER = "dummy verses"  # found standing as Scripture in several source files
+SITE_LIMIT_MB = 475  # production and staging are published together and GitHub Pages allows 1 GB
+WORD = re.compile(r"[^\W\d_]+(?:['\u2019-][^\W\d_]+)*")  # as site/js/core/text.js
+VOCABULARY = {}  # language -> words met in its Bible texts, for the languages that have a word dictionary
+HEBREW_TOKENS = collections.Counter()  # (written form, Strong's numbers)
+
+
+def collect(m, books):
+    lang = (m.get("lang") or "").split("-")[0]
+    if lang not in VOCABULARY:
+        return
+    for chapters in books.values():
+        for chapter in chapters:
+            for verse in chapter:
+                if isinstance(verse, list) and lang == "he":
+                    for t in verse:
+                        HEBREW_TOKENS[(t[0], t[2] if len(t) > 2 else "")] += 1
+                elif verse:
+                    text = verse if isinstance(verse, str) else " ".join(t[0] for t in verse)
+                    VOCABULARY[lang].update(WORD.findall(unicodedata.normalize("NFC", text)))
+
+
 def read_text(path):
     data = json.loads(path.read_text(encoding="utf-8"))
     out = {}
@@ -140,6 +165,10 @@ def build_text(m, conc):
             ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
             return None
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
+    holes = [f"{b}.{ci}.{vi}" for b in order for ci, ch in enumerate(books[b], 1) for vi, v in enumerate(ch, 1)
+             if isinstance(v, str) and PLACEHOLDER in v.lower()]
+    if holes:
+        ERR.append(f"{m['type']}/{m['id']}: placeholder text in place of {', '.join(holes[:5])}")
     odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
     if odd > 40 and not m.get("versification"):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
@@ -177,6 +206,7 @@ def build_text(m, conc):
         feats["native"] = True
     if m["type"] == "original":
         feats["conc"] = True
+    collect(m, books)
     m["_chapters"] = {b: len(books[b]) for b in order}
     return public(m, h=h.hexdigest()[:8], books=order, features=feats)
 
@@ -393,7 +423,128 @@ def build_dictionary(m):
     for k, sh in out.items():
         dump(OUT / "dict" / m["id"] / f"{k}.json", sh, h)
     print(f"  dictionary {m['id']}: {sum(len(sh) for sh in shards.values())} headwords, {len(split)} large prefixes split")
-    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split)})
+    if m.get("index"):  # headings as printed, with the key each one is filed under
+        titles = {}
+        for word, _ in (raw.items() if isinstance(raw, dict) else ((r.get("word"), r) for r in raw)):
+            key = re.sub(r"[^a-z]", "", str(word).lower())
+            if key:
+                titles.setdefault(key, str(word))
+        dump(OUT / "dict" / m["id"] / "_index.json", sorted(([t, k] for k, t in titles.items())), h)
+    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {})})
+
+
+# ---- word dictionaries for other languages -------------------------------------------------------------------
+def shards(data, limit=200_000):
+    """{prefix: {key: value}}, the prefix growing until a piece is small enough."""
+    out, todo = {}, [("", data)]
+    while todo:
+        prefix, part = todo.pop()
+        if prefix and len(json.dumps(part, ensure_ascii=False).encode("utf-8")) <= limit:
+            out[prefix] = part
+            continue
+        groups = {}
+        for k, v in part.items():
+            if len(k) > len(prefix):
+                groups.setdefault(k[: len(prefix) + 1], {})[k] = v
+            else:
+                out.setdefault(prefix, {})[k] = v
+        todo.extend(groups.items())
+    return out
+
+
+def dump_shards(folder, data, h):
+    parts = shards(data)
+    for prefix, part in parts.items():
+        raw = gzip.compress(json.dumps(part, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        path = folder / ("-".join(f"{ord(c):04x}" for c in prefix) + ".json.gz")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        ALL.update(raw)
+        h.update(raw)
+    return sorted(parts)
+
+
+def hebrew_forms(entries):
+    """A dictionary arranged by root: find the root of each word of the Hebrew text through its Strong's lemma."""
+    path = CONTENT / "lexicon" / "strongs" / "hebrew.json"
+    if not path.exists():
+        return {}
+    lex = loose_json(path)
+    lex = lex.get("dict", lex)
+    forms, found = {}, {}
+    for (written, ids), _ in HEBREW_TOKENS.most_common():
+        for sid in ids.split():
+            if sid not in found:
+                w = lex.get(sid, {}).get("w", {})
+                lemma, expand = w.get("w", ""), str(w.get("pos", "")).startswith(("v", "n", "a-"))
+                found[sid] = next((r for r in hebrew_roots(lemma, expand) if r in entries), None) if lemma else None
+            if found[sid]:
+                forms[sid] = [found[sid]]
+                keys = forms.setdefault(fold(written, "he"), [])
+                if found[sid] not in keys:
+                    keys.append(found[sid])
+    used = sum(HEBREW_TOKENS.values())
+    hit = sum(n for (_, ids), n in HEBREW_TOKENS.items() if any(found.get(s) for s in ids.split()))
+    if used:
+        print(f"    {hit * 100 // used}% of the words of the Hebrew text lead to an entry")
+    return forms
+
+
+def text_forms(entries, lang, absent=()):
+    """{word met in a Bible: [keys]}, for the words whose key is not simply the word itself."""
+    alias = {}
+    if lang == "pt":
+        for k in entries:
+            alias.setdefault(old_spelling(k), []).append(k)
+    words = VOCABULARY.get(lang, set())
+    forms, hit, plain = {}, 0, set()
+    for word in sorted(words):
+        if word.lower() in absent:
+            continue
+        key, keys = fold(word, lang), []
+        found = candidates(word, lang)
+        if lang == "pt":
+            if any(e[0].lower() == word.lower() for e in entries.get(key, [])):
+                plain.add(key)  # spelled like a headword: it is that word
+                hit += 1
+                continue
+            if word.lower() != fold(word, lang):  # its accent says it is not the headword that differs only in accents
+                found = sorted(found, key=lambda c: c == (key, ""))  # so a verb form comes first
+        for cand, pos in found:
+            for k in ([cand] if cand in entries else alias.get(old_spelling(cand), []) if lang == "pt" else []):
+                if k not in keys and (not pos or any(e[2] == pos for e in entries[k])):
+                    keys.append(k)
+            if len(keys) >= 3:
+                break
+        hit += bool(keys)
+        if keys and keys[:3] != [key]:
+            forms[key] = keys[:3]
+    for key in plain:  # another spelling sharing the key must not send the headword's own spelling elsewhere
+        forms.pop(key, None)
+    if words:
+        print(f"    {hit * 100 // len(words)}% of the distinct words of the {lang} texts lead to an entry")
+    return forms
+
+
+def build_word_dictionary(m):
+    f = m["_dir"] / m["file"]
+    if not f.exists():
+        WARN.append(f"lexicon/{m['id']}: {f.name} not found, item skipped")
+        return None
+    lang, entries = m["lang"], {}
+    for head, text, pos in json.loads(gzip.decompress(f.read_bytes())):
+        key = fold(head, lang)
+        if key:
+            entries.setdefault(key, []).append([head, text, pos])
+        else:
+            WARN.append(f"lexicon/{m['id']}: no key for headword {head!r}")
+    print(f"  dictionary {m['id']}: {len(entries)} headwords")
+    forms = hebrew_forms(entries) if lang == "he" else text_forms(entries, lang, set(m.get("absent", ())))
+    h, folder = hashlib.sha1(), OUT / "dict" / m["id"]
+    index = {"e": dump_shards(folder / "e", {k: [e[:2] for e in v] for k, v in entries.items()}, h),
+             "f": dump_shards(folder / "f", forms, h) if forms else []}
+    dump(folder / "shards.json", index, h)
+    return public(m, h=h.hexdigest()[:8], features={"words": True})
 
 
 # ---- main ----------------------------------------------------------------------------------------------------
@@ -436,7 +587,11 @@ def main(argv=None):
     for dup in {i for i in ids if ids.count(i) > 1}:
         ERR.append(f"duplicate id {dup!r}: every item id must be unique across all types")
     print(f"Building {len(items)} content items")
-    for m in items:
+    words = lambda m: str(m.get("file", "")).endswith(".json.gz")  # noqa: E731
+    VOCABULARY.clear()
+    HEBREW_TOKENS.clear()
+    VOCABULARY.update({m["lang"]: set() for m in items if words(m)})
+    for m in sorted(items, key=words):  # word dictionaries last: they need the words of the texts
         t = m["type"]
         if t in TEXT_TYPES:
             r = build_text(m, conc)
@@ -448,6 +603,8 @@ def main(argv=None):
             r = build_map(m)
         elif t == "manuscript":
             r = build_manuscript(m)
+        elif words(m):
+            r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":
             r = build_strongs(m)
         elif m.get("kind") == "dictionary":
@@ -493,6 +650,9 @@ def main(argv=None):
         print(f"\n{len(files)} files, {sum(s for s, _ in files) / 1e6:.1f} MB uncompressed. Largest:")
         for size, p in files[:4]:
             print(f"  {size / 1024:8.0f} KB  {p.relative_to(OUT)}")
+    total = sum(s for s, _ in files) / 1e6
+    if total > SITE_LIMIT_MB:
+        ERR.append(f"the site is {total:.0f} MB; over {SITE_LIMIT_MB} MB, production and staging no longer fit together")
     for w in WARN:
         print("warning:", w)
     for e in ERR:

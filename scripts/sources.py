@@ -418,6 +418,9 @@ def cmd_notices(a):
     sword = [m for m in sword if str(m.get("source", "")).startswith("CrossWire")]
     out += ["", "## From CrossWire SWORD modules", "", "Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.", ""]
     out += [f"- **{m['name']}.** {m.get('attribution', '')}" for m in sword]
+    words = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("lexicon/*/meta.json"))]
+    out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]
+    out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}" for m in words if m.get("managed") == "dictionaries"]
     out += ["", "## Verse numbering tables", "",
             "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
             "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "

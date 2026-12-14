@@ -5,7 +5,7 @@ A static Bible study workspace: no server and no database. It runs from plain HT
 - **Library** of content grouped by type: Bible Versions, Word Study, Original Languages, Translations, Geography, Original Manuscripts, Cross References, Commentary, My Study.
 - **Open anything as its own pane**, each with its own search and navigation. Panes can be dragged anywhere, resized from a corner, and either follow a shared passage or browse alone. Sizes and positions are remembered.
 - **Drag a version onto a Bible pane** to stack it line by line, or switch to side by side. Choose **Word by word** for an interlinear of the Hebrew or Greek with glosses and Strong's numbers.
-- **Click any word** for its original Hebrew or Greek word, Strong's number, meaning, KJV usage, the Webster's 1828 entry, and every other verse that uses it.
+- **Click any word** for its original Hebrew or Greek word, Strong's number, meaning, KJV usage, the Webster's entry, and every other verse that uses it.
 - **Red letters, cross-reference markers, verse highlights and notes**, with Markdown export for sermon prep.
 - **45 Bible texts and Matthew Henry's commentary in more than 20 languages** from public repositories, each with its license and a link back to its source. See [docs/SOURCES.md](docs/SOURCES.md).
 - **Stage and production** side by side on GitHub Pages, published by moving a tag. See [docs/DEPLOY.md](docs/DEPLOY.md).

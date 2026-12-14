@@ -12,6 +12,7 @@ Every text below is fetched from the named repository at the pinned commit and c
 - **[morphgnt/sblgnt](https://github.com/morphgnt/sblgnt)** at `aaed91e57c8e` (2024-01-21). Two licenses apply. The SBLGNT text: its publishers license it CC BY 4.0 (sblgnt.com/license), but this repository's README still points to the older SBLGNT license terms, so confirm at sblgnt.com/license before relying on it. MorphGNT's own parsing and lemmatisation: CC BY-SA 3.0. The files carry no Strong's numbers.
 - **[openscriptures/morphhb](https://github.com/openscriptures/morphhb)** at `db6c5c9b46b8` (2026-11-14). The text of the Westminster Leningrad Codex is public domain; the lemma and morphology data are CC BY 4.0 (LICENSE.md).
 - **[lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete)** at `bc3dd9242398` (2026-12-11). Matthew Henry's commentary (1706-1721) is public domain; the repository dedicates its markdown edition under CC0 1.0 (LICENSE). It does not say which transcription it was made from.
+- **[scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases)** at `59b18c5af584` (2026-12-14). Used only for its copy of the OpenBible.info cross-reference export, whose header states CC-BY (dated 2024-11-04).
 
 ## Texts
 
@@ -33,6 +34,7 @@ Every text below is fetched from the named repository at the pinned commit and c
 | Matthew Henry: Commentary on the Whole Bible (`mhenry`) | en | [Public Domain (CC0 1.0 edition)](https://creativecommons.org/publicdomain/zero/1.0/) | [mhenry](https://github.com/lyteword/mhenry-complete/tree/bc3dd92423981e924a77d3e2f714b68472a4b79d) |
 | Open English Bible, Commonwealth Edition (`oeb-cw`) | en | Public Domain | [eng-gb-oeb.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-gb-oeb.osis.xml) |
 | Open English Bible, US Edition (`oeb-us`) | en | Public Domain | [eng-us-oeb.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-us-oeb.osis.xml) |
+| OpenBible.info cross references (`openbible`) | en | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [sources/extras/cross_references.txt](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/extras/cross_references.txt) |
 | Spoken English (Open Source English) (`osen`) | en | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [generate/bibles_raw/osen](https://github.com/flogvit/free-bible/tree/50e07365dfcbee9f1f0e1247cbf27db76e2e721e/generate/bibles_raw/osen) |
 | World English Bible (open-bibles) (`web-ob`) | en | Public Domain | [eng-web.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-web.usfx.xml) |
 | World English Bible, British Edition (`webbe`) | en | Public Domain | [eng-gb-webbe.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-gb-webbe.usfx.xml) |
@@ -91,6 +93,8 @@ Used by `scripts/build.py` to show every text under English (KJV) verse numbers:
 **Hebrew Old Testament (WLC, Strong's tagged).** Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb
 
 **La Biblia en Español Sencillo.** © 2018 AudioBiblia.org / Irma Flores. La Biblia en Español Sencillo is published under CC BY 4.0 (creativecommons.org/licenses/by/4.0). It may be copied and redistributed with acknowledgment to AudioBiblia.org/Irma Flores. info@audiobiblia.org
+
+**OpenBible.info cross references.** Cross references from OpenBible.info (https://www.openbible.info/labs/cross-references/), CC BY.
 
 **Palabra de Dios para ti / God's Word for You.** copyright © 2017-2022 Asociacion Biblica Latinoamericana. Made available under the Creative Commons Attribution Share-Alike license 4.0 (ebible.org/details.php?id=SPAPDT). Changes must be indicated, and redistribution must be under the same license.
 

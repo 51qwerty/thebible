@@ -84,7 +84,9 @@ Reading and study
 - [ ] Fix verse ranges that cross chapters
 - [ ] Keyboard and screen-reader word lookup; restore focus outlines
 - [ ] Book and chapter picker, bookmarks, reading plans, topical index
-- [ ] Import OpenBible.info cross references
+- [x] Import OpenBible.info cross references
+- [ ] Show incoming cross references; decide on the arc and Sankey views
+- [ ] Topical studies: see [TOPICAL.md](TOPICAL.md)
 
 Sermons
 - [ ] Settle the rights to the Spurgeon sermon text

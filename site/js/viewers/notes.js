@@ -61,9 +61,15 @@ export default {
       try { store.import(await e.target.files[0].text()); toast('Imported'); draw(); } catch (err) { toast(`Import failed: ${err.message}`); }
       e.target.value = '';
     }
+    // Another pane scrolling must not replace a box that is being typed in: redraw once it loses focus.
+    function follow() {
+      const box = document.activeElement;
+      if (box?.tagName === 'TEXTAREA' && out.contains(box)) box.addEventListener('blur', draw, { once: true });
+      else draw();
+    }
     bar.append(el('p', { class: 'muted' }, 'Your notes follow the passage you are reading.'));
     draw();
     const un = bus.on('focusVerse', (r) => { focus = r; draw(); });
-    return { refresh: draw, destroy: un };
+    return { refresh: draw, follow, destroy: un };
   },
 };

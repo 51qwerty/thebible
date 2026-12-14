@@ -37,13 +37,12 @@ export function fmtRef(r) {
 }
 export const osisKey = (r) => `${r.b}.${r.c}.${r.v}`;
 
-export function step(r, dir) {
+// The chapter before (dir -1) or after (dir 1) `r`. Books for which has(id) is false are passed over.
+export function step(r, dir, has = () => true) {
   const i = BOOKS.findIndex((b) => b.id === r.b);
-  const bk = BOOKS[i];
-  if (dir < 0) {
-    if (r.c > 1) return { b: r.b, c: r.c - 1 };
-    return i > 0 ? { b: BOOKS[i - 1].id, c: BOOKS[i - 1].ch } : null;
+  if (dir < 0 ? r.c > 1 : r.c < BOOKS[i]?.ch) return { b: r.b, c: r.c + dir };
+  for (let k = i + dir; k >= 0 && k < BOOKS.length; k += dir) {
+    if (has(BOOKS[k].id)) return { b: BOOKS[k].id, c: dir < 0 ? BOOKS[k].ch : 1 };
   }
-  if (r.c < bk.ch) return { b: r.b, c: r.c + 1 };
-  return i < BOOKS.length - 1 ? { b: BOOKS[i + 1].id, c: 1 } : null;
+  return null;
 }

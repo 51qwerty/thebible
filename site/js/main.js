@@ -38,6 +38,21 @@ function setPassage(r, from) {
   bus.emit('passage', next);
 }
 
+// A pane was scrolled into another chapter: update the reference and bring the other linked panes along, without
+// reloading the pane being read (or redrawing the library, which persist() would do).
+function readTo(r, from) {
+  const next = { b: r.b, c: r.c, v: null };
+  if (!from.linked) from.local = next;
+  else {
+    if (S.passage.b === next.b && S.passage.c === next.c) return;
+    S.passage = next;
+    if (document.activeElement !== $('#ref')) $('#ref').value = fmtRef(next);
+    for (const x of live.values()) if (x.pane.linked && x.pane !== from) (x.inst.follow || x.inst.refresh)?.();
+  }
+  save(S);
+  history.replaceState(null, '', toHash(S));
+}
+
 // ---- free-form layout: each pane has a rectangle that can be moved and resized ----------------------------------
 const GAP = 16;
 const MIN = { w: 300, h: 160 };
@@ -161,6 +176,7 @@ function mountPane(p) {
     pane: p, item: it, host: body, bar,
     passage: () => (p.linked || !p.local ? S.passage : p.local),
     goto: (r) => setPassage(r, p),
+    scrolled: (r) => readTo(r, p),
     save: persist,
     open: (id, cfg) => open(id, cfg),
     link: (r) => `${location.origin}${location.pathname}${toHash(S, r)}`,
@@ -277,7 +293,7 @@ async function showEnvironment() {
   const b = await buildInfo();
   const stage = IS_STAGE || b.env === 'stage';
   const detail = [b.tag, b.sha && b.sha.slice(0, 7), b.built].filter(Boolean).join(' · ');
-  const other = new URL(IS_STAGE ? '../' : 'stage/', location.href).href;
+  const other = new URL(IS_STAGE ? '../' : 'staging/', location.href).href;
   const about = $('#about-build');
   if (about) about.replaceChildren(`App version ${APP_VERSION} · ${stage ? 'stage' : b.env || 'local'} build${detail ? ` (${detail})` : ''} · `, el('a', { href: other }, stage ? 'open production' : 'open stage'));
   if (!stage) return;

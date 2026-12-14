@@ -88,6 +88,8 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .hits, .reflist ul, .plist { list-style: none; padding: 0; margin: .5rem 0; } .hits li, .reflist li { margin: .35rem 0; line-height: 1.4; } .rt { font-family: var(--serif); }
 
 /* reading */
+.pane.continuous .pbody { overflow-anchor: none; } /* scroller.js holds the position itself */
+.pane.continuous .chapter + .chapter { margin-top: 2rem; }
 .chead { display: flex; align-items: center; gap: .5rem; margin-bottom: 1rem; } .chead h2 { margin: 0; font: 500 calc(1.8rem * var(--size)) var(--serif); }
 .verse { display: grid; grid-template-columns: 2.2rem minmax(0, 1fr); column-gap: .4rem; margin-bottom: .3rem; }
 .verse .lines { grid-column: 2; grid-row: 1 / span 2; }
@@ -132,6 +134,9 @@ textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
   #panes { margin: .5rem; min-height: 0 !important; }
   .pane { position: static !important; width: auto !important; height: auto !important; margin-bottom: .75rem; } .grip { display: none; }
   .pbody { max-height: none; } .plist { columns: 1; }
+  /* continuous reading needs its own scrolling area; let a swipe on the header still scroll the page */
+  .pane.continuous:not(.min) { height: calc(100dvh - 4.5rem) !important; }
+  .phead { touch-action: auto; }
 }
 @media (prefers-reduced-motion: no-preference) { .pane.flash { transition: outline-color .6s; } }
 .gl.lex { font-style: italic; color: var(--muted); }

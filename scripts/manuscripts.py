@@ -9,6 +9,7 @@ without asking are shown as images. Everything else is a link (LINKS below). See
 Standard library only.
 """
 import bisect
+import hashlib
 import json
 import re
 import sys
@@ -23,6 +24,7 @@ from versify import kjv_counts, table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "manuscripts"
+PINS = ROOT / "config" / "manuscripts.json"
 OUT = ROOT / "content" / "manuscript"
 CUDL = "https://cudl.lib.cam.ac.uk"
 CBL = "https://viewer.cbl.ie/viewer"
@@ -80,7 +82,19 @@ def get(url, data=None):
             time.sleep(5)
 
 
-def fetch():
+def check_pins(accept=False):
+    """Every file in sources/manuscripts must be the one recorded in config/manuscripts.json."""
+    pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.exists() else {}
+    for f in sorted(p for p in RAW.rglob("*") if p.is_file() and not p.name.startswith(".")):
+        name, digest = f.relative_to(RAW).as_posix(), hashlib.sha256(f.read_bytes()).hexdigest()
+        if name not in pins and not accept:
+            sys.exit(f"sources/manuscripts/{name}: not pinned in config/manuscripts.json. Review it, then run fetch --accept.")
+        if pins.setdefault(name, digest) != digest:
+            sys.exit(f"sources/manuscripts/{name} differs from the SHA-256 in config/manuscripts.json")
+    PINS.write_text(json.dumps(pins, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def fetch(accept=False):
     (RAW / "cbl").mkdir(parents=True, exist_ok=True)
     for name, url in FILES.items():
         if not (RAW / name).exists():
@@ -100,6 +114,7 @@ def fetch():
             time.sleep(0.2)
             if i % 50 == 0:
                 print(f"  Chester Beatty records: {i} of {len(wanted)}")
+    check_pins(accept)
     print(f"sources/manuscripts/ is complete ({len(wanted)} Chester Beatty records)")
 
 
@@ -403,6 +418,7 @@ def write(item_id, meta, images=None):
 
 
 def build():
+    check_pins()
     for item_id, make, meta in ITEMS:
         images = make()
         if make not in (kennicott, sinaiticus):  # those two are already in page order
@@ -420,4 +436,4 @@ def build():
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"fetch": fetch, "import": build}.get(command, lambda: sys.exit(__doc__))()
+    {"fetch": lambda: fetch("--accept" in sys.argv), "import": build}.get(command, lambda: sys.exit(__doc__))()

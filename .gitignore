@@ -11,3 +11,5 @@ site/data/
 .venv/
 venv/
 node_modules/
+
+.DS_Store

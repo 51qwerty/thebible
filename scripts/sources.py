@@ -124,6 +124,10 @@ def fetch_repo(reg, key, items):
 
 def vendor(key, sha):
     """Replace sources/<repo> with the files just checked out, and record the commit they came from."""
+    # A symbolic link would be copied as whatever it points at on this computer, and then published.
+    links = [str(p.relative_to(CACHE / key)) for p in (CACHE / key).rglob("*") if p.is_symlink() and ".git" not in p.parts[len(CACHE.parts):]]
+    if links:
+        sys.exit(f"{key}: the upstream has symbolic links, which are not accepted: {', '.join(links[:5])}")
     shutil.rmtree(RAW / key, ignore_errors=True)
     shutil.copytree(CACHE / key, RAW / key, ignore=shutil.ignore_patterns(".git"))
     (RAW / key / "COMMIT").write_text(sha + "\n", encoding="utf-8")

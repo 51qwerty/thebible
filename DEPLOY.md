@@ -15,7 +15,7 @@ The stage copy shows a red STAGE badge and a `[STAGE]` title prefix, and keeps i
 
 1. **Settings > Pages > Build and deployment > Source: GitHub Actions.**
 2. **Allow the tags to deploy.** Settings > Environments > `github-pages` > *Deployment branches and tags*: add two rules with **Ref type: Tag**, named `stage` and `prod`.
-3. If you use tag rulesets, allow `stage` and `prod` to be force-moved.
+3. **Limit who can move the tags.** Settings > Rules > Rulesets > *New tag ruleset*: target `stage` and `prod`, restrict creations, updates and deletions, and add only yourself to the bypass list. A tag push runs the workflow file of the tagged commit, so the checks inside the workflow do not stop someone who can move a tag.
 
 ## Daily use
 
@@ -48,11 +48,15 @@ Then open `/staging/` (with the trailing slash) and look for the red STAGE badge
 
 ## What happens on a tag
 
-`.github/workflows/deploy.yml` rebuilds **both** copies on every run, because Pages replaces the whole site on each deploy: the `prod` tag at `/`, and the `stage` tag (if there is one) at `/staging/`. Each is built with that commit's own `scripts/build.py --strict`. A run stops if there is no `prod` tag.
+`.github/workflows/deploy.yml` rebuilds **both** copies on every run, because Pages replaces the whole site on each deploy: the `prod` tag at `/`, and the `stage` tag (if there is one) at `/staging/`. Each is built with that commit's own `scripts/build.py --strict`, in a separate job, and a last job puts the two together. A run stops if there is no `prod` tag or if `prod` is not on `main`.
 
 The workflow downloads nothing from the text publishers. It builds from the converted `*.generated.json` files committed in the repository, so after changing `config/sources.json`, run `python3 scripts/sources.py sync` and commit `sources/` and `content/`.
 
 To re-run a deploy: Actions > **Deploy site** > **Run workflow**. To roll back, move the tag to an older commit with `--ref`.
+
+## Staging is not isolated in the browser
+
+`/` and `/staging/` are one web address, so code on `stage` can read and change readers' notes and the live site's offline copy. Treat a `stage` release with the same care as a `prod` one. The full fix is to publish staging from a different address (another account or organisation, or its own domain).
 
 ## Size
 
@@ -64,5 +68,6 @@ A published Pages site may be no larger than 1 GB. Each copy is about 310 MB, so
 |---|---|
 | Deploy job: *Tag ... is not allowed to deploy to github-pages* | Setup step 2. |
 | Nothing runs after pushing a tag | The tag must be named exactly `stage` or `prod`. |
+| *The 'prod' tag is not on main* | Merge the commit into `main`, or move the tag to one that is on it. |
 | *No 'prod' tag* | Publish production once: `scripts/release.sh prod`. |
 | Old page after a deploy | The new copy did not download completely. Reload while online. |

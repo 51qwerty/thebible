@@ -9,6 +9,8 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import limits
+
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "dictionaries"
 PINS = ROOT / "config" / "dictionaries.json"
@@ -57,13 +59,13 @@ def radak():
 
 def read(name):
     """The original bytes, refused if they are not the pinned ones."""
-    data = gzip.decompress((RAW / f"{name}.gz").read_bytes())
+    data = limits.inflate((RAW / f"{name}.gz").read_bytes(), name, wbits=31)
     if hashlib.sha256(data).hexdigest() != json.loads(PINS.read_text(encoding="utf-8"))[name]:
         sys.exit(f"sources/dictionaries/{name}.gz differs from the SHA-256 in config/dictionaries.json")
     return data
 
 
-def fetch(names=None):
+def fetch(names=None, accept=False):
     RAW.mkdir(parents=True, exist_ok=True)
     pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.exists() else {}
     for name in names or [*FILES, RADAK]:
@@ -72,6 +74,8 @@ def fetch(names=None):
             continue
         data = radak() if name == RADAK else get(FILES[name])
         digest = hashlib.sha256(data).hexdigest()
+        if name not in pins and not accept:
+            sys.exit(f"{name}: no SHA-256 pinned in config/dictionaries.json. Review the file, then run with --accept.")
         if pins.setdefault(name, digest) != digest:
             sys.exit(f"{name}: the download differs from the pinned SHA-256")
         (RAW / f"{name}.gz").write_bytes(gzip.compress(data, 9, mtime=0))
@@ -80,4 +84,4 @@ def fetch(names=None):
 
 
 if __name__ == "__main__":
-    fetch(sys.argv[1:])
+    fetch([a for a in sys.argv[1:] if a != "--accept"], "--accept" in sys.argv)

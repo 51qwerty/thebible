@@ -141,6 +141,10 @@ Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept
 
 `scripts/cleanup.py` repairs markup, encoding damage and misplaced headings at build time, so a re-import cannot bring them back. The build fails if any verse still holds markup or control characters. Verse numbering is converted group by group: only chapters that exchange verses are decided together.
 
+## Downloaded files are pinned
+
+SWORD modules, dictionaries and manuscript indexes are checked against SHA-256 values in `config/`. A new file is refused until you have looked at it and run the script's `fetch` with `--accept`.
+
 ## Dictionaries for other languages
 
 ```

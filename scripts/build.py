@@ -35,6 +35,9 @@ OUT = ROOT / "site" / "data"
 
 
 def dump(path, obj, h=None):
+    # book and chapter names come from data files and become file names: none may lead outside the output
+    if ".." in path.parts or not path.is_relative_to(OUT):
+        sys.exit(f"refusing to write outside {OUT}: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     path.write_bytes(data)
@@ -578,6 +581,8 @@ def discover():
             ERR.append(f"{f.relative_to(ROOT)}: id/type must match its folder ({typ}/{folder})")
         elif not re.match(r"^[a-z0-9_-]+$", m["id"]):
             ERR.append(f"{f.relative_to(ROOT)}: id may only use a-z 0-9 _ -")
+        elif any(Path(str(m[k])).name != m[k] for k in ("file", "basemap") if m.get(k)):
+            ERR.append(f"{f.relative_to(ROOT)}: file and basemap must be plain file names in the same folder")
         else:
             m["_dir"] = f.parent
             items.append(m)

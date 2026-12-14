@@ -20,6 +20,7 @@ import io
 from pathlib import Path
 
 import dictfetch
+import limits
 from lang_rules import PT_CLOSED, fold, final_form
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,7 +98,7 @@ def reverse(entries):
 def zld(path):
     """A SWORD zLD module: [(headword, markup)] and the number of entries that would not decompress."""
     z = zipfile.ZipFile(io.BytesIO(path))
-    part = lambda end: z.read(next(n for n in z.namelist() if n.endswith(end)))
+    part = lambda end: limits.member(z, next(n for n in z.namelist() if n.endswith(end)))
     idx, dat, zdx, zdt = part(".idx"), part(".dat"), part(".zdx"), part(".zdt")
     blocks = list(struct.iter_unpack("<II", zdx))
     cache, out, lost = {}, [], 0
@@ -107,7 +108,7 @@ def zld(path):
         try:
             if block not in cache:
                 o, n = blocks[block]
-                cache[block] = zlib.decompress(zdt[o:o + n])
+                cache[block] = limits.inflate(zdt[o:o + n])
             data = cache[block]
             o, n = struct.unpack_from("<II", data, 4 + 8 * entry)
             out.append((key.decode("utf-8"), data[o:o + n].rstrip(b"\0").decode("utf-8", "replace")))
@@ -305,7 +306,7 @@ def build(name):
 if __name__ == "__main__":
     cmd, names = (sys.argv[1:2] or ["import"])[0], sys.argv[2:]
     if cmd == "fetch":
-        dictfetch.fetch(names)
+        dictfetch.fetch([n for n in names if n != "--accept"], "--accept" in names)
     elif cmd == "import":
         for n in names or WORKS:
             build(n)

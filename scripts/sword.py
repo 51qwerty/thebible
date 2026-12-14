@@ -21,6 +21,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import limits  # noqa: E402
 from canon import NAMES, ORDER  # noqa: E402
 from versify import kjv_counts  # noqa: E402
 
@@ -54,7 +55,7 @@ ITEMS = {
 }
 
 
-def fetch():
+def fetch(accept=False):
     RAW.mkdir(parents=True, exist_ok=True)
     pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.exists() else {}
     for module, _, _ in ITEMS.values():
@@ -65,6 +66,8 @@ def fetch():
                 f.write_bytes(r.read())
             print("  fetched", module)
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        if module not in pins and not accept:
+            sys.exit(f"{f.name}: no SHA-256 pinned in config/sword.json. Review the file, then run fetch --accept.")
         if pins.setdefault(module, digest) != digest:
             sys.exit(f"{f.name} differs from the SHA-256 in config/sword.json. Review it, then remove that line to accept it.")
     PINS.write_text(json.dumps(pins, indent=2) + "\n", encoding="utf-8")
@@ -78,7 +81,7 @@ class Module:
         self.zip = zipfile.ZipFile(f)
 
     def read(self, ending):
-        return self.zip.read(next(n for n in self.zip.namelist() if n.endswith(ending)))
+        return limits.member(self.zip, next(n for n in self.zip.namelist() if n.endswith(ending)))
 
     def dictionary(self):
         """A RawLD module: [(headword, markup)]."""
@@ -102,7 +105,7 @@ class Module:
             index = list(struct.iter_unpack(record, self.read(f"{testament}.bzv")))
             if len(index) != len(slots):
                 sys.exit(f"sword: {testament} has {len(index)} entries where KJV numbering needs {len(slots)}")
-            blocks = [zlib.decompress(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
+            blocks = [limits.inflate(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
             for ref, (block, start, size) in zip(slots, index):
                 if ref and size:
                     yield ref, decode(blocks[block][start:start + size])
@@ -315,4 +318,4 @@ def build():
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"fetch": fetch, "import": build}.get(command, lambda: sys.exit(__doc__))()
+    {"fetch": lambda: fetch("--accept" in sys.argv), "import": build}.get(command, lambda: sys.exit(__doc__))()

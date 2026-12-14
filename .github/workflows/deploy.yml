@@ -23,7 +23,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6 # v4 and v5 cannot fetch SHA-256 repositories
         with:
           fetch-depth: 0 # both tags are needed
       - uses: actions/setup-python@v5

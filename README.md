@@ -7,7 +7,7 @@ A static Bible study workspace: no server and no database. It runs from plain HT
 - **Drag a version onto a Bible pane** to stack it line by line, or switch to side by side. Choose **Word by word** for an interlinear of the Hebrew or Greek with glosses and Strong's numbers.
 - **Click any word** for its original Hebrew or Greek word, Strong's number, meaning, KJV usage, the Webster's 1828 entry, and every other verse that uses it.
 - **Red letters, cross-reference markers, verse highlights and notes**, with Markdown export for sermon prep.
-- **44 more Bible texts in more than 20 languages** from public repositories, each with its license and a link back to its source. See [docs/SOURCES.md](docs/SOURCES.md).
+- **45 Bible texts and Matthew Henry's commentary in more than 20 languages** from public repositories, each with its license and a link back to its source. See [docs/SOURCES.md](docs/SOURCES.md).
 - **Stage and production** side by side on GitHub Pages, published by moving a tag. See [docs/DEPLOY.md](docs/DEPLOY.md).
 - **Admin-friendly:** add content by dropping a folder in `content/` or running one command. See [docs/ADMIN.md](docs/ADMIN.md).
 

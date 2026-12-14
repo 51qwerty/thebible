@@ -99,6 +99,7 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .line { margin: 0 0 .3rem; max-width: 64ch; font: calc(1.15rem * var(--size)) / 1.65 var(--serif); }
 .line[lang=he] { font-family: var(--hebrew); font-size: calc(1.4rem * var(--size)); max-width: none; } .line[lang=grc] { font-family: var(--greek); }
 .tag { font: 700 .68rem var(--sans); color: var(--accent); margin-right: .5rem; }
+.nat { display: inline-block; font: .68rem var(--sans); color: var(--muted); margin-inline-end: .4rem; unicode-bidi: isolate; direction: ltr; }
 .mode-cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 1rem; } .mode-cols .tag { display: none; }
 .w { cursor: pointer; border-radius: 2px; } .w:hover { text-decoration: underline dotted var(--accent); text-underline-offset: 3px; } .w.sel, .cell.sel { background: var(--mark); }
 .red { color: var(--red); }
@@ -117,6 +118,7 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .basis { background: var(--bg); border-radius: 8px; padding: .5rem .75rem; font-size: .88rem; }
 .entry { border-top: 1px solid var(--rule); padding-top: .5rem; margin-top: .75rem; } .entry h3 { margin-top: 0; }
 .entry .orig { font: 1.6rem var(--hebrew); } .entry .orig[lang=grc] { font-family: var(--greek); }
+details.entry summary { cursor: pointer; font-weight: 600; }
 details.dict { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: .5rem; } details.dict summary { cursor: pointer; font-weight: 600; }
 .sugg { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-bottom: .5rem; }
 textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
@@ -137,6 +139,8 @@ textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
   /* continuous reading needs its own scrolling area; let a swipe on the header still scroll the page */
   .pane.continuous:not(.min) { height: calc(100dvh - 4.5rem) !important; }
   .phead { touch-action: auto; }
+  .pane { scroll-margin-top: 4rem; } /* clear the sticky top bar when a pane is scrolled to */
+  .pane.t-lexicon:not(.min) { min-height: 60vh; } /* room to scroll to it before the entry has loaded */
 }
 @media (prefers-reduced-motion: no-preference) { .pane.flash { transition: outline-color .6s; } }
 .gl.lex { font-style: italic; color: var(--muted); }

@@ -4,7 +4,12 @@ export const setBooks = (b) => { BOOKS = b; };
 export const books = () => BOOKS;
 export const bookOf = (id) => BOOKS.find((b) => b.id === id);
 const key = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
-const ALIAS = { jn: 'John', mt: 'Matt', mk: 'Mark', lk: 'Luke', rm: 'Rom', php: 'Phil', phm: 'Phlm', ps: 'Ps', psalm: 'Ps', gn: 'Gen', ex: 'Exod', dt: 'Deut' };
+const ALIAS = {
+  jn: 'John', jhn: 'John', mt: 'Matt', mk: 'Mark', mrk: 'Mark', lk: 'Luke', rm: 'Rom', php: 'Phil', phm: 'Phlm', ps: 'Ps', psalm: 'Ps',
+  gn: 'Gen', ex: 'Exod', dt: 'Deut', jdg: 'Judg', jud: 'Jude', ezk: 'Ezek', jas: 'Jas', sos: 'Song', sng: 'Song', songofsongs: 'Song',
+  canticles: 'Song', revelations: 'Rev',
+};
+const ORDINAL = { '1st': 1, '2nd': 2, '3rd': 3, first: 1, second: 2, third: 3, i: 1, ii: 2, iii: 3 };
 
 export function findBook(s) {
   const k = key(s);
@@ -15,25 +20,42 @@ export function findBook(s) {
     ?? null;
 }
 
+// What a person types: "John 3:16", "john 3 16", "1st Corinthians 13", "Jude 5". Of a list only the first reference
+// is used, and of a range running into another chapter only its start. Returns null if it cannot be read.
 export function parseRef(text) {
-  const m = /^\s*((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\.?\s*(\d+)?(?:\s*[:.]\s*(\d+))?(?:\s*[-–]\s*(\d+))?\s*$/.exec(text || '');
+  const one = String(text || '').split(/[;,]/)[0]
+    .replace(/^\s*(1st|2nd|3rd|first|second|third|iii|ii|i)\s+/i, (_, o) => `${ORDINAL[o.toLowerCase()]} `)
+    .replace(/([-–]\s*)\d+\s*[:.]\s*\d+\s*$/, '');
+  const m = /^\s*((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\.?\s*(?:(\d+)(?:(?:\s*[:.]\s*|\s+)(\d+))?(?:\s*[-–]\s*(\d*))?)?\s*$/.exec(one);
   const b = m && findBook(m[1]);
   if (!b) return null;
-  const c = Math.min(Math.max(+m[2] || 1, 1), b.ch);
-  return { b: b.id, c, v: m[3] ? +m[3] : null, ve: m[4] ? +m[4] : undefined };
+  let c = m[2] ? +m[2] : 1;
+  let v = m[3] ? +m[3] : null;
+  let ve = m[4] ? +m[4] : undefined;
+  // A book with one chapter is cited by verse: "Jude 5". ("Jude 1" stays the whole chapter.)
+  if (b.ch === 1 && v == null && (c > 1 || ve)) { v = c; c = 1; }
+  if (c < 1 || c > b.ch) return null;
+  if (v == null) ve = undefined;
+  return { b: b.id, c, v, ve };
 }
 
 export function parseOsis(s) {
   const [a, z] = String(s).split('-');
   const [b, c, v] = a.split('.');
-  let ve;
-  if (z) { const n = +z.split('.').pop(); if (n && n !== +v) ve = n; }
-  return { b, c: +c, v: +v, ve };
+  const r = { b, c: +c, v: +v, ve: undefined };
+  if (z) {
+    const end = z.split('.').map(Number).filter((n) => !Number.isNaN(n)); // "Gen.1.3" or just "3"
+    const n = end.at(-1);
+    const ec = end.length > 1 ? end.at(-2) : r.c;
+    if (ec > r.c) Object.assign(r, { ec, ve: n }); // ends in a later chapter
+    else if (n && n !== r.v) r.ve = n;
+  }
+  return r;
 }
 
 export function fmtRef(r) {
   const b = bookOf(r.b);
-  return `${b ? b.name : r.b} ${r.c}${r.v ? `:${r.v}${r.ve ? `-${r.ve}` : ''}` : ''}`;
+  return `${b ? b.name : r.b} ${r.c}${r.v ? `:${r.v}${r.ve ? `-${r.ec ? `${r.ec}:` : ''}${r.ve}` : ''}` : ''}`;
 }
 export const osisKey = (r) => `${r.b}.${r.c}.${r.v}`;
 

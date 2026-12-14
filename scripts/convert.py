@@ -490,7 +490,9 @@ def nestle_csv_to_tagged(path):
             b = osis_id(m.group(1)) if m else None
             if not b:
                 continue
-            strongs = " ".join("G" + str(int(n)) for n in re.findall(r"\d+", r[col["strongs"]])) if "strongs" in col and len(r) > col["strongs"] else ""
+            # "976" or "1510&5707": the second number is a tense-voice-mood code, which strongs_ids drops by its range
+            raw = r[col["strongs"]] if "strongs" in col and len(r) > col["strongs"] else ""
+            strongs = " ".join(strongs_ids(" ".join("G" + n for n in re.findall(r"\d+", raw))))
             morph = r[col["func_morph"]] if "func_morph" in col and len(r) > col["func_morph"] else ""
             lemma = r[col["lemma"]] if "lemma" in col and len(r) > col["lemma"] else ""
             tok = _trim([r[col.get("text", 1)].strip(), "", strongs, morph, lemma])
@@ -498,6 +500,42 @@ def nestle_csv_to_tagged(path):
     if not books:
         raise ValueError("No rows recognised. Expected tab-separated columns: BCV, text, ..., strongs, lemma.")
     return _pack(books)
+
+
+def morphhb_to_tagged(folder):
+    """The Open Scriptures Hebrew Bible: one OSIS file per book in `folder`, in Hebrew (BHS) numbering.
+
+    A word looks like <w lemma="b/7225" morph="HR/Ncfsa">בְּ/רֵאשִׁ֖ית</w>. "/" marks its parts: it is removed from the
+    text, and the Strong's number is taken from the part that has one (letters stand for prefixes such as "in").
+    The written form (ketiv) stays in the line; the form read aloud (qere), which the source holds in a note, is kept
+    with the word, in the fifth token slot. A morph code starting with "A" is Aramaic.
+    """
+    from pathlib import Path
+    ns = "{http://www.bibletechnologies.net/2003/OSIS/namespace}"
+    marks = {"x-maqqef": MAQAF, "x-sof-pasuq": "\u05c3", "x-paseq": " \u05c0"}  # other segments are paragraph marks
+    books = {}
+    for f in Path(folder).glob("*.xml"):
+        if f.stem not in NAMES:  # VerseMap.xml and the like
+            continue
+        for verse in ET.parse(f).iter(ns + "verse"):
+            book, c, v = verse.get("osisID").split(".")
+            tokens = []
+            for e in verse:
+                if e.tag == ns + "w":
+                    text = "".join(e.itertext()).replace("/", "").strip()
+                    ids = strongs_ids(" ".join("H" + n for n in re.findall(r"\d+", e.get("lemma", ""))))
+                    tokens.append([text, "", " ".join(ids), e.get("morph", ""), ""])
+                elif e.tag == ns + "seg" and e.get("type") in marks and tokens:
+                    tokens[-1][1] += marks[e.get("type")]
+                elif e.tag == ns + "note" and tokens:
+                    qere = [("".join(w.itertext())).replace("/", "") for r in e.iter(ns + "rdg")
+                            if r.get("type") == "x-qere" for w in r.iter(ns + "w")]
+                    if qere:
+                        tokens[-1][4] = "Read aloud (qere): " + " ".join(qere)
+            books.setdefault(book, {}).setdefault(int(c), {})[int(v)] = [_trim(t) for t in tokens]
+    if not books:
+        raise ValueError(f"No OSHB book files (Gen.xml, Exod.xml, ...) found in {folder}")
+    return _pack({b: books[b] for b in ORDER if b in books})
 
 
 def openbible_to_xrefs(path, top=15):

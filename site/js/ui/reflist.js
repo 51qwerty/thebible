@@ -15,9 +15,13 @@ export function refList(refs, { layer, onOpen, page = 20 }) {
     const t = el('span', { class: 'rt' }, '…');
     const li = el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => onOpen(r) }, fmtRef(r)), ' ', t);
     li._fill = async () => {
-      const rows = await getChapter(layer(), r.b, r.c);
+      const id = layer();
       const parts = [];
-      for (let v = r.v; v <= (r.ve || r.v); v++) if (rows[v - 1] != null) parts.push(plain(rows[v - 1]));
+      for (let c = r.c; c <= (r.ec || r.c); c++) {
+        const rows = await getChapter(id, r.b, c);
+        const last = c < (r.ec || r.c) ? rows.length : r.ve || r.v;
+        for (let v = c === r.c ? r.v : 1; v <= last; v++) if (rows[v - 1] != null) parts.push(plain(rows[v - 1]));
+      }
       t.textContent = parts.join(' ') || '(not in this text)';
     };
     li._fill();

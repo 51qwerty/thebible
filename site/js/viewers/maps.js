@@ -43,6 +43,7 @@ export default {
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom out', onclick: () => zoom(1.6) }, '−'),
       el('button', { class: 'btn', type: 'button', onclick: () => { vb = { ...full }; draw(); } }, 'Reset')));
     host.append(svg, info, list);
+    if (it.attribution) host.append(el('p', { class: 'muted' }, `${it.attribution} Coastlines and lakes are modern and may differ from ancient ones.`));
 
     const inChapter = (p) => {
       const c = ctx.passage();

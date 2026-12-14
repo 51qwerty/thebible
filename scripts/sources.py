@@ -395,6 +395,8 @@ def cmd_notices(a):
            "Every text below is fetched from the named repository at the pinned commit and converted without changing its wording "
            "(markup, headings, footnotes and cross references are dropped; verse text, and where present Strong's numbers and red-letter marks, are kept). "
            "Share-alike texts keep their license when redistributed here.", "",
+           "When the site is built, leftover footnotes and markup are removed, encoding damage is repaired (Italian, Hungarian) "
+           "and psalm titles printed at the end of the previous psalm are moved to their own (`scripts/cleanup.py`).", "",
            "## Repositories", ""]
     for k, r in reg["repos"].items():
         out += [f"- **[{r['url'].split('github.com/')[-1]}]({r['url']})** at `{r['ref'][:12]}` ({r.get('commit_date', '')}). {r.get('license_note', '')}"]

@@ -18,6 +18,7 @@ import unicodedata
 from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
+import cleanup
 from convert import LIMIT
 from lang_rules import candidates, fold, hebrew_roots, old_spelling
 from versify import kjv_counts, to_english
@@ -153,6 +154,8 @@ def build_text(m, conc):
         return None
     try:
         books = read_text(f)
+        cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
+        cleanup.psalm_titles(books)
         fix_quotes(books)
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
@@ -169,6 +172,9 @@ def build_text(m, conc):
              if isinstance(v, str) and PLACEHOLDER in v.lower()]
     if holes:
         ERR.append(f"{m['type']}/{m['id']}: placeholder text in place of {', '.join(holes[:5])}")
+    broken = cleanup.damaged(books)
+    if broken:
+        ERR.append(f"{m['type']}/{m['id']}: markup or control characters in {len(broken)} verses, e.g. {', '.join(broken[:5])}")
     odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
     if odd > 40 and not m.get("versification"):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")

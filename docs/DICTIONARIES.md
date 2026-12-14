@@ -19,7 +19,7 @@ The percentages say a word leads to some entry, not that it is the right one. No
 
 All the domains listed at the end of this report were reachable when re-tested on 2026-12-14.
 
-Still to do: Greek (Abbott-Smith), the scanned works (Phases 2 and 3), Japanese, Károli's `õ`/`û`.
+Still to do: Greek (Abbott-Smith), the scanned works (Phases 2 and 3), Japanese.
 
 ## Summary
 

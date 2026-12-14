@@ -137,6 +137,10 @@ Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept
 | `No verses found` or very few | The file is not USFX, Zefania or OSIS, or uses a book code the converter does not know. Try `--format`. |
 | `sources.py`: `Could not fetch commit` | The pinned commit no longer exists upstream (or in the fork). Run `sources.py pin`. |
 
+## Faults in source texts
+
+`scripts/cleanup.py` repairs markup, encoding damage and misplaced headings at build time, so a re-import cannot bring them back. The build fails if any verse still holds markup or control characters. Verse numbering is converted group by group: only chapters that exchange verses are decided together.
+
 ## Dictionaries for other languages
 
 ```

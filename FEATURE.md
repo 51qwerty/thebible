@@ -135,11 +135,11 @@ Full reports: [professor](docs/reviews/professor.md), [pastor](docs/reviews/past
 
 - [x] "dummy verses inserted by amos" showed as Scripture in WEB and all three ASVs. **Done:** the three WEB verses are omitted as in the other WEB edition; ASV 1 Sam 17:20 is restored from CrossWire; the build now rejects the phrase.
 - [x] `darby` was shifted (six stray gaps, blank verses, and a wrong numbering setting). **Done:** it now matches `darby-ob` verse for verse.
-- [ ] The converter chooses numbering per book and moves verses that were right (Károli Isa 9:6, Statenvertaling Isa 64, Luther 1 Chr 12, Danish Dan 4). (Professor)
-- [ ] Greek 2 Cor 13:14 is missing and 13:13 mispaired. (Professor)
-- [ ] Riveduta apostrophes are broken in 18,639 verses; Swedish shows `<b>` tags; stray codes in `osen`, `oses`, `swahili`. (Professor)
-- [ ] Add a fuller text check to `build.py --strict` (markup, control characters, blank verses). The placeholder phrase is checked. (Professor)
-- [ ] In `asv`, `asv-ob`, `asv-fr` and `web`, 117 psalms end with the next psalm's heading stuck to the last verse.
+- [x] The converter chose numbering per book and moved verses that were right. **Done:** it now decides per group of linked chapters.
+- [x] Greek 2 Cor 13:14 was missing and 13:13 mispaired. **Done**, also for translations with 13 verses (their 13:13 shows a dash; the greeting is in verse 12).
+- [x] Broken Riveduta apostrophes, Swedish `<b>` tags, stray codes in `osen`, `oses`, `swahili`, and Károli `õ`/`û`. **Done.**
+- [x] Text check in the build: placeholder, markup and control characters are rejected.
+- [x] Psalm headings stuck to the previous psalm in the ASVs and WEB. **Done:** moved to their own psalm, as are the Psalm 119 letter headings.
 
 ### 2. Doctrine and pastoral care (owner's decisions)
 

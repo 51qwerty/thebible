@@ -16,6 +16,7 @@ Tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); VerseMap
 """
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
@@ -153,15 +154,65 @@ def _assemble(pieces):
     return books, own, place
 
 
-def _mismatches(book, chapters):
-    """How far a converted book is from English verse counts."""
+def _mismatches(book, chapters, only):
+    """How far the converted chapters in `only` are from English verse counts. Blank verses at an end do not count."""
     counts = kjv_counts()
-    want = {c: n for (b, c), n in counts.items() if b == book}
     bad = 0
-    for c in set(want) | set(chapters):
+    for c in only:
         have = chapters.get(c, {})
-        bad += abs(max(have, default=0) - want.get(c, 0)) if c in want else len(have)
+        last = max((v for v, text in have.items() if text not in ("", [])), default=0)
+        bad += abs(last - counts.get((book, c), 0))
     return bad
+
+
+def _groups(candidates, book):
+    """Chapters that a conversion passes verses between (Joel 2 and 3, Malachi 3 and 4) have to be decided together;
+    every other chapter is decided by itself. Returns {chapter: group}."""
+    parent = {}
+
+    def root(c):
+        while parent.setdefault(c, c) != c:
+            c = parent[c]
+        return c
+
+    for pieces in candidates:
+        for (b, c, _), (_, own_chapter, _), _verse in pieces:
+            root(own_chapter)
+            if b == book:
+                parent[root(c)] = root(own_chapter)
+    return {c: root(c) for c in list(parent)}
+
+
+def _choose(book, candidates):
+    """For each group of chapters take the conversion that comes closest to English numbering. A tie keeps the text as it
+    is, so a chapter that is already right is left alone even when another part of the book needs converting."""
+    group = _groups(candidates, book)
+    members = {}
+    for c, g in group.items():
+        members.setdefault(g, set()).add(c)
+    out = []
+    for g, chapters in members.items():
+        parts = [[p for p in pieces if group[p[1][1]] == g] for pieces in candidates]
+        out += min(parts, key=lambda p: _mismatches(book, _assemble(p)[0].get(book, {}), chapters))
+    return sorted(out, key=lambda p: (p[1][1], p[1][2]))  # the text's own order, so merged verses keep theirs
+
+
+def _second_corinthians(books):
+    """2 Corinthians 13 has 13 verses in Greek editions and those that follow them: the last, the blessing, is the English
+    13:14. In the Greek itself the English 13:13 ("All the saints salute you") is the end of verse 12."""
+    chapters = books.get("2Cor", [])
+    if len(chapters) < 13 or len(chapters[12]) != 13:
+        return books, {}
+    last = list(chapters[12])
+    greeting = last[11]
+    saints = None
+    if isinstance(greeting, list):
+        bare = lambda w: "".join(c for c in unicodedata.normalize("NFD", w.lower()) if not unicodedata.combining(c))  # noqa: E731
+        at = next((i for i, t in enumerate(greeting) if bare(t[0]).startswith("ασπαζονται")), None)
+        if at:
+            greeting, saints = greeting[:at], greeting[at:]
+    fixed = [*last[:11], greeting, saints, last[12]]
+    return {**books, "2Cor": [*chapters[:12], fixed, *chapters[13:]]}, {"2Cor.13.14": "13:13"}
 
 
 def to_english(books, scheme):
@@ -173,6 +224,7 @@ def to_english(books, scheme):
     if scheme not in SCHEMES:
         raise ValueError(f"unknown versification {scheme!r}: use one of {', '.join(SCHEMES)}")
     counts = kjv_counts()
+    books, moved_labels = _second_corinthians(books)
     pieces = []
     for book, chapters in books.items():
         if not any(b == book for b, _ in counts):  # deuterocanon: nothing to line up with
@@ -183,8 +235,7 @@ def to_english(books, scheme):
             candidates = [list(_pieces(None, book, chapters)), list(_pieces(scheme, book, chapters))]
             if book == "Ps":
                 candidates.append(list(_titles(book, chapters)))
-        # fewest mismatches wins; a tie keeps the text as it is
-        pieces += min(candidates, key=lambda p: _mismatches(book, _assemble(p)[0].get(book, {})))
+        pieces += _choose(book, candidates) if len(candidates) > 1 else candidates[0]
     new, own, place = _assemble(pieces)
     out = {}
     for b in list(books) + [b for b in new if b not in books]:
@@ -199,5 +250,6 @@ def to_english(books, scheme):
             if last != first:
                 label += f"–{last[2]}" if last[1] == first[1] else f"–{last[1]}:{last[2]}"
             labels[f"{b}.{c}.{v}"] = label
+    labels.update(moved_labels)
     places = {f"{s[0]}.{s[1]}.{s[2]}": (f"{k[0]}.{k[1]}.{k[2]}", off) for s, (k, off) in place.items()}
     return out, labels, places

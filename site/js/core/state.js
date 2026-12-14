@@ -1,5 +1,6 @@
 // Workspace state: which panes are open, the shared passage, and settings. Saved locally and mirrored in the URL.
-const KEY = 'thebible:ws:v2';
+import { suffix } from './env.js';
+export const KEY = `thebible:ws:v2${suffix}`;
 const defaults = () => ({ passage: { b: 'John', c: 1, v: null }, panes: [], settings: { side: 'right', size: 1, collapsed: {} } });
 
 export function load() {

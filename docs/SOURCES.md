@@ -1,0 +1,186 @@
+# Third-party Bible texts: where they come from and how they get in
+
+The site carries 49 Bible texts from four public GitHub repositories. None of their files are copied into this repository. Instead:
+
+1. `config/sources.json` (the **registry**) names each repository, the exact **commit** it is pinned to, and for every text its file, format, license, credit line and notes.
+2. `python3 scripts/sources.py sync` downloads only the files listed, at those commits, into `.cache/sources/` (git-ignored).
+3. The same command converts each file into the site's own format under `content/<type>/<id>/`. A small `meta.json` is committed; the converted `text.generated.json` is git-ignored and rebuilt every time.
+4. `python3 scripts/build.py` shards everything into `site/data/`, and the deploy workflow does steps 2 to 4 for you.
+
+Because the commit is pinned, a build today and a build next year produce the same text, and nothing changes until you decide to update (see [Updating](#updating)).
+
+Every text shows its license and a link back to its source in the **Sources and Licenses** pane (library, bottom group) and in the "Sources and licenses" line under the verses. [NOTICE.md](../NOTICE.md) is the same information as a file, generated from the registry.
+
+## The four repositories
+
+| Repository | What we take | Pinned commit | License |
+|---|---|---|---|
+| [seven1m/open-bibles](https://github.com/seven1m/open-bibles) | 41 texts in USFX, Zefania and OSIS XML, in 23 language codes | `3c3298f0e12b` (2026-11-27) | **No LICENSE file.** The README's table gives each text its own license; the registry repeats it per text |
+| [FordhamRamFan/public-domain-bible-translations](https://github.com/FordhamRamFan/public-domain-bible-translations) | ASV, Darby, Luther 1912 as JSON | `5da94bf8efc7` (2026-09-04) | **No LICENSE file.** The README says all are public domain; it gives no provenance per text |
+| [flogvit/free-bible](https://github.com/flogvit/free-bible) | Open Source English, Español, Norsk Bokmål, Norsk Nynorsk | `50e07365dfcb` (2026-12-01) | Code MIT; each translation CC BY 4.0 in its own `license.json` |
+| [morphgnt/sblgnt](https://github.com/morphgnt/sblgnt) | The SBL Greek New Testament with parsing and lemmas | `aaed91e57c8e` (2024-01-21) | Text CC BY 4.0 from its publishers; MorphGNT's parsing CC BY-SA 3.0 (see the flag below) |
+
+Open-bibles also contains texts you did not ask for. `chi-cuv-simp` (Simplified Chinese) is switched on because the Traditional one is; `nor-norwegian`, `por-blivre` (CC BY 3.0 BR) and `por-blt` (CC BY-SA 4.0) are in the registry with `"enabled": false`.
+
+Everything else in each repository is ignored, so the downloads are small (a sparse, partial fetch of just the files named).
+
+### The texts
+
+Id is the folder name under `content/` and the tab label in the app. Sizes are what each adds to `site/data/`.
+
+**English.** `kjv-ob` KJV (with Apocrypha), `asv-ob` ASV, `web-ob` WEB, `webbe` WEB British Edition (Strong's tags), `bsb` Berean Standard Bible (Strong's tags), `bbe` Bible in Basic English, `darby-ob` Darby, `dra` Douay-Rheims 1899 (Strong's tags), `oeb-us` and `oeb-cw` Open English Bible, `osen` Open Source English (machine translation, CC BY 4.0), plus `asv-fr` and `darby-fr` from the Fordham repository. All public domain except `osen`.
+
+**Original languages.** `sblgnt` (Greek NT with morphology), `hlc` Hebrew Leningrad Codex (plain text), `clementine` Latin Vulgate.
+
+**Other languages.** Chinese `cuv`, `cuv-simp`; Cherokee `cherokee`; Czech `bkr`; Danish `danish`; Dutch `statenvertaling`; Finnish `finnish`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`, `kougo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Romanian `rccv`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
+
+Run `python3 scripts/sources.py status` for the full list with license, state and pinned commit.
+
+### Names that already exist
+
+Your original project already has `kjv`, `asv`, `web` and `darby`. The new ones are named `kjv-ob`, `asv-ob`, `web-ob`, `darby-ob` (open-bibles) and `asv-fr`, `darby-fr` (Fordham) so nothing is overwritten. Compare them in the app, then keep the one you prefer and remove the other (`python3 scripts/admin.py remove bible/kjv-ob --yes`, or set `"enabled": false` in the registry).
+
+## Licenses: what you have to do
+
+Everything in `site/data/` is public and downloadable, so these obligations apply to you.
+
+- **Public domain** (most texts): none. The site still credits them.
+- **CC BY 4.0** (`bes`, the four `free-bible` texts, SBLGNT): keep the credit line and license link. The app shows both under the verses.
+- **CC BY-SA 4.0 / 3.0 (share-alike)** (`bdl`, `onbv`, `tftp`, `pddpt`, `vbl`; the SBLGNT morphology): you may display and redistribute them, but a copy or adaptation must carry the same license and credit. The converted `site/data` files are such an adaptation, so the license must travel with them. They are marked "BY-SA" in the library and listed under their own heading in the Sources pane. If you do not want that obligation to cover your site's data, set `"enabled": false` for those five.
+- **Machine translations** (`osen`, `oses`, `osnb`, `osnn`): legally CC BY 4.0 as published, but the text was produced by large language models, not by translators. The app labels them "AI" and says so under the verses. Do not present them as a published translation in a sermon or paper without saying that.
+
+### Things to check yourself
+
+1. **SBLGNT.** The text's publishers license it CC BY 4.0 (sblgnt.com/license), which is what your table says. The MorphGNT README still points to the older SBLGNT license terms, so open sblgnt.com/license once and confirm before you publish. MorphGNT's parsing and lemmas are CC BY-SA 3.0 on top of that. The files contain **no Strong's numbers**; the site links them by lemma from the Nestle 1904 text you already have, which means `sblgnt` needs `content/original/nestle1904/text.json` (the migration script creates it) to be clickable. Those links are the site's own work, not upstream data.
+2. **Fordham repository.** Public domain is the repository's own statement. There is no license file and no record of which edition of each text was used. ASV (1901), Darby and Luther 1912 are old enough that this is very likely fine, but it is a claim, not documentation.
+3. **Open-bibles has no license file.** The per-file licenses come from its README. If you ever have a dispute, the README at the pinned commit is the evidence, which is why the registry links to the file at that commit.
+4. **`hlc`** is the Hebrew Leningrad Codex from tanach.us, which says the text may be viewed or copied without restriction and asks you to cite version 26.0. That is permissive but not a standard license; the credit line carries the wording.
+
+## What the converter keeps and drops
+
+Kept: verse text, book and chapter structure, Strong's numbers where the source tags them, and red-letter marks (words of Jesus; the Spanish PDDPT source also marks words of God).
+
+Dropped: section headings, psalm superscriptions, footnotes, cross references, and the Greek additions to Daniel that some files store as a separate book (`DAG`). A combined verse range such as `15-16` puts the text at its first verse and leaves the second empty.
+
+The Strong's tags in `bsb`, `webbe`, `dra`, `bes`, `pddpt`, `rv1909` and `vbl` are **as the sources have them**. Several carry noisy or misaligned tags (for example BSB links "earth" to H8064, "heaven", in Genesis 1:1). The app still offers lookups for them, but they are marked `tagging: "source"`. For careful word studies, work from the Hebrew and Greek panes (or a text whose tagging you have checked), not from these English tags. Your existing Strong's-tagged items are untouched.
+
+The Hebrew Leningrad Codex file in open-bibles has no word breaks and no Strong's numbers, so it is imported as plain text. Your existing WLC stays the interlinear Hebrew.
+
+## Commands
+
+```bash
+python3 scripts/sources.py status        # every item: type, language, enabled, pinned commit, up to date, license
+python3 scripts/sources.py sync          # fetch at the pinned commits, then convert (skips anything already current)
+python3 scripts/sources.py sync bsb kjv-ob       # only these
+python3 scripts/sources.py sync --force          # reconvert everything
+python3 scripts/sources.py import        # convert only (when .cache/sources is already filled)
+python3 scripts/sources.py pin           # move every repo to its latest commit (see Updating)
+python3 scripts/sources.py notices       # rewrite NOTICE.md from the registry
+python3 scripts/build.py                 # then build site/data
+python3 scripts/serve.py                 # and view it at http://localhost:8000
+```
+
+`sync` only writes into folders it created (their `meta.json` carries `"managed": "sources"`). It will not overwrite one you made by hand with `admin.py` unless you pass `--adopt`. A full first sync takes about two minutes and downloads about 470 MB (the open-bibles XML files are large; the pinned commit means you only pay it once, and the deploy workflow caches it).
+
+## Adding another text from one of these repositories
+
+Add an object to `items` in `config/sources.json`. Copy a neighbor of the same format:
+
+```json
+{ "id": "asv-ob", "type": "bible", "repo": "open-bibles", "path": "eng-asv.zefania.xml",
+  "format": "zefania", "name": "American Standard Version (open-bibles)", "short": "ASV", "lang": "en",
+  "license": "Public Domain", "license_url": null, "attribution": "",
+  "description": "Zefania edition of the 1901 ASV.", "year": 1901, "order": 12 }
+```
+
+Formats: `usfx`, `zefania`, `osis`, `fordham-json`, `freebible-json`, `morphgnt`. Then run `sources.py sync <id>` and `build.py`, and `sources.py notices` so NOTICE.md matches (CI fails if it does not).
+
+A text from some other place: download the file and use `python3 scripts/admin.py add bible --id ... --file thefile.xml` (the format is detected: USFX, Zefania or OSIS). Fill in `--license` and `--source`, and see [ADMIN.md](ADMIN.md).
+
+## Do I need to fork?
+
+**No.** The default needs no forks: the site fetches the pinned commit from the original repository, and a commit stays available for as long as upstream keeps it (which is the one reason to fork, below).
+
+Fork a repository only if you want to:
+
+- carry a **fix** to a text (for example a wrong verse, a bad Strong's tag) that upstream has not taken,
+- **guard against upstream deleting or rewriting history** (a deleted repository takes your pinned commit with it; a fork keeps its own copy), or
+- **contribute back** a fix to the upstream project.
+
+### Fork steps (using open-bibles as the example)
+
+1. Open https://github.com/seven1m/open-bibles and choose **Fork**. Set the owner to `51qwerty`. Keep the fork **public**: the deploy runs without credentials and could not download a private fork.
+2. Clone it next to your other projects and keep a link to the original so you can bring updates in:
+
+   ```bash
+   cd ~/Document
+   git clone https://github.com/51qwerty/open-bibles.git
+   cd open-bibles
+   git remote add upstream https://github.com/seven1m/open-bibles.git
+   git fetch upstream
+   ```
+
+3. Make your fix on a branch, push it, and (if you want it in the site) merge it to the fork's default branch:
+
+   ```bash
+   git switch -c fix-1john-5-7
+   # edit the file
+   git commit -am "Fix 1 John 5:7"
+   git push -u origin fix-1john-5-7
+   ```
+
+4. Tell TheBible to use the fork. In `config/sources.json` set the top-level `forks` map (it is empty by default):
+
+   ```json
+   "forks": { "open-bibles": "https://github.com/51qwerty/open-bibles" }
+   ```
+
+5. Pin the fork's commit. With a fork set, `pin` reads the fork instead of the original:
+
+   ```bash
+   python3 scripts/sources.py pin --repo open-bibles --ref fix-1john-5-7
+   python3 scripts/sources.py sync --force
+   python3 scripts/build.py
+   ```
+
+6. Commit `config/sources.json` (and `NOTICE.md` if it changed). The registry still names the original repository to credit its authors; the fork URL is used for downloading and for the source links at the pinned commit.
+
+To pick up new upstream work later in the fork:
+
+```bash
+cd ~/Document/open-bibles
+git fetch upstream
+git switch master                   # open-bibles and sblgnt use master; the other two use main
+git merge upstream/master
+git push origin master
+```
+
+or use **Sync fork** on the fork's GitHub page. Then run `sources.py pin --repo open-bibles` in TheBible, review the compare link it prints, and `sync`.
+
+If the fork lacks the pinned commit (the error says "Could not fetch commit ..."), sync the fork with its upstream first, or re-pin.
+
+Forking a repository that has no license file does not grant you more than the upstream licenses do. The texts here are public domain or Creative Commons, so a public fork is fine, but keep the README's license table in the fork.
+
+## Updating
+
+```bash
+python3 scripts/sources.py pin                 # shows each repo's old and new commit and a GitHub compare link
+python3 scripts/sources.py sync --force        # reconvert at the new commits
+python3 scripts/build.py && python3 scripts/serve.py        # look at it
+python3 scripts/sources.py notices
+git add config/sources.json NOTICE.md content && git commit -m "Update Bible sources"
+```
+
+Read the compare link before you accept an update: a license in the README table can change between commits, and the `license` fields in the registry do not update themselves.
+
+## Size
+
+49 texts add about 258 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 330 MB per site, and production plus stage is about 660 MB against GitHub Pages' roughly 1 GB limit per site.
+
+To make room, in order of effort:
+
+1. Set `"enabled": false` on texts you do not need (each plain text saves 4 to 5 MB; the Strong's-tagged ones save 10 to 16 MB).
+2. Remove duplicates of what you already had (`kjv-ob`, `asv-ob`, `web-ob`, `darby-ob`).
+3. Raise `"order"` on the texts you use so they appear first (no size effect, but it hides the rest in the library).
+
+The deploy stops with an explanation if the combined site passes 950 MB, and CI warns at 470 MB.

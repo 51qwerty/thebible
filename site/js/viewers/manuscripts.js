@@ -75,21 +75,62 @@ function collate(ctx) {
   return { refresh: draw, destroy() {} };
 }
 
+const bookName = (id) => bookOf(id)?.name || id;
+const external = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
+
+// One manuscript: photographs of the pages that carry the passage (held on the owner's server), and links.
 function card(ctx) {
   const { host } = ctx;
   const it = ctx.item;
-  const out = el('div', { class: 'ws' }, el('h2', {}, it.name), it.description ? el('p', {}, it.description) : null,
-    el('p', { class: 'muted' }, [it.source, it.license].filter(Boolean).join(' · ')));
+  const out = el('div', { class: 'ws' });
   host.append(out);
   let seq = 0;
+  let shown = '';
+
+  function figure(i) {
+    return el('figure', {},
+      el('a', { href: i.url, target: '_blank', rel: 'noopener noreferrer' }, el('img', { src: i.thumb || i.url, alt: i.label || it.name, loading: 'lazy', referrerpolicy: 'no-referrer' })),
+      el('figcaption', {}, i.label || '', i.page ? [' · ', external(i.page, 'at the holder')] : ''));
+  }
+
+  // Where else in this manuscript there are pictures, as buttons that move the passage there.
+  function index(imgs) {
+    const byBook = new Map();
+    for (const r of imgs.flatMap((i) => [].concat(i.ref || []))) {
+      const [b, c] = r.split('.');
+      if (!byBook.has(b)) byBook.set(b, new Set());
+      byBook.get(b).add(+c);
+    }
+    return el('details', { class: 'entry' }, el('summary', {}, 'Chapters pictured'),
+      ...[...byBook].filter(([b]) => bookOf(b)).map(([b, cs]) => el('p', {}, el('strong', {}, `${bookName(b)} `),
+        ...[...cs].sort((x, y) => x - y).map((c) => el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b, c }) }, `${c} `)))));
+  }
+
   async function draw() {
     const my = ++seq;
     const p = ctx.passage();
-    const inChapter = (ref) => ref === `${p.b}.${p.c}` || ref.startsWith(`${p.b}.${p.c}.`); // John.1 is not John.10
-    const imgs = (await getImages(it.id)).filter((i) => !i.ref || inChapter(i.ref));
-    if (my !== seq) return;
-    out.querySelectorAll('.gallery').forEach((g) => g.remove());
-    if (imgs.length) out.append(el('div', { class: 'gallery' }, ...imgs.map((i) => el('figure', {}, el('img', { src: i.url, alt: i.label || '', loading: 'lazy' }), el('figcaption', {}, i.label || '')))));
+    const chapter = `${p.b}.${p.c}`;
+    const imgs = it.features?.images ? await getImages(it.id) : [];
+    if (my !== seq || shown === chapter) return;
+    shown = chapter;
+    const here = imgs.filter((i) => !i.ref || [].concat(i.ref).some((r) => r === chapter || r.startsWith(`${chapter}.`)));
+    const links = (it.links || []).filter((l) => l.books.includes(p.b));
+    const other = (it.links || []).filter((l) => !l.books.includes(p.b));
+    const linkList = (ls) => el('ul', { class: 'plist' }, ...ls.map((l) => el('li', {}, external(l.url, l.name), l.note ? el('span', { class: 'muted' }, ` ${l.note}`) : '')));
+    out.replaceChildren(...[
+      el('h2', {}, it.name),
+      it.description ? el('p', {}, it.description) : null,
+      imgs.length ? el('h3', {}, `${bookName(p.b)} ${p.c}`) : null,
+      here.length ? el('div', { class: 'gallery' }, ...here.map(figure)) : null,
+      imgs.length && !here.length ? el('p', { class: 'muted' }, 'No page of this manuscript is pictured for this chapter.') : null,
+      imgs.length ? index(imgs) : null,
+      links.length ? linkList(links) : null,
+      it.links && !links.length ? el('p', { class: 'muted' }, `Nothing listed here contains ${bookName(p.b)}.`) : null,
+      it.links && other.length ? el('details', { class: 'entry' }, el('summary', {}, 'Other books'), linkList(other)) : null,
+      el('p', { class: 'muted' }, it.attribution || it.license || '', it.license_url ? [' ', external(it.license_url, 'Licence')] : '',
+        it.source_url ? [' · ', external(it.source_url, 'Source')] : ''),
+    ].filter(Boolean));
+    host.scrollTop = 0;
   }
   draw();
   return { refresh: draw, destroy() {} };

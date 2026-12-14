@@ -74,6 +74,16 @@ These are licensed CC BY-SA. If you copy, change or redistribute the text, you m
 
 Made by the free-bible project with large language models, not by a translation committee: Spoken English (Open Source English), Spoken Spanish (Open Source Español), Spoken Norwegian Bokmål (Open Source Norsk Bokmål), Spoken Norwegian Nynorsk (Open Source Norsk Nynorsk).
 
+## Manuscript images
+
+Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are in `sources/manuscripts/`.
+
+- **Chester Beatty Biblical Papyri (2nd to 4th century).** CC BY 4.0. Images © The Trustees of the Chester Beatty Library, Dublin, CC BY 4.0.
+- **Codex Alexandrinus, New Testament (facsimile, 1909).** Public domain. British Museum facsimile (1909). Scan: Internet Archive.
+- **Codex Bezae (5th century): Gospels and Acts.** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Nn.2.41, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Nash Papyrus (about 2nd century BC).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Or.233, CC BY-NC 4.0.
+- **Washington Codex of the Gospels (facsimile, 1912).** Public domain. Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.
+
 ## Verse numbering tables
 
 Used by `scripts/build.py` to show every text under English (KJV) verse numbers: [Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) (data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0).

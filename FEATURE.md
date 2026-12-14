@@ -7,7 +7,7 @@ The original request, followed by findings from three role reviews of https://51
 ## Original request
 
 - [x] Scroll between chapters and books. **Done**, and live on production.
-- [ ] Cross references. **Partly done:** the viewer works, but the data is a sample covering 6 verses.
+- [x] Cross references. **Done:** the OpenBible.info set, 341,403 links.
 - [ ] Commentaries
   - [x] Matthew Henry, complete (the request said "William Henry")
   - [ ] Charles Spurgeon and others
@@ -87,7 +87,7 @@ All items are against the local source at 77c745f and its built data. The live s
 
 - [ ] Topical "find help" index (grief, anxiety, marriage, forgiveness, fear, despair, illness, death) with curated passages, for example from public-domain Nave's Topical Bible plus the pastor's own lists. Typing "anxiety" or "grief" in the top box does nothing today, and KJV search finds 0 verses for "anxiety", "anxious" or "worry". (Local; confirmed.)
 - [ ] A sermon and handout builder: collect verses and ranges from any chapter and translation, reorder them, add headings and comments, then print or export to PDF, Word or plain text with attribution. Today only single verses or one whole chapter can be copied. (Local; read.)
-- [ ] Full cross references: the set covers only 6 verses, yet every verse menu offers "Cross references"; the OpenBible.info import is already planned in docs/PLAN.md and should come early. (Local; confirmed.)
+- [x] Full cross references: the set covers only 6 verses, yet every verse menu offers "Cross references"; the OpenBible.info import is already planned in docs/PLAN.md and should come early. (Local; confirmed.) **Done:** the OpenBible.info set is imported.
 - [ ] A "My notes" list of every note and highlight, searchable, with a marker on verses that have notes. Now a note is found only by returning to its chapter. (Local; read.)
 - [ ] Privacy for counseling notes: optional passcode encryption, a private category excluded from export and copy, and a plain warning not to record names (localStorage is unencrypted and shared by every page on the 51qwerty.github.io origin). (Local; read.)
 - [ ] Offline "download for visits" for chosen translations, with an installable app manifest; the service worker keeps only what has already been fetched through it. (Local; read.)
@@ -120,7 +120,7 @@ The live site and /staging/ could not be reached from the review machine (DNS fa
 - [ ] P1. Search and concordance by lemma, inflected form and morphology, with proximity and boolean operators; e.g. all aorist passives of a verb in Paul. (local)
 - [ ] P1. A concordance built for study: total occurrences as well as verses, counts by book and by English rendering, the matched word highlighted in Hebrew/Greek beside the translation, and export to CSV. (local)
 - [ ] P1. Scholarly lexica beside Strong's: BDB, Abbott-Smith or Thayer, and LSJ. Strong's alone is thin and can mislead, e.g. G2316 θεός shows "Definition: figuratively, a magistrate" with "deity" only under "Origin". (local, confirmed)
-- [ ] P1. Replace the six-verse cross-reference sample (`content/crossrefs/sample/xrefs.json`) with the full OpenBible set, which `convert.py` `openbible_to_xrefs` can already read, and show incoming links and OT quotations in the NT. (local, confirmed)
+- [ ] P1. Replace the six-verse cross-reference sample (`content/crossrefs/sample/xrefs.json`) with the full OpenBible set, which `convert.py` `openbible_to_xrefs` can already read, and show incoming links and OT quotations in the NT. (local, confirmed) **Partly done:** the full set is in. Incoming links and Old Testament quotations are not shown.
 - [ ] P2. Variant information: the SBLGNT apparatus behind the ⸀ ⸂ signs, notes on major variants (Mark 16, John 7:53, John 5:4), and a word-level comparison of any two or more texts, including translations, over a range of verses. (local)
 - [ ] P2. A citation tool: copy a passage or lexicon entry in SBL or Chicago style with edition, editor, year, license, data version and stable URL, for single verses or ranges, in any or all open texts. (local)
 - [ ] P2. A list of all notes and highlights with search and Markdown or Word export, plus notes on a verse range or single word and tags; today export is JSON for everything or Markdown for one chapter (`viewers/notes.js`). (local, confirmed by reading)

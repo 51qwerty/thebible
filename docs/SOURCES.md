@@ -90,6 +90,10 @@ python3 scripts/serve.py                 # and view it at http://localhost:8000
 
 `sources/morphhb/` holds the Open Scriptures Hebrew Bible (text public domain, lemma and morphology CC BY 4.0), which the `wlc` Hebrew text is made from.
 
+## Cross references
+
+341,403 links from 29,323 verses, from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), export dated 2024-11-04. openbible.info was not reachable when this was added, so the file comes from the copy in [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) (`sources/scrollmapper/`). Compare it with a direct download when convenient. Links readers voted down to zero or below are left out. Ranges that run from one book into the next are split in two.
+
 ## Punctuation
 
 The `web`, `asv` and `ylt` texts and their variants write apostrophes and single quotation marks as backticks. `build.py` turns them into ’ and ‘. The content files are unchanged.

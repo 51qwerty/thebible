@@ -42,14 +42,20 @@ export function parseRef(text) {
 export function parseOsis(s) {
   const [a, z] = String(s).split('-');
   const [b, c, v] = a.split('.');
-  let ve;
-  if (z) { const n = +z.split('.').pop(); if (n && n !== +v) ve = n; }
-  return { b, c: +c, v: +v, ve };
+  const r = { b, c: +c, v: +v, ve: undefined };
+  if (z) {
+    const end = z.split('.').map(Number).filter((n) => !Number.isNaN(n)); // "Gen.1.3" or just "3"
+    const n = end.at(-1);
+    const ec = end.length > 1 ? end.at(-2) : r.c;
+    if (ec > r.c) Object.assign(r, { ec, ve: n }); // ends in a later chapter
+    else if (n && n !== r.v) r.ve = n;
+  }
+  return r;
 }
 
 export function fmtRef(r) {
   const b = bookOf(r.b);
-  return `${b ? b.name : r.b} ${r.c}${r.v ? `:${r.v}${r.ve ? `-${r.ve}` : ''}` : ''}`;
+  return `${b ? b.name : r.b} ${r.c}${r.v ? `:${r.v}${r.ve ? `-${r.ec ? `${r.ec}:` : ''}${r.ve}` : ''}` : ''}`;
 }
 export const osisKey = (r) => `${r.b}.${r.c}.${r.v}`;
 

@@ -39,6 +39,12 @@
    "ref": "bc3dd92423981e924a77d3e2f714b68472a4b79d",
    "commit_date": "2026-12-11",
    "license_note": "Matthew Henry's commentary (1706-1721) is public domain; the repository dedicates its markdown edition under CC0 1.0 (LICENSE). It does not say which transcription it was made from."
+  },
+  "scrollmapper": {
+   "url": "https://github.com/scrollmapper/bible_databases",
+   "ref": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+   "commit_date": "2026-12-14",
+   "license_note": "Used only for its copy of the OpenBible.info cross-reference export, whose header states CC-BY (dated 2024-11-04)."
   }
  },
  "items": [
@@ -955,6 +961,22 @@
    "license": "Public Domain (CC0 1.0 edition)",
    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
    "description": "The complete commentary, with book introductions and the volume prefaces. Comments follow the King James Version.",
+   "enabled": true,
+   "order": 1
+  },
+  {
+   "id": "openbible",
+   "repo": "scrollmapper",
+   "path": "sources/extras/cross_references.txt",
+   "format": "openbible",
+   "type": "crossrefs",
+   "name": "OpenBible.info cross references",
+   "short": "Cross refs",
+   "lang": "en",
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Cross references from OpenBible.info (https://www.openbible.info/labs/cross-references/), CC BY.",
+   "description": "Links between verses, ordered by readers' votes. Built largely from the Treasury of Scripture Knowledge.",
    "enabled": true,
    "order": 1
   }

@@ -32,9 +32,10 @@ export default {
       const blocks = [el('h2', {}, fmtRef(focus))];
       for (const s of sets) {
         const refs = (await getXrefs(s.id, focus.b))[key] || [];
-        blocks.push(el('h3', {}, s.name), refs.length
+        const credit = el('p', { class: 'muted' }, s.attribution || s.license || '');
+        blocks.push(el('h3', {}, s.name, refs.length ? el('span', { class: 'muted' }, ` (${refs.length})`) : null), refs.length
           ? refList(refs, { layer: () => layer, onOpen: (r) => { setFocus(r); ctx.goto(r); } })
-          : el('p', { class: 'muted' }, 'No cross references for this verse in this set.'));
+          : el('p', { class: 'muted' }, 'No cross references for this verse in this set.'), credit);
       }
       out.replaceChildren(...blocks);
     }

@@ -91,7 +91,7 @@ References are English (KJV) everywhere: passages, highlights, notes, cross refe
 
 - The KJV you already have is not word-tagged. Several of the added English texts (BSB, WEB British, Douay-Rheims) carry Strong's tags from their sources, but those are noisy and are labeled so (SOURCES.md).
 - Red-letter data ships only for a few demonstration verses. Full data must be supplied.
-- Cross references ship as a six-verse sample. Importing the OpenBible.info set is a one-line command.
+- Cross references are the OpenBible.info set (CC BY). Incoming links are not shown yet.
 - The map's base image shows modern coastlines, rivers and lakes (Natural Earth, drawn by `scripts/basemap.py`). About twenty well-known places are included as a starter.
 - Greek words in the Nestle data carry no punctuation, because the source has none.
 - Manuscript images are supported as links only; there is no zoomable image viewer.
@@ -100,7 +100,7 @@ References are English (KJV) everywhere: passages, highlights, notes, cross refe
 ## Roadmap
 
 1. Import a Strong's-tagged KJV and full red-letter data.
-2. Import the full cross-reference set.
+2. Show incoming cross references.
 3. Add a Byzantine/Textus Receptus Greek edition to activate comparison.
 4. Add a print-friendly view and a large-text presentation mode.
 5. Add more places.

@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commentary  # noqa: E402
 import convert  # noqa: E402
+import versify  # noqa: E402
 from canon import NAMES, OT, ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,10 +38,11 @@ CONTENT = ROOT / "content"
 GEN = "text.generated.json"
 GENRED = "redletter.generated.json"
 GENCOMM = "commentary.generated.json"
+GENXREF = "xrefs.generated.json"
 
 
 def generated(item):
-    return GENCOMM if item["type"] == "commentary" else GEN
+    return {"commentary": GENCOMM, "crossrefs": GENXREF}.get(item["type"], GEN)
 
 
 # ---- registry ----------------------------------------------------------------------------------------------------
@@ -185,6 +187,31 @@ def build_key(reg, it):
     return h.hexdigest()[:12]
 
 
+def kjv_refs(xrefs):
+    """The source follows newer English Bibles where they differ from the KJV's verse numbers."""
+    def one(ref):
+        parts = []
+        for r in ref.split("-"):
+            b, c, v = r.split(".")
+            b, c, v = versify.KJV_MOVES.get((b, int(c), int(v)), (b, int(c), int(v)))
+            parts.append(f"{b}.{c}.{v}")
+        return parts[0] if len(set(parts)) == 1 else "-".join(parts)
+
+    def per_book(ref):  # "2Chr.36.21-Ezra.1.2" becomes one range in each book
+        a, _, z = ref.partition("-")
+        if not z or a.split(".")[0] == z.split(".")[0]:
+            return [ref]
+        counts = versify.kjv_counts()
+        book, start = a.split(".")[0], z.split(".")[0]
+        last = max(c for b, c in counts if b == book)
+        return [one(f"{a}-{book}.{last}.{counts[(book, last)]}"), one(f"{start}.1.1-{z}")]
+    out = {}
+    for ref, targets in xrefs.items():
+        merged = out.setdefault(one(ref), [])
+        merged.extend(t for x in targets for t in per_book(one(x)) if t not in merged)
+    return out
+
+
 def find_content(item_id):
     return [p.parent for p in CONTENT.glob("*/*/meta.json") if p.parent.name == item_id]
 
@@ -223,6 +250,17 @@ def import_item(reg, it, force=False, adopt=False):
         chapters = sum(len(c) for c in data.values())
         write_meta(reg, it, mf, key, GENCOMM, coverage=f"{len(data)} books, {chapters} chapters")
         print(f"  {it['id']}: {len(data)} books, {chapters} chapters, {(d / GENCOMM).stat().st_size / 1e6:.1f} MB")
+        return True
+
+    if it["type"] == "crossrefs":
+        if fmt != "openbible":
+            sys.exit(f"{it['id']}: unknown cross-reference format {fmt}")
+        data = kjv_refs(convert.openbible_to_xrefs(src, top=None))  # every link with a positive vote, best first
+        d.mkdir(parents=True, exist_ok=True)
+        write_json(d / GENXREF, data)
+        links = sum(len(v) for v in data.values())
+        write_meta(reg, it, mf, key, GENXREF, coverage=f"{links:,} links from {len(data):,} verses")
+        print(f"  {it['id']}: {links:,} links from {len(data):,} verses, {(d / GENXREF).stat().st_size / 1e6:.1f} MB")
         return True
 
     red, extra = {}, {}

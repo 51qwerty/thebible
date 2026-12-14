@@ -64,13 +64,10 @@ Add `redletter.json` to the Bible's folder (or pass `--redletter file.json`). Ke
 The "Red letters" switch appears in any pane showing a version that has this file.
 
 ### D. Cross references
-The OpenBible.info set (check its license on the download page) converts directly:
+The OpenBible.info set is already included (`config/sources.json`, id `openbible`; see [SOURCES.md](SOURCES.md#cross-references)). To add your own set, give a JSON file like `{"Gen.1.1": ["John.1.1", "Heb.11.3", "Prov.8.22-Prov.8.30"]}`, best first:
 ```bash
-python3 scripts/admin.py remove crossrefs/sample --yes
-python3 scripts/admin.py add crossrefs --id openbible --name "OpenBible.info cross references" \
-    --license "See openbible.info" --file ~/Downloads/cross-references.txt
+python3 scripts/admin.py add crossrefs --id myrefs --name "My cross references" --license "..." --file refs.json
 ```
-Your own set: a JSON file like `{"Gen.1.1": ["John.1.1", "Heb.11.3", "Prov.8.22-Prov.8.30"]}`, best-ranked first.
 
 ### E. Original-language texts, and exact English-to-original links
 Hebrew or Greek in OSIS XML (with `<w lemma="strong:H430">` words) or a Nestle-style TSV is converted into word-tagged text:

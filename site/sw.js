@@ -1,13 +1,13 @@
 // Offline support. Data files carry ?v=<hash>, so they never change under the same URL: cache first.
 // Pages, scripts and the manifest are network first, falling back to the cache when offline.
-// Production (/repo/) and stage (/repo/stage/) share one origin: each has its own worker and its own cache.
+// Production (/repo/) and stage (/repo/staging/) share one origin: each has its own worker and its own cache.
 const SCOPE = new URL(self.registration.scope).pathname;
-const STAGE = SCOPE.endsWith('/stage/');
+const STAGE = SCOPE.endsWith('/staging/');
 const CACHE = `thebible-4${STAGE ? '-stage' : ''}`;
 const mine = (key) => key.startsWith('thebible-') && key.endsWith('-stage') === STAGE;
 const immutable = (u) => u.pathname.includes('/data/') && u.search.startsWith('?v=');
-// The production worker's scope also covers /stage/; leave those requests to the stage worker.
-const foreign = (u) => !STAGE && u.pathname.startsWith(`${SCOPE}stage/`);
+// The production worker's scope also covers /staging/; leave those requests to the stage worker.
+const foreign = (u) => !STAGE && u.pathname.startsWith(`${SCOPE}staging/`);
 
 async function cacheFirst(req) {
   const cache = await caches.open(CACHE);

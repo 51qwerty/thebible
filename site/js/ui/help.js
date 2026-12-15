@@ -5,7 +5,7 @@ const HELP = [
   ['Finding a passage', 'Select Books and choose a book and a chapter. Or type a reference such as John 3:16 in the box at the top and press Enter. The arrows go to the chapter before or after, and you can keep scrolling from one chapter into the next.'],
   ['Going back', 'Your phone’s or browser’s Back button returns to where you were before you jumped somewhere else.'],
   ['Where you left off', 'This browser remembers the verse at the top of your screen and your recent passages (listed under Books). Nothing is sent anywhere.'],
-  ['Choosing a translation', 'Open the Library. Bible Versions lists the recommended modern English text first, with a line on how each one reads. The + button shows a second text beside the one you are reading.'],
+  ['Choosing a translation', 'Open the Library. Bible Versions lists the King James Version and American Standard Version first, with a line on how each one reads. Choose your own default in Settings. The + button shows a second text beside the one you are reading.'],
   ['A verse', 'Select a verse number to highlight it, write a note, copy it, share a link to it or see related passages.'],
   ['A word', 'Select a word to look it up. Behind the English, “Strong’s” numbers are a standard way of pointing to the Hebrew or Greek word; the Word Study panel explains it.'],
   ['Panels', 'Each text or tool opens in its own panel. Some buttons call it a pane. The link button on a panel decides whether it moves along with your reading or stays where it is. The × closes it.'],

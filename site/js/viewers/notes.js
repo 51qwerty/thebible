@@ -6,6 +6,7 @@ import { store, download, today } from '../core/store.js';
 import { canEncrypt, encrypt, decrypt, isEncrypted } from './crypt.js';
 import { load } from '../core/state.js';
 import { plain } from '../core/text.js';
+import { defaultText } from '../ui/versions.js';
 
 const chapterOf = (r) => `${r.b}.${r.c}`;
 const refOf = (key) => {
@@ -26,7 +27,7 @@ function textsOnScreen() {
   const layers = (list) => [...new Set(list.flatMap((p) => p.cfg?.layers || [p.item]).filter((id) => isText(item(id))))];
   let ids = layers(panes.filter((p) => !p.min));
   if (!ids.length) ids = layers(panes);
-  const first = itemsOf('bible')[0] || itemsOf('translation')[0];
+  const first = defaultText(itemsOf('bible', 'translation'));
   return ids.length || !first ? ids : [first.id];
 }
 

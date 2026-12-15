@@ -3,7 +3,7 @@ import * as bus from '../core/bus.js';
 import { manifest, isText } from '../core/data.js';
 import { BUILTIN } from '../viewers/index.js';
 import { baseLang, langName, badge } from '../core/lang.js';
-import { RECOMMENDED, FIRST, LEVEL, REPEATS } from './versions.js';
+import { FIRST, LEVEL, REPEATS, defaultText } from './versions.js';
 
 // Order follows the original sketch; groups added since come after it.
 const lexicons = (dictionary) => (i) => i.type === 'lexicon' && (i.kind === 'dictionary') === dictionary;
@@ -41,7 +41,7 @@ export function buildLibrary(root, app) {
         title: `${i.description || i.name}${i.license ? `\nLicense: ${i.license}` : ''}${i.coverage && /^(Partial|New|Old)/.test(i.coverage) ? `\n${i.coverage}` : ''}${text ? '\nDrag onto a Bible to show it verse by verse with that text' : ''}`,
         ondragstart: (e) => { e.dataTransfer.setData(MIME, i.id); e.dataTransfer.effectAllowed = 'copy'; },
         onclick: () => app.open(i.id),
-      }, el('span', { class: 'nm' }, i.name, i.id === RECOMMENDED ? el('span', { class: 'rec' }, 'Recommended') : null,
+      }, el('span', { class: 'nm' }, i.name, i.id === defaultText(manifest().items.filter((t) => t.type === 'bible' || t.type === 'translation'))?.id ? el('span', { class: 'rec' }, 'Default') : null,
         LEVEL[i.id] || HINT[i.id] ? el('span', { class: 'lv' }, LEVEL[i.id] || HINT[i.id]) : null), b ? el('span', { class: 'bd' }, b) : (i.lang && !text ? el('span', { class: 'tg' }, i.lang) : null)),
       text ? el('button', { class: 'add', type: 'button', dataset: { k: `info:${i.id}` }, title: 'Sources and license', 'aria-label': `Sources and license of ${i.name}`, onclick: () => { app.open('sources'); bus.emit('source:focus', i.id); } }, icon('info')) : null,
       text ? el('button', { class: 'add', type: 'button', dataset: { k: `add:${i.id}` }, title: 'Show it with the Bible you are reading', 'aria-label': `Show ${i.name} with the Bible you are reading`, onclick: () => app.addToBible(i.id) }, icon('plus')) : null);

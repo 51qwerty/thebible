@@ -5,6 +5,7 @@ import { baseLang, isRtl, langName } from '../core/lang.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 import { verseMatches } from '../core/align.js';
+import { defaultText } from '../ui/versions.js';
 
 const sourceNote = {
   tagged: 'This word is in the Hebrew or Greek text, which carries its Strong’s number.',
@@ -76,7 +77,7 @@ async function entryCard(ctx, sid, layer) {
 
 function study(ctx) {
   const { host, bar } = ctx;
-  let layer = itemsOf('bible')[0]?.id;
+  let layer = defaultText(opts)?.id;
   let seq = 0;
   const input = el('input', { type: 'search', placeholder: 'Strong’s number (H430, G26) or an English word', 'aria-label': 'Look up a word or Strong’s number' });
   bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); lookup(input.value); } }, input, el('button', { class: 'btn', type: 'submit' }, 'Look up')));

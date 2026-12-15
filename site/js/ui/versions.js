@@ -1,6 +1,6 @@
 // Which English text to put first, a line on how each reads, and which editions only repeat another.
-export const RECOMMENDED = 'bsb';
-export const FIRST = ['bsb', 'web', 'bbe', 'kjv']; // listed in this order, ahead of the rest
+export const DEFAULT = 'kjv'; // until the reader picks another in Settings
+export const FIRST = ['kjv', 'asv', 'web', 'bsb', 'bbe']; // listed in this order, ahead of the rest
 
 export const LEVEL = {
   bsb: 'Clear modern English. A good place to start.',
@@ -21,5 +21,8 @@ export const LEVEL = {
 // Other copies of a text already listed. They stay available under "More editions".
 export const REPEATS = new Set(['web-ob', 'kjv-ob', 'asv-ob', 'asv-fr', 'darby-ob', 'darby-fr', 'luther1912-fr']);
 
-export const recommended = (items) => items.find((i) => i.id === RECOMMENDED) || items.find((i) => i.id === 'web')
+// The reader's own choice, kept with the other settings in this browser (main.js passes it in).
+let chosen = null;
+export const setDefault = (id) => { chosen = id || null; };
+export const defaultText = (items) => [chosen, DEFAULT, 'asv'].map((id) => items.find((i) => i.id === id)).find(Boolean)
   || items.find((i) => i.type === 'bible') || items.find((i) => i.type === 'translation');

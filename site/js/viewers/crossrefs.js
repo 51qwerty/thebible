@@ -3,13 +3,14 @@ import * as bus from '../core/bus.js';
 import { itemsOf, getXrefs } from '../core/data.js';
 import { parseRef, parseOsis, fmtRef } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
+import { defaultText } from '../ui/versions.js';
 
 export default {
   mount(ctx) {
     const { host, bar } = ctx;
     const trail = [];
     let focus = null;
-    let layer = itemsOf('bible')[0]?.id;
+    let layer = defaultText(itemsOf('bible', 'translation'))?.id;
     const input = el('input', { type: 'search', placeholder: 'Verse, e.g. John 3:16', 'aria-label': 'Verse to find cross references for' });
     const pick = el('select', { class: 'mini', 'aria-label': 'Show verses from', onchange: (e) => { layer = e.target.value; host.querySelectorAll('.reflist').forEach((r) => r.refresh()); } },
       ...itemsOf('bible', 'translation').map((i) => el('option', { value: i.id }, i.short)));

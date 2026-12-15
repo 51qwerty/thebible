@@ -12,10 +12,11 @@ import { picker } from './ui/picker.js';
 import { help } from './ui/help.js';
 import { start } from './ui/start.js';
 import { NAMES } from './ui/books.js';
-import { recommended } from './ui/versions.js';
+import { defaultText, setDefault } from './ui/versions.js';
 
 const APP_VERSION = '3.0';
 const S = load();
+setDefault(S.settings.bible);
 const live = new Map(); // uid -> { pane, root, inst }
 let lib;
 let lastBible = null;
@@ -23,7 +24,7 @@ const panesEl = $('#panes');
 const itemOf = (id) => dataItem(id) || BUILTIN[id];
 const uid = () => `p${Date.now().toString(36)}${Math.random().toString(36).slice(2, 5)}`;
 
-const reading = () => recommended(itemsOf('bible', 'translation'));
+const reading = () => defaultText(itemsOf('bible', 'translation'));
 
 // ---- what is saved, and the browser's history ----------------------------------------------------------------
 // Someone who arrives by a link sees what it points to, but their own layout and place stay saved: the layout until
@@ -494,6 +495,8 @@ function buildSettings() {
   const side = (v, label) => el('label', {}, el('input', { type: 'radio', name: 'side', value: v, checked: S.settings.side === v, onchange: () => { S.settings.side = v; applySettings(); persist(); } }), ` ${label}`);
   panel.replaceChildren(
     el('h2', {}, 'Settings'),
+    el('label', { class: 'row' }, 'Default Bible', el('select', { onchange: (e) => { S.settings.bible = e.target.value; setDefault(S.settings.bible); persist(); } },
+      ...itemsOf('bible', 'translation').filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
     el('fieldset', {}, el('legend', {}, 'Library position'), side('right', 'Right'), side('left', 'Left')),
     el('div', { class: 'row' }, el('span', {}, 'Text size'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => resize(-0.1) }, 'A−'),

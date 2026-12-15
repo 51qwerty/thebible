@@ -124,12 +124,15 @@ export default {
     // Plain words are worth clicking only where a dictionary can answer.
     const clickable = (it) => baseLang(it.lang) === 'en' || wordDicts(it.lang).length > 0;
 
+    // OSHB marks Aramaic in the morphology code (first letter "A", Hebrew is "H"): Dan 2:4b-7:28, Ezra 4:8-6:18, 7:12-26, Jer 10:11, Gen 31:47.
+    const aramaic = (t, it) => baseLang(it.lang) === 'he' && /^A/.test(t[3] || '');
+
     function words(v, r, red) {
       const f = document.createDocumentFragment();
       const isRed = (k) => red === 1 || (Array.isArray(red) && red.some(([a, z]) => k >= a && k < z));
-      const mk = (t, k, s = '') => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}`, dataset: { l: r.id, s } }, t);
+      const mk = (t, k, s = '', arc = false) => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}${arc ? ' arc' : ''}`, dataset: { l: r.id, s }, ...(arc ? { lang: 'arc', title: 'Aramaic' } : {}) }, t);
       if (isTokens(v)) {
-        v.forEach((t, k) => f.append(mk(t[0], k, t[2] || ''), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
+        v.forEach((t, k) => f.append(mk(t[0], k, t[2] || '', aramaic(t, r.it)), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
       } else if (!clickable(r.it) && !(red === 1 || Array.isArray(red))) {
         f.append(v); // no word data for this language: plain text, not thousands of clickable spans
       } else {
@@ -205,8 +208,8 @@ export default {
             const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
             lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
               ownTag,
-              ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
-                el('span', { class: 'orig' }, t[0]),
+              ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [aramaic(t, r.it) ? 'Aramaic' : '', t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
+                el('span', { class: 'orig', ...(aramaic(t, r.it) ? { lang: 'arc' } : {}) }, t[0]),
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {

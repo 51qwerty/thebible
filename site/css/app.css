@@ -167,3 +167,7 @@ details.credits summary { cursor: pointer; font-weight: 600; } details.credits p
 /* stage deployment marker */
 .envtag { position: fixed; right: .75rem; bottom: .75rem; z-index: 70; background: var(--red); color: #fff; font: 500 .75rem var(--sans); padding: .3rem .75rem; border-radius: 999px; box-shadow: 0 2px 8px #0004; }
 .envtag a { color: #fff; }
+
+/* Aramaic words inside the Hebrew text (see aramaic() in viewers/bible.js) */
+.w.arc { text-decoration: underline dotted var(--rule); text-underline-offset: 4px; }
+.cell .orig[lang=arc] { font-family: var(--hebrew); }

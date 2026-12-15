@@ -8,6 +8,7 @@ content/<type>/<id>/meta.json describes each item; see docs/ADMIN.md.
 """
 import argparse
 import collections
+import functools
 import gzip
 import hashlib
 import json
@@ -18,14 +19,18 @@ import unicodedata
 from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
+import checks
+import cleanup
+import textnotes
+import tags
 from convert import LIMIT
-from lang_rules import candidates, fold, hebrew_roots, old_spelling
+from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon")
+TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon", "lexica", "guide")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -34,6 +39,9 @@ OUT = ROOT / "site" / "data"
 
 
 def dump(path, obj, h=None):
+    # book and chapter names come from data files and become file names: none may lead outside the output
+    if ".." in path.parts or not path.is_relative_to(OUT):
+        sys.exit(f"refusing to write outside {OUT}: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     path.write_bytes(data)
@@ -104,7 +112,8 @@ def check_rights(m, where):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent")
+            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
+            "help", "daily", "extra_source")
     d = {k: m[k] for k in keys if k in m}
     r = rights_for(m)
     if r:
@@ -120,6 +129,8 @@ SITE_LIMIT_MB = 475  # production and staging are published together and GitHub 
 WORD = re.compile(r"[^\W\d_]+(?:['\u2019-][^\W\d_]+)*")  # as site/js/core/text.js
 VOCABULARY = {}  # language -> words met in its Bible texts, for the languages that have a word dictionary
 HEBREW_TOKENS = collections.Counter()  # (written form, Strong's numbers)
+# Strong's numbers of each verse of the Hebrew and Greek, against which a translation's own tags are checked (tags.py)
+ORIGINAL_IDS, NATIVE_IDS = {}, {}  # under English verse numbers, and under the original's own
 
 
 def collect(m, books):
@@ -179,7 +190,7 @@ def move_red(red, places):
 
 # A backtick in a source text is a flattened quote mark ("God`s", "said, `Let light be;`"). It opens a quotation
 # when a word follows it and none runs into it; otherwise it closes one or is an apostrophe.
-OPENING_QUOTE = re.compile(r'(?<![^\s(\[\-\u2014"\u201c\u2018])`(?=\S)')
+OPENING_QUOTE = re.compile(r'(?<![^\s(\[\-\u2014"\u201c\u2018])`(?=`*[^\s`])')  # "```" after a space closes
 
 
 def fix_quotes(books):
@@ -194,6 +205,89 @@ def fix_quotes(books):
                         token[0] = fix(token[0])
 
 
+def add_ids(target, books):
+    for ref, ids in tags.verse_ids(books).items():
+        target.setdefault(ref, set()).update(ids)
+
+
+@functools.lru_cache(maxsize=None)
+def renderings():
+    """{Strong's number: stems of the words the King James renders it by}."""
+    out, folder = {}, CONTENT / "lexicon" / "strongs"
+    def add(sid, use):
+        primary, weak = usage_heads(use)
+        out[sid] = {tags.stem(w) for w in primary + weak}
+    if (folder / "hebrew.json").exists():
+        d = loose_json(folder / "hebrew.json")
+        for key, e in d.get("dict", d).items():
+            add(f"H{num(key[1:])}", clean(e.get("usage")))
+    if (folder / "greek.js").exists():
+        for key, e in loose_json(folder / "greek.js").items():
+            digits = re.sub(r"\D", "", key)
+            if digits:
+                add(f"G{int(digits)}", re.sub(r"^:--\s*", "", clean(e.get("kjv_def") or e.get("usage"))))
+    return out
+
+
+def check_source_tags(m, books):
+    """A translation's own Strong's numbers: drop the unreliable ones, and stop the build if too much is still wrong."""
+    lang = (m.get("lang") or "").split("-")[0]
+    before, kept, seen, right = tags.filter_tags(books, lang, ORIGINAL_IDS, NATIVE_IDS, renderings())
+    if not before:
+        return
+    if not ORIGINAL_IDS:
+        WARN.append(f"{m['type']}/{m['id']}: no tagged Hebrew or Greek text to check its Strong's numbers against, so all were dropped")
+    print(f"  {m['id']}: kept {kept * 100 // before}% of the source's {before:,} Strong's numbers"
+          + (f"; {right * 100 / seen:.1f}% of {seen:,} test words carry their own" if seen else ""))
+    if seen >= 200 and right < tags.FLOOR * seen:
+        ERR.append(f"{m['type']}/{m['id']}: Strong's numbers are unreliable (only {right * 100 // seen}% of test words carry their own); "
+                   "remove them from the text")
+
+
+def surface(word):
+    """A Greek word as spelled, accents included, for finding the same word in another edition."""
+    w = unicodedata.normalize("NFD", word).replace("\u0300", "\u0301")  # grave and acute are the same accent
+    return unicodedata.normalize("NFC", "".join(c for c in w if c.isalpha() or unicodedata.combining(c))).lower()
+
+
+def link_strongs(m, books):
+    """An edition whose numbers were linked by dictionary form (SBLGNT) has none where the two editions spell the form
+    differently (tis, houtos(s), idou). Such a word takes a number only from the same spelled word in the same verse of
+    Nestle 1904, and only when that gives exactly one; a verse without the word takes the number every other verse gave."""
+    source = CONTENT / "original" / "nestle1904" / "text.json"
+    if not source.exists():
+        return
+    other = read_text(source)
+    by_lemma, left, missing = collections.defaultdict(set), [], 0
+    for b, chapters in books.items():
+        for c, chapter in enumerate(chapters):
+            for v, verse in enumerate(chapter):
+                if not isinstance(verse, list):
+                    continue
+                try:
+                    same = other[b][c][v] or []
+                except (KeyError, IndexError):
+                    same = []
+                for t in verse:
+                    if len(t) < 5 or t[2]:
+                        continue
+                    missing += 1
+                    ids = {x[2] for x in same if len(x) > 2 and x[2] and surface(x[0]) == surface(t[0])}
+                    if len(ids) == 1:
+                        t[2] = ids.pop()
+                        by_lemma[t[4]].add(t[2])
+                    elif not ids:
+                        left.append(t)
+    for t in left:
+        if len(by_lemma.get(t[4], ())) == 1:
+            t[2] = next(iter(by_lemma[t[4]]))
+    linked = missing - sum(1 for chapters in books.values() for ch in chapters for v in ch if isinstance(v, list)
+                           for t in v if len(t) > 4 and not t[2])
+    print(f"  {m['id']}: linked {linked:,} of {missing:,} words that had no Strong's number")
+    m["note"] = (f"{m.get('note', '')} A further {linked:,} words take their number from the same spelled word in the same verse of "
+                 "Nestle 1904 (or, where that verse lacks it, from the number all its other verses give the form).").strip()
+
+
 def build_text(m, conc):
     f = m["_dir"] / m.get("file", "text.json")
     if not f.exists():
@@ -201,10 +295,20 @@ def build_text(m, conc):
         return None
     try:
         books = read_text(f)
+        raw = read_text(f)
+        cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
+        cleanup.psalm_titles(books)
         fix_quotes(books)
+        # counted before Strong's numbers are linked: how many verses the clean-up changed
+        cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
+        if m["type"] == "original":
+            if m.get("tagging") == "bridge":
+                link_strongs(m, books)
+            add_ids(NATIVE_IDS, books)
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
+    source = books  # in the content file's own numbering, for checks.py
     labels, places = {}, {}
     if m.get("versification"):
         try:
@@ -212,11 +316,18 @@ def build_text(m, conc):
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
             return None
+    if m["type"] == "original":
+        add_ids(ORIGINAL_IDS, books)
+    else:
+        check_source_tags(m, books)
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
     holes = [f"{b}.{ci}.{vi}" for b in order for ci, ch in enumerate(books[b], 1) for vi, v in enumerate(ch, 1)
              if isinstance(v, str) and PLACEHOLDER in v.lower()]
     if holes:
         ERR.append(f"{m['type']}/{m['id']}: placeholder text in place of {', '.join(holes[:5])}")
+    broken = cleanup.damaged(books)
+    if broken:
+        ERR.append(f"{m['type']}/{m['id']}: markup or control characters in {len(broken)} verses, e.g. {', '.join(broken[:5])}")
     odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
     if odd > 40 and not m.get("versification"):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
@@ -249,11 +360,28 @@ def build_text(m, conc):
             feats["red"] = True
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: redletter.json invalid ({e})")
+    try:
+        extra = textnotes.collect(m["id"], books, places) if m.get("managed") == "sources" or m["id"] in textnotes.DONORS else None
+    except Exception as e:  # noqa: BLE001
+        ERR.append(f"{m['type']}/{m['id']}: cannot read headings and footnotes from its source: {e}")
+        extra = None
+    if extra:
+        for b, d in extra[0].items():
+            dump(OUT / "text" / m["id"] / f"{b}.extra.json", d, h)
+        feats["extra"] = [b for b in order if b in extra[0]]
+        if extra[1]:
+            m["extra_source"] = extra[1]
     if labels:
         dump(OUT / "text" / m["id"] / "native.json", labels, h)
         feats["native"] = True
     if m["type"] == "original":
         feats["conc"] = True
+    name = f"{m['type']}/{m['id']}"
+    site = checks.read_shards(OUT / "text" / m["id"], order)
+    ERR.extend(checks.text(name, source, site, places))
+    ERR.extend(checks.books_known(name, order))
+    ERR.extend(checks.golden(m["id"], site))
+    checks.found[m["id"]] = checks.structure(site, cleaned)
     collect(m, books)
     m["_chapters"] = {b: len(books[b]) for b in order}
     return public(m, h=h.hexdigest()[:8], books=order, features=feats)
@@ -286,6 +414,28 @@ def build_commentary(m):
         for c, entries in chapters.items():
             dump(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
     return public(m, h=h.hexdigest()[:8], books=sorted(data))
+
+
+def build_lexica(m):
+    """A fuller lexicon, {"H430": text}, split like Strong's into files of 100 numbers (scripts/extras.py)."""
+    h, shards = hashlib.sha1(), collections.defaultdict(dict)
+    for key, text in json.loads(gzip.decompress((m["_dir"] / "entries.json.gz").read_bytes())).items():
+        shards[(key[0], (int(key[1:]) - 1) // 100)][key] = text
+    for (letter, n), data in sorted(shards.items()):
+        dump(OUT / "lexica" / m["id"] / letter / f"{n:03d}.json", data, h)
+    return public(m, h=h.hexdigest()[:8])
+
+
+def build_guide(m):
+    """Pages to read (topics, creeds, daily readings): a contents list, and the pages in the files they name."""
+    h, parts = hashlib.sha1(), collections.defaultdict(dict)
+    guide = json.loads((m["_dir"] / "guide.json").read_text(encoding="utf-8"))
+    for page in guide["pages"]:
+        parts[page["part"]][page["id"]] = page.pop("blocks")
+    dump(OUT / "guide" / m["id"] / "index.json", guide, h)
+    for part, data in parts.items():
+        dump(OUT / "guide" / m["id"] / f"{part}.json", data, h)
+    return public(m, h=h.hexdigest()[:8])
 
 
 def build_map(m):
@@ -388,6 +538,7 @@ def greek_gloss(e, primary, weak, seen):
 def build_strongs(m):
     files = {"H": m.get("files", {}).get("hebrew", "hebrew.json"), "G": m.get("files", {}).get("greek", "greek.js")}
     entries, gloss, rev, top = {}, {"H": {}, "G": {}}, {}, {"H": 0, "G": 0}
+    lemmas = {"H": {}, "G": {}}
     h = hashlib.sha1()
     usage = english_usage()
 
@@ -402,6 +553,8 @@ def build_strongs(m):
         if sid == "H853":
             g = "(object marker)"
         entries.setdefault((L, (n - 1) // SHARD), {})[sid] = {k: v for k, v in e.items() if v}
+        if e.get("lemma"):
+            lemmas[L][sid] = e["lemma"]
         gloss[L][sid] = [g, e.get("xlit", ""), primary[:10], weak[:4]]
         top[L] = max(top[L], n)
         for w in dict.fromkeys(primary + re.findall(r"[a-z]{2,}", g.lower())):
@@ -436,6 +589,8 @@ def build_strongs(m):
     for L in "HG":
         if gloss[L]:
             dump(OUT / "lex" / m["id"] / f"gloss-{L}.json", gloss[L], h)
+        if lemmas[L]:
+            dump(OUT / "lex" / m["id"] / f"lemma-{L}.json", lemmas[L], h)
     for k, d in rev.items():
         dump(OUT / "lex" / m["id"] / "rev" / f"{k}.json", d, h)
     print(f"  strongs {m['id']}: H{top['H']} G{top['G']}")
@@ -551,8 +706,10 @@ def text_forms(entries, lang, absent=()):
             continue
         key, keys = fold(word, lang), []
         found = candidates(word, lang)
-        if lang == "pt":
-            if any(e[0].lower() == word.lower() for e in entries.get(key, [])):
+        if lang in ("pt", "es"):
+            # (in Spanish a word spelled like a headword may still be an irregular form too: vino, era)
+            if (any(e[0].lower() == word.lower() for e in entries.get(key, [])) and not (lang == "es" and key in ES_FORMS
+                    and word.lower() not in ES_CLOSED)):
                 plain.add(key)  # spelled like a headword: it is that word
                 hit += 1
                 continue
@@ -565,10 +722,15 @@ def text_forms(entries, lang, absent=()):
             if len(keys) >= 3:
                 break
         hit += bool(keys)
+        if lang == "es" and keys:  # este and esté share a key: keep what each leads to
+            keys = list(dict.fromkeys(forms.get(key, []) + keys))
         if keys and keys[:3] != [key]:
             forms[key] = keys[:3]
     for key in plain:  # another spelling sharing the key must not send the headword's own spelling elsewhere
-        forms.pop(key, None)
+        if lang == "es" and key in forms and key not in ES_CLOSED:  # but envío and envió: show the noun and the verb
+            forms[key] = list(dict.fromkeys([key, *forms[key]]))[:3]
+        else:
+            forms.pop(key, None)
     if words:
         print(f"    {hit * 100 // len(words)}% of the distinct words of the {lang} texts lead to an entry")
     return forms
@@ -588,6 +750,9 @@ def build_word_dictionary(m):
             WARN.append(f"lexicon/{m['id']}: no key for headword {head!r}")
     print(f"  dictionary {m['id']}: {len(entries)} headwords")
     forms = hebrew_forms(entries) if lang == "he" else text_forms(entries, lang, set(m.get("absent", ())))
+    for key, keys in forms.items():  # a headword that is also a form of other words must still be reached by typing it
+        if key in entries and key not in keys:
+            forms[key] = [key, *keys][:3] if lang == "he" else [*keys[:2], key]
     h, folder = hashlib.sha1(), OUT / "dict" / m["id"]
     index = {"e": dump_shards(folder / "e", {k: [e[:2] for e in v] for k, v in entries.items()}, h),
              "f": dump_shards(folder / "f", forms, h) if forms else []}
@@ -613,6 +778,8 @@ def discover():
             ERR.append(f"{f.relative_to(ROOT)}: id/type must match its folder ({typ}/{folder})")
         elif not re.match(r"^[a-z0-9_-]+$", m["id"]):
             ERR.append(f"{f.relative_to(ROOT)}: id may only use a-z 0-9 _ -")
+        elif any(Path(str(m[k])).name != m[k] for k in ("file", "basemap") if m.get(k)):
+            ERR.append(f"{f.relative_to(ROOT)}: file and basemap must be plain file names in the same folder")
         else:
             check_rights(m, str(f.parent.relative_to(ROOT)))
             m["_dir"] = f.parent
@@ -620,11 +787,28 @@ def discover():
     return items
 
 
+def write_shell():
+    """List the files the app needs in data/shell.json, for site/sw.js to store for offline use. Everything in site/
+    is taken, so a new module cannot be forgotten. The version changes whenever one of them (or the manifest) does."""
+    site, h = ROOT / "site", hashlib.sha1()
+    files = []
+    for p in sorted(site.rglob("*")):
+        rel = p.relative_to(site)
+        if (p.is_file() and rel.parts[0] != "data" and rel.as_posix() not in ("sw.js", "build-info.json")
+                and not any(x.startswith(".") for x in rel.parts)):
+            files.append(rel.as_posix())
+            h.update(f"{rel.as_posix()}\0".encode() + p.read_bytes())
+    files.append("data/manifest.json")
+    h.update((OUT / "manifest.json").read_bytes())
+    dump(OUT / "shell.json", {"version": h.hexdigest()[:12], "files": files})
+
+
 def main(argv=None):
     global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--max-file-kb", type=int, default=2500)
+    ap.add_argument("--update-structure", action="store_true", help="accept this build's verse counts (scripts/checks.py)")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args(argv)
     OUT = Path(args.out)
@@ -639,8 +823,13 @@ def main(argv=None):
     words = lambda m: str(m.get("file", "")).endswith(".json.gz")  # noqa: E731
     VOCABULARY.clear()
     HEBREW_TOKENS.clear()
+    ORIGINAL_IDS.clear()
+    NATIVE_IDS.clear()
+    renderings.cache_clear()
+    checks.found.clear()
     VOCABULARY.update({m["lang"]: set() for m in items if words(m)})
-    for m in sorted(items, key=words):  # word dictionaries last: they need the words of the texts
+    # originals first, to check other texts' Strong's numbers; word dictionaries last: they need the words of the texts
+    for m in sorted(items, key=lambda m: (words(m), m["type"] != "original")):
         t = m["type"]
         if t in TEXT_TYPES:
             r = build_text(m, conc)
@@ -652,6 +841,10 @@ def main(argv=None):
             r = build_map(m)
         elif t == "manuscript":
             r = build_manuscript(m)
+        elif t == "lexica":
+            r = build_lexica(m)
+        elif t == "guide":
+            r = build_guide(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":
@@ -669,6 +862,11 @@ def main(argv=None):
     for (oid, L, s), data in conc.items():
         dump(OUT / "conc" / oid / L / f"{s:03d}.json", data)
 
+    ERR.extend(checks.shards(OUT, built))
+    errors, warnings = checks.compare_baseline(args.update_structure)
+    ERR.extend(errors)
+    WARN.extend(warnings)
+
     order = {t: i for i, t in enumerate(TYPES)}
     built.sort(key=lambda x: (order[x[0]["type"]], x[0].get("order", 99), x[0]["name"]))
     # Book list: the text with the most canonical (66-book) books defines the order and chapter counts, so a Latin
@@ -682,17 +880,21 @@ def main(argv=None):
         rank = {t: i for i, t in enumerate(TEXT_TYPES)}
         primary = max(texts, key=lambda m: (canon_count(m), -rank[m["type"]], len(m["_chapters"]) == canon_count(m)))
         chapters = dict(primary["_chapters"])
-        for m in texts:
+        usual = dict(chapters)
+        for m in texts:  # a chapter only some editions print (Daniel 13, Esther 11) must still be reachable
             for b, n in m["_chapters"].items():
-                chapters.setdefault(b, n)
+                chapters[b] = max(chapters.get(b, 0), n)
+                usual.setdefault(b, n)
         names = {**NAMES, **APOCRYPHA}
         known = [b for b in ORDER if b in chapters] + [b for b in APOCRYPHA if b in chapters]
         known += sorted(b for b in chapters if b not in known)
-        books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
+        books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP"),
+                  **({"plan": usual[b]} if chapters[b] > usual[b] else {})}  # reading plans keep to the usual chapters
                  for b in known]
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "books": books, "items": [r for _, r in built]})
+    write_shell()
 
     files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []
     if files:

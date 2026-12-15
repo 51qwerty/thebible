@@ -5,16 +5,23 @@ import commentary from './commentary.js';
 import maps from './maps.js';
 import manuscripts from './manuscripts.js';
 import notes from './notes.js';
+import reader from './reader.js';
 import sources from './sources.js';
+import plans from './plans.js';
+import handout from './handout.js';
 
 // Built-in tools that need no content files.
 export const BUILTIN = {
   notes: { id: 'notes', type: 'builtin', name: 'Notes and highlights', short: 'Notes', description: 'Your notes, highlights and a copy-ready passage for sermon or study prep.' },
+  places: { id: 'places', type: 'builtin', name: 'My places', short: 'My places', description: 'Every bookmark, highlight and note, with links.' },
+  plans: { id: 'plans', type: 'builtin', name: 'Reading plans', short: 'Plans', description: 'The Bible in a year, the Gospels, the Psalms or a first month, with today’s reading.' },
+  handout: { id: 'handout', type: 'builtin', name: 'Sermons and handouts', short: 'Handouts', description: 'Collect passages, add headings and comments, then print or export.' },
   sources: { id: 'sources', type: 'about', name: 'Sources and licenses', short: 'Sources', description: 'Where every text came from, with links to the original repositories and licenses.' },
   collate: { id: 'collate', type: 'manuscript', name: 'Compare original editions', short: 'Compare', description: 'Mark the differences between two editions of the Hebrew or Greek text.' },
 };
 
 export function viewerFor(it) {
   if (['bible', 'translation', 'original'].includes(it.type)) return bible;
-  return { lexicon: wordstudy, crossrefs, commentary, map: maps, manuscript: manuscripts, builtin: notes, about: sources }[it.type];
+  if (it.type === 'builtin') return { notes, places: notes, plans, handout }[it.id];
+  return { lexicon: wordstudy, crossrefs, commentary, map: maps, manuscript: manuscripts, guide: reader, about: sources }[it.type];
 }

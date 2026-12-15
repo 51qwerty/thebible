@@ -1,0 +1,41 @@
+{
+ "about": "Every difference scripts/verify/raw.py allows between a file in sources/ and what content/ holds. Anything else fails.",
+ "all_bibles": {
+  "white-space": "A run of white space in the source is one space; white space at the ends of a verse is dropped.",
+  "no-letters": "A verse with no letter or digit is not stored (omitted-verse marks; an owner question).",
+  "outside-verses": "Headings, notes and front matter are not verse text; the elements are listed per format.",
+  "token-separator": "In a verse with tagged words the site puts one space between tokens, so a space may be added (never removed) where the source joins two words or a dash and a word.",
+  "errata": "Verses replaced by the errata in config/sources.json."
+ },
+ "strongs-limit": {"H": 8674, "G": 5624},
+ "usfx": {
+  "book_aliases": {"SOS": "Song", "SON": "Song", "JOE": "Joel", "EZE": "Ezek", "NAH": "Nah", "OBD": "Obad", "PHI": "Phil", "JAM": "Jas", "MAR": "Mark", "JOH": "John", "PSL": "Ps"},
+  "skip": ["f", "fe", "x", "ef", "ex", "rem", "fig", "periph", "va", "vp", "ca", "cp", "cl", "sts", "ide", "toc", "h", "id"],
+  "block": ["p", "q", "b", "s", "d", "table", "tr", "li"],
+  "heading_elements": ["s", "d", "toc", "h", "mt"],
+  "heading_paragraphs": ["sp", "qa", "r", "sr", "ms", "mr", "mt", "mte", "s", "is", "ip", "ili", "imt", "iot", "io"],
+  "after_verse_paragraphs": ["lh", "lf"],
+  "not_scripture": ["FRT", "GLO", "TDX", "CNC", "BAK", "OTH", "INT", "XXA", "XXB", "XXC"]
+ },
+ "osis": {
+  "skip": ["note", "rdg", "reference", "header", "milestone", "index", "catchWord", "figure"],
+  "block": ["lb", "l", "lg", "p", "list", "item"],
+  "heading_elements": ["title", "header", "head", "note", "work"],
+  "heading_paragraph_types": ["x-ms"]
+ },
+ "zefania": {
+  "skip": ["NOTE", "XREF", "REMARK", "CAPTION", "DIV"],
+  "block": ["BR"],
+  "heading_elements": ["INFORMATION", "PROLOG", "CAPTION", "REMARK", "NOTE"]
+ },
+ "sword": {
+  "links": "{reference|label} written by the importer stands for its label.",
+  "emphasis": "Italics are written *like this*; an asterisk of the source is written as U+2217.",
+  "bullets": "List items start with a bullet, and a leading hyphen is one.",
+  "verse-marker": "The bold 'Verse N' heading of a Clarke entry is removed.",
+  "linked-verses": "Consecutive verses with the same entry are stored once.",
+  "section-headings": ["EXPLANATORY NOTES AND QUAINT SAYINGS", "HINTS TO THE VILLAGE PREACHER", "HINTS TO VILLAGE PREACHERS", "HINTS TO PREACHERS", "EXPOSITION"],
+  "anchors": "A paragraph that is only 'Psalm N:M' is a stray anchor and is removed.",
+  "order": "The Treasury's sections are arranged by verse, so each psalm is compared as a bag of words."
+ }
+}

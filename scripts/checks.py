@@ -221,8 +221,9 @@ def shards(out, items):
             data = json.loads((m["_dir"] / m.get("file", "commentary.json")).read_text(encoding="utf-8"))
             want = {f"{b}/{c}.json": e for b, chapters in data.items() for c, e in chapters.items()}
             folder = out / "commentary" / i
-            if _files(folder) != set(want):
-                errors.append(f"{name}: chapter files differ from content/: {sorted(_files(folder) ^ set(want))[:5]}")
+            have = {f for f in _files(folder) if not f.startswith("_search/")}  # the search index is built, not content
+            if have != set(want):
+                errors.append(f"{name}: chapter files differ from content/: {sorted(have ^ set(want))[:5]}")
             elif any(json.loads((folder / f).read_text(encoding="utf-8")) != e for f, e in want.items()):
                 errors.append(f"{name}: a chapter file differs from content/")
         elif m["type"] == "crossrefs":

@@ -937,6 +937,8 @@ def main(argv=None):
         print("ERROR:", e)
     if ERR:
         sys.exit(1)
+    # OpenBible's region outlines are kept whole, unmodified and fetched one at a time, so they are exempt from the budget
+    files = [f for f in files if "regions" not in f[1].relative_to(OUT).parts[:3] or f[1].relative_to(OUT).parts[0] != "map"]
     if args.strict and files and files[0][0] > args.max_file_kb * 1024:
         sys.exit(f"File over {args.max_file_kb} KB budget: {files[0][1].relative_to(OUT)}")
 

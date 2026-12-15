@@ -1,0 +1,25 @@
+{
+ "_about": "Hand-written additions to the generated places (scripts/places.py). \"notes\" adds a sentence to a place, by its name in the source data. \"add\" lists further places: id, name, lat, lon, type, refs, desc.",
+ "notes": {
+  "Jerusalem": "The city of David and the temple.",
+  "Bethlehem 1": "Birthplace of Jesus and of David.",
+  "Nazareth": "Where Jesus grew up.",
+  "Capernaum": "Base of Jesus' Galilean ministry.",
+  "Sea of Galilee": "Freshwater lake in northern Israel.",
+  "Jericho 1": "First city taken in Canaan.",
+  "Hebron": "Burial place of the patriarchs.",
+  "Damascus": "Where Saul met the risen Christ.",
+  "Babylon 1": "Capital of the exile.",
+  "Nineveh": "Assyrian capital to which Jonah was sent.",
+  "Ur 1": "Abraham's home city.",
+  "Memphis": "Ancient capital of Egypt.",
+  "Tarsus": "Paul's home city.",
+  "Antioch 1": "Where disciples were first called Christians.",
+  "Ephesus": "Major city of Paul's third journey.",
+  "Philippi": "First European church.",
+  "Corinth": "Paul's base for eighteen months.",
+  "Athens": "Paul preached at the Areopagus.",
+  "Rome": "Where Paul's journey ended."
+ },
+ "add": []
+}

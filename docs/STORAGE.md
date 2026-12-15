@@ -15,7 +15,8 @@ anything described here; `content/` and `sources/` are untouched.
 
 Production and staging are both published, so the Pages artifact is about twice one site: roughly 977 MB plain
 (over the 475 MB per-site guard in `scripts/build.py` and the deploy workflow) against roughly 454 MB packed.
-The size guard and the deploy workflow are unchanged. The 1 GB Pages limit is the figure in `SOURCES.md` and `DEPLOY.md`.
+Hosting is now a 5 GB bucket holding both copies (see HOSTING.md): the deploy builds with `--pack` (about 227 MB per copy) and the guard in
+`scripts/build.py` is 2000 MB per copy.
 
 ## What packing does
 
@@ -29,9 +30,7 @@ unpacks the files itself is fine. The `?v=hash` cache-busting is unchanged: hash
 so a plain and a packed build of the same content give the same URLs' hashes. `site/sw.js` and `scripts/serve.py` need no change
 (they cache and serve whatever bytes the URL returns).
 
-Packing is not switched on in the deploy: add `--pack` to the two `build.py` lines in `.github/workflows/deploy.yml`
-(and the one in `scripts/pages_assemble.py`) when the owner decides. The staging tag's `build.py` must have `--pack`
-by then, or the option is rejected.
+The deploy workflow passes `--pack` whenever the tagged commit's `build.py` accepts it.
 
 ## Proof that nothing changes
 

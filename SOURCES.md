@@ -203,7 +203,7 @@ Read the compare link before you accept an update: a license in the README table
 
 ## Size
 
-44 texts add about 237 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 310 MB per site, and production plus stage is about 625 MB against GitHub Pages' roughly 1 GB limit per site.
+44 texts add about 237 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 310 MB per site unpacked (about 230 MB with `--pack`, which the deploy uses). Production plus stage must fit the bucket's 5 GB; `build.py` fails a copy over 2000 MB (see docs/HOSTING.md).
 
 To make room, in order of effort:
 
@@ -211,7 +211,7 @@ To make room, in order of effort:
 2. Remove duplicates of what you already had (`kjv-ob`, `asv-ob`, `web-ob`, `darby-ob`).
 3. Raise `"order"` on the texts you use so they appear first (no size effect, but it hides the rest in the library).
 
-The deploy stops with an explanation if the combined site passes 950 MB, and CI warns at 470 MB.
+`build.py` stops with an explanation if one built copy passes 2000 MB (`--site-limit-mb`).
 
 ## Rights and provenance schema
 

@@ -2,25 +2,25 @@
 
 The original request, followed by findings from three role reviews of https://51qwerty.github.io/thebible (2026-12-14). The work plan is in [docs/TODO.md](docs/TODO.md).
 
-**Status checked on 2026-12-14** against the code and built data. A ticked item is built, but has not been confirmed in a browser. Apart from continuous scrolling, ticked items are on `/staging/` and not yet on production.
+**Status checked on 2026-12-15** against the code and a strict build of the merged branch (commit 1941b9a; see "Where things stand" in [docs/TODO.md](docs/TODO.md)). A ticked item is built, but has not been confirmed in a browser or on a phone. Apart from continuous scrolling, ticked items are on `/staging/` or not yet released at all, and not on production.
 
 ## Original request
 
 - [x] Scroll between chapters and books. **Done**, and live on production.
 - [x] Cross references. **Done:** the OpenBible.info set, 341,403 links.
-- [ ] Commentaries
+- [x] Commentaries. **Done:** Matthew Henry, Clarke, Spurgeon's *Treasury of David* and Keil & Delitzsch (Old Testament). Whole-commentary search and clickable references are built. Jamieson-Fausset-Brown is **not added**: its source terms need the owner's permission to republish.
   - [x] Matthew Henry, complete (the request said "William Henry")
-  - [ ] Charles Spurgeon and others
-- [ ] Sermons
-- [ ] Archaeological evidence
-- [ ] Maps with references back to every passage. **Partly done:** 1,274 places with verse links; points only, no territories.
+  - [x] Charles Spurgeon (*Treasury of David*) and others (Clarke, Keil & Delitzsch)
+- [ ] Sermons. **Blocked:** the rights to the Spurgeon sermon text are undecided (owner).
+- [ ] Archaeological evidence. **Blocked:** needs a reviewer for citations and disputed views.
+- [ ] Maps with references back to every passage. **Mostly built:** 1,274 places, each with its full list of verses; the verse menu offers "Places in this verse/chapter"; 13 approximate tribal areas and 5 approximate routes; outbound Google Maps and OpenStreetMap links. No in-page Google-style map. Shapes were drawn from memory and need a visual check.
   - [x] Public-domain base map
-  - [ ] References for every passage
-  - [ ] Static route or movement maps
-  - [ ] Google Maps style view of places and areas (for example Naphtali)
-- [ ] Expanded Greek, Hebrew and Aramaic source materials. **Partly done:** the Hebrew was re-imported with morphology and the Greek codes were fixed. No Aramaic tagging or further editions yet.
+  - [x] References for every passage
+  - [x] Static route or movement maps (Exodus, Paul's three journeys, the voyage to Rome; approximate)
+  - [ ] Google Maps style view of places and areas (for example Naphtali). **Partly done:** tribal areas as approximate polygons and outbound links to Google Maps and OpenStreetMap; no embedded online map.
+- [ ] Expanded Greek, Hebrew and Aramaic source materials. **Partly done:** the Hebrew was re-imported with morphology and the Greek codes were fixed; the Byzantine Majority Text (Strong's and morphology tagged) and the Brenton Septuagint (English, with the Apocrypha) are built; the SBLGNT apparatus is a commentary item. Aramaic passages are labelled in the Hebrew (coverage of every passage not checked). Not done: Textus Receptus, Aramaic word tagging; Brenton's Psalms, Jeremiah, Daniel, Esther and Ezra-Nehemiah are not checked verse by verse.
 - [x] View copies of the original source texts. **Done:** page images for every chapter of the Old Testament (Kennicott Bible, Hebrew, estimated matching) and New Testament (Codex Sinaiticus, Greek), plus earlier partial witnesses. The Apocrypha is not covered.
-- [ ] Make licensing and provenance easy to understand for each version. **Partly done:** there is a Sources pane; see the licensing item under "Professor / researcher".
+- [ ] Make licensing and provenance easy to understand for each version. **Mostly built:** one rights schema checked by the build, a "What may I do with this?" line per item in the Sources pane, source records for KJV, ASV, WEB, YLT and Darby verified against the upstream files, Strong's credited (Hebrew CC BY 4.0, Greek CC BY-SA). Still open: six items have no `source_url` (the dictionaries calderon, figueiredo, radak, rae1914, swe1917 and manuscripts-elsewhere), `NOTICE.md` has not been regenerated, and how the Strong's credit displays has not been checked.
 
 ## About the reviews
 
@@ -44,7 +44,7 @@ Traced from the code, not tried in a browser. The live site could not be fetched
 - [x] P2. If the data fails to load (for example offline), readers are told to run `python3 scripts/build.py`; show "Could not load, check your connection" with a Retry button instead. (both, confirmed) **Done.** Not yet tried in a real browser.
 - [x] P3. "Import" notes is unreachable by keyboard (a `label` around a `hidden` file input), and Settings and Library buttons do not expose `aria-expanded`. (both, confirmed) **Done.**
 - [x] P3. "Reset workspace" acts at once with no confirmation or explanation that notes are kept, and Settings shows ordinary visitors build details and an "open stage" link. (both, confirmed) **Done.**
-- [ ] P3. On phones, form text under 16px is likely to make iOS zoom on focus, verse numbers and cross-reference arrows are very small tap targets, and the pane toolbar probably takes much of the reading screen. (both, inferred) **Partly done:** 16px fields and larger targets; header tightened on narrow screens.
+- [x] P3. On phones, form text under 16px is likely to make iOS zoom on focus, verse numbers and cross-reference arrows are very small tap targets, and the pane toolbar probably takes much of the reading screen. (both, inferred) **Built:** 16px fields, larger targets, compact toolbar. Needs a phone check.
 
 ### Desired features
 
@@ -54,10 +54,10 @@ Traced from the code, not tried in a browser. The live site could not be fetched
 - [x] P1. Bookmarks and a "My places" list showing every bookmark, highlight and note with links; highlights and notes can now be seen only by already being in that chapter (`store.notesIn` is unused), and verses with notes carry no mark. (both, confirmed) **Done.**
 - [x] P1. "Continue where you left off" that remembers the verse at the top of the screen and recent passages; scrolling currently saves only the chapter (`readTo` sets `v: null`), so long chapters such as Psalm 119 reopen at the top. (both, confirmed) **Done.**
 - [x] P2. A recommended plain-English version up front with a one-line reading level for each, and near-duplicates such as "(open-bibles)" and "(Fordham JSON)" hidden; the default is 1611 KJV among many versions named by their file source. (both, confirmed from manifest) **Done.** KJV is the default, changeable in Settings.
-- [ ] P2. A short plain definition in a small popup at the tapped word, with "Study the Hebrew or Greek" as a second step; Webster's is now collapsed below Strong's cards whenever any match is found, and is itself 1828 English. (both, confirmed)
-- [ ] P2. Plain wording and a short help page: replace or explain "pane", "workspace", "layer", "Following the shared passage", "Strong's", "Lexicon", "interlinear" tools, and hide groups that are empty ("Commentary: Nothing here yet") or misnamed ("Original Manuscripts" holds only an edition-comparison tool). (both, confirmed) **Partly done:** help page and plainer labels; some screens still say "pane".
-- [ ] P2. "Make available offline" for a chosen version, with download progress, plus a web app manifest and icons so the site can be added to a phone home screen. (both, confirmed absent) **Partly done:** manifest and icons added; no per-version download.
-- [ ] P3. A phone layout for study tools as a bottom sheet with a "Back to reading" button, in place of panes stacked under the text. (both, inferred)
+- [x] P2. A short plain definition in a small popup at the tapped word, with "Study the Hebrew or Greek" as a second step. (both, confirmed) **Built** (`ui/wordpop.js`, pointer taps only). Needs a phone check.
+- [ ] P2. Plain wording and a short help page: replace or explain "pane", "workspace", "layer", "Following the shared passage", "Strong's", "Lexicon", "interlinear" tools, and hide groups that are empty. (both, confirmed) **Mostly built:** help page (now with "Study tools on a phone" and "Without internet") and plainer labels; some screens may still say "pane" (not re-checked).
+- [x] P2. "Make available offline" for a chosen version, with download progress, plus a web app manifest and icons. (both, confirmed absent) **Built** (`ui/offline.js`, Settings). Whether the service worker stores the files on a first visit is unverified; needs a phone check.
+- [x] P3. A phone layout for study tools as a bottom sheet with a "Back to reading" button, in place of panes stacked under the text. (both, inferred) **Built** (`ui/tools.js`). The phone's own Back button does not close the sheet. Needs a phone check.
 - [x] P3. A "Share this verse" button using the phone's share sheet; "Copy link" in the header is hidden on narrow screens and copies the whole workspace rather than a verse. (both, confirmed) **Done.**
 
 ## Pastor
@@ -89,8 +89,8 @@ All items are against the local source at 77c745f and its built data. The live s
 - [x] A sermon and handout builder: collect verses and ranges from any chapter and translation, reorder them, add headings and comments, then print or export to PDF, Word or plain text with attribution. Today only single verses or one whole chapter can be copied. (Local; read.) **Done.** The Word file is HTML saved as .doc.
 - [x] Full cross references: the set covers only 6 verses, yet every verse menu offers "Cross references"; the OpenBible.info import is already planned in docs/PLAN.md and should come early. (Local; confirmed.) **Done:** the OpenBible.info set is imported.
 - [x] A "My notes" list of every note and highlight, searchable, with a marker on verses that have notes. Now a note is found only by returning to its chapter. (Local; read.) **Done: "My notes" tab; verses with notes are marked.** Not yet tried in a real browser.
-- [ ] Privacy for counseling notes: optional passcode encryption, a private category excluded from export and copy, and a plain warning not to record names (localStorage is unencrypted and shared by every page on the 51qwerty.github.io origin). (Local; read.) **Partly done:** private notes and encrypted backups; notes in the browser are not encrypted.
-- [ ] Offline "download for visits" for chosen translations, with an installable app manifest; the service worker keeps only what has already been fetched through it. (Local; read.) **Partly done:** installable and offline; no per-version download.
+- [ ] Privacy for counseling notes: optional passcode encryption, a private category excluded from export and copy, and a plain warning not to record names. (Local; read.) **Partly done:** private notes (left out of copy and export), the warning, and passcode-encrypted backups, with a round-trip test (`scripts/tests/notes_roundtrip.mjs`). Notes in the browser stay unencrypted **by design**, so a forgotten passcode never loses notes; the owner should confirm that choice.
+- [x] Offline "download for visits" for chosen translations, with an installable app manifest. (Local; read.) **Built:** per-version download with progress; installable. Needs a phone check.
 - [x] Select a verse range and copy or share it (phone share sheet) with its reference and translation, and keep a Share button on phones, where "Copy link" is hidden. (Local; read.) **Done.**
 - [x] Automatic backup reminder or dated export files, since notes live in one browser only and some phone browsers clear site storage after long disuse. (Local; read.) **Done.**
 - [x] A history or Back control after following a search hit or cross reference; the app uses `history.replaceState`, so the phone's Back button leaves the site. (Local; read.) **Done.**
@@ -115,15 +115,15 @@ The live site and /staging/ could not be reached from the review machine (DNS fa
 
 ### Desired features
 
-- [ ] P1. A versification layer that aligns Hebrew, Greek, Latin and English verses and shows both numbers (e.g. Ps 51:3 [ET 51:1]), used by panes, search, concordance, cross references, notes and links. (local) **Partly done:** panes, search, copy and citations show both numbers; cross-reference lists, notes and links do not.
+- [ ] P1. A versification layer that aligns Hebrew, Greek, Latin and English verses and shows both numbers (e.g. Ps 51:3 [ET 51:1]), used by panes, search, concordance, cross references, notes and links. (local) **Partly done:** panes, search, copy and citations show both numbers; cross-reference lists, notes and links do not. Chapters still differing from the KJV after this round: Danish 7, Czech 6, Swedish 6, Hungarian 26 (`scripts/versify_check.py`); they need a per-text override table.
 - [x] P1. Parsing in readable words for every original token, with lemma, shown on click or tap rather than raw codes in a hover title (`viewers/bible.js` `.cell`); include Hebrew and Aramaic morphology and mark Aramaic passages. (local) **Done.**
-- [ ] P1. Search and concordance by lemma, inflected form and morphology, with proximity and boolean operators; e.g. all aorist passives of a verb in Paul. (local) **Partly done:** lemma, form and morphology search with a second-word condition; no OR or cross-verse search.
+- [ ] P1. Search and concordance by lemma, inflected form and morphology, with proximity and boolean operators. (local) **Mostly built:** lemma, form and morphology search, a second-word condition and proximity, and now `a | b` / `a OR b`. Not done: search across more than one text at once.
 - [x] P1. A concordance built for study: total occurrences as well as verses, counts by book and by English rendering, the matched word highlighted in Hebrew/Greek beside the translation, and export to CSV. (local) **Done.** English renderings are estimated.
 - [x] P1. Scholarly lexica beside Strong's: BDB, Abbott-Smith or Thayer, and LSJ. Strong's alone is thin and can mislead, e.g. G2316 θεός shows "Definition: figuratively, a magistrate" with "deity" only under "Origin". (local, confirmed) **Done.** BDB (unfinished digitisation), Abbott-Smith and Dodson. No Thayer or LSJ.
-- [ ] P1. Replace the six-verse cross-reference sample (`content/crossrefs/sample/xrefs.json`) with the full OpenBible set, which `convert.py` `openbible_to_xrefs` can already read, and show incoming links and OT quotations in the NT. (local, confirmed) **Partly done:** full set and incoming links; OT quotations are not marked.
-- [ ] P2. Variant information: the SBLGNT apparatus behind the ⸀ ⸂ signs, notes on major variants (Mark 16, John 7:53, John 5:4), and a word-level comparison of any two or more texts, including translations, over a range of verses. (local) **Partly done:** a legend for the signs; no apparatus data.
+- [x] P1. Replace the six-verse cross-reference sample with the full OpenBible set and show incoming links and OT quotations in the NT. (local, confirmed) **Built:** full set, "Cited by" from a per-book index, and probable OT quotations (174 NT verses, guessed from shared KJV wording; it misses some, such as Matt 1:23 and Rom 1:17, and includes a few false hits). The compressed index files are unverified in a browser.
+- [ ] P2. Variant information: the SBLGNT apparatus behind the ⸀ ⸂ signs, notes on major variants, and a word-level comparison of any two or more texts over a range of verses. (local) **Partly done:** the SBLGNT apparatus is built as a commentary item (6,934 notes, CC BY 4.0, per verse, not tied to each sign); notes on Mark 16:9-20, John 7:53-8:11, John 5:3b-4 and 1 John 5:7-8 are in the verse menu, in our own wording, **not yet checked by a second reader**. Not done: word-level comparison.
 - [x] P2. A citation tool: copy a passage or lexicon entry in SBL or Chicago style with edition, editor, year, license, data version and stable URL, for single verses or ranges, in any or all open texts. (local) **Done.** Not checked against the style manuals.
-- [ ] P2. A list of all notes and highlights with search and Markdown or Word export, plus notes on a verse range or single word and tags; today export is JSON for everything or Markdown for one chapter (`viewers/notes.js`). (local, confirmed by reading) **Partly done:** "My places" lists and searches everything; no notes on single words or tags.
+- [ ] P2. A list of all notes and highlights with search and Markdown or Word export, plus notes on a verse range or single word and tags. (local, confirmed by reading) **Mostly built:** "My places" lists and searches everything; #tags with a filter; "Export shown notes" as Markdown or Word-openable .doc, both leaving out private notes. Not done: notes stored against a verse range or a single word (needs a change to the note key in `store.js`).
 - [ ] P2. Keep what the converter drops and scholars need: translators' footnotes, KJV italics, psalm superscriptions (KJV Ps 3:1 has none), headings and paragraphing. (local, confirmed) **Partly done:** footnotes, headings, titles and italics for USFX and OSIS sources.
 - [x] P3. Copy or export the interlinear (original, transliteration, parsing, gloss) as a table for handouts and papers. (local) **Done.**
 

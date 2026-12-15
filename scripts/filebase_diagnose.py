@@ -17,6 +17,7 @@ import urllib.error
 import urllib.request
 
 ENDPOINTS = ["https://s3.filebase.com", "https://s3.filebase.io"]
+CIDS = []
 
 
 def say(ok, msg):
@@ -61,14 +62,24 @@ def authenticated(endpoint, bucket, prefix, key, secret):
         r = c.list_objects_v2(Bucket=bucket, Prefix=prefix, MaxKeys=5)
         keys = [o["Key"] for o in r.get("Contents", [])]
         say(True, f"bucket {bucket!r} is listable; first keys under {prefix!r}: {keys or 'none yet (nothing uploaded)'}")
+        if keys:
+            try:
+                h = c.head_object(Bucket=bucket, Key=keys[0])
+                meta = h.get("Metadata", {})
+                say(None, f"HEAD {keys[0]}: ContentType {h.get('ContentType')}, Metadata {meta} "
+                          f"({'it has a CID: the bucket is on the IPFS network, and a public gateway serves it by CID, not by path' if 'cid' in meta else 'no cid'})")
+                if "cid" in meta:
+                    CIDS.append(meta["cid"])
+            except Exception as e:  # noqa: BLE001
+                say(False, f"HEAD {keys[0]} failed: {code(e)}")
         return keys
     except Exception as e:  # noqa: BLE001
         say(False, f"list {bucket!r} failed: {code(e)}. NoSuchBucket = wrong name/endpoint/account for this key.")
         return None
 
 
-def public(url):
-    for u in (url, url + "index.html"):
+def public(url, only=False):
+    for u in ((url,) if only else (url, url + "index.html")):
         try:
             req = urllib.request.Request(u, headers={"User-Agent": "diagnose"})
             with urllib.request.urlopen(req, timeout=20) as r:
@@ -110,6 +121,8 @@ def main():
     print("\n3. Anonymous (public) reads")
     if pub:
         public(pub.rstrip("/") + "/" + prefix)
+        for cid in CIDS[:1]:
+            public(pub.rstrip("/") + "/ipfs/" + cid, only=True)
     else:
         say(None, "FILEBASE_PUBLIC_URL is not set; skipped. Take the address from the Filebase console, up to but not including the prefix.")
 

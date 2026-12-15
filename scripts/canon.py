@@ -17,7 +17,7 @@ APOCRYPHA = {
     "1Macc": "1 Maccabees", "2Macc": "2 Maccabees", "3Macc": "3 Maccabees", "4Macc": "4 Maccabees",
     "1Esd": "1 Esdras", "2Esd": "2 Esdras", "AddEsth": "Additions to Esther", "EpJer": "Letter of Jeremiah",
     "PrAzar": "Prayer of Azariah", "Sus": "Susanna", "Bel": "Bel and the Dragon", "PrMan": "Prayer of Manasseh",
-    "Ps151": "Psalm 151", "EsthGr": "Esther (Greek)", "DanGr": "Daniel (Greek additions)",
+    "Ps151": "Psalm 151", "EsthGr": "Esther (Greek)", "DanGr": "Daniel (Greek)",
 }
 ORDER = list(NAMES)
 OT = ORDER[:39]
@@ -59,6 +59,7 @@ USFM_TO_OSIS = {
     "TOB": "Tob", "JDT": "Jdt", "ESG": "AddEsth", "WIS": "Wis", "SIR": "Sir", "BAR": "Bar", "LJE": "EpJer", "S3Y": "PrAzar",
     "SUS": "Sus", "BEL": "Bel", "1MA": "1Macc", "2MA": "2Macc", "3MA": "3Macc", "4MA": "4Macc", "1ES": "1Esd", "2ES": "2Esd",
     "MAN": "PrMan", "PS2": "Ps151",
+    "DAG": "DanGr",  # Daniel as the Greek has it, with its additions
     # spellings used by some sources (e.g. the Hebrew Leningrad Codex file in open-bibles)
     "SOS": "Song", "SON": "Song", "JOE": "Joel", "EZE": "Ezek", "NAH": "Nah", "OBD": "Obad", "ZEP ": "Zeph", "PHI": "Phil",
     "JAM": "Jas", "JUDE": "Jude", "MAR": "Mark", "MAT": "Matt", "MRK": "Mark", "JOH": "John", "PSL": "Ps",

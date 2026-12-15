@@ -42,8 +42,10 @@ function render() {
     `The id in meta.json must match the folder name (${m.id || '<id>'}).`,
     'Commit. The site rebuilds in a minute or two, and the item appears in the Library.',
   ].map((t) => Object.assign(document.createElement('li'), { textContent: t })));
-  const flags = [`--id ${m.id || '<id>'}`, `--name "${m.name || '<name>'}"`, m.short && `--short "${m.short}"`, m.lang && `--lang ${m.lang}`,
-    m.license && `--license "${m.license}"`, `--file ${fileName || '<path-to-data-file>'}`].filter(Boolean).join(' ');
+  // Everything is single-quoted: a file name or field must never run as a command when the line is pasted.
+  const q = (s) => `'${String(s).replace(/[\x00-\x1f\x7f]/g, ' ').replace(/'/g, "'\\''")}'`;
+  const flags = [`--id ${q(m.id || '<id>')}`, `--name ${q(m.name || '<name>')}`, m.short && `--short ${q(m.short)}`, m.lang && `--lang ${q(m.lang)}`,
+    m.license && `--license ${q(m.license)}`, `--file ${q(fileName || '<path-to-data-file>')}`].filter(Boolean).join(' ');
   $('#cli').textContent = `python3 scripts/admin.py add ${type} ${flags}`;
 }
 

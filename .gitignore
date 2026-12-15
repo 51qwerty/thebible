@@ -11,3 +11,8 @@ site/data/
 .venv/
 venv/
 node_modules/
+
+.DS_Store
+
+# files handed in for checking; reviewed before anything is committed
+import/

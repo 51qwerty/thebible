@@ -1,0 +1,19 @@
+{
+  "lexica/BrownDriverBriggs.xml.gz": "2b52658a4323d91674cda4090ab8b3ebddfff640f4f18143c28300e80b2c38f8",
+  "lexica/LexicalIndex.xml.gz": "8f7a605c58899d2f44430149c143c00903976e1e91232476677972a69e5bc85f",
+  "lexica/HebrewLexicon-readme.md": "9a129c25674387c494571c3828aa3a8eb78459c165e275c313ae26994ce8ff22",
+  "lexica/abbott-smith.tei.xml.gz": "99821bee411626b4aa3e674040297b54b267eff86cb4f9b7ef69a8bdb18b6f90",
+  "lexica/Abbott-Smith-README.md": "8c67a8c904d8cbf2b66a9a6eaaed19cc5462b24edec3dc07ee689d30140f2c59",
+  "lexica/dodson.csv.gz": "46951bf82c40ed35caa8557db190a828b744e305e9619d9451ea5690a90d7101",
+  "lexica/Dodson-LICENSE": "5537d4d10b76b81b6e8dfd8b644480a4b1efa332fbb0cdb61126c5be781ef7b4",
+  "places/ancient.jsonl.gz": "b8187aa4737e8517ccc090f765d2be11da4c548cd2a59d3cdcb62e952cb8c0f2",
+  "places/license.txt": "f5b745ef98087f531e719ee8ca6a96809444573ecc7173c6fa68eaad39b3cc3f",
+  "topics/topic-scores.txt.gz": "bd71d6daa1bdebf236ae5b87ae500f59afa08bb49a0b0a5d3e3344ac40ba1327",
+  "creeds/README.md": "b7a91aff8736243dd65d601ecbf4b43fc16335bdcb3e43fb3d426f9f48c0f8f3",
+  "creeds/nicene_creed.json.gz": "6858d88423ab59127a27b450fc69a48afd786e464e387f1cb7ddea757cc759c7",
+  "creeds/athanasian_creed.json.gz": "ae555f807860f7793c575e4c04484d391dcf3a52477e9d6fc987779b60ce0502",
+  "creeds/westminster_confession_of_faith.json.gz": "90f793e3444f9a6a834c29fc7b6ba21250b33e92979525b5d5158bed16c24f06",
+  "creeds/westminster_shorter_catechism.json.gz": "c73c894d4896c63b44dedd4a91ebc7261682850b088ccf0d33f21d9073ce880c",
+  "creeds/london_baptist_1689.json.gz": "c0c499ff2b04e9bb34a9fd26127e79186ed87c24b941d9cc091a4ed7a3c5bf83",
+  "creeds/scottish-prayer-book-1912.txt.gz": "ca6752868c55970f0d38d3710030b70e170195e65d6a13ec6f097b2a71e63528"
+}

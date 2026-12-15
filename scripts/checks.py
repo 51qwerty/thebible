@@ -206,6 +206,63 @@ def _packed(folder):
     return out, keys
 
 
+def _gz(path):
+    return json.loads(gzip.decompress(path.read_bytes()))
+
+
+def _place(osis):
+    """"Rev.14.4" -> (14, 4, 14, 4); "Ps.23" -> (23, 0, 23, 0); "Isa.40-Isa.41" -> (40, 0, 41, 0): v and ve 0 are a whole chapter."""
+    a, _, z = osis.partition("-")
+    x = a.split(".")[1:]
+    c, v = int(x[0]), int(x[1]) if len(x) > 1 else 0
+    y = z.split(".")[1:] if z else None
+    return (c, v, int(y[0]), int(y[1]) if len(y) > 1 else 0) if y else (c, v, c, v)
+
+
+def sermons(folder, m, r, name):
+    """The packed sermon files, unpacked, must hold exactly what content/ holds: every sermon in the list, its text
+    unchanged, and one entry in the passage index for every passage that was read (and no other). One volume of
+    content/ and one text file are in memory at a time."""
+    errors, osis, places, order = [], {}, collections.Counter(), []
+    index = _gz(folder / "index.json.gz")
+    rows = {x[0]: x for x in index["list"]}
+    cached = (None, None)
+    for f in sorted(m["_dir"].glob("vol-*.json")):
+        for s in json.loads(f.read_text(encoding="utf-8"))["sermons"]:
+            order.append(s["id"])
+            osis[s["id"]] = s["osis"]
+            for ref in s["osis"]:
+                places[ref.split(".")[0]] += 1
+            x = rows.get(s["id"])
+            if not x or x[1] != s["title"] or x[2] != s["vol"]:
+                errors.append(f"{name}: sermon {s['id']} is missing from the list or its title or volume differs")
+                continue
+            if cached[0] != x[4]:
+                cached = (x[4], _gz(folder / "s" / f"{x[4]}.json.gz"))
+            if cached[1].get(s["id"]) != {"n": s["n"], "quote": s["quote"], "ref": s["ref"], "osis": s["osis"], "blocks": s["blocks"]}:
+                errors.append(f"{name}: sermon {s['id']} differs from content/ after packing")
+    if [x[0] for x in index["list"]] != order:
+        errors.append(f"{name}: the list is not the sermons of content/, in order ({len(rows)} against {len(order)})")
+    held = sum(len(_gz(p)) for p in (folder / "s").glob("*.json.gz"))
+    if held != len(order):
+        errors.append(f"{name}: text files hold {held} sermons, content/ {len(order)}")
+    found = collections.Counter()
+    for p in (folder / "by").glob("*.json.gz"):
+        book = p.name[: -len(".json.gz")]
+        entries = _gz(p)
+        found[book] = len(entries)
+        for i, c, v, ec, ve in entries:
+            if (c, v, ec, ve) not in {_place(o) for o in osis.get(i, []) if o.split(".")[0] == book}:
+                errors.append(f"{name}: {i} is listed under {book} at {c}:{v}, which its text does not name")
+                break
+    for b, n in places.items():
+        if not found[b] or found[b] > n:
+            errors.append(f"{name}: {b} has {found[b]} entries in the passage index, content/ names {n} passages")
+    if sorted(found) != r["features"]["by"]:
+        errors.append(f"{name}: the books in the passage index differ from the manifest")
+    return errors
+
+
 def shards(out, items):
     """Errors in the written files: each must be expected, and together they must hold what content/ holds.
     `items` is [(meta with _dir, manifest entry)]."""
@@ -237,6 +294,8 @@ def shards(out, items):
                 errors.append(f"{name}: chapter files differ from content/: {sorted(have ^ set(want))[:5]}")
             elif any(read_json(folder / f.removesuffix(".gz")) != e for f, e in want.items()):
                 errors.append(f"{name}: a chapter file differs from content/")
+        elif m["type"] == "sermon":
+            errors += sermons(out / "sermon" / i, m, r, name)
         elif m["type"] == "crossrefs":
             data = json.loads((m["_dir"] / m.get("file", "xrefs.json")).read_text(encoding="utf-8"))
             got = {}

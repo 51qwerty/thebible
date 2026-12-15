@@ -19,6 +19,7 @@ const GROUPS = [
   ['ms', 'Manuscripts', ofType('manuscript')],
   ['xref', 'Cross References', ofType('crossrefs')],
   ['comm', 'Commentary', ofType('commentary')],
+  ['serm', 'Sermons', ofType('sermon')],
   ['mine', 'My Study', ofType('builtin')],
   ['about', 'Sources and Licenses', ofType('about')],
 ];

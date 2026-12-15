@@ -1,0 +1,17 @@
+{
+  "id": "spurgeon",
+  "type": "sermon",
+  "name": "C. H. Spurgeon: Sermons",
+  "short": "Spurgeon",
+  "lang": "en",
+  "license": "Public domain",
+  "order": 1,
+  "description": "The New Park Street Pulpit (volumes 1 to 6) and the Metropolitan Tabernacle Pulpit (volumes 7 to 63): Spurgeon's weekly sermons, 1855 onward, found by Bible passage.",
+  "attribution": "Charles Haddon Spurgeon (1834-1892). Digital text: the markdown edition by lyteword, released under CC0 1.0.",
+  "source": "lyteword/chspurgeon-sermons (GitHub), CC0 1.0",
+  "source_url": "https://github.com/lyteword/chspurgeon-sermons",
+  "repo_url": "https://github.com/lyteword/chspurgeon-sermons",
+  "commit": "e119f87bf728b36b04aa738cd723c004ccce25da",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "caveat": "This digital edition prints Spurgeon in lightly modernised English (for example \"you\" for \"thou\" in some of his quotations of Scripture) and the text of each sermon's Scripture reading is the edition's own wording, not necessarily the King James Version he preached from. The wording is shown exactly as the edition has it. Dates and places of preaching are not in this edition."
+}

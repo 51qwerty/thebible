@@ -98,7 +98,7 @@ class Module:
             key, _, body = data[offset:offset + size].partition(b"\r\n")
             yield decode(key), decode(body)
 
-    def verses(self):
+    def verses(self, spans=False):
         """A zCom or zCom4 module compressed by book, KJV numbering: ((book, chapter, verse), markup). Chapter 0 and verse 0
         are introductions."""
         counts = kjv_counts()
@@ -114,13 +114,15 @@ class Module:
             if len(index) != len(slots):
                 sys.exit(f"sword: {testament} has {len(index)} entries where KJV numbering needs {len(slots)}")
             blocks = [limits.inflate(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
-            sizes = whole_sizes(testament, blocks, index, 16 if record.endswith("H") else 32)
+            # spans: KD records the length of only the first piece of each slot, with the next comments, unindexed,
+            # following it in the block. An entry then runs to the next one, so that nothing is lost.
+            sizes = whole_sizes(testament, blocks, index, 16 if record.endswith("H") else 32, spans)
             for ref, (block, start, size) in zip(slots, index):
                 if ref and size:
                     yield ref, decode(blocks[block][start:start + sizes[(block, start)]])
 
 
-def whole_sizes(testament, blocks, index, bits):
+def whole_sizes(testament, blocks, index, bits, spans=False):
     """{(block, start): length} of every entry. zCom stores a length in 16 bits, so a longer entry is recorded with what
     is left over; the rest of it lies before the next entry. Every byte of every block must belong to one entry."""
     entries = {}
@@ -136,6 +138,9 @@ def whole_sizes(testament, blocks, index, bits):
             continue
         for start, end in zip(starts, starts[1:] + [len(data)]):
             size = entries[block][start]
+            if spans and end - start >= size:
+                out[(block, start)] = end - start
+                continue
             if end - start < size or (end - start - size) % (1 << bits):
                 sys.exit(f"sword: {testament} block {block} at {start}: {size} bytes recorded, {end - start} before the next entry")
             out[(block, start)] = end - start
@@ -319,7 +324,7 @@ def commentary(module):
     out = {}
     with_notes = module == "KD"  # Keil and Delitzsch: 8,000 footnotes of Hebrew and Greek detail
     marker = re.compile(r"<hi type=\"bold\">\s*Verses? [\d\s,\-]+</hi>")
-    for (b, c, v), markup in Module(module).verses():
+    for (b, c, v), markup in Module(module).verses(spans=with_notes):
         chapter = out.setdefault(b, {}).setdefault(str(max(c, 1)), [])
         if not c or not v:
             text = plain(markup)

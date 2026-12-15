@@ -94,6 +94,7 @@ Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is
 
 - **Adam Clarke: Commentary and Critical Notes.** Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module.
 - **Spurgeon: The Treasury of David (Psalms).** Charles H. Spurgeon. Digital text: archive.spurgeon.org (The Spurgeon Center), by way of CrossWire's TDavid module.
+- **Keil and Delitzsch: Commentary on the Old Testament.** C. F. Keil and F. Delitzsch. Digital text: Wikisource (public domain), by way of CrossWire's KD module.
 - **Daily Light on the Daily Path.** Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module.
 - **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
 - **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.

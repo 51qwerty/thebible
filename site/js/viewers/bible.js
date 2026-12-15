@@ -3,6 +3,7 @@ import * as bus from '../core/bus.js';
 import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
+import * as variants from '../core/variants.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
@@ -334,6 +335,7 @@ export default {
       if (inCh.length) add(`Places in this chapter (${inCh.length})`, () => showOnMap(ctx.open, inCh.map((x) => x.id), { b: p.b, c: p.c }));
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
+      for (const x of variants.at(p.b, p.c, n)) add(`Textual note: ${x.title}`, () => variants.show(x));
       add('Add a note', () => { ctx.open('notes'); bus.emit('noteAt', { b: p.b, c: p.c, v: n, layer: first?.id }); });
       // A range chosen in the reference box or a link ("John 3:16-18") can be copied whole from any of its verses.
       const cur = ctx.passage();

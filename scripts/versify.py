@@ -55,6 +55,10 @@ EDITION_CHAPTERS = {
 DANIEL_3_WITH_ADDITIONS = 100
 
 
+# In "org+vul" texts these books use the first scheme only: Job 38-41 reads out of order under the Vulgate table.
+FIRST_ONLY = {"Job"}
+
+
 @lru_cache(maxsize=None)
 def kjv_counts():
     """{(book, chapter): number of verses} in English numbering."""
@@ -246,8 +250,9 @@ def to_english(books, scheme):
     Returns (books, labels, places): labels maps "Ps.51.1" to the text's own number ("51:1-3") where it differs;
     places maps an own ref "Ps.51.3" to (English ref, word offset inside it), for per-verse data such as red letters.
     """
-    if scheme not in SCHEMES:
-        raise ValueError(f"unknown versification {scheme!r}: use one of {', '.join(SCHEMES)}")
+    schemes = scheme.split("+")  # "org+vul": a text that follows one table in some books and the other elsewhere
+    if any(s not in SCHEMES for s in schemes) or ("wlc" in schemes and len(schemes) > 1):
+        raise ValueError(f"unknown versification {scheme!r}: use one of {', '.join(SCHEMES)}, or org+vul")
     counts = kjv_counts()
     books, moved_labels = _second_corinthians(books)
     pieces = []
@@ -257,7 +262,7 @@ def to_english(books, scheme):
         elif scheme == "wlc":
             candidates = [list(_pieces("wlc", book, chapters))]
         else:
-            candidates = [list(_pieces(None, book, chapters)), list(_pieces(scheme, book, chapters))]
+            candidates = [list(_pieces(None, book, chapters))] + [list(_pieces(s, book, chapters)) for s in schemes[:1 if book in FIRST_ONLY else None]]
             if book == "Ps":
                 candidates.append(list(_titles(book, chapters)))
         pieces += _choose(book, candidates) if len(candidates) > 1 else candidates[0]

@@ -244,15 +244,29 @@ export default {
         }
         return row;
       });
+      // Tags are #words typed in a note; private notes contribute none.
+      const tagsOf = (s) => [...new Set((s.match(/(?:^|\s)#([\p{L}\p{N}_-]+)/gu) || []).map((x) => x.trim().slice(1).toLowerCase()))];
+      const tagList = [...new Set(keys.filter((k) => typeof notes[k] === 'string' && !store.isPrivate(k)).flatMap((k) => tagsOf(notes[k])))].sort();
+      let tagShown = '';
+      rows.forEach((row, i) => { row.tags = store.isPrivate(keys[i]) ? [] : tagsOf(notes[keys[i]] || ''); });
+      // The notes as they may leave this browser: private ones are never included. Word opens the HTML as a .doc.
+      const shareable = () => keys.filter((k, i) => typeof notes[k] === 'string' && notes[k] && !store.isPrivate(k) && !rows[i].li.hidden);
+      const exportList = (kind) => {
+        const ks = shareable();
+        const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        if (kind === 'md') download(`thebible-notes-list-${today()}.md`, `# Notes\n\n${ks.map((k) => `## ${label(k)}\n\n${notes[k]}\n`).join('\n')}`, 'text/markdown');
+        else download(`thebible-notes-list-${today()}.doc`, `<html><head><meta charset="utf-8"><title>Notes</title></head><body><h1>Notes</h1>${ks.map((k) => `<h2>${esc(label(k))}</h2>${notes[k].split(/\n{2,}/).map((x) => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('')}`).join('')}</body></html>`, 'application/msword');
+        toast(`${ks.length} note${ks.length === 1 ? '' : 's'} exported, private notes left out`);
+      };
       function sift() {
         const terms = norm(query).split(/\s+/).filter(Boolean);
         let n = 0;
         for (const row of rows) {
-          row.li.hidden = !(kindShown === 'any' || row.kinds.includes(kindShown)) || !terms.every((t) => row.hay.includes(t));
+          row.li.hidden = !(kindShown === 'any' || row.kinds.includes(kindShown)) || (tagShown && !row.tags.includes(tagShown)) || !terms.every((t) => row.hay.includes(t));
           if (!row.li.hidden) n++;
         }
         status.textContent = !rows.length ? 'You have no bookmarks, notes or highlights yet. Tap a verse number to add one.'
-          : terms.length || kindShown !== 'any' ? `${n} of ${rows.length} shown` : `${rows.length} ${rows.length > 1 ? 'places' : 'place'}`;
+          : terms.length || kindShown !== 'any' || tagShown ? `${n} of ${rows.length} shown` : `${rows.length} ${rows.length > 1 ? 'places' : 'place'}`;
       }
       sift();
       return [
@@ -261,6 +275,11 @@ export default {
           oninput: (e) => { query = e.target.value; sift(); } }),
         el('select', { 'aria-label': 'Which places to show', onchange: (e) => { kindShown = e.target.value; sift(); } },
           ...[['any', 'Everything'], ['bookmark', 'Bookmarks'], ['note', 'Notes'], ['highlight', 'Highlights']].map(([v, l]) => el('option', { value: v, selected: kindShown === v }, l))),
+        tagList.length ? el('select', { 'aria-label': 'Show notes with a tag', onchange: (e) => { tagShown = e.target.value; sift(); } },
+          el('option', { value: '' }, 'All tags'), ...tagList.map((x) => el('option', { value: x }, `#${x}`))) : null,
+        el('div', { class: 'row' },
+          el('button', { class: 'btn', type: 'button', onclick: () => exportList('md') }, 'Export shown notes (Markdown)'),
+          el('button', { class: 'btn', type: 'button', onclick: () => exportList('doc') }, 'Export shown notes (Word)')),
         status,
         el('ul', { class: 'mynotes' }, ...rows.map((row) => row.li)),
       ];

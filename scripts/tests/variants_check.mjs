@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const j = JSON.parse(readFileSync(new URL('../../site/variants/variants.json', import.meta.url)));
+globalThis.fetch = async () => ({ ok: true, json: async () => j });
+const v = await import('../../site/js/core/variants.js');
+await v.loaded();
+assert.equal(v.at('Mark', 16, 12).length, 1); assert.equal(v.at('Mark', 16, 8).length, 0);
+assert.equal(v.at('John', 8, 5).length, 1); assert.equal(v.at('John', 7, 53).length, 1); assert.equal(v.at('John', 8, 12).length, 0);
+assert.equal(v.at('John', 5, 4).length, 1);
+console.log('variants OK');

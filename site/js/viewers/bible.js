@@ -191,7 +191,7 @@ export default {
       for (let n = 1; n <= count; n++) {
         if (live.every((r) => r.v[n - 1] == null)) continue; // verse absent from every selected text
         const ref = `${p.b}.${p.c}.${n}`;
-        const focus = focused.v && n >= focused.v && n <= (focused.ve || focused.v);
+        const focus = focused.v && n >= focused.v && n <= (focused.ec ? Infinity : focused.ve || focused.v);
         const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}`, dataset: { ref } });
         row.append(el('button', { class: 'num', type: 'button', 'aria-label': `Verse ${n}, options`, 'aria-pressed': !!hl[ref], dataset: { n } }, n));
         if (xr[ref]?.length) row.append(el('button', { class: 'xr', type: 'button', title: `${xr[ref].length} cross references`, 'aria-label': `Cross references for verse ${n}`, dataset: { n } }, '↗'));

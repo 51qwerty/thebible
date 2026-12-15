@@ -24,7 +24,7 @@ function persist() {
 
 // ---- passage -----------------------------------------------------------------------------------------------
 function setPassage(r, from) {
-  const next = { b: r.b, c: r.c, v: r.v ?? null, ve: r.ve };
+  const next = { b: r.b, c: r.c, v: r.v ?? null, ve: r.ve, ec: r.ec };
   if (from && !from.linked) {
     from.local = next;
     live.get(from.uid)?.inst.refresh?.();

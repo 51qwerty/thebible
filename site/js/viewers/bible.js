@@ -1,13 +1,14 @@
 import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
-import { books, bookOf, fmtRef, step } from '../core/refs.js';
+import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
+import * as study from './bible-study.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 // Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
@@ -65,6 +66,7 @@ export default {
     cfg.mode ??= isOrig(ctx.item) ? 'inter' : 'stack';
     cfg.red ??= true;
     cfg.xref ??= false;
+    cfg.heads ??= true; // the source's own headings, psalm titles and footnotes
     cfg.scroll ??= true; // continuous reading across chapters and books
     let searchSeq = 0;
     const views = new WeakMap(); // chapter section -> { p, rows }, for the verse menu and cross-reference buttons
@@ -103,10 +105,12 @@ export default {
       );
       const anyTokens = ids.some((id) => isOrig(item(id))) || itemsOf('original').length > 0;
       const anyRed = ids.some((id) => item(id).features?.red);
+      const anyExtra = ids.some((id) => item(id).features?.extra);
       opts.replaceChildren(
         el('select', { 'aria-label': 'Layout', onchange: (e) => { cfg.mode = e.target.value; changed(false); } },
           ...MODES.map(([v, l]) => el('option', { value: v, selected: cfg.mode === v, disabled: v === 'inter' && !anyTokens }, l))),
         anyRed ? toggle('Red letters', 'red') : null,
+        anyExtra ? toggle('Headings and footnotes', 'heads') : null,
         itemsOf('crossrefs').length ? toggle('Cross references', 'xref') : null,
         toggle('Continuous scrolling', 'scroll'),
         el('button', { class: 'btn', type: 'button', onclick: () => { searchBar.hidden = !searchBar.hidden; if (!searchBar.hidden) searchBar.querySelector('input').focus(); } }, 'Search'),
@@ -168,12 +172,12 @@ export default {
     // Plain words are worth clicking only where a dictionary can answer.
     const clickable = (it) => baseLang(it.lang) === 'en' || wordDicts(it.lang).length > 0;
 
-    function words(v, r, red) {
+    function words(v, r, red, supplied) {
       const f = document.createDocumentFragment();
       const isRed = (k) => red === 1 || (Array.isArray(red) && red.some(([a, z]) => k >= a && k < z));
-      const mk = (t, k, s = '') => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}`, dataset: { l: r.id, s } }, t);
+      const mk = (t, k, s = '', extra = {}) => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}${supplied?.some(([a, z]) => k >= a && k < z) ? ' supplied' : ''}`, dataset: { l: r.id, s, ...extra } }, t);
       if (isTokens(v)) {
-        v.forEach((t, k) => f.append(mk(t[0], k, t[2] || ''), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
+        v.forEach((t, k) => f.append(mk(t[0], k, t[2] || '', isOrig(r.it) ? study.wordData(t) : {}), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
       } else if (!clickable(r.it) && !(red === 1 || Array.isArray(red))) {
         f.append(v); // no word data for this language: plain text, not thousands of clickable spans
       } else {
@@ -190,6 +194,7 @@ export default {
         i.license_url ? el('a', { href: i.license_url, target: '_blank', rel: 'noopener noreferrer' }, i.license || 'license') : (i.license || 'license not recorded'),
         i.source_url ? [' · ', el('a', { href: i.source_url, target: '_blank', rel: 'noopener noreferrer' }, 'source')] : null,
         i.machine_translation ? ' · machine translation' : null,
+        i.extra_source ? ` · italics and psalm titles from ${i.extra_source}` : null,
         i.attribution ? el('span', { class: 'attr' }, ` ${i.attribution}`) : null));
       return el('details', { class: 'credits' },
         el('summary', {}, `Sources and licenses${its.length > 1 ? ` (${its.length})` : ''}`),
@@ -221,6 +226,7 @@ export default {
       const nat = Object.fromEntries(await Promise.all(rows.map(async (r) => [r.id, await getNative(r.id)])));
       const xr = cfg.xref && xrefSet() ? await getXrefs(xrefSet(), p.b) : {};
       const gl = tokenRow ? await getGlosses(tokenRow.it.lang === 'he' ? 'H' : 'G') : {};
+      const extras = await study.loadExtras(rows, p.b);
 
       const hl = store.highlights();
       const notes = store.notes();
@@ -243,8 +249,9 @@ export default {
         if (live.every((r) => r.v[n - 1] == null)) continue; // verse absent from every selected text
         const ref = `${p.b}.${p.c}.${n}`;
         const focus = focused.v && n >= focused.v && n <= (focused.ve || focused.v);
+        out.push(...[study.endingHeading(p.b, p.c, n), ...(cfg.heads ? study.headingsFor(extras, live, p.c, n) : [])].filter(Boolean));
         const row = el('div', { class: `verse${hl[ref] ? ' hl' : ''}${focus ? ' focus' : ''}${notes[ref] ? ' noted' : ''}${marks[ref] ? ' marked' : ''}`, dataset: { ref } });
-        row.append(el('button', { class: 'num', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': false, 'aria-label': `Verse ${n}${notes[ref] ? ', has a note' : ''}, options`, 'aria-pressed': !!hl[ref], title: notes[ref] ? 'Has a note' : null, dataset: { n } }, n));
+        row.append(el('button', { class: 'num', type: 'button', 'aria-haspopup': 'menu', 'aria-expanded': false, 'aria-label': `${study.numberName(p.b, p.c, n)}${notes[ref] ? ', has a note' : ''}, options`, 'aria-pressed': !!hl[ref], title: notes[ref] ? 'Has a note' : null, dataset: { n } }, study.numberLabel(p.b, p.c, n)));
         if (xr[ref]?.length) row.append(el('button', { class: 'xr', type: 'button', title: `${xr[ref].length} cross references`, 'aria-label': `Cross references for verse ${n}`, dataset: { n } }, '↗'));
         const lines = el('div', { class: `lines mode-${cfg.mode}`, style: `--cols:${live.length}` });
         for (const r of live) {
@@ -256,7 +263,8 @@ export default {
             const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
             lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
               ownTag,
-              ...v.map((t, i) => el('button', { class: 'cell', type: 'button', title: [t[4], t[3]].filter(Boolean).join('  '), dataset: { l: r.id, s: t[2] || '', t: t[0] } },
+              study.aramaicTag(v, r.it.lang),
+              ...v.map((t, i) => el('button', { class: `cell${study.aramaicClass(t, r.it.lang)}`, type: 'button', title: study.cellTitle(t, r.it.lang), dataset: { l: r.id, s: t[2] || '', t: t[0], ...study.wordData(t) } },
                 el('span', { class: 'orig' }, t[0]),
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
@@ -264,17 +272,20 @@ export default {
             const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (ownTag) line.append(ownTag);
+            const arc = isOrig(r.it) && study.aramaicTag(v, r.it.lang);
+            if (arc) line.append(arc);
             if (v == null) line.append(el('span', { class: 'muted' }, '—'));
-            else line.append(words(v, r, reds[r.id][ref]));
+            else line.append(words(v, r, reds[r.id][ref], study.suppliedWords(extras, r.id, p.c, n)));
+            if (cfg.heads) line.append(...study.footnotes(extras, r.id, p.c, n));
             lines.append(line);
           }
         }
         row.append(lines);
         out.push(row);
       }
-      if (live.length) out.push(credits(live.map((r) => r.it)));
+      if (live.length) out.push(...[study.signsLegend(live), credits(live.map((r) => r.it))].filter(Boolean));
       const section = el('section', { class: 'chapter', 'aria-label': `${bookOf(p.b)?.name || p.b} ${p.c}` }, ...out);
-      views.set(section, { p, rows: live });
+      views.set(section, { p, rows: live, natives: nat });
       selection.paint(section);
       section.querySelectorAll('.cell').forEach((c) => setStop(c, false));
       const stop = ((focused.v && section.querySelector(`[data-ref="${p.b}.${p.c}.${focused.v}"]`)) || section).querySelector(WORDS);
@@ -302,7 +313,7 @@ export default {
     const selection = createSelection({ host, ctx, layers: () => cfg.layers, viewOf });
     function verseMenu(btn) {
       closeMenu();
-      const { p, rows } = viewOf(btn);
+      const { p, rows, natives } = viewOf(btn);
       const n = +btn.dataset.n;
       const ref = `${p.b}.${p.c}.${n}`;
       bus.emit('focusVerse', { b: p.b, c: p.c, v: n });
@@ -324,7 +335,7 @@ export default {
       const texts = cfg.layers.map((id) => rows.find((r) => r.id === id)).filter(Boolean);
       const quoted = (list, from, to) => list.map((r) => {
         const q = quote(r.v, from, to);
-        return q && `“${q.text}” — ${fmtRef({ b: p.b, c: p.c, v: q.from, ve: q.to > q.from ? q.to : undefined })} (${r.it.short})`;
+        return q && `“${q.text}” — ${study.quoteRef(natives[r.id], p, q.from, q.to)} (${r.it.short})`;
       }).filter(Boolean).join('\n\n');
       const copies = (what, from, to) => {
         if (!first) return;
@@ -334,6 +345,15 @@ export default {
       };
       copies('verse', n, n);
       if (range) copies(`verses ${range[0]}–${range[1]}`, ...range);
+      // further choices replace the menu's entries
+      const more = (label, entries) => m.append(el('button', { type: 'button', role: 'menuitem', 'aria-haspopup': 'menu', onclick: (e) => { e.stopPropagation(); submenu(m, btn, label, entries()); } }, `${label}…`));
+      if (first) {
+        const cited = [first, ...texts.filter((r) => r !== first)];
+        for (const [from, to] of [[n, n], range].filter(Boolean)) {
+          more(from === to ? 'Cite verse' : `Cite verses ${from}–${to}`, () => study.citeEntries({ p, from, to, texts: cited, natives, link: (r) => ctx.link(r) }));
+        }
+      }
+      if (study.interlinearEntries({ p, verse: n, range, rows })) more('Interlinear', () => study.interlinearEntries({ p, verse: n, range, rows }));
       add('Copy link', () => copy(ctx.link({ ...p, v: n, ve: undefined })));
       if (range) add(`Copy link to verses ${range[0]}–${range[1]}`, () => copy(ctx.link({ ...p, v: range[0], ve: range[1] })));
       selection.menu(add, { p, rows, n, btn });
@@ -354,6 +374,12 @@ export default {
       const r = btn.getBoundingClientRect();
       m.style.top = `${r.bottom + window.scrollY + 4}px`;
       m.style.left = `${Math.max(8, Math.min(r.left + window.scrollX, window.innerWidth - m.offsetWidth - 8))}px`;
+    }
+    function submenu(m, btn, label, entries) {
+      m.setAttribute('aria-label', label);
+      m.replaceChildren(...entries.map(([text, fn]) => el('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(true); fn(); } }, text)));
+      placeMenu(m, btn);
+      m.querySelector('button')?.focus();
     }
     function listWords(m, line, btn) {
       m.classList.add('words');
@@ -376,6 +402,7 @@ export default {
         text: w.dataset.t || w.textContent, ref: w.closest('.verse').dataset.ref, layer: lid,
         lang: item(lid)?.lang, strongs: w.dataset.s ? w.dataset.s.split(' ') : null,
         gloss: w.querySelector('.gl:not(.lex)')?.textContent || null, // the meaning shown for this verse
+        ...study.wordDetail(w, item(lid)?.lang),
         keys, from,
       });
     }
@@ -501,9 +528,12 @@ export default {
         out.append(s.slice(end));
         return out;
       }
+      const natives = Object.fromEntries(await Promise.all(searched.map(async (i) => [i.id, await getNative(i.id)])));
+      if (my !== searchSeq) return;
+      const both = (f, r) => [study.hitNumber(natives, f.it.id, r), snippet(f)].filter(Boolean);
       const line = ({ r, found }) => el('li', {},
-        el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ ...r }) }, fmtRef(r)), ' ',
-        ...found.map((f) => (searched.length > 1 ? el('span', { class: 'hit' }, el('span', { class: 'tag' }, f.it.short), snippet(f)) : snippet(f))));
+        el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ ...r }) }, study.hitLabel(r)), ' ',
+        ...found.flatMap((f) => (searched.length > 1 ? [el('span', { class: 'hit' }, el('span', { class: 'tag' }, f.it.short), ...both(f, r))] : both(f, r))));
       function page(n) {
         const all = chosen();
         const added = all.slice(shown, shown + n).map(line);

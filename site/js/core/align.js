@@ -3,7 +3,28 @@
 // appears among a lexicon entry's renderings, the dictionary meaning is returned and flagged as such.
 import { stem } from './data.js';
 
-const wordsOf = (text) => (String(text).match(/[A-Za-z][A-Za-z’'-]*/g) || []).map((raw) => ({ raw: raw.toLowerCase(), stem: stem(raw) }));
+export const ENGLISH_WORD = /[A-Za-z][A-Za-z’'-]*/g;
+const wordsOf = (text) => (String(text).match(ENGLISH_WORD) || []).map((raw) => ({ raw: raw.toLowerCase(), stem: stem(raw) }));
+
+// English words that only help another word along; in a usage list such as "be justified" they are not the rendering.
+const HELPERS = new Set('a an the and or of to in on at by for from with be is am are was were been being have has had do does did shall will should would may might can could not no that this it as up out self one'.split(' '));
+
+// [primary words, words given in parentheses] of a whole KJV usage list, for counting renderings. Idioms (marked ×)
+// and words joined with others (+) are left out. With `content`, so are helper words, unless nothing else is left.
+export function usageHeads(use, content) {
+  const primary = [];
+  const weak = [];
+  const list = String(use || '').toLowerCase().replace(/\(([^()]*)\)/g, (m, inner) => {
+    if (!inner.startsWith('-') && !inner.endsWith('-')) weak.push(...(inner.match(/[a-z]{2,}/g) || []));
+    return '';
+  });
+  for (const part of list.split(/[,.]/)) if (!/[×+]/.test(part)) primary.push(...(part.match(/[a-z]{2,}/g) || []));
+  primary.push(...joinedForms(use));
+  const keep = (words) => { const rest = words.filter((w) => !HELPERS.has(w)); return content && rest.length ? rest : words; };
+  // "justify" is also written "justified", which the stemmer alone would not pair with it
+  const past = (words) => words.flatMap((w) => (/[^aeiou]y$/.test(w) ? [w, `${w.slice(0, -1)}ied`] : [w]));
+  return [past(keep(primary)), past(keep(weak))];
+}
 
 // tokens: [[text, post, strongs, ...]], glosses: { H430: [gloss, xlit, primaryHeads, weakHeads] }
 export function contextGlosses(tokens, glosses, englishText) {
@@ -17,7 +38,7 @@ export function contextGlosses(tokens, glosses, englishText) {
           const heads = new Set(((glosses[id] || [])[pick] || []).map(stem));
           if (!heads.size) continue;
           const i = words.findIndex((w, k) => heads.has(w.stem) && (reuse || !used.has(k)));
-          if (i >= 0) { used.add(i); return { g: words[i].raw, ctx: true }; }
+          if (i >= 0) { used.add(i); return { g: words[i].raw, ctx: true, at: i }; }
         }
       }
     }

@@ -20,6 +20,7 @@ from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import cleanup
+import textnotes
 import tags
 from convert import LIMIT
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
@@ -65,7 +66,8 @@ def loose_json(path):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent", "help", "daily")
+            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
+            "help", "daily", "extra_source")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -193,6 +195,50 @@ def check_source_tags(m, books):
                    "remove them from the text")
 
 
+def surface(word):
+    """A Greek word as spelled, accents included, for finding the same word in another edition."""
+    w = unicodedata.normalize("NFD", word).replace("\u0300", "\u0301")  # grave and acute are the same accent
+    return unicodedata.normalize("NFC", "".join(c for c in w if c.isalpha() or unicodedata.combining(c))).lower()
+
+
+def link_strongs(m, books):
+    """An edition whose numbers were linked by dictionary form (SBLGNT) has none where the two editions spell the form
+    differently (tis, houtos(s), idou). Such a word takes a number only from the same spelled word in the same verse of
+    Nestle 1904, and only when that gives exactly one; a verse without the word takes the number every other verse gave."""
+    source = CONTENT / "original" / "nestle1904" / "text.json"
+    if not source.exists():
+        return
+    other = read_text(source)
+    by_lemma, left, missing = collections.defaultdict(set), [], 0
+    for b, chapters in books.items():
+        for c, chapter in enumerate(chapters):
+            for v, verse in enumerate(chapter):
+                if not isinstance(verse, list):
+                    continue
+                try:
+                    same = other[b][c][v] or []
+                except (KeyError, IndexError):
+                    same = []
+                for t in verse:
+                    if len(t) < 5 or t[2]:
+                        continue
+                    missing += 1
+                    ids = {x[2] for x in same if len(x) > 2 and x[2] and surface(x[0]) == surface(t[0])}
+                    if len(ids) == 1:
+                        t[2] = ids.pop()
+                        by_lemma[t[4]].add(t[2])
+                    elif not ids:
+                        left.append(t)
+    for t in left:
+        if len(by_lemma.get(t[4], ())) == 1:
+            t[2] = next(iter(by_lemma[t[4]]))
+    linked = missing - sum(1 for chapters in books.values() for ch in chapters for v in ch if isinstance(v, list)
+                           for t in v if len(t) > 4 and not t[2])
+    print(f"  {m['id']}: linked {linked:,} of {missing:,} words that had no Strong's number")
+    m["note"] = (f"{m.get('note', '')} A further {linked:,} words take their number from the same spelled word in the same verse of "
+                 "Nestle 1904 (or, where that verse lacks it, from the number all its other verses give the form).").strip()
+
+
 def build_text(m, conc):
     f = m["_dir"] / m.get("file", "text.json")
     if not f.exists():
@@ -204,6 +250,8 @@ def build_text(m, conc):
         cleanup.psalm_titles(books)
         fix_quotes(books)
         if m["type"] == "original":
+            if m.get("tagging") == "bridge":
+                link_strongs(m, books)
             add_ids(NATIVE_IDS, books)
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
@@ -259,6 +307,17 @@ def build_text(m, conc):
             feats["red"] = True
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: redletter.json invalid ({e})")
+    try:
+        extra = textnotes.collect(m["id"], books, places) if m.get("managed") == "sources" or m["id"] in textnotes.DONORS else None
+    except Exception as e:  # noqa: BLE001
+        ERR.append(f"{m['type']}/{m['id']}: cannot read headings and footnotes from its source: {e}")
+        extra = None
+    if extra:
+        for b, d in extra[0].items():
+            dump(OUT / "text" / m["id"] / f"{b}.extra.json", d, h)
+        feats["extra"] = [b for b in order if b in extra[0]]
+        if extra[1]:
+            m["extra_source"] = extra[1]
     if labels:
         dump(OUT / "text" / m["id"] / "native.json", labels, h)
         feats["native"] = True
@@ -420,6 +479,7 @@ def greek_gloss(e, primary, weak, seen):
 def build_strongs(m):
     files = {"H": m.get("files", {}).get("hebrew", "hebrew.json"), "G": m.get("files", {}).get("greek", "greek.js")}
     entries, gloss, rev, top = {}, {"H": {}, "G": {}}, {}, {"H": 0, "G": 0}
+    lemmas = {"H": {}, "G": {}}
     h = hashlib.sha1()
     usage = english_usage()
 
@@ -434,6 +494,8 @@ def build_strongs(m):
         if sid == "H853":
             g = "(object marker)"
         entries.setdefault((L, (n - 1) // SHARD), {})[sid] = {k: v for k, v in e.items() if v}
+        if e.get("lemma"):
+            lemmas[L][sid] = e["lemma"]
         gloss[L][sid] = [g, e.get("xlit", ""), primary[:10], weak[:4]]
         top[L] = max(top[L], n)
         for w in dict.fromkeys(primary + re.findall(r"[a-z]{2,}", g.lower())):
@@ -468,6 +530,8 @@ def build_strongs(m):
     for L in "HG":
         if gloss[L]:
             dump(OUT / "lex" / m["id"] / f"gloss-{L}.json", gloss[L], h)
+        if lemmas[L]:
+            dump(OUT / "lex" / m["id"] / f"lemma-{L}.json", lemmas[L], h)
     for k, d in rev.items():
         dump(OUT / "lex" / m["id"] / "rev" / f"{k}.json", d, h)
     print(f"  strongs {m['id']}: H{top['H']} G{top['G']}")

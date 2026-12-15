@@ -1,6 +1,6 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getXrefs } from '../core/data.js';
+import { itemsOf, getXrefs, getIncoming } from '../core/data.js';
 import { parseRef, parseOsis, fmtRef } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 import { defaultText } from '../ui/versions.js';
@@ -36,9 +36,25 @@ export default {
         const credit = el('p', { class: 'muted' }, s.attribution || s.license || '');
         blocks.push(el('h3', {}, s.name, refs.length ? el('span', { class: 'muted' }, ` (${refs.length})`) : null), refs.length
           ? refList(refs, { layer: () => layer, onOpen: (r) => { setFocus(r); ctx.goto(r); } })
-          : el('p', { class: 'muted' }, 'No cross references for this verse in this set.'), credit);
+          : el('p', { class: 'muted' }, 'No cross references for this verse in this set.'), incoming(s, focus), credit);
       }
       out.replaceChildren(...blocks);
+    }
+    // The other direction: verses whose lists include this one. It means reading the whole set, so only on request.
+    function incoming(s, at) {
+      const box = el('div', {});
+      const btn = el('button', { class: 'btn', type: 'button', onclick: async () => {
+        btn.disabled = true;
+        btn.textContent = 'Reading the whole set…';
+        const { refs, failed } = await getIncoming(s.id, at);
+        btn.remove();
+        box.append(...[el('h4', {}, 'Verses that refer to this one', el('span', { class: 'muted' }, ` (${refs.length})`)),
+          failed ? el('p', { class: 'note' }, `The lists of ${failed} books could not be loaded, so some may be missing.`) : null,
+          refs.length ? refList(refs, { layer: () => layer, onOpen: (r) => { setFocus(r); ctx.goto(r); } })
+            : el('p', { class: 'muted' }, 'No verse in this set refers to it.')].filter(Boolean));
+      } }, 'Show verses that refer to this one');
+      box.append(btn);
+      return box;
     }
     const offs = [bus.on('focusVerse', (r) => setFocus(r)),
       bus.on('passage', (p) => { if (p.v && (!focus || focus.b !== p.b || focus.c !== p.c || focus.v !== p.v)) setFocus(p); })];

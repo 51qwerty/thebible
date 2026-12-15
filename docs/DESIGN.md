@@ -92,7 +92,7 @@ References are English (KJV) everywhere: passages, highlights, notes, cross refe
 - The KJV you already have is not word-tagged. Several of the added English texts (BSB, WEB British, Douay-Rheims) carry Strong's tags from their sources, but those are noisy and are labeled so (SOURCES.md).
 - Red-letter data ships only for a few demonstration verses. Full data must be supplied.
 - Cross references are the OpenBible.info set (CC BY). Incoming links are not shown yet.
-- The map's base image shows modern coastlines, rivers and lakes (Natural Earth, drawn by `scripts/basemap.py`). About twenty well-known places are included as a starter.
+- The map's base image shows modern coastlines, rivers and lakes (Natural Earth, drawn by `scripts/basemap.py`). The places come from OpenBible.info geocoding data (`scripts/places.py`).
 - Greek words in the Nestle data carry no punctuation, because the source has none.
 - Manuscript images are supported as links only; there is no zoomable image viewer.
 - Words in the text can be clicked but not tabbed to; the lookup box is the keyboard path.

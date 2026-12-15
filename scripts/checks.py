@@ -1,0 +1,252 @@
+"""Checks build.py runs on what it has written (docs/DATA_VERIFICATION.md, stages S2, S3 and S5). Standard library only.
+
+They read the shards back from disk and compare them with content/, so a verse that is dropped, repeated, altered or
+put in the wrong order on the way fails the build. Nothing here imports the importers, versify.py or cleanup.py.
+
+Verse counts that differ from the King James are listed in config/verify/structure.json. After a change that is meant
+to move or remove verses, look at the differences and run:
+
+    python3 scripts/build.py --update-structure
+"""
+import collections
+import gzip
+import json
+from pathlib import Path
+
+from canon import APOCRYPHA, NAMES, ORDER
+
+ROOT = Path(__file__).resolve().parent.parent
+BASELINE = ROOT / "config" / "verify" / "structure.json"
+KJV = ROOT / "sources" / "versification" / "eng.json"
+# Hebrew verses that divide inside an English verse: the only verses allowed to be shown in two places
+SPLIT = {"1Kgs.18.34", "1Kgs.20.3", "1Kgs.22.21", "Isa.63.19", "Ps.13.6"}
+# Greek editions end 2 Corinthians 13 at verse 13; the chapter is compared as a whole
+WHOLE_CHAPTERS = {("2Cor", 13)}
+# USFM codes of the 66 books in order, to read the King James verse counts
+USFM = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL "
+        "AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB "
+        "JAS 1PE 2PE 1JN 2JN 3JN JUD REV").split()
+
+# Verses read by a person once: the guard against a renumbering that is consistently off (stage S6)
+GOLDEN = ROOT / "config" / "verify" / "golden.json"
+
+found = {}  # text id -> what differs from the King James in the text just built
+
+
+def kjv_counts():
+    table = json.loads(KJV.read_text(encoding="utf-8"))["maxVerses"]
+    counts = {(book, c): int(n) for code, book in zip(USFM, ORDER) for c, n in enumerate(table[code], 1)}
+    counts.update({("3John", 1): 14, ("Rev", 12): 17})
+    return counts
+
+
+def chars(verse):
+    """A verse's characters without white space."""
+    if not verse:
+        return ""
+    if not isinstance(verse, str):
+        verse = "".join(t[0] + (t[1] if len(t) > 1 else "") for t in verse)
+    return "".join(verse.split())
+
+
+def _verses(books):
+    for b, chapters in books.items():
+        for c, chapter in enumerate(chapters, 1):
+            for v, verse in enumerate(chapter, 1):
+                if verse is not None:
+                    yield b, c, v, chars(verse)
+
+
+def read_shards(folder, books):
+    return {b: json.loads((folder / f"{b}.json").read_text(encoding="utf-8"))["c"] for b in books}
+
+
+def text(item, source, site, places):
+    """Errors in one text. `source` holds the verses in the content file's own numbering (after cleanup), `site` what
+    was read back from the shards, `places` {own ref: (English ref, offset)} where the numbering was converted."""
+    errors = []
+    have = {(b, c, v): s for b, c, v, s in _verses(site)}
+    before = collections.Counter()
+    for *_, s in _verses(source):
+        before.update(s)
+    after = collections.Counter()
+    for s in have.values():
+        after.update(s)
+    if before != after:
+        errors.append(f"characters lost {''.join((before - after).elements())[:40]!r} or gained "
+                      f"{''.join((after - before).elements())[:40]!r} between content/ and the shards")
+
+    last, seen = {}, {}  # per book: the latest place; per place: how far into it the verses before have reached
+    wrong, disorder = [], []
+    for b, c, v, s in _verses(source):
+        ref = f"{b}.{c}.{v}"
+        if (b, c) in WHOLE_CHAPTERS and places:
+            continue
+        new = places.get(ref, (ref, 0))[0] if places else ref
+        eb, ec, ev = new.rsplit(".", 2)
+        key = (eb, int(ec), int(ev))
+        hay, start = have.get(key, ""), seen.get(key, 0)
+        at = hay.find(s, start)
+        if at < 0 and ref in SPLIT:
+            hay += have.get((key[0], key[1], key[2] + 1), "") or have.get((key[0], key[1] + 1, 1), "")
+            at = hay.find(s)
+        if at < 0:
+            wrong.append(f"{ref} at {new}")
+        else:
+            seen[key] = at + len(s)
+        if key < last.get(eb, key):
+            disorder.append(f"{ref} at {new}")
+        last[eb] = max(key, last.get(eb, key))
+    for b, c in WHOLE_CHAPTERS:
+        a, z = (("".join(chars(v) for v in x[b][c - 1]) if b in x and len(x[b]) >= c else "") for x in (source, site))
+        if a != z:
+            wrong.append(f"{b} {c}")
+    if wrong:
+        errors.append(f"{len(wrong)} verses are not where their number says, e.g. {', '.join(wrong[:5])}")
+    if disorder:
+        errors.append(f"{len(disorder)} verses are out of order, e.g. {', '.join(disorder[:5])}")
+    return [f"{item}: {e}" for e in errors]
+
+
+def golden(item, site):
+    errors = []
+    for text_id, ref, start in json.loads(GOLDEN.read_text(encoding="utf-8")) if GOLDEN.exists() else []:
+        if text_id == item:
+            book, c, v = ref.rsplit(".", 2)
+            try:
+                verse = site[book][int(c) - 1][int(v) - 1]
+            except (KeyError, IndexError):
+                verse = None
+            if not chars(verse).startswith("".join(start.split())):
+                errors.append(f"{item}: {ref} should begin {start!r}")
+    return errors
+
+
+def structure(site, cleaned):
+    """What differs from the King James: verses missing or added per chapter, the other books' verse counts, and how
+    many verses the clean-up changed."""
+    counts, out = kjv_counts(), {"books": " ".join(site), "cleaned": cleaned, "differs": {}, "other": {}}
+    for b, chapters in site.items():
+        if b not in NAMES:
+            out["other"][b] = [sum(1 for v in ch if v) for ch in chapters]
+            continue
+        for c in range(1, max(len(chapters), max(n for x, n in counts if x == b)) + 1):
+            chapter = chapters[c - 1] if c <= len(chapters) else []
+            here = {v for v, verse in enumerate(chapter, 1) if verse}
+            want = set(range(1, counts.get((b, c), 0) + 1))
+            if here != want:
+                out["differs"][f"{b}.{c}"] = " ".join(x for x in (_ranges("-", want - here), _ranges("+", here - want)) if x)
+    return out
+
+
+def _ranges(sign, numbers):
+    out = []
+    for n in sorted(numbers):
+        if out and out[-1][1] == n - 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return " ".join(f"{sign}{a}" if a == z else f"{sign}{a}..{z}" for a, z in out)
+
+
+def books_known(item, order):
+    errors = [f"{item}: unknown book {b!r}" for b in order if b not in NAMES and b not in APOCRYPHA]
+    canon = [b for b in order if b in NAMES]
+    if canon != [b for b in ORDER if b in canon]:
+        errors.append(f"{item}: books are not in canonical order")
+    return errors
+
+
+def compare_baseline(update):
+    """(errors, warnings) from the structure found in this build against the committed list."""
+    old = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else {}
+    if update:
+        BASELINE.parent.mkdir(parents=True, exist_ok=True)
+        BASELINE.write_text(json.dumps(dict(sorted(found.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return [], []
+    errors, warnings = [], []
+    for item, now in sorted(found.items()):
+        was = old.get(item)
+        if was is None:
+            warnings.append(f"{item}: not in config/verify/structure.json, so its verse counts are not checked "
+                            "(build.py --update-structure)")
+            continue
+        for part in ("books", "cleaned"):
+            if was[part] != now[part]:
+                errors.append(f"{item}: {part} changed from {str(was[part])[:80]!r} to {str(now[part])[:80]!r}")
+        for part in ("differs", "other"):
+            keys = sorted(k for k in set(was[part]) | set(now[part]) if was[part].get(k) != now[part].get(k))
+            if keys:
+                errors.append(f"{item}: verse numbers changed in {len(keys)} places, e.g. "
+                              + ", ".join(f"{k} ({was[part].get(k)} -> {now[part].get(k)})" for k in keys[:4]))
+    return errors, warnings
+
+
+# ---- shards ---------------------------------------------------------------------------------------------------
+def _files(folder):
+    return {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()} if folder.exists() else set()
+
+
+def _packed(folder):
+    out, keys = {}, 0
+    for p in folder.glob("*.json.gz"):
+        part = json.loads(gzip.decompress(p.read_bytes()))
+        prefix = "".join(chr(int(x, 16)) for x in p.name[: -len(".json.gz")].split("-"))
+        stray = [k for k in part if not k.startswith(prefix)]
+        keys += len(part) + len(stray)
+        out.update({k: v for k, v in part.items() if k not in stray})
+    return out, keys
+
+
+def shards(out, items):
+    """Errors in the written files: each must be expected, and together they must hold what content/ holds.
+    `items` is [(meta with _dir, manifest entry)]."""
+    errors, conc = [], collections.defaultdict(dict)
+    for m, r in items:
+        name, i = f"{m['type']}/{m['id']}", m["id"]
+        if m["type"] in ("bible", "translation", "original"):
+            expected = {f"{b}.json" for b in r["books"]}
+            expected |= {f"{f}.json" for f, key in (("red", "red"), ("native", "native")) if r["features"].get(key)}
+            expected |= {f"{b}.extra.json" for b in r["features"].get("extra", [])}  # headings and footnotes
+            if _files(out / "text" / i) != expected:
+                errors.append(f"{name}: files differ from the book list: {sorted(_files(out / 'text' / i) ^ expected)[:5]}")
+            if m["type"] == "original":
+                for b, chapters in read_shards(out / "text" / i, r["books"]).items():
+                    for c, chapter in enumerate(chapters, 1):
+                        for v, verse in enumerate(chapter, 1):
+                            for t in verse if isinstance(verse, list) else []:
+                                for sid in (t[2].split() if len(t) > 2 else []):
+                                    conc[(i, sid[0])].setdefault(sid, set()).add(f"{b}.{c}.{v}")
+        elif m["type"] == "commentary":
+            data = json.loads((m["_dir"] / m.get("file", "commentary.json")).read_text(encoding="utf-8"))
+            want = {f"{b}/{c}.json": e for b, chapters in data.items() for c, e in chapters.items()}
+            folder = out / "commentary" / i
+            if _files(folder) != set(want):
+                errors.append(f"{name}: chapter files differ from content/: {sorted(_files(folder) ^ set(want))[:5]}")
+            elif any(json.loads((folder / f).read_text(encoding="utf-8")) != e for f, e in want.items()):
+                errors.append(f"{name}: a chapter file differs from content/")
+        elif m["type"] == "crossrefs":
+            data = json.loads((m["_dir"] / m.get("file", "xrefs.json")).read_text(encoding="utf-8"))
+            got = {}
+            for f in _files(out / "xrefs" / i):
+                part = json.loads((out / "xrefs" / i / f).read_text(encoding="utf-8"))
+                errors += [f"{name}: {ref} is in the file for {f}" for ref in part if ref.split(".")[0] + ".json" != f]
+                got.update(part)
+            if got != data:
+                errors.append(f"{name}: the files do not add up to content/ ({len(data)} entries, {len(got)} written)")
+        elif r.get("features", {}).get("words"):
+            want = collections.Counter((h, t) for h, t, _ in json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes())))
+            got, keys = _packed(out / "dict" / i / "e")
+            missing = sum(want.values()) - sum(len(v) for v in got.values())
+            extra = sum((collections.Counter((h, t) for v in got.values() for h, t in v) - want).values())
+            if keys != len(got) or extra or not 0 <= missing <= 5:  # a headword of punctuation only has no key
+                errors.append(f"{name}: shards do not add up to content/ ({missing} missing, {extra} altered)")
+    for (oid, lang), refs in conc.items():
+        got = {}
+        for f in (out / "conc" / oid / lang).glob("*.json"):
+            part = json.loads(f.read_text(encoding="utf-8"))
+            errors += [f"conc/{oid}: {sid} is in the wrong file" for sid in part if (int(sid[1:]) - 1) // 100 != int(f.stem)]
+            got.update({sid: set(v) for sid, v in part.items()})
+        if got != refs:
+            errors.append(f"conc/{oid}/{lang}: the concordance differs from one made from the text shards")
+    return errors

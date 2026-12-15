@@ -8,7 +8,7 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 
 | Item | Images | Licence | Matched to verses by |
 |---|---|---|---|
-| Kennicott Bible (1476): all 39 Old Testament books, Hebrew | 857 | CC BY-NC 4.0 | Estimated: see below |
+| Kennicott Bible (1476): all 39 Old Testament books, Hebrew | 858 | CC BY-NC 4.0 | Estimated: see below |
 | Codex Sinaiticus, 1911 facsimile: all 27 New Testament books | 267 | Public domain | NTVMR page index |
 | Chester Beatty biblical papyri | 568 | CC BY 4.0; only records marked "Out of Copyright" | Record titles. Greek psalm numbers are converted by chapter |
 | Codex Bezae, Greek pages | 418 | CC BY-NC 4.0 | NTVMR page index |
@@ -18,7 +18,7 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 
 The CC BY-NC items (Kennicott, Bezae, Nash) must come out if the project ever becomes commercial.
 
-**Kennicott matching.** `config/kennicott-anchors.json` records what was read at the top of the first column of 131 pages. The pages between are placed by the length of the Hebrew text; decorative and blank pages are skipped. On pages not used as anchors the error was at most 0.13 of a page in 24 prose-and-mixed pages plus 5 poetry pages, with one exception (a Psalm 12 page, 0.58). Neighbouring pages are offered where a chapter could spill onto them. The readings were made once, by Claude from the images, and matched to the text by script; no Hebrew reader has checked them.
+**Kennicott matching.** `config/kennicott-anchors.json` records what was read at the top of the first column of 177 pages, including every page of Psalms. The pages between are placed by the length of the Hebrew text; their captions say "about" and give chapters only. Decorative and blank pages are skipped. On pages not used as anchors the error was at most 0.13 of a page in 24 prose-and-mixed pages plus 5 poetry pages, with one exception (a Psalm 12 page, 0.58), which is why every Psalms page is now read. Neighbouring pages are offered where a chapter could spill onto them. The readings were made once, by Claude from the images, and matched to the text by script; no Hebrew reader has checked them.
 
 **Not covered:** the Apocrypha.
 

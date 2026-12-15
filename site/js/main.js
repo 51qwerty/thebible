@@ -14,6 +14,11 @@ import { start } from './ui/start.js';
 import { NAMES } from './ui/books.js';
 import { defaultText, setDefault } from './ui/versions.js';
 import { findTopic } from './viewers/reader.js';
+// phone bottom sheet for study tools, word popup, offline download, renumbering notice (app shell block)
+import { decorate as toolDecorate, showTool, closeTools, isTool, initTools } from './ui/tools.js';
+import { showWordPop } from './ui/wordpop.js';
+import { offlineSection } from './ui/offline.js';
+import { renumberNotice } from './ui/notice.js';
 
 const APP_VERSION = '3.0';
 const S = load();
@@ -309,7 +314,7 @@ function mountPane(p) {
     iconButton('min', 'Collapse or expand', () => { p.min = !p.min; root.classList.toggle('min', !!p.min); fit(); persist(); }),
     iconButton('close', `Close ${it.name}`, () => close(p.uid)));
   const grip = el('div', { class: 'grip', title: 'Drag to resize' });
-  const root = el('section', { class: `pane t-${it.type}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
+  const root = el('section', { class: `pane t-${it.type}${isText(it) ? '' : ' tool'}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
   root.addEventListener('pointerdown', () => { root.style.zIndex = ++zTop; if (isText(it)) lastBible = p.uid; });
   root.addEventListener('keydown', (e) => {
     const from = live.get(p.uid)?.from;
@@ -320,6 +325,7 @@ function mountPane(p) {
   });
   panesEl.querySelector('.welcome')?.remove();
   panesEl.append(root);
+  toolDecorate(root);
   live.set(p.uid, { pane: p, root, inst: null });
   if (!p.rect) place(p);
   applyRect(p);
@@ -358,7 +364,11 @@ function flash(uidv) {
   x.pane.min = false;
   hideLibrary(); // on a phone the Library covers the panes
   if (covered) focusPane(uidv);
-  x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
+  if (narrow() && isTool(x.root)) showTool(x.root); // phone: study tools slide up over the reading
+  else {
+    if (narrow()) closeTools();
+    x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
+  }
   x.root.classList.add('flash');
   setTimeout(() => x.root.classList.remove('flash'), 900);
 }
@@ -498,6 +508,7 @@ function buildSettings() {
     el('h2', {}, 'Settings'),
     el('label', { class: 'row' }, 'Default Bible', el('select', { onchange: (e) => { S.settings.bible = e.target.value; setDefault(S.settings.bible); persist(); } },
       ...itemsOf('bible', 'translation').filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
+    offlineSection(),
     el('fieldset', {}, el('legend', {}, 'Library position'), side('right', 'Right'), side('left', 'Left')),
     el('div', { class: 'row' }, el('span', {}, 'Text size'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => resize(-0.1) }, 'A−'),
@@ -590,6 +601,8 @@ function wire() {
   });
   bus.on('word', (w) => {
     const lex = lexicon('strongs');
+    // A tap on a word first gives a small plain meaning; "Study the Hebrew or Greek" opens the full view.
+    if (lex && !w.keys && !S.panes.some((q) => q.item === lex.id)) { showWordPop(w, () => open(lex.id)); return; }
     const p = lex && open(lex.id); // opens it, or brings the open one into view
     if (p && w.keys) focusPane(p.uid, w.from);
   });
@@ -702,6 +715,9 @@ async function showEnvironment() {
     if (top.v > 1) restoreTop(top);
   }
   showEnvironment();
+  initTools(panesEl);
+  bus.on('passage', () => { if (narrow()) closeTools(); }); // a verse chosen in a tool: show it in the reading
+  renumberNotice();
   // The first visit reads its data before the worker is in control, so hand it the addresses to store (see sw.js).
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
     new PerformanceObserver((list) => reg.active.postMessage({ keep: list.getEntries().map((e) => e.name) })).observe({ type: 'resource', buffered: true });

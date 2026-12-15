@@ -1,0 +1,63 @@
+// "Make available offline": read every file of one Bible version now, with a progress bar, so the worker (sw.js)
+// has stored it. The app itself is already kept whole by the worker; this only adds a chosen version's text.
+// Commentaries, maps and word meanings work offline only after they have been opened once.
+import { el } from '../core/dom.js';
+import { itemsOf, item } from '../core/data.js';
+import { suffix } from '../core/env.js';
+
+const KEY = `thebible:offline:v1${suffix}`;
+const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+const remember = (id) => { try { localStorage.setItem(KEY, JSON.stringify({ ...saved(), [id]: new Date().toISOString().slice(0, 10) })); } catch { /* storage unavailable */ } };
+const abs = (rel) => new URL(rel, document.baseURI).href;
+
+// The same addresses (with the ?v= hash) that the reader asks for.
+export function filesOf(id) {
+  const it = item(id);
+  if (!it) return [];
+  const f = (name) => abs(`data/text/${id}/${name}?v=${it.h}`);
+  return [...(it.books || []).map((b) => f(`${b}.json`)), ...(it.features?.red ? [f('red.json')] : []), ...(it.features?.native ? [f('native.json')] : [])];
+}
+
+export function offlineSection() {
+  const opts = itemsOf('bible', 'translation', 'original');
+  const sel = el('select', { 'aria-label': 'Version to keep offline' }, ...opts.map((i) => el('option', { value: i.id }, i.name)));
+  const status = el('p', { class: 'muted', role: 'status', 'aria-live': 'polite' });
+  const bar = el('progress', { max: '1', value: '0', hidden: true, 'aria-label': 'Download progress' });
+  const go = el('button', { class: 'btn', type: 'button' }, 'Make available offline');
+  const stop = el('button', { class: 'btn', type: 'button', hidden: true }, 'Stop');
+  let cancelled = false;
+
+  const paint = () => {
+    const when = saved()[sel.value];
+    status.textContent = when ? `Saved on this device (${when}). Choose it again to refresh.` : 'Not saved yet. This keeps the whole text of this version on this device (a few megabytes).';
+  };
+  sel.addEventListener('change', paint);
+  paint();
+
+  go.addEventListener('click', async () => {
+    const id = sel.value;
+    const files = filesOf(id);
+    if (!files.length) return;
+    cancelled = false; go.disabled = true; stop.hidden = false; bar.hidden = false; bar.max = files.length; bar.value = 0;
+    let done = 0; let failed = 0; let next = 0;
+    const worker = async () => {
+      while (!cancelled && next < files.length) {
+        const u = files[next++];
+        try { if (!(await fetch(u)).ok) throw new Error('bad status'); } catch { failed++; }
+        bar.value = ++done;
+        status.textContent = `Saving ${done} of ${files.length} files…`;
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    // If the worker was not yet in control of this page, hand it the addresses so it stores them too.
+    try { const reg = await navigator.serviceWorker?.ready; if (!navigator.serviceWorker.controller || failed === 0) reg?.active?.postMessage({ keep: files }); } catch { /* no worker */ }
+    go.disabled = false; stop.hidden = true; bar.hidden = true;
+    if (cancelled) status.textContent = 'Stopped. What was saved so far will still work offline.';
+    else if (failed) status.textContent = `${failed} of ${files.length} files could not be saved. Check your connection and try again.`;
+    else { remember(id); paint(); status.textContent = `Done. ${item(id).name} is saved for offline use.`; }
+  });
+  stop.addEventListener('click', () => { cancelled = true; });
+
+  return el('section', { class: 'offline', 'aria-label': 'Use without internet' },
+    el('h3', {}, 'Use without internet'), el('label', {}, 'Version ', sel), el('div', { class: 'row' }, go, stop), bar, status);
+}

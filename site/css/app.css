@@ -332,3 +332,40 @@ body:has(#back) .selbar { bottom: 4.5rem; }
 .fntext { display: block; font: calc(.85rem * var(--size)) / 1.45 var(--sans); color: var(--muted); border-inline-start: 2px solid var(--rule); padding-inline-start: .6rem; margin: .2rem 0; }
 .fntext[hidden] { display: none; }
 details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } details.signs summary { cursor: pointer; font-weight: 600; }
+
+/* ===== app shell for lay readers and phones (site/js/ui/sheet.js, wordpop.js, help.js, offline.js) ===== */
+#settings-panel { max-height: calc(100dvh - 4.5rem); overflow: auto; }
+#settings-panel .offline { border-top: 1px solid var(--rule); margin-top: .75rem; padding-top: .5rem; }
+#settings-panel .offline h3 { margin: 0 0 .4rem; font: 600 .95rem var(--sans); } #settings-panel .offline select { max-width: 100%; } #settings-panel progress { width: 100%; }
+.notice { display: flex; gap: .75rem; align-items: center; margin: .5rem 1rem 0; padding: .5rem .8rem; background: var(--mark); border-radius: 8px; font-size: .9rem; } .notice p { margin: 0; flex: 1; }
+.wordpop { position: fixed; z-index: 45; width: min(22rem, calc(100vw - 1rem)); background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 24px #0004; padding: .6rem .8rem; }
+.wordpop p { margin: .3rem 0; font-size: .92rem; } .wordpop .row { margin: .5rem 0 .1rem; }
+.wp-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; font-size: 1.05rem; }
+.pane .back, .tray, .traymenu { display: none; }
+
+@media (max-width: 56rem) {
+  /* study tools as a bottom sheet; Bible text keeps the page */
+  .pane.tool { position: fixed !important; left: 0 !important; right: 0 !important; top: auto !important; bottom: 0 !important; width: 100% !important; height: min(75dvh, calc(100dvh - 4rem)) !important; margin: 0; z-index: 25; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px #0004; visibility: hidden; transform: translateY(105%); }
+  .pane.tool.sheet-open { visibility: visible; transform: none; }
+  .pane.tool.min { height: min(75dvh, calc(100dvh - 4rem)) !important; } .pane.tool.min .pbody { display: block; } .pane.tool.min .pbar:not(:empty) { display: flex; }
+  .pane .back { display: block; width: 100%; border-radius: 0; border-width: 0 0 1px; padding: .6rem; text-align: left; flex: none; min-height: 2.75rem; }
+  .pane.tool [aria-label^="Change size"], .pane.tool [aria-label^="Collapse"] { display: none; }
+  .tray { position: fixed; right: .75rem; bottom: .75rem; z-index: 22; min-height: 2.75rem; padding: .4rem 1rem; border-radius: 999px; box-shadow: 0 2px 10px #0004; }
+  body.has-tools:not(.sheet-on):not(.lib-open) .tray { display: block; }
+  .traymenu { display: flex; flex-direction: column; position: fixed; right: .75rem; bottom: 4rem; z-index: 30; min-width: 12rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 8px 24px #0004; padding: .25rem; }
+  .traymenu button { all: unset; padding: .7rem .8rem; cursor: pointer; border-radius: 6px; }
+  .wordpop { left: .5rem !important; right: .5rem; top: auto !important; bottom: .5rem; width: auto; z-index: 40; }
+  body.has-tools .wordpop { bottom: 3.75rem; }
+
+  /* tap targets and sizes (verse numbers, cross-reference arrows and 16px fields are set above) */
+  .btn { min-height: 2.5rem; padding: .3rem .8rem; }
+  .ib { width: 2.5rem; height: 2.5rem; }
+  .it { min-height: 2.75rem; align-items: center; font-size: 1rem; } .add { width: 2.75rem; } .gh, .lh2 { min-height: 2.75rem; align-items: center; }
+  .cell { min-width: 3.5rem; padding: .45rem .55rem; }
+  .menu button, .traymenu button { padding: .7rem .9rem; font-size: 1rem; min-height: 2.75rem; }
+  /* compact pane toolbar */
+  .phead { padding: .15rem .25rem .15rem .6rem; } .phead h2 { font-size: .9rem; }
+  .pbar { padding: .35rem .6rem; gap: .35rem; max-height: 9rem; overflow: auto; }
+  .pbody { padding: .6rem .7rem 1rem; }
+  .chip { padding: .3rem .7rem; }
+}

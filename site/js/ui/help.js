@@ -10,6 +10,8 @@ const HELP = [
   ['A word', 'Select a word to look it up. Behind the English, “Strong’s” numbers are a standard way of pointing to the Hebrew or Greek word; the Word Study panel explains it.'],
   ['Panels', 'Each text or tool opens in its own panel. Some buttons call it a pane. The link button on a panel decides whether it moves along with your reading or stays where it is. The × closes it.'],
   ['Words you may meet', 'Lexicon: a dictionary of Hebrew or Greek words. Interlinear, or “word by word”: each original word with its meaning under it. Cross references: other verses on the same subject. Commentary: a writer’s explanation of a passage.'],
+  ['Study tools on a phone', 'Word help, cross references, commentary and other study tools slide up over your reading. Choose “Back to reading” to put them away, and “Study tools” at the bottom of the screen to bring them back.'],
+  ['Without internet', 'The app keeps itself on your device after the first visit. In Settings, “Make available offline” also saves the whole text of the Bible version you choose, so you can read it with no connection. Commentaries, maps and word meanings work offline only after you have opened them once.'],
   ['Bigger text', 'Open Settings and select A+.'],
   ['Shared links', 'A link someone sends you opens what they were reading. Your own place and screen layout are kept unless you choose to keep theirs.'],
 ];

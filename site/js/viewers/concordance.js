@@ -1,0 +1,331 @@
+// Search and concordance over the Hebrew and Greek: by Strong's number, dictionary form, written form and grammar, with
+// counts by book and by English rendering, the matched words marked, and CSV export. It lives in the Word Study pane.
+import { el } from '../core/dom.js';
+import { item, itemsOf, manifest, getBook, getNative, getStrongs, getLemmas, getConcordance, parseStrongs } from '../core/data.js';
+import { books, bookOf } from '../core/refs.js';
+import { plain, tokenRanges } from '../core/text.js';
+import { htmlLang, isRtl } from '../core/lang.js';
+import { contextGlosses, usageHeads, ENGLISH_WORD } from '../core/align.js';
+import { describe, decode } from '../core/morph.js';
+import { wordKey, lemmaOf, matchVerse, isEmpty, GROUPS } from '../core/wordsearch.js';
+import { numbered, ownNumbers, refLabel, csv, download } from '../core/cite.js';
+
+const PAGE = 50;
+const RENDER_TEXT = 'kjv'; // renderings are estimated from the King James usage lists, so against the King James text
+const NONE = '(not identified)';
+const count = (n) => n.toLocaleString('en');
+
+const GREEK = {
+  pos: ['Part of speech', ['noun', 'verb', 'adjective', 'article', 'pronoun', 'preposition', 'conjunction', 'adverb', 'particle', 'interjection']],
+  tense: ['Tense', ['present', 'imperfect', 'future', 'aorist', 'perfect', 'pluperfect']],
+  voice: ['Voice', ['active', 'middle', 'passive', 'middle or passive']],
+  mood: ['Mood', ['indicative', 'subjunctive', 'optative', 'imperative', 'infinitive', 'participle']],
+  person: ['Person', ['1st person', '2nd person', '3rd person']],
+  case: ['Case', ['nominative', 'genitive', 'dative', 'accusative', 'vocative']],
+  gender: ['Gender', ['masculine', 'feminine', 'neuter']],
+  number: ['Number', ['singular', 'plural']],
+};
+const HEBREW = {
+  pos: ['Part of speech', ['noun', 'verb', 'adjective', 'pronoun', 'preposition', 'conjunction', 'adverb', 'particle', 'suffix']],
+  stem: ['Verb stem', ['Qal', 'Niphal', 'Piel', 'Pual', 'Hiphil', 'Hophal', 'Hithpael', 'Qal passive', 'Peal', 'Peil', 'Pael', 'Aphel', 'Haphel', 'Hithpeel', 'Hithpaal', 'Ithpeel', 'Ithpaal']],
+  conj: ['Verb form', ['perfect', 'sequential perfect', 'imperfect', 'sequential imperfect', 'cohortative', 'jussive', 'imperative', 'participle', 'passive participle', 'infinitive construct', 'infinitive absolute']],
+  person: ['Person', ['1st person', '2nd person', '3rd person']],
+  gender: ['Gender', ['masculine', 'feminine', 'common']],
+  number: ['Number', ['singular', 'plural', 'dual']],
+  state: ['State', ['absolute', 'construct', 'determined']],
+};
+
+const option = (value, label, selected) => el('option', { value, selected }, label);
+const field = (label, control) => el('label', { class: 'field' }, el('span', {}, label), control);
+
+export function createSearch(ctx) {
+  const originals = itemsOf('original');
+  const translations = itemsOf('bible', 'translation');
+  let seq = 0;
+
+  const textPick = el('select', { onchange: () => fillGrammar() }, ...originals.map((o) => option(o.id, o.name)));
+  const lemma = el('input', { type: 'search', placeholder: 'ἀγάπη, ברא or G26', autocomplete: 'off' });
+  const form = el('input', { type: 'search', placeholder: 'as written in the text', autocomplete: 'off' });
+  const grammar = el('div', { class: 'fields' });
+  const details = el('details', {}, el('summary', {}, 'Grammar (parsing)'), grammar);
+  const scope = el('select', {});
+  const nearMode = el('select', { 'aria-label': 'Condition on another word' }, option('', '(no condition)'), option('with', 'and also has'), option('without', 'but does not have'));
+  const nearWord = el('input', { type: 'search', placeholder: 'another lemma or number', 'aria-label': 'The other word', autocomplete: 'off' });
+  const nearDist = el('input', { type: 'number', min: 1, max: 50, class: 'vnum', 'aria-label': 'Within how many words (empty for anywhere in the verse)' });
+  const transPick = el('select', {}, ...translations.map((t) => option(t.id, t.short, t.id === RENDER_TEXT)));
+  const out = el('div', { class: 'found' });
+
+  const formNode = el('form', { class: 'wsearch', onsubmit: (e) => { e.preventDefault(); search(); } },
+    el('div', { class: 'fields' }, field('Text', textPick), field('Lemma or Strong’s number', lemma), field('Form as written', form), field('Where', scope), field('Translation', transPick)),
+    details,
+    el('details', {}, el('summary', {}, 'Another word in the same verse'),
+      el('div', { class: 'row' }, nearMode, nearWord, el('label', { class: 'tog' }, 'within', nearDist, 'words'))),
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'submit' }, 'Search')));
+  const node = el('div', { class: 'conc-panel' }, formNode, out);
+
+  function fillGrammar(values = {}) {
+    const it = item(textPick.value);
+    if (!it) return;
+    const he = it.lang === 'he';
+    const selects = Object.entries(he ? HEBREW : GREEK).map(([key, [label, list]]) => field(label,
+      el('select', { dataset: { k: key } }, option('', 'any'), ...list.map((v) => option(v, v, values[key] === v)))));
+    if (he) {
+      selects.unshift(field('Language', el('select', { dataset: { k: 'language' } }, option('', 'Hebrew and Aramaic'),
+        ...['Hebrew', 'Aramaic'].map((v) => option(v, `${v} only`, values.language === v)))));
+    }
+    grammar.replaceChildren(...selects);
+    const chosen = scope.value;
+    const has = new Set(it.books);
+    scope.replaceChildren(option('', he ? 'the whole Old Testament' : 'the whole New Testament'),
+      el('optgroup', { label: 'Groups' }, ...GROUPS[he ? 'he' : 'grc'].map(([v, label]) => option(`g:${v}`, label, chosen === `g:${v}`))),
+      el('optgroup', { label: 'One book' }, ...books().filter((b) => has.has(b.id)).map((b) => option(b.id, b.name, chosen === b.id))));
+  }
+
+  function scopeBooks(it) {
+    const v = scope.value;
+    if (!v) return it.books;
+    const group = v.startsWith('g:') && GROUPS[it.lang === 'he' ? 'he' : 'grc'].find((g) => g[0] === v.slice(2));
+    return group ? group[2].filter((b) => it.books.includes(b)) : [v];
+  }
+
+  // What was typed in the lemma box: a Strong's number, or a dictionary form. Hebrew forms become the numbers that have
+  // them (there can be several: words spelled alike).
+  async function resolve(text, it, lemmas) {
+    const id = parseStrongs(text);
+    if (id) return { strongs: new Set([id.id]) };
+    const key = wordKey(text);
+    if (!key) return {};
+    if (it.lang !== 'he') return { lemma: key };
+    return { strongs: new Set(Object.entries(lemmas).filter(([, l]) => wordKey(l) === key).map(([k]) => k)) };
+  }
+
+  async function search() {
+    const my = ++seq;
+    const it = item(textPick.value);
+    if (!it) return;
+    const say = (t) => out.replaceChildren(el('p', { class: 'muted', role: 'status' }, t));
+    say('Searching…');
+    const lemmas = it.lang === 'he' ? await getLemmas('H') : null;
+    const feats = Object.fromEntries([...grammar.querySelectorAll('select')].map((s) => [s.dataset.k, s.value]));
+    const language = feats.language || '';
+    delete feats.language;
+    const q = { form: wordKey(form.value), feats, language, ...(await resolve(lemma.value, it, lemmas)) };
+    let near = null;
+    if (nearMode.value && nearWord.value.trim()) {
+      near = { q: await resolve(nearWord.value, it, lemmas), not: nearMode.value === 'without', within: +nearDist.value || 0 };
+      if (isEmpty(near.q)) return say('The other word could not be read.');
+    }
+    if (my !== seq) return undefined;
+    if ((form.value.trim() && !q.form) || (lemma.value.trim() && !q.strongs && !q.lemma)) return say('That word could not be read.');
+    if (isEmpty(q)) return say('Give a lemma, a Strong’s number, a form, or some grammar to search for.');
+    if (q.strongs && !q.strongs.size) return say(`No Hebrew dictionary form “${lemma.value.trim()}” was found. Try a Strong’s number.`);
+
+    let wanted = scopeBooks(it);
+    // The build's index says which books use a number, which saves loading the others.
+    if (q.strongs && it.lang === 'he') {
+      const refs = (await Promise.all([...q.strongs].map(getConcordance))).flat();
+      const used = new Set(refs.filter(Boolean).map((r) => r.split('.')[0]));
+      wanted = wanted.filter((b) => used.has(b));
+    }
+    const hits = []; // { b, c, v, verse, at: [word indexes] }
+    const failed = [];
+    for (let i = 0; i < wanted.length; i += 6) {
+      const batch = await Promise.all(wanted.slice(i, i + 6).map(async (b) => [b, await getBook(it.id, b)]));
+      if (my !== seq) return undefined;
+      for (const [b, book] of batch) {
+        if (!book) { failed.push(b); continue; }
+        book.c.forEach((ch, c) => ch.forEach((verse, v) => {
+          const at = matchVerse(verse, q, it.lang, near);
+          if (at.length) hits.push({ b, c: c + 1, v: v + 1, verse, at });
+        }));
+      }
+      say(`Searching… ${Math.min(i + 6, wanted.length)} of ${wanted.length} books`);
+    }
+    return report(my, it, hits, { lemmas, failed, label: describeQuery(q, near) });
+  }
+
+  function describeQuery(q, near) {
+    const bits = [
+      lemma.value.trim() && `lemma ${lemma.value.trim()}`, form.value.trim() && `form ${form.value.trim()}`, q.language,
+      Object.values(q.feats).filter(Boolean).join(' '),
+      near && `${near.not ? 'without' : 'with'} ${nearWord.value.trim()}${near.within ? ` within ${near.within} ${near.within === 1 ? 'word' : 'words'}` : ' in the verse'}`,
+    ];
+    return bits.filter(Boolean).join(', ');
+  }
+
+  // The English words that stand for the matched words, verse by verse. Each number's whole King James usage list is
+  // read; for a noun, verb or adjective the helper words in it ("be", "to") do not count.
+  async function renderings(it, hits) {
+    if (!item(RENDER_TEXT)) return null;
+    const content = new Map(); // number -> is it (in this search) a noun, verb or adjective
+    for (const h of hits) {
+      for (const i of h.at) {
+        const main = decode(h.verse[i][3], it.lang)?.parts.some((p) => ['noun', 'verb', 'adjective'].includes(p.pos));
+        for (const id of (h.verse[i][2] || '').split(' ').filter(Boolean)) content.set(id, main);
+      }
+    }
+    const [entries, english] = await Promise.all([
+      Promise.all([...content.keys()].map(async (id) => [id, usageHeads((await getStrongs(id))?.use, content.get(id))])),
+      Promise.all([...new Set(hits.map((h) => h.b))].map(async (b) => [b, await getBook(RENDER_TEXT, b)]))]);
+    const gl = Object.fromEntries(entries.map(([id, [primary, weak]]) => [id, ['', '', primary, weak]]));
+    const text = Object.fromEntries(english);
+    for (const h of hits) {
+      const s = plain(text[h.b]?.c[h.c - 1]?.[h.v - 1]);
+      // only the matched words are paired, so that other words cannot take theirs
+      const all = contextGlosses(h.at.map((i) => h.verse[i]), gl, s);
+      h.words = all.map((x) => (x.ctx ? { w: x.g, at: x.at } : null));
+    }
+    return true;
+  }
+
+  async function report(my, it, hits, { lemmas, failed, label }) {
+    const total = hits.reduce((n, h) => n + h.at.length, 0);
+    const where = scope.selectedOptions[0]?.textContent || '';
+    const summary = el('p', { class: 'summary', role: 'status', tabindex: -1 },
+      `${count(total)} ${total === 1 ? 'occurrence' : 'occurrences'} in ${count(hits.length)} ${hits.length === 1 ? 'verse' : 'verses'}, ${where}, ${it.short}: ${label}.`);
+    const warn = failed.length ? el('p', { class: 'note' }, `${failed.length} books could not be loaded, so the counts are incomplete.`) : '';
+    if (!total) { out.replaceChildren(summary, warn); return; }
+    const byBook = el('div', {});
+    const byWord = el('div', {}, el('p', { class: 'muted' }, 'Working out English renderings…'));
+    const tools = el('div', { class: 'row' });
+    const list = el('ul', { class: 'hits' });
+    const more = el('div', { class: 'row' });
+    out.replaceChildren(summary, warn, byBook, byWord, tools, list, more);
+    const native = await getNative(it.id);
+    if (my !== seq) return;
+
+    const only = { b: '', w: '' };
+    let shown = 0;
+    let groups = null; // rendering key -> { label, n }
+    const keyOf = (w) => (w ? w.w.toLowerCase().replace(/(’s|'s)$/, '') : NONE);
+    // the hits under the chosen book and rendering, each with only the matched words that belong
+    const chosen = () => hits.flatMap((h) => {
+      if (only.b && h.b !== only.b) return [];
+      if (!only.w) return [h];
+      const keep = h.at.map((_, k) => k).filter((k) => keyOf(h.words[k]) === only.w);
+      return keep.length ? [{ ...h, at: keep.map((k) => h.at[k]), words: keep.map((k) => h.words[k]) }] : [];
+    });
+
+    function marked(text, spans, attrs) {
+      const node = el('span', attrs);
+      let end = 0;
+      for (const [a, z] of spans) { node.append(text.slice(end, a), el('mark', {}, text.slice(a, z))); end = z; }
+      node.append(text.slice(end));
+      return node;
+    }
+    async function row(h) {
+      const trans = item(transPick.value);
+      const [book, tn] = await Promise.all([trans ? getBook(trans.id, h.b) : null, trans ? getNative(trans.id) : {}]);
+      const s = plain(book?.c[h.c - 1]?.[h.v - 1]);
+      // only the text the renderings were read from can have them marked
+      const at = trans?.id === RENDER_TEXT && h.words ? new Set(h.words.filter(Boolean).map((w) => w.at)) : new Set();
+      const spans = [...s.matchAll(ENGLISH_WORD)].flatMap((m, i) => (at.has(i) ? [[m.index, m.index + m[0].length]] : []));
+      const own = ownNumbers(tn, h.b, h.c, h.v);
+      return el('li', {},
+        el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b: h.b, c: h.c, v: h.v }) }, numbered(native, h)),
+        ' ', marked(plain(h.verse), tokenRanges(h.verse, ((set) => (t) => set.has(t))(new Set(h.at.map((i) => h.verse[i])))), { class: 'rt orig-line', lang: htmlLang(it), dir: isRtl(it.lang) ? 'rtl' : 'ltr' }),
+        el('span', { class: 'hit' }, el('span', { class: 'tag' }, trans ? `${trans.short}${own ? ` ${own}` : ''}` : ''), s ? marked(s, spans, { class: 'rt' }) : el('span', { class: 'muted' }, '(not in this text)')),
+        el('span', { class: 'hit muted' }, h.at.map((i) => `${h.verse[i][0].replace(/^[^\p{L}]+|[^\p{L}\p{M}’]+$/gu, '')}: ${describe(h.verse[i][3], it.lang)}`).join('; ')));
+    }
+    async function page() {
+      const all = chosen();
+      const next = all.slice(shown, shown + PAGE);
+      shown += next.length;
+      const rows = await Promise.all(next.map(row));
+      if (my !== seq) return;
+      list.append(...rows);
+      more.replaceChildren(...(all.length > shown ? [el('button', { class: 'btn', type: 'button', onclick: page }, `Show ${count(Math.min(PAGE, all.length - shown))} more of ${count(all.length - shown)} verses`)] : []));
+    }
+    function redraw() {
+      shown = 0;
+      list.replaceChildren();
+      paintCounts();
+      paintTools();
+      page();
+    }
+    function buttons(entries, key) {
+      return el('div', { class: 'bookcounts' }, ...[['', `All`], ...entries].map(([v, text]) => el('button', {
+        class: 'btn', type: 'button', 'aria-pressed': String(only[key] === v), onclick: () => { only[key] = v; redraw(); },
+      }, text)));
+    }
+    const openState = { b: false, w: false };
+    function disclosure(key, title, entries) {
+      const d = el('details', { class: 'bybook', open: openState[key] }, el('summary', {}, title), buttons(entries, key));
+      d.addEventListener('toggle', () => { openState[key] = d.open; });
+      return d;
+    }
+    function paintCounts() {
+      const per = new Map();
+      for (const h of hits) per.set(h.b, (per.get(h.b) || 0) + h.at.length);
+      byBook.replaceChildren(disclosure('b', `Occurrences by book (${per.size} ${per.size === 1 ? 'book' : 'books'})`,
+        [...per].map(([b, n]) => [b, `${bookOf(b)?.name || b} ${count(n)}`])));
+      if (groups) {
+        byWord.replaceChildren(
+          disclosure('w', `Occurrences by English rendering (estimated, ${item(RENDER_TEXT).short})`,
+            [...groups].sort((a, z) => z[1].n - a[1].n).map(([k, g]) => [k, `${g.label} ${count(g.n)}`])),
+          el('p', { class: 'muted' }, 'Renderings are matched by computer from the King James usage lists in Strong’s, one verse at a time. They are not a checked word alignment.'));
+      }
+    }
+    function paintTools() {
+      const rows = chosen();
+      const n = rows.reduce((t, h) => t + h.at.length, 0);
+      tools.replaceChildren(el('button', { class: 'btn', type: 'button', onclick: () => exportCsv(rows) }, `Export CSV (${count(n)} rows)`));
+    }
+    async function exportCsv(rows) {
+      const trans = item(transPick.value);
+      const [tn, ...loaded] = await Promise.all([trans ? getNative(trans.id) : {}, ...[...new Set(rows.map((h) => h.b))].map(async (b) => [b, trans ? await getBook(trans.id, b) : null])]);
+      const text = Object.fromEntries(loaded);
+      const L = it.lang === 'he' ? lemmas : null;
+      const table = [['Reference (English numbering)', `Reference (${it.short} numbering)`, 'Book', 'Chapter', 'Verse', 'Word', 'Lemma', 'Strong’s', 'Parsing', 'Morphology code',
+        'English rendering (estimated, KJV)', 'Original verse', `Translation (${trans?.short || ''})`, `Translation numbering`, 'Original edition', 'License', 'Data version']];
+      for (const h of rows) {
+        h.at.forEach((i, k) => {
+          const t = h.verse[i];
+          table.push([refLabel(h), ownNumbers(native, h.b, h.c, h.v) || `${h.c}:${h.v}`, bookOf(h.b)?.name || h.b, h.c, h.v, t[0], lemmaOf(t, it.lang, L), t[2] || '',
+            describe(t[3], it.lang), t[3] || '', h.words?.[k]?.w || '', plain(h.verse), plain(text[h.b]?.c[h.c - 1]?.[h.v - 1]), ownNumbers(tn, h.b, h.c, h.v) || `${h.c}:${h.v}`,
+            it.name, it.license || '', manifest().build]);
+        });
+      }
+      download(`concordance-${it.id}.csv`, csv(table));
+    }
+
+    paintCounts();
+    paintTools();
+    page();
+    summary.focus({ preventScroll: true });
+    if (!(await renderings(it, hits)) || my !== seq) { byWord.replaceChildren(); return; }
+    groups = new Map();
+    for (const h of hits) {
+      for (const w of h.words) {
+        const g = groups.get(keyOf(w)) || groups.set(keyOf(w), { label: keyOf(w), n: 0 }).get(keyOf(w));
+        g.n++;
+      }
+    }
+    paintCounts();
+    // the rows drawn before the renderings were known have no marks in the translation
+    shown = 0;
+    list.replaceChildren();
+    page();
+  }
+
+  // Fill the form from elsewhere (a clicked word, a lexicon entry) and search.
+  function run({ text, strongs, lemma: l, form: f, feats = {}, language }) {
+    const lang = strongs ? (strongs[0] === 'H' ? 'he' : 'grc') : null;
+    const fits = (id) => item(id)?.type === 'original' && (!lang || item(id).lang === lang);
+    const id = fits(text) ? text : originals.find((o) => fits(o.id))?.id;
+    if (!id) { out.replaceChildren(el('p', { class: 'muted' }, 'No original-language text is installed for this.')); return; }
+    textPick.value = id;
+    scope.value = '';
+    fillGrammar({ ...feats, language });
+    scope.value = '';
+    lemma.value = l || strongs || '';
+    form.value = f || '';
+    nearMode.value = '';
+    details.open = Object.values(feats).some(Boolean);
+    search();
+  }
+
+  // the two Greek texts and the Hebrew
+  if (originals.length) { fillGrammar(); out.replaceChildren(el('p', { class: 'muted' }, 'Search the Hebrew, Aramaic and Greek: by dictionary form, exact form, or grammar, for example every aorist passive of a verb in Paul.')); }
+  return { node, run };
+}

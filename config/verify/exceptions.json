@@ -1,0 +1,9 @@
+[
+ {"item": "kjv-ob", "match": "after \\('Wis', 19, 22\\)", "count": 2, "reason": "The prologue of Sirach, placed before its first chapter."},
+ {"item": "web-ob", "match": "'A Prayer of Jesus the son of Sirach\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},
+ {"item": "webbe", "match": "'A Prayer of Jesus the son of Sirach\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},
+ {"item": "bpm", "match": "'Oração de Jesus, filho de Sirac\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},
+ {"item": "bes", "match": "^text outside any verse after \\('\\w+', \\d+\\): .* in usfx/book/p$", "count": 159, "reason": "Paragraphs before a first verse: the chapter named in words ('Génesis dos.') and psalm superscriptions."},
+ {"item": "tftp", "match": "'Deus e vence o mal da sociedade humana\\.'", "reason": "The end of a chapter heading that the source closes too early (before 1 John 5:1)."},
+ {"item": "tftp", "match": "'da maneira como você se comporta\\.'", "reason": "The end of a book heading that the source closes too early (before 3 John 1)."}
+]

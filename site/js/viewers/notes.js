@@ -1,155 +1,444 @@
 import { el, copy, toast, norm } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getChapter } from '../core/data.js';
-import { fmtRef, parseOsis, books } from '../core/refs.js';
-import { store } from '../core/store.js';
+import { item, itemsOf, isText, getChapter } from '../core/data.js';
+import { books, fmtRef } from '../core/refs.js';
+import { store, download, today } from '../core/store.js';
+import { canEncrypt, encrypt, decrypt, isEncrypted } from './crypt.js';
+import { load } from '../core/state.js';
 import { plain } from '../core/text.js';
+import { defaultText } from '../ui/versions.js';
+
+const chapterOf = (r) => `${r.b}.${r.c}`;
+const refOf = (key) => {
+  const [b, c, v] = key.split('.');
+  return { b, c: +c, v: v ? +v : null };
+};
+const label = (key) => fmtRef(refOf(key));
+function byPlace(a, b) {
+  const x = refOf(a);
+  const y = refOf(b);
+  const order = (r) => { const i = books().findIndex((k) => k.id === r.b); return i < 0 ? 999 : i; };
+  return order(x) - order(y) || x.c - y.c || (x.v || 0) - (y.v || 0);
+}
+
+// The texts showing in the open Bible panes (collapsed panes only if there is nothing else).
+function textsOnScreen() {
+  const panes = load().panes;
+  const layers = (list) => [...new Set(list.flatMap((p) => p.cfg?.layers || [p.item]).filter((id) => isText(item(id))))];
+  let ids = layers(panes.filter((p) => !p.min));
+  if (!ids.length) ids = layers(panes);
+  const first = defaultText(itemsOf('bible', 'translation'));
+  return ids.length || !first ? ids : [first.id];
+}
+
+const WARNING = 'Notes are stored unencrypted in this browser: anyone using it can read them. Do not record names or anything else that identifies a person.';
+const PASSCODE_MIN = 8;
 
 export default {
   mount(ctx) {
     const { host, bar } = ctx;
-    let focus = bus.last('focusVerse') || null;
-    const out = el('div', { class: 'ws' });
-    host.append(out);
-
-    async function markdown() {
-      const p = ctx.passage();
-      const layer = itemsOf('bible')[0];
-      const rows = layer ? await getChapter(layer.id, p.b, p.c) : [];
-      const hl = store.highlights();
-      const lines = [`# ${fmtRef({ b: p.b, c: p.c })}`, ''];
-      const shown = (k) => store.note(k) && !store.isPrivate(k) ? store.note(k) : '';   // private notes never leave
-      const chapterNote = shown(`${p.b}.${p.c}`);
-      if (chapterNote) lines.push(chapterNote, '');
-      const ranges = store.allNotes().filter((n) => !n.private && n.key.startsWith(`${p.b}.${p.c}.`) && /-/.test(n.key));
-      rows.forEach((v, i) => {
-        const ref = `${p.b}.${p.c}.${i + 1}`;
-        for (const r of ranges) if (r.key.startsWith(`${ref}-`)) lines.push(`> **${keyLabel(r.key)}:** ${r.text.replace(/\n/g, '\n> ')}`, '');
-        lines.push(`${hl[ref] ? '==' : ''}**${i + 1}** ${plain(v)}${hl[ref] ? '==' : ''}`);
-        const n = shown(ref);
-        if (n) lines.push('', `> ${n.replace(/\n/g, '\n> ')}`, '');
-      });
-      return `${lines.join('\n')}\n${layer ? `\n(${layer.name})` : ''}`;
-    }
-
-    const keyLabel = (key) => fmtRef(parseOsis(key));
-    const sortKey = (k) => { const r = parseOsis(k); return [books().findIndex((b) => b.id === r.b), r.c || 0, r.v || 0]; };
-    const cmp = (a, b) => { const x = sortKey(a.key), y = sortKey(b.key); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; };
+    const places = ctx.item.id === 'places'; // the same pane, opened on the list
+    let view = places ? 'all' : 'chapter';
     let query = '';
-    let tagFilter = '';
-    const pass = (n) => (!tagFilter || n.tags.includes(tagFilter)) && (!query || norm(`${keyLabel(n.key)} ${n.text} ${n.tags.join(' ')}`).includes(norm(query)));
+    let kindShown = 'any';
+    let ask = null; // 'backup' or { file }: a passcode form that is open
+    const revealed = new Set(); // private notes shown in this pane since it was opened
+    let message = null; // the outcome of an import or erase, shown until the next one
+    let listSeq = 0;
+    // A verse chosen from a Bible pane. It may be in another chapter than the shared passage (the next chapter while
+    // scrolling, or an unlinked pane); it stays in view until the shared passage moves on.
+    let focus = null;
+    let at = '';
+    const setFocus = (r) => { focus = r; at = chapterOf(ctx.passage()); };
+    const seen = bus.last('focusVerse');
+    if (seen && chapterOf(seen) === chapterOf(ctx.passage())) setFocus(seen);
+    let textId = null; // the translation picked here, or the one the last note was asked from
+    let range = { key: '', from: '', to: '' };
 
-    function exportText(kind) { // kind: 'md' | 'html'; private notes are never included
-      const list = store.allNotes().filter((n) => !n.private && pass(n)).sort(cmp);
-      const hl = Object.keys(store.highlights()).sort();
-      if (kind === 'md') {
-        return `# Notes\n\n${list.map((n) => `## ${keyLabel(n.key)}\n\n${n.tags.length ? `Tags: ${n.tags.map((x) => `#${x}`).join(' ')}\n\n` : ''}${n.text}\n`).join('\n')}${hl.length ? `\n## Highlighted verses\n\n${hl.map((k) => keyLabel(k)).join('; ')}\n` : ''}`;
+    const out = el('div', { class: 'ws' });
+    const picker = el('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: importFile });
+    host.append(out, picker);
+
+    // ---- saving: typed text is stored shortly after typing stops, and at once before anything that could lose it ------
+    const waiting = new Map(); // note key -> { timer, box }
+    function commit(key) {
+      const w = waiting.get(key);
+      if (!w) return;
+      clearTimeout(w.timer);
+      waiting.delete(key);
+      store.setNote(key, w.box.value.trim());
+    }
+    const flush = () => [...waiting.keys()].forEach(commit);
+    const discard = () => { waiting.forEach((w) => clearTimeout(w.timer)); waiting.clear(); };
+    window.addEventListener('pagehide', flush);
+
+    function area(key, caption) {
+      const id = `note-${ctx.pane.uid}-${key}`;
+      const secret = store.isPrivate(key);
+      if (secret && store.note(key) && !revealed.has(key)) {
+        return el('div', { class: 'private-note' }, el('p', { class: 'muted' }, `${caption}: private, hidden.`),
+          el('button', { class: 'btn', type: 'button', onclick: () => { revealed.add(key); draw(); [...out.querySelectorAll('textarea')].find((t) => t.dataset.key === key)?.focus(); } }, 'Show private note'));
       }
-      const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-      return `<html><head><meta charset="utf-8"><title>Notes</title></head><body><h1>Notes</h1>${list.map((n) => `<h2>${esc(keyLabel(n.key))}</h2>${n.tags.length ? `<p><i>${n.tags.map((x) => `#${esc(x)}`).join(' ')}</i></p>` : ''}${n.text.split(/\n{2,}/).map((x) => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('')}`).join('')}${hl.length ? `<h2>Highlighted verses</h2><p>${esc(hl.map(keyLabel).join('; '))}</p>` : ''}</body></html>`;
-    }
-    function download(name, text, type) {
-      const a = el('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
-
-    function lockScreen() {
-      const input = el('input', { type: 'password', 'aria-label': 'Passcode', autocomplete: 'current-password' });
-      const go = async () => {
-        if (await store.unlock(input.value)) draw(); else toast('Wrong passcode');
-      };
-      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
-      out.replaceChildren(el('h2', {}, 'Notes are locked'), el('p', {}, 'Enter your passcode to read and write notes. Highlights still work.'), input, el('button', { class: 'btn', type: 'button', onclick: go }, 'Unlock'),
-        el('p', { class: 'muted' }, 'A forgotten passcode cannot be recovered. If you exported a copy, import it after clearing this browser’s data.'));
+      const box = el('textarea', { id, rows: key.split('.').length > 2 ? 4 : 8, dataset: { key } }, store.note(key));
+      box.addEventListener('input', () => {
+        clearTimeout(waiting.get(key)?.timer);
+        waiting.set(key, { box, timer: setTimeout(() => commit(key), 300) });
+      });
+      box.addEventListener('change', () => commit(key));
+      const wrap = el('div', { class: secret ? 'private-note' : null }, el('label', { class: 'muted', for: id }, caption), box);
+      const flag = el('input', { type: 'checkbox', checked: secret, onchange: (e) => {
+        revealed.add(key); // it stays in view while it is being worked on
+        store.setPrivate(key, e.target.checked); // before the text, so that it is never stored as a public note
+        commit(key);
+        wrap.className = e.target.checked ? 'private-note' : '';
+      } });
+      wrap.append(el('label', { class: 'tog' }, flag, 'Private: leave out of Export and Copy'));
+      return wrap;
     }
 
-    function draw() {
-      if (store.locked()) return lockScreen();
+    // ---- copying -----------------------------------------------------------------------------------------------
+    const chosenText = (ids) => (ids.includes(textId) ? textId : ids[0]);
+    // { from, to } as verse numbers, or null for the whole chapter.
+    function verses() {
+      const a = parseInt(range.from, 10) || 0;
+      const z = parseInt(range.to, 10) || 0;
+      if (!a && !z) return null;
+      if (!a) return { from: 1, to: z };
+      if (!z) return { from: a, to: a };
+      return { from: Math.min(a, z), to: Math.max(a, z) };
+    }
+    const passageName = (p, r) => fmtRef({ b: p.b, c: p.c, v: r?.from, ve: r && r.to > r.from ? r.to : undefined });
+
+    async function markdown(p) {
+      const r = verses();
+      const id = chosenText(textsOnScreen());
+      const it = id && item(id);
+      const rows = it ? await getChapter(id, p.b, p.c) : [];
+      const hl = store.highlights();
+      const lines = [`# ${passageName(p, r)}`, ''];
+      const chapterNote = store.publicNote(chapterOf(p));
+      if (chapterNote) lines.push(chapterNote, '');
+      let count = 0;
+      rows.forEach((v, i) => {
+        const n = i + 1;
+        if (v == null || (r && (n < r.from || n > r.to))) return;
+        count++;
+        const ref = `${p.b}.${p.c}.${n}`;
+        lines.push(`${hl[ref] ? '==' : ''}**${n}** ${plain(v)}${hl[ref] ? '==' : ''}`);
+        const note = store.publicNote(ref);
+        if (note) lines.push('', `> ${note.replace(/\n/g, '\n> ')}`, '');
+      });
+      if (!count) return null;
+      return `${lines.join('\n')}\n\n(${it.name})`;
+    }
+    async function copyPassage(p) {
+      flush();
+      let md = null;
+      try { md = await markdown(p); } catch { toast('The text could not be loaded'); return; }
+      if (md == null) toast('The chosen translation has no text for those verses');
+      else copy(md, 'Copied passage and notes as Markdown');
+    }
+
+    // Rebuilt when it is about to be used, as the Bible panes may have changed their texts since.
+    const textSelect = el('select', { 'aria-label': 'Translation to copy', onchange: (e) => { textId = e.target.value; } });
+    function fillTexts() {
+      const ids = textsOnScreen();
+      if (textSelect.dataset.ids !== ids.join()) {
+        textSelect.dataset.ids = ids.join();
+        textSelect.replaceChildren(...ids.map((id) => el('option', { value: id }, item(id).short || item(id).name)));
+      }
+      textSelect.value = chosenText(ids) || '';
+    }
+    host.addEventListener('pointerdown', fillTexts);
+    host.addEventListener('focusin', fillTexts);
+
+    function copyRow(p) {
+      const button = el('button', { class: 'btn', type: 'button', onclick: () => copyPassage(p) });
+      const name = () => button.replaceChildren(`Copy ${passageName(p, verses())} and notes (Markdown)`);
+      const number = (key, aria) => el('input', { class: 'vnum', type: 'number', min: 1, inputmode: 'numeric', 'aria-label': aria, value: range[key] || null,
+        oninput: (e) => { range[key] = e.target.value; name(); } });
+      name();
+      fillTexts();
+      return el('div', {},
+        el('div', { class: 'row' }, el('span', {}, 'Verses'), number('from', 'First verse to copy'), el('span', {}, 'to'), number('to', 'Last verse to copy'), textSelect),
+        el('p', { class: 'muted' }, 'Leave the verse boxes empty to copy the whole chapter.'),
+        el('div', { class: 'row' }, button));
+    }
+
+    // ---- this chapter ------------------------------------------------------------------------------------------
+    function shown() {
       const p = ctx.passage();
-      const chKey = `${p.b}.${p.c}`;
-      const vKey = focus && focus.b === p.b && focus.c === p.c ? `${chKey}.${focus.v}` : null;
-      const area = (key, label) => {
-        const t = el('textarea', { rows: key.split('.').length > 2 ? 4 : 8, 'aria-label': label }, store.note(key));
-        let timer;
-        t.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => store.setNote(key, t.value.trim()), 300); });
-        const tags = el('input', { type: 'text', value: store.tags(key).map((x) => `#${x}`).join(' '), placeholder: 'tags, e.g. #sermon #grace', 'aria-label': `Tags for ${label}` });
-        tags.addEventListener('change', () => { if (store.note(key)) store.setTags(key, tags.value.split(/[\s,]+/)); else toast('Write the note first, then add tags'); });
-        const priv = el('input', { type: 'checkbox', checked: store.isPrivate(key) });
-        priv.addEventListener('change', () => { if (store.note(key)) store.setPrivate(key, priv.checked); else { priv.checked = false; toast('Write the note first'); } });
-        return el('div', {}, el('label', { class: 'muted' }, label), t, el('div', { class: 'row' }, tags, el('label', {}, priv, ' private (never exported or copied)')));
-      };
-      const rangeIn = el('input', { type: 'text', placeholder: 'verses, e.g. 3-5', size: 10, 'aria-label': 'Verse range for a new note' });
-      const rangeKey = () => { const m = /^\s*(\d+)\s*[-–]\s*(\d+)\s*$/.exec(rangeIn.value); return m && +m[2] > +m[1] ? `${chKey}.${m[1]}-${m[2]}` : ''; };
-      const rangeBox = el('div', {});
-      rangeIn.addEventListener('change', () => { const k = rangeKey(); rangeBox.replaceChildren(k ? area(k, `Notes for verses ${rangeIn.value.trim()}`) : el('span', { class: 'muted' }, rangeIn.value ? 'Write a range like 3-5.' : '')); });
-      const hls = Object.keys(store.highlights()).filter((k) => k.startsWith(`${chKey}.`)).map((k) => +k.split('.')[2]).sort((a, b) => a - b);
-
-      const all = store.allNotes();
-      const tagSet = [...new Set(all.flatMap((n) => n.tags))].sort();
-      const search = el('input', { type: 'search', value: query, placeholder: 'Search notes', 'aria-label': 'Search all notes' });
-      const listBox = el('div', { class: 'notes-list' });
-      const fill = () => {
-        const rows = all.filter(pass).sort(cmp);
-        listBox.replaceChildren(...(rows.length ? rows.map((n) => el('div', { class: 'note' },
-          el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(parseOsis(n.key)) }, keyLabel(n.key)),
-          n.private ? el('em', { class: 'muted' }, ' (private)') : '', n.tags.length ? el('span', { class: 'muted' }, ` ${n.tags.map((x) => `#${x}`).join(' ')}`) : '',
-          el('div', {}, n.text.length > 240 ? `${n.text.slice(0, 240)}…` : n.text))) : [el('p', { class: 'muted' }, all.length ? 'No notes match.' : 'No notes yet.')]));
-      };
-      search.addEventListener('input', () => { query = search.value; fill(); });
-      const tagSel = el('select', { 'aria-label': 'Filter by tag' }, el('option', { value: '' }, 'All tags'), ...tagSet.map((x) => el('option', { value: x, selected: x === tagFilter }, `#${x}`)));
-      tagSel.addEventListener('change', () => { tagFilter = tagSel.value; fill(); });
-      fill();
-
-      const pc = store.encrypted()
-        ? el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { store.lock(); draw(); } }, 'Lock notes now'),
-          el('button', { class: 'btn', type: 'button', onclick: async () => { if (confirm('Remove the passcode and store notes unencrypted?')) { await store.disable(); toast('Passcode removed'); draw(); } } }, 'Remove passcode'))
-        : el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: async () => {
-          const a = prompt('Choose a passcode. It cannot be recovered if forgotten (export a copy first).');
-          if (!a) return;
-          if (prompt('Type it again') !== a) return toast('The two did not match');
-          try { await store.enable(a); toast('Notes are now encrypted in this browser'); draw(); } catch (err) { toast(err.message); }
-        } }, 'Encrypt notes with a passcode'));
-
-      out.replaceChildren(
-        el('h2', {}, fmtRef({ b: p.b, c: p.c })),
-        el('p', { class: 'note' }, 'Do not record people’s names or private circumstances in notes. Mark anything sensitive “private”: it is left out of copy and export. Notes stay only in this browser.'),
-        area(chKey, 'Notes for this chapter'),
-        vKey ? area(vKey, `Notes for verse ${focus.v}`) : el('p', { class: 'muted' }, 'Choose a verse number and “Add a note” for a verse-level note.'),
-        el('div', {}, el('label', { class: 'muted' }, 'Note on a verse range: '), rangeIn, rangeBox),
-        el('p', {}, el('strong', {}, 'Highlighted verses: '), hls.length ? hls.join(', ') : 'none yet'),
-        el('div', { class: 'row' },
-          el('button', { class: 'btn', type: 'button', onclick: async () => copy(await markdown(), 'Copied passage and notes as Markdown') }, 'Copy passage and notes (Markdown)')),
-        el('h3', {}, 'All notes'),
-        el('div', { class: 'row' }, search, tagSel),
-        listBox,
-        el('div', { class: 'row' },
-          el('button', { class: 'btn', type: 'button', onclick: () => download('thebible-notes.md', exportText('md'), 'text/markdown') }, 'Export list (Markdown)'),
-          el('button', { class: 'btn', type: 'button', onclick: () => download('thebible-notes.doc', exportText('html'), 'application/msword') }, 'Export list (Word)')),
-        el('p', { class: 'muted' }, 'The list exports respect the search and tag filter above and leave out private notes.'),
-        el('h3', {}, 'Backup and privacy'),
-        el('div', { class: 'row' },
-          el('button', { class: 'btn', type: 'button', onclick: exportAll }, 'Backup all (JSON, includes private)'),
-          el('label', { class: 'btn' }, 'Import', el('input', { type: 'file', accept: 'application/json', hidden: true, onchange: importFile }))),
-        pc,
-      );
+      const here = chapterOf(p);
+      if (focus && here !== at) {
+        if (here === chapterOf(focus)) at = here; else focus = null;
+      }
+      return focus || p;
     }
+
+    function chapterView() {
+      const cur = ctx.passage();
+      const s = shown();
+      const p = { b: s.b, c: s.c };
+      const chKey = chapterOf(p);
+      const here = chKey === chapterOf(cur);
+      const v = focus ? focus.v : cur.v;
+      // Prefill the copy range from a verse or range chosen in the reference.
+      const cv = here ? cur.v : null;
+      const key = `${chKey}:${cv}:${cur.ve}`;
+      if (range.key !== key) {
+        const to = cv && cur.ve ? (cur.ve >= cv ? cur.ve : 999) : null; // a range running into the next chapter: to the end
+        range = { key, from: cv ? String(cv) : '', to: to ? String(to) : '' };
+      }
+      const hls = Object.keys(store.highlights()).filter((k) => k.startsWith(`${chKey}.`)).map((k) => +k.split('.')[2]).sort((a, b) => a - b);
+      return [
+        el('h2', {}, fmtRef(p)),
+        el('p', { class: 'note privacy' }, WARNING),
+        v ? area(`${chKey}.${v}`, `Notes for verse ${v}`) : el('p', { class: 'muted' }, 'Choose a verse number and “Add a note” for a verse-level note.'),
+        area(chKey, 'Notes for this chapter'),
+        el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', 'aria-pressed': !!store.bookmarks()[chKey],
+          onclick: () => { store.toggleBookmark(chKey); } }, store.bookmarks()[chKey] ? 'Remove chapter bookmark' : 'Bookmark this chapter')),
+        el('p', {}, el('strong', {}, 'Highlighted verses: '), hls.length ? hls.join(', ') : 'none yet'),
+        copyRow(p),
+      ];
+    }
+
+    // ---- everything -------------------------------------------------------------------------------------------
+    function goTo(key) {
+      focus = null;
+      if (!ctx.pane.linked) view = 'chapter'; // an unlinked pane moves only itself
+      ctx.goto(refOf(key));
+    }
+
+    function listView() {
+      const my = ++listSeq;
+      const notes = store.notes();
+      const hl = store.highlights();
+      const marks = store.bookmarks();
+      const keys = [...new Set([...Object.keys(marks), ...Object.keys(notes), ...Object.keys(hl)])].sort(byPlace);
+      const id = chosenText(textsOnScreen());
+      const status = el('p', { class: 'muted', role: 'status' });
+      const rows = keys.map((key) => {
+        const r = refOf(key);
+        const note = typeof notes[key] === 'string' ? notes[key] : '';
+        const hidden = !!note && store.isPrivate(key) && !revealed.has(key);
+        const quote = el('span', { class: 'rt' });
+        const kinds = [marks[key] ? 'bookmark' : null, note ? 'note' : null, hl[key] ? 'highlight' : null].filter(Boolean);
+        const named = kinds.map((k) => (k === 'note' && !r.v ? 'chapter note' : k)).join(', ');
+        const li = el('li', {},
+          el('button', { class: 'link', type: 'button', onclick: () => goTo(key) }, label(key)),
+          el('span', { class: 'muted' }, ` · ${named} `), quote,
+          marks[key] ? el('button', { class: 'link unmark', type: 'button', 'aria-label': `Remove the bookmark on ${label(key)}`,
+            onclick: () => { store.toggleBookmark(key); } }, 'Remove bookmark') : null,
+          hidden ? el('p', { class: 'muted private-note' }, 'Private note, hidden. ',
+            el('button', { class: 'link', type: 'button', onclick: () => { revealed.add(key); draw(); } }, 'Show'))
+            : note ? el('p', { class: `ntext${store.isPrivate(key) ? ' private-note' : ''}` }, note) : null);
+        const row = { li, kinds, hay: norm(`${label(key)} ${key} ${hidden ? '' : note}`) };
+        if (r.v && id) {
+          getChapter(id, r.b, r.c).then((ch) => {
+            if (my !== listSeq || ch[r.v - 1] == null) return;
+            const text = plain(ch[r.v - 1]);
+            quote.replaceChildren(text);
+            row.hay += ` ${norm(text)}`;
+            sift();
+          }).catch(() => {});
+        }
+        return row;
+      });
+      // Tags are #words typed in a note; private notes contribute none.
+      const tagsOf = (s) => [...new Set((s.match(/(?:^|\s)#([\p{L}\p{N}_-]+)/gu) || []).map((x) => x.trim().slice(1).toLowerCase()))];
+      const tagList = [...new Set(keys.filter((k) => typeof notes[k] === 'string' && !store.isPrivate(k)).flatMap((k) => tagsOf(notes[k])))].sort();
+      let tagShown = '';
+      rows.forEach((row, i) => { row.tags = store.isPrivate(keys[i]) ? [] : tagsOf(notes[keys[i]] || ''); });
+      // The notes as they may leave this browser: private ones are never included. Word opens the HTML as a .doc.
+      const shareable = () => keys.filter((k, i) => typeof notes[k] === 'string' && notes[k] && !store.isPrivate(k) && !rows[i].li.hidden);
+      const exportList = (kind) => {
+        const ks = shareable();
+        const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+        if (kind === 'md') download(`thebible-notes-list-${today()}.md`, `# Notes\n\n${ks.map((k) => `## ${label(k)}\n\n${notes[k]}\n`).join('\n')}`, 'text/markdown');
+        else download(`thebible-notes-list-${today()}.doc`, `<html><head><meta charset="utf-8"><title>Notes</title></head><body><h1>Notes</h1>${ks.map((k) => `<h2>${esc(label(k))}</h2>${notes[k].split(/\n{2,}/).map((x) => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('')}`).join('')}</body></html>`, 'application/msword');
+        toast(`${ks.length} note${ks.length === 1 ? '' : 's'} exported, private notes left out`);
+      };
+      function sift() {
+        const terms = norm(query).split(/\s+/).filter(Boolean);
+        let n = 0;
+        for (const row of rows) {
+          row.li.hidden = !(kindShown === 'any' || row.kinds.includes(kindShown)) || (tagShown && !row.tags.includes(tagShown)) || !terms.every((t) => row.hay.includes(t));
+          if (!row.li.hidden) n++;
+        }
+        status.textContent = !rows.length ? 'You have no bookmarks, notes or highlights yet. Tap a verse number to add one.'
+          : terms.length || kindShown !== 'any' || tagShown ? `${n} of ${rows.length} shown` : `${rows.length} ${rows.length > 1 ? 'places' : 'place'}`;
+      }
+      sift();
+      return [
+        el('h2', {}, 'My places'),
+        el('input', { type: 'search', class: 'nsearch', placeholder: 'Search your places', 'aria-label': 'Search bookmarks, notes and highlights', value: query || null,
+          oninput: (e) => { query = e.target.value; sift(); } }),
+        el('select', { 'aria-label': 'Which places to show', onchange: (e) => { kindShown = e.target.value; sift(); } },
+          ...[['any', 'Everything'], ['bookmark', 'Bookmarks'], ['note', 'Notes'], ['highlight', 'Highlights']].map(([v, l]) => el('option', { value: v, selected: kindShown === v }, l))),
+        tagList.length ? el('select', { 'aria-label': 'Show notes with a tag', onchange: (e) => { tagShown = e.target.value; sift(); } },
+          el('option', { value: '' }, 'All tags'), ...tagList.map((x) => el('option', { value: x }, `#${x}`))) : null,
+        el('div', { class: 'row' },
+          el('button', { class: 'btn', type: 'button', onclick: () => exportList('md') }, 'Export shown notes (Markdown)'),
+          el('button', { class: 'btn', type: 'button', onclick: () => exportList('doc') }, 'Export shown notes (Word)')),
+        status,
+        el('ul', { class: 'mynotes' }, ...rows.map((row) => row.li)),
+      ];
+    }
+
+    // ---- export, import, erase ----------------------------------------------------------------------------------
+    const n = (x, one) => `${x} ${one}${x === 1 ? '' : 's'}`;
     function exportAll() {
-      try { download('thebible-notes.json', store.export(true), 'application/json'); } catch (err) { toast(err.message); }
+      flush();
+      store.exportFile();
+      const left = store.privateCount();
+      message = `Exported.${left ? ` ${n(left, 'private note')} left out: ${left === 1 ? 'it is' : 'they are'} only in this browser unless you use “Back up with private notes”.` : ''}`;
+      draw();
+    }
+    async function makeBackup(pass, again) {
+      if (pass.length < PASSCODE_MIN) { message = `Use a passcode of at least ${PASSCODE_MIN} characters.`; return draw(); }
+      if (pass !== again) { message = 'The two passcodes are not the same.'; return draw(); }
+      flush();
+      try {
+        const plainText = store.export({ all: true });
+        const file = await encrypt(plainText, pass);
+        if ((await decrypt(file, pass)) !== plainText) throw new Error('the backup did not read back');
+        download(`thebible-backup-private-${today()}.json`, file, 'application/json');
+        store.markExported({ all: true });
+        ask = null;
+        message = 'Backup made, private notes included. Keep the passcode safe: without it the file cannot be opened. Your notes here are unchanged.';
+      } catch (err) { message = `The backup could not be made: ${err.message}`; }
+      draw();
+    }
+    function finishImport(text) {
+      try {
+        flush();
+        const r = store.import(text);
+        message = [`Imported ${n(r.added, 'new note')} and ${n(r.highlights, 'new highlight')}.`,
+          r.bookmarks || r.handouts ? `Also ${n(r.bookmarks, 'bookmark')} and ${n(r.handouts, 'handout')}.` : '',
+          r.same ? `${n(r.same, 'note')} already here.` : '',
+          r.combined.length ? `${n(r.combined.length, 'note')} differed from yours, so both versions were kept together: ${r.combined.map(label).join(', ')}.` : '',
+          r.skipped ? `Left out as unreadable: ${r.skipped}.` : '',
+          r.saved ? '' : 'This browser could not save them: they will be lost when the page is closed.'].filter(Boolean).join(' ');
+      } catch (err) { message = `Import failed: ${err.message}`; }
+      draw();
     }
     async function importFile(e) {
-      try { store.import(await e.target.files[0].text()); toast('Imported'); draw(); } catch (err) { toast(`Import failed: ${err.message}`); }
+      const file = e.target.files[0];
       e.target.value = '';
+      if (!file) return;
+      let text;
+      try { text = await file.text(); } catch (err) { message = `Import failed: ${err.message}`; return draw(); }
+      if (!isEncrypted(text)) return finishImport(text);
+      ask = { file: text };
+      message = null;
+      draw();
+      out.querySelector('input[type="password"]')?.focus();
     }
-    // Another pane scrolling must not replace a box that is being typed in: redraw once it loses focus.
-    function follow() {
+    async function openBackup(pass) {
+      try {
+        const text = await decrypt(ask.file, pass);
+        ask = null;
+        finishImport(text);
+      } catch (err) { message = `Import failed: ${err.message}`; draw(); }
+    }
+    function passcodeForm() {
+      const making = ask === 'backup';
+      const field = (label2, auto) => el('input', { type: 'password', autocomplete: auto, 'aria-label': label2, placeholder: label2 });
+      const one = field('Passcode', making ? 'new-password' : 'current-password');
+      const two = making ? field('Passcode again', 'new-password') : null;
+      return el('form', { class: 'passform', onsubmit: (e) => { e.preventDefault(); if (making) makeBackup(one.value, two.value); else openBackup(one.value); } },
+        el('p', { class: 'muted' }, making
+          ? `Makes one file holding everything, private notes included, encrypted with a passcode of at least ${PASSCODE_MIN} characters. A forgotten passcode cannot be recovered.`
+          : 'This backup is protected. Enter its passcode to import it.'),
+        el('div', { class: 'row' }, one, two,
+          el('button', { class: 'btn', type: 'submit' }, making ? 'Make backup' : 'Open'),
+          el('button', { class: 'btn', type: 'button', onclick: () => { ask = null; message = null; draw(); } }, 'Cancel')));
+    }
+    function eraseAll() {
+      flush();
+      const notes = Object.keys(store.notes()).length;
+      const hls = Object.keys(store.highlights()).length;
+      const ok = window.confirm(`Erase all your notes and highlights from this browser?\n\nThis removes ${n(notes, 'note')} (private ones too) and ${n(hls, 'highlight')}, in every book, with your bookmarks, reading-plan progress and handouts. It cannot be undone. To keep a copy, cancel and export first.\n\nFiles you have exported and text you have copied are not affected.`);
+      if (!ok) return;
+      discard();
+      revealed.clear();
+      message = store.erase() ? 'Your notes and highlights have been erased from this browser.' : 'This browser would not erase the notes. Clear this site’s data in the browser settings.';
+      query = '';
+      draw();
+    }
+
+    // ---- drawing -----------------------------------------------------------------------------------------------
+    function draw() {
+      flush(); // a new box must show what was just typed in the old one
+      const top = host.scrollTop;
+      listSeq++;
+      const last = store.lastExport();
+      const tab = (name, text) => el('button', { class: 'btn', type: 'button', 'aria-pressed': view === name,
+        onclick: () => { view = name; message = null; draw(); out.querySelector(`[data-view="${name}"]`)?.focus(); }, dataset: { view: name } }, text);
+      out.replaceChildren(
+        el('div', { class: 'row ntabs' }, tab('chapter', 'This chapter'), tab('all', 'My places')),
+        ...(view === 'all' ? listView() : chapterView()),
+        el('div', { class: 'row' },
+          el('button', { class: 'btn', type: 'button', onclick: exportAll }, 'Export all'),
+          canEncrypt() ? el('button', { class: 'btn', type: 'button', onclick: () => { ask = 'backup'; message = null; draw(); out.querySelector('input[type="password"]')?.focus(); } }, 'Back up with private notes') : null,
+          el('button', { class: 'btn', type: 'button', onclick: () => picker.click() }, 'Import'),
+          el('button', { class: 'btn danger', type: 'button', onclick: eraseAll }, 'Erase my notes')),
+        ask ? passcodeForm() : '',
+        message ? el('p', { class: 'note', role: 'status' }, message) : '',
+        el('p', { class: 'muted' }, `Notes and highlights are stored only in this browser. Export them to keep a copy or use them on another device. ${last ? `Last export: ${today(new Date(last))}.` : 'Not yet exported.'}`),
+      );
+      host.scrollTop = top;
+    }
+    // Something else changed what should show. A box that is being typed in is not replaced until it loses focus.
+    let deferred = null;
+    function redraw() {
       const box = document.activeElement;
-      if (box?.tagName === 'TEXTAREA' && out.contains(box)) box.addEventListener('blur', draw, { once: true });
-      else draw();
+      // nor is a passcode being typed
+      if (box?.type === 'password' && out.contains(box)) return;
+      if (box?.tagName !== 'TEXTAREA' || !out.contains(box)) return draw();
+      if (box === deferred) return;
+      deferred = box;
+      // Later, not during the blur itself: a redraw removes the box, which would blur it again.
+      box.addEventListener('blur', () => setTimeout(() => { if (out.contains(box)) draw(); }), { once: true });
     }
-    bar.append(el('p', { class: 'muted' }, 'Your notes follow the passage you are reading.'));
+    // The list of everything does not depend on the passage, and must not be rebuilt while it is being read.
+    const moved = () => { if (view === 'chapter') redraw(); };
+
+    bar.append(el('p', { class: 'muted' }, places ? 'Everything you have marked or written, in Bible order.' : 'Your notes follow the passage you are reading.'));
     draw();
-    const un = bus.on('focusVerse', (r) => { focus = r; draw(); });
-    return { refresh: draw, follow, destroy: un };
+    // A text box prints only what is in view unless it is made as tall as its text.
+    const grow = () => out.querySelectorAll('textarea').forEach((t) => { if (t.scrollHeight) t.style.height = `${t.scrollHeight + 4}px`; });
+    window.addEventListener('beforeprint', grow);
+    const onStorage = () => redraw(); // changed in another tab
+    window.addEventListener('storage', onStorage);
+    const off = [
+      bus.on('focusVerse', (r) => {
+        if (chapterOf(r) !== chapterOf(shown())) return; // only "Add a note" moves the pane to another chapter
+        setFocus(r);
+        moved();
+      }),
+      bus.on('noteAt', (r) => {
+        setFocus({ b: r.b, c: r.c, v: r.v });
+        if (r.layer) textId = r.layer;
+        view = 'chapter';
+        draw();
+        const key = `${chapterOf(r)}.${r.v}`;
+        [...out.querySelectorAll('textarea')].find((t) => t.dataset.key === key)?.focus({ preventScroll: true });
+        host.scrollTop = 0;
+      }),
+      bus.on('highlights', redraw),
+      bus.on('bookmarks', redraw),
+    ];
+    return {
+      refresh: moved,
+      follow: moved,
+      destroy() {
+        flush();
+        off.forEach((un) => un());
+        window.removeEventListener('pagehide', flush);
+        window.removeEventListener('storage', onStorage);
+        window.removeEventListener('beforeprint', grow);
+      },
+    };
   },
 };

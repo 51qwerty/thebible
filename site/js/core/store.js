@@ -1,128 +1,288 @@
-// Personal data (highlights and notes) in this browser's localStorage, with export/import.
-//
-// Shape (version 2, unchanged for existing users): { highlights: {ref: 1}, notes: {key: text} }.
-// Added later, all optional so old data and old exports keep working:
-//   tags:    { key: ["word", ...] }     private: { key: 1 }     (a "private" note never leaves the browser)
-// A note key is "Gen.1" (chapter), "Gen.1.1" (verse) or "Gen.1.1-3" / "Gen.1.30-2.2" (range, from the first verse).
-// With a passcode, notes/tags/private are replaced in localStorage by { enc: {salt, iv, data} } and held in memory
-// only after unlock(). Highlights stay readable (they carry no text).
+// Personal data in this browser's localStorage, with export/import.
+// Stored as { highlights: { 'John.3.16': 1 }, notes: { 'John.3': '...', 'John.3.16': '...' },
+//   bookmarks: { 'John.3': time }, private: { 'John.3.16': 1 }, plans: { 'year.start': 'YYYY-MM-DD', 'year.3': 1 },
+//   handouts: { h1: { title, items } } }. Only highlights and notes are in older data; the rest is added as used.
+// A key in `private` marks that note as left out of exports and copies.
 import { suffix } from './env.js';
-import * as crypt from '../viewers/crypt.js';
+import { el } from './dom.js';
+import * as bus from './bus.js';
 
 const KEY = `thebible:v2${suffix}`;
-const empty = () => ({ highlights: {}, notes: {}, tags: {}, private: {} });
-const SECRET = ['notes', 'tags', 'private'];
-let mem = null;      // decrypted secrets while unlocked
-let cryptoKey = null;
-let salt = null;
-const ls = () => globalThis.localStorage;
+const DAMAGED = `${KEY}:damaged`; // a copy of stored data that could not be read, kept before anything replaces it
+const PARTS = ['highlights', 'notes', 'bookmarks', 'private', 'plans', 'handouts'];
+const empty = () => Object.fromEntries(PARTS.map((p) => [p, {}]));
+const BACKUP = `${KEY}:backup`; // when the data was last exported, and since when it has had changes that are not
+const CURRENT = `${KEY}:handout`; // the handout that "Add to handout" goes into
+const DAY = 864e5;
+const isMap = (x) => !!x && typeof x === 'object' && !Array.isArray(x);
+// Changes the browser refused to store (null = a removal). They stay in memory, so nothing on screen or in an export
+// is lost, and they are written with the next save that works.
+let pending = empty();
+const unsaved = () => PARTS.some((p) => Object.keys(pending[p]).length > 0);
+let blocked = false; // the stored data is unreadable and could not be copied aside: do not overwrite it
 
-function raw() {
-  try { return { ...empty(), ...JSON.parse(ls().getItem(KEY)) }; } catch { return empty(); }
+function stored() {
+  let raw = null;
+  blocked = false;
+  try {
+    raw = localStorage.getItem(KEY);
+    if (raw == null) return empty();
+    const d = JSON.parse(raw);
+    if (!isMap(d)) throw new Error('not an object');
+    return { ...d, ...Object.fromEntries(PARTS.map((p) => [p, isMap(d[p]) ? d[p] : {}])) };
+  } catch {
+    if (raw != null) {
+      try { localStorage.setItem(DAMAGED, raw); } catch { blocked = true; }
+      warn('The notes saved in this browser could not be read. A copy of the damaged data has been kept.');
+    }
+    return empty();
+  }
 }
-function read() {
-  const s = raw();
-  if (s.enc) { const m = mem || {}; for (const k of SECRET) s[k] = m[k] || {}; }
+function apply(s, patch) {
+  for (const part of PARTS) {
+    for (const [k, v] of Object.entries(patch[part] || {})) if (v == null) delete s[part][k]; else s[part][k] = v;
+  }
   return s;
 }
-let pending = Promise.resolve();
-function write(s) {
-  if (s.enc && !cryptoKey) { // locked: only the highlights can change
-    try { ls().setItem(KEY, JSON.stringify({ ...raw(), highlights: s.highlights })); } catch { /* storage unavailable */ }
-    return;
+const read = () => apply(stored(), pending);
+
+function save(patch) {
+  for (const part of PARTS) Object.assign(pending[part], patch[part]);
+  const s = read();
+  let ok = !blocked;
+  if (ok) {
+    try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { ok = false; }
   }
-  if (s.enc || cryptoKey) {
-    const secrets = Object.fromEntries(SECRET.map((k) => [k, s[k] || {}]));
-    mem = secrets;
-    const snapshot = { highlights: s.highlights, enc: s.enc };
-    pending = pending.then(async () => {
-      snapshot.enc = await crypt.seal(secrets, cryptoKey, salt);
-      try { ls().setItem(KEY, JSON.stringify(snapshot)); } catch { /* storage unavailable */ }
-    });
-    return;
+  if (ok) {
+    pending = empty();
+    document.querySelectorAll('.savefail').forEach((n) => n.remove());
+    changedSinceBackup(patch, s);
+  } else {
+    warn('Not saved: this browser refused to store your notes or highlights (storage is full or blocked). Copy your text, or use “Export all” in the Notes pane, before closing this page.');
   }
-  try { ls().setItem(KEY, JSON.stringify(s)); } catch { /* storage unavailable */ }
+  paint(s);
+  return ok;
 }
-const clean = (o) => Object.fromEntries(Object.entries(o || {}).filter(([k, v]) => k && v));
+
+// A warning that stays until dismissed: a passing message is too easy to miss when work is at stake.
+function warn(message) {
+  document.querySelectorAll('.savefail').forEach((n) => n.remove());
+  const box = el('div', { class: 'savefail', role: 'alert' }, el('span', {}, message),
+    el('button', { class: 'btn', type: 'button', onclick: () => box.remove() }, 'Dismiss'));
+  document.body.append(box);
+}
+globalThis.window?.addEventListener?.('beforeunload', (e) => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
+
+// Keep the verses already on screen in step with what is stored.
+function paint(s) {
+  for (const row of document.querySelectorAll('.verse')) {
+    const ref = row.dataset.ref;
+    row.classList.toggle('hl', !!s.highlights[ref]);
+    row.classList.toggle('noted', !!s.notes[ref]);
+    row.classList.toggle('marked', !!s.bookmarks[ref]);
+    const num = row.querySelector('.num');
+    if (!num) continue;
+    num.setAttribute('aria-pressed', String(!!s.highlights[ref]));
+    if (s.notes[ref]) num.setAttribute('title', 'Has a note'); else num.removeAttribute?.('title');
+  }
+}
+
+// ---- backups ----------------------------------------------------------------------------------------------------
+const backupState = () => {
+  try { const m = JSON.parse(localStorage.getItem(BACKUP)); return isMap(m) ? m : {}; } catch { return {}; }
+};
+const setBackupState = (m) => { try { localStorage.setItem(BACKUP, JSON.stringify(m)); } catch { /* only a reminder is lost */ } };
+function changedSinceBackup(patch, s) {
+  const m = backupState();
+  const isPrivate = (k) => !!s.private[k];
+  const secret = Object.keys(patch.private || {}).length || Object.keys(patch.notes || {}).some(isPrivate);
+  const open = Object.keys(patch.notes || {}).some((k) => !isPrivate(k)) || Object.values(patch.private || {}).includes(null)
+    || PARTS.some((p) => p !== 'notes' && p !== 'private' && Object.keys(patch[p] || {}).length);
+  if (secret) m.privSince ||= Date.now();
+  if (open) m.since ||= Date.now();
+  setBackupState(m);
+}
+const privateNotes = (s) => Object.keys(s.private).filter((k) => s.notes[k]);
+// Whether an export is overdue: never exported and a week has passed (at once for data from before this was recorded),
+// or two weeks since the last one with changes since. Private notes are only covered by the passcode backup.
+function backupDue(now = Date.now()) {
+  const s = read();
+  const m = backupState();
+  if (m.snooze > now) return null;
+  const overdue = (last, since) => (last ? !!since && now - last > 14 * DAY : !since || now - since > 7 * DAY);
+  const secret = privateNotes(s).length;
+  const open = Object.keys(s.notes).length - secret
+    + ['highlights', 'bookmarks', 'plans', 'handouts'].reduce((n, p) => n + Object.keys(s[p]).length, 0);
+  const due = { open: open > 0 && overdue(m.last, m.since), secret: secret > 0 && overdue(m.privLast, m.privSince) };
+  return due.open || due.secret ? due : null;
+}
+export const today = (d = new Date()) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+export function download(name, content, type) {
+  const a = el('a', { href: URL.createObjectURL(new Blob([content], { type })), download: name });
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+function remind() {
+  const due = backupDue();
+  if (!due || document.querySelector('.savefail, .backupnote')) return;
+  const later = () => { setBackupState({ ...backupState(), snooze: Date.now() + 7 * DAY }); box.remove(); };
+  const message = due.open
+    ? 'Your notes are kept only in this browser, which can lose them. Export a copy to keep somewhere safe.'
+    : 'Your private notes have no recent backup. Open Notes and choose “Back up with private notes”.';
+  const box = el('div', { class: 'backupnote', role: 'status' }, el('span', {}, message),
+    due.open ? el('button', { class: 'btn', type: 'button', onclick: () => { store.exportFile(); box.remove(); } }, 'Export now') : null,
+    el('button', { class: 'btn', type: 'button', onclick: later }, 'Remind me later'));
+  document.body.append(box);
+}
+if (globalThis.window && globalThis.document?.body) setTimeout(remind, 4000);
+
+// ---- import: nothing already here is ever replaced by something different ----------------------------------------
+const NOTE_KEY = /^[0-9A-Za-z]+\.\d+(\.\d+)?$/;
+const VERSE_KEY = /^[0-9A-Za-z]+\.\d+\.\d+$/;
+const tidy = (t) => String(t).replace(/\r\n?/g, '\n').trim();
+// Whether `part` is already in `whole` as complete paragraphs.
+const holds = (whole, part) => `\n\n${whole}\n\n`.includes(`\n\n${part}\n\n`);
+
+const HANDOUT_ID = /^h[a-z0-9]+$/;
+const PLAN_KEY = /^[a-z]+\.(start|\d+)$/;
+// A handout from a file is input like any other: only the known kinds of item, with the expected types.
+function cleanHandout(h) {
+  if (!isMap(h) || !Array.isArray(h.items)) return null;
+  const items = h.items.flatMap((x) => {
+    if (x?.k === 'h' || x?.k === 'c') return [{ k: x.k, s: String(x.s ?? '') }];
+    if (x?.k === 'p' && typeof x.b === 'string' && typeof x.t === 'string' && x.c > 0) {
+      return [{ k: 'p', b: x.b, c: +x.c, from: +x.from || null, to: +x.to || null, t: x.t }];
+    }
+    return [];
+  });
+  return { title: String(h.title ?? ''), items };
+}
+const newId = (prefix) => `${prefix}${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 
 export const store = {
   highlights: () => read().highlights,
+  notes: () => read().notes,
   toggleHighlight(ref) {
-    const s = read();
-    if (s.highlights[ref]) delete s.highlights[ref]; else s.highlights[ref] = 1;
-    write(s);
-    return !!s.highlights[ref];
+    const on = !read().highlights[ref];
+    save({ highlights: { [ref]: on ? 1 : null } });
+    bus.emit('highlights', ref);
+    return on;
+  },
+  bookmarks: () => read().bookmarks,
+  toggleBookmark(ref) {
+    const on = !read().bookmarks[ref];
+    save({ bookmarks: { [ref]: on ? Date.now() : null } });
+    bus.emit('bookmarks', ref);
+    return on;
   },
   note: (ref) => read().notes[ref] || '',
-  setNote(ref, text) {
-    const s = read();
-    if (store.locked()) return;
-    if (text) s.notes[ref] = text; else { delete s.notes[ref]; delete s.tags[ref]; delete s.private[ref]; }
-    write(s);
-  },
+  setNote: (ref, text) => save({ notes: { [ref]: text || null } }),
   notesIn: (prefix) => Object.entries(read().notes).filter(([k]) => k === prefix || k.startsWith(`${prefix}.`)),
-  allNotes: () => { const s = read(); return Object.entries(s.notes).map(([key, text]) => ({ key, text, tags: s.tags[key] || [], private: !!s.private[key] })); },
-  tags: (ref) => read().tags[ref] || [],
-  setTags(ref, list) {
-    const s = read();
-    const t = [...new Set(list.map((x) => x.trim().toLowerCase().replace(/^#/, '')).filter(Boolean))];
-    if (t.length) s.tags[ref] = t; else delete s.tags[ref];
-    write(s);
-  },
   isPrivate: (ref) => !!read().private[ref],
-  setPrivate(ref, on) {
+  setPrivate: (ref, on) => save({ private: { [ref]: on ? 1 : null } }),
+  // The note as it may leave this browser: nothing if it is marked private.
+  publicNote: (ref) => { const s = read(); return s.private[ref] ? '' : s.notes[ref] || ''; },
+  privateCount: () => privateNotes(read()).length,
+
+  plans: () => read().plans,
+  setPlan: (patch) => save({ plans: patch }),
+
+  handouts: () => read().handouts,
+  currentHandout() {
+    let id = null;
+    try { id = localStorage.getItem(CURRENT); } catch { /* storage unavailable */ }
+    const all = read().handouts;
+    return all[id] ? id : Object.keys(all).at(-1) || null;
+  },
+  chooseHandout(id) { try { localStorage.setItem(CURRENT, id); } catch { /* the newest is used instead */ } },
+  newHandout(title = '') {
+    const id = newId('h');
+    save({ handouts: { [id]: { title, items: [] } } });
+    store.chooseHandout(id);
+    return id;
+  },
+  saveHandout: (id, h) => save({ handouts: { [id]: h } }),
+  addToHandout(entry) {
+    const id = store.currentHandout() || store.newHandout();
+    const h = read().handouts[id];
+    const saved = save({ handouts: { [id]: { ...h, items: [...(h.items || []), entry] } } });
+    bus.emit('handout', id);
+    return { title: h.title || 'Untitled handout', saved };
+  },
+
+  // Private notes are left out unless `all` is asked for, which only the passcode backup does.
+  export({ all = false } = {}) {
     const s = read();
-    if (on) s.private[ref] = 1; else delete s.private[ref];
-    write(s);
+    if (!all) {
+      for (const k of Object.keys(s.private)) delete s.notes[k];
+      delete s.private;
+    }
+    return JSON.stringify({ app: 'thebible', version: 2, ...s }, null, 2);
   },
-  // ---- passcode -------------------------------------------------------------------------------------------
-  encrypted: () => !!raw().enc,
-  locked: () => !!raw().enc && !mem,
-  async enable(passcode) {
-    if (!crypt.available()) throw new Error('this browser has no WebCrypto (needs https or localhost)');
-    if (!passcode) throw new Error('choose a passcode');
-    const s = read();
-    salt = crypt.newSalt();
-    cryptoKey = await crypt.deriveKey(passcode, salt);
-    s.enc = {};
-    write(s);
-    await pending;
+  markExported({ all = false } = {}) {
+    const m = backupState();
+    m.last = Date.now();
+    delete m.since;
+    delete m.snooze;
+    if (all) { m.privLast = m.last; delete m.privSince; }
+    setBackupState(m);
+    document.querySelector('.backupnote')?.remove();
   },
-  async unlock(passcode) {
-    const r = raw();
-    if (!r.enc) return true;
-    const k = await crypt.keyFor(r.enc, passcode);
-    try { mem = { ...empty(), ...(await crypt.open(r.enc, k)) }; } catch { return false; }
-    cryptoKey = k; salt = Uint8Array.from(atob(r.enc.salt), (c) => c.charCodeAt(0));
-    return true;
+  exportFile() {
+    download(`thebible-notes-${today()}.json`, store.export(), 'application/json');
+    store.markExported();
   },
-  lock() { mem = null; cryptoKey = null; salt = null; },
-  async disable() {           // needs to be unlocked; writes everything back in plain form
-    if (store.locked()) throw new Error('unlock first');
-    const s = read();
-    delete s.enc; cryptoKey = null; mem = null; salt = null;
-    await pending;
-    ls().setItem(KEY, JSON.stringify(s));
-  },
-  flush: () => pending,
-  // ---- export / import -------------------------------------------------------------------------------------
-  // Private notes are never exported unless includePrivate is set (a backup for yourself, not a handout).
-  export(includePrivate = true) {
-    if (store.locked()) throw new Error('unlock first');
-    const s = read();
-    const keep = (k) => includePrivate || !s.private[k];
-    const pick = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => keep(k)));
-    return JSON.stringify({ app: 'thebible', version: 2, highlights: s.highlights, notes: pick(s.notes), tags: pick(s.tags), private: includePrivate ? s.private : {} }, null, 2);
-  },
+  lastExport: () => backupState().last || null,
+  backupDue,
+  // Where a note differs from the one here, both are kept. Returns what happened.
   import(text) {
     const d = JSON.parse(text);
-    if (d.app !== 'thebible') throw new Error('this is not a thebible export');
-    if (store.locked()) throw new Error('unlock first');
+    if (d?.app !== 'thebible') throw new Error('this is not a thebible export');
     const s = read();
-    Object.assign(s.highlights, d.highlights);
-    Object.assign(s.notes, clean(d.notes));
-    Object.assign(s.tags, d.tags || {});
-    Object.assign(s.private, d.private || {});
-    write(s);
+    const patch = empty();
+    const out = { added: 0, same: 0, combined: [], highlights: 0, bookmarks: 0, handouts: 0, skipped: 0 };
+    const entries = (part) => Object.entries(isMap(d[part]) ? d[part] : {});
+    for (const [k, v] of entries('notes')) {
+      if (!NOTE_KEY.test(k) || typeof v !== 'string') { out.skipped++; continue; }
+      const theirs = tidy(v);
+      const mine = tidy(s.notes[k] || '');
+      if (!theirs) continue;
+      if (!mine) { patch.notes[k] = theirs; out.added++; } else if (holds(mine, theirs)) out.same++;
+      else {
+        patch.notes[k] = holds(theirs, mine) ? theirs : `${mine}\n\n[From imported file]\n\n${theirs}`;
+        out.combined.push(k);
+      }
+    }
+    // Private on either side stays private.
+    for (const [k, v] of entries('private')) if (v && NOTE_KEY.test(k) && !s.private[k]) patch.private[k] = 1;
+    for (const [k, v] of entries('highlights')) {
+      if (!VERSE_KEY.test(k)) { out.skipped++; continue; }
+      if (v && !s.highlights[k]) { patch.highlights[k] = 1; out.highlights++; }
+    }
+    for (const [k, v] of entries('bookmarks')) {
+      if (!NOTE_KEY.test(k)) { out.skipped++; continue; }
+      if (v && !s.bookmarks[k]) { patch.bookmarks[k] = +v || Date.now(); out.bookmarks++; }
+    }
+    // Reading ticks are added together; a start date already here is kept.
+    for (const [k, v] of entries('plans')) if (PLAN_KEY.test(k) && v && !s.plans[k]) patch.plans[k] = v;
+    for (const [k, v] of entries('handouts')) {
+      const h = HANDOUT_ID.test(k) && cleanHandout(v);
+      if (!h) { out.skipped++; continue; }
+      const same = (x) => JSON.stringify(cleanHandout(x)) === JSON.stringify(h);
+      if (Object.values(s.handouts).some(same)) continue;
+      patch.handouts[s.handouts[k] ? newId('h') : k] = h; // a changed handout comes in beside the one here
+      out.handouts++;
+    }
+    out.saved = save(patch);
+    return out;
+  },
+  // Removes everything personal from this browser. Returns false if the browser refused.
+  erase() {
+    pending = empty();
+    let ok = true;
+    try { for (const k of [KEY, DAMAGED, BACKUP, CURRENT]) localStorage.removeItem(k); } catch { ok = false; }
+    if (ok) document.querySelectorAll('.savefail, .backupnote').forEach((n) => n.remove());
+    paint(read());
+    return ok;
   },
 };

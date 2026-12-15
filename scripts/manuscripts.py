@@ -9,6 +9,7 @@ without asking are shown as images. Everything else is a link (LINKS below). See
 Standard library only.
 """
 import bisect
+import hashlib
 import json
 import re
 import sys
@@ -23,6 +24,7 @@ from versify import kjv_counts, table  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "manuscripts"
+PINS = ROOT / "config" / "manuscripts.json"
 OUT = ROOT / "content" / "manuscript"
 CUDL = "https://cudl.lib.cam.ac.uk"
 CBL = "https://viewer.cbl.ie/viewer"
@@ -80,7 +82,19 @@ def get(url, data=None):
             time.sleep(5)
 
 
-def fetch():
+def check_pins(accept=False):
+    """Every file in sources/manuscripts must be the one recorded in config/manuscripts.json."""
+    pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.exists() else {}
+    for f in sorted(p for p in RAW.rglob("*") if p.is_file() and not p.name.startswith(".")):
+        name, digest = f.relative_to(RAW).as_posix(), hashlib.sha256(f.read_bytes()).hexdigest()
+        if name not in pins and not accept:
+            sys.exit(f"sources/manuscripts/{name}: not pinned in config/manuscripts.json. Review it, then run fetch --accept.")
+        if pins.setdefault(name, digest) != digest:
+            sys.exit(f"sources/manuscripts/{name} differs from the SHA-256 in config/manuscripts.json")
+    PINS.write_text(json.dumps(pins, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def fetch(accept=False):
     (RAW / "cbl").mkdir(parents=True, exist_ok=True)
     for name, url in FILES.items():
         if not (RAW / name).exists():
@@ -100,6 +114,7 @@ def fetch():
             time.sleep(0.2)
             if i % 50 == 0:
                 print(f"  Chester Beatty records: {i} of {len(wanted)}")
+    check_pins(accept)
     print(f"sources/manuscripts/ is complete ({len(wanted)} Chester Beatty records)")
 
 
@@ -263,7 +278,7 @@ def washington():
 KENNICOTT_ORDER = ("Gen Exod Lev Num Deut Josh Judg 1Sam 2Sam 1Kgs 2Kgs Isa Jer Ezek Hos Joel Amos Obad Jonah Mic Nah Hab "
                    "Zeph Hag Zech Mal 1Chr 2Chr Ps Prov Job Ruth Song Eccl Lam Esth Dan Ezra Neh").split()
 FIRST_PAGE, LAST_PAGE = 21, 891  # canvas numbers of Genesis 1 and the end of Nehemiah
-NOT_TEXT = set(range(244, 253)) | {449, 647, 648, 719, 720}  # carpet pages and blanks
+NOT_TEXT = set(range(244, 253)) | {449, 647, 648, 719}  # carpet pages and blanks
 # How far out an estimate is assumed to be, in pages. In tests on unseen pages the error was at most 0.13 of a page,
 # except one poetry page (Psalm 12) at 0.58.
 MARGIN, POETRY_MARGIN = 0.25, 0.75
@@ -313,12 +328,15 @@ def kennicott():
         near = [] if exact else [r for r in dict.fromkeys(
             f"{b}.{c}" for b, c, _ in span(edge[n] - slack, edge[n + 1] + slack)) if r not in refs]
         (b1, c1, v1), (b2, c2, v2) = here[0], here[-1]
-        last = f"{c2}:{v2}" if b1 == b2 else f"{NAMES[b2] if isinstance(NAMES[b2], str) else NAMES[b2][0]} {c2}:{v2}"
-        first = f"{NAMES[b1] if isinstance(NAMES[b1], str) else NAMES[b1][0]} {c1}:{v1}"
+        name = lambda b: NAMES[b] if isinstance(NAMES[b], str) else NAMES[b][0]  # noqa: E731
+        if exact:
+            text = f"{name(b1)} {c1}:{v1} to {c2}:{v2}" if b1 == b2 else f"{name(b1)} {c1}:{v1} to {name(b2)} {c2}:{v2}"
+        else:  # an estimate is only good to the chapter
+            text = f"about {name(b1)} {c1}" + ("" if (b1, c1) == (b2, c2) else f" to {c2}" if b1 == b2 else f" to {name(b2)} {c2}")
         canvas = canvases[page]
         service = canvas["images"][0]["resource"]["service"]["@id"]
         surface = canvas["@id"].rsplit("/", 1)[-1].removesuffix(".json")
-        entry = {"ref": refs, "label": f"{canvas['label']}: {'' if exact else 'about '}{first} to {last}",
+        entry = {"ref": refs, "label": f"{canvas['label']}: {text}",
                  "url": f"{service}/full/1400,/0/default.jpg", "thumb": f"{service}/full/400,/0/default.jpg",
                  "page": f"{BODLEIAN}/surfaces/{surface}/"}
         if near:
@@ -403,6 +421,7 @@ def write(item_id, meta, images=None):
 
 
 def build():
+    check_pins()
     for item_id, make, meta in ITEMS:
         images = make()
         if make not in (kennicott, sinaiticus):  # those two are already in page order
@@ -420,4 +439,4 @@ def build():
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"fetch": fetch, "import": build}.get(command, lambda: sys.exit(__doc__))()
+    {"fetch": lambda: fetch("--accept" in sys.argv), "import": build}.get(command, lambda: sys.exit(__doc__))()

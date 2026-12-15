@@ -1,0 +1,23 @@
+{
+ "id": "byz",
+ "type": "original",
+ "name": "Greek New Testament (Byzantine Majority, Robinson-Pierpont)",
+ "short": "Byzantine",
+ "lang": "grc",
+ "order": 3,
+ "year": 2018,
+ "license": "Public domain",
+ "license_url": "https://github.com/byztxt/byzantine-majority-text/blob/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/LICENSE",
+ "attribution": "The New Testament in the Original Greek: Byzantine Textform, Maurice A. Robinson and William G. Pierpont (2018 edition, 2023 adjustments), dedicated to the public domain.",
+ "description": "The Byzantine (Majority) Greek text with Strong's numbers and morphology on each word, for comparing with the Nestle 1904 and SBLGNT texts.",
+ "tagging": "source",
+ "versification": "org",
+ "source": "byztxt/byzantine-majority-text editions/rp2018-2023",
+ "source_url": "https://github.com/byztxt/byzantine-majority-text/tree/ec71074459e13b7ef9c3831fcc804d5e364f2dfc/editions/rp2018-2023/csv",
+ "repo_url": "https://github.com/byztxt/byzantine-majority-text",
+ "commit": "ec71074459e13b7ef9c3831fcc804d5e364f2dfc",
+ "coverage": "New Testament only (27 books)",
+ "partial": false,
+ "file": "text.json",
+ "note": "Strong's numbers and parsing are the edition's own. John 7:53-8:11 is included in John."
+}

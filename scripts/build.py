@@ -20,6 +20,7 @@ from pathlib import Path
 from canon import APOCRYPHA, NAMES, OT, ORDER
 from convert import LIMIT
 from lang_rules import candidates, fold, hebrew_roots, old_spelling
+from searchindex import build as search_index
 from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -237,7 +238,11 @@ def build_commentary(m):
     for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
         for c, entries in chapters.items():
             dump(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
-    return public(m, h=h.hexdigest()[:8], books=sorted(data))
+    chapters, shards, split = search_index(data)  # word index for searching the whole work, sharded like the dictionaries
+    dump(OUT / "commentary" / m["id"] / "_search" / "_chapters.json", chapters, h)
+    for k, sh in shards.items():
+        dump(OUT / "commentary" / m["id"] / "_search" / f"{k}.json", sh, h)
+    return public(m, h=h.hexdigest()[:8], books=sorted(data), features={"search": True, "search_split": split})
 
 
 def build_map(m):

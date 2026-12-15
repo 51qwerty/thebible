@@ -221,4 +221,4 @@ Texts copied from the project's earlier repository (`asv`, `darby`, `web`, `ylt`
 
 ## Tribal areas and routes on the map
 
-The twelve tribal areas and the five journey routes (Exodus, Paul) in `config/map-overlays.json` are hand-drawn approximations made for this site from the boundary lists in Joshua 13-19 and the itineraries in Numbers 33 and Acts. They are original work, public domain, and labelled approximate on the map. Route stops use the OpenBible.info place positions (CC BY 4.0).
+Events, journeys and some places come from Theographic Bible Metadata (CC BY-SA 4.0) and region outlines from OpenBible.info (CC BY 4.0); see `docs/MAPS_SOURCES.md`. The earlier hand-drawn tribal areas and routes were removed because no source exists for them.

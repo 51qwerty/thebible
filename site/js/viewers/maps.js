@@ -1,9 +1,10 @@
 import { el } from '../core/dom.js';
-import { getPlaces, itemsOf } from '../core/data.js';
+import { getPlaces, getJourneys, getRegion, itemsOf } from '../core/data.js';
+import { segmentsIn, mentionOrder } from '../core/routes.js';
 import { refList } from '../ui/reflist.js';
 import * as bus from '../core/bus.js';
 import { googleMapsUrl, osmUrl } from '../core/placeindex.js';
-import { fmtRef, parseOsis } from '../core/refs.js';
+import { fmtRef, parseOsis, books } from '../core/refs.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}, ...kids) => {
@@ -15,6 +16,7 @@ const s = (tag, a = {}, ...kids) => {
   return n;
 };
 const LIST = 80; // places listed at once; the rest are reached by searching or zooming
+const COLORS = { jesus: '#1b5e9e', paul1: '#b3261e', paul2: '#7b3fa0', paul3: '#1f7a3f', paul4: '#b7791f' };
 const names = (p) => [p.name, ...(p.alt || [])];
 
 // Which places get a name on the map: the most important first, and none that would cover another name.
@@ -46,11 +48,31 @@ export default {
     let here = false;
     let q = '';
     let foc = null; // { ids: Set, ref } when opened from a verse or chapter in the Bible text
-    let areas = [];
-    let routes = [];
-    let showAreas = false;
-    let route = null;
+    let jr = { events: [], routes: [] }; // journeys.json: Theographic events and routes
+    let route = null; // a route chosen from the list, shown whole
+    let showMention = false; // the order-of-mention path
+    let showRegions = false;
+    const regions = new Map(); // OpenBible outline files already fetched
     let pending = null;
+    const order = Object.fromEntries(books().map((b, i) => [b.id, i]));
+    const byId = new Map();
+    const scopeOf = () => foc?.scope || null;
+    // Segments to draw: those of every route that lie in or near the chapter or book, else the chosen route whole.
+    const active = () => {
+      const sc = scopeOf();
+      const rs = sc ? jr.routes : route ? [route] : [];
+      return rs.map((r) => ({ r, items: sc ? segmentsIn(r, sc, order) : (r.segs || []).map((seg) => ({ seg, near: false })) })).filter((x) => x.items.length);
+    };
+    // Coordinates of a segment's two ends [[lon, lat, name], ...] or the source's drawn line for Paul
+    const ends = (r, seg) => {
+      if (r.kind === 'lines') return r.lines[seg.line].map(([lo, la]) => [lo, la]);
+      return [seg.from, seg.to].map((id) => byId.get(id)).filter(Boolean).map((p) => [p.lon, p.lat]);
+    };
+    const nameOf = (r, x) => (r.kind === 'lines' ? x : byId.get(x)?.name) || 'a place not on this map';
+    const runText = (rs) => {
+      const [a, z] = (rs[0] || '').split('-');
+      return a ? fmtRef(parseOsis(a)) + (z ? `–${fmtRef(parseOsis(z))}` : '') + (rs.length > 1 ? ` +${rs.length - 1}` : '') : '';
+    };
     const bbox = (pts) => pts.reduce((b, [lo, la]) => [Math.min(b[0], la), Math.min(b[1], lo), Math.max(b[2], la), Math.max(b[3], lo)], [90, 180, -90, -180]);
     const fitTo = ([s0, w0, n0, e0]) => {
       const pw = Math.max((e0 - w0) * k * 1.3, full.w / 40);
@@ -60,21 +82,34 @@ export default {
     };
     const focusOn = (d) => {
       if (!d?.ids?.length) return;
-      foc = { ids: new Set(d.ids), ref: d.ref };
+      foc = { ids: new Set(d.ids), ref: d.ref, scope: d.scope || (d.ref && d.ref.v === undefined ? { b: d.ref.b, c: d.ref.c } : null) };
       q = '';
       sel = null;
       described = undefined;
       const ps = places.filter((p) => foc.ids.has(p.id));
-      if (ps.length) fitTo(bbox(ps.map((p) => [p.lon, p.lat])));
+      const pts = ps.map((p) => [p.lon, p.lat]);
+      for (const { r, items } of active()) for (const { seg, near } of items) if (!near) pts.push(...ends(r, seg));
+      if (pts.length) fitTo(bbox(pts));
+      if (showRegions) loadRegions().then(draw);
       draw();
     };
-    const showAreasToggle = el('label', { class: 'tog' }, el('input', { type: 'checkbox', onchange: (e) => { showAreas = e.target.checked; described = undefined; draw(); } }), 'Tribal areas');
-    const routeSel = el('select', { 'aria-label': 'Show a journey route', onchange: (e) => {
-      route = routes.find((r) => r.id === e.target.value) || null;
-      if (route) fitTo(bbox(route.pts));
+    const regionToggle = el('label', { class: 'tog', hidden: true }, el('input', { type: 'checkbox', onchange: async (e) => {
+      showRegions = e.target.checked;
+      if (showRegions) await loadRegions();
       described = undefined;
       draw();
-    } }, el('option', { value: '' }, 'No route'));
+    } }), 'Region outlines');
+    const mentionToggle = el('label', { class: 'tog', hidden: true }, el('input', { type: 'checkbox', onchange: (e) => { showMention = e.target.checked; described = undefined; draw(); } }), 'Order of mention');
+    const routeSel = el('select', { 'aria-label': 'Show a journey', onchange: (e) => {
+      route = jr.routes.find((r) => r.id === e.target.value) || null;
+      if (route) { const pts = route.segs.flatMap((sg) => ends(route, sg)); if (pts.length) fitTo(bbox(pts)); }
+      described = undefined;
+      draw();
+    } }, el('option', { value: '' }, 'No journey'));
+    async function loadRegions() {
+      const files = [...new Set(places.filter((p) => p.geo && (!foc || foc.ids.has(p.id))).map((p) => p.geo))].filter((f) => !regions.has(f));
+      await Promise.all(files.slice(0, 40).map(async (f) => regions.set(f, await getRegion(it.id, f))));
+    }
 
     const svg = s('svg', { class: 'map', role: 'img', 'aria-label': `Map: ${it.name}` });
     const list = el('ul', { class: 'plist' });
@@ -89,7 +124,7 @@ export default {
     bar.append(el('div', { class: 'searchbar' },
       el('input', { type: 'search', placeholder: 'Find a place', 'aria-label': 'Find a place', oninput: (e) => { q = e.target.value.toLowerCase(); draw(); } }),
       el('label', { class: 'tog' }, el('input', { type: 'checkbox', onchange: (e) => { here = e.target.checked; draw(); } }), 'Only this chapter'),
-      showAreasToggle, routeSel,
+      routeSel, regionToggle, mentionToggle,
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom in', onclick: () => zoom(0.6) }, '+'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom out', onclick: () => zoom(1.6) }, '−'),
       el('button', { class: 'btn', type: 'button', onclick: () => { vb = { ...full }; draw(); } }, 'Reset')));
@@ -117,17 +152,41 @@ export default {
       for (let lat = Math.ceil(S / 5) * 5; lat <= N; lat += 5) {
         parts.push(s('line', { x1: 0, y1: Y(lat), x2: full.w, y2: Y(lat), class: 'grat' }), s('text', { x: u * 0.3, y: Y(lat) - u * 0.3, class: 'glab', 'font-size': u * 1.1 }, `${lat}°N`));
       }
-      if (showAreas) {
-        for (const a of areas) {
-          parts.push(s('polygon', { points: a.pts.map(([lo, la]) => `${X(lo)},${Y(la)}`).join(' '), class: 'area', style: `fill:${a.color};stroke:${a.color}`, 'stroke-width': u * 0.2 }, s('title', {}, `${a.name} (approximate)`)));
-          const [cx, cy] = a.label || a.pts.reduce((m, [lo, la]) => [m[0] + lo / a.pts.length, m[1] + la / a.pts.length], [0, 0]);
-          parts.push(s('text', { x: X(cx), y: Y(cy), class: 'alab', 'text-anchor': 'middle', 'font-size': u * 1.3 }, a.name));
+      if (showRegions) {
+        for (const p of places) {
+          const g = p.geo && (!foc || foc.ids.has(p.id)) && regions.get(p.geo);
+          if (!g) continue;
+          for (const f of g.features || []) {
+            const t = f.geometry?.type;
+            const rings = t === 'Polygon' ? [f.geometry.coordinates] : t === 'MultiPolygon' ? f.geometry.coordinates : [];
+            for (const poly of rings) {
+              parts.push(s('path', { d: poly.map((ring) => `M${ring.map(([lo, la]) => `${X(lo)},${Y(la)}`).join('L')}Z`).join(''), class: 'area', style: 'fill:#8a5a00;stroke:#8a5a00;fill-opacity:.1', 'fill-rule': 'evenodd', 'stroke-width': u * 0.12 }, s('title', {}, `${p.name}: outline from OpenBible.info`)));
+            }
+            if (t === 'LineString') parts.push(s('polyline', { points: f.geometry.coordinates.map(([lo, la]) => `${X(lo)},${Y(la)}`).join(' '), class: 'area', style: 'fill:none;stroke:#8a5a00', 'stroke-width': u * 0.2 }));
+          }
         }
       }
-      if (route) {
-        parts.push(s('polyline', { points: route.pts.map(([lo, la]) => `${X(lo)},${Y(la)}`).join(' '), class: 'route', style: `stroke:${route.color || '#b3261e'}`, 'stroke-width': u * 0.35, 'stroke-dasharray': `${u * 0.9} ${u * 0.5}` }));
-        for (const st of route.stops || []) {
-          parts.push(s('circle', { cx: X(st[1]), cy: Y(st[2]), r: u * 0.5, class: 'stop' }, s('title', {}, st[0])), s('text', { x: X(st[1]) + u * 0.8, y: Y(st[2]) - u * 0.5, class: 'stl', 'font-size': u * 1.2, 'stroke-width': u * 0.4 }, st[0]));
+      if (foc?.scope && showMention) {
+        const mp = mentionOrder(places.filter((p) => foc.ids.has(p.id)), foc.scope, order);
+        if (mp.length > 1) parts.push(s('polyline', { points: mp.map((p) => `${X(p.lon)},${Y(p.lat)}`).join(' '), class: 'route', style: 'stroke:#666', 'stroke-width': u * 0.2, 'stroke-dasharray': `${u * 0.3} ${u * 0.5}` }, s('title', {}, 'Order of mention in the text, not a verified itinerary')));
+      }
+      for (const { r, items } of active()) {
+        const color = COLORS[r.id] || '#b3261e';
+        const seen = new Set();
+        items.forEach(({ seg, near }, i) => {
+          const pts = ends(r, seg);
+          if (pts.length < 2) return;
+          parts.push(s('polyline', { points: pts.map(([lo, la]) => `${X(lo)},${Y(la)}`).join(' '), class: 'route', style: `stroke:${color};opacity:${near ? 0.4 : 1}`, 'stroke-width': u * 0.3, 'stroke-dasharray': r.derived ? `${u * 0.9} ${u * 0.5}` : '' }, s('title', {}, `${r.name}: ${nameOf(r, seg.from)} to ${nameOf(r, seg.to)} (${runText(seg.r)})`)));
+          const [lo, la] = pts.at(-1);
+          const [lo0, la0] = pts.at(-2);
+          const ang = Math.atan2(-(la - la0), (lo - lo0) * k) * (180 / Math.PI); // an arrowhead at the end
+          parts.push(s('path', { d: `M${-u * 0.9},${-u * 0.45}L0,0L${-u * 0.9},${u * 0.45}Z`, transform: `translate(${X(lo)},${Y(la)}) rotate(${ang})`, style: `fill:${color};opacity:${near ? 0.4 : 1}` }));
+          if (!near) parts.push(s('text', { x: X(lo) + u * 0.5, y: Y(la) - u * 0.6, class: 'stl', 'font-size': u * 1, 'stroke-width': u * 0.35 }, String(i + 1)));
+          seen.add(seg);
+        });
+        if (r.kind === 'lines') {
+          const names = new Set(items.flatMap(({ seg }) => [seg.from, seg.to]));
+          for (const st of r.stops.filter((x) => names.has(x.name))) parts.push(s('circle', { cx: X(st.lon), cy: Y(st.lat), r: u * 0.45, class: 'stop' }, s('title', {}, st.name)), s('text', { x: X(st.lon) + u * 0.7, y: Y(st.lat) - u * 0.4, class: 'stl', 'font-size': u * 1, 'stroke-width': u * 0.35 }, st.name));
         }
       }
       // The chosen place first, then this chapter's, then those the Bible names most often.
@@ -154,9 +213,21 @@ export default {
       if (described === sel) return;
       described = sel;
       const note = [];
-      if (foc) note.push(el('p', {}, `Showing the places named in ${foc.ref ? fmtRef(foc.ref) : 'the passage'}. `, el('button', { class: 'link', type: 'button', onclick: () => { foc = null; vb = { ...full }; described = undefined; draw(); } }, 'Show all places')));
-      if (showAreas) note.push(el('p', { class: 'muted' }, 'Tribal areas are hand-drawn approximations from the boundary lists in Joshua 13-19, not surveyed borders: ', ...areas.flatMap((a) => [el('button', { class: 'link', type: 'button', onclick: () => { fitTo(bbox(a.pts)); draw(); } }, a.name), ' '])));
-      if (route) note.push(el('p', {}, el('strong', {}, route.name), ` ${route.note || ''} `, ...(route.refs || []).flatMap((r) => [el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(parseOsis(r)) }, fmtRef(parseOsis(r))), ' ']), el('span', { class: 'muted' }, ' The route is approximate.')));
+      if (foc) note.push(el('p', {}, `Showing the places named in ${foc.ref?.c ? fmtRef(foc.ref) : foc.ref ? (books().find((b) => b.id === foc.ref.b)?.name || foc.ref.b) : 'the passage'}. `, el('button', { class: 'link', type: 'button', onclick: () => { foc = null; vb = { ...full }; described = undefined; draw(); } }, 'Show all places')));
+      const act = active();
+      if (foc?.scope) {
+        const where = (books().find((b) => b.id === foc.scope.b)?.name || foc.scope.b) + (foc.scope.c ? ` ${foc.scope.c}` : '');
+        note.push(el('p', { class: 'muted' }, `${foc.ids.size} places named in ${where}. Route segments in or near it are drawn in the order of the route; numbers follow that order; fainter lines are in the neighbouring chapters.`));
+      }
+      for (const { r, items } of act) {
+        note.push(el('div', { class: 'legend' },
+          el('p', {}, el('span', { class: 'swatch', style: `background:${COLORS[r.id] || '#b3261e'}` }), ' ', el('strong', {}, r.name), ` (${items.filter((x) => !x.near).length}${items.some((x) => x.near) ? ` + ${items.filter((x) => x.near).length} near` : ''})`),
+          el('ol', {}, ...items.map(({ seg, near }) => el('li', { class: near ? 'muted' : '' }, `${nameOf(r, seg.from)} to ${nameOf(r, seg.to)} `, seg.r?.[0] ? el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(parseOsis(seg.r[0].split('-')[0])) }, runText(seg.r)) : null))),
+          el('p', { class: 'muted' }, `Source: ${r.source}. ${r.note}`)));
+      }
+      if (foc?.scope && showMention) note.push(el('p', { class: 'muted' }, 'Dotted grey line: order of mention in the text, not a verified itinerary.'));
+      if (showRegions) note.push(el('p', { class: 'muted' }, 'Region outlines are OpenBible.info’s, shaded darker where more of its sources agree.'));
+      if (!foc?.scope && !route) note.push(el('p', { class: 'muted' }, 'Open the map from the Bible text (a verse’s menu: Map of this chapter or book) to see its places and the journey segments in it.'));
       if (!sel) {
         info.replaceChildren(...note, el('p', { class: 'muted' }, it.basemapUrl ? 'Select a place.' : 'Select a place. No basemap image is installed, so places are shown on a coordinate grid (see docs/ADMIN.md to add one).'));
         return;
@@ -190,13 +261,14 @@ export default {
       zoom(e.deltaY < 0 ? 0.8 : 1.25, vb.x + ((e.clientX - r.left) / r.width) * vb.w, vb.y + ((e.clientY - r.top) / r.height) * vb.h);
     }, { passive: false });
 
-    getPlaces(it.id).then((d) => {
+    Promise.all([getPlaces(it.id), getJourneys(it.id)]).then(async ([d, j]) => {
       places = d.places || [];
-      areas = d.areas || [];
-      routes = d.routes || [];
-      routeSel.append(...routes.map((r) => el('option', { value: r.id }, r.name)));
-      showAreasToggle.hidden = !areas.length;
-      routeSel.hidden = !routes.length;
+      for (const p of places) byId.set(p.id, p);
+      jr = j;
+      routeSel.append(...jr.routes.map((r) => el('option', { value: r.id }, r.name)));
+      routeSel.hidden = !jr.routes.length;
+      regionToggle.hidden = !places.some((p) => p.geo);
+      mentionToggle.hidden = false;
       if (pending) { focusOn(pending); pending = null; } else draw();
     });
     const off = bus.on('mapFocus', (d) => (places.length ? focusOn(d) : (pending = d)));

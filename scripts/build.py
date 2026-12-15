@@ -518,6 +518,19 @@ def build_map(m):
         if not all(k in p for k in ("id", "name", "lat", "lon")):
             ERR.append(f"map/{m['id']}: place needs id, name, lat, lon: {p}")
     dump(OUT / "map" / m["id"] / "places.json", data, h)
+    # --- map journeys and region outlines (scripts/places_routes.py); delimited so merges stay simple
+    jf = m["_dir"] / "journeys.json"
+    if jf.exists():
+        dump(OUT / "map" / m["id"] / "journeys.json", json.loads(jf.read_text(encoding="utf-8")), h)
+    if m.get("regions_from"):  # OpenBible's own outline files, copied byte for byte
+        for p in data.get("places", []):
+            if p.get("geo"):
+                src = (m["_dir"] / m["regions_from"] / p["geo"]).resolve()
+                dst = OUT / "map" / m["id"] / "regions" / p["geo"]
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(src, dst)
+                h.update(dst.read_bytes())
+    # --- end map journeys
     extra = {}
     if m.get("basemap"):
         src = m["_dir"] / m["basemap"]
@@ -983,6 +996,8 @@ def main(argv=None):
         print("ERROR:", e)
     if ERR:
         sys.exit(1)
+    # OpenBible's region outlines are kept whole, unmodified and fetched one at a time, so they are exempt from the budget
+    files = [f for f in files if "regions" not in f[1].relative_to(OUT).parts[:3] or f[1].relative_to(OUT).parts[0] != "map"]
     if args.strict and files and files[0][0] > args.max_file_kb * 1024:
         sys.exit(f"File over {args.max_file_kb} KB budget: {files[0][1].relative_to(OUT)}")
 

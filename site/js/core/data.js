@@ -53,6 +53,8 @@ export async function getIncoming(id, at) {
 }
 export const getCommentary = (id, b, c) => (item(id)?.books?.includes(b) ? getJSON(url('commentary', id, `${b}/${c}.json`)).catch(() => []) : Promise.resolve([]));
 export const getPlaces = (id) => getJSON(url('map', id, 'places.json')).catch(() => ({ places: [] }));
+export const getJourneys = (id) => getJSON(url('map', id, 'journeys.json')).catch(() => ({ events: [], routes: [] })); // events and routes of the map (scripts/places_routes.py)
+export const getRegion = (id, file) => getJSON(url('map', id, `regions/${file}`)).catch(() => null); // OpenBible's own outline for a region
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));
 
 // The Hebrew or Greek text that covers a book (OT -> Hebrew, NT -> Greek).

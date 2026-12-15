@@ -36,15 +36,22 @@ def build():
     counts = kjv_counts()
     hand = json.loads((extras.ROOT / "config" / "places.json").read_text(encoding="utf-8"))
     rows = [json.loads(x) for x in extras.read("places/ancient.jsonl.gz").decode().splitlines() if x.strip()]
-    located = []
+    located, skipped = [], []
     for p in rows:
         found = best(p)
         refs = [r for r in (v["osis"] for v in p.get("verses", []))
                 if (m := re.fullmatch(r"(\w+)\.(\d+)\.(\d+)", r)) and 0 < int(m[3]) <= counts.get((m[1], int(m[2])), 0)]
+        allrefs = [v["osis"] for v in p.get("verses", [])]
+        for r in allrefs:
+            if r not in refs:
+                skipped.append(("verse link", p["friendly_id"], f"{r} is not a verse in the KJV numbering used here"))
         if found and refs and p.get("types") != ["people group"]:
             located.append((p, found, refs))
+        else:
+            skipped.append(("place", p["friendly_id"], "no position in the data" if not found else "no verse in the books and numbering this site uses" if not refs else "a people group, not a place"))
     shared = collections.Counter(base(p["friendly_id"]) for p, _, _ in located)
-    places, used = [], set()
+    places, used, regions = [], set(), {}
+    REGION_FILES = set(json.loads((extras.ROOT / "config" / "region-files.json").read_text(encoding="utf-8")))
     for p, (score, (lon, lat), modern), refs in located:
         key = p["friendly_id"]
         plain = base(key)
@@ -57,7 +64,9 @@ def build():
             position = f"Probably {where}." if where else "The position is probable, not certain."
         else:
             position = "The position is uncertain" + (f"; one proposal is {where}." if where else ".")
-        entry = {"id": p["id"], "name": name, "lat": round(lat, 4), "lon": round(lon, 4), "type": kind,
+        if p.get("geojson_file") in REGION_FILES:
+            regions[p["id"]] = p["geojson_file"]
+        entry = {"id": p["id"], "name": name, "lat": lat, "lon": lon, "type": kind,
                  "refs": refs, "desc": " ".join(filter(None, [hand["notes"].get(key), position]))}
         others = sorted({n for n in p.get("translation_name_counts", {}) if n.lower() != plain.lower()})
         if others:
@@ -70,19 +79,25 @@ def build():
     if missing:
         raise SystemExit(f"config/places.json: no such place: {', '.join(sorted(missing))}")
     places += hand["add"]
+    import places_routes
+    journeys, unmapped = places_routes.build(places, regions)
+    places_routes.report(skipped + unmapped, extras.ROOT / "docs" / "MAPS_UNMAPPED.md")
     places.sort(key=lambda p: p["name"])
     extras.write("map", "starter", {
         "meta.json": {
             "id": "starter", "type": "map", "name": "Places of the Bible", "short": "Places", "order": 1,
-            "license": "CC BY 4.0 (places); base map public domain",
-            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "license": "CC BY 4.0 (OpenBible places); CC BY-SA 4.0 (Theographic events, routes, added places); base map public domain",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
             "bounds": [26, 10, 44, 50], "basemap": "basemap.svg",
-            "description": "Every place in the Bible whose position has been proposed, with the verses that name it, on a "
+            "regions_from": "../../../sources/places/geometry", "description": "Every place in the Bible whose position has been proposed, with the verses that name it, on a "
                            "modern coastline. Many positions are uncertain; the map says which.",
-            "attribution": "Places: OpenBible.info Bible Geocoding Data (CC BY 4.0), shortened here; some coordinates come "
-                           "from OpenStreetMap (© OpenStreetMap contributors, ODbL). Base map: Natural Earth.",
+            "attribution": "Places and region outlines: OpenBible.info Bible Geocoding Data (CC BY 4.0), some coordinates from "
+                           "OpenStreetMap (© OpenStreetMap contributors, ODbL). Events, journeys and some further places: "
+                           "Theographic Bible Metadata (CC BY-SA 4.0); Paul's routes there draw on the Digital Atlas of the Roman Empire. "
+                           "Base map: Natural Earth.",
             "source_url": "https://github.com/openbibleinfo/Bible-Geocoding-Data", "commit": extras.GEO[1]},
-        "places.json": {"places": places, **json.loads((extras.ROOT / "config" / "map-overlays.json").read_text(encoding="utf-8"))},
+        "places.json": {"places": places},
+        "journeys.json": journeys,
     })
     print(f"  map: {len(places)} places, {sum(len(p['refs']) for p in places)} verse references, "
           f"{sum(p.get('unsure', False) for p in places)} uncertain")

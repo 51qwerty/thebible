@@ -33,6 +33,7 @@ BDB = ("openscriptures/HebrewLexicon", "21c9add13bc727d3a951361778e97e3ff7afd1ce
 ABBOTT = ("translatable-exegetical-tools/Abbott-Smith", "8c00cb244761aa23659421a8cbbbf7a3b27b7d59")
 DODSON = ("biblicalhumanities/Dodson-Greek-Lexicon", "74f70358d4acfaf2f980bf2feb58ab7115cbbcbc")
 GEO = ("openbibleinfo/Bible-Geocoding-Data", "7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f")
+THEO = ("robertrouse/theographic-bible-metadata", "4886c5adb73e2237463cc35d3e97cb4a8614fabd")
 CREEDS = ("NonlinearFruit/Creeds.json", "2ae21a4c5387ecc91f474c9d3d67c826d2a6b9d5")
 
 # {file under sources/: url}. A name ending in .gz is stored compressed; its pin is of the uncompressed bytes.
@@ -46,6 +47,12 @@ FILES = {
     "lexica/Dodson-LICENSE": _git(*DODSON, "LICENSE"),
     "places/ancient.jsonl.gz": _git(*GEO, "data/ancient.jsonl"),
     "places/license.txt": _git(*GEO, "license.txt"),
+    **{f"places/theographic/{n}.json.gz": _git(*THEO, f"json/{n}.json") for n in ("events", "places", "verses")},
+    "places/theographic/pauls_journeys_all.geojson": _git(*THEO, "geo/pauls_journeys_all.geojson"),
+    "places/theographic/LICENSE": _git(*THEO, "LICENSE"),
+    # OpenBible's own outline files for the places it types as regions (list: config/region-files.json)
+    **{f"places/geometry/{n}": _git(*GEO, f"geometry/{n}")
+       for n in json.loads((ROOT / "config" / "region-files.json").read_text(encoding="utf-8"))},
     "topics/topic-scores.txt.gz": "https://a.openbible.info/data/topic-scores.zip",  # the one file in the zip
     "creeds/README.md": _git(*CREEDS, "README.md"),
     "creeds/scottish-prayer-book-1912.txt.gz": "https://www.gutenberg.org/cache/epub/29622/pg29622.txt",

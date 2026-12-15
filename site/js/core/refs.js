@@ -24,8 +24,16 @@ export function findBook(s) {
 // is used, and of a range running into another chapter only its start. Returns null if it cannot be read.
 export function parseRef(text) {
   const one = String(text || '').split(/[;,]/)[0]
-    .replace(/^\s*(1st|2nd|3rd|first|second|third|iii|ii|i)\s+/i, (_, o) => `${ORDINAL[o.toLowerCase()]} `)
-    .replace(/([-–]\s*)\d+\s*[:.]\s*\d+\s*$/, '');
+    .replace(/^\s*(1st|2nd|3rd|first|second|third|iii|ii|i)\s+/i, (_, o) => `${ORDINAL[o.toLowerCase()]} `);
+  // "John 3:16-4:2": a range that ends in a later chapter. Kept as { c, v, ec, ve }.
+  const x = /^(.*?\d+(?:\s*[:.]\s*|\s+)\d+)\s*[-–]\s*(\d+)\s*[:.]\s*(\d+)\s*$/.exec(one);
+  if (x) {
+    const a = parseRef(x[1]);
+    const ec = +x[2];
+    const bk = a && findBook(a.b);
+    if (a?.v && bk && ec > a.c && ec <= bk.ch) return { ...a, ec, ve: +x[3] };
+    return a;
+  }
   const m = /^\s*((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\.?\s*(?:(\d+)(?:(?:\s*[:.]\s*|\s+)(\d+))?(?:\s*[-–]\s*(\d*))?)?\s*$/.exec(one);
   const b = m && findBook(m[1]);
   if (!b) return null;

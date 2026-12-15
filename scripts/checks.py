@@ -229,7 +229,7 @@ def shards(out, items):
         elif m["type"] == "crossrefs":
             data = json.loads((m["_dir"] / m.get("file", "xrefs.json")).read_text(encoding="utf-8"))
             got = {}
-            for f in _files(out / "xrefs" / i):
+            for f in sorted(x for x in _files(out / "xrefs" / i) if "/" not in x and x != "quotes.json"):  # not by/ and quotes.json
                 part = json.loads((out / "xrefs" / i / f).read_text(encoding="utf-8"))
                 errors += [f"{name}: {ref} is in the file for {f}" for ref in part if ref.split(".")[0] + ".json" != f]
                 got.update(part)

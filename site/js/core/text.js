@@ -30,7 +30,7 @@ const unspaced = (s) => /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/u.test(s) ||
 
 // Words typed separately must all be in the verse; words inside "quotes" must follow one another, whatever punctuation
 // lies between. With `whole`, "war" does not find "toward" (a possessive "'s" may still follow).
-export function matcher(query, whole) {
+function matchOne(query, whole) {
   const q = String(query).trim();
   const phrase = /^["“](.+)["”]$/.exec(q);
   const terms = (phrase ? [phrase[1]] : q.split(/\s+/))
@@ -80,6 +80,27 @@ export function matcher(query, whole) {
       }
       const out = [];
       for (const [a, z] of found.sort((x, y) => x[0] - y[0])) {
+        const last = out.at(-1);
+        if (last && a <= last[1]) last[1] = Math.max(last[1], z); else out.push([a, z]);
+      }
+      return out;
+    },
+  };
+}
+
+// "love | faith" or "love OR faith": a verse with either. Each side is a query of its own (words, or a "phrase").
+export function matcher(query, whole) {
+  const q = String(query).trim();
+  const sides = /^["“].+["”]$/.test(q) ? [q] : q.split(/\s*\|\s*|\s+OR\s+/).filter(Boolean);
+  if (sides.length < 2) return matchOne(q, whole);
+  const ms = sides.map((x) => matchOne(x, whole));
+  return {
+    terms: ms.flatMap((m) => m.terms),
+    unspaced,
+    test: (text) => ms.some((m) => m.test(text)),
+    ranges(text) {
+      const out = [];
+      for (const [a, z] of ms.flatMap((m) => m.ranges(text)).sort((x, y) => x[0] - y[0])) {
         const last = out.at(-1);
         if (last && a <= last[1]) last[1] = Math.max(last[1], z); else out.push([a, z]);
       }

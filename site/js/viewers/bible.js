@@ -10,7 +10,7 @@ import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
 import * as study from './bible-study.js';
-import { loadPlaces, placesInVerse, placesInChapter, showOnMap } from '../core/placeindex.js';
+import { loadPlaces, placesInVerse, placesInChapter, placesInBook, showOnMap } from '../core/placeindex.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 // Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
@@ -332,7 +332,9 @@ export default {
       const here = placesInVerse(p.b, p.c, n);
       if (here.length) add(`Places in this verse (${here.length})`, () => showOnMap(ctx.open, here.map((x) => x.id), { b: p.b, c: p.c, v: n }));
       const inCh = placesInChapter(p.b, p.c);
-      if (inCh.length) add(`Places in this chapter (${inCh.length})`, () => showOnMap(ctx.open, inCh.map((x) => x.id), { b: p.b, c: p.c }));
+      if (inCh.length) add(`Map of this chapter (${inCh.length} places)`, () => showOnMap(ctx.open, inCh.map((x) => x.id), { b: p.b, c: p.c }, { b: p.b, c: p.c }));
+      const inBk = placesInBook(p.b);
+      if (inBk.length) add(`Map of this book (${inBk.length} places)`, () => showOnMap(ctx.open, inBk.map((x) => x.id), { b: p.b }, { b: p.b }));
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
       for (const x of variants.at(p.b, p.c, n)) add(`Textual note: ${x.title}`, () => variants.show(x));

@@ -1,0 +1,41 @@
+import { compile } from '../site/js/core/search.js';
+let bad = 0;
+const T = (s) => s.split(' ').map((w) => [w, ' ', '', '']);
+const kjv = 'In the beginning God created the heaven and the earth. Do not be afraid, for I reward the war-weary';
+const gr = [['Οὕτως', '', 'G3779', 'ADV', 'οὕτω'], ['γὰρ', '', 'G1063', 'CONJ', 'γάρ'], ['ἠγάπησεν', '', 'G25', 'V-AAI-3S', 'ἀγαπάω'], ['ὁ', '', 'G3588', 'T-NSM', 'ὁ'], ['θεὸς', '', 'G2316', 'N-NSM', 'θεός']];
+const ok = (q, v, want, o) => {
+  const got = !!compile(q, o).test(v);
+  if (got !== want) { bad++; console.log(`FAIL ${q}: got ${got}`); }
+};
+ok('god earth', kjv, true);
+ok('god heaven|nothing', kjv, true);
+ok('xyz OR earth', kjv, true);
+ok('xyz abc', kjv, false);
+ok('war', kjv, false);
+ok('war', kjv, true, { whole: false });
+ok('war*', kjv, true);
+ok('"beginning the"', kjv, false);
+ok('"in the beginning"', kjv, true);
+ok('god -heaven', kjv, false);
+ok('god -angel', kjv, true);
+ok('created NEAR/5 earth', kjv, true);
+ok('created NEAR/2 earth', kjv, false);
+ok('created NEAR/4 earth', kjv, false);
+ok('G25', gr, true);
+ok('g0025', gr, true);
+ok('G25', kjv, false);
+ok('lemma:ἀγαπάω', gr, true);
+ok('lemma:αγαπαω', gr, true);
+ok('form:ἠγάπησεν', gr, true);
+ok('morph:V-AAI', gr, true);
+ok('morph:V-?AI', gr, true);
+ok('morph:V-PAI', gr, false);
+ok('lemma:θεός G25', gr, true);
+ok('G25 NEAR/1 G2316', gr, false);
+ok('G25 NEAR/2 G2316', gr, true);
+ok('ἠγάπησεν θεὸς', gr, true);
+ok("don't", "Fear not, don’t be afraid", true);
+const m = compile('god').test(kjv);
+if (!m || m.units[m.marks.values().next().value].w !== 'god') { bad++; console.log('FAIL marks'); }
+console.log(bad ? `${bad} failed` : 'all passed');
+process.exit(bad ? 1 : 0);

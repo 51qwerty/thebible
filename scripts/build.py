@@ -146,7 +146,9 @@ def public(m, **extra):
 
 # ---- text (bible / translation / original) -------------------------------------------------------------------
 PLACEHOLDER = "dummy verses"  # found standing as Scripture in several source files
-SITE_LIMIT_MB = 475  # production and staging are published together and GitHub Pages allows 1 GB
+# Hosting is a Filebase bucket with 5 GB free storage holding two copies (prod/ and stage/), so one built site may be
+# at most 2000 MB (2 x 2000 = 4000 MB, leaving about 1 GB for a deploy that is half finished). A packed build is ~230 MB.
+SITE_LIMIT_MB = 2000
 WORD = re.compile(r"[^\W\d_]+(?:['\u2019-][^\W\d_]+)*")  # as site/js/core/text.js
 VOCABULARY = {}  # language -> words met in its Bible texts, for the languages that have a word dictionary
 HEBREW_TOKENS = collections.Counter()  # (written form, Strong's numbers)
@@ -913,7 +915,7 @@ def main(argv=None):
     ap.add_argument("--update-structure", action="store_true", help="accept this build's verse counts (scripts/checks.py)")
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--pack", action="store_true", help="store the large text shards gzipped (.json.gz); the content is identical")
-    ap.add_argument("--site-limit-mb", type=int, default=SITE_LIMIT_MB, help="fail when the built site is larger (the deploy uses the default; raise it for local checks)")
+    ap.add_argument("--site-limit-mb", type=int, default=SITE_LIMIT_MB, help="fail when the built site is larger (the deploy uses the default)")
     args = ap.parse_args(argv)
     OUT = Path(args.out)
     PACK = args.pack
@@ -1012,7 +1014,7 @@ def main(argv=None):
             print(f"  {size / 1024:8.0f} KB  {p.relative_to(OUT)}")
     total = sum(s for s, _ in files) / 1e6
     if total > args.site_limit_mb:
-        ERR.append(f"the site is {total:.0f} MB; over {args.site_limit_mb} MB, production and staging no longer fit together")
+        ERR.append(f"the site is {total:.0f} MB; over {args.site_limit_mb} MB, prod/ and stage/ no longer fit together in the 5 GB bucket")
     for w in WARN:
         print("warning:", w)
     for e in ERR:

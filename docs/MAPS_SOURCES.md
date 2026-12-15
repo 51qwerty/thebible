@@ -15,7 +15,7 @@ Paul's lines and the region outline files in the output equal the raw sources.
 | Theographic Bible Metadata | https://github.com/robertrouse/theographic-bible-metadata, commit 4886c5adb73e2237463cc35d3e97cb4a8614fabd; `json/events.json`, `places.json`, `verses.json`, `geo/pauls_journeys_all.geojson`, `LICENSE` | CC BY-SA 4.0 (share-alike: the map's derived data must stay under CC BY-SA 4.0 with attribution; it also asks that its own sources be credited) | 501 events (title, date, participants, locations, verses), 1,298 places with coordinates and verse links (coordinates chosen from OpenBible and Recogito matches), Paul's journeys: 44 stops with verses and 67 drawn route lines (stops: Digital Atlas of the Roman Empire links; routes after Wilson 2009 and Thompson and Wilson 2016) | Jesus's movements by passage (events with Jesus as participant), Paul's journeys, 37 places OpenBible lacks |
 
 Licence caution: CC BY-SA means the combined map data (`places.json`, `journeys.json`) is offered under CC BY-SA 4.0; text of the
-site is separate. The owner should confirm that is acceptable for how the site is published. Code is not affected.
+site is separate. The owner confirmed on 2026-12-15 that this is acceptable. Code is not affected.
 
 ## Evaluated, not used
 

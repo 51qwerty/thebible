@@ -21,6 +21,7 @@ from pathlib import Path
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import checks
 import cleanup
+import originals
 import textnotes
 import tags
 from convert import LIMIT
@@ -832,6 +833,7 @@ def main(argv=None):
     for dup in {i for i in ids if ids.count(i) > 1}:
         ERR.append(f"duplicate id {dup!r}: every item id must be unique across all types")
     print(f"Building {len(items)} content items")
+    ERR.extend(originals.drift())
     words = lambda m: str(m.get("file", "")).endswith(".json.gz")  # noqa: E731
     VOCABULARY.clear()
     HEBREW_TOKENS.clear()

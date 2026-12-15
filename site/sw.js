@@ -3,9 +3,9 @@
 // in data/shell.json by scripts/build.py. Opening a page while online first checks that list and, after a deploy,
 // downloads the whole new copy before using it, so old scripts are never mixed with new ones or with new data.
 // Data files carry ?v=<hash>, so they never change under the same URL: cache first, stored as they are read.
-// Production (/repo/) and stage (/repo/staging/) share one origin: each has its own worker and its own caches.
+// Production (prod/) and stage (stage/, or earlier /repo/staging/) share one origin: each has its own worker and its own caches.
 const SCOPE = new URL(self.registration.scope).pathname;
-const STAGE = SCOPE.endsWith('/staging/');
+const STAGE = /\/stage(?:ing)?\/$/.test(SCOPE);
 const SUFFIX = STAGE ? '-stage' : '';
 const DATA = `thebible-4${SUFFIX}`; // the name earlier workers used, so data already stored is kept
 const APP = 'thebible-app-'; // + version + SUFFIX

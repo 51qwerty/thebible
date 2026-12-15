@@ -631,7 +631,7 @@ async function showEnvironment() {
   const developer = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const stage = IS_STAGE || b.env === 'stage';
   const detail = [b.tag, b.sha && b.sha.slice(0, 7), b.built].filter(Boolean).join(' · ');
-  const other = new URL(IS_STAGE ? '../' : 'staging/', location.href).href;
+  const other = new URL(IS_STAGE ? (/\/staging\//.test(location.pathname) ? '../' : '../prod/') : (/\/prod\//.test(location.pathname) ? '../stage/' : 'staging/'), location.href).href;
   const about = $('#about-build');
   if (about && (stage || developer)) { // build details are for whoever works on the site, not for visitors
     about.hidden = false;

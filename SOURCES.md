@@ -212,3 +212,7 @@ To make room, in order of effort:
 3. Raise `"order"` on the texts you use so they appear first (no size effect, but it hides the rest in the library).
 
 The deploy stops with an explanation if the combined site passes 950 MB, and CI warns at 470 MB.
+
+## Tribal areas and routes on the map
+
+The twelve tribal areas and the five journey routes (Exodus, Paul) in `config/map-overlays.json` are hand-drawn approximations made for this site from the boundary lists in Joshua 13-19 and the itineraries in Numbers 33 and Acts. They are original work, public domain, and labelled approximate on the map. Route stops use the OpenBible.info place positions (CC BY 4.0).

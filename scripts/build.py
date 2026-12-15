@@ -879,6 +879,7 @@ def main(argv=None):
     ap.add_argument("--max-file-kb", type=int, default=2500)
     ap.add_argument("--update-structure", action="store_true", help="accept this build's verse counts (scripts/checks.py)")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--site-limit-mb", type=int, default=SITE_LIMIT_MB, help="fail when the built site is larger (the deploy uses the default; raise it for local checks)")
     args = ap.parse_args(argv)
     OUT = Path(args.out)
     if OUT.exists():
@@ -974,8 +975,8 @@ def main(argv=None):
         for size, p in files[:4]:
             print(f"  {size / 1024:8.0f} KB  {p.relative_to(OUT)}")
     total = sum(s for s, _ in files) / 1e6
-    if total > SITE_LIMIT_MB:
-        ERR.append(f"the site is {total:.0f} MB; over {SITE_LIMIT_MB} MB, production and staging no longer fit together")
+    if total > args.site_limit_mb:
+        ERR.append(f"the site is {total:.0f} MB; over {args.site_limit_mb} MB, production and staging no longer fit together")
     for w in WARN:
         print("warning:", w)
     for e in ERR:

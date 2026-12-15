@@ -1,0 +1,22 @@
+{
+ "id": "brenton",
+ "type": "bible",
+ "name": "Brenton Septuagint (English, updated spelling)",
+ "short": "Brenton",
+ "lang": "en",
+ "year": 1851,
+ "license": "Public domain; CC0 for the 2020 spelling and formatting update",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "attribution": "Sir Lancelot C. L. Brenton, The Septuagint Version of the Old Testament (1851); spelling and formatting update by Adam Boyd (2020), via eBible.org.",
+ "description": "Brenton's English translation of the Greek Old Testament (Septuagint), including the Apocrypha. Psalms, Jeremiah, Daniel, Esther and Ezra-Nehemiah are renumbered to the English verse numbers so they line up with other texts.",
+ "source": "ebible.org englxxup (USFM)",
+ "source_url": "https://ebible.org/englxxup/",
+ "repo_url": "https://github.com/curran-gehring/modern-brenton-septuagint",
+ "commit": "b03adcc6734f60d4eb8ca8302bbc3a48cd5be32e",
+ "path": "data/source/usfm",
+ "coverage": "Old Testament and Apocrypha",
+ "partial": false,
+ "file": "text.json",
+ "order": 60,
+ "note": "The Septuagint translates a Greek text that differs from the Hebrew in many places; readings here can differ from every English Bible translated from the Hebrew."
+}

@@ -1,0 +1,17 @@
+{
+ "id": "sblgnt-apparatus",
+ "type": "commentary",
+ "lang": "grc",
+ "name": "SBLGNT critical apparatus",
+ "short": "SBLGNT notes",
+ "order": 20,
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "attribution": "The Greek New Testament: SBL Edition, Michael W. Holmes (ed.), 2010 Society of Biblical Literature and Logos Bible Software, apparatus (sblgnt.com).",
+ "description": "The variant readings behind the signs in the SBLGNT text: where Westcott-Hort, Tregelles, Nestle-Aland 28 and the Robinson-Pierpont Byzantine text differ from it. Each note gives the SBLGNT reading, then ] and the other reading with its witnesses (WH, Treg, NA28, RP; + adds, - omits).",
+ "source": "LogosBible/SBLGNT data/sblgntapp",
+ "source_url": "https://github.com/LogosBible/SBLGNT/tree/1c804c41b98a92f4d3be04260d2e03e4cf7654fc/data/sblgntapp",
+ "repo_url": "https://github.com/LogosBible/SBLGNT",
+ "commit": "1c804c41b98a92f4d3be04260d2e03e4cf7654fc",
+ "file": "commentary.json"
+}

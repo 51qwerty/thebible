@@ -104,9 +104,9 @@ def _join(a, b):
     return f"{a} {b}".strip()
 
 
-def _pieces(scheme, book, chapters):
+def _pieces(scheme, book, chapters, moves=None):
     """Yield (English ref, own ref, verse) for every verse of a book, in the text's own order."""
-    moves = table(scheme) if scheme else {}
+    moves = moves if moves is not None else (table(scheme) if scheme else {})
     for c, verses in enumerate(chapters, 1):
         shift = VUL_RESTARTS.get(c, 0) if scheme == "vul" and book == "Ps" else 0
         shift = shift if len(verses) <= 11 else 0
@@ -129,6 +129,25 @@ def _pieces(scheme, book, chapters):
             if scheme:
                 b2, c2, v2 = KJV_MOVES.get((b2, c2, v2), (b2, c2, v2))
             yield (b2, c2, max(v2, 1)), own, verse  # verse 0 is a Psalm title: it belongs to verse 1
+
+
+def _by_chapter(scheme, book, chapters):
+    """Apply the scheme's moves one own chapter at a time, keeping a chapter's moves only where they bring the book
+    closer to English verse counts. Many texts follow a scheme in some chapters only (Numbers 12-13 and 29-30 but not
+    the rest of the book); choosing for the whole book, as _pieces does, then fixes some chapters and breaks others."""
+    moves = table(scheme)
+    groups = {}
+    for key, to in moves.items():
+        if key[0] == book:
+            groups.setdefault(key[1], {})[key] = to
+    chosen = {}
+    best = _mismatches(book, _assemble(list(_pieces(None, book, chapters, {})))[0].get(book, {}))
+    for c in sorted(groups):
+        trial = {**chosen, **groups[c]}
+        score = _mismatches(book, _assemble(list(_pieces(scheme, book, chapters, trial)))[0].get(book, {}))
+        if score < best:
+            best, chosen = score, trial
+    return list(_pieces(scheme, book, chapters, chosen))
 
 
 def _titles(book, chapters):
@@ -170,8 +189,9 @@ def to_english(books, scheme):
     Returns (books, labels, places): labels maps "Ps.51.1" to the text's own number ("51:1-3") where it differs;
     places maps an own ref "Ps.51.3" to (English ref, word offset inside it), for per-verse data such as red letters.
     """
-    if scheme not in SCHEMES:
-        raise ValueError(f"unknown versification {scheme!r}: use one of {', '.join(SCHEMES)}")
+    schemes = scheme.split("+")  # "org+vul": a text that follows one table in some books and the other elsewhere
+    if any(s not in SCHEMES for s in schemes) or ("wlc" in schemes and len(schemes) > 1):
+        raise ValueError(f"unknown versification {scheme!r}: use one of {', '.join(SCHEMES)}, or org+vul")
     counts = kjv_counts()
     pieces = []
     for book, chapters in books.items():
@@ -180,7 +200,9 @@ def to_english(books, scheme):
         elif scheme == "wlc":
             candidates = [list(_pieces("wlc", book, chapters))]
         else:
-            candidates = [list(_pieces(None, book, chapters)), list(_pieces(scheme, book, chapters))]
+            candidates = [list(_pieces(None, book, chapters))]
+            for s in schemes:
+                candidates += [list(_pieces(s, book, chapters))] + ([] if book == "Ps" else [_by_chapter(s, book, chapters)])
             if book == "Ps":
                 candidates.append(list(_titles(book, chapters)))
         # fewest mismatches wins; a tie keeps the text as it is

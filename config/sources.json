@@ -403,7 +403,7 @@
    "description": "Czech Bible of Kralice.",
    "type": "bible",
    "enabled": true,
-   "versification": "org"
+   "versification": "org+vul"
   },
   {
    "id": "danish",
@@ -419,7 +419,7 @@
    "description": "",
    "type": "bible",
    "enabled": true,
-   "versification": "org"
+   "versification": "org+vul"
   },
   {
    "id": "statenvertaling",
@@ -500,7 +500,7 @@
    "description": "",
    "type": "bible",
    "enabled": true,
-   "versification": "org"
+   "versification": "org+vul"
   },
   {
    "id": "riveduta",
@@ -815,7 +815,7 @@
    "description": "",
    "type": "bible",
    "enabled": true,
-   "versification": "org"
+   "versification": "org+vul"
   },
   {
    "id": "tagalog",

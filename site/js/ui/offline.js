@@ -15,7 +15,7 @@ export function filesOf(id) {
   const it = item(id);
   if (!it) return [];
   const f = (name) => abs(`data/text/${id}/${name}?v=${it.h}`);
-  return [...(it.books || []).map((b) => f(`${b}.json`)), ...(it.features?.red ? [f('red.json')] : []), ...(it.features?.native ? [f('native.json')] : [])];
+  return [...(it.books || []).map((b) => f(`${b}.json${it.features?.packed ? '.gz' : ''}`)), ...(it.features?.red ? [f('red.json')] : []), ...(it.features?.native ? [f('native.json')] : [])];
 }
 
 export function offlineSection() {

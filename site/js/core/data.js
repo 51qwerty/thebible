@@ -23,16 +23,21 @@ export const itemsOf = (...types) => M.items.filter((i) => types.includes(i.type
 export const lexicon = (kind) => M.items.find((i) => i.type === 'lexicon' && i.kind === kind);
 export const isText = (it) => !!it && ['bible', 'translation', 'original'].includes(it.type);
 const url = (dir, id, file) => `data/${dir}/${id}/${file}?v=${item(id).h}`;
+// A build made with --pack stores the large text shards (book text, footnotes, commentary chapters, concordance) as
+// name.json.gz and says so in the item's features.packed; otherwise they are plain name.json. getPacked also accepts plain JSON.
+const packed = (id) => !!item(id)?.features?.packed;
+const shardFile = (id, name) => (packed(id) ? `${name}.gz` : name);
+const getShard = (dir, id, name) => (packed(id) ? getPacked : getJSON)(url(dir, id, shardFile(id, name)));
 
 // ---- Bible text -----------------------------------------------------------------------------------------------
 export const hasBook = (id, b) => !!item(id)?.books?.includes(b);
-export const getBook = (id, b) => (hasBook(id, b) ? getJSON(url('text', id, `${b}.json`)).catch(() => null) : Promise.resolve(null));
+export const getBook = (id, b) => (hasBook(id, b) ? getShard('text', id, `${b}.json`).catch(() => null) : Promise.resolve(null));
 export async function getChapter(id, b, c) { return (await getBook(id, b))?.c[c - 1] || []; }
 export const getRed = (id) => (item(id)?.features?.red ? getJSON(url('text', id, 'red.json')).catch(() => ({})) : Promise.resolve({}));
 // Verses whose number in the text's own edition differs from the English one used by the site: { 'Ps.51.1': '51:1–3' }.
 export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text', id, 'native.json')).catch(() => ({})) : Promise.resolve({}));
 // Footnotes, headings, psalm titles and added words that a text's source file has, for one book.
-export const getExtra = (id, b) => (item(id)?.features?.extra?.includes(b) ? getJSON(url('text', id, `${b}.extra.json`)).catch(() => ({})) : Promise.resolve({}));
+export const getExtra = (id, b) => (item(id)?.features?.extra?.includes(b) ? getShard('text', id, `${b}.extra.json`).catch(() => ({})) : Promise.resolve({}));
 export const getXrefs = (id, b) => (item(id)?.books?.includes(b) ? getJSON(url('xrefs', id, `${b}.json`)).catch(() => ({})) : Promise.resolve({}));
 // Verses that point at a verse of book b ({ "c.v": [sources] }), and the NT verses that probably quote the OT (see scripts/xrefs_index.py).
 export const getCitedBy = (id, b) => (item(id)?.features?.cited?.includes(b) ? getPacked(url('xrefs', id, `by/${b}.json.gz`)).catch(() => ({})) : Promise.resolve({}));
@@ -51,7 +56,7 @@ export async function getIncoming(id, at) {
   const refs = lists.flatMap((d) => Object.keys(d || {}).filter((from) => d[from].some(covers)).sort((a, z) => place(a) - place(z)));
   return { refs, failed: lists.filter((d) => !d).length };
 }
-export const getCommentary = (id, b, c) => (item(id)?.books?.includes(b) ? getJSON(url('commentary', id, `${b}/${c}.json`)).catch(() => []) : Promise.resolve([]));
+export const getCommentary = (id, b, c) => (item(id)?.books?.includes(b) ? getShard('commentary', id, `${b}/${c}.json`).catch(() => []) : Promise.resolve([]));
 export const getPlaces = (id) => getJSON(url('map', id, 'places.json')).catch(() => ({ places: [] }));
 export const getJourneys = (id) => getJSON(url('map', id, 'journeys.json')).catch(() => ({ events: [], routes: [] })); // events and routes of the map (scripts/places_routes.py)
 export const getRegion = (id, file) => getJSON(url('map', id, `regions/${file}`)).catch(() => null); // OpenBible's own outline for a region
@@ -129,7 +134,7 @@ export async function getConcordance(strongsId) {
   const p = parseStrongs(strongsId);
   const o = p && itemsOf('original').find((i) => i.lang === (p.L === 'H' ? 'he' : 'grc') && i.features?.conc);
   if (!o) return null;
-  try { return (await getJSON(url('conc', o.id, `${p.L}/${shard(p.n)}.json`)))[p.id] || []; } catch { return []; }
+  try { return (await getShard('conc', o.id, `${p.L}/${shard(p.n)}.json`))[p.id] || []; } catch { return []; }
 }
 
 // ---- Dictionary -----------------------------------------------------------------------------------------------

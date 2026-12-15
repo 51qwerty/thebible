@@ -29,7 +29,7 @@ def build(data):
         seen = set()
         for e in data[b][c]:
             seen |= words(f"{e.get('title', '')} {e['text']}")
-        for w in seen:
+        for w in sorted(seen):  # sorted: the files come out the same on every build
             posting[w].append(i)
     coded = {}
     for w, ids in posting.items():

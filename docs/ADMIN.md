@@ -149,6 +149,10 @@ Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept
 
 SWORD modules, dictionaries and manuscript indexes are checked against SHA-256 values in `config/`. A new file is refused until you have looked at it and run the script's `fetch` with `--accept`.
 
+## KJV, ASV, WEB, YLT, Darby, Strong's and Webster's
+
+These are made from the originals in `sources/osis-bibles/`, `sources/strongs/` and `sources/webster/`, and the build fails if their content files differ from what `scripts/originals.py` makes. Do not edit the files by hand, or re-copy them with the old-repo migration script; correct the converter or `config/originals.json`, then run `python3 scripts/originals.py import`. Each folder's README says where its originals came from.
+
 ## Dictionaries for other languages
 
 ```

@@ -13,12 +13,16 @@ function tidyPanes(panes) {
   return unique(panes.filter((p) => p && typeof p.item === 'string'), (p) => p.item, MAX_PANES).map((p) => (
     Array.isArray(p.cfg?.layers) ? { ...p, cfg: { ...p.cfg, layers: unique(p.cfg.layers, (x) => x, MAX_LAYERS) } } : p));
 }
-const defaults = () => ({ passage: { b: 'John', c: 1, v: null }, panes: [], settings: { side: 'right', size: 1, collapsed: {} } });
+const defaults = () => ({ passage: { b: 'John', c: 1, v: null }, place: null, recent: [], panes: [], settings: { side: 'right', size: 1, collapsed: {} } });
+
+const isPlace = (p) => !!p && typeof p.b === 'string' && p.c > 0;
+export const hasSaved = () => { try { return localStorage.getItem(KEY) != null; } catch { return false; } };
 
 export function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    return { ...defaults(), ...s, panes: tidyPanes(s?.panes), settings: { ...defaults().settings, ...(s && s.settings) } };
+    return { ...defaults(), ...s, panes: tidyPanes(s?.panes), place: isPlace(s?.place) ? s.place : null,
+      recent: Array.isArray(s?.recent) ? s.recent.filter(isPlace).slice(0, 8) : [], settings: { ...defaults().settings, ...(s && s.settings) } };
   } catch { return defaults(); }
 }
 export function save(s) {

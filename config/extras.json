@@ -14,5 +14,6 @@
   "creeds/athanasian_creed.json.gz": "ae555f807860f7793c575e4c04484d391dcf3a52477e9d6fc987779b60ce0502",
   "creeds/westminster_confession_of_faith.json.gz": "90f793e3444f9a6a834c29fc7b6ba21250b33e92979525b5d5158bed16c24f06",
   "creeds/westminster_shorter_catechism.json.gz": "c73c894d4896c63b44dedd4a91ebc7261682850b088ccf0d33f21d9073ce880c",
-  "creeds/london_baptist_1689.json.gz": "c0c499ff2b04e9bb34a9fd26127e79186ed87c24b941d9cc091a4ed7a3c5bf83"
+  "creeds/london_baptist_1689.json.gz": "c0c499ff2b04e9bb34a9fd26127e79186ed87c24b941d9cc091a4ed7a3c5bf83",
+  "creeds/scottish-prayer-book-1912.txt.gz": "ca6752868c55970f0d38d3710030b70e170195e65d6a13ec6f097b2a71e63528"
 }

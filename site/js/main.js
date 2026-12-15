@@ -520,7 +520,7 @@ function wire() {
     if (r) setPassage(r);
     else {
       const typed = $('#ref').value.trim();
-      findTopic(typed).then((t) => { // "worry", "grief": open Find Help
+      findTopic(typed).then((t) => { // "worry", "grief": open that Bible topic
         if (t && open(t.item)) { bus.emit('guide:open', t); return; }
         $('#ref').setAttribute('aria-invalid', 'true');
         toast(`Could not find “${typed}”. Try a form like John 3:16.`);

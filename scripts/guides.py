@@ -1,4 +1,4 @@
-"""Reading guides: Find Help topics, creeds and confessions, and Daily Light. See extras.py.
+"""Reading guides: Bible topics, creeds and confessions, and Daily Light. See extras.py.
 
 content/guide/<id>/guide.json: {"notice", "pages": [{"id", "title", "group", "words", "part", "blocks"}]}.
 A block is ["h", heading], ["p", text], ["q", text], ["refs", [passages]] (shown with their verses) or
@@ -44,7 +44,7 @@ def page(pid, title, group, part, blocks, words=None):
     return {"id": pid, "title": title, "group": group, "part": part, **({"words": words} if words else {}), "blocks": blocks}
 
 
-# ---- Find Help -----------------------------------------------------------------------------------------------------
+# ---- Bible topics -----------------------------------------------------------------------------------------------------
 def find_help():
     counts = kjv_counts()
     d = json.loads((CONFIG / "help-topics.json").read_text(encoding="utf-8"))
@@ -57,17 +57,26 @@ def find_help():
 
 
 # ---- creeds and confessions ----------------------------------------------------------------------------------------
-# Typed here from the traditional English wording (Book of Common Prayer, 1662), which is out of copyright in most
-# countries (in the United Kingdom the Crown holds rights in the Prayer Book). No licensed digital source was used.
-APOSTLES = [
-    "I believe in God the Father Almighty, Maker of heaven and earth:",
-    "And in Jesus Christ his only Son our Lord, who was conceived by the Holy Ghost, born of the Virgin Mary, suffered under "
-    "Pontius Pilate, was crucified, dead, and buried: He descended into hell; the third day he rose again from the dead; "
-    "he ascended into heaven, and sitteth on the right hand of God the Father Almighty; from thence he shall come to judge "
-    "the quick and the dead.",
-    "I believe in the Holy Ghost; the holy Catholick Church; the Communion of Saints; the Forgiveness of sins; the "
-    "Resurrection of the body, and the life everlasting. Amen.",
-]
+# The Apostles' Creed is read from the Scottish Episcopal Book of Common Prayer (1912), Project Gutenberg 29622.
+def apostles():
+    text = extras.read("creeds/scottish-prayer-book-1912.txt.gz").decode("utf-8-sig").replace("\r", "")
+    start = text.index("I believe in God the Father Almighty")
+    end = text.index("Amen.", start) + len("Amen.")
+    return [" ".join(x.split()) for x in text[start:end].split("\n\n") if x.strip()]
+
+
+# Who holds each creed, shown at the top of its page.
+USED_BY = {
+    "apostles": "Roman Catholic, Anglican, Lutheran, Presbyterian, Methodist, Baptist and other Western churches. The "
+                "Eastern Orthodox churches do not use it in worship.",
+    "nicene": "Roman Catholic, Eastern Orthodox and Protestant churches. This is the Western wording: the Orthodox do not "
+              "accept the words “and the Son”.",
+    "athanasian": "Western churches: Roman Catholic, Anglican, Lutheran and Reformed.",
+}
+
+
+def used_by(pid):
+    return ["p", f"*Used by:* {USED_BY[pid]}"]
 
 
 def creed(name):
@@ -81,12 +90,14 @@ def paragraphs(text):
 def creeds():
     counts = kjv_counts()
     pages = [page("apostles", "Apostles’ Creed", "Creeds", "creeds",
-                  [["p", p] for p in APOSTLES] + [["p", "*Catholick* here means the whole Christian church. “Quick” means living."]])]
-    pages.append(page("nicene", "Nicene Creed (381)", "Creeds", "creeds", paragraphs(creed("nicene_creed")["Content"])))
-    pages.append(page("athanasian", "Athanasian Creed", "Creeds", "creeds", paragraphs(creed("athanasian_creed")["Content"])))
+                  [used_by("apostles")] + [["p", p] for p in apostles()]
+                  + [["p", "*Catholic* here means the whole Christian church. “Quick” means living."],
+                     ["p", "Wording from the Book of Common Prayer of the Scottish Episcopal Church (1912)."]])]
+    pages.append(page("nicene", "Nicene Creed (381)", "Creeds", "creeds", [used_by("nicene")] + paragraphs(creed("nicene_creed")["Content"])))
+    pages.append(page("athanasian", "Athanasian Creed", "Creeds", "creeds", [used_by("athanasian")] + paragraphs(creed("athanasian_creed")["Content"])))
     dropped = 0
-    for name, short, group in (("westminster_confession_of_faith", "wcf", "Westminster Confession of Faith (1647)"),
-                               ("london_baptist_1689", "lbc", "Baptist Confession of Faith (1689)")):
+    for name, short, group in (("westminster_confession_of_faith", "wcf", "Westminster Confession of Faith (1647) · Presbyterian (Reformed)"),
+                               ("london_baptist_1689", "lbc", "Baptist Confession of Faith (1689) · Reformed (Particular) Baptist")):
         for c in creed(name):
             blocks = []
             for s in c["Sections"]:
@@ -97,13 +108,15 @@ def creeds():
                 if good:
                     blocks.append(["cite", good])
             title = c["Title"]
-            if short == "lbc" and c["Chapter"] == "25" and "Magistrate" in title:
-                title = "Of Marriage"  # the source repeats the title of chapter 24 here
+            # the source puts a neighbouring chapter's title on two of them, and misspells a third
+            if short == "lbc":
+                title = {"20": "Of the Gospel, and of the Extent of the Grace Thereof",
+                         "21": "Of Christian Liberty and Liberty of Conscience", "25": "Of Marriage"}.get(c["Chapter"], title)
             pages.append(page(f"{short}-{c['Chapter']}", f"{c['Chapter']}. {title}", group, short, blocks))
     blocks = []
     for q in creed("westminster_shorter_catechism"):
         blocks += [["h", f"{q['Number']}. {clean(q['Question'])}"], ["p", clean(q["Answer"])]]
-    pages.append(page("wsc", "Questions 1 to 107", "Westminster Shorter Catechism (1647)", "wsc", blocks))
+    pages.append(page("wsc", "Questions 1 to 107", "Westminster Shorter Catechism (1647) · Presbyterian (Reformed)", "wsc", blocks))
     return {"notice": "These are historic statements of what churches have believed and taught, to be tested by Scripture. The "
                       "three creeds are shared widely, though the Eastern Orthodox churches do not accept the words “and the "
                       "Son” in the Nicene Creed. The confessions and the catechism are Reformed (Presbyterian and Baptist): "
@@ -196,7 +209,7 @@ def build():
     common = {"type": "guide", "lang": "en", "file": "guide.json"}
     for item_id, guide, meta in (
         ("find-help", help_guide, {
-            "name": "Find Help: passages by need", "short": "Find Help", "order": 1, "help": True,
+            "name": "Bible Topics: passages on common subjects", "short": "Topics", "order": 1, "help": True,
             "license": "Lists made for this site; topic votes CC BY 4.0",
             "license_url": "https://creativecommons.org/licenses/by/4.0/",
             "description": "Passages for worry, grief, guilt, fear and other needs. Awaiting the owner’s pastoral review.",
@@ -206,7 +219,7 @@ def build():
             "name": "Creeds and Confessions", "short": "Creeds", "order": 2, "license": "Public domain",
             "description": "The Apostles’, Nicene and Athanasian creeds, the Westminster Confession and Shorter Catechism, "
                            "and the Baptist Confession of 1689.",
-            "attribution": "Historic texts. Digital copy: NonlinearFruit/Creeds.json (the Apostles’ Creed was typed for this site).",
+            "attribution": "Historic texts. Digital copy: NonlinearFruit/Creeds.json Apostles’ Creed: Scottish Book of Common Prayer (1912), Project Gutenberg.",
             "source_url": "https://github.com/NonlinearFruit/Creeds.json", "commit": extras.CREEDS[1]}),
         ("daily-light", daily, {
             "name": "Daily Light on the Daily Path", "short": "Daily Light", "order": 3, "daily": True, "license": "Public domain",

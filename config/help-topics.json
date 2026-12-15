@@ -1,6 +1,6 @@
 {
- "_about": "The Find Help topics (scripts/guides.py builds them). Each list was chosen for this site, with OpenBible.info's topic votes as a starting point, and needs the owner's pastoral review. words: what a reader might type.",
- "notice": "These passages were gathered for this site and have not yet had a pastoral review. A list of verses is a place to start reading, not counselling: read each passage with what surrounds it, and talk with your pastor or someone you trust. If you or someone else is in danger, call your local emergency number.",
+ "_about": "The Bible Topics pages (scripts/guides.py builds them). Each list was chosen for this site, with OpenBible.info's topic votes as a starting point, and needs the owner's pastoral review. words: what a reader might type.",
+ "notice": "These are passages on common subjects, gathered for study. The lists have not yet had a pastoral review, and this site has no one to answer questions: read each passage with what surrounds it, and talk with your pastor or someone you trust. If you or someone else is in danger, call your local emergency number.",
  "topics": [
   {
    "id": "anxiety",

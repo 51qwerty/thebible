@@ -106,9 +106,9 @@ Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `source
 - **Brown-Driver-Briggs Hebrew Lexicon.** [Public domain text; digital edition CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open Scriptures Hebrew Bible Project (BDB; the printed lexicon is in the public domain). Source: https://github.com/openscriptures/HebrewLexicon at `21c9add13bc7`.
 - **Dodson Greek Lexicon.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). John Jeffrey Dodson. Digital edition: biblicalhumanities/Dodson-Greek-Lexicon. Source: https://github.com/biblicalhumanities/Dodson-Greek-Lexicon at `74f70358d4ac`.
 - **Places of the Bible.** [CC BY 4.0 (places); base map public domain](https://creativecommons.org/licenses/by/4.0/). Places: OpenBible.info Bible Geocoding Data (CC BY 4.0), shortened here; some coordinates come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Base map: Natural Earth. Source: https://github.com/openbibleinfo/Bible-Geocoding-Data at `7eb18a5ee62f`.
-- **Creeds and Confessions.** Public domain. Historic texts. Digital copy: NonlinearFruit/Creeds.json (the Apostles’ Creed was typed for this site). Source: https://github.com/NonlinearFruit/Creeds.json at `2ae21a4c5387`.
+- **Creeds and Confessions.** Public domain. Historic texts. Digital copy: NonlinearFruit/Creeds.json Apostles’ Creed: Scottish Book of Common Prayer (1912), Project Gutenberg. Source: https://github.com/NonlinearFruit/Creeds.json at `2ae21a4c5387`.
 - **Daily Light on the Daily Path.** Public domain. Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module. Source: https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Daily.zip
-- **Find Help: passages by need.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
+- **Bible Topics: passages on common subjects.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
 
 ## Dictionaries for other languages
 

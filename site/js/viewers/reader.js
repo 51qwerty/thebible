@@ -1,4 +1,4 @@
-// Reading guides: Find Help topics, creeds and confessions, Daily Light. A list of pages, and one page at a time.
+// Reading guides: Bible topics, creeds and confessions, Daily Light. A list of pages, and one page at a time.
 import { el, norm } from '../core/dom.js';
 import { itemsOf, getGuide } from '../core/data.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
@@ -31,7 +31,7 @@ export default {
     let q = '';
     let layer = itemsOf('bible')[0]?.id;
     const out = el('div', { class: 'ws guide' });
-    const input = el('input', { type: 'search', placeholder: item.help ? 'What do you need? worry, grief, guilt…' : 'Find a page', 'aria-label': 'Find a page', oninput: () => { q = norm(input.value).trim(); contents(); } });
+    const input = el('input', { type: 'search', placeholder: item.help ? 'Search topics: worry, grief, hope…' : 'Find a page', 'aria-label': 'Find a page', oninput: () => { q = norm(input.value).trim(); contents(); } });
     const step = (by) => {
       const i = guide.pages.findIndex((p) => p.id === current);
       if (i >= 0) show(guide.pages[(i + by + guide.pages.length) % guide.pages.length].id);

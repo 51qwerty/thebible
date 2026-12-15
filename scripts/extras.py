@@ -48,6 +48,7 @@ FILES = {
     "places/license.txt": _git(*GEO, "license.txt"),
     "topics/topic-scores.txt.gz": "https://a.openbible.info/data/topic-scores.zip",  # the one file in the zip
     "creeds/README.md": _git(*CREEDS, "README.md"),
+    "creeds/scottish-prayer-book-1912.txt.gz": "https://www.gutenberg.org/cache/epub/29622/pg29622.txt",
     **{f"creeds/{n}.json.gz": _git(*CREEDS, f"creeds/{n}.json") for n in
        ("nicene_creed", "athanasian_creed", "westminster_confession_of_faith", "westminster_shorter_catechism",
         "london_baptist_1689")},

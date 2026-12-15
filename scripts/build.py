@@ -33,7 +33,7 @@ from versify import kjv_counts, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon", "lexica", "guide")
+TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -427,6 +427,62 @@ def build_commentary(m):
     for k, sh in shards.items():
         dump(OUT / "commentary" / m["id"] / "_search" / f"{k}.json", sh, h)
     return public(m, h=h.hexdigest()[:8], books=sorted(data), features={"search": True, "search_split": split})
+
+
+# ---- sermons --------------------------------------------------------------------------------------------------
+SERMONS_PER_SHARD = 10
+
+
+def sermon_places(osis):
+    """OSIS strings of one sermon -> [(book, c, v, ec, ve)]. v and ve are 0 for "the whole chapter" ("Ps.23", "Isa.40-Isa.41")."""
+    out = []
+    for ref in osis:
+        a, _, z = ref.partition("-")
+        b, *x = a.split(".")
+        zs = z.split(".") if z else None
+        c, v = int(x[0]), int(x[1]) if len(x) > 1 else 0
+        ec, ve = (int(zs[1]), int(zs[2]) if len(zs) > 2 else 0) if zs else (c, v)
+        out.append((b, c, v, ec, ve))
+    return out
+
+
+def build_sermon(m):
+    """Sermons found by Bible passage (docs/ADMIN.md). Content: vol-*.json, each {"vol", "series", "year", "sermons": [...]}.
+    Written, all gzipped (read with getPacked): index.json.gz (the list, small), s/NNN.json.gz (the text, ten sermons
+    to a file), by/<Book>.json.gz (the sermons on each book: [id, c, v, ec, ve]; v and ve 0 mean a whole chapter)."""
+    h, vols, rows, buf, by = hashlib.sha1(), {}, [], {}, collections.defaultdict(set)
+    base = OUT / "sermon" / m["id"]
+
+    def pack(path, obj):
+        raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        ALL.update(raw)
+        h.update(raw)
+
+    for f in sorted(m["_dir"].glob("vol-*.json")):  # one volume in memory at a time: the whole set is over 100 MB
+        vol = json.loads(f.read_text(encoding="utf-8"))
+        vols[vol["vol"]] = {"series": vol["series"], "year": vol["year"]}
+        for r in vol["sermons"]:
+            shard = f"{len(rows) // SERMONS_PER_SHARD:03d}"
+            rows.append([r["id"], r["title"], r["vol"], r["ref"] if r["osis"] else None, shard])  # a line that is no reference is not shown as one
+            buf[r["id"]] = {"n": r["n"], "quote": r["quote"], "ref": r["ref"], "osis": r["osis"], "blocks": r["blocks"]}
+            for b, c, v, ec, ve in sermon_places(r["osis"]):
+                by[b].add((c, v, ec, ve, r["id"]))
+            if len(rows) % SERMONS_PER_SHARD == 0:
+                pack(base / "s" / f"{shard}.json.gz", buf)
+                buf = {}
+        del vol
+    if buf:
+        pack(base / "s" / f"{rows[-1][4]}.json.gz", buf)
+    if not rows:
+        WARN.append(f"sermon/{m['id']}: no vol-*.json files, item skipped")
+        return None
+    pack(base / "index.json.gz", {"vols": vols, "list": rows})
+    for b, entries in by.items():
+        pack(base / "by" / f"{b}.json.gz", [[i, c, v, ec, ve] for c, v, ec, ve, i in sorted(entries)])
+    print(f"  sermon {m['id']}: {len(rows)} sermons, {sum(1 for r in rows if r[3])} with a text, {len(by)} books indexed")
+    return public(m, h=h.hexdigest()[:8], features={"count": len(rows), "per_shard": SERMONS_PER_SHARD, "by": sorted(by)})
 
 
 def build_lexica(m):
@@ -872,6 +928,8 @@ def main(argv=None):
             r = build_lexica(m)
         elif t == "guide":
             r = build_guide(m)
+        elif t == "sermon":
+            r = build_sermon(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":

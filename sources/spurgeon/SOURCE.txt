@@ -1,0 +1,5 @@
+Spurgeon sermons, markdown edition. Files are byte for byte as in the upstream repository.
+Repository: https://github.com/lyteword/chspurgeon-sermons
+Commit: e119f87bf728b36b04aa738cd723c004ccce25da
+Archive: https://codeload.github.com/lyteword/chspurgeon-sermons/tar.gz/e119f87bf728b36b04aa738cd723c004ccce25da
+Licence: CC0 1.0 Universal (LICENSE in this folder). SHA256SUMS lists every other file.

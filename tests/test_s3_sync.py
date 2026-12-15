@@ -199,5 +199,46 @@ class HeadersTest(unittest.TestCase):
         self.assertNotIn("ContentEncoding", inspect.getsource(S))
 
 
+class MissingBucketTest(unittest.TestCase):
+    class Client:
+        def __init__(self, names=None, fail=False):
+            self.names, self.fail = names, fail
+        def list_buckets(self):
+            if self.fail:
+                raise RuntimeError("no")
+            return {"Buckets": [{"Name": n} for n in self.names]}
+
+    def run_explain(self, client, endpoint="https://s3.filebase.com", bucket="thebible"):
+        out = []
+        S.explain_missing_bucket(client, endpoint, bucket, out.append)
+        return "\n".join(out)
+
+    def test_error_code(self):
+        class E(Exception):
+            response = {"Error": {"Code": "NoSuchBucket"}}
+        self.assertEqual(S.error_code(E()), "NoSuchBucket")
+        self.assertEqual(S.error_code(ValueError("x")), "")
+
+    def test_shows_what_the_key_can_see(self):
+        text = self.run_explain(self.Client(["other"]))
+        self.assertIn("'other'", text)
+        self.assertIn("not among them", text)
+
+    def test_close_name_is_pointed_out(self):
+        self.assertIn("Closest match: 'TheBible'", self.run_explain(self.Client(["TheBible"])))
+
+    def test_no_buckets_means_another_account_or_endpoint(self):
+        self.assertIn("sees no buckets at all", self.run_explain(self.Client([])))
+
+    def test_bucket_inside_the_endpoint_is_flagged(self):
+        self.assertIn("starts with the bucket name", self.run_explain(self.Client([]), endpoint="https://thebible.s3.filebase.com"))
+
+    def test_path_in_the_endpoint_is_flagged(self):
+        self.assertIn("has a path", self.run_explain(self.Client([]), endpoint="https://s3.filebase.com/thebible"))
+
+    def test_listing_failure_is_reported_without_crashing(self):
+        self.assertIn("Could not list", self.run_explain(self.Client(fail=True)))
+
+
 if __name__ == "__main__":
     unittest.main()

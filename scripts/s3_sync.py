@@ -201,6 +201,36 @@ def sync(client, root, bucket, prefix, dry_run=False, max_class_a=20000, force=F
     return result
 
 
+def error_code(exc):
+    """The S3 error code of a botocore ClientError ('' for anything else)."""
+    return str(getattr(exc, "response", {}).get("Error", {}).get("Code", ""))
+
+
+def explain_missing_bucket(client, endpoint, bucket, log):
+    """Say why 'the bucket does not exist' may be wrong. Prints only names that are not secret; costs one LIST (Class A)."""
+    host = endpoint.split("://", 1)[-1]
+    log(f"The endpoint answered, but it has no bucket named {bucket!r} for this key.")
+    log(f"  endpoint used: {endpoint!r}   bucket used: {bucket!r}")
+    if "/" in host.rstrip("/"):
+        log("  The endpoint has a path in it; it should be only the host, for example https://s3.filebase.com")
+    if host.lower().startswith(bucket.lower() + "."):
+        log("  The endpoint starts with the bucket name: use the plain S3 endpoint, not the bucket's own address.")
+    try:
+        names = [b["Name"] for b in client.list_buckets().get("Buckets", [])]
+    except Exception as e:  # noqa: BLE001
+        log(f"  Could not list the buckets this key can see ({error_code(e) or type(e).__name__}).")
+        return
+    log(f"  Buckets this key can see: {names!r}")
+    close = [n for n in names if n.strip().lower() == bucket.strip().lower() and n != bucket]
+    if close:
+        log(f"  Closest match: {close[0]!r}. Set FILEBASE_BUCKET to exactly that.")
+    elif not names:
+        log("  This key sees no buckets at all: it may belong to another Filebase account, or the bucket is on another "
+            "endpoint or storage network. Check the key and the endpoint in the Filebase console.")
+    else:
+        log("  The bucket is not among them: check the name in FILEBASE_BUCKET, or that this key is from the account that owns it.")
+
+
 def make_client(endpoint):
     import boto3
     from botocore.config import Config
@@ -226,12 +256,20 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if not a.bucket or not a.endpoint:
         raise SystemExit("--bucket and --endpoint (or FILEBASE_BUCKET and FILEBASE_ENDPOINT) are required")
+    a.bucket, a.endpoint = a.bucket.strip(), a.endpoint.strip().rstrip("/")  # a pasted value often carries a space or newline
     lines = []
     def log(m):
         print(m, flush=True)
         lines.append(m)
     try:
-        r = sync(make_client(a.endpoint), a.dir, a.bucket, a.prefix, a.dry_run, a.max_class_a, a.force, a.workers, not a.no_verify, log)
+        client = make_client(a.endpoint)
+        try:
+            r = sync(client, a.dir, a.bucket, a.prefix, a.dry_run, a.max_class_a, a.force, a.workers, not a.no_verify, log)
+        except Exception as e:  # noqa: BLE001
+            if error_code(e) != "NoSuchBucket":
+                raise
+            explain_missing_bucket(client, a.endpoint, a.bucket, log)
+            raise SystemExit(1)
     finally:
         if a.log:
             Path(a.log).write_text("\n".join(lines) + "\n", "utf-8")

@@ -251,6 +251,8 @@ def build_text(m, conc):
         cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
         cleanup.psalm_titles(books)
         fix_quotes(books)
+        # counted before Strong's numbers are linked: how many verses the clean-up changed
+        cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
         if m["type"] == "original":
             if m.get("tagging") == "bridge":
                 link_strongs(m, books)
@@ -258,7 +260,6 @@ def build_text(m, conc):
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
-    cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
     source = books  # in the content file's own numbering, for checks.py
     labels, places = {}, {}
     if m.get("versification"):

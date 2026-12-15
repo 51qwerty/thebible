@@ -90,7 +90,7 @@ export const ABOUT = {
   PrMan: 'A prayer of repentance in the name of King Manasseh.',
   Ps151: 'An extra psalm about David’s youth, found in the Greek Psalms.',
   EsthGr: 'Chapters that the Greek version adds to Esther.',
-  DAG: 'Susanna, and Bel and the Dragon, numbered as chapters 13 and 14 of Daniel.',
+  DanGr: 'Daniel as the Greek version has it, with its additions.',
 };
 
 export const APOCRYPHA_NOTE = 'Books that some churches include in the Bible and others do not. Only a few of the texts here have them.';

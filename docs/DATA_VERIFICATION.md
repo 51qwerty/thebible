@@ -1,6 +1,67 @@
 # Data verification: is the text on the site the text in the sources?
 
-Audit and plan, made at commit `166a8e8`. Nothing was fixed. "Confirmed" below means the difference was seen in the data itself; "suspected" means it still needs a person to decide.
+Audit and plan, made at commit `166a8e8`. "Confirmed" below means the difference was seen in the data itself; "suspected" means it still needs a person to decide. Sections 1 to 5 describe the state before any fix; section 0.1 says what has been done since.
+
+## 0.1 Status
+
+Fixes and checks were made on commit `3bac115`. Not yet carried onto `7f17890` (see "Before merging onto the newer main" below).
+
+### Fixed
+
+| # | What | Verses or entries changed |
+|---|---|---|
+| F1 | Source order of punctuation is kept | Bungo 602, TFTP 330 (and 1 with a recovered mark) |
+| F2 | Susanna and Bel stay in Daniel 13-14; no `DAG` book | `dra`, `clementine`: Dan 13 (65 verses) |
+| F3 | Synodal Daniel 3-4; Douay split verses; also two found now: `dra` Ps 42:6 was appended to Ps 42:5 (belongs to 43:5), and Danish Joel 3 was shown five verses late | `synodal` Dan 3:24-90 (to `PrAzar`), 3:24-30, 4:1-3; `dra` Ps 16, 43, 126, 136; `danish` Joel 3 |
+| F4 | Long zCom entries read whole; every byte must be claimed | Clarke Job 1, Isa 1 |
+| F5 | Greek Daniel imported as `DanGr`; an unknown book stops the import | 530 verses each in `webbe`, `bpm` |
+| F6 | Text of `lh` and `lf` paragraphs after a verse's end | `onbv`, 10 verses |
+| F8 | Trailing marks | `danish` 3 verses, `bpm` John 8:58, `tftp` Luke 23:16 |
+| F9, F10 | Spacing as in the source | most in `clementine` (21,202), `synodal` 2,267, `oeb-cw` and `oeb-us` 1,196, `vbl` 1,180, `onbv` 748, `swedish` 651 |
+| F12 | Treasury: prose typed in headings, Spurgeon's preface; also 175 stray "Psalms 119:N∗" lines removed | 5 psalms |
+| F13 | Figueiredo's appendix preface off its last entry; Calderón headwords without a full part of speech | 1 entry; Calderón rebuilt (13,457 to 13,158 Tagalog words: pronunciations are no longer words) |
+| F14 | Torrey label "Le 17:11" | 1 entry |
+| F16 | `web` Psalm 119 headings moved to their stanza | 42 verses (21 pairs) |
+| F17 | Chapter counts are the most any text has; reading plans keep the usual ones (`plan` in the manifest) | Esther, Daniel, Baruch |
+| F18 | A headword spelled like a form of other words is still found by typing it | Radak 96, Figueiredo 6, RAE 2 |
+
+Also: a closing run of backticks after a space is no longer read as an opening quotation mark, and red-letter spans of `web-ob`, `pddpt` and `kjv-ob` follow the corrected words.
+
+### Checks in place
+
+| Where | What |
+|---|---|
+| Every build (`scripts/checks.py`) | Each text's shards hold the characters of `content/`, each verse where its number says and in order; files are exactly the expected ones and add up (texts, commentaries, cross references, word dictionaries, concordance); books are known and in order; verse numbers differing from the KJV are those listed in `config/verify/structure.json`; the verses in `config/verify/golden.json` begin as listed |
+| `scripts/verify/raw.py` | Its own readers compare every configured Bible, Nestle 1904, Clarke, the Treasury, Torrey and Smith with `content/`. Allowed differences: `config/verify/rules.json`; single cases: `config/verify/exceptions.json` |
+| `scripts/verify/unchanged.py` | After the importers run again, `content/` is what is committed |
+| `.github/workflows/check.yml` | All of the above on pull requests, read-only |
+
+After a change that is meant to move or remove verses: `python3 scripts/build.py --update-structure`, and review the difference.
+
+### Remaining
+
+- Not covered by `raw.py`: Matthew Henry, cross references, the word dictionaries (RAE, Figueiredo, Calderón, Radak, Swedish), morphology, lemmas and red-letter spans. Treasury of David is compared word for word per psalm, not in order.
+- Not done: S0 hashes of all sources, S4 (client under Node), change ledger and per-book digests (2.3), raw files for the legacy texts and Strong's (task 9).
+- `structure.json` records the current differences; they were not each reviewed. `nestle1904` has a Mark 16:99.
+- F10 in tagged verses: the site joins tokens with one space, so a space can still appear where the source joins a tagged word to a dash or another word (1,411 places). Needs a change to the client's token join.
+- F18: single-letter headwords (Webster 25, Smith 1) are dropped by `forms()` in `site/js/core/data.js`.
+- `bpm` also prints Psalm 119 stanza names inside verses (BETE, GUÍMEL…), as its source does.
+- Susanna and Bel are in Daniel 13-14 for `dra`, `clementine` and `synodal`, but in books `Sus` and `Bel` for `web-ob`, so the two do not stand side by side. The Song of the Three is in `PrAzar` for all.
+- `site/js/ui/books.js` still has unused `DAG` entries in `NAMES` and `CHAPTERS`.
+
+### For the owner to decide
+
+- Psalm superscriptions outside verse 1 (F7). `bes` also leaves them out; F7 did not list it.
+- How to show omitted verses (F11: `bbe`, `bdl`, `pddpt`).
+- Calderón's 12-line cap, and publishing Strong's notes.
+- `kjv-ob` (OSIS) and others place the prologue of Sirach outside any verse, so it is not shown.
+
+### Before merging onto the newer main (`7f17890`)
+
+- Re-apply the code changes, then regenerate `content/` with `sources.py`, `sword.py` and `dictionaries.py`; do not merge the JSON.
+- `raw.py` needs rules for that commit's Smith errata and merged same-letter entries, and braces shown as parentheses in commentaries.
+- `check.yml` should also run the newer importers, so that `unchanged.py` covers their output.
+- `textnotes.py` of that commit, run against the texts built here, finds at least as many italic, footnote, heading and title positions as before.
 
 ## 0. Summary
 

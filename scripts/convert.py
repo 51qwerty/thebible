@@ -53,110 +53,103 @@ def render(tokens):
 
 
 class Collector:
-    """Receives text / words / verse boundaries from a format-specific walker and builds tagged-1 data."""
+    """Receives text / words / verse boundaries from a format-specific walker and builds tagged-1 data.
+
+    A verse is kept as the source gives it (the characters in their order, a space wherever the source has white
+    space) and is cut into tokens only at the end, so nothing is moved. A plain verse is that string; a verse with
+    tagged words becomes tokens, which the site joins with one space."""
 
     def __init__(self):
-        self.books = {}       # osis -> chapter -> verse -> tokens
-        self.red = {}         # "Matt.5.3" -> set of token indexes in red
+        self.books = {}       # osis -> chapter -> verse -> [(text, red, None | (strongs, morph, lemma))]
         self.ranges = {}      # (osis, c, n) -> last verse of a combined range
-        self.book = self.chap = self.cur = None
-        self.pend = ""
+        self.book = self.chap = self.cur = self.last = None
         self.red_depth = 0
-        self.glue = False     # True while the last thing emitted ended without whitespace
         self.warnings = []
+        self._done = None
 
     # -- structure
     def start_book(self, osis):
-        self.book, self.chap, self.cur = osis, None, None
+        self.book, self.chap, self.cur, self.last = osis, None, None, None
 
     def start_chapter(self, n):
-        self.chap, self.cur, self.pend, self.glue = n, None, "", False
+        self.chap, self.cur, self.last = n, None, None
 
     def start_verse(self, n, to=None):
-        self.cur, self.pend, self.glue = None, "", False
+        self.cur = None
         if self.book is None or self.chap is None or n < 1:
             return
-        self.cur = (self.book, self.chap, n)
-        self.books.setdefault(self.book, {}).setdefault(self.chap, {}).setdefault(n, [])
+        self.cur = self.last = (self.book, self.chap, n)
+        items = self.books.setdefault(self.book, {}).setdefault(self.chap, {}).setdefault(n, [])
+        if items:
+            self.space()
         if to and to > n:
             self.ranges[(self.book, self.chap, n)] = to
 
+    def resume_verse(self):
+        """Go on with the verse that ended last in this chapter: for body text the source puts after the end mark."""
+        self.cur = self.last
+        self.space()
+        return self.cur
+
     def end_verse(self):
-        self.cur, self.pend, self.glue = None, "", False
+        self.cur = None
 
     # -- content
-    def _toks(self):
-        b, c, n = self.cur
-        return self.books[b][c][n]
-
-    def _mark(self):
-        if self.red_depth:
-            b, c, n = self.cur
-            self.red.setdefault(f"{b}.{c}.{n}", set()).add(len(self._toks()) - 1)
-
-    def text(self, s):
-        if self.cur is None or not s:
-            return
-        toks = self._toks()
-        pieces = s.split()
-        if not pieces:
-            self.glue = False
-            return
-        for i, piece in enumerate(pieces):
-            joined = i == 0 and self.glue and not s[0].isspace()
-            if not any(ch.isalnum() for ch in piece):
-                if piece in OPENERS or not toks:
-                    self.pend += piece
-                else:
-                    toks[-1][1] += piece
-            elif joined and toks and not self.pend:
-                toks[-1][0] += piece  # same word split by markup, e.g. <w gloss="かみ">神</w>は
-                self._mark()
-            else:
-                toks.append([self.pend + piece, "", "", "", ""])
-                self.pend = ""
-                self._mark()
-        self.glue = not s[-1].isspace()
-
-    def word(self, text, strongs="", morph="", lemma=""):
-        text = (text or "").strip()
+    def _add(self, text, tag=None):
         if self.cur is None or not text:
             return
-        self._toks().append([self.pend + text, "", strongs, morph, lemma])
-        self.pend = ""
-        self.glue = True
-        self._mark()
+        b, c, n = self.cur
+        self.books[b][c][n].append((text, bool(self.red_depth), tag))
+
+    def text(self, s):
+        self._add(s)
+
+    def space(self):
+        self._add(" ")
+
+    def word(self, text, strongs="", morph="", lemma=""):
+        text = text or ""
+        core = " ".join(text.split())
+        if not core:
+            self._add(text)
+            return
+        if text[0].isspace():
+            self.space()
+        self._add(core, (strongs, morph, lemma))
+        if text[-1].isspace():
+            self.space()
 
     # -- result
+    def _verses(self):
+        """{(book, chapter, verse): (tokens, indexes of red tokens)}; a verse without letters is left out."""
+        if self._done is None:
+            self._done = {}
+            for b, chapters in self.books.items():
+                for c, verses in chapters.items():
+                    for n, items in verses.items():
+                        toks, red = _tokens(items)
+                        if toks:
+                            self._done[(b, c, n)] = (toks, red)
+        return self._done
+
     def tagged(self):
         if not self.books:
             raise ValueError("No verses were found in this file.")
-        return _pack({b: {c: {n: [_trim(t) for t in v] for n, v in vs.items() if v} for c, vs in chs.items()}
-                      for b, chs in self.books.items()})
+        out = {b: {c: {} for c in chs} for b, chs in self.books.items()}
+        for (b, c, n), (toks, _) in self._verses().items():
+            out[b][c][n] = [_trim(t) for t in toks]
+        return _pack(out)
 
     def red_letter(self):
         """{"Matt.5.3": 1} for whole verses, {"Matt.5.3": [[a, z], ...]} for part of a verse (word indexes, z exclusive).
         Indexes follow what bible.js counts: token index for tagged verses, letter-run index for plain text."""
         out = {}
-        for ref, idx in self.red.items():
-            b, c, n = ref.split(".")
-            toks = [t for t in self.books.get(b, {}).get(int(c), {}).get(int(n), [])]
-            if not toks:
+        for (b, c, n), (toks, red) in self._verses().items():
+            if not red:
                 continue
-            tagged = any(len(t) > 2 and t[2] for t in toks)
-            if tagged:
-                marks = sorted(idx)
-                total = len(toks)
-            else:  # plain text: re-count by letter runs in the rendered string
-                marks, k = [], 0
-                for i, t in enumerate(toks):
-                    for _ in LETTERWORD.finditer(t[0] + (t[1] if len(t) > 1 else "")):
-                        if i in idx:
-                            marks.append(k)
-                        k += 1
-                total = k
-            if not marks:
-                continue
+            marks = sorted(red)
+            total = len(toks) if _is_tagged(toks) else sum(1 for _ in LETTERWORD.finditer(render(toks)))
+            ref = f"{b}.{c}.{n}"
             if len(marks) >= total:
                 out[ref] = 1
                 continue
@@ -171,6 +164,89 @@ class Collector:
         return out
 
 
+def _is_tagged(toks):
+    return any(len(t) > 2 and t[2] or len(t) > 3 and (t[3] or (len(t) > 4 and t[4])) for t in toks)
+
+
+def _alnum(s):
+    return any(ch.isalnum() for ch in s)
+
+
+def _tokens(items):
+    """(tokens, red indexes) of one verse. A plain verse is one token holding the whole string, and its red indexes
+    count letter runs; a tagged verse has one token per word, and its red indexes count tokens."""
+    chars, red, word = [], [], []  # parallel: one entry per character of the verse with white space collapsed
+    for k, (text, is_red, tag) in enumerate(items):
+        for ch in text:
+            if ch.isspace() and tag is None:
+                if not chars or chars[-1] == " ":
+                    continue
+                ch = " "
+            chars.append(ch)
+            red.append(is_red)
+            word.append(None if tag is None else k)
+    while chars and chars[-1] == " ":
+        chars.pop(); red.pop(); word.pop()
+    text = "".join(chars)
+    if not _alnum(text):
+        return [], set()
+    if all(w is None for w in word):
+        marks = {i for i, m in enumerate(LETTERWORD.finditer(text)) if any(red[m.start():m.end()])}
+        return [[text, "", "", "", ""]], marks
+
+    chunks, i = [], 0  # (string, space before, tag or None, is red)
+    space = False
+    while i < len(chars):
+        if chars[i] == " " and word[i] is None:
+            space, i = True, i + 1
+            continue
+        j = i + 1
+        while j < len(chars) and word[j] == word[i] and (word[i] is not None or chars[j] != " "):
+            j += 1
+        s = text[i:j]
+        chunks.append((s, space, None if word[i] is None else items[word[i]][2], any(r for r, ch in zip(red[i:j], s) if ch.isalnum())))
+        space, i = False, j
+
+    toks, marks, prefix = [], set(), ""
+    for k, (s, before, tag, is_red) in enumerate(chunks):
+        if tag is None and not _alnum(s):  # punctuation: it stays where the source has it
+            after = k + 1 == len(chunks) or chunks[k + 1][1]
+            if prefix:
+                prefix += (" " if before else "") + s
+            elif not toks:
+                prefix = s + (" " if after else "")
+                continue
+            elif before and not after:
+                prefix = s
+            elif before:
+                toks[-1][1] += " " + s
+            else:
+                cut = len(s)
+                while not after and cut and s[cut - 1] in OPENERS:
+                    cut -= 1
+                toks[-1][1] += s[:cut]
+                prefix = s[cut:]
+            if prefix and after:  # punctuation with a space after it, held only because more came before it
+                prefix += " "
+            continue
+        last = toks[-1] if toks and not before and not prefix else None
+        if last and tag is None:  # the same word cut by markup: <w>God</w>’s, <w>神</w>は
+            last[0] += last[1] + s
+            last[1] = ""
+        elif last and not last[1] and last[0][-1].isalnum() and s[0].isalnum():  # <w>de Gessur</w><w>i</w>
+            last[0] += s
+            last[2] = " ".join(dict.fromkeys(last[2].split() + tag[0].split()))
+            last[3], last[4] = last[3] or tag[1], last[4] or tag[2]
+        else:
+            toks.append([prefix + s, "", *(tag or ("", "", ""))])
+            prefix = ""
+        if is_red:
+            marks.add(len(toks) - 1)
+    if prefix:
+        toks[-1][1] += " " + prefix.rstrip()
+    return toks, marks
+
+
 def _pack(books):
     out = []
     for b in sorted(books, key=lambda x: ORDER.index(x) if x in ORDER else 999 + list(APOCRYPHA).index(x) if x in APOCRYPHA else 2000):
@@ -179,7 +255,7 @@ def _pack(books):
             verses = []
             for n in sorted(books[b][c]):
                 toks = books[b][c][n]
-                if any(len(t) > 2 and t[2] or len(t) > 3 and (t[3] or (len(t) > 4 and t[4])) for t in toks):
+                if _is_tagged(toks):
                     verses.append({"n": n, "w": toks})
                 else:
                     verses.append({"n": n, "t": render(toks)})
@@ -190,6 +266,9 @@ def _pack(books):
 
 # ---- USFX ------------------------------------------------------------------------------------------------------------
 USFX_SKIP = {"f", "fe", "x", "ef", "ex", "rem", "fig", "periph", "va", "vp", "ca", "cp", "cl", "sts", "ide", "toc", "h", "id"}
+USFX_BLOCK = {"p", "q", "b", "s", "d", "table", "tr", "li"}  # a boundary of one is white space in a verse
+USFX_AFTER = {"lh", "lf"}  # list header and footer: verse text that may stand after the verse's end mark
+NOT_SCRIPTURE = {"FRT", "GLO", "TDX", "CNC", "BAK", "OTH", "INT", "XXA", "XXB", "XXC"}
 
 
 def usfx_to_collector(path):
@@ -221,6 +300,15 @@ def usfx_to_collector(path):
                 C.red_depth -= 1
             elif t == "book":
                 pass
+            elif t == "p" and C.cur is None and C.last and (c.get("sfm") or c.get("style")) in USFX_AFTER:
+                last = C.resume_verse()
+                walk(c)
+                if C.cur == last:
+                    C.end_verse()
+            elif t in USFX_BLOCK:
+                C.space()
+                walk(c)
+                C.space()
             else:
                 walk(c)
             C.text(c.tail)
@@ -231,8 +319,8 @@ def usfx_to_collector(path):
             C.start_book(osis)
             walk(book)
             C.end_verse()
-        elif book.get("id", "").upper() not in ("FRT", "GLO", "TDX", "CNC", "BAK", "OTH", "INT", "XXA", "XXB", "XXC"):
-            C.warnings.append(f"book id {book.get('id')} not recognised, skipped")
+        elif book.get("id", "").upper() not in NOT_SCRIPTURE:
+            raise ValueError(f"book id {book.get('id')!r} not recognised: add it to canon.USFM_TO_OSIS or NOT_SCRIPTURE")
     return C
 
 
@@ -250,6 +338,8 @@ def zefania_to_collector(path):
                 pass
             elif t == "gr" and strongs_ids(c.get("str")):
                 C.word("".join(c.itertext()), " ".join(strongs_ids(c.get("str"))))
+            elif t == "BR":
+                C.space()
             else:
                 walk(c)
             C.text(c.tail)
@@ -261,8 +351,7 @@ def zefania_to_collector(path):
             num = 0
         osis = ORDER[num - 1] if 1 <= num <= len(ORDER) else osis_id(bb.get("bsname") or "") or osis_id(bb.get("bname") or "")
         if not osis:
-            C.warnings.append(f"book {bb.get('bname') or num} not recognised, skipped")
-            continue
+            raise ValueError(f"book {bb.get('bname') or num!r} not recognised")
         C.start_book(osis)
         for ch in bb.iter("CHAPTER"):
             try:
@@ -282,6 +371,7 @@ def zefania_to_collector(path):
 
 # ---- OSIS ------------------------------------------------------------------------------------------------------------
 OSIS_SKIP = {"note", "rdg", "reference", "header", "milestone", "index", "catchWord", "figure"}
+OSIS_BLOCK = {"lb", "l", "lg", "p", "list", "item"}
 
 
 def osis_to_collector(path):
@@ -302,7 +392,10 @@ def osis_to_collector(path):
             C.end_verse()
             return
         b, c, n = got
-        C.book, C.chap = b, c
+        if b not in NAMES and b not in APOCRYPHA:
+            raise ValueError(f"book id {b!r} not recognised")
+        if (b, c) != (C.book, C.chap):
+            C.book, C.chap, C.last = b, c, None
         refs = (e.get("osisID") or "").split()
         last = first_id(refs[-1]) if len(refs) > 1 else None
         C.start_verse(n, last[2] if last and last[:2] == (b, c) else None)
@@ -341,9 +434,10 @@ def osis_to_collector(path):
                     C.word("".join(c.itertext()), " ".join(ids), c.get("morph", ""))
                 else:  # e.g. Japanese <w gloss="reading">: ruby text, not a word to tag
                     walk(c)
-            elif t in ("lb", "l") and C.cur is not None:
+            elif t in OSIS_BLOCK:
+                C.space()
                 walk(c)
-                C.text(" ")
+                C.space()
             else:
                 walk(c)
             C.text(c.tail)
@@ -401,7 +495,7 @@ def fordham_to_tagged(folder):
         d = json.loads(f.read_text(encoding="utf-8"))
         b = _book_from_number(int(d.get("number") or 0), d.get("abbreviation", ""))
         if not b:
-            continue
+            raise ValueError(f"{f.name}: book not recognised")
         for ch in d.get("chapters", []):
             for v in ch.get("verses", []):
                 text = (v.get("text") or "").strip()
@@ -423,7 +517,7 @@ def freebible_to_tagged(folder):
             continue
         b = _book_from_number(int(f.parent.name))
         if not b:
-            continue
+            raise ValueError(f"{f.parent.name}: book number not recognised")
         for v in json.loads(f.read_text(encoding="utf-8")):
             text = (v.get("text") or "").strip()
             if text and v.get("verseId"):

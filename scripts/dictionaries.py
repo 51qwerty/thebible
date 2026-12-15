@@ -45,9 +45,11 @@ def paragraphs(text):
 def figueiredo():
     text = dictfetch.read("figueiredo.txt").decode("utf-8-sig").replace("\r", "")
     text = text[text.index("\n*A*,^1"):text.index("\nNotas:\n")]
+    appendix = text.index("\nAPPENSO GEOGRÁPHICO\n")  # its preface belongs to no entry; its list of names has entries
     heads = list(re.finditer(r"(?m)^(?:\* )?\*([^*\n]+)\*,(?:\^\d+)?", text))
     for m, after in zip(heads, heads[1:] + [None]):
-        body = text[m.end(): after.start() if after else len(text)]
+        end = after.start() if after else len(text)
+        body = text[m.end(): appendix if m.start() < appendix < end else end]
         body = re.sub(r"_([^_]+)_", lambda g: "*" + " ".join(g.group(1).split()) + "*", body).strip(" \n")
         body = paragraphs(body)
         pos = "v" if re.search(r"\*v\.", body[:80]) else ""
@@ -57,12 +59,15 @@ def figueiredo():
 def calderon():
     """English -> [Spanish, Tagalog] entries of Calderón's dictionary."""
     text = dictfetch.read("calderon.txt").decode("iso-8859-1").replace("\r", "")
-    heads = list(re.finditer(r"(?m)^([A-Z][A-Za-z' -]*?), ((?:[a-z]+\.[ ,&]*)+)\s*\[[^\]\n]*\]\s*$", text))
+    # "Word, n. [pronunciation]" after a blank line; the part of speech may lack its stop, or be missing ("Ma, [ma]")
+    heads = list(re.finditer(r"(?m)^(?:([A-Z][A-Za-z' -]*?), ((?:[a-z]+\.[ ,&]*)+)"
+                             r"|(?<=\n\n)([A-Z][^\[\]\n]{0,45}?),?[ \t]*((?:\b(?:adj|adv|and|conj|int|n|pl|prep|pron|v)\b"
+                             r"[.:]?[ \t]*(?:(?:y|ó|&amp;)[ \t]*)?)*))[ \t]*\[[^\]\n]*\]\s*$", text))
     for m, after in zip(heads, heads[1:] + [None]):
         block = text[m.end(): after.start() if after else len(text)].split("\n\n\n")[0]
         lines = paragraphs(block.strip()).split("\n")
         if len(lines) >= 2:
-            yield m.group(1).strip(), m.group(2).strip(" ,&"), " ".join(lines[1:])
+            yield (m.group(1) or m.group(3)).strip(), (m.group(2) or m.group(4) or "").strip(" ,&"), " ".join(lines[1:])
 
 
 # words that join a gloss together and translate nothing by themselves
@@ -75,7 +80,7 @@ def reverse(entries):
     Tagalog gloss is that word alone comes first; then those where it is only part of a longer gloss."""
     index, shown = {}, {}
     for english, pos, tagalog in entries:
-        line = f"*{english}* ({pos}) {tagalog}"
+        line = f"*{english}* ({pos}) {tagalog}" if pos else f"*{english}* {tagalog}"
         for phrase in re.split(r"[;,.:!?]", re.sub(r"\([^)]*\)", " ", tagalog)):
             words = phrase.split()
             for word in words:

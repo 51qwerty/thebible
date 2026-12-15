@@ -3,6 +3,7 @@ import * as bus from '../core/bus.js';
 import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, fmtRef, step } from '../core/refs.js';
 import { store } from '../core/store.js';
+import * as variants from '../core/variants.js';
 import { WORD, MAQAF, isTokens, plain } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
@@ -260,6 +261,7 @@ export default {
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => ctx.open(c.id));
+      for (const x of variants.at(p.b, p.c, n)) add(`Textual note: ${x.title}`, () => variants.show(x));
       add('Add a note', () => ctx.open('notes'));
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);

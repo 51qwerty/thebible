@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "Notes on major textual variants",
+    "source": "Summaries written for this project. The facts are those reported in the critical apparatus of the Nestle-Aland (NA28) and UBS Greek New Testaments and in B. M. Metzger, A Textual Commentary on the Greek New Testament; no text from those works is copied. Check the apparatus before relying on a detail.",
+    "license": "CC0 1.0 (public domain dedication) for these summaries",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "review": "Not yet checked by a second reader."
+  },
+  "variants": [
+    {
+      "id": "mark-16-9-20", "b": "Mark", "c": 16, "from": 9, "to": 20,
+      "title": "Mark 16:9-20, the longer ending",
+      "summary": "The two oldest complete Greek Bibles, Codex Sinaiticus and Codex Vaticanus, end Mark at 16:8. Eusebius and Jerome say that most Greek copies known to them lacked the verses. Other witnesses, including Codex Alexandrinus, Codex Bezae, most later Greek manuscripts, the Latin and Syriac versions, and Irenaeus (who quotes 16:19), have them. Some manuscripts have a different short ending instead, and some have both. The KJV prints the verses without comment; most modern translations set them apart or footnote them."
+    },
+    {
+      "id": "john-7-53-8-11", "b": "John", "c": 7, "from": 53, "to": 53, "ec": 8, "ve": 11,
+      "title": "John 7:53-8:11, the woman caught in adultery",
+      "summary": "The passage is missing from the earliest Greek manuscripts of John, including the papyri P66 and P75, Codex Sinaiticus and Codex Vaticanus. It is found in Codex Bezae and in most later Greek manuscripts, and the Latin Vulgate has it. Some manuscripts mark it as doubtful, and some place it elsewhere (for example after Luke 21:38 or at the end of John). Many scholars think it records a true early tradition that was added to John later. Most modern translations keep it in brackets or with a note."
+    },
+    {
+      "id": "john-5-3-4", "b": "John", "c": 5, "from": 3, "to": 4,
+      "title": "John 5:3b-4, the angel stirring the water",
+      "summary": "The words about an angel who stirred the pool at times are absent from P66, P75, the first hand of Codex Sinaiticus and Codex Vaticanus. They appear in Codex Alexandrinus and many later manuscripts, and Tertullian knew the story. Where they are present, some copies carry marks showing doubt. The KJV includes them; many modern translations omit verse 4 or footnote it. Verse 7 makes sense without it."
+    },
+    {
+      "id": "1john-5-7-8", "b": "1John", "c": 5, "from": 7, "to": 8,
+      "title": "1 John 5:7-8, the Johannine Comma",
+      "summary": "The words about 'the Father, the Word, and the Holy Spirit' in heaven are found in no Greek manuscript before the late Middle Ages. They appear in some Latin copies and entered the printed Greek text through Erasmus's later editions, from which the KJV was translated. Nearly all modern translations leave them out of the text."
+    }
+  ]
+}

@@ -20,6 +20,7 @@ from pathlib import Path
 from canon import APOCRYPHA, NAMES, OT, ORDER
 from convert import LIMIT
 from lang_rules import candidates, fold, hebrew_roots, old_spelling
+import xrefs_index
 from versify import kjv_counts, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -225,7 +226,13 @@ def build_xrefs(m):
         by_book.setdefault(ref.split(".")[0], {})[ref] = targets
     for b, d in by_book.items():
         dump(OUT / "xrefs" / m["id"] / f"{b}.json", d, h)
-    return public(m, h=h.hexdigest()[:8], books=sorted(by_book), features={"verses": sum(len(d) for d in by_book.values())})
+    kjv_file = m["_dir"].parent.parent / "bible" / "kjv" / "text.json"
+    try:
+        extra = xrefs_index.build(data, read_text(kjv_file) if kjv_file.exists() else None, dump, OUT / "xrefs" / m["id"], h)
+    except Exception as e:  # noqa: BLE001
+        WARN.append(f"crossrefs/{m['id']}: no reverse index: {e}")
+        extra = {}
+    return public(m, h=h.hexdigest()[:8], books=sorted(by_book), features={"verses": sum(len(d) for d in by_book.values()), **extra})
 
 
 def build_commentary(m):

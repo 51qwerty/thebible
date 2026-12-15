@@ -31,6 +31,9 @@ export const getRed = (id) => (item(id)?.features?.red ? getJSON(url('text', id,
 // Verses whose number in the text's own edition differs from the English one used by the site: { 'Ps.51.1': '51:1–3' }.
 export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text', id, 'native.json')).catch(() => ({})) : Promise.resolve({}));
 export const getXrefs = (id, b) => (item(id)?.books?.includes(b) ? getJSON(url('xrefs', id, `${b}.json`)).catch(() => ({})) : Promise.resolve({}));
+// Verses that point at a verse of book b ({ "c.v": [sources] }), and the NT verses that probably quote the OT (see scripts/xrefs_index.py).
+export const getCitedBy = (id, b) => (item(id)?.features?.cited?.includes(b) ? getPacked(url('xrefs', id, `by/${b}.json.gz`)).catch(() => ({})) : Promise.resolve({}));
+export const getQuotes = (id) => (item(id)?.features?.quotes ? getJSON(url('xrefs', id, 'quotes.json')).catch(() => ({})) : Promise.resolve({}));
 export const getCommentary = (id, b, c) => (item(id)?.books?.includes(b) ? getJSON(url('commentary', id, `${b}/${c}.json`)).catch(() => []) : Promise.resolve([]));
 export const getPlaces = (id) => getJSON(url('map', id, 'places.json')).catch(() => ({ places: [] }));
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));

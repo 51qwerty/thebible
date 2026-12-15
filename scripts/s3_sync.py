@@ -43,6 +43,9 @@ ENTRY_FILES = [
     "sw.js", "manifest.webmanifest", "admin.html", "build-info.json",
     "index.html",                                   # the very last file
 ]
+# The free Filebase plan refuses HTML, so the app (pages, scripts, styles, these two data files) is published on GitHub Pages
+# (scripts/pages_publish.py) and the bucket holds only the hash-named data files: every key under data/ except these.
+PAGES_DATA_FILES = ("data/manifest.json", "data/shell.json")
 NO_CACHE = "no-cache"
 IMMUTABLE = "public, max-age=31536000, immutable"   # data files are always requested with ?v=<content hash>
 STATIC = "public, max-age=86400"                    # icons and the like
@@ -135,9 +138,11 @@ def put(client, bucket, prefix, key, path, counts, sums):
     return key, bool(etag) and etag != sums[key]  # True when the host's ETag is not the MD5 (noted, not fatal)
 
 
-def check_manifest(root, local, present):
-    """Every local file, and every file data/shell.json lists, must be on the bucket."""
+def check_manifest(root, local, present, data_only=False):
+    """Every local file, and every file data/shell.json lists, must be on the bucket (data only: the data files)."""
     problems = [f"not uploaded: {k}" for k in local if k not in present]
+    if data_only:
+        return problems
     shell = Path(root) / "data" / "shell.json"
     if shell.exists():
         for rel in json.loads(shell.read_text("utf-8")).get("files", []):
@@ -150,12 +155,16 @@ def check_manifest(root, local, present):
     return problems
 
 
-def sync(client, root, bucket, prefix, dry_run=False, max_class_a=20000, force=False, workers=8, verify=True, log=print):
+def sync(client, root, bucket, prefix, dry_run=False, max_class_a=20000, force=False, workers=8, verify=True, log=print, data_only=False):
     prefix = check_prefix(prefix)
     counts = {"list": 0, "put": 0, "delete": 0}
     local = local_files(root)
     if "index.html" not in local or "data/manifest.json" not in local:
         raise SystemExit(f"{root} does not look like a built site (index.html or data/manifest.json is missing); nothing done")
+    if data_only:
+        local = {k: v for k, v in local.items() if k.startswith("data/") and k not in PAGES_DATA_FILES}
+        if not local:
+            raise SystemExit(f"{root}/data has no files to upload; nothing done")
     remote = list_remote(client, bucket, prefix, counts)
     p = plan(local, remote, workers)
     bulk, entry = upload_order(p["upload"])
@@ -187,9 +196,9 @@ def sync(client, root, bucket, prefix, dry_run=False, max_class_a=20000, force=F
         after = list_remote(client, bucket, prefix, counts)
         present &= set(after)
         stale = [k for k in after if k not in local]
-        problems = check_manifest(root, local, present) + [f"still on the bucket after deletion: {k}" for k in stale]
+        problems = check_manifest(root, local, present, data_only) + [f"still on the bucket after deletion: {k}" for k in stale]
     else:
-        problems = check_manifest(root, local, present)
+        problems = check_manifest(root, local, present, data_only)
     if odd:
         log(f"note: {odd} uploads returned an ETag that is not the file's MD5 (host-specific; unchanged files will be re-uploaded next time)")
     result = {"counts": counts, "class_a": counts["list"] + counts["put"], "planned_class_a": class_a, "problems": problems,
@@ -247,6 +256,7 @@ def main(argv=None):
     ap.add_argument("--bucket", default=os.environ.get("FILEBASE_BUCKET"))
     ap.add_argument("--prefix", required=True, help="prod/ or stage/; only keys under it are listed, written or deleted")
     ap.add_argument("--endpoint", default=os.environ.get("FILEBASE_ENDPOINT"), help="S3 endpoint URL, confirmed from the Filebase console")
+    ap.add_argument("--data-only", action="store_true", help="upload only the hash-named data/ files; the app itself is published on GitHub Pages")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-class-a", type=int, default=20000)
     ap.add_argument("--force", action="store_true", help="go ahead although a safety limit is exceeded")
@@ -264,7 +274,7 @@ def main(argv=None):
     try:
         client = make_client(a.endpoint)
         try:
-            r = sync(client, a.dir, a.bucket, a.prefix, a.dry_run, a.max_class_a, a.force, a.workers, not a.no_verify, log)
+            r = sync(client, a.dir, a.bucket, a.prefix, a.dry_run, a.max_class_a, a.force, a.workers, not a.no_verify, log, a.data_only)
         except Exception as e:  # noqa: BLE001
             if error_code(e) != "NoSuchBucket":
                 raise

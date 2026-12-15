@@ -79,6 +79,23 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(self.ops("PUT"), [])  # unchanged files are not uploaded
         self.assertEqual(r["counts"]["put"], 0)
 
+    def test_data_only_uploads_just_the_hash_named_data_files(self):
+        build(self.root, site())
+        for stale in ("prod/index.html", "prod/js/main.js", "prod/data/manifest.json"):  # an earlier full upload
+            self.s3.objects[stale] = {"etag": "x", "type": "", "cache": "", "body": b""}
+        r = self.run_sync(data_only=True)
+        self.assertEqual(r["problems"], [])
+        self.assertEqual(sorted(self.ops("PUT")), ["prod/data/text/kjv/Exod.json.gz", "prod/data/text/kjv/Gen.json.gz"])
+        self.assertEqual(sorted(k for k in self.s3.objects), ["prod/data/text/kjv/Exod.json.gz", "prod/data/text/kjv/Gen.json.gz"])  # strays removed
+        self.s3.log.clear()
+        self.run_sync(data_only=True)
+        self.assertEqual(self.ops("PUT"), [])
+
+    def test_data_only_refuses_a_site_without_data(self):
+        build(self.root, {"index.html": "<html>", "data/manifest.json": "{}", "data/shell.json": "{}"})
+        with self.assertRaises(SystemExit):
+            self.run_sync(data_only=True)
+
     def test_changed_file_is_uploaded_alone(self):
         build(self.root, site())
         self.run_sync()

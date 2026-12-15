@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Check a published copy of the site over HTTP (standard library only). About 15 GET/HEAD requests (Class B).
 
-  smoke_test.py https://example.host/bucket-path/prod/ [--origin https://other.example]
+  smoke_test.py https://owner.github.io/repo/ [--wait-sha SHA] [--origin https://other.example]
+
+The address is where the APP is published (GitHub Pages). When the manifest names a dataBase (the bucket copy), the data files
+are checked there, with the page's origin as the Origin header: a data host that does not allow it is a FAIL, because the
+app could not read its data. --wait-sha polls build-info.json until the published copy is that commit (Pages takes a minute or two).
 
 FAIL (exit 1) only for real defects: a file missing, bad JSON, a script not served as JavaScript, a packed file that is
 not gzip. FACTS are printed for what the owner has not confirmed yet (bucket root, directory path, CORS, Content-Encoding)
@@ -58,10 +62,28 @@ def fact(msg):
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("base", help="public URL of the copy, e.g. https://.../prod/")
-    ap.add_argument("--origin", default="https://example.org", help="Origin header for the CORS check")
+    ap.add_argument("--origin", help="Origin header for the CORS check; default is the origin of the address given")
+    ap.add_argument("--wait-sha", help="wait until build-info.json at the address shows this commit")
+    ap.add_argument("--wait-seconds", type=int, default=420)
     a = ap.parse_args(argv)
     base = a.base if a.base.endswith("/") else a.base + "/"
     u = urlsplit(base)
+    a.origin = a.origin or f"{u.scheme}://{u.netloc}"
+    if a.wait_sha:
+        end = time.time() + a.wait_seconds
+        while True:
+            st, _, body = fetch(base + "build-info.json?" + str(int(time.time())), headers={"Cache-Control": "no-cache"}, tries=1)
+            try:
+                seen = json.loads(body).get("sha") if st == 200 else None
+            except ValueError:
+                seen = None
+            if seen == a.wait_sha:
+                print(f"Published copy is {seen[:10]}")
+                break
+            if time.time() > end:
+                fail(f"{base}build-info.json shows {seen!r} (HTTP {st}), not {a.wait_sha[:10]} after {a.wait_seconds} s; is Pages set to deploy the gh-pages branch?")
+                return 1
+            time.sleep(10)
 
     print("Entry page")
     st, h, body = fetch(base + "index.html")
@@ -72,14 +94,6 @@ def main(argv=None):
         fail(f"index.html content type is {h.get('content-type')!r}, not HTML")
     elif b"<script" not in body:
         fail("index.html has no <script>; is it the right page?")
-
-    print("Where the site answers (facts, not failures)")
-    for label, url in (("directory path with slash", base), ("directory path without slash", base.rstrip("/")),
-                       ("bucket/host root", f"{u.scheme}://{u.netloc}/")):
-        st2, h2, b2 = fetch(url)
-        show(label, url, st2, h2)
-        kind = "the page" if st2 == 200 and b"<script" in b2 else f"HTTP {st2}"
-        fact(f"{label} {url} -> {kind} ({h2.get('content-type', 'no content type')})" + (f", redirects to {h2['location']}" if "location" in h2 else ""))
 
     print("Data manifest")
     murl = base + "data/manifest.json"
@@ -92,8 +106,23 @@ def main(argv=None):
             fail("data/manifest.json has no items")
     except ValueError:
         fail(f"data/manifest.json is not valid JSON (HTTP {st})")
-    acao = h.get("access-control-allow-origin")
-    fact(f"CORS: Access-Control-Allow-Origin for Origin {a.origin} is {acao!r}" + ("" if acao else " (absent; only matters when another site loads these files)"))
+    dbase = (man or {}).get("dataBase") or base
+    if dbase != base:
+        fact(f"the data is on another host: {dbase}")
+        origin = "{0.scheme}://{0.netloc}".format(urlsplit(dbase))
+        st0, _, page = fetch(base + "index.html")
+        if st0 == 200 and origin not in page.decode("utf-8", "replace"):
+            fail(f"index.html's Content-Security-Policy does not name the data host {origin}; the browser would block the data")
+    else:
+        print("Where the site answers (facts, not failures)")
+        for label, url in (("directory path with slash", base), ("directory path without slash", base.rstrip("/")),
+                           ("bucket/host root", f"{u.scheme}://{u.netloc}/")):
+            st2, h2, b2 = fetch(url)
+            show(label, url, st2, h2)
+            kind = "the page" if st2 == 200 and b"<script" in b2 else f"HTTP {st2}"
+            fact(f"{label} {url} -> {kind} ({h2.get('content-type', 'no content type')})" + (f", redirects to {h2['location']}" if "location" in h2 else ""))
+
+
 
     print("Script")
     jurl = base + "js/main.js"
@@ -107,9 +136,12 @@ def main(argv=None):
     print("Packed file")
     packed = next((i for i in (man or {}).get("items", []) if i.get("features", {}).get("packed") and i.get("books")), None)
     if packed:
-        gurl = f"{base}data/text/{packed['id']}/{packed['books'][0]}.json.gz?v={packed.get('h')}"
-        st, h, body = fetch(gurl)
+        gurl = f"{dbase}data/text/{packed['id']}/{packed['books'][0]}.json.gz?v={packed.get('h')}"
+        st, h, body = fetch(gurl, headers={"Origin": a.origin})
         show("packed shard", gurl, st, h)
+        acao = h.get("access-control-allow-origin")
+        if dbase != base and st == 200 and acao not in ("*", a.origin):
+            fail(f"the data host does not allow the page's origin {a.origin} (Access-Control-Allow-Origin is {acao!r}); the app could not read its data")
         if st != 200:
             fail(f"packed shard returned HTTP {st}")
         elif body[:2] != b"\x1f\x8b" and h.get("content-encoding") != "gzip":
@@ -118,6 +150,13 @@ def main(argv=None):
             fact(f"packed shard: first bytes {body[:2].hex()}, Content-Type {h.get('content-type')}, Content-Encoding {h.get('content-encoding', 'none')}")
     else:
         fact("no packed item in the manifest (build without --pack); the .json.gz check was skipped")
+        plain = next((i for i in (man or {}).get("items", []) if i.get("books") and i.get("type") in ("bible", "translation", "original")), None)
+        if plain and dbase != base:
+            gurl = f"{dbase}data/text/{plain['id']}/{plain['books'][0]}.json?v={plain.get('h')}"
+            st, h, body = fetch(gurl, headers={"Origin": a.origin})
+            show("text file", gurl, st, h)
+            if st != 200:
+                fail(f"the data file {gurl} returned HTTP {st}")
 
     print("Shell list")
     surl = base + "data/shell.json"

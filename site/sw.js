@@ -3,7 +3,9 @@
 // in data/shell.json by scripts/build.py. Opening a page while online first checks that list and, after a deploy,
 // downloads the whole new copy before using it, so old scripts are never mixed with new ones or with new data.
 // Data files carry ?v=<hash>, so they never change under the same URL: cache first, stored as they are read.
-// Production (prod/) and stage (stage/, or earlier /repo/staging/) share one origin: each has its own worker and its own caches.
+// The app (pages, scripts, manifest) comes from the page's own origin; the hash-named data files may come from another
+// origin (the bucket, manifest.dataBase). They are public, need no cookies, and are stored the same way.
+// Production (/) and stage (/stage/, or earlier /staging/) share one origin: each has its own worker and its own caches.
 const SCOPE = new URL(self.registration.scope).pathname;
 const STAGE = /\/stage(?:ing)?\/$/.test(SCOPE);
 const SUFFIX = STAGE ? '-stage' : '';
@@ -15,8 +17,9 @@ const DEV = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
 const mine = (key) => key.startsWith('thebible-') && key.endsWith('-stage') === STAGE;
 const immutable = (u) => u.pathname.includes('/data/') && u.search.startsWith('?v=');
 // The production worker's scope also covers /staging/; leave those requests to the stage worker.
-const foreign = (u) => !STAGE && u.pathname.startsWith(`${SCOPE}staging/`);
-const ours = (u) => u.origin === location.origin && u.pathname.startsWith(SCOPE) && !foreign(u);
+const foreign = (u) => !STAGE && /^(?:stage|staging)\//.test(u.pathname.slice(SCOPE.length)) && u.origin === location.origin;
+const crossData = (u) => u.origin !== location.origin && u.protocol === 'https:' && immutable(u); // a data file on the bucket
+const ours = (u) => crossData(u) || (u.origin === location.origin && u.pathname.startsWith(SCOPE) && !foreign(u));
 
 // ---- the app copy ------------------------------------------------------------------------------------------
 // The list itself is stored last, so a cache that has it is complete.
@@ -97,7 +100,9 @@ self.addEventListener('activate', (e) => e.waitUntil(
     .then(() => self.clients.claim())));
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
-  if (e.request.method !== 'GET' || u.origin !== location.origin || foreign(u)) return;
+  if (e.request.method !== 'GET' || foreign(u)) return;
+  if (crossData(u)) { e.respondWith(dataFile(e.request, e)); return; }
+  if (u.origin !== location.origin) return;
   if (u.pathname.endsWith('/build-info.json')) return; // always live
   const file = u.pathname.slice(SCOPE.length) || 'index.html';
   e.respondWith(immutable(u) ? dataFile(e.request, e) : appFirst(e.request, file, e));

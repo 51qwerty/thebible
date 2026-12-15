@@ -2,13 +2,13 @@
 // has stored it. The app itself is already kept whole by the worker; this only adds a chosen version's text.
 // Commentaries, maps and word meanings work offline only after they have been opened once.
 import { el } from '../core/dom.js';
-import { itemsOf, item } from '../core/data.js';
+import { itemsOf, item, dataUrl } from '../core/data.js';
 import { suffix } from '../core/env.js';
 
 const KEY = `thebible:offline:v1${suffix}`;
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
 const remember = (id) => { try { localStorage.setItem(KEY, JSON.stringify({ ...saved(), [id]: new Date().toISOString().slice(0, 10) })); } catch { /* storage unavailable */ } };
-const abs = (rel) => new URL(rel, document.baseURI).href;
+const abs = (rel) => new URL(dataUrl(rel), document.baseURI).href; // dataUrl is already absolute for the bucket copy
 
 // The same addresses (with the ?v= hash) that the reader asks for.
 export function filesOf(id) {

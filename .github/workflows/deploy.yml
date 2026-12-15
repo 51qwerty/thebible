@@ -1,8 +1,11 @@
 name: Deploy site
 
-# Moving the git tag `stage` or `prod` publishes that commit to the prefix `stage/` or `prod/` of the Filebase bucket.
-# Each run builds only its own tagged commit and uploads only the files that changed (scripts/s3_sync.py).
-# Setup, secrets and rollback: docs/HOSTING.md.
+# Moving the git tag `stage` or `prod` publishes that commit in two places:
+#   the data files (hash-named, about 250 MB) go to the prefix `stage/` or `prod/` of the Filebase bucket, changed files only
+#   (scripts/s3_sync.py); the free Filebase plan refuses HTML, so
+#   the app (index.html, scripts, styles, data/manifest.json) goes to GitHub Pages: the gh-pages branch, prod at the root and
+#   stage under stage/ (scripts/pages_publish.py). The manifest names the bucket address, so the page reads its data there.
+# Each run builds only its own tagged commit. Setup, secrets and rollback: docs/HOSTING.md.
 #
 # Trust: a tag push runs the workflow file of the tagged commit, so who may move the tags decides who can deploy.
 # Protect the tags `stage` and `prod` with a tag ruleset, and give the `prod` environment a required reviewer.
@@ -25,7 +28,7 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write # only the last step uses it, to push the gh-pages branch; the build step is never given the token
 
 concurrency:
   group: deploy-${{ github.event_name == 'workflow_dispatch' && inputs.env || github.ref_name }}
@@ -58,8 +61,12 @@ jobs:
           echo "Publishing $(git rev-parse HEAD) to ${ENV_NAME}/"
 
       - name: Build # no secrets in this step
+        env:
+          PUBLIC_URL: ${{ vars.FILEBASE_PUBLIC_URL }} # where the bucket's objects are public, up to but not including prod/ or stage/
         run: |
-          args=(--strict)
+          if [ -z "$PUBLIC_URL" ]; then echo "::error::The variable FILEBASE_PUBLIC_URL is not set (docs/HOSTING.md)"; exit 1; fi
+          args=(--strict --data-base "${PUBLIC_URL%/}/${ENV_NAME}/")
+          grep -q -- '--data-base' <(python scripts/build.py --help) || { echo "::error::this commit's build.py has no --data-base; tag a commit that includes the Pages plus bucket split"; exit 1; }
           help=$(python scripts/build.py --help)
           if grep -q -- '--pack' <<<"$help"; then args+=(--pack); else echo "::warning::this commit's build.py has no --pack: the site is built unpacked (about twice the size)"; fi
           if grep -q -- '--site-limit-mb' <<<"$help"; then args+=(--site-limit-mb 2000); fi # two copies must fit in 5 GB
@@ -69,7 +76,7 @@ jobs:
       - name: Install boto3
         run: python -m pip install --quiet 'boto3~=1.35'
 
-      - name: Upload changed files
+      - name: Upload changed data files to the bucket
         env:
           FILEBASE_ACCESS_KEY: ${{ secrets.FILEBASE_ACCESS_KEY }}
           FILEBASE_SECRET_KEY: ${{ secrets.FILEBASE_SECRET_KEY }}
@@ -81,14 +88,26 @@ jobs:
           echo "::add-mask::$FILEBASE_SECRET_KEY"
           extra=()
           if [ "$DRY_RUN" = true ]; then extra+=(--dry-run); fi
-          python scripts/s3_sync.py --dir site --prefix "${ENV_NAME}/" --log "$RUNNER_TEMP/s3_sync.log" "${extra[@]}"
+          python scripts/s3_sync.py --dir site --data-only --prefix "${ENV_NAME}/" --log "$RUNNER_TEMP/s3_sync.log" "${extra[@]}"
           { echo "### Upload to ${ENV_NAME}/"; echo '```'; cat "$RUNNER_TEMP/s3_sync.log"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Smoke test the public site
+      - name: Publish the app to GitHub Pages
         if: ${{ !inputs.dry_run }}
         env:
-          PUBLIC_URL: ${{ vars.FILEBASE_PUBLIC_URL }} # where the bucket's objects are public, e.g. https://<host>/ ; the prefix is added below
+          GITHUB_TOKEN: ${{ github.token }}
+          PUBLIC_URL: ${{ vars.FILEBASE_PUBLIC_URL }}
         run: |
+          origin=$(python -c 'import os,urllib.parse as u; p=u.urlsplit(os.environ["PUBLIC_URL"]); print(f"{p.scheme}://{p.netloc}")')
+          python scripts/pages_publish.py --env "$ENV_NAME" --site site --data-origin "$origin"
+
+      - name: Smoke test the published site
+        if: ${{ !inputs.dry_run }}
+        env:
+          PAGES_URL: ${{ vars.PAGES_URL }} # optional: the Pages address with a custom domain; default https://<owner>.github.io/<repo>/
+        run: |
+          url="${PAGES_URL:-https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/}"
+          url="${url%/}/"
+          if [ "$ENV_NAME" = stage ]; then url="${url}stage/"; fi
           sleep 15 # let a CDN settle
-          python scripts/smoke_test.py "${PUBLIC_URL%/}/${ENV_NAME}/" | tee "$RUNNER_TEMP/smoke.txt"
-          { echo "### Smoke test of ${ENV_NAME}/"; echo '```'; cat "$RUNNER_TEMP/smoke.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python scripts/smoke_test.py "$url" --wait-sha "$(git rev-parse HEAD)" | tee "$RUNNER_TEMP/smoke.txt"
+          { echo "### Smoke test of ${url}"; echo '```'; cat "$RUNNER_TEMP/smoke.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

@@ -1,5 +1,5 @@
 import { el, norm } from '../core/dom.js';
-import { item } from '../core/data.js';
+import { item, dataUrl } from '../core/data.js';
 import { bookOf, parseRef } from '../core/refs.js';
 import * as bus from '../core/bus.js';
 
@@ -22,7 +22,7 @@ async function packed(url) {
   }
   return files.get(url);
 }
-const file = (it, path) => packed(`data/sermon/${it.id}/${path}?v=${it.h}`);
+const file = (it, path) => packed(dataUrl(`data/sermon/${it.id}/${path}?v=${it.h}`));
 
 // Sermon ids that preach on a passage: the entry's range overlaps the passage's. A whole chapter has verse 0.
 export async function sermonsOn(it, r) {

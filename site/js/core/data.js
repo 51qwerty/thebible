@@ -5,6 +5,13 @@ import { books, parseOsis } from './refs.js';
 
 const cache = new Map();
 let M;
+let BASE = '';
+
+// Where the data/ files are fetched from. data/manifest.json and data/shell.json always come from next to the page (they
+// are part of the app copy); every other data/ file comes from manifest.dataBase when the build set one (the bucket copy).
+// Without dataBase (a local build) everything is relative to the page.
+const OWN = new Set(['data/manifest.json', 'data/shell.json']);
+export const dataUrl = (rel) => (BASE && rel.startsWith('data/') && !OWN.has(rel.split('?')[0]) ? BASE + rel : rel);
 
 function getJSON(url) {
   if (!cache.has(url)) {
@@ -16,13 +23,13 @@ function getJSON(url) {
   return cache.get(url);
 }
 
-export async function loadManifest() { return (M = await getJSON('data/manifest.json')); }
+export async function loadManifest() { M = await getJSON('data/manifest.json'); BASE = typeof M.dataBase === 'string' ? M.dataBase : ''; return M; }
 export const manifest = () => M;
 export const item = (id) => M.items.find((i) => i.id === id);
 export const itemsOf = (...types) => M.items.filter((i) => types.includes(i.type));
 export const lexicon = (kind) => M.items.find((i) => i.type === 'lexicon' && i.kind === kind);
 export const isText = (it) => !!it && ['bible', 'translation', 'original'].includes(it.type);
-const url = (dir, id, file) => `data/${dir}/${id}/${file}?v=${item(id).h}`;
+const url = (dir, id, file) => dataUrl(`data/${dir}/${id}/${file}?v=${item(id).h}`);
 // A build made with --pack stores the large text shards (book text, footnotes, commentary chapters, concordance) as
 // name.json.gz and says so in the item's features.packed; otherwise they are plain name.json. getPacked also accepts plain JSON.
 const packed = (id) => !!item(id)?.features?.packed;

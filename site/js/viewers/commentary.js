@@ -1,5 +1,5 @@
 import { el, norm } from '../core/dom.js';
-import { getCommentary } from '../core/data.js';
+import { getCommentary, dataUrl } from '../core/data.js';
 import { bookOf, fmtRef } from '../core/refs.js';
 import * as bus from '../core/bus.js';
 import { rich, unmarked } from './markup.js';
@@ -35,7 +35,7 @@ export default {
     host.append(hits, out);
     const fetched = new Map();
     const shard = (k) => {
-      if (!fetched.has(k)) fetched.set(k, fetch(`data/commentary/${item.id}/_search/${k}.json?v=${item.h}`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+      if (!fetched.has(k)) fetched.set(k, fetch(dataUrl(`data/commentary/${item.id}/_search/${k}.json?v=${item.h}`)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
       return fetched.get(k);
     };
     const splitKeys = new Set(item.features?.search_split || []);
@@ -44,7 +44,7 @@ export default {
       const words = [...new Set(norm(text).replace(/[^a-z]+/g, ' ').split(' ').filter((w) => w.length >= 3))];
       if (!words.length) { hits.replaceChildren(); return; }
       hits.replaceChildren(el('p', { class: 'muted' }, 'Searching…'));
-      const names = await fetch(`data/commentary/${item.id}/_search/_chapters.json?v=${item.h}`).then((r) => r.json()).catch(() => null);
+      const names = await fetch(dataUrl(`data/commentary/${item.id}/_search/_chapters.json?v=${item.h}`)).then((r) => r.json()).catch(() => null);
       if (!names) { hits.replaceChildren(el('p', { class: 'muted' }, 'The search index could not be loaded.')); return; }
       let found = null;
       const common = [];

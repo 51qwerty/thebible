@@ -911,6 +911,7 @@ def main(argv=None):
     global OUT, PACK
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--data-base", default="", help="public address the app loads data/ files from (the bucket copy, e.g. https://host/prod/); empty means next to the page")
     ap.add_argument("--max-file-kb", type=int, default=2500)
     ap.add_argument("--update-structure", action="store_true", help="accept this build's verse counts (scripts/checks.py)")
     ap.add_argument("--out", default=str(OUT))
@@ -1004,7 +1005,10 @@ def main(argv=None):
                  for b in known]
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")
-    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "books": books, "items": [r for _, r in built]})
+    base = args.data_base.strip()
+    if base and not re.match(r"^https://[^/\s]+/(\S*/)?$", base):
+        sys.exit(f"--data-base must be an https address ending with /, got {base!r}")
+    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
     write_shell()
 
     files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []

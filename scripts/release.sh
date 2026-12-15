@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Publish by moving the "stage" or "prod" tag, which .github/workflows/deploy.yml watches. See docs/HOSTING.md.
 #
-#   scripts/release.sh stage                  push this branch and move "stage" to HEAD; published to stage/ in the bucket
-#   scripts/release.sh prod                   move "prod" to HEAD (it must be on main); published to prod/ in the bucket
+#   scripts/release.sh stage                  push this branch and move "stage" to HEAD; app on Pages under /stage/, data in the bucket's stage/
+#   scripts/release.sh prod                   move "prod" to HEAD (it must be on main); app on Pages at the root, data in the bucket's prod/
 #   scripts/release.sh prod --ref <commit>    publish an older commit again (it must be on main); only changed files are uploaded
 #   scripts/release.sh stage --dry-run        show what would happen
 set -euo pipefail
@@ -37,6 +37,6 @@ run git tag -f "$env" "$sha"
 run git push -f origin "refs/tags/$env"
 echo
 if [ "$dry" = 1 ]; then echo "Would move $env to ${sha:0:10}."; exit 0; fi
-echo "Moved $env to ${sha:0:10}. GitHub Actions is building and uploading it now."
+echo "Moved $env to ${sha:0:10}. GitHub Actions is building it, uploading the data to the bucket and publishing the app to Pages now."
 echo "  progress: see the Actions tab of the repository (workflow \"Deploy site\"); the run ends with a smoke test of the public URL."
 echo "  Only the files that changed are uploaded. A rollback is the same command with --ref <older commit that has this workflow>."

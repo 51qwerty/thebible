@@ -291,3 +291,52 @@ Effort: **S** one function and its test; **M** one module or a new check; **L** 
 - Renumbering can be checked for order and completeness, not for meaning, except at golden verses.
 - A verifier written from the same reading of a format can share a wrong assumption. Byte and character accounting reduces this but does not remove it.
 - Not covered by the trial: morphology, lemma, Strong's and red-letter spans from raw to content (only regeneration, shard and bounds checks); manuscript image-to-verse mapping (much of it is an estimate by design); the map; DOM rendering, search and the service worker's cached copies.
+
+
+## 15. Audit of the built data against the raw sources (2026-12-15)
+
+Scripts: `scripts/verify/brenton.py`, `byz.py`, `apparatus.py` (all three run in every strict build through `checks.source_audits`), and, run by hand because they are slower, `kd.py`, `mhenry_links.py` and `quotes_compare.py`. Each reads the raw files with its own reader. Nothing here changes wording.
+
+### 15.1 Brenton Septuagint (`content/bible/brenton`)
+
+Finding 1: the committed text did not match what `import_brenton.py` makes. The importer looked up Greek Daniel as `DAG`, but `versify.table("lxx")` names it `DanGr`, so no Daniel verse was moved when the importer was run again (Dan 3 had 93 verses, Dan 4 to 6 were in the Greek numbering), and the committed `text.json` was made by an older version (Dan 4 had 35 verses, the king's greeting 4:1-3 was lost to other verses). Fixed in the importer; the content was regenerated.
+
+Mapping errors found and fixed (evidence: word overlap of each verse with the KJV verse at the placed number against the table's number; scores in `config/verify/brenton.json`):
+
+| Where | Fault | Now |
+|---|---|---|
+| Deuteronomy 5:17-18 | table swapped murder and adultery, but Brenton prints them in the KJV order (overlap 0.75 against 0.25) | as printed |
+| Deuteronomy 29 | table shifted every verse by one (overlap 0.05 against 0.55) | as printed |
+| Psalm 12 (English 13) | title is inside verse 1 in Brenton, the table counted it as a verse and merged two verses (5 verses, KJV 6) | 6 verses |
+| Ezra 17 (English Neh 7) | table covers 1-72 and shifts the tail; 17:73 stayed in a chapter "Ezra 17" | Neh 7:69-73 verse for verse |
+| Daniel 4:1-2 | a duplicate table entry sent the king's greeting to 4:7-8 | 4:1-2 |
+| Daniel (all) | see Finding 1 | 3:24-30 = Greek 3:91-97, Prayer of Azariah and Song = `PrAzar` 1:1-68 (Greek 3:24-90, with the gaps of Brenton's own numbers), 6:1 = 5:31, 6:2-29 = 6:1-28 |
+| Lamentations 1:1 | the sentence before verse 1 ("And it came to pass, after Israel was taken captive ...") was dropped | kept, in front of verse 1 as in the Greek |
+
+Checks, all passing: 28,230 verses; every raw verse placed by the importer's `place()` is found in the built verse, and every built verse is exactly the raw verses placed in it; 746,525 words raw and built; 4,473 verses carry the Greek number as a label (`content/bible/brenton/labels.json`, shown through `native.json` like the other texts). A chapter-by-chapter overlap test against the KJV finds no chapter whose numbers sit shifted, except Exodus 38 (below).
+
+Not resolved: Exodus 36-39 (the Septuagint orders the tabernacle account differently: only 36:9-38 is moved by the table, to English 39:2-30, and the text confirms it; 37-39 stay under their Greek numbers). Sirach: the Prologue (USFM verses 1 to 1g) and 1:1 ("All wisdom cometh from the Lord", 1h) are one verse, because the table joins lettered verses to the numbered one (label `1:1-1h`). Lev 8:21-28, Num 1, Josh 24 and some others are divided differently from the KJV in Brenton's own numbers (a verse holds the text of the next KJV verse); they are the source's numbers and were not moved. `structure.json` now has baselines for `brenton` and `byz`.
+
+### 15.2 Byzantine text, SBLGNT apparatus, Keil and Delitzsch
+
+| Item | Raw | Built | Result |
+|---|---|---|---|
+| `byz` | 7,957 verses, 140,149 words in the accented files | same verses and words; 140,149 words tagged | Strong's numbers and morphology equal the raw file word by word, unaccented words equal; 4 verses (Luke 17:36, Acts 8:37, 15:34, 24:7) are empty in both raw files and kept empty. 0 failures |
+| `sblgnt-apparatus` | 4,468 headings, 6,934 note lines | 4,468 entries, 6,934 paragraphs | text equal; 8 notes keep a leading verse range ("7-8 ") that the importer does not remove. 0 failures |
+| `keil-delitzsch` | 8,804 verse entries after merging a comment filed under each verse of a span; 2,839 footnotes | same | footnote count equal per book, no letter lost (letter multiset compared), additions only the importer's titles. 0 failures. The "8,000 footnotes" in the code comment counts a span's note once per verse |
+
+### 15.3 Verse numbering of Danish, Czech, Swedish and Hungarian
+
+Chapters still differing from the KJV after `org+vul`: Danish 8 to 4, Czech (bkr) 8 to 6, Swedish 7 to 6, Hungarian (karoli) 28 to 27. Per-text overrides are in `config/verify/versify_overrides.json` (applied by `versify.overrides_for`, one entry each, each with its evidence; delete an entry to undo it): Danish Gen 42:39 to 43:33 (= KJV 43:1-34), Danish John 1:38-39 (= KJV 38) and 40-52 (= KJV 39-51), Danish Isa 63:20 (= KJV 64:1), Czech Exod 2:11 (= KJV 11-12) and 12-24 (= KJV 13-25), Czech and Hungarian John 1:38-39 and 40-52, Swedish 1 Sam 3:22 (= first sentence of KJV 4:1). `scripts/versify_align.py` aligns by verse length, numbers and names; its output was always checked by reading the verses (it was wrong about Danish John 1). The file also lists what is not resolved: Job 16-17, 31, 36-41 (no names or numbers to align on), chapter-end merges where the text has one verse for two KJV verses (nothing after them moves; the split point is not in the text), and the Hungarian chapters Exod 35-36, Prov 11-12, Eccl 1-2 and 8-12, Song 5 and 7, Isa 2-4, Hos 1-2, Luke 23, which need a Hungarian reader. 1 Sam 20:42-43 does not show as differing in these four texts. 2 Cor 13 still differs by one in the baselines (the last verse, 13:14, is empty because 13:12 holds the KJV 12 and 13 together); no evidence was gathered to split it.
+
+### 15.4 Matthew Henry reference links
+
+Text: the commentary was rebuilt from `sources/mhenry` with `link_refs` off and compared with `content/commentary/mhenry` after replacing each `{Book.c.v|label}` by its label: 1,189 chapters, 4,608 entries, 0 differences in words and in spacing. Links: 75,196 in all (was 75,173; see below). Every link checked: the chapter and verse exist in KJV numbering, a label naming a book and numbers names those of its target, a bare number follows a link of the same book. 1 link fails (`Ps 68:28, 80, 17, 18`: Henry's own list; the 17 follows an unlinked 80). Seeded sample of 300 (seed 1): 0 mechanical failures; 40 read with their context, all plausible. One real fault was found and fixed: "(Ro 14:34, 1Ti 2:12)" linked the "1" of "1Ti" as Romans 14:1; the pattern no longer takes a number followed by a letter, and the file was regenerated (23 more links, no other change). Whether a link points to the verse the author meant cannot be tested by machine; the error rate above is for what can.
+
+### 15.5 "Probable Old Testament quotation" index
+
+Best open source found: the Bible Quotation Database (github.com/spookylukey/bible-quotation-database, commit 4ef8a13), pairs from bible-researcher.com and kalvesmaki.com; licence: the data is placed in the public domain. 1,026 usable single-verse pairs over 530 NT verses. Compared with the heuristic (215 pairs, 174 NT verses): pair precision 63.3%, pair recall 13.3%; by NT verse precision 74.1%, recall 24.3% (`scripts/verify/quotes_compare.py`). The heuristic finds few quotations but most of what it finds is listed. Not replaced; the list could be added as a second source (verses in English numbering; LXX-based quotations are listed under English numbers, so some mismatches are numbering).
+
+### 15.6 Strong's and Webster
+
+Recomputed on 2026-12-15 from raw.githubusercontent.com at the recorded commits: `HebrewStrong.xml` (HebrewLexicon `21c9add`, SHA-256 `a628f4f8...`) and `strongsgreek.xml` (strongs `0acd2f2`, `df928f01...`) are byte-identical to the unpacked files in `sources/strongs`; `strongs-greek-dictionary.js` equals the upstream file plus one final newline (`3cff9824...`, as stated); `WebstersEnglishDictionary.txt` (commit `6fb9c92`, `bc9275cd...`) is byte-identical. Hashes equal those in `config/originals.json`. Only the files in `sources/` were compared; `content/lexicon` is a conversion of them.

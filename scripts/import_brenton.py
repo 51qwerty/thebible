@@ -88,7 +88,9 @@ OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2)}
 #   Deuteronomy 29: Brenton's 29:1 is "These are the words of the covenant", the KJV 29:1; the table shifts all by one.
 #   Psalm 12 (English 13): Brenton prints the title in verse 1 with "How long, O Lord"; the table treats the title as a verse
 #       of its own and moves every verse down, so two verses fell into one.
-CHAPTER_IDENTITY = {("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13)}
+#   Ezra 17 (English Nehemiah 7): the table covers verses 1-72 and moves them one down at the end, leaving verse 73 in a
+#       chapter "Ezra 17"; Brenton's 17:69-73 are the KJV's Nehemiah 7:69-73 verse for verse.
+CHAPTER_IDENTITY = {("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13), ("Ezra", 17): ("Neh", 7)}
 VERSE_IDENTITY = {("Deut", 5, 17), ("Deut", 5, 18)}
 
 

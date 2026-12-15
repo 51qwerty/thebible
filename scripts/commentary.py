@@ -77,7 +77,7 @@ def mhenry_to_commentary(folder):
 # ---- Bible references inside comments ------------------------------------------------------------------------------
 # One code path for every commentary: "Ro 10:17, 19" in the text becomes "{Rom.10.17|Ro 10:17}, {Rom.10.19|19}", the form
 # the viewers turn into a link. Only references to verses that exist (KJV numbering) are coded; the rest stay text.
-_REF = re.compile(r"(?<![A-Za-z0-9.])((?:[1-3] ?)?[A-Z][a-z]{1,11}\.? ?\d+:\d+(?:[-\u2013]\d+)?(?:, ?\d+(?![\d:])(?:[-\u2013]\d+)?)*)")
+_REF = re.compile(r"(?<![A-Za-z0-9.])((?:[1-3] ?)?[A-Z][a-z]{1,11}\.? ?\d+:\d+(?:[-\u2013]\d+)?(?:, ?\d+(?![\d:A-Za-z])(?:[-\u2013]\d+)?)*)")
 _CODED = re.compile(r"(\{[^{}]*\})")
 
 

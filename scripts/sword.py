@@ -44,6 +44,12 @@ ITEMS = {
         "caveat": "Clarke affirmed the deity of Christ but rejected the doctrine of his eternal Sonship (see his note "
                   "on Luke 1:35), which the Nicene Creed teaches. Other Methodists of his day disputed him on it.",
         "attribution": "Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module."}),
+    "keil-delitzsch": ("KD", "commentary", {
+        "name": "Keil and Delitzsch: Commentary on the Old Testament", "short": "Keil & Delitzsch", "order": 4,
+        "description": "The scholarly Lutheran commentary on all 39 books of the Old Testament, working from the Hebrew "
+                       "(German 1864-1875, English translation from 1866).",
+        "attribution": "C. F. Keil and F. Delitzsch. Digital text: Wikisource (public domain; transcription credit to its "
+                       "contributors), by way of CrossWire's KD module."}),
     "treasury-of-david": ("TDavid", "commentary", {
         "name": "Spurgeon: The Treasury of David (Psalms)", "short": "Treasury of David", "order": 3,
         "description": "C. H. Spurgeon on every psalm (1869-1885): his exposition, with notes gathered from other writers "
@@ -225,8 +231,15 @@ def _linked(data):
     return shared.link_refs(data)[0]
 
 
+def footnotes(markup):
+    """(markup without its footnotes, [footnote text, ...]): a scholarly work sets its notes apart from the comment."""
+    notes = [plain(n) for n in re.findall(r"<note\b[^>]*>(.*?)</note>", markup, flags=re.S)]
+    return re.sub(r"<note\b[^>]*>.*?</note>", "", markup, flags=re.S), [n for n in notes if n]
+
+
 def commentary(module):
     out = {}
+    with_notes = module == "KD"  # Keil and Delitzsch: 8,000 footnotes of Hebrew and Greek detail
     marker = re.compile(r"<hi type=\"bold\">\s*Verses? [\d\s,\-]+</hi>")
     for (b, c, v), markup in Module(module).verses():
         chapter = out.setdefault(b, {}).setdefault(str(max(c, 1)), [])
@@ -235,6 +248,10 @@ def commentary(module):
             if text:
                 chapter.append({"kind": "intro", "title": "Introduction to this " + ("chapter" if c else "book"), "text": text})
             continue
+        notes = []
+        if with_notes:
+            markup, notes = footnotes(markup)
+            markup = re.sub(r"^\s*<reference[^>]*>[^<]*</reference>\s*(?=<div)", "", markup)  # the verse label that heads each comment
         found = marker.search(markup)
         if found:  # anything before "Verse N" is a preface or chapter introduction filed with the first verse
             before, markup = plain(markup[:found.start()]), markup[found.end():]
@@ -243,6 +260,8 @@ def commentary(module):
         text = plain(markup)
         if not text:
             continue
+        if notes:
+            text += "".join(f"\n\nNote. {n}" for n in notes)
         last = chapter[-1] if chapter else None
         if last and last.get("text") == text and "ve" in last:
             last["ve"] = v

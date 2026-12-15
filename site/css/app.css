@@ -308,3 +308,5 @@ body:has(#back) .selbar { bottom: 4.5rem; }
   .top .btn { padding: .3rem .45rem; white-space: nowrap; }
   #goto { flex: 1 1 4rem; }
 }
+.pt.unsure circle { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; } .pt.unsure.here circle { stroke: var(--red); }
+.guide h3 { margin: 1rem 0 .3rem; } .guide summary { cursor: pointer; margin: .4rem 0; font-weight: 600; } .cite { font-size: .9em; } .lexica { margin: .4rem 0; } .lexica summary { cursor: pointer; }

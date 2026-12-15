@@ -2,10 +2,11 @@ import { el, norm } from '../core/dom.js';
 import { getCommentary } from '../core/data.js';
 import { bookOf } from '../core/refs.js';
 import * as bus from '../core/bus.js';
+import { rich, unmarked } from './markup.js';
 
-// *words* in a commentary are emphasis.
-const inline = (text) => text.split(/\*([^*]+)\*/).map((s, i) => (i % 2 ? el('em', {}, s) : s));
-const paragraphs = (text) => text.split(/\n\n+/).map((t) => el('p', {}, ...inline(t)));
+// *words* in a commentary are emphasis (which may hold references); {Gen.1.1|Gen 1:1} is a reference.
+const inline = (ctx, text) => text.split(/\*([^*]+)\*/).flatMap((s, i) => (i % 2 ? [el('em', {}, ...rich(ctx, s))] : rich(ctx, s)));
+const paragraphs = (ctx, text) => text.split(/\n\n+/).map((t) => el('p', {}, ...inline(ctx, t)));
 const verses = (e) => (e.vs ? `Verse${e.ve && e.ve !== e.vs ? `s ${e.vs}–${e.ve}` : ` ${e.vs}`}` : '');
 
 // Where a long section reaches verse v: the first paragraph that cites it ("Joh 3:16", "Joh 3:5-8"). The book's
@@ -39,8 +40,8 @@ export default {
       const title = [verses(e), e.title].filter(Boolean).join(' · ') || 'This chapter';
       // Prefaces and book introductions are long: folded away until asked for.
       return e.kind
-        ? el('details', { class: 'entry' }, el('summary', {}, e.title), ...paragraphs(e.text))
-        : el('article', { class: 'entry' }, el('h3', {}, title), ...paragraphs(e.text));
+        ? el('details', { class: 'entry' }, el('summary', {}, e.title), ...paragraphs(ctx, e.text))
+        : el('article', { class: 'entry' }, el('h3', {}, title), ...paragraphs(ctx, e.text));
     }
 
     async function draw() {
@@ -52,7 +53,7 @@ export default {
       if (want === shown) return;
       // With a verse chosen, show the comment that covers it; the chapter overview and front matter step aside.
       const entries = all.filter((e) => (!p.v || (e.vs && e.vs <= (p.ve || p.v) && (e.ve || e.vs) >= p.v))
-        && (!q || norm(`${e.title || ''} ${e.text.replace(/\*/g, '')}`).includes(q)));
+        && (!q || norm(`${e.title || ''} ${unmarked(e.text)}`).includes(q)));
       const rest = p.v && entries.length < all.length;
       const nodes = entries.map(article);
       let target = null;

@@ -6,6 +6,7 @@ import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 import { verseMatches } from '../core/align.js';
 import { defaultText } from '../ui/versions.js';
+import { lexicaFor } from './lexica.js';
 
 const sourceNote = {
   tagged: 'This word is in the Hebrew or Greek text, which carries its Strong’s number.',
@@ -71,13 +72,13 @@ async function entryCard(ctx, sid, layer) {
       conc.replaceChildren(el('p', { class: 'muted' }, `Used in ${refs.length} verses${p.L === 'H' ? ' (Hebrew Old Testament)' : ' (Greek New Testament)'}.`), list);
     },
   }, 'Where else is this word used?');
-  card.append(btn, conc);
+  card.append(...lexicaFor(ctx, sid), btn, conc);
   return card;
 }
 
 function study(ctx) {
   const { host, bar } = ctx;
-  let layer = defaultText(opts)?.id;
+  let layer = defaultText(itemsOf('bible', 'translation'))?.id;
   let seq = 0;
   const input = el('input', { type: 'search', placeholder: 'Strong’s number (H430, G26) or an English word', 'aria-label': 'Look up a word or Strong’s number' });
   bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); lookup(input.value); } }, input, el('button', { class: 'btn', type: 'submit' }, 'Look up')));
@@ -221,7 +222,7 @@ function dictionary(ctx) {
       return;
     }
     const d = await getDictionary(w, item.id);
-    out.replaceChildren(d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, item.attribution || d.source))
+    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, item.attribution || d.source))
       : el('p', { class: 'muted' }, `No entry for “${w}”.`));
     host.scrollTop = 0;
   }
@@ -244,12 +245,13 @@ function dictionary(ctx) {
     input.value = w.text;
     define(w.text, null, w.strongs);
   });
+  if (item.caveat) out.append(el('p', { class: 'basis' }, item.caveat));
   out.append(el('p', { class: 'muted' }, indexed ? 'Search the headings above.' : 'Type a word, or click a word in the text.'));
   if (indexed) {
     dictionaryIndex(item.id).then((h) => {
       headings = h;
       if (input.value) return;
-      out.replaceChildren(el('p', { class: 'muted' }, `${item.name}. Search the headings above.`),
+      out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', el('p', { class: 'muted' }, `${item.name}. Search the headings above.`),
         ...(h.length <= 1000 ? [el('ul', { class: 'plist' }, ...h.map(([t, k]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t))))] : []));
     });
   }

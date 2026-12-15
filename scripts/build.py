@@ -28,7 +28,7 @@ from versify import kjv_counts, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon")
+TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon", "lexica", "guide")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -65,7 +65,7 @@ def loose_json(path):
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
-            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent")
+            "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent", "help", "daily")
     d = {k: m[k] for k in keys if k in m}
     d.setdefault("short", m["name"][:12])
     d.update(extra)
@@ -296,6 +296,28 @@ def build_commentary(m):
         for c, entries in chapters.items():
             dump(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
     return public(m, h=h.hexdigest()[:8], books=sorted(data))
+
+
+def build_lexica(m):
+    """A fuller lexicon, {"H430": text}, split like Strong's into files of 100 numbers (scripts/extras.py)."""
+    h, shards = hashlib.sha1(), collections.defaultdict(dict)
+    for key, text in json.loads(gzip.decompress((m["_dir"] / "entries.json.gz").read_bytes())).items():
+        shards[(key[0], (int(key[1:]) - 1) // 100)][key] = text
+    for (letter, n), data in sorted(shards.items()):
+        dump(OUT / "lexica" / m["id"] / letter / f"{n:03d}.json", data, h)
+    return public(m, h=h.hexdigest()[:8])
+
+
+def build_guide(m):
+    """Pages to read (topics, creeds, daily readings): a contents list, and the pages in the files they name."""
+    h, parts = hashlib.sha1(), collections.defaultdict(dict)
+    guide = json.loads((m["_dir"] / "guide.json").read_text(encoding="utf-8"))
+    for page in guide["pages"]:
+        parts[page["part"]][page["id"]] = page.pop("blocks")
+    dump(OUT / "guide" / m["id"] / "index.json", guide, h)
+    for part, data in parts.items():
+        dump(OUT / "guide" / m["id"] / f"{part}.json", data, h)
+    return public(m, h=h.hexdigest()[:8])
 
 
 def build_map(m):
@@ -690,6 +712,10 @@ def main(argv=None):
             r = build_map(m)
         elif t == "manuscript":
             r = build_manuscript(m)
+        elif t == "lexica":
+            r = build_lexica(m)
+        elif t == "guide":
+            r = build_guide(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":

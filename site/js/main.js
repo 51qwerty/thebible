@@ -13,6 +13,7 @@ import { help } from './ui/help.js';
 import { start } from './ui/start.js';
 import { NAMES } from './ui/books.js';
 import { defaultText, setDefault } from './ui/versions.js';
+import { findTopic } from './viewers/reader.js';
 
 const APP_VERSION = '3.0';
 const S = load();
@@ -117,7 +118,7 @@ const restoreTop = (at) => {
 // ---- passage -----------------------------------------------------------------------------------------------
 // A reference tapped in a study pane shows a Bible, which on a phone may be far off screen, and offers the way back.
 let back = null; // { uid, passage }
-const STUDY = ['lexicon', 'crossrefs', 'map', 'builtin']; // builtin: links in My notes
+const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'builtin']; // builtin: links in My notes
 
 function dropBack() {
   back = null;
@@ -274,7 +275,7 @@ function mountPane(p) {
   const it = itemOf(p.item);
   const viewer = it && viewerFor(it);
   if (!viewer) return false;
-  const passageAware = !['lexicon', 'about'].includes(it.type);
+  const passageAware = !['lexicon', 'guide', 'about'].includes(it.type);
   const bar = el('div', { class: 'pbar' });
   const body = el('div', { class: 'pbody' });
   const linkBtn = iconButton(p.linked ? 'link' : 'unlink', '', () => {
@@ -518,8 +519,12 @@ function wire() {
     const r = parseRef($('#ref').value);
     if (r) setPassage(r);
     else {
-      $('#ref').setAttribute('aria-invalid', 'true');
-      toast(`Could not find “${$('#ref').value.trim()}”. Try a form like John 3:16.`);
+      const typed = $('#ref').value.trim();
+      findTopic(typed).then((t) => { // "worry", "grief": open Find Help
+        if (t && open(t.item)) { bus.emit('guide:open', t); return; }
+        $('#ref').setAttribute('aria-invalid', 'true');
+        toast(`Could not find “${typed}”. Try a form like John 3:16.`);
+      });
     }
   });
   $('#ref').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));

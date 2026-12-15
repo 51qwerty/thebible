@@ -427,6 +427,16 @@ def cmd_notices(a):
     out += ["", "## From CrossWire SWORD modules", "", "Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.", ""]
     out += [f"- **{m['name']}.** {m.get('attribution', '')}" for m in sword]
     words = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("lexicon/*/meta.json"))]
+    extra = [json.loads(p.read_text(encoding="utf-8")) for kind in ("lexica", "map", "guide")
+             for p in sorted(CONTENT.glob(f"{kind}/*/meta.json"))]
+    out += ["", "## Lexicons, places and reading guides", "",
+            "Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, "
+            "with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are "
+            "converted and reformatted here; the places data is also shortened.", ""]
+    for m in extra:
+        lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
+        src = f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "") if m.get("source_url") else ""
+        out.append(f"- **{m['name']}.** {lic}. {m.get('attribution', '')}{src}")
     out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]
     out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}" for m in words if m.get("managed") == "dictionaries"]
     out += ["", "## Verse numbering tables", "",

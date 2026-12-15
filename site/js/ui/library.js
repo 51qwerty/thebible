@@ -10,6 +10,7 @@ const lexicons = (dictionary) => (i) => i.type === 'lexicon' && (i.kind === 'dic
 const ofType = (t) => (i) => i.type === t;
 const GROUPS = [
   ['bible', 'Bible Versions', ofType('bible'), true],
+  ['help', 'Find Help and Reading', ofType('guide')],
   ['word', 'Word Study', lexicons(false)],
   ['dict', 'Topics and Dictionaries', lexicons(true)],
   ['orig', 'Hebrew and Greek', ofType('original')],

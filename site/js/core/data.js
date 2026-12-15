@@ -191,3 +191,14 @@ export async function wordPrefix(prefix, dictId) {
   const found = Object.assign({}, ...parts);
   return Object.keys(found).filter((k) => k.startsWith(p)).sort().slice(0, 12).map((k) => found[k][0][0]);
 }
+
+// ---- reading guides and fuller lexicons -----------------------------------------------------------------------
+export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
+export async function getLexica(id, sid) {
+  const p = parseStrongs(sid);
+  if (!p) return null;
+  try { return (await getJSON(url('lexica', id, `${p.L}/${shard(p.n)}.json`)))[p.id] || null; } catch (e) {
+    if (String(e.message).startsWith('404')) return null; // no number in this range
+    throw e;
+  }
+}

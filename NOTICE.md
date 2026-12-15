@@ -94,8 +94,21 @@ Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is
 
 - **Adam Clarke: Commentary and Critical Notes.** Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module.
 - **Spurgeon: The Treasury of David (Psalms).** Charles H. Spurgeon. Digital text: archive.spurgeon.org (The Spurgeon Center), by way of CrossWire's TDavid module.
+- **Daily Light on the Daily Path.** Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module.
 - **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
 - **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.
+
+## Lexicons, places and reading guides
+
+Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are converted and reformatted here; the places data is also shortened.
+
+- **Abbott-Smith: Manual Greek Lexicon of the New Testament.** Public domain. G. Abbott-Smith. Digital edition: translatable-exegetical-tools/Abbott-Smith. Source: https://github.com/translatable-exegetical-tools/Abbott-Smith at `8c00cb244761`.
+- **Brown-Driver-Briggs Hebrew Lexicon.** [Public domain text; digital edition CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open Scriptures Hebrew Bible Project (BDB; the printed lexicon is in the public domain). Source: https://github.com/openscriptures/HebrewLexicon at `21c9add13bc7`.
+- **Dodson Greek Lexicon.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). John Jeffrey Dodson. Digital edition: biblicalhumanities/Dodson-Greek-Lexicon. Source: https://github.com/biblicalhumanities/Dodson-Greek-Lexicon at `74f70358d4ac`.
+- **Places of the Bible.** [CC BY 4.0 (places); base map public domain](https://creativecommons.org/licenses/by/4.0/). Places: OpenBible.info Bible Geocoding Data (CC BY 4.0), shortened here; some coordinates come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Base map: Natural Earth. Source: https://github.com/openbibleinfo/Bible-Geocoding-Data at `7eb18a5ee62f`.
+- **Creeds and Confessions.** Public domain. Historic texts. Digital copy: NonlinearFruit/Creeds.json (the Apostles’ Creed was typed for this site). Source: https://github.com/NonlinearFruit/Creeds.json at `2ae21a4c5387`.
+- **Daily Light on the Daily Path.** Public domain. Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module. Source: https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Daily.zip
+- **Find Help: passages by need.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
 
 ## Dictionaries for other languages
 

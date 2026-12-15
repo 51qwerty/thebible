@@ -34,6 +34,8 @@ ITEMS = {
     "torrey": ("Torrey", "lexicon", {
         "kind": "dictionary", "name": "Torrey's New Topical Textbook", "short": "Torrey", "order": 3,
         "description": "R. A. Torrey's topics (1897), each a list of points with the verses for them.",
+        "caveat": "Torrey's headings state one position on some disputed matters (for example divorce and remarriage). "
+                  "Read the passages themselves with what surrounds them, and ask your pastor.",
         "attribution": "R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module."}),
     "smith": ("Smith", "lexicon", {
         "kind": "dictionary", "name": "Smith's Bible Dictionary", "short": "Smith", "order": 4,
@@ -204,6 +206,37 @@ def _ref(passage, label, counts, tally):
     return "{%s|%s}" % (first.group(1), label) if first else label
 
 
+def errata(entries, rows):
+    """Correct the references listed in config/smith-errata.json; each must be found, or the list is out of date."""
+    for word, book, wrong, right in rows:
+        (chapter, verses), (to, corrected) = wrong.split(":"), right.split(":")
+        old = re.compile(r"\{%s\.%s(\.(?:%s)(?![0-9])[^|]*)\|([^{}]*)\}" % (book, chapter, "|".join(
+            v.split("-")[0] for v in verses.split(","))))
+        def fix(m):
+            ref, label = m[1], re.sub(rf"(?<!\d){chapter}:", f"{to}:", m[2])
+            if corrected != verses:  # the verse itself was wrong
+                ref, label = f".{corrected}", re.sub(rf"(?<=:){verses}(?!\d)", corrected, label)
+            return "{%s.%s%s|%s}" % (book, to, ref, label)
+
+        done = 0
+        for e in entries:
+            if e["word"] == word:
+                e["definition"], n = old.subn(fix, e["definition"])
+                done += n
+        if not done:
+            sys.exit(f"config/smith-errata.json: {word} {book} {wrong} is not in the module")
+
+
+def distinct(entries):
+    """Entries filed under the same letters become one, each marked with its own heading so they can be told apart."""
+    groups = {}
+    for e in entries:
+        groups.setdefault(re.sub(r"[^a-z]", "", e["word"].lower()), []).append(e)
+    return [g[0] if len(g) == 1 else {"word": g[0]["word"], "definition": "\n".join(
+        f"*{e['word']}* ({i} of {len(g)} entries with this name)\n{e['definition']}" for i, e in enumerate(g, 1))}
+        for g in groups.values()]
+
+
 def dictionary(module):
     counts, tally = kjv_counts(), collections.Counter()
     out = []
@@ -211,11 +244,34 @@ def dictionary(module):
         text = entry_text(markup, counts, tally)
         if key and text:
             out.append({"word": title_case(key), "definition": text})
+    if module == "Smith":
+        errata(out, json.loads((ROOT / "config" / "smith-errata.json").read_text(encoding="utf-8"))["errata"])
+    out = distinct(out)
     return out, f"{len(out)} entries, references: {tally['linked']} linked, {tally['left as text']} left as text"
+
+
+def _reference(m, counts):
+    """<reference osisRef="Joh.3.8">Joh 3:8</reference>, with the module's own book codes -> {John.3.8|Joh 3:8}."""
+    label = " ".join(re.sub(r"<[^>]*>", "", m[2]).split())
+    parts = [x.split(".") for x in m[1].split("-")]
+    book = BOOKS.get(_key(parts[0][0]))
+    if not (label and book and all(len(p) in (2, 3) and all(n.isdigit() for n in p[1:]) for p in parts)):
+        return label
+    chapter, verse = int(parts[0][1]), int(parts[0][2]) if len(parts[0]) == 3 else 0
+    if (book, chapter) not in counts or verse > counts[(book, chapter)]:
+        return label
+    end = parts[-1]
+    last = verse and len(parts) == 2 and len(end) == 3 and BOOKS.get(_key(end[0])) == book and int(end[1]) == chapter
+    ve = f"-{end[2]}" if last and verse < int(end[2]) <= counts[(book, chapter)] else ""
+    return "{%s.%s%s%s|%s}" % (book, chapter, f".{verse}" if verse else "", ve, label.replace("|", "/"))
 
 
 def plain(markup):
     markup = markup.replace("*", "\u2217")  # an asterisk in the source is a manuscript symbol, not emphasis
+    markup = markup.replace("{", "(").replace("}", ")")  # braces mark the references made below
+    counts = kjv_counts()
+    markup = re.sub(r"<reference\b[^>]*?osisRef=\"([^\"]*)\"[^>]*>(.*?)</reference>", lambda m: _reference(m, counts), markup,
+                    flags=re.S)
     s = re.sub(r"<title\b[^>]*>(.*?)</title>", r"\n\n\1\n\n", markup, flags=re.S)
     s = re.sub(r"<div\b[^>]*x-p[^>]*>|<lb\s*/?>|<br\s*/?>|</?p\b[^>]*>|</?(?:row|table|list|item|l|lg)\b[^>]*>", "\n\n", s)
     s = re.sub(r"<hi type=\"italic\">(.*?)</hi>", r"*\1*", s, flags=re.S)

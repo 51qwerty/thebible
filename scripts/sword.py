@@ -220,6 +220,11 @@ def plain(markup):
     return "\n\n".join(x for x in (" ".join(p.split()) for p in re.split(r"\n\s*\n", s)) if x)
 
 
+def _linked(data):
+    import commentary as shared  # the one place that codes Bible references in comments
+    return shared.link_refs(data)[0]
+
+
 def commentary(module):
     out = {}
     marker = re.compile(r"<hi type=\"bold\">\s*Verses? [\d\s,\-]+</hi>")
@@ -244,6 +249,7 @@ def commentary(module):
         else:
             chapter.append({"vs": v, "ve": v, "text": text})
     out = {b: {c: e for c, e in chapters.items() if e} for b, chapters in out.items()}
+    out = _linked(out)
     return out, f"{len(out)} books, {sum(map(len, out.values()))} chapters"
 
 
@@ -293,6 +299,7 @@ def treasury(module):
             entries.append(entry)
         if entries:
             out.setdefault("Ps", {})[str(c)] = entries
+    out = _linked(out)
     return out, f"{len(out.get('Ps', {}))} psalms, {sum(map(len, out.get('Ps', {}).values()))} entries"
 
 

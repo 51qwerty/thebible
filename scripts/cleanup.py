@@ -42,15 +42,23 @@ def markup(books, text_id, lang):
     _each(books, fix)
 
 
+# Hebrew letter names as editions print them over the stanzas of Psalm 119, some without a full stop
+LETTERS = ("ALEPH|BETH|BEIT|GIMEL|DALETH|DALED|HE|HEY|VAU|VAV|WAW|ZAIN|ZAYIN|CHETH|HHETH|HETH|CHET|TETH|TET|JOD|YODH|YOD|YUD|CAPH|KAPH|"
+           "KAF|LAMED|MEM|NUN|SAMECH|SAMEKH|AIN|AYIN|PE|PEY|TZADDI|TSADHE|TSADE|TZADI|KOPH|QOPH|KUF|RESH|SCHIN|SHIN|TAU|TAV|TAW")
+STANZA_HEAD = re.compile(rf"\s+(?:{LETTERS})\.?$")
+
+
 def psalm_titles(books):
     """Some editions end a psalm with the next one's heading ("... Psalm 3 A Psalm of David ..."). The title goes to
     the psalm it belongs to, in braces as Darby prints titles; the book divisions ("BOOK II") are dropped."""
     psalms = books.get("Ps", [])
     stanzas = psalms[118] if len(psalms) > 118 else []  # Psalm 119: a Hebrew letter heads each eight verses
-    for i in range(7, len(stanzas) - 1, 8):
-        m = isinstance(stanzas[i], str) and re.search(r"\s+([A-Z]{2,})\.$", stanzas[i])
-        if m and isinstance(stanzas[i + 1], str):
-            stanzas[i], stanzas[i + 1] = stanzas[i][: m.start()], "{" + m.group(1) + ".} " + stanzas[i + 1]
+    heads = {i: STANZA_HEAD.search(stanzas[i]) for i in range(7, len(stanzas) - 1, 8) if isinstance(stanzas[i], str)}
+    # without a full stop, a capital word is only taken for a heading where every one of the 21 stanzas ends in one
+    every = sum(1 for m in heads.values() if m) == 21
+    for i, m in heads.items():
+        if m and (every or m.group().endswith(".")) and isinstance(stanzas[i + 1], str):
+            stanzas[i], stanzas[i + 1] = stanzas[i][: m.start()], "{" + m.group().strip() + "} " + stanzas[i + 1]
     for n in range(1, len(psalms)):
         here, after = psalms[n - 1], psalms[n]
         if not here or not isinstance(here[-1], str) or not after or not isinstance(after[0], str):

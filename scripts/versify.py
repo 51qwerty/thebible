@@ -39,6 +39,20 @@ KJV_MOVES = {("3John", 1, 15): ("3John", 1, 14), ("Rev", 12, 18): ("Rev", 13, 1)
 # Vulgate Psalms 115 and 147 are second halves. The table numbers them on from the first half (115:10, 147:12);
 # some editions start again at 1.
 VUL_RESTARTS = {115: 9, 147: 11}
+# Chapters that some editions divide as no table says, told by their number of verses:
+# {(scheme, book, chapter, verses in it): {own verse: English ref}}. Each was set by reading the verses.
+EDITION_CHAPTERS = {
+    # Douay-Rheims: one verse of the Vulgate printed as two
+    ("vul", "Ps", 15, 11): {10: ("Ps", 16, 10), 11: ("Ps", 16, 11)},
+    ("vul", "Ps", 42, 6): {6: ("Ps", 43, 5)},
+    ("vul", "Ps", 125, 7): {7: ("Ps", 126, 6)},
+    ("vul", "Ps", 135, 27): {27: ("Ps", 136, 26)},
+    # Danish: the two last Hebrew chapters of Joel printed as one
+    ("org", "Joel", 3, 26): {v: ("Joel", 2, 27 + v) if v <= 5 else ("Joel", 3, v - 5) for v in range(1, 27)},
+}
+# Daniel 3 with the Prayer of Azariah and the Song of the Three inside it (the Russian Synodal, which otherwise follows
+# the Hebrew): a Daniel chapter 3 of this length is numbered as the Vulgate numbers it
+DANIEL_3_WITH_ADDITIONS = 100
 
 
 @lru_cache(maxsize=None)
@@ -84,8 +98,11 @@ def table(scheme):
         return out
     to_english = {}
     for eng, org in _pairs("eng"):
-        to_english.setdefault(org, eng)
+        if eng[0] != "DanGr":  # the table also places Susanna and Bel in a Greek Daniel, which is no home for them
+            to_english.setdefault(org, eng)
     moves = dict(_pairs(scheme)) if scheme != "org" else {}  # own -> original-language; then original -> English
+    # Editions that print Susanna and Bel as Daniel 13 and 14 keep them there
+    moves = {own: org for own, org in moves.items() if not (own[0] == "Dan" and own[1] >= 13)}
     return {r: to_english.get(moves.get(r, r), moves.get(r, r)) for r in set(moves) | set(to_english)}
 
 
@@ -105,12 +122,20 @@ def _join(a, b):
     return f"{a} {b}".strip()
 
 
+def _edition(scheme, book, c, verses):
+    """{own verse: English ref} for a chapter this edition divides its own way."""
+    if scheme == "org" and book == "Dan" and c == 3 and len(verses) == DANIEL_3_WITH_ADDITIONS:
+        return {v: ref for (b, chapter, v), ref in table("vul").items() if (b, chapter) == ("Dan", 3)}
+    return EDITION_CHAPTERS.get((scheme, book, c, len(verses)), {})
+
+
 def _pieces(scheme, book, chapters):
     """Yield (English ref, own ref, verse) for every verse of a book, in the text's own order."""
     moves = table(scheme) if scheme else {}
     for c, verses in enumerate(chapters, 1):
         shift = VUL_RESTARTS.get(c, 0) if scheme == "vul" and book == "Ps" else 0
         shift = shift if len(verses) <= 11 else 0
+        edition = _edition(scheme, book, c, verses)
         for v, verse in enumerate(verses, 1):
             if verse is None:
                 continue
@@ -126,7 +151,7 @@ def _pieces(scheme, book, chapters):
                 yield (book, *z), own, second
                 continue
             look = (book, c, v + shift)
-            b2, c2, v2 = moves.get(look, look)
+            b2, c2, v2 = edition.get(v) or moves.get(look, look)
             if scheme:
                 b2, c2, v2 = KJV_MOVES.get((b2, c2, v2), (b2, c2, v2))
             yield (b2, c2, max(v2, 1)), own, verse  # verse 0 is a Psalm title: it belongs to verse 1

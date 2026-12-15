@@ -7,7 +7,7 @@ import { load } from '../core/state.js';
 import { store, today } from '../core/store.js';
 import { alwaysLinked } from './own.js';
 
-const chapters = (list) => list.flatMap((b) => Array.from({ length: b.ch }, (_, i) => ({ b: b.id, c: i + 1 })));
+const chapters = (list) => list.flatMap((b) => Array.from({ length: b.plan || b.ch }, (_, i) => ({ b: b.id, c: i + 1 })));
 const named = (ids) => ids.map(bookOf).filter(Boolean);
 // `list` shared over `days` in order, as evenly as whole chapters allow.
 const spread = (list, days) => Array.from({ length: days }, (_, d) => list.slice(Math.floor((d * list.length) / days), Math.floor(((d + 1) * list.length) / days)))

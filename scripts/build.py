@@ -19,6 +19,7 @@ import unicodedata
 from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
+import checks
 import cleanup
 import textnotes
 import tags
@@ -141,7 +142,7 @@ def move_red(red, places):
 
 # A backtick in a source text is a flattened quote mark ("God`s", "said, `Let light be;`"). It opens a quotation
 # when a word follows it and none runs into it; otherwise it closes one or is an apostrophe.
-OPENING_QUOTE = re.compile(r'(?<![^\s(\[\-\u2014"\u201c\u2018])`(?=\S)')
+OPENING_QUOTE = re.compile(r'(?<![^\s(\[\-\u2014"\u201c\u2018])`(?=`*[^\s`])')  # "```" after a space closes
 
 
 def fix_quotes(books):
@@ -246,6 +247,7 @@ def build_text(m, conc):
         return None
     try:
         books = read_text(f)
+        raw = read_text(f)
         cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
         cleanup.psalm_titles(books)
         fix_quotes(books)
@@ -256,6 +258,8 @@ def build_text(m, conc):
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
+    cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
+    source = books  # in the content file's own numbering, for checks.py
     labels, places = {}, {}
     if m.get("versification"):
         try:
@@ -323,6 +327,12 @@ def build_text(m, conc):
         feats["native"] = True
     if m["type"] == "original":
         feats["conc"] = True
+    name = f"{m['type']}/{m['id']}"
+    site = checks.read_shards(OUT / "text" / m["id"], order)
+    ERR.extend(checks.text(name, source, site, places))
+    ERR.extend(checks.books_known(name, order))
+    ERR.extend(checks.golden(m["id"], site))
+    checks.found[m["id"]] = checks.structure(site, cleaned)
     collect(m, books)
     m["_chapters"] = {b: len(books[b]) for b in order}
     return public(m, h=h.hexdigest()[:8], books=order, features=feats)
@@ -691,6 +701,9 @@ def build_word_dictionary(m):
             WARN.append(f"lexicon/{m['id']}: no key for headword {head!r}")
     print(f"  dictionary {m['id']}: {len(entries)} headwords")
     forms = hebrew_forms(entries) if lang == "he" else text_forms(entries, lang, set(m.get("absent", ())))
+    for key, keys in forms.items():  # a headword that is also a form of other words must still be reached by typing it
+        if key in entries and key not in keys:
+            forms[key] = [key, *keys][:3] if lang == "he" else [*keys[:2], key]
     h, folder = hashlib.sha1(), OUT / "dict" / m["id"]
     index = {"e": dump_shards(folder / "e", {k: [e[:2] for e in v] for k, v in entries.items()}, h),
              "f": dump_shards(folder / "f", forms, h) if forms else []}
@@ -745,6 +758,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--max-file-kb", type=int, default=2500)
+    ap.add_argument("--update-structure", action="store_true", help="accept this build's verse counts (scripts/checks.py)")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args(argv)
     OUT = Path(args.out)
@@ -762,6 +776,7 @@ def main(argv=None):
     ORIGINAL_IDS.clear()
     NATIVE_IDS.clear()
     renderings.cache_clear()
+    checks.found.clear()
     VOCABULARY.update({m["lang"]: set() for m in items if words(m)})
     # originals first, to check other texts' Strong's numbers; word dictionaries last: they need the words of the texts
     for m in sorted(items, key=lambda m: (words(m), m["type"] != "original")):
@@ -797,6 +812,11 @@ def main(argv=None):
     for (oid, L, s), data in conc.items():
         dump(OUT / "conc" / oid / L / f"{s:03d}.json", data)
 
+    ERR.extend(checks.shards(OUT, built))
+    errors, warnings = checks.compare_baseline(args.update_structure)
+    ERR.extend(errors)
+    WARN.extend(warnings)
+
     order = {t: i for i, t in enumerate(TYPES)}
     built.sort(key=lambda x: (order[x[0]["type"]], x[0].get("order", 99), x[0]["name"]))
     # Book list: the text with the most canonical (66-book) books defines the order and chapter counts, so a Latin
@@ -810,13 +830,16 @@ def main(argv=None):
         rank = {t: i for i, t in enumerate(TEXT_TYPES)}
         primary = max(texts, key=lambda m: (canon_count(m), -rank[m["type"]], len(m["_chapters"]) == canon_count(m)))
         chapters = dict(primary["_chapters"])
-        for m in texts:
+        usual = dict(chapters)
+        for m in texts:  # a chapter only some editions print (Daniel 13, Esther 11) must still be reachable
             for b, n in m["_chapters"].items():
-                chapters.setdefault(b, n)
+                chapters[b] = max(chapters.get(b, 0), n)
+                usual.setdefault(b, n)
         names = {**NAMES, **APOCRYPHA}
         known = [b for b in ORDER if b in chapters] + [b for b in APOCRYPHA if b in chapters]
         known += sorted(b for b in chapters if b not in known)
-        books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP")}
+        books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP"),
+                  **({"plan": usual[b]} if chapters[b] > usual[b] else {})}  # reading plans keep to the usual chapters
                  for b in known]
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")

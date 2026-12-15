@@ -108,9 +108,32 @@ class Module:
             if len(index) != len(slots):
                 sys.exit(f"sword: {testament} has {len(index)} entries where KJV numbering needs {len(slots)}")
             blocks = [limits.inflate(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
+            sizes = whole_sizes(testament, blocks, index, 16 if record.endswith("H") else 32)
             for ref, (block, start, size) in zip(slots, index):
                 if ref and size:
-                    yield ref, decode(blocks[block][start:start + size])
+                    yield ref, decode(blocks[block][start:start + sizes[(block, start)]])
+
+
+def whole_sizes(testament, blocks, index, bits):
+    """{(block, start): length} of every entry. zCom stores a length in 16 bits, so a longer entry is recorded with what
+    is left over; the rest of it lies before the next entry. Every byte of every block must belong to one entry."""
+    entries = {}
+    for block, start, size in index:
+        if size:
+            entries.setdefault(block, {})[start] = size
+    out = {}
+    for block, data in enumerate(blocks):
+        starts = sorted(entries.get(block, {}))
+        if not starts or starts[0]:
+            if data:
+                sys.exit(f"sword: {testament} block {block} has bytes that no entry claims")
+            continue
+        for start, end in zip(starts, starts[1:] + [len(data)]):
+            size = entries[block][start]
+            if end - start < size or (end - start - size) % (1 << bits):
+                sys.exit(f"sword: {testament} block {block} at {start}: {size} bytes recorded, {end - start} before the next entry")
+            out[(block, start)] = end - start
+    return out
 
 
 def decode(raw):
@@ -196,7 +219,8 @@ def entry_text(markup, counts, tally):
 
 
 def _ref(passage, label, counts, tally):
-    label = " ".join(re.sub(r"<[^>]*>", "", label).replace("\xa0", " ").split())
+    label = re.sub(r"<[^>]*>", "", re.sub(r"<br\s*/?>", " ", label))  # a line may break inside a reference
+    label = " ".join(label.replace("\xa0", " ").split())
     if passage is None:  # Torrey: the text is the reference
         return links(label, counts, tally)
     tallied = collections.Counter()
@@ -309,12 +333,16 @@ def commentary(module):
 # The Treasury files each whole psalm in one block: sections under headings, verses marked at the start of paragraphs.
 SECTIONS = (("EXPOSITION", None, "Exposition"), ("EXPLANATORY", "notes", "Explanatory notes and quaint sayings"),
             ("HINTS", "hints", "Hints to preachers"))
+PROSE_IN_HEADING = re.compile(r"(?:HINTS|EXPOSITION)[A-Z ]*?\s*([*(].*[a-z].*)\Z", re.S)
 VERSE = re.compile(r"^\*?(?:Verses|Verse|Vers|Ver)\b\.?\s*(\d+)((?:\s*(?:-|,|&|and|to)\s*\d+)*)")
 
 
 def treasury(module):
     counts, out = kjv_counts(), {}
+    preface = []
     for (b, c, v), markup in Module(module).verses():
+        if b == "Ps" and not c and plain(markup):
+            preface.append(plain(markup))
         if b != "Ps" or not c or not v:
             continue
         front, verses, section, current = [], {}, None, None  # verses: (first, section number, last) -> paragraphs
@@ -322,6 +350,9 @@ def treasury(module):
         for heading, body in zip([""] + pieces[1::2], pieces[0::2]):
             name = plain(heading).upper()
             found = next((n for n, (start, _, _) in enumerate(SECTIONS) if name.startswith(start)), None)
+            typed = PROSE_IN_HEADING.match(plain(heading))
+            if typed:  # prose typed inside the heading's own element
+                body = typed.group(1) + "\n\n" + body
             if found is not None:
                 section = found
             elif name.startswith("WORKS") or (name and section is None):  # title, subject, division, list of books
@@ -332,7 +363,7 @@ def treasury(module):
             if found is not None or section is None:
                 current = None
             for p in filter(None, plain(body).split("\n\n")):
-                if re.fullmatch(r"Psalms? \d+:\d+\*?", p):  # stray anchors in the source
+                if re.fullmatch(r"Psalms? \d+:\d+\u2217?", p):  # stray anchors in the source (plain() writes * as \u2217)
                     continue
                 m = VERSE.match(p) if section is not None else None
                 if m and (current[0] if current else 1) <= int(m.group(1)) <= counts[("Ps", c)]:
@@ -351,6 +382,9 @@ def treasury(module):
                 entry.update(kind=kind, title=f"{label}: {title.lower()}")
             entries.append(entry)
         if entries:
+            if preface:
+                entries.insert(0, {"kind": "intro", "title": "Preface", "text": "\n\n".join(preface)})
+                preface = []
             out.setdefault("Ps", {})[str(c)] = entries
     return out, f"{len(out.get('Ps', {}))} psalms, {sum(map(len, out.get('Ps', {}).values()))} entries"
 

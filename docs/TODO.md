@@ -4,24 +4,28 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 
 ## Where things stand (2026-12-15)
 
-The merged branch `dictionaries_and_supportingdocs` (commit 1941b9a, local, not pushed) passes `python3 scripts/build.py --strict` with no errors, and the Node tests pass (`tests/refs.test.mjs`, `tests/search.test.mjs`, `scripts/tests/notes_roundtrip.mjs`, `scripts/tests/variants_check.mjs`). Nothing in this round has been tried in a browser or on a phone. Commits made in this sandbox are unsigned (no `ssh-keygen` here); re-sign them before you push if you want that.
+The merged branch `dictionaries_and_supportingdocs` (commit b9f5ec1, local, 26 commits ahead of `origin`, which is still at 1941b9a and has a broken `data.js`: push before releasing) passes `python3 scripts/build.py --strict` and the Node and Python tests. Nothing in this round has been tried in a browser or on a phone. Commits made in this sandbox are unsigned (no `ssh-keygen`); re-sign them before pushing if you want that.
 
-**Built in this round:** rights schema and Sources pane line; Byzantine Majority Text, Brenton Septuagint, SBLGNT apparatus; Keil & Delitzsch; commentary search and Henry's clickable references; word popup, phone tool sheet, per-version offline download; "Cited by" and probable OT quotations; map overlays (tribal areas, routes), Places in the verse menu, Google Maps and OpenStreetMap links; notes tags and Markdown/Word export; variant notes; versification for four more texts.
+**Built this round:** rights schema and Sources pane line; Byzantine text, Brenton Septuagint, SBLGNT apparatus, Keil & Delitzsch; commentary search and Matthew Henry's clickable references; word popup, phone tool sheet, per-version offline download; "Cited by" and probable OT quotations; map data from Theographic and OpenBible with journeys by passage and chapter/book maps; Spurgeon's 3,534 sermons; notes tags and export; variant notes; verified Brenton and versification fixes; lossless `--pack`; release to the Filebase bucket (incremental upload, smoke test, `docs/HOSTING.md`).
 
-**Size:** 441 MB built per site (limit warning at 470 MB per site, deploy stops at 950 MB for both together). About 29 MB is left per site, so the next large text or commentary needs something removed first.
+**Size:** 521 MB per site plain, 253 MB with `--pack` (proved byte-identical after unpacking). The build limit is now 2000 MB per site; the Filebase free plan holds 5 GB, so production plus staging fit with room.
+
+**Hosting:** Filebase free plan, S3 bucket `thebible`, folders `prod/` and `stage/`. Not yet run against Filebase. The first real run will show where `index.html` is served, the right endpoint (`.com` or `.io`), the public URL, whether headers come back as set, and whether deletes count as writes. Limits to watch: 100,000 write and 1,000,000 read operations a month, and one account-wide key.
 
 **Needs you (not agents)**
-- Check on a real phone and desktop browser: Step 1, the word popup, the tool sheet, offline download, the compressed `Cited by` files, the map polygons and routes.
-- Decide: JFB (permission to republish), sermon rights, an archaeology reviewer, whether notes in the browser should stay unencrypted, and whether to keep unsigned commits.
-- Run `scripts/release.sh stage`, check `/staging/`, then `prod`.
-- Pastoral review of Find Help; a second reader for the variant notes and the Webster/Strong's credits.
+- Do the setup in `docs/HOSTING.md` (environments `stage` and `prod`, keys, variables, tag protection), push, and run `scripts/release.sh stage`.
+- Check on a real phone and desktop browser: the word popup, the tool sheet, offline download, the compressed `Cited by` files, the maps and journeys, the sermons viewer, Brenton labels.
+- Answer the archaeology questions (scope, reviewer, stance on disputed claims, allowed sources, entry format, sign-off).
+- Decide: Jamieson-Fausset-Brown (permission to republish), whether browser notes stay unencrypted, whether to hide the probable OT quotations, whether to keep unsigned commits.
+- Reviews by people: Find Help (pastoral), the variant notes (a second reader), Czech and Hungarian verse numbering (a native reader), the Webster and Strong's credits, and the sermon text against an original printing.
 
 **Loose ends for the next session**
-- `python3 scripts/build.py --update-structure` so `brenton` and `byz` get verse-count baselines.
-- Add the new importers' sources to `config/sources.json`; give the six items without a `source_url` one.
-- Danish, Czech, Swedish and Hungarian chapters that still differ from the KJV (`scripts/versify_check.py`) need a per-text override table.
+- Versification: most of Job, 2 Cor 13 and about 14 Hungarian chapters are unresolved (`docs/DATA_VERIFICATION.md` section 15).
+- `scripts/kd.py` (Keil & Delitzsch check) is slow and run by hand.
+- Add the new importers' sources to `config/sources.json`; give six items a `source_url`; regenerate `NOTICE.md`.
+- 16 sermons are not indexed by passage; the source has no preaching dates.
 - Notes stored against a verse range or a single word (`NOTE_KEY` in `store.js`).
-- The `worktree-agent-*` branches and their worktrees under `.claude/worktrees/` (seven from the crashed session, eight from this round) are all kept as backups. Six of the crashed-session ones are superseded by newer versions already on the branch; delete them all once you are happy with the merges.
+- The `worktree-agent-*` branches and the worktrees under `.claude/worktrees/` are backups from the crashed session and this round; delete them once you are happy with the merges.
 
 ## Step 1: phone Library and Word Study (built, needs a phone check)
 
@@ -81,7 +85,7 @@ Later
 
 ## Publishing each step
 
-- [ ] Commit on the branch, `scripts/release.sh stage`, check `/staging/`, then merge and `scripts/release.sh prod`
+- [ ] Commit on the branch, `scripts/release.sh stage` (publishes to the bucket's `stage/` folder), check it, then merge and `scripts/release.sh prod` (publishes to `prod/`). One-time setup and rollback: [HOSTING.md](HOSTING.md)
 
 ## Decisions needed before the step that uses them
 
@@ -110,14 +114,14 @@ Reading and study
 - [ ] Topical studies: see [TOPICAL.md](TOPICAL.md)
 
 Sermons
-- [ ] Settle the rights to the Spurgeon sermon text
-- [ ] New sermon type and viewer, indexed by passage
+- [x] Settle the rights to the Spurgeon sermon text (owner: public domain; the source repository is CC0)
+- [x] New sermon type and viewer, indexed by passage (3,534 sermons; 16 not indexed)
 
 Geography and archaeology
 - [x] Public-domain base map for Places
 - [x] Places with every passage, linked from the text (verse menu: "Places in this verse/chapter")
-- [ ] Route maps, tribal areas and "Open in Google Maps" links are built (hand-drawn, approximate; shapes need a visual check); still open: the opt-in online map
-- [ ] Archaeology entries with citations and disputed views (needs a reviewer)
+- [ ] Journeys, region outlines and "Open in Google Maps" links are built from sourced data (Theographic, OpenBible); tribal territories and the Exodus route have no source and were removed; the opt-in online map is still open
+- [ ] Archaeology entries with citations and disputed views (waiting on the owner's answers: scope, reviewer, stance, sources, format, sign-off)
 
 Original texts and manuscripts
 - [ ] Aramaic passages are labelled; word-level Aramaic tagging is not done; choose the edition per language

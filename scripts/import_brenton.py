@@ -28,7 +28,6 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "brenton"
 OUT = ROOT / "content" / "bible" / "brenton"
 URL = "https://github.com/curran-gehring/modern-brenton-septuagint.git"
-OWN = {"DAG": "DAG"}  # Greek Daniel keeps its own id: the table maps it onto Daniel
 
 
 def fetch():
@@ -42,8 +41,13 @@ def fetch():
 
 
 def parse(path):
-    """-> (usfm id, {(chapter, verse): text})"""
-    book, out, cur = None, {}, None
+    """-> (usfm id, [(chapter, own label, text)]) in file order. The label is the verse marker as printed ("72b", "3-4").
+
+    Text on a line of its own after a verse marker (poetry lines, \\p, \\m, \\d titles inside a verse) belongs to that
+    verse. Text before the first verse of a chapter that is not a heading is kept and put in front of that verse
+    (Lamentations 1: "And it came to pass, after Israel was taken captive ..." is the opening of verse 1 in the Greek);
+    \\d lines before the first verse are titles of the chapter and are not kept (sources/brenton: Sirach 1 only)."""
+    book, out, cur, chap, lead = None, [], None, 0, []
     for line in path.read_text(encoding="utf-8-sig").splitlines():
         m = re.match(r"\\id (\w+)", line)
         if m:
@@ -51,42 +55,83 @@ def parse(path):
             continue
         m = re.match(r"\\c (\d+)", line)
         if m:
-            chap, cur = int(m[1]), None
+            chap, cur, lead = int(m[1]), None, []
             continue
-        m = re.match(r"\\v (\d+)[a-z]?(?:-\d+)?\s*(.*)", line)
+        m = re.match(r"\\v (\d+[a-z]?(?:-\d+[a-z]?)?)\s*(.*)", line)
         if m:
-            cur = (chap, int(m[1]))
-            out[cur] = (out.get(cur, "") + " " + m[2]).strip()
+            cur = [chap, m[1], " ".join([*lead, m[2]]) if not out or out[-1][0] != chap else m[2]]
+            lead = []
+            out.append(cur)
             continue
-        if cur and re.match(r"\\(q\d|p|m|nb|d)\b", line):
-            out[cur] = (out[cur] + " " + re.sub(r"^\\\w+\s*", "", line)).strip()
+        m = re.match(r"\\(q\d|p|m|nb|d)\b\s*(.*)", line)
+        if m and m[2].strip():
+            if cur:
+                cur[2] += " " + m[2]
+            elif m[1] != "d" and book not in ("INT", None):
+                lead.append(m[2])
     clean = lambda s: re.sub(r"\s+", " ", re.sub(r"\\[a-z0-9]+\*?", "", s)).strip()  # noqa: E731
-    return book, {k: clean(v) for k, v in out.items() if clean(v)}
+    return book, [(c, lab, clean(t)) for c, lab, t in out if clean(t)]
+
+
+# Greek Daniel is "DanGr" in the tables. These Brenton verses are numbered as in the KJV and the Hebrew table's own entry
+# ("DAG 4:1-2 -> DAN 4:4-5") would move them: the text of Brenton Daniel 4:1-2 is the king's greeting, KJV Daniel 4:1-2.
+OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2)}
+
+
+# Chapters where the table of sources/versification/lxx.json (made for Rahlfs' numbering) does not describe Brenton's own
+# numbers. Each is placed under another chapter (or the same one) with its verse numbers unchanged. The evidence for each is
+# a verse-by-verse comparison with the KJV, run by scripts/verify/brenton.py (check "placement") and written in
+# config/verify/brenton.json: the verses placed this way share many more words with the KJV verse of the same number than
+# with the verse the table would choose.
+#   Deuteronomy 5:17-18: Brenton prints murder at 17 and adultery at 18, as the KJV does; the table swaps them (for the
+#       Vaticanus order, which Exodus 20 does follow: 20:13 adultery, 14 steal, 15 kill).
+#   Deuteronomy 29: Brenton's 29:1 is "These are the words of the covenant", the KJV 29:1; the table shifts all by one.
+#   Psalm 12 (English 13): Brenton prints the title in verse 1 with "How long, O Lord"; the table treats the title as a verse
+#       of its own and moves every verse down, so two verses fell into one.
+CHAPTER_IDENTITY = {("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13)}
+VERSE_IDENTITY = {("Deut", 5, 17), ("Deut", 5, 18)}
+
+
+def place(moves, usfm, book, c, v):
+    """English (book, chapter, verse) of a Brenton verse."""
+    if (book, c) in CHAPTER_IDENTITY and usfm != "DAG":
+        return (*CHAPTER_IDENTITY[(book, c)], v)
+    if (book, c, v) in VERSE_IDENTITY:
+        return book, c, v
+    if book == "Ps" and c == 151:
+        return "Ps151", 1, v
+    if book in ("Sus", "Bel", "EpJer"):  # the table folds these into Daniel and Baruch; kept as books of their own
+        return book, c, v
+    key = ("DanGr" if usfm == "DAG" else book, c, v)
+    b2, c2, v2 = OVERRIDES.get(key) or moves.get(key, key)
+    return ("Dan" if b2 == "DanGr" else b2), c2, max(v2, 1)
 
 
 def convert():
     moves = versify.table("lxx")
-    new = {}
+    new, own = {}, {}
     for f in sorted(RAW.glob("*.usfm")):
         usfm, verses = parse(f)
         if usfm == "INT":
             continue
-        book = OWN.get(usfm) or USFM_TO_OSIS.get(usfm)
+        book = USFM_TO_OSIS.get(usfm)
         if not book:
             print("skipped", usfm)
             continue
-        for (c, v), text in verses.items():
-            if book == "Ps" and c == 151:
-                b2, c2, v2 = "Ps151", 1, v
-            elif book in ("Sus", "Bel", "EpJer"):  # the table folds these into Daniel and Baruch; kept as books of their own
-                b2, c2, v2 = book, c, v
-            else:
-                b2, c2, v2 = moves.get((book, c, v), (book, c, v))
-            if b2 == "DAG":
-                b2 = "Dan"
-            v2 = max(v2, 1)
+        for c, lab, text in verses:
+            b2, c2, v2 = place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]))
             slot = new.setdefault(b2, {}).setdefault(c2, {})
             slot[v2] = (slot.get(v2, "") + " " + text).strip() if v2 in slot else text
+            own.setdefault((b2, c2, v2), []).append((c, lab))
+    labels = {}  # the Greek verse number, where it is not the English one: "Ps.51.1": "50:1-2"
+    for (b, c, v), refs in own.items():
+        nums = [(rc, int(re.match(r"\d+", rl)[0])) for rc, rl in refs]
+        if set(nums) != {(c, v)}:
+            f, z = refs[0], refs[-1]
+            lab = f"{f[0]}:{f[1]}"
+            if z != f:
+                lab += f"–{z[1]}" if z[0] == f[0] else f"–{z[0]}:{z[1]}"
+            labels[f"{b}.{c}.{v}"] = lab
     books = []
     for b, chs in new.items():
         books.append({"osisID": b, "chapters": [
@@ -104,6 +149,7 @@ def convert():
         "coverage": "Old Testament and Apocrypha", "partial": False, "file": "text.json", "order": 60,
         "note": "The Septuagint translates a Greek text that differs from the Hebrew in many places; readings here can differ from every English Bible translated from the Hebrew.",
     }
+    (OUT / "labels.json").write_text(json.dumps(labels, ensure_ascii=False, indent=0, sort_keys=False) + "\n", encoding="utf-8")
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({b["osisID"]: len(b["chapters"]) for b in books})
 

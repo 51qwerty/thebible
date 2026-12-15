@@ -1,1 +1,1 @@
-{"id":"web","type":"bible","name":"World English Bible","short":"WEB","lang":"en","license":"Public domain","order":3,"description":"A modern English update of the ASV."}
+{"id":"web","type":"bible","name":"World English Bible","short":"WEB","lang":"en","license":"Public domain","order":3,"description":"A modern English update of the ASV.","source":"World English Bible. Copied from the project's earlier repository (sourceMaterials); the upstream edition and download were not recorded at the time and have not been verified. Compare web-ob (open-bibles) for a sourced copy."}

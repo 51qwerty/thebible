@@ -1,12 +1,13 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance, wordDicts, lookupWord, wordPrefix } from '../core/data.js';
+import { item, itemsOf, getStrongs, getGlosses, parseStrongs, reverse, stem, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, getConcordance, wordDicts, lookupWord, wordPrefix } from '../core/data.js';
 import { baseLang, isRtl, langName } from '../core/lang.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 
 const sourceNote = {
-  tagged: 'This word carries its Strong’s number in the text itself, so the link is exact.',
+  tagged: 'This word carries a Strong’s number in the text data.',
+  tagged_source: 'This text’s publisher supplied the Strong’s tags and we have not checked them. Word-by-word alignment varies, so treat this as a pointer, not a proof; the Hebrew or Greek pane is the safer guide.',
   matched: 'The text you clicked is not word-tagged. These were matched by finding original words in this verse whose KJV usage includes the English word, so treat them as a strong hint, not a certainty.',
   possible: 'This verse’s original text has no word that matches, so these are only possibilities based on KJV usage.',
 };
@@ -111,7 +112,7 @@ function study(ctx) {
     const out = [el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null, layerPick)];
     if (w.gloss) out.push(el('p', {}, el('strong', {}, 'In this verse: '), w.gloss));
     if (ids.length) {
-      out.push(el('p', { class: 'basis' }, sourceNote[mode]), ...cards);
+      out.push(el('p', { class: 'basis' }, sourceNote[mode === 'tagged' && item(w.layer)?.tagging === 'source' ? 'tagged_source' : mode]), ...cards);
     } else if (!w.typed || !dict) {
       out.push(el('p', { class: 'muted' }, 'No original-language match found. Try the Webster’s entry below, or look up a Strong’s number directly.'));
     }

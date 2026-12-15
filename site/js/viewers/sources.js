@@ -8,9 +8,9 @@ const CLASSES = [
   ['pd', 'Public domain or free to copy', (i) => /public domain|free to copy|cc0/i.test(i.license || '') && !/BY/.test(i.license || '')],
   ['by', 'Creative Commons: attribution required', (i) => /CC BY/i.test(i.license || '') && !i.share_alike && !/BY-SA/i.test(i.license || '')],
   ['sa', 'Creative Commons: share-alike (changes must stay under the same license)', (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
-  ['other', 'License not recorded', () => true],
+  ['other', 'Other terms (see each entry)', () => true],
 ];
-const TEXTS = ['bible', 'translation', 'original'];
+const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', manuscript: 'Manuscript images', map: 'Map' };
 
 const link = (href, text) => (href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text) : text);
 
@@ -23,7 +23,7 @@ function entry(i) {
   if (i.partial) notes.push('Partial edition.');
   if (i.note) notes.push(i.note);
   return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}`.toLowerCase() } },
-    el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${i.short} · ${langName(i.lang)}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
+    el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${KIND[i.type] || i.type} · ${i.short}${i.lang ? ` · ${langName(i.lang)}` : ''}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
     i.coverage ? el('p', { class: 'muted' }, i.coverage) : null,
     el('p', {}, el('strong', {}, 'License: '), link(i.license_url, i.license || 'not recorded'), i.license_url_2 ? [' and ', link(i.license_url_2, 'CC BY-SA 3.0')] : null),
     i.source_url
@@ -31,13 +31,14 @@ function entry(i) {
         i.repo_url ? [' (', link(i.repo_url, 'repository'), ')'] : null)
       : (i.source ? el('p', {}, el('strong', {}, 'Source: '), i.source) : null),
     i.attribution ? el('p', { class: 'attr' }, i.attribution) : null,
+    i.rights?.line ? el('p', { class: 'rights' }, el('strong', {}, 'What may I do with this? '), i.rights.line) : null,
     ...notes.map((n) => el('p', { class: 'muted' }, n)));
 }
 
 export default {
   mount(ctx) {
     const { host, bar } = ctx;
-    const all = manifest().items.filter((i) => TEXTS.includes(i.type));
+    const all = manifest().items.filter((i) => KIND[i.type]);
     const input = el('input', { type: 'search', placeholder: 'Filter by name, language or license', 'aria-label': 'Filter sources', oninput: () => filter(input.value) });
     bar.append(el('div', { class: 'searchbar' }, input));
     const body = el('div', { class: 'srcs' });
@@ -50,7 +51,7 @@ export default {
       sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${title} (${its.length})`), ...its.map(entry)));
     }
     body.append(
-      el('p', { class: 'muted' }, 'These texts are served from this site. Each is fetched from the repository named below at the exact commit shown, and converted without changing its wording. The full list with credit lines is in NOTICE.md in the repository.'),
+      el('p', { class: 'muted' }, 'Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.'),
       ...sections);
     host.append(body);
 

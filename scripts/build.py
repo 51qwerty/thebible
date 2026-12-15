@@ -56,11 +56,59 @@ def loose_json(path):
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 
+# ---- rights and provenance schema ---------------------------------------------------------------------------
+# Every content item's meta.json must carry: license (what it is called), source (where it came from, in words),
+# source_url (a link, when there is one), attribution (the credit line, required for CC licenses), and optionally
+# "rights" to override the derived {read, copy, share, print, redistribute, conditions, line}.
+RIGHT_KEYS = ("read", "copy", "share", "print", "redistribute")
+
+
+def rights_for(m):
+    """What a reader may do, derived from the license text unless meta.json gives its own "rights"."""
+    low = (m.get("license") or "").lower()
+    if isinstance(m.get("rights"), dict):
+        return {"conditions": "", "line": "", **m["rights"]}
+    if "links only" in low:
+        return {**{k: False for k in RIGHT_KEYS}, "read": True, "conditions": "",
+                "line": "Nothing is republished here. These are links to the holders' own sites; follow their terms."}
+    allyes = {k: True for k in RIGHT_KEYS}
+    if re.search(r"by-nc|non-commercial", low):
+        return {**allyes, "redistribute": False, "conditions": "credit, non-commercial use only",
+                "line": "You may read, copy, share and print this for non-commercial use if you credit it. Do not sell it or include it in a commercial product."}
+    if m.get("share_alike") or "by-sa" in low:
+        return {**allyes, "conditions": "credit, same license",
+                "line": "You may read, copy, share, print and redistribute this if you credit it and release any adapted copy under the same license (CC BY-SA)."}
+    if re.search(r"cc by", low):
+        return {**allyes, "conditions": "credit",
+                "line": "You may read, copy, share, print and redistribute this if you credit the source and say if you changed it (CC BY)."}
+    if re.search(r"public domain|cc0", low):
+        return {**allyes, "conditions": "",
+                "line": "You may read, copy, share, print and redistribute this freely. Credit is not required, but naming the source is good practice."}
+    return None
+
+
+def check_rights(m, where):
+    """Build check: every item must record its rights and provenance."""
+    if not m.get("license"):
+        ERR.append(f"{where}: meta.json needs \"license\" (rights and provenance schema, docs/ADMIN.md)")
+    if not (m.get("source") or m.get("source_url")):
+        ERR.append(f"{where}: meta.json needs \"source\" (where the content came from) or \"source_url\"")
+    if m.get("license") and rights_for(m) is None:
+        ERR.append(f"{where}: license {m.get('license')!r} is not one the build understands; add a \"rights\" object with read/copy/share/print/redistribute and a \"line\"")
+    if re.search(r"cc by", (m.get("license") or "").lower()) and not m.get("attribution"):
+        ERR.append(f"{where}: a CC BY license needs an \"attribution\" credit line")
+    if not m.get("source_url"):
+        WARN.append(f"{where}: no source_url recorded")
+
+
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
             "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent")
     d = {k: m[k] for k in keys if k in m}
+    r = rights_for(m)
+    if r:
+        d["rights"] = r
     d.setdefault("short", m["name"][:12])
     d.update(extra)
     return d
@@ -566,6 +614,7 @@ def discover():
         elif not re.match(r"^[a-z0-9_-]+$", m["id"]):
             ERR.append(f"{f.relative_to(ROOT)}: id may only use a-z 0-9 _ -")
         else:
+            check_rights(m, str(f.parent.relative_to(ROOT)))
             m["_dir"] = f.parent
             items.append(m)
     return items

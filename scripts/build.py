@@ -39,6 +39,7 @@ TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
 ALL = hashlib.sha1()
 OUT = ROOT / "site" / "data"
+PACK = False  # --pack: store the large text shards as .json.gz (see dump_packed)
 
 
 def dump(path, obj, h=None):
@@ -48,6 +49,23 @@ def dump(path, obj, h=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
     path.write_bytes(data)
+    ALL.update(data)
+    if h is not None:
+        h.update(data)
+    return data
+
+
+def dump_packed(path, obj, h=None):
+    """Like dump() for a large text shard, but with --pack the file is stored gzipped as <name>.json.gz. The hashes (and so
+    the ?v= of the URLs) are taken over the uncompressed JSON, so a packed and a plain build of the same content agree.
+    Readers learn which form to ask for from the item's features.packed in the manifest (site/js/core/data.js)."""
+    if not PACK:
+        return dump(path, obj, h)
+    if ".." in path.parts or not path.is_relative_to(OUT) or path.suffix != ".json":
+        sys.exit(f"refusing to write: {path}")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    data = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+    path.with_name(path.name + ".gz").write_bytes(gzip.compress(data, 9, mtime=0))
     ALL.update(data)
     if h is not None:
         h.update(data)
@@ -336,7 +354,7 @@ def build_text(m, conc):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
     h, tagged = hashlib.sha1(), False
     for b in order:
-        dump(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
+        dump_packed(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
         for ci, ch in enumerate(books[b], 1):
             for vi, v in enumerate(ch, 1):
                 if isinstance(v, list):
@@ -352,7 +370,7 @@ def build_text(m, conc):
                   for t in v if len(t) > 2 for sid in t[2].split() if not 0 < int(sid[1:]) <= LIMIT[sid[0]]})
     if bad:
         ERR.append(f"{m['type']}/{m['id']}: {len(bad)} Strong's numbers outside the lexicon, e.g. {', '.join(bad[:5])}")
-    feats = {"tagged": tagged}
+    feats = {"tagged": tagged, **({"packed": True} if PACK else {})}
     red = m["_dir"] / m.get("redfile", "redletter.json")
     if red.exists():
         try:
@@ -370,7 +388,7 @@ def build_text(m, conc):
         extra = None
     if extra:
         for b, d in extra[0].items():
-            dump(OUT / "text" / m["id"] / f"{b}.extra.json", d, h)
+            dump_packed(OUT / "text" / m["id"] / f"{b}.extra.json", d, h)
         feats["extra"] = [b for b in order if b in extra[0]]
         if extra[1]:
             m["extra_source"] = extra[1]
@@ -421,12 +439,12 @@ def build_commentary(m):
     data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
     for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
         for c, entries in chapters.items():
-            dump(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
+            dump_packed(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
     chapters, shards, split = search_index(data)  # word index for searching the whole work, sharded like the dictionaries
     dump(OUT / "commentary" / m["id"] / "_search" / "_chapters.json", chapters, h)
     for k, sh in shards.items():
         dump(OUT / "commentary" / m["id"] / "_search" / f"{k}.json", sh, h)
-    return public(m, h=h.hexdigest()[:8], books=sorted(data), features={"search": True, "search_split": split})
+    return public(m, h=h.hexdigest()[:8], books=sorted(data), features={"search": True, "search_split": split, **({"packed": True} if PACK else {})})
 
 
 def build_lexica(m):
@@ -817,14 +835,16 @@ def write_shell():
 
 
 def main(argv=None):
-    global OUT
+    global OUT, PACK
     ap = argparse.ArgumentParser()
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--max-file-kb", type=int, default=2500)
     ap.add_argument("--update-structure", action="store_true", help="accept this build's verse counts (scripts/checks.py)")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--pack", action="store_true", help="store the large text shards gzipped (.json.gz); the content is identical")
     args = ap.parse_args(argv)
     OUT = Path(args.out)
+    PACK = args.pack
     if OUT.exists():
         shutil.rmtree(OUT)
 
@@ -874,7 +894,7 @@ def main(argv=None):
                 print(f"  {t} {m['id']}: {len(r['books'])} books{', word-tagged' if r['features']['tagged'] else ''}")
 
     for (oid, L, s), data in conc.items():
-        dump(OUT / "conc" / oid / L / f"{s:03d}.json", data)
+        dump_packed(OUT / "conc" / oid / L / f"{s:03d}.json", data)
 
     ERR.extend(checks.shards(OUT, built))
     errors, warnings = checks.compare_baseline(args.update_structure)

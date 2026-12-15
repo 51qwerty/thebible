@@ -57,8 +57,16 @@ def _verses(books):
                     yield b, c, v, chars(verse)
 
 
+def read_json(path):
+    """A shard written by build.dump (path as given) or build.dump_packed (the same name plus .gz)."""
+    gz = path.with_name(path.name + ".gz")
+    if gz.exists():
+        return json.loads(gzip.decompress(gz.read_bytes()).decode("utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
 def read_shards(folder, books):
-    return {b: json.loads((folder / f"{b}.json").read_text(encoding="utf-8"))["c"] for b in books}
+    return {b: read_json(folder / f"{b}.json")["c"] for b in books}
 
 
 def text(item, source, site, places):
@@ -202,12 +210,14 @@ def shards(out, items):
     """Errors in the written files: each must be expected, and together they must hold what content/ holds.
     `items` is [(meta with _dir, manifest entry)]."""
     errors, conc = [], collections.defaultdict(dict)
+    packed = {m["id"] for m, r in items if r.get("features", {}).get("packed")}
     for m, r in items:
         name, i = f"{m['type']}/{m['id']}", m["id"]
         if m["type"] in ("bible", "translation", "original"):
-            expected = {f"{b}.json" for b in r["books"]}
+            gz = ".gz" if r["features"].get("packed") else ""
+            expected = {f"{b}.json{gz}" for b in r["books"]}
             expected |= {f"{f}.json" for f, key in (("red", "red"), ("native", "native")) if r["features"].get(key)}
-            expected |= {f"{b}.extra.json" for b in r["features"].get("extra", [])}  # headings and footnotes
+            expected |= {f"{b}.extra.json{gz}" for b in r["features"].get("extra", [])}  # headings and footnotes
             if _files(out / "text" / i) != expected:
                 errors.append(f"{name}: files differ from the book list: {sorted(_files(out / 'text' / i) ^ expected)[:5]}")
             if m["type"] == "original":
@@ -219,12 +229,13 @@ def shards(out, items):
                                     conc[(i, sid[0])].setdefault(sid, set()).add(f"{b}.{c}.{v}")
         elif m["type"] == "commentary":
             data = json.loads((m["_dir"] / m.get("file", "commentary.json")).read_text(encoding="utf-8"))
-            want = {f"{b}/{c}.json": e for b, chapters in data.items() for c, e in chapters.items()}
+            gz = ".gz" if r["features"].get("packed") else ""
+            want = {f"{b}/{c}.json{gz}": e for b, chapters in data.items() for c, e in chapters.items()}
             folder = out / "commentary" / i
             have = {f for f in _files(folder) if not f.startswith("_search/")}  # the search index is built, not content
             if have != set(want):
                 errors.append(f"{name}: chapter files differ from content/: {sorted(have ^ set(want))[:5]}")
-            elif any(json.loads((folder / f).read_text(encoding="utf-8")) != e for f, e in want.items()):
+            elif any(read_json(folder / f.removesuffix(".gz")) != e for f, e in want.items()):
                 errors.append(f"{name}: a chapter file differs from content/")
         elif m["type"] == "crossrefs":
             data = json.loads((m["_dir"] / m.get("file", "xrefs.json")).read_text(encoding="utf-8"))
@@ -244,9 +255,12 @@ def shards(out, items):
                 errors.append(f"{name}: shards do not add up to content/ ({missing} missing, {extra} altered)")
     for (oid, lang), refs in conc.items():
         got = {}
-        for f in (out / "conc" / oid / lang).glob("*.json"):
-            part = json.loads(f.read_text(encoding="utf-8"))
-            errors += [f"conc/{oid}: {sid} is in the wrong file" for sid in part if (int(sid[1:]) - 1) // 100 != int(f.stem)]
+        for f in (out / "conc" / oid / lang).glob("*"):
+            if not f.name.endswith(".json.gz" if oid in packed else ".json"):
+                errors.append(f"conc/{oid}: unexpected file {f.name}")
+                continue
+            part = read_json(f.with_name(f.name.removesuffix(".gz")))
+            errors += [f"conc/{oid}: {sid} is in the wrong file" for sid in part if (int(sid[1:]) - 1) // 100 != int(f.name.split(".")[0])]
             got.update({sid: set(v) for sid, v in part.items()})
         if got != refs:
             errors.append(f"conc/{oid}/{lang}: the concordance differs from one made from the text shards")

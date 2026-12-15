@@ -450,19 +450,8 @@ def build_sermon(m):
     """Sermons found by Bible passage (docs/ADMIN.md). Content: vol-*.json, each {"vol", "series", "year", "sermons": [...]}.
     Written, all gzipped (read with getPacked): index.json.gz (the list, small), s/NNN.json.gz (the text, ten sermons
     to a file), by/<Book>.json.gz (the sermons on each book: [id, c, v, ec, ve]; v and ve 0 mean a whole chapter)."""
-    h, vols, rows, texts, by = hashlib.sha1(), {}, [], {}, collections.defaultdict(set)
-    for f in sorted(m["_dir"].glob("vol-*.json")):
-        vol = json.loads(f.read_text(encoding="utf-8"))
-        vols[vol["vol"]] = {"series": vol["series"], "year": vol["year"]}
-        for r in vol["sermons"]:
-            shard = f"{len(rows) // SERMONS_PER_SHARD:03d}"
-            rows.append([r["id"], r["title"], r["vol"], r["ref"] if r["osis"] else None, shard])  # a line that is no reference is not shown as one
-            texts.setdefault(shard, {})[r["id"]] = {"n": r["n"], "quote": r["quote"], "ref": r["ref"], "osis": r["osis"], "blocks": r["blocks"]}
-            for b, c, v, ec, ve in sermon_places(r["osis"]):
-                by[b].add((c, v, ec, ve, r["id"]))
-    if not rows:
-        WARN.append(f"sermon/{m['id']}: no vol-*.json files, item skipped")
-        return None
+    h, vols, rows, buf, by = hashlib.sha1(), {}, [], {}, collections.defaultdict(set)
+    base = OUT / "sermon" / m["id"]
 
     def pack(path, obj):
         raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
@@ -471,10 +460,25 @@ def build_sermon(m):
         ALL.update(raw)
         h.update(raw)
 
-    base = OUT / "sermon" / m["id"]
+    for f in sorted(m["_dir"].glob("vol-*.json")):  # one volume in memory at a time: the whole set is over 100 MB
+        vol = json.loads(f.read_text(encoding="utf-8"))
+        vols[vol["vol"]] = {"series": vol["series"], "year": vol["year"]}
+        for r in vol["sermons"]:
+            shard = f"{len(rows) // SERMONS_PER_SHARD:03d}"
+            rows.append([r["id"], r["title"], r["vol"], r["ref"] if r["osis"] else None, shard])  # a line that is no reference is not shown as one
+            buf[r["id"]] = {"n": r["n"], "quote": r["quote"], "ref": r["ref"], "osis": r["osis"], "blocks": r["blocks"]}
+            for b, c, v, ec, ve in sermon_places(r["osis"]):
+                by[b].add((c, v, ec, ve, r["id"]))
+            if len(rows) % SERMONS_PER_SHARD == 0:
+                pack(base / "s" / f"{shard}.json.gz", buf)
+                buf = {}
+        del vol
+    if buf:
+        pack(base / "s" / f"{rows[-1][4]}.json.gz", buf)
+    if not rows:
+        WARN.append(f"sermon/{m['id']}: no vol-*.json files, item skipped")
+        return None
     pack(base / "index.json.gz", {"vols": vols, "list": rows})
-    for shard, data in texts.items():
-        pack(base / "s" / f"{shard}.json.gz", data)
     for b, entries in by.items():
         pack(base / "by" / f"{b}.json.gz", [[i, c, v, ec, ve] for c, v, ec, ve, i in sorted(entries)])
     print(f"  sermon {m['id']}: {len(rows)} sermons, {sum(1 for r in rows if r[3])} with a text, {len(by)} books indexed")

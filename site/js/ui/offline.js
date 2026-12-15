@@ -1,6 +1,6 @@
-// "Make available offline": store the app and one Bible version on this device, through the service worker (sw.js),
-// which keeps the files in its own cache. Only the text of the chosen version is stored; word meanings, maps and
-// commentaries are available offline only after they have been opened once.
+// "Make available offline": read every file of one Bible version now, with a progress bar, so the worker (sw.js)
+// has stored it. The app itself is already kept whole by the worker; this only adds a chosen version's text.
+// Commentaries, maps and word meanings work offline only after they have been opened once.
 import { el } from '../core/dom.js';
 import { itemsOf, item } from '../core/data.js';
 import { suffix } from '../core/env.js';
@@ -10,60 +10,54 @@ const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; 
 const remember = (id) => { try { localStorage.setItem(KEY, JSON.stringify({ ...saved(), [id]: new Date().toISOString().slice(0, 10) })); } catch { /* storage unavailable */ } };
 const abs = (rel) => new URL(rel, document.baseURI).href;
 
-// Every file of one Bible version, with the same ?v= hash the reader uses, so the stored copy is the one it asks for.
+// The same addresses (with the ?v= hash) that the reader asks for.
 export function filesOf(id) {
   const it = item(id);
   if (!it) return [];
   const f = (name) => abs(`data/text/${id}/${name}?v=${it.h}`);
   return [...(it.books || []).map((b) => f(`${b}.json`)), ...(it.features?.red ? [f('red.json')] : []), ...(it.features?.native ? [f('native.json')] : [])];
 }
-// The page itself and everything it has loaded so far (scripts, style sheet, manifest).
-function shellFiles() {
-  const own = performance.getEntriesByType('resource').map((r) => r.name).filter((n) => n.startsWith(location.origin) && !n.includes('build-info.json'));
-  return [...new Set([abs('./'), location.href.split('#')[0], abs('data/manifest.json'), ...own])];
-}
 
 export function offlineSection() {
   const opts = itemsOf('bible', 'translation', 'original');
-  const sel = el('select', { id: 'off-pick', 'aria-label': 'Version to keep offline' }, ...opts.map((i) => el('option', { value: i.id }, i.name)));
+  const sel = el('select', { 'aria-label': 'Version to keep offline' }, ...opts.map((i) => el('option', { value: i.id }, i.name)));
   const status = el('p', { class: 'muted', role: 'status', 'aria-live': 'polite' });
   const bar = el('progress', { max: '1', value: '0', hidden: true, 'aria-label': 'Download progress' });
   const go = el('button', { class: 'btn', type: 'button' }, 'Make available offline');
   const stop = el('button', { class: 'btn', type: 'button', hidden: true }, 'Stop');
-  let cancel = null;
+  let cancelled = false;
 
   const paint = () => {
     const when = saved()[sel.value];
-    status.textContent = when ? `Saved on this device (${when}). Run it again to refresh.` : 'Not saved yet. This stores the text and the app on this device (a few megabytes).';
+    status.textContent = when ? `Saved on this device (${when}). Choose it again to refresh.` : 'Not saved yet. This keeps the whole text of this version on this device (a few megabytes).';
   };
   sel.addEventListener('change', paint);
   paint();
 
   go.addEventListener('click', async () => {
-    if (!('serviceWorker' in navigator)) { status.textContent = 'This browser cannot keep the site for offline use (it needs a secure connection).'; return; }
     const id = sel.value;
-    const files = [...shellFiles(), ...filesOf(id)];
-    go.disabled = true; stop.hidden = false; bar.hidden = false; bar.value = 0;
-    status.textContent = 'Starting…';
-    const end = (msg) => { go.disabled = false; stop.hidden = true; bar.hidden = true; cancel = null; status.textContent = msg; };
-    try {
-      const reg = await Promise.race([navigator.serviceWorker.ready, new Promise((_, no) => setTimeout(() => no(new Error('timeout')), 8000))]);
-      const ch = new MessageChannel();
-      cancel = () => ch.port1.postMessage('cancel');
-      ch.port1.onmessage = (m) => {
-        const { done, total, failed, finished, cancelled } = m.data;
-        bar.max = total || 1; bar.value = done;
-        if (!finished) { status.textContent = `Saving ${done} of ${total} files…`; return; }
-        if (cancelled) end('Stopped. What was saved so far will still work offline.');
-        else if (failed) end(`${failed} of ${total} files could not be saved. Check your connection and try again.`);
-        else { remember(id); paint(); end(`Done. ${item(id).name} is saved for offline use.`); }
-      };
-      (reg.active || navigator.serviceWorker.controller).postMessage({ type: 'precache', urls: files }, [ch.port2]);
-    } catch { end('Could not start. Reload the page once while online, then try again.'); }
+    const files = filesOf(id);
+    if (!files.length) return;
+    cancelled = false; go.disabled = true; stop.hidden = false; bar.hidden = false; bar.max = files.length; bar.value = 0;
+    let done = 0; let failed = 0; let next = 0;
+    const worker = async () => {
+      while (!cancelled && next < files.length) {
+        const u = files[next++];
+        try { if (!(await fetch(u)).ok) throw new Error('bad status'); } catch { failed++; }
+        bar.value = ++done;
+        status.textContent = `Saving ${done} of ${files.length} files…`;
+      }
+    };
+    await Promise.all([worker(), worker(), worker(), worker()]);
+    // If the worker was not yet in control of this page, hand it the addresses so it stores them too.
+    try { const reg = await navigator.serviceWorker?.ready; if (!navigator.serviceWorker.controller || failed === 0) reg?.active?.postMessage({ keep: files }); } catch { /* no worker */ }
+    go.disabled = false; stop.hidden = true; bar.hidden = true;
+    if (cancelled) status.textContent = 'Stopped. What was saved so far will still work offline.';
+    else if (failed) status.textContent = `${failed} of ${files.length} files could not be saved. Check your connection and try again.`;
+    else { remember(id); paint(); status.textContent = `Done. ${item(id).name} is saved for offline use.`; }
   });
-  stop.addEventListener('click', () => cancel?.());
+  stop.addEventListener('click', () => { cancelled = true; });
 
   return el('section', { class: 'offline', 'aria-label': 'Use without internet' },
-    el('h3', {}, 'Use without internet'),
-    el('label', {}, 'Version ', sel), el('div', { class: 'row' }, go, stop), bar, status);
+    el('h3', {}, 'Use without internet'), el('label', {}, 'Version ', sel), el('div', { class: 'row' }, go, stop), bar, status);
 }

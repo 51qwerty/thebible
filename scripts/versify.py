@@ -16,6 +16,7 @@ Tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); VerseMap
 """
 import json
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from functools import lru_cache
 from pathlib import Path
@@ -38,6 +39,20 @@ KJV_MOVES = {("3John", 1, 15): ("3John", 1, 14), ("Rev", 12, 18): ("Rev", 13, 1)
 # Vulgate Psalms 115 and 147 are second halves. The table numbers them on from the first half (115:10, 147:12);
 # some editions start again at 1.
 VUL_RESTARTS = {115: 9, 147: 11}
+# Chapters that some editions divide as no table says, told by their number of verses:
+# {(scheme, book, chapter, verses in it): {own verse: English ref}}. Each was set by reading the verses.
+EDITION_CHAPTERS = {
+    # Douay-Rheims: one verse of the Vulgate printed as two
+    ("vul", "Ps", 15, 11): {10: ("Ps", 16, 10), 11: ("Ps", 16, 11)},
+    ("vul", "Ps", 42, 6): {6: ("Ps", 43, 5)},
+    ("vul", "Ps", 125, 7): {7: ("Ps", 126, 6)},
+    ("vul", "Ps", 135, 27): {27: ("Ps", 136, 26)},
+    # Danish: the two last Hebrew chapters of Joel printed as one
+    ("org", "Joel", 3, 26): {v: ("Joel", 2, 27 + v) if v <= 5 else ("Joel", 3, v - 5) for v in range(1, 27)},
+}
+# Daniel 3 with the Prayer of Azariah and the Song of the Three inside it (the Russian Synodal, which otherwise follows
+# the Hebrew): a Daniel chapter 3 of this length is numbered as the Vulgate numbers it
+DANIEL_3_WITH_ADDITIONS = 100
 
 
 @lru_cache(maxsize=None)
@@ -83,8 +98,11 @@ def table(scheme):
         return out
     to_english = {}
     for eng, org in _pairs("eng"):
-        to_english.setdefault(org, eng)
+        if eng[0] != "DanGr":  # the table also places Susanna and Bel in a Greek Daniel, which is no home for them
+            to_english.setdefault(org, eng)
     moves = dict(_pairs(scheme)) if scheme != "org" else {}  # own -> original-language; then original -> English
+    # Editions that print Susanna and Bel as Daniel 13 and 14 keep them there
+    moves = {own: org for own, org in moves.items() if not (own[0] == "Dan" and own[1] >= 13)}
     return {r: to_english.get(moves.get(r, r), moves.get(r, r)) for r in set(moves) | set(to_english)}
 
 
@@ -104,12 +122,20 @@ def _join(a, b):
     return f"{a} {b}".strip()
 
 
+def _edition(scheme, book, c, verses):
+    """{own verse: English ref} for a chapter this edition divides its own way."""
+    if scheme == "org" and book == "Dan" and c == 3 and len(verses) == DANIEL_3_WITH_ADDITIONS:
+        return {v: ref for (b, chapter, v), ref in table("vul").items() if (b, chapter) == ("Dan", 3)}
+    return EDITION_CHAPTERS.get((scheme, book, c, len(verses)), {})
+
+
 def _pieces(scheme, book, chapters):
     """Yield (English ref, own ref, verse) for every verse of a book, in the text's own order."""
     moves = table(scheme) if scheme else {}
     for c, verses in enumerate(chapters, 1):
         shift = VUL_RESTARTS.get(c, 0) if scheme == "vul" and book == "Ps" else 0
         shift = shift if len(verses) <= 11 else 0
+        edition = _edition(scheme, book, c, verses)
         for v, verse in enumerate(verses, 1):
             if verse is None:
                 continue
@@ -125,7 +151,7 @@ def _pieces(scheme, book, chapters):
                 yield (book, *z), own, second
                 continue
             look = (book, c, v + shift)
-            b2, c2, v2 = moves.get(look, look)
+            b2, c2, v2 = edition.get(v) or moves.get(look, look)
             if scheme:
                 b2, c2, v2 = KJV_MOVES.get((b2, c2, v2), (b2, c2, v2))
             yield (b2, c2, max(v2, 1)), own, verse  # verse 0 is a Psalm title: it belongs to verse 1
@@ -153,15 +179,65 @@ def _assemble(pieces):
     return books, own, place
 
 
-def _mismatches(book, chapters):
-    """How far a converted book is from English verse counts."""
+def _mismatches(book, chapters, only):
+    """How far the converted chapters in `only` are from English verse counts. Blank verses at an end do not count."""
     counts = kjv_counts()
-    want = {c: n for (b, c), n in counts.items() if b == book}
     bad = 0
-    for c in set(want) | set(chapters):
+    for c in only:
         have = chapters.get(c, {})
-        bad += abs(max(have, default=0) - want.get(c, 0)) if c in want else len(have)
+        last = max((v for v, text in have.items() if text not in ("", [])), default=0)
+        bad += abs(last - counts.get((book, c), 0))
     return bad
+
+
+def _groups(candidates, book):
+    """Chapters that a conversion passes verses between (Joel 2 and 3, Malachi 3 and 4) have to be decided together;
+    every other chapter is decided by itself. Returns {chapter: group}."""
+    parent = {}
+
+    def root(c):
+        while parent.setdefault(c, c) != c:
+            c = parent[c]
+        return c
+
+    for pieces in candidates:
+        for (b, c, _), (_, own_chapter, _), _verse in pieces:
+            root(own_chapter)
+            if b == book:
+                parent[root(c)] = root(own_chapter)
+    return {c: root(c) for c in list(parent)}
+
+
+def _choose(book, candidates):
+    """For each group of chapters take the conversion that comes closest to English numbering. A tie keeps the text as it
+    is, so a chapter that is already right is left alone even when another part of the book needs converting."""
+    group = _groups(candidates, book)
+    members = {}
+    for c, g in group.items():
+        members.setdefault(g, set()).add(c)
+    out = []
+    for g, chapters in members.items():
+        parts = [[p for p in pieces if group[p[1][1]] == g] for pieces in candidates]
+        out += min(parts, key=lambda p: _mismatches(book, _assemble(p)[0].get(book, {}), chapters))
+    return sorted(out, key=lambda p: (p[1][1], p[1][2]))  # the text's own order, so merged verses keep theirs
+
+
+def _second_corinthians(books):
+    """2 Corinthians 13 has 13 verses in Greek editions and those that follow them: the last, the blessing, is the English
+    13:14. In the Greek itself the English 13:13 ("All the saints salute you") is the end of verse 12."""
+    chapters = books.get("2Cor", [])
+    if len(chapters) < 13 or len(chapters[12]) != 13:
+        return books, {}
+    last = list(chapters[12])
+    greeting = last[11]
+    saints = None
+    if isinstance(greeting, list):
+        bare = lambda w: "".join(c for c in unicodedata.normalize("NFD", w.lower()) if not unicodedata.combining(c))  # noqa: E731
+        at = next((i for i, t in enumerate(greeting) if bare(t[0]).startswith("ασπαζονται")), None)
+        if at:
+            greeting, saints = greeting[:at], greeting[at:]
+    fixed = [*last[:11], greeting, saints, last[12]]
+    return {**books, "2Cor": [*chapters[:12], fixed, *chapters[13:]]}, {"2Cor.13.14": "13:13"}
 
 
 def to_english(books, scheme):
@@ -173,6 +249,7 @@ def to_english(books, scheme):
     if scheme not in SCHEMES:
         raise ValueError(f"unknown versification {scheme!r}: use one of {', '.join(SCHEMES)}")
     counts = kjv_counts()
+    books, moved_labels = _second_corinthians(books)
     pieces = []
     for book, chapters in books.items():
         if not any(b == book for b, _ in counts):  # deuterocanon: nothing to line up with
@@ -183,8 +260,7 @@ def to_english(books, scheme):
             candidates = [list(_pieces(None, book, chapters)), list(_pieces(scheme, book, chapters))]
             if book == "Ps":
                 candidates.append(list(_titles(book, chapters)))
-        # fewest mismatches wins; a tie keeps the text as it is
-        pieces += min(candidates, key=lambda p: _mismatches(book, _assemble(p)[0].get(book, {})))
+        pieces += _choose(book, candidates) if len(candidates) > 1 else candidates[0]
     new, own, place = _assemble(pieces)
     out = {}
     for b in list(books) + [b for b in new if b not in books]:
@@ -199,5 +275,6 @@ def to_english(books, scheme):
             if last != first:
                 label += f"–{last[2]}" if last[1] == first[1] else f"–{last[1]}:{last[2]}"
             labels[f"{b}.{c}.{v}"] = label
+    labels.update(moved_labels)
     places = {f"{s[0]}.{s[1]}.{s[2]}": (f"{k[0]}.{k[1]}.{k[2]}", off) for s, (k, off) in place.items()}
     return out, labels, places

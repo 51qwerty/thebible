@@ -49,6 +49,8 @@ export default {
       if (!its.length) continue;
       sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${title} (${its.length})`), ...its.map(entry)));
     }
+    const helps = manifest().items.filter((i) => !TEXTS.includes(i.type));
+    if (helps.length) sections.push(el('section', { class: 'srcgroup g-helps' }, el('h2', {}, `Study helps (${helps.length})`), ...helps.map(entry)));
     body.append(
       el('p', { class: 'muted' }, 'These texts are served from this site. Each is fetched from the repository named below at the exact commit shown, and converted without changing its wording. The full list with credit lines is in NOTICE.md in the repository.'),
       ...sections);

@@ -3,40 +3,67 @@ import * as bus from '../core/bus.js';
 import { manifest, isText } from '../core/data.js';
 import { BUILTIN } from '../viewers/index.js';
 import { baseLang, langName, badge } from '../core/lang.js';
+import { FIRST, LEVEL, REPEATS, defaultText } from './versions.js';
 
 // Order follows the original sketch; groups added since come after it.
+const lexicons = (dictionary) => (i) => i.type === 'lexicon' && (i.kind === 'dictionary') === dictionary;
+const ofType = (t) => (i) => i.type === t;
 const GROUPS = [
-  ['bible', 'Bibles', ['bible'], true],
-  ['word', 'Word meanings (Hebrew and Greek)', ['lexicon']],
-  ['orig', 'Hebrew and Greek texts', ['original']],
-  ['trans', 'Translations', ['translation']],
-  ['geo', 'Geography', ['map']],
-  ['ms', 'Original Manuscripts', ['manuscript']],
-  ['xref', 'Cross References', ['crossrefs']],
-  ['comm', 'Commentary', ['commentary']],
-  ['mine', 'My Study', ['builtin']],
-  ['about', 'Sources and Licenses', ['about']],
+  ['bible', 'Bible Versions', ofType('bible'), true],
+  ['help', 'Topics, Creeds and Reading', ofType('guide')],
+  ['word', 'Word Study', lexicons(false)],
+  ['dict', 'Topics and Dictionaries', lexicons(true)],
+  ['orig', 'Hebrew and Greek', ofType('original')],
+  ['trans', 'Older Translations', ofType('translation')],
+  ['geo', 'Maps', ofType('map')],
+  ['ms', 'Manuscripts', ofType('manuscript')],
+  ['xref', 'Cross References', ofType('crossrefs')],
+  ['comm', 'Commentary', ofType('commentary')],
+  ['mine', 'My Study', ofType('builtin')],
+  ['about', 'Sources and Licenses', ofType('about')],
 ];
+// A line under the name where the name alone does not say what the thing is.
+const HINT = { strongs: 'The Hebrew or Greek word behind the English.' };
 const OPEN_LANGS = new Set(['en']); // other languages start collapsed so a long list stays short
 
 export function buildLibrary(root, app) {
   let filter = '';
   const list = el('div', { class: 'groups' });
   const input = el('input', { type: 'search', placeholder: 'Filter the library', 'aria-label': 'Filter the library', oninput: (e) => { filter = e.target.value.toLowerCase(); draw(); } });
-  root.replaceChildren(el('h2', { class: 'lh' }, 'Library'), input, list);
+  const helpBtn = app.help ? el('button', { class: 'libhelp', type: 'button', onclick: () => app.help() }, 'Help') : null;
+  root.replaceChildren(el('div', { class: 'lhrow' }, ...[el('h2', { class: 'lh' }, 'Library'), helpBtn].filter(Boolean)), input, list);
 
   function row(i) {
     const text = isText(i);
     const b = badge(i);
     return el('li', {},
       el('button', {
-        class: `it${app.isOpen(i.id) ? ' open' : ''}`, type: 'button', draggable: text ? 'true' : null,
-        title: `${i.description || i.name}${i.license ? `\nLicense: ${i.license}` : ''}${i.coverage && /^(Partial|New|Old)/.test(i.coverage) ? `\n${i.coverage}` : ''}${text ? '\nDrag onto a Bible panel to show it under the text' : ''}`,
+        class: `it${app.isOpen(i.id) ? ' open' : ''}`, type: 'button', dataset: { k: `it:${i.id}` }, draggable: text ? 'true' : null,
+        title: `${i.description || i.name}${i.license ? `\nLicense: ${i.license}` : ''}${i.coverage && /^(Partial|New|Old)/.test(i.coverage) ? `\n${i.coverage}` : ''}${text ? '\nDrag onto a Bible to show it verse by verse with that text' : ''}`,
         ondragstart: (e) => { e.dataTransfer.setData(MIME, i.id); e.dataTransfer.effectAllowed = 'copy'; },
         onclick: () => app.open(i.id),
-      }, el('span', { class: 'nm' }, i.name), b ? el('span', { class: 'bd' }, b) : (i.lang && !text ? el('span', { class: 'tg' }, i.lang) : null)),
-      text ? el('button', { class: 'add', type: 'button', title: 'Sources and license', 'aria-label': `Sources and license of ${i.name}`, onclick: () => { app.open('sources'); bus.emit('source:focus', i.id); } }, icon('info')) : null,
-      text ? el('button', { class: 'add', type: 'button', title: 'Add under the text in the Bible panel you are using', 'aria-label': `Add ${i.name} to the current Bible panel`, onclick: () => app.addToBible(i.id) }, icon('plus')) : null);
+      }, el('span', { class: 'nm' }, i.name, i.id === defaultText(manifest().items.filter((t) => t.type === 'bible' || t.type === 'translation'))?.id ? el('span', { class: 'rec' }, 'Default') : null,
+        LEVEL[i.id] || HINT[i.id] ? el('span', { class: 'lv' }, LEVEL[i.id] || HINT[i.id]) : null), b ? el('span', { class: 'bd' }, b) : (i.lang && !text ? el('span', { class: 'tg' }, i.lang) : null)),
+      text ? el('button', { class: 'add', type: 'button', dataset: { k: `info:${i.id}` }, title: 'Sources and license', 'aria-label': `Sources and license of ${i.name}`, onclick: () => { app.open('sources'); bus.emit('source:focus', i.id); } }, icon('info')) : null,
+      text ? el('button', { class: 'add', type: 'button', dataset: { k: `add:${i.id}` }, title: 'Show it with the Bible you are reading', 'aria-label': `Show ${i.name} with the Bible you are reading`, onclick: () => app.addToBible(i.id) }, icon('plus')) : null);
+  }
+
+  // The easiest places to start come first, and further copies of the same texts are folded away.
+  function versions(code, its) {
+    const rank = (i) => { const n = FIRST.indexOf(i.id); return n < 0 ? FIRST.length : n; };
+    const main = its.filter((i) => !REPEATS.has(i.id)).sort((a, b) => rank(a) - rank(b));
+    const repeats = its.filter((i) => REPEATS.has(i.id));
+    if (!repeats.length || !main.length) return its.map(row);
+    const key = `more:${code}`;
+    const closed = !filter && (app.S.settings.collapsed[key] ?? true);
+    return [
+      ...main.map(row),
+      el('li', { class: 'lang' }, el('button', {
+        class: 'lh2 more', type: 'button', dataset: { k: key }, 'aria-expanded': !closed,
+        onclick: () => { app.S.settings.collapsed[key] = !closed; app.save(); },
+      }, el('span', {}, 'More editions of these texts'), el('span', { class: 'count' }, repeats.length))),
+      ...(closed ? [] : repeats.map(row)),
+    ];
   }
 
   // Bible versions by language: English first, then A to Z by the language's own English name.
@@ -54,25 +81,29 @@ export function buildLibrary(root, app) {
       const closed = !filter && (stored ?? !OPEN_LANGS.has(code));
       return [
         el('li', { class: 'lang' }, el('button', {
-          class: 'lh2', type: 'button', 'aria-expanded': !closed,
+          class: 'lh2', type: 'button', dataset: { k: key }, 'aria-expanded': !closed,
           onclick: () => { app.S.settings.collapsed[key] = !closed; app.save(); },
         }, el('span', {}, langName(code)), el('span', { class: 'count' }, groups.get(code).length))),
-        ...(closed ? [] : groups.get(code).map(row)),
+        ...(closed ? [] : versions(code, groups.get(code))),
       ];
     });
   }
 
   function draw() {
     const all = [...manifest().items, ...Object.values(BUILTIN)];
-    list.replaceChildren(...GROUPS.map(([key, title, types, grouped]) => {
-      const its = all.filter((i) => types.includes(i.type) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
-      if (!its.length) return null; // no empty groups
+    // The list is rebuilt, so note which entry has the focus and give it back afterwards.
+    const held = list.contains(document.activeElement) ? document.activeElement.dataset.k : null;
+    const groups = GROUPS.map(([key, title, member, grouped]) => {
+      const its = all.filter((i) => member(i) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
+      if (!its.length) return null; // an empty group tells the reader nothing
       const closed = app.S.settings.collapsed[key] && !filter;
       return el('section', { class: 'group' },
-        el('button', { class: 'gh', type: 'button', 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
+        el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
           el('span', {}, title), el('span', { class: 'count' }, its.length)),
-        closed ? null : el('ul', {}, ...(its.length ? (grouped ? byLanguage(its) : its.map(row)) : [el('li', { class: 'muted empty' }, 'Nothing here yet')])));
-    }).filter(Boolean));
+        closed ? null : el('ul', {}, ...(grouped ? byLanguage(its) : its.map(row))));
+    }).filter(Boolean);
+    list.replaceChildren(...(groups.length ? groups : [el('p', { class: 'empty' }, 'Nothing matches that.')]));
+    if (held) [...list.querySelectorAll('button')].find((b) => b.dataset.k === held)?.focus({ preventScroll: true });
   }
   draw();
   return { draw };

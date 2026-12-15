@@ -1,6 +1,7 @@
 // Every fetch of static data goes through here. Paths must match scripts/build.py.
 import { fold } from './fold.js';
 import { baseLang } from './lang.js';
+import { books, parseOsis } from './refs.js';
 
 const cache = new Map();
 let M;
@@ -30,7 +31,23 @@ export async function getChapter(id, b, c) { return (await getBook(id, b))?.c[c 
 export const getRed = (id) => (item(id)?.features?.red ? getJSON(url('text', id, 'red.json')).catch(() => ({})) : Promise.resolve({}));
 // Verses whose number in the text's own edition differs from the English one used by the site: { 'Ps.51.1': '51:1–3' }.
 export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text', id, 'native.json')).catch(() => ({})) : Promise.resolve({}));
+// Footnotes, headings, psalm titles and added words that a text's source file has, for one book.
+export const getExtra = (id, b) => (item(id)?.features?.extra?.includes(b) ? getJSON(url('text', id, `${b}.extra.json`)).catch(() => ({})) : Promise.resolve({}));
 export const getXrefs = (id, b) => (item(id)?.books?.includes(b) ? getJSON(url('xrefs', id, `${b}.json`)).catch(() => ({})) : Promise.resolve({}));
+// Verses (in Bible order) whose cross references include the verse `at`, also as part of a range.
+export async function getIncoming(id, at) {
+  const order = books().map((b) => b.id).filter((b) => item(id)?.books?.includes(b));
+  const lists = await Promise.all(order.map((b) => getJSON(url('xrefs', id, `${b}.json`)).catch(() => null)));
+  const covers = (s) => {
+    if (!s.startsWith(`${at.b}.`)) return false;
+    const r = parseOsis(s);
+    const n = at.c * 1000 + at.v;
+    return n >= r.c * 1000 + r.v && n <= (r.ec || r.c) * 1000 + (r.ve || r.v);
+  };
+  const place = (s) => { const r = parseOsis(s); return r.c * 1000 + r.v; };
+  const refs = lists.flatMap((d) => Object.keys(d || {}).filter((from) => d[from].some(covers)).sort((a, z) => place(a) - place(z)));
+  return { refs, failed: lists.filter((d) => !d).length };
+}
 export const getCommentary = (id, b, c) => (item(id)?.books?.includes(b) ? getJSON(url('commentary', id, `${b}/${c}.json`)).catch(() => []) : Promise.resolve([]));
 export const getPlaces = (id) => getJSON(url('map', id, 'places.json')).catch(() => ({ places: [] }));
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));
@@ -56,6 +73,11 @@ export async function getStrongs(ref) {
   const p = parseStrongs(ref);
   if (!lex || !p) return null;
   try { return (await getJSON(url('lex', lex.id, `${p.L}/${shard(p.n)}.json`)))[p.id] || null; } catch { return null; }
+}
+// { H1254: 'בָּרָא' }: the dictionary form of every number, for searching by it.
+export function getLemmas(L) {
+  const lex = lexicon('strongs');
+  return lex ? getJSON(url('lex', lex.id, `lemma-${L}.json`)).catch(() => ({})) : Promise.resolve({});
 }
 export function getGlosses(L) {
   const lex = lexicon('strongs');
@@ -190,4 +212,15 @@ export async function wordPrefix(prefix, dictId) {
   const parts = await Promise.all([piece(d.id, 'e', p), ...narrower.map((x) => getPacked(url('dict', d.id, `e/${hex(x)}.json.gz`)))]);
   const found = Object.assign({}, ...parts);
   return Object.keys(found).filter((k) => k.startsWith(p)).sort().slice(0, 12).map((k) => found[k][0][0]);
+}
+
+// ---- reading guides and fuller lexicons -----------------------------------------------------------------------
+export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
+export async function getLexica(id, sid) {
+  const p = parseStrongs(sid);
+  if (!p) return null;
+  try { return (await getJSON(url('lexica', id, `${p.L}/${shard(p.n)}.json`)))[p.id] || null; } catch (e) {
+    if (String(e.message).startsWith('404')) return null; // no number in this range
+    throw e;
+  }
 }

@@ -9,6 +9,7 @@ import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
 import * as study from './bible-study.js';
+import { loadPlaces, placesInVerse, placesInChapter, showOnMap } from '../core/placeindex.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 // Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
@@ -61,6 +62,7 @@ function menuKeys(e) {
 export default {
   mount(ctx) {
     const { pane, host, bar } = ctx;
+    loadPlaces().catch(() => {}); // the verse menu's "Places in this verse"
     const cfg = (pane.cfg ??= {});
     cfg.layers ??= [ctx.item.id];
     cfg.mode ??= isOrig(ctx.item) ? 'inter' : 'stack';
@@ -326,6 +328,10 @@ export default {
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
+      const here = placesInVerse(p.b, p.c, n);
+      if (here.length) add(`Places in this verse (${here.length})`, () => showOnMap(ctx.open, here.map((x) => x.id), { b: p.b, c: p.c, v: n }));
+      const inCh = placesInChapter(p.b, p.c);
+      if (inCh.length) add(`Places in this chapter (${inCh.length})`, () => showOnMap(ctx.open, inCh.map((x) => x.id), { b: p.b, c: p.c }));
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
       add('Add a note', () => { ctx.open('notes'); bus.emit('noteAt', { b: p.b, c: p.c, v: n, layer: first?.id }); });

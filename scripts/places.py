@@ -82,7 +82,7 @@ def build():
             "attribution": "Places: OpenBible.info Bible Geocoding Data (CC BY 4.0), shortened here; some coordinates come "
                            "from OpenStreetMap (© OpenStreetMap contributors, ODbL). Base map: Natural Earth.",
             "source_url": "https://github.com/openbibleinfo/Bible-Geocoding-Data", "commit": extras.GEO[1]},
-        "places.json": {"places": places},
+        "places.json": {"places": places, **json.loads((extras.ROOT / "config" / "map-overlays.json").read_text(encoding="utf-8"))},
     })
     print(f"  map: {len(places)} places, {sum(len(p['refs']) for p in places)} verse references, "
           f"{sum(p.get('unsure', False) for p in places)} uncertain")

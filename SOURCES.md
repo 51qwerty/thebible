@@ -218,3 +218,7 @@ The deploy stops with an explanation if the combined site passes 950 MB, and CI 
 Every `content/<type>/<id>/meta.json` must record: `license` (its name), `source` (where it came from, in words) or `source_url`, and `attribution` (the credit line; required for any CC BY license). The build (`check_rights` in `scripts/build.py`) fails if these are missing, and warns when there is no `source_url`. From the license it derives `rights` (`read`, `copy`, `share`, `print`, `redistribute`, `conditions`, `line`), which the Sources pane shows as "What may I do with this?". A license the build does not recognise needs an explicit `rights` object in meta.json.
 
 Texts copied from the project's earlier repository (`asv`, `darby`, `web`, `ylt`, `strongs`, `webster1828`) have no verified upstream; their `source` says so. `webster1828` is a Webster's dictionary of the 1913 edition (it defines radium and the telephone), not the 1828 edition; the id is kept so saved links still work.
+
+## Tribal areas and routes on the map
+
+The twelve tribal areas and the five journey routes (Exodus, Paul) in `config/map-overlays.json` are hand-drawn approximations made for this site from the boundary lists in Joshua 13-19 and the itineraries in Numbers 33 and Acts. They are original work, public domain, and labelled approximate on the map. Route stops use the OpenBible.info place positions (CC BY 4.0).

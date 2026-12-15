@@ -10,7 +10,7 @@ const [packedDir, plainDir] = process.argv.slice(2);
 if (!packedDir) { console.error('usage: node pack_decompress.mjs PACKED_DATA [PLAIN_DATA]'); process.exit(2); }
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]));
 const unpack = async (bytes) => new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
-const all = walk(packedDir).filter((f) => f.endsWith('.json.gz') && !f.includes('/dict/')).map((f) => [statSync(f).size, f]).sort((a, b) => b[0] - a[0]);
+const all = walk(packedDir).filter((f) => f.endsWith('.json.gz') && !f.includes('/dict/') && !f.includes('/sermon/')).map((f) => [statSync(f).size, f]).sort((a, b) => b[0] - a[0]);
 if (!all.length) { console.error('no packed shards found'); process.exit(1); }
 
 let failed = 0;

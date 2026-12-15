@@ -28,7 +28,7 @@ from convert import LIMIT
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from searchindex import build as search_index
 import xrefs_index
-from versify import kjv_counts, to_english
+from versify import kjv_counts, overrides_for, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -313,9 +313,11 @@ def build_text(m, conc):
         return None
     source = books  # in the content file's own numbering, for checks.py
     labels, places = {}, {}
+    if (f.parent / "labels.json").exists():  # numbers the importer converted itself (Brenton): the source's own verse numbers
+        labels = json.loads((f.parent / "labels.json").read_text(encoding="utf-8"))
     if m.get("versification"):
         try:
-            books, labels, places = to_english(books, m["versification"])
+            books, labels, places = to_english(books, m["versification"], overrides_for(m["id"], books))
         except Exception as e:  # noqa: BLE001
             ERR.append(f"{m['type']}/{m['id']}: cannot convert verse numbering: {e}")
             return None
@@ -949,6 +951,7 @@ def main(argv=None):
         dump(OUT / "conc" / oid / L / f"{s:03d}.json", data)
 
     ERR.extend(checks.shards(OUT, built))
+    ERR.extend(checks.source_audits())
     errors, warnings = checks.compare_baseline(args.update_structure)
     ERR.extend(errors)
     WARN.extend(warnings)

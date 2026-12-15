@@ -126,6 +126,27 @@ def _join(a, b):
     return f"{a} {b}".strip()
 
 
+def overrides_for(text_id, books):
+    """{(book, chapter): {own verse: English ref}} (books: the text in its own numbering, for the chapter lengths) from config/verify/versify_overrides.json, for one text."""
+    path = ROOT / "config" / "verify" / "versify_overrides.json"
+    out = {}
+    counts = kjv_counts()
+    for rule in json.loads(path.read_text(encoding="utf-8")).get(text_id, []):
+        (c1, v1), (c2, v2) = (tuple(int(x) for x in p.split(":")) for p in rule["own"].split("-"))
+        book, (kc, kv) = rule["book"], (int(x) for x in rule["kjv"].split(":"))
+        c, v = c1, v1
+        while (c, v) <= (c2, v2):
+            out.setdefault((book, c), {})[v] = (book, kc, kv)
+            if rule["as"] == "seq":
+                kv += 1
+                if kv > counts[(book, kc)]:
+                    kc, kv = kc + 1, 1
+            v += 1
+            if v > len(books[book][c - 1]):
+                c, v = c + 1, 1
+    return out
+
+
 def _edition(scheme, book, c, verses):
     """{own verse: English ref} for a chapter this edition divides its own way."""
     if scheme == "org" and book == "Dan" and c == 3 and len(verses) == DANIEL_3_WITH_ADDITIONS:
@@ -133,13 +154,13 @@ def _edition(scheme, book, c, verses):
     return EDITION_CHAPTERS.get((scheme, book, c, len(verses)), {})
 
 
-def _pieces(scheme, book, chapters):
+def _pieces(scheme, book, chapters, overrides=None):
     """Yield (English ref, own ref, verse) for every verse of a book, in the text's own order."""
     moves = table(scheme) if scheme else {}
     for c, verses in enumerate(chapters, 1):
         shift = VUL_RESTARTS.get(c, 0) if scheme == "vul" and book == "Ps" else 0
         shift = shift if len(verses) <= 11 else 0
-        edition = _edition(scheme, book, c, verses)
+        edition = {**_edition(scheme, book, c, verses), **(overrides or {}).get((book, c), {})}
         for v, verse in enumerate(verses, 1):
             if verse is None:
                 continue
@@ -244,7 +265,7 @@ def _second_corinthians(books):
     return {**books, "2Cor": [*chapters[:12], fixed, *chapters[13:]]}, {"2Cor.13.14": "13:13"}
 
 
-def to_english(books, scheme):
+def to_english(books, scheme, overrides=None):
     """Convert {book: [chapter [verse, ...]]} to English numbering.
 
     Returns (books, labels, places): labels maps "Ps.51.1" to the text's own number ("51:1-3") where it differs;
@@ -258,11 +279,11 @@ def to_english(books, scheme):
     pieces = []
     for book, chapters in books.items():
         if not any(b == book for b, _ in counts):  # deuterocanon: nothing to line up with
-            candidates = [list(_pieces(None, book, chapters))]
+            candidates = [list(_pieces(None, book, chapters, overrides))]
         elif scheme == "wlc":
-            candidates = [list(_pieces("wlc", book, chapters))]
+            candidates = [list(_pieces("wlc", book, chapters, overrides))]
         else:
-            candidates = [list(_pieces(None, book, chapters))] + [list(_pieces(s, book, chapters)) for s in schemes[:1 if book in FIRST_ONLY else None]]
+            candidates = [list(_pieces(None, book, chapters, overrides))] + [list(_pieces(s, book, chapters, overrides)) for s in schemes[:1 if book in FIRST_ONLY else None]]
             if book == "Ps":
                 candidates.append(list(_titles(book, chapters)))
         pieces += _choose(book, candidates) if len(candidates) > 1 else candidates[0]

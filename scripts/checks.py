@@ -310,3 +310,22 @@ def shards(out, items):
         if got != refs:
             errors.append(f"conc/{oid}/{lang}: the concordance differs from one made from the text shards")
     return errors
+
+
+# ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
+def source_audits():
+    """Errors from re-reading the raw files of Brenton, the Byzantine text and the SBLGNT apparatus against content/."""
+    import contextlib
+    import importlib.util
+    import io
+    errors = []
+    for name in ("brenton", "byz", "apparatus"):
+        spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
+        mod = importlib.util.module_from_spec(spec)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            spec.loader.exec_module(mod)
+            failed = mod.main()
+        if failed:
+            errors.append(f"verify/{name}: {buf.getvalue().strip().splitlines()[-1][:200]} (python3 scripts/verify/{name}.py)")
+    return errors

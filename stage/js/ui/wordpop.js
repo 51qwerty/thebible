@@ -1,0 +1,52 @@
+// A small popup at a tapped word: a short plain meaning first, "Study the Hebrew or Greek" as the second step.
+import { el } from '../core/dom.js';
+import { getStrongs } from '../core/data.js';
+
+let tapped = null; // the word element that was just tapped (bible.js emits 'word' during the same click)
+document.addEventListener('click', (e) => { tapped = e.target.closest?.('.w, .cell') || null; }, true);
+
+let pop = null;
+let seq = 0;
+const short = (s, n = 220) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}…`);
+
+export function closeWordPop() { seq++; pop?.remove(); pop = null; }
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWordPop(); });
+document.addEventListener('click', (e) => { if (pop && !e.target.closest('.wordpop, .w, .cell')) closeWordPop(); });
+window.addEventListener('scroll', () => { if (pop && !window.matchMedia('(max-width: 56rem)').matches) closeWordPop(); }, true);
+
+export async function showWordPop(w, study) {
+  closeWordPop();
+  const my = seq;
+  const anchor = tapped;
+  const box = el('div', { class: 'wordpop', role: 'dialog', 'aria-label': `Meaning of ${w.text}` });
+  pop = box;
+  const body = el('div', { class: 'wp-body' }, el('p', { class: 'muted' }, 'Looking up…'));
+  box.append(el('div', { class: 'wp-head' }, el('strong', {}, w.text),
+    el('button', { class: 'ib', type: 'button', 'aria-label': 'Close', onclick: closeWordPop }, '×')), body,
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { closeWordPop(); study(); } }, 'Study the Hebrew or Greek')));
+  document.body.append(box);
+  place(box, anchor);
+
+  let e = null;
+  try { if (w.strongs?.length) e = await getStrongs(w.strongs[0]); } catch { /* shown without it */ }
+  if (my !== seq) return;
+  const parts = [];
+  if (w.gloss) parts.push(el('p', {}, el('strong', {}, 'Here it means: '), w.gloss));
+  if (e) {
+    const orig = [e.lemma, e.xlit && `(${e.xlit})`].filter(Boolean).join(' ');
+    if (orig) parts.push(el('p', { class: 'muted' }, `Original word: ${orig}`));
+    if (e.def) parts.push(el('p', {}, short(e.def)));
+  }
+  if (!parts.length) parts.push(el('p', { class: 'muted' }, 'No quick meaning is stored for this word. The study view can still look for it.'));
+  body.replaceChildren(...parts);
+  place(box, anchor);
+}
+
+function place(box, anchor) {
+  if (window.matchMedia('(max-width: 56rem)').matches || !anchor?.isConnected) return; // on a phone it sits at the bottom (CSS)
+  const r = anchor.getBoundingClientRect();
+  const w = box.offsetWidth;
+  const below = r.bottom + 8 + box.offsetHeight < window.innerHeight;
+  box.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - w - 8))}px`;
+  box.style.top = `${Math.max(8, below ? r.bottom + 8 : r.top - box.offsetHeight - 8)}px`;
+}

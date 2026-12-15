@@ -6,6 +6,11 @@ import { load, save, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
 import { IS_STAGE, buildInfo } from './core/env.js';
 import { buildLibrary } from './ui/library.js';
 import { viewerFor, BUILTIN } from './viewers/index.js';
+// app shell for phones and lay readers
+import { decorate as sheetDecorate, showSheet, closeSheets, isTool, initSheets } from './ui/sheet.js';
+import { showWordPop } from './ui/wordpop.js';
+import { openHelp, renumberNotice } from './ui/help.js';
+import { offlineSection } from './ui/offline.js';
 
 const APP_VERSION = '3.0';
 const S = load();
@@ -138,7 +143,7 @@ function mountPane(p) {
     persist();
   }, 'lk');
   const paintLink = () => {
-    const label = p.linked ? 'Following the shared passage. Select to browse on its own.' : 'Browsing on its own. Select to follow the shared passage again.';
+    const label = p.linked ? 'This panel follows the passage box at the top. Select to let it show a different passage.' : 'This panel shows its own passage. Select to make it follow the passage box again.';
     linkBtn.title = label;
     linkBtn.setAttribute('aria-label', label);
     linkBtn.setAttribute('aria-pressed', !p.linked);
@@ -161,10 +166,11 @@ function mountPane(p) {
     iconButton('min', 'Collapse or expand', () => { p.min = !p.min; root.classList.toggle('min', !!p.min); fit(); persist(); }),
     iconButton('close', `Close ${it.name}`, () => close(p.uid)));
   const grip = el('div', { class: 'grip', title: 'Drag to resize' });
-  const root = el('section', { class: `pane t-${it.type}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
+  const root = el('section', { class: `pane t-${it.type}${isText(it) ? '' : ' tool'}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
   root.addEventListener('pointerdown', () => { root.style.zIndex = ++zTop; if (isText(it)) lastBible = p.uid; });
   panesEl.querySelector('.welcome')?.remove();
   panesEl.append(root);
+  sheetDecorate(root);
   live.set(p.uid, { pane: p, root, inst: null });
   if (!p.rect) place(p);
   applyRect(p);
@@ -192,7 +198,11 @@ function flash(uidv) {
   x.root.classList.remove('min');
   x.pane.min = false;
   document.body.classList.remove('lib-open'); // on a phone the Library covers the panes
-  x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
+  if (narrow() && isTool(x.root)) showSheet(x.root); // phone: study tools slide up over the reading
+  else {
+    if (narrow()) closeSheets();
+    x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
+  }
   x.root.classList.add('flash');
   setTimeout(() => x.root.classList.remove('flash'), 900);
 }
@@ -232,12 +242,12 @@ function welcome() {
   const bibles = itemsOf('bible');
   panesEl.append(el('section', { class: 'welcome' },
     el('h2', {}, 'Welcome'),
-    el('p', {}, 'Open anything from the Library to start. Each item opens in its own pane, and panes can sit side by side.'),
+    el('p', {}, 'Open anything from the Library to start. Each item opens in its own panel, and panels can sit side by side. Choose Help at the top for a short guide.'),
     el('div', { class: 'row' },
       bibles[0] ? el('button', { class: 'btn', type: 'button', onclick: () => open(bibles[0].id) }, `Read the ${bibles[0].name}`) : null,
       lexicon('strongs') ? el('button', { class: 'btn', type: 'button', onclick: () => open(lexicon('strongs').id) }, 'Study a word') : null,
       bibles[1] ? el('button', { class: 'btn', type: 'button', onclick: () => open(bibles[0].id, { layers: [bibles[0].id, bibles[1].id], mode: 'stack' }) }, 'Compare two translations') : null),
-    el('p', { class: 'muted' }, 'Tip: drag a version from the Library onto a Bible pane to stack it line by line under the text.')));
+    el('p', { class: 'muted' }, 'Tip: drag a version from the Library onto a Bible panel to show it line by line under the text.')));
 }
 
 // ---- chrome ------------------------------------------------------------------------------------------------
@@ -255,8 +265,10 @@ function buildSettings() {
     el('div', { class: 'row' }, el('span', {}, 'Text size'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => { S.settings.size = Math.max(0.8, +(S.settings.size - 0.1).toFixed(1)); applySettings(); persist(); } }, 'A−'),
       el('button', { class: 'btn', type: 'button', 'aria-label': 'Larger text', onclick: () => { S.settings.size = Math.min(1.8, +(S.settings.size + 0.1).toFixed(1)); applySettings(); persist(); } }, 'A+')),
-    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); $('#settings-panel').hidden = true; } }, 'Arrange panes')),
-    el('button', { class: 'btn', type: 'button', onclick: () => { localStorage.removeItem(WS_KEY); location.hash = ''; location.reload(); } }, 'Reset workspace'));
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); $('#settings-panel').hidden = true; } }, 'Tidy panels')),
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { $('#settings-panel').hidden = true; openHelp(); } }, 'Help')),
+    offlineSection(),
+    el('button', { class: 'btn', type: 'button', onclick: () => { localStorage.removeItem(WS_KEY); location.hash = ''; location.reload(); } }, 'Reset panels and settings'));
 }
 
 function wire() {
@@ -272,7 +284,7 @@ function wire() {
   $('#ref').addEventListener('input', (e) => e.target.removeAttribute('aria-invalid'));
   $('#prev').onclick = () => { const r = step(S.passage, -1); if (r) setPassage(r); };
   $('#next').onclick = () => { const r = step(S.passage, 1); if (r) setPassage(r); };
-  $('#share').onclick = () => copy(location.href, 'Link to this workspace copied');
+  $('#share').onclick = () => copy(location.href, 'Link to what you have open copied');
   $('#libbtn').onclick = () => document.body.classList.toggle('lib-open');
   $('#setbtn').onclick = () => { const p = $('#settings-panel'); p.hidden = !p.hidden; };
   document.addEventListener('click', (e) => { if (!e.target.closest('#settings-panel, #setbtn')) $('#settings-panel').hidden = true; });
@@ -280,10 +292,14 @@ function wire() {
     if (e.key === '/' && !/input|textarea|select/i.test(e.target.tagName)) { e.preventDefault(); $('#ref').focus(); $('#ref').select(); }
     if (e.key === 'Escape') { $('#settings-panel').hidden = true; document.body.classList.remove('lib-open'); }
   });
-  bus.on('word', () => {
+  bus.on('word', (w) => {
     const lex = lexicon('strongs');
-    if (lex) open(lex.id); // opens it, or brings the open one into view
+    if (!lex) return;
+    if (S.panes.some((p) => p.item === lex.id)) open(lex.id); // already open: it updates itself; bring it into view
+    else showWordPop(w, () => open(lex.id)); // otherwise a small meaning first; "Study" opens the full view
   });
+  $('#helpbtn').onclick = openHelp;
+  bus.on('passage', () => { if (narrow()) closeSheets(); }); // a verse chosen in a tool: show it in the reading
   window.addEventListener('hashchange', () => {
     const h = fromHash(location.hash);
     const have = toHash(S).split('&o=')[1] || '';
@@ -346,6 +362,8 @@ async function showEnvironment() {
   });
   persist();
   showEnvironment();
+  initSheets(panesEl);
+  renumberNotice();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 })().catch((err) => {
   panesEl.replaceChildren(el('section', { class: 'welcome' }, el('h2', {}, 'No content found'),

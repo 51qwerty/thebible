@@ -6,9 +6,9 @@ import { baseLang, langName, badge } from '../core/lang.js';
 
 // Order follows the original sketch; groups added since come after it.
 const GROUPS = [
-  ['bible', 'Bible Versions', ['bible'], true],
-  ['word', 'Word Study', ['lexicon']],
-  ['orig', 'Original Languages', ['original']],
+  ['bible', 'Bibles', ['bible'], true],
+  ['word', 'Word meanings (Hebrew and Greek)', ['lexicon']],
+  ['orig', 'Hebrew and Greek texts', ['original']],
   ['trans', 'Translations', ['translation']],
   ['geo', 'Geography', ['map']],
   ['ms', 'Original Manuscripts', ['manuscript']],
@@ -31,12 +31,12 @@ export function buildLibrary(root, app) {
     return el('li', {},
       el('button', {
         class: `it${app.isOpen(i.id) ? ' open' : ''}`, type: 'button', draggable: text ? 'true' : null,
-        title: `${i.description || i.name}${i.license ? `\nLicense: ${i.license}` : ''}${i.coverage && /^(Partial|New|Old)/.test(i.coverage) ? `\n${i.coverage}` : ''}${text ? '\nDrag onto a Bible pane to add it as a layer' : ''}`,
+        title: `${i.description || i.name}${i.license ? `\nLicense: ${i.license}` : ''}${i.coverage && /^(Partial|New|Old)/.test(i.coverage) ? `\n${i.coverage}` : ''}${text ? '\nDrag onto a Bible panel to show it under the text' : ''}`,
         ondragstart: (e) => { e.dataTransfer.setData(MIME, i.id); e.dataTransfer.effectAllowed = 'copy'; },
         onclick: () => app.open(i.id),
       }, el('span', { class: 'nm' }, i.name), b ? el('span', { class: 'bd' }, b) : (i.lang && !text ? el('span', { class: 'tg' }, i.lang) : null)),
       text ? el('button', { class: 'add', type: 'button', title: 'Sources and license', 'aria-label': `Sources and license of ${i.name}`, onclick: () => { app.open('sources'); bus.emit('source:focus', i.id); } }, icon('info')) : null,
-      text ? el('button', { class: 'add', type: 'button', title: 'Add to the Bible pane you are using', 'aria-label': `Add ${i.name} to the current Bible pane`, onclick: () => app.addToBible(i.id) }, icon('plus')) : null);
+      text ? el('button', { class: 'add', type: 'button', title: 'Add under the text in the Bible panel you are using', 'aria-label': `Add ${i.name} to the current Bible panel`, onclick: () => app.addToBible(i.id) }, icon('plus')) : null);
   }
 
   // Bible versions by language: English first, then A to Z by the language's own English name.
@@ -66,7 +66,7 @@ export function buildLibrary(root, app) {
     const all = [...manifest().items, ...Object.values(BUILTIN)];
     list.replaceChildren(...GROUPS.map(([key, title, types, grouped]) => {
       const its = all.filter((i) => types.includes(i.type) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
-      if (!its.length && ['about'].includes(key)) return null;
+      if (!its.length) return null; // no empty groups
       const closed = app.S.settings.collapsed[key] && !filter;
       return el('section', { class: 'group' },
         el('button', { class: 'gh', type: 'button', 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },

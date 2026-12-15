@@ -10,7 +10,7 @@
   <script type="module" src="js/main.js"></script>
 </head>
 <body data-side="right">
-  <a class="skip" href="#panes">Skip to the workspace</a>
+  <a class="skip" href="#panes">Skip to the reading area</a>
   <header class="top">
     <h1>The Bible</h1>
     <form id="goto" role="search">
@@ -23,13 +23,14 @@
     </div>
     <div class="tools">
       <button id="share" class="btn" type="button">Copy link</button>
+      <button id="helpbtn" class="btn" type="button">Help</button>
       <button id="libbtn" class="btn" type="button">Library</button>
       <button id="setbtn" class="btn" type="button" aria-label="Settings">Settings</button>
     </div>
   </header>
   <div id="settings-panel" hidden></div>
   <div class="shell">
-    <main id="panes" aria-label="Workspace"><p class="muted">Loading…</p></main>
+    <main id="panes" aria-label="Reading area"><p class="muted">Loading…</p></main>
     <aside id="library" aria-label="Library"></aside>
   </div>
   <datalist id="booklist"></datalist>

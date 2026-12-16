@@ -2,6 +2,28 @@
 
 Work through steps 1 to 4 in order. Each step is finished when its "Done when" line is true. Background is in [PLAN.md](PLAN.md), and the request and all review findings are in [FEATURE.md](../FEATURE.md).
 
+## Hosting phases (decided 2026-12-16; design: [HOSTING_DESIGN.md](HOSTING_DESIGN.md))
+
+**Phase A: stage the raw files in Filebase** (no Cloudflare account needed)
+- [ ] A1. `scripts/stage.py`: deterministic archives, `config/stage.lock.json`, `lock` and `check`
+- [ ] A2. `push` and `pull` with checksum verification and safe unpacking; offline tests with a fake S3
+- [ ] A3. Prove that a pull into an empty folder reproduces the raw files, and that a build from it equals today's build byte for byte
+- [ ] A4. Manual GitHub workflow: pull, verify, build (publishes nothing); document the owner's steps
+- [ ] A5. (owner) First real `push`, then run the workflow from A4
+- [ ] A6. (owner approval) Remove large raw files from git, without rewriting history
+
+**Phase B: Cloudflare** (waits for the owner's account)
+- [ ] B1. (owner) Cloudflare account, API token and account ID as GitHub secrets
+- [ ] B2. Port `thebible-cloudflare.patch`; pin the action; separate stage and prod Workers
+- [ ] B3. Stage detection and service worker for a stage Worker served at its root
+- [ ] B4. CI report of files, size and headroom; fail over the limits
+- [ ] B5. After checking the live site: remove the Filebase data upload and `gh-pages` publishing, and unpublish Pages
+
+**Phase C: growth**
+- [ ] C1. Base address per content item in the manifest
+- [ ] C2. Loaders ask for logical keys; bundle small files
+- [ ] C3. Incremental builds per content item
+
 ## Where things stand (2026-12-15)
 
 The merged branch `dictionaries_and_supportingdocs` (commit b9f5ec1, local, 26 commits ahead of `origin`, which is still at 1941b9a and has a broken `data.js`: push before releasing) passes `python3 scripts/build.py --strict` and the Node and Python tests. Nothing in this round has been tried in a browser or on a phone. Commits made in this sandbox are unsigned (no `ssh-keygen`); re-sign them before pushing if you want that.

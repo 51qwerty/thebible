@@ -29,15 +29,16 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 **1. Fix what's live**
-- [ ] Correct the apparatus and Byzantine statements in the compare view
-- [ ] Verify the variant notes, or remove the attribution to NA28, UBS, and Metzger
-- [ ] Link topics, Daily Light, sermons, and maps from the start screen and help
+- [x] Correct the apparatus and Byzantine statements in the compare view
+- [x] Remove the variant notes' attribution to NA28, UBS, and Metzger, and show that they aren't checked
+- [x] Link topics, Daily Light, sermons, and maps from the start screen and help
 
 **2. Add small data**
-- [ ] UBS Parallel Passages; then remove the "probable quotation" guess
-- [ ] All place identifications with scores
-- [ ] Textus Receptus and other Greek editions
-- [ ] Greek Septuagint
+- [x] UBS Parallel Passages; the "probable quotation" guess is removed
+- [x] All place identifications with scores
+- [x] Textus Receptus
+- [ ] Other Greek editions
+- [ ] Greek Septuagint: First1KGreek was rejected (Ecclesiastes missing, scanning faults); find another edition
 - [ ] Missing-language Bibles, after checking each license
 
 **3. Find published guides** (public domain; no AI-written content)

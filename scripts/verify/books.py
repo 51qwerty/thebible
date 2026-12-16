@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Check the books in content/guide/book-*/ against their raw files, with code of its own (not scripts/books.py).
+
+    python3 scripts/verify/books.py
+
+Each side is reduced to its letters and digits, in order, so layout and punctuation do not count: a lost, added or
+moved word does. From the raw side only the digital edition's header and licence, its printed page numbers, its
+transcribers' credit lines, the sidenote brackets of plain text files and the sections listed in "leave_out" are
+taken out. Also checks each raw file's SHA-256.
+"""
+import gzip
+import hashlib
+import html
+import json
+import re
+import sys
+import unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent.parent
+
+
+def letters(s):
+    return "".join(c for c in unicodedata.normalize("NFC", s).lower() if c.isalnum())
+
+
+def source(b):
+    f = ROOT / "sources" / (b.get("path") or f"books/{b['id']}.{b['file'].rsplit('.', 1)[1]}.gz")
+    data = f.read_bytes()
+    if f.suffix == ".gz":
+        data = gzip.decompress(data)
+    if hashlib.sha256(data).hexdigest() != b["sha256"]:
+        sys.exit(f"{f}: not the pinned file")
+    head = data[:20000].lower()
+    latin = re.search(rb"(charset=[\"']?|encoding: )(iso-8859-1|us-ascii|windows-1252|latin)", head)
+    try:
+        return data.decode("cp1252" if latin else "utf-8-sig")
+    except UnicodeDecodeError:
+        return data.decode("cp1252")
+
+
+def raw_text(b):
+    t = source(b).replace("\r", "")
+    if b["format"] == "glossary":
+        t = re.search(r'<book id="GLO">(.*?)</book>', t, re.S)[1]
+        t = t[t.index('sfm="ip"'):]
+        t = re.sub(r"<(id|h|toc)\b[^>]*>.*?</\1>", " ", "<p " + t, flags=re.S)
+        return html.unescape(re.sub(r"<[^>]*>", " ", t))
+    lines = t.split("\n")
+    first = next(i for i, x in enumerate(lines) if re.search(r"\*\*\* ?START OF TH|\*END\*THE SMALL PRINT", x))
+    last = next((i for i in range(first + 1, len(lines)) if re.search(
+        r"\*\*\* ?END OF TH|End of (the )?(Project )?Gutenberg|id=\"pgfooter\"", lines[i])), len(lines))
+    t = "\n".join(lines[first + 1:last])
+    if b["file"].endswith(".txt"):
+        t = re.sub(r"^[^\n<]*\*\*\*\n", "", t)  # the second line of a long title in the start marker
+        t = re.sub(r"\{(\d+|[ivxl]+)\}", " ", t)
+        t = re.sub(r"(?m)^(E-text prepared|Produced by|This eBook was produced)\b.*(\n.+)*", " ", t)
+        return t
+    t = re.sub(r"\A[^<]*</pre>", " ", t)  # the rest of the digital edition's header
+    t = re.sub(r"<(style|script)\b.*?</\1>", " ", t, flags=re.S | re.I)
+    t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+    t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
+    t = re.sub(r"<([pP]|[hH]\d)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
+    t = re.sub(r"</?(a|i|b|em|strong|span|small|big|sup|sub|u|font|abbr|cite|ins|del|tt|q)\b[^>]*>", "", t, flags=re.I)
+    t = re.sub(r"<[a-zA-Z/!?][^>]*>", " ", t)
+    return html.unescape(t)
+
+
+def converted(b):
+    pages = json.loads((ROOT / "content/guide" / f"book-{b['id']}" / "guide.json").read_text(encoding="utf-8"))["pages"]
+    out = []
+    for p in pages:
+        for kind, value in p["blocks"]:
+            out.append(" ".join(c for row in value for c in row) if kind == "table" else value)
+    return " ".join(out)
+
+
+def main():
+    bad = 0
+    for b in json.loads((ROOT / "config/books.json").read_text(encoding="utf-8"))["books"]:
+        want, got = raw_text(b), converted(b)
+        want, got = letters(want), letters(got)
+        if b["format"] == "txt":  # a sidenote standing alone becomes a heading, so the word "Sidenote" is not compared
+            want, got = want.replace("sidenote", ""), got.replace("sidenote", "")
+        for first, stop in b.get("leave_out", []):
+            i = want.index(letters(first))
+            want = want[:i] + want[want.index(letters(stop), i + len(letters(first))) if stop else len(want):]
+        if b["format"] == "glossary":  # the pages are by first letter, so compare the pieces, not the order of the whole
+            want, got = "".join(sorted(want)), "".join(sorted(got))
+        if want == got:
+            print(f"ok    {b['id']}: {len(got):,} letters and digits match")
+            continue
+        bad += 1
+        n = next((i for i, (x, y) in enumerate(zip(want, got)) if x != y), min(len(want), len(got)))
+        print(f"DIFF  {b['id']}: raw {len(want):,}, converted {len(got):,}, first difference at {n:,}\n"
+              f"      raw: {want[max(0, n - 60):n + 100]}\n      new: {got[max(0, n - 60):n + 100]}")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

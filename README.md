@@ -65,6 +65,7 @@ Pushing a branch doesn't publish anything. For setup and rollback, see [Hosting]
 |---|---|
 | Add or edit content | [Admin guide](docs/ADMIN.md) |
 | Check licenses and credits | [Sources](docs/SOURCES.md), [NOTICE](NOTICE.md) |
+| Find or add a book about the Bible | [Books](docs/BOOKS.md) |
 | Publish the site | [Hosting](docs/HOSTING.md) |
 | See what's planned | [To-do list](docs/TODO.md), [Content plan](docs/CONTENT_PLAN.md) |
 | Understand the design | [Design](docs/DESIGN.md), [Hosting design](docs/HOSTING_DESIGN.md) |

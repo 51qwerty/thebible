@@ -1,0 +1,235 @@
+{
+ "books": [
+  {
+   "id": "gray-master-english-bible",
+   "title": "How to Master the English Bible",
+   "short": "Master the Bible",
+   "author": "James M. Gray",
+   "year": "1904",
+   "category": "How to study",
+   "format": "txt",
+   "repo": "How-To-Master-The-English-BibleAn-Experience-A-Method-A-Result-An-Illustration_41900",
+   "commit": "dc7358b5c6f1b90111f459608b219ef1090c651d",
+   "file": "41900.txt",
+   "sha256": "d4df05a8b0738889d921128fb9c2ab0b8365a47a337c8f982e957e8bae1424e7",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "PART [IVX]+|NOTE BY THE PUBLISHERS.*"
+  },
+  {
+   "id": "tidwell-book-by-book",
+   "title": "The Bible Book by Book",
+   "short": "Book by Book",
+   "author": "Josiah Blake Tidwell",
+   "year": "1916",
+   "category": "Book introductions",
+   "format": "html",
+   "repo": "The-Bible-Book-by-BookA-Manual-for-the-Outline-Study-of-the-Bible-by-Books_16290",
+   "commit": "edea78bec8cccaa78074da1f6d1d93f6c08ba388",
+   "file": "16290-h/16290-h.htm",
+   "sha256": "04fcf8184659b9618eb947177236e8b4dc534754d872edaf8902460c355bc497",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1916 (second edition).. Later research may have changed its dates and authorship views.",
+   "split": [
+    "h3"
+   ]
+  },
+  {
+   "id": "tidwell-period-by-period",
+   "title": "The Bible Period by Period",
+   "short": "Period by Period",
+   "author": "Josiah Blake Tidwell",
+   "year": "1916",
+   "category": "How to study",
+   "format": "html",
+   "repo": "The-Bible-Period-by-PeriodA-Manual-for-the-Study-of-the-Bible-by-Periods_15771",
+   "commit": "ec31bf75bb8af473f4497eabde9930f8e47936ec",
+   "file": "15771-h/15771-h.htm",
+   "sha256": "da06ed4b9af915e4bc05b300e401e3e2923fb51315595f4ba093e62b6359f202",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1916.. Later research may have changed its dates and history.",
+   "split": [
+    "h3"
+   ],
+   "leave_out": [
+    [
+     "INTRODUCTORY NOTE",
+     "THE BIBLE PERIOD BY PERIOD: A MANUAL"
+    ]
+   ]
+  },
+  {
+   "id": "mcfadyen-old-testament",
+   "title": "Introduction to the Old Testament",
+   "short": "OT Introduction",
+   "author": "John Edgar McFadyen",
+   "year": "1905",
+   "category": "Book introductions",
+   "format": "txt",
+   "repo": "Introduction-to-the-Old-Testament_7168",
+   "commit": "d4aeb1005e833ad24827acd6d7e687800b121e42",
+   "file": "7168-8.txt",
+   "sha256": "ce3f81e30de64e905c195b89b282f6a15c712840add4d627d58f6fb9d96bcf14",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "warning": "Published 1905.. Later research may have changed its conclusions; it gives the critical scholarship of its time.",
+   "heading": "THE ORDER OF THE BOOKS|GENESIS|EXODUS|LEVITICUS|NUMBERS|DEUTERONOMY|JOSHUA|THE PROPHETIC AND PRIESTLY DOCUMENTS|JUDGES|SAMUEL|KINGS|ISAIAH|JEREMIAH|EZEKIEL|HOSEA|JOEL|AMOS|OBADIAH|JONAH|MICAH|NAHUM|HABAKKUK|ZEPHANIAH|HAGGAI|ZECHARIAH|MALACHI|PSALMS|PROVERBS|JOB|SONG OF SONGS|RUTH|LAMENTATIONS|ECCLESIASTES|ESTHER|DANIEL|EZRA-NEHEMIAH|CHRONICLES|PREFACE|CONTENTS"
+  },
+  {
+   "id": "pullan-new-testament",
+   "title": "The Books of the New Testament",
+   "short": "NT Books",
+   "author": "Leighton Pullan",
+   "year": "1912",
+   "category": "Book introductions",
+   "format": "txt",
+   "repo": "The-Books-of-the-New-Testament_22459",
+   "commit": "6a3460b54b0166365367fcacfe918965454d07f6",
+   "file": "22459-8.txt",
+   "sha256": "6a0715a12936350f539806967d03782b259f95cf0acc5f988b686bf8e2078724",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "warning": "Published 1901; this is the fourth edition (1912). Later research and manuscript finds may have changed its conclusions.",
+   "heading": "CHAPTER [IVXL]+|PREFACE|APPENDIX [A-C]"
+  },
+  {
+   "id": "barrows-companion",
+   "title": "Companion to the Bible",
+   "short": "Companion",
+   "author": "E. P. Barrows",
+   "year": "1867",
+   "category": "How to study",
+   "format": "html",
+   "repo": "Companion-to-the-Bible_17265",
+   "commit": "30e742928e7871d81059308a126211647666a319",
+   "file": "17265-h/17265-h.htm",
+   "sha256": "beae119ca7bb41afb292a62e083244f76e852758064d3efb432e64a1471ce4ca",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1867.. Later discoveries and research may have changed its conclusions.",
+   "split": [
+    "h2"
+   ]
+  },
+  {
+   "id": "davidson-canon",
+   "title": "The Canon of the Bible",
+   "short": "Canon",
+   "author": "Samuel Davidson",
+   "year": "1877",
+   "category": "Text and translations",
+   "format": "html",
+   "repo": "The-Canon-of-the-Bible_30132",
+   "commit": "0c591be4395e213bcd894773975bae9fc3007e30",
+   "file": "30132-h/30132-h.html",
+   "sha256": "20923364a243369048cbc600923b5ad038255c10c18433ab60697381c14ca2d5",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1877 (third edition).. Later discoveries and research may have changed its conclusions.",
+   "split": [
+    "h1"
+   ]
+  },
+  {
+   "id": "mcafee-english-classic",
+   "title": "The Greatest English Classic",
+   "short": "King James Version",
+   "author": "Cleland Boyd McAfee",
+   "year": "1912",
+   "category": "Text and translations",
+   "format": "txt",
+   "repo": "The-Greatest-English-Classic-A-Study-of-the-King-James-Version-of-the-Bible-and-Its-Influence-__1592",
+   "commit": "9a0c6ace3c49eb16f0bf88152fd22c56bbca9a0d",
+   "file": "1592.txt",
+   "sha256": "93f0bc3a3e78cd942bc04eabea595e0af890d6fae036d8aed3637a3a75088597",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "LECTURE [IVX]+|PREFACE|CONTENTS"
+  },
+  {
+   "id": "barton-archaeology",
+   "title": "Archaeology and the Bible",
+   "short": "Archaeology",
+   "author": "George A. Barton",
+   "year": "1917",
+   "category": "Archaeology",
+   "format": "html",
+   "repo": "Arch-ology-and-the-Bible_43070",
+   "commit": "b35df991a834e244de8df456348e0f16eae32641",
+   "file": "43070-h/43070-h.htm",
+   "sha256": "6d720e85c2902a907968ed49ffea2f10b3b17a71b2fa13712d992919eeaecfcd",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1916; this is the second edition (1917). Later discoveries may have changed its conclusions."
+  },
+  {
+   "id": "sayce-monuments",
+   "title": "Fresh Light from the Ancient Monuments",
+   "short": "Ancient Monuments",
+   "author": "A. H. Sayce",
+   "year": "1884",
+   "category": "Archaeology",
+   "format": "html",
+   "repo": "Fresh-Light-from-the-Ancient-Monuments--13-A-Sketch-of-the-Most-Striking-Confirmations-of-the__32883",
+   "commit": "0e6dd13937b2d6734b5480de10be9ab1162c4372",
+   "file": "32883-h/32883-h.html",
+   "sha256": "9e68c57af7f326ed3e28a7c664dc360d35445adfaee556ef2d8996a6cf2b3d3f",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1884.. Later discoveries may have changed its conclusions.",
+   "split": [
+    "h1"
+   ]
+  },
+  {
+   "id": "kent-geography",
+   "title": "Biblical Geography and History",
+   "short": "Geography",
+   "author": "Charles Foster Kent",
+   "year": "1911",
+   "category": "Geography",
+   "format": "html",
+   "repo": "Biblical-Geography-and-History_40747",
+   "commit": "195f026f4f423d9a60633c662a8e409b204a8f71",
+   "file": "40747-h/40747-h.htm",
+   "sha256": "98f574961817837d30521f4ce5a541f1b5f2466a2e4bee1ffb47f2866371cc98",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1911.. Later discoveries may have changed its place identifications and dates."
+  },
+  {
+   "id": "grant-people-palestine",
+   "title": "The People of Palestine",
+   "short": "People of Palestine",
+   "author": "Elihu Grant",
+   "year": "1921",
+   "category": "Manners and customs",
+   "format": "html",
+   "repo": "The-People-of-Palestine-An-enlarged-edition-of-The-Peasantry-of-Palestine-Life-Manners-and-Cu__61662",
+   "commit": "9478c069f666cd894b557843806de5ccc81f281e",
+   "file": "61662-h/61662-h.htm",
+   "sha256": "d45d5d32d432478fff7a40908bf691daf16a674c19efd7d08481918ab988b238",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1921. It describes village life of that time, in the language of that time, not life in Bible times."
+  },
+  {
+   "id": "wood-bible-animals",
+   "title": "Story of the Bible Animals",
+   "short": "Bible Animals",
+   "author": "J. G. Wood",
+   "year": "1888",
+   "category": "Natural history",
+   "format": "html",
+   "repo": "Story-of-the-Bible-Animalsis-made-to-them_44685",
+   "commit": "01069fccfe8173d4f05e66972f9ac2ba2cf56cf8",
+   "file": "44685-h/44685-h.htm",
+   "sha256": "83a1f2e051adf42d1d7c955bc608a08a4d341dbf43fad25f87ff5bf8bdb18203",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
+   "warning": "Published 1888.. Later study may have changed which animals are meant and what is said about them."
+  },
+  {
+   "id": "web-glossary",
+   "title": "World English Bible Glossary",
+   "short": "Glossary",
+   "author": "World English Bible editors",
+   "category": "Glossary",
+   "format": "glossary",
+   "path": "open-bibles/eng-web.usfx.xml",
+   "file": "eng-web.usfx.xml",
+   "sha256": "5ffa2626f170a109a4a96afc90775c06f0821cb4ba81ed34e63663e085708d68",
+   "source_url": "https://github.com/seven1m/open-bibles",
+   "notice": "Words, weights, measures and money as the World English Bible’s editors explain them. The explanations reflect their views."
+  }
+ ]
+}

@@ -1,0 +1,371 @@
+#!/usr/bin/env python3
+"""Public-domain books about the Bible, listed in the Library under Books (docs/BOOKS.md).
+
+    python3 scripts/books.py fetch     # download what is missing into sources/books/
+    python3 scripts/books.py import    # write content/guide/book-<id>/ from the raw files
+
+The list is config/books.json: for each book its raw file, the SHA-256 of that file (uncompressed) and where to cut it
+into pages. Digital texts come from the GITenberg repositories at a fixed commit; the glossary is read from the World
+English Bible file already in sources/open-bibles/. Every word of a book is kept, in order; only the digital edition's
+own header, licence and credits, its page numbers and its pictures are left out (scripts/verify/books.py checks this).
+Standard library only.
+"""
+import gzip
+import hashlib
+import html
+import json
+import re
+import sys
+import urllib.request
+from html.parser import HTMLParser
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import extras  # noqa: E402
+import limits  # noqa: E402
+
+ROOT = extras.ROOT
+LIST = ROOT / "config" / "books.json"
+PART_SIZE = 150_000  # characters of text in one data file of a book
+
+
+def books():
+    return json.loads(LIST.read_text(encoding="utf-8"))["books"]
+
+
+def raw_path(b):
+    return ROOT / "sources" / (b.get("path") or f"books/{b['id']}.{b['file'].rsplit('.', 1)[1]}.gz")
+
+
+def url(b):
+    return f"https://raw.githubusercontent.com/GITenberg/{b['repo']}/{b['commit']}/{b['file']}"
+
+
+def read(b):
+    """The book's raw file, checked against its pin, as text."""
+    f = raw_path(b)
+    data = f.read_bytes()
+    if f.suffix == ".gz":
+        data = limits.inflate(data, f.name, wbits=31)
+    if b.get("sha256") and hashlib.sha256(data).hexdigest() != b["sha256"]:
+        sys.exit(f"{f.relative_to(ROOT)} differs from the SHA-256 in config/books.json")
+    return decode(data)
+
+
+def decode(data):
+    declared = re.search(rb"charset=[\"']?([\w-]+)", data[:4000]) or re.search(rb"Character set encoding: ([\w-]+)", data[:20000])
+    name = declared.group(1).decode().lower() if declared else "utf-8"
+    if name in ("iso-8859-1", "us-ascii", "ascii", "latin-1", "latin1"):
+        name = "cp1252"
+    try:
+        return data.decode("utf-8-sig" if name == "utf-8" else name)
+    except (UnicodeDecodeError, LookupError):
+        return data.decode("cp1252")
+
+
+def fetch():
+    for b in books():
+        f = raw_path(b)
+        if f.exists():
+            continue
+        if not b.get("repo"):
+            sys.exit(f"{f.relative_to(ROOT)} is missing: run python3 scripts/sources.py sync")
+        request = urllib.request.Request(url(b), headers={"User-Agent": "static-bible-site/1.0"})
+        with urllib.request.urlopen(request, timeout=600) as r:
+            data = r.read(limits.LIMIT + 1)
+        if len(data) > limits.LIMIT or hashlib.sha256(data).hexdigest() != b["sha256"]:
+            sys.exit(f"{url(b)}: too large, or not the pinned file")
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(gzip.compress(data, 9, mtime=0))
+        print("  fetched", f.relative_to(ROOT))
+
+
+# ---- the book without the digital edition's own header and licence ---------------------------------------------------
+def body(text, b):
+    """The part of the raw file between the digital edition's header and its licence."""
+    if b["file"].endswith(".txt"):
+        start = re.search(r"\*\*\* ?START OF TH[^\n]*\n(?:[^\n]*\*\*\*[ \t]*\r?\n)?|\*END\*THE SMALL PRINT[^\n]*\n", text)
+        end = re.search(r"\n[ \t]*(?:\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg)", text)
+        return text[start.end():end.start() if end else len(text)]
+    start = re.search(r"\*\*\* ?START OF TH[^<]*", text)
+    after = re.compile(r"</pre>|</p>", re.I).search(text, start.end())
+    end = re.compile(r"\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg|id=\"pgfooter\"").search(text, after.end())
+    cut = len(text)
+    if end:  # back to the start of the element that holds the closing words
+        cut = max(text.rfind(tag, after.end(), end.start()) for tag in ("<pre", "<p", "<div"))
+        cut = end.start() if cut < 0 else cut
+    return text[after.end():cut]
+
+
+# ---- HTML ------------------------------------------------------------------------------------------------------------
+HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+BREAKS = {"p", "div", "li", "blockquote", "center", "hr", "ul", "ol", "dl", "dt", "dd", "body", "html"}
+
+
+class Page(HTMLParser):
+    """[kind, text] blocks of a page of HTML: h<n>, p, q, pre, and ["table", [[cell, ...], ...]]."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.text, self.kind, self.quote, self.skip, self.pre = [], [], "p", 0, [], 0
+        self.table, self.row, self.depth = None, None, 0
+
+    def flush(self):
+        raw = "".join(self.text)
+        self.text = []
+        if self.table is not None:
+            return
+        value = raw.strip("\n") if self.kind == "pre" else " ".join(raw.split())
+        if value.strip():
+            self.out.append(["q" if self.quote and self.kind == "p" else self.kind, value])
+
+    def cell(self):
+        value = " ".join("".join(self.text).split())
+        self.text = []
+        if value or self.row:
+            if self.row is None:
+                self.row = []
+            self.row.append(value)
+
+    def handle_starttag(self, tag, attrs):
+        classes = (dict(attrs).get("class") or "").split()
+        if self.skip or tag in ("script", "style") or "pagenum" in classes:
+            if tag not in ("br", "img", "hr", "meta", "link", "input"):
+                self.skip.append(tag)
+            return
+        if tag == "br":
+            self.text.append("\n" if self.pre else " ")
+        elif self.table is not None:
+            if tag == "table":
+                self.depth += 1
+            elif tag in ("tr", "td", "th"):
+                if "".join(self.text).strip():
+                    self.cell()
+                if tag == "tr":
+                    self.end_row()
+                self.text = []
+            elif tag in BREAKS or tag in HEADINGS:
+                self.text.append(" ")
+        elif tag == "table":
+            self.flush()
+            self.table, self.row = [], None
+        elif tag in HEADINGS:
+            self.flush()
+            self.kind = tag
+        elif tag == "pre":
+            self.flush()
+            self.kind, self.pre = "pre", self.pre + 1
+        elif tag in BREAKS:
+            self.flush()
+            if tag == "blockquote":
+                self.quote += 1
+
+    def end_row(self):
+        if self.row:
+            self.table.append(self.row)
+        self.row = None
+
+    def handle_endtag(self, tag):
+        if self.skip:
+            if tag in self.skip:
+                while self.skip.pop() != tag:
+                    pass
+            return
+        if self.table is not None:
+            if tag in ("td", "th"):
+                self.cell()
+            elif tag == "tr":
+                self.end_row()
+            elif tag == "table" and self.depth:
+                self.depth -= 1
+            elif tag == "table":
+                if "".join(self.text).strip():
+                    self.cell()
+                self.end_row()
+                rows, self.table = self.table, None
+                if rows:
+                    self.out.append(["table", rows])
+            return
+        if tag in HEADINGS or tag == "pre":
+            self.flush()
+            self.kind = "p"
+            if tag == "pre":
+                self.pre = max(0, self.pre - 1)
+        elif tag in BREAKS:
+            self.flush()
+            if tag == "blockquote":
+                self.quote = max(0, self.quote - 1)
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.text.append(data)
+
+
+def html_blocks(text, b):
+    page = Page()
+    page.feed(body(text, b))
+    page.close()
+    page.flush()
+    return page.out
+
+
+# ---- plain text ------------------------------------------------------------------------------------------------------
+def text_blocks(text, b):
+    """Paragraphs are separated by blank lines; an indented run of lines keeps its lines. A line matching the book's
+    "heading" pattern starts a page."""
+    heading = re.compile(b["heading"])
+    out = []
+    for para in re.split(r"\n[ \t]*\n", body(text, b).replace("\r", "")):
+        para = re.sub(r"\{(?:\d+|[ivxl]+)\}", "", para).strip("\n")  # printed page numbers
+        lines = para.split("\n")
+        if not para.strip():
+            continue
+        plain = re.sub(r"_([^_]+)_", r"\1", para)  # _words_ are the transcriber's mark for italics
+        joined = " ".join(plain.split())
+        note = re.fullmatch(r"\[Sidenote: (.*)\]", joined)
+        if note:
+            out.append(["h4", note[1]])
+        elif heading.fullmatch(joined) and len(lines) < 3:
+            out.append(["h2", joined])
+        elif all(line.startswith("  ") for line in lines):
+            out.append(["pre", plain])
+        elif len(joined) < 90 and joined.isupper():
+            out.append(["h3", joined])
+        else:
+            out.append(["p", joined])
+    return out
+
+
+# ---- the glossary of the World English Bible -------------------------------------------------------------------------
+def glossary(text, b):
+    """[(term, [paragraphs])] from the GLO book of a USFX file, and the paragraphs before the first term."""
+    part = re.search(r'<book id="GLO">.*?</book>', text, re.S)[0]
+    intro, terms = [], []
+    for attrs, inner in re.findall(r"<p( [^>]*)?>(.*?)</p>", part, re.S):
+        value = " ".join(html.unescape(re.sub(r"<[^>]+>", "", inner)).split())
+        term = re.search(r"<k>(.*?)</k>", inner, re.S)
+        if term:
+            terms.append((" ".join(html.unescape(re.sub(r"<[^>]+>", "", term[1])).split()), []))
+            rest = " ".join(html.unescape(re.sub(r"<[^>]+>", "", inner.replace(term[0], ""))).split())
+            if rest:
+                terms[-1][1].append(rest)
+        elif value and 'sfm="mt"' not in (attrs or ""):
+            (terms[-1][1] if terms else intro).append(value)
+    return intro, terms
+
+
+def glossary_pages(text, b):
+    intro, terms = glossary(text, b)
+    letters = {}
+    for term, paras in terms:
+        letters.setdefault(term[0].upper(), []).append((term, paras))
+    pages = [{"title": "About this glossary", "words": [], "blocks": [["p", p] for p in intro]}]
+    for letter in sorted(letters):
+        blocks = []
+        for term, paras in letters[letter]:
+            blocks += [["h", term]] + [["p", p] for p in paras]
+        pages.append({"title": f"{letter}: {letters[letter][0][0]} to {letters[letter][-1][0]}",
+                      "words": [t.lower() for t, _ in letters[letter]], "blocks": blocks})
+    return pages
+
+
+# ---- pages -----------------------------------------------------------------------------------------------------------
+ROMAN = re.compile(r"[IVXL]+[.,\-:]*([IVXL]+[.,]*)?")
+SMALL = {"a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"}
+
+
+def titled(s):
+    """A heading printed in capitals, for the contents list."""
+    if s != s.upper():
+        return s
+    words = s.split()
+    return " ".join(w if ROMAN.fullmatch(w) else
+                    w.lower() if i and w.lower() in SMALL and words[i - 1][-1] not in ".:-" else
+                    "-".join(x[:1] + x[1:].lower() for x in w.split("-")) for i, w in enumerate(words))
+
+
+NUMBER_ONLY = re.compile(r"(chapter|part|lecture|lesson|book)?\s*[IVXL\d]+\.?", re.I)
+
+
+def pages_of(blocks, b):
+    """Cut at the headings of the book's split levels. Headings with nothing between them stay together."""
+    split = set(b.get("split", ["h2"]))
+    pages, current = [], []
+    for block in blocks:
+        if block[0] in split and any(x[0] not in HEADINGS for x in current):
+            pages.append(current)
+            current = []
+        current.append(block)
+    if current:
+        pages.append(current)
+    out = []
+    for chunk in pages:
+        heads = []
+        for kind, value in chunk:
+            if kind not in HEADINGS:
+                break
+            heads.append(value)
+        title = next((h for h in heads), "Title page")
+        if NUMBER_ONLY.fullmatch(title) and len(chunk) > 1:  # "CHAPTER I." and its subject on the next line
+            subject = heads[1] if len(heads) > 1 else chunk[len(heads)][1]
+            if isinstance(subject, str) and len(subject) < 90:
+                title = f"{title.rstrip('.')}. {subject.lstrip('>')}"
+        title = titled(title.rstrip(" .:"))
+        out.append({"title": title[:120], "words": [],
+                    "blocks": [["h", v] if k in HEADINGS else [k, v] for k, v in chunk]})
+    return out
+
+
+def convert(b):
+    """The book as pages: [{"title", "words", "blocks"}]."""
+    text = read(b)
+    if b["format"] == "glossary":
+        return glossary_pages(text, b)
+    blocks = text_blocks(text, b) if b["format"] == "txt" else html_blocks(text, b)
+    # the transcribers' own credit lines and notes added to the book are not part of it
+    blocks = [x for x in blocks if not (x[0] != "table" and re.match(r"(E-text prepared|Produced by|Transcribed by|This eBook was produced)\b", x[1]))]
+    for first, stop in b.get("leave_out", []):
+        i = next(i for i, x in enumerate(blocks) if x[1] == first)
+        j = next(j for j in range(i + 1, len(blocks)) if blocks[j][1] == stop) if stop else len(blocks)
+        del blocks[i:j]
+    return pages_of(blocks, b)
+
+
+def guide_of(b, pages):
+    part, size, out, seen = 0, 0, [], {}
+    for n, p in enumerate(pages):
+        length = len(json.dumps(p["blocks"], ensure_ascii=False))
+        if size and size + length > PART_SIZE:
+            part, size = part + 1, 0
+        size += length
+        title = p["title"]
+        seen[title] = seen.get(title, 0) + 1
+        if seen[title] > 1:
+            title = f"{title} ({seen[title]})"
+        out.append({"id": f"{n:03d}", "title": title, "group": "Contents", "part": f"p{part:02d}",
+                    **({"words": p["words"]} if p["words"] else {}), "blocks": p["blocks"]})
+    return {"notice": b["notice"], "pages": out}
+
+
+def meta(b, order):
+    origin = ("The World English Bible, eBible.org; file from seven1m/open-bibles." if b["format"] == "glossary" else
+              f"Digital copy: GITenberg, {b['repo']}, at commit {b['commit'][:12]}.")
+    return {"id": f"book-{b['id']}", "type": "guide", "lang": "en", "file": "guide.json", "book": True,
+            "name": f"{b['title']} ({b['year']})" if b.get("year") else b["title"], "short": b["short"], "order": order,
+            "year": b.get("year"), "category": b["category"], "license": "Public domain",
+            "description": f"{b['author']}, {b['title']}.", "attribution": f"{b['author']}. {origin}",
+            "source_url": b.get("source_url") or f"https://github.com/GITenberg/{b['repo']}/tree/{b['commit']}",
+            **({"commit": b["commit"]} if b.get("commit") else {}), **({"caveat": b["warning"]} if b.get("warning") else {})}
+
+
+def build():
+    for order, b in enumerate(books(), 10):
+        pages = convert(b)
+        m = {k: v for k, v in meta(b, order).items() if v is not None}
+        extras.write("guide", m["id"], {"meta.json": m, "guide.json": guide_of(b, pages)})
+        print(f"  {m['id']}: {len(pages)} pages")
+
+
+if __name__ == "__main__":
+    command = sys.argv[1] if len(sys.argv) > 1 else ""
+    {"fetch": fetch, "import": build}.get(command, lambda: sys.exit(__doc__))()

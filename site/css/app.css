@@ -376,3 +376,4 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 
 /* map journeys legend (maps.js) */
 .legend ol { margin: .2em 0 .5em 1.4em; padding: 0; } .legend .swatch { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; border-radius: 2px; }
+.guide pre { white-space: pre-wrap; font: inherit; margin: .6rem 0 .6rem 1.5rem; } .guide table { border-collapse: collapse; } .guide td { padding: .15rem .5rem; vertical-align: top; } .guide .scrollx { overflow-x: auto; }

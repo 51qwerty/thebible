@@ -1,0 +1,87 @@
+# Books about the Bible
+
+A focused catalogue of public-domain books about the Bible: the text itself, how to study it, book introductions, archaeology, geography, customs, the history of the text and translations, and reference helps. General theology, devotional and fiction works are left out. Josephus, the Apostolic Fathers, Bible dictionaries, lexicons, commentaries and study notes are catalogued elsewhere.
+
+Checked on 2026-12-16. The list is not complete.
+
+## Rights
+
+- **The works.** Each was published before 1931, so its US copyright has expired. The year is the one printed in the digital copy or recorded by the Internet Archive for the scan. Status outside the US was not checked.
+- **Project Gutenberg transcriptions** (also in [GITenberg](https://github.com/GITenberg), which this site downloads from). The licence in each repository says that a work that is public domain in the US may be copied and distributed if all references to Project Gutenberg are removed. `sources/books/` keeps each file whole, licence included; the pages the site shows have the header, licence and credits removed.
+- **Project Gutenberg's website** is for human readers; don't script downloads from it ([robot policy](https://www.gutenberg.org/policy/robot_access.html)).
+- **Internet Archive scans.** The books are public domain; the text files are uncorrected OCR, so none is imported.
+- **World English Bible Glossary.** Public domain, from the file already in `sources/open-bibles/`.
+- **CCEL copies are not used.**
+
+## Imported
+
+Listed in the Library under **Books**. `config/books.json` pins each raw file by SHA-256. `scripts/verify/books.py` compares every letter and digit of the pages with the raw file.
+
+| Title | Author | Year | Category | Source | Text quality |
+|---|---|---|---|---|---|
+| How to Master the English Bible | James M. Gray | 1904 | How to study | [GITenberg 41900](https://github.com/GITenberg/How-To-Master-The-English-BibleAn-Experience-A-Method-A-Result-An-Illustration_41900/tree/dc7358b5c6f1b90111f459608b219ef1090c651d) | Volunteer transcription, plain text |
+| The Bible Book by Book | Josiah Blake Tidwell | 1916 | Book introductions | [GITenberg 16290](https://github.com/GITenberg/The-Bible-Book-by-BookA-Manual-for-the-Outline-Study-of-the-Bible-by-Books_16290/tree/edea78bec8cccaa78074da1f6d1d93f6c08ba388) | Volunteer transcription, HTML; pictures left out |
+| The Bible Period by Period | Josiah Blake Tidwell | 1916 | How to study | [GITenberg 15771](https://github.com/GITenberg/The-Bible-Period-by-PeriodA-Manual-for-the-Study-of-the-Bible-by-Periods_15771/tree/ec31bf75bb8af473f4497eabde9930f8e47936ec) | Volunteer transcription, HTML; pictures left out |
+| Introduction to the Old Testament | John Edgar McFadyen | 1905 | Book introductions | [GITenberg 7168](https://github.com/GITenberg/Introduction-to-the-Old-Testament_7168/tree/d4aeb1005e833ad24827acd6d7e687800b121e42) | Volunteer transcription, plain text |
+| The Books of the New Testament | Leighton Pullan | 1912 (4th ed.; first 1901) | Book introductions | [GITenberg 22459](https://github.com/GITenberg/The-Books-of-the-New-Testament_22459/tree/6a3460b54b0166365367fcacfe918965454d07f6) | Volunteer transcription, plain text |
+| Companion to the Bible | E. P. Barrows | 1867 | How to study | [GITenberg 17265](https://github.com/GITenberg/Companion-to-the-Bible_17265/tree/30e742928e7871d81059308a126211647666a319) | Volunteer transcription, HTML; pictures left out |
+| The Canon of the Bible | Samuel Davidson | 1877 | Text and translations | [GITenberg 30132](https://github.com/GITenberg/The-Canon-of-the-Bible_30132/tree/0c591be4395e213bcd894773975bae9fc3007e30) | Volunteer transcription, HTML; pictures left out |
+| The Greatest English Classic | Cleland Boyd McAfee | 1912 | Text and translations | [GITenberg 1592](https://github.com/GITenberg/The-Greatest-English-Classic-A-Study-of-the-King-James-Version-of-the-Bible-and-Its-Influence-__1592/tree/9a0c6ace3c49eb16f0bf88152fd22c56bbca9a0d) | Volunteer transcription, plain text |
+| Archaeology and the Bible | George A. Barton | 1917 (2nd ed.; first 1916) | Archaeology | [GITenberg 43070](https://github.com/GITenberg/Arch-ology-and-the-Bible_43070/tree/b35df991a834e244de8df456348e0f16eae32641) | Volunteer transcription, HTML; pictures left out |
+| Fresh Light from the Ancient Monuments | A. H. Sayce | 1884 | Archaeology | [GITenberg 32883](https://github.com/GITenberg/Fresh-Light-from-the-Ancient-Monuments--13-A-Sketch-of-the-Most-Striking-Confirmations-of-the__32883/tree/0e6dd13937b2d6734b5480de10be9ab1162c4372) | Volunteer transcription, HTML; pictures left out |
+| Biblical Geography and History | Charles Foster Kent | 1911 | Geography | [GITenberg 40747](https://github.com/GITenberg/Biblical-Geography-and-History_40747/tree/195f026f4f423d9a60633c662a8e409b204a8f71) | Volunteer transcription, HTML; pictures left out |
+| The People of Palestine | Elihu Grant | 1921 | Manners and customs | [GITenberg 61662](https://github.com/GITenberg/The-People-of-Palestine-An-enlarged-edition-of-The-Peasantry-of-Palestine-Life-Manners-and-Cu__61662/tree/9478c069f666cd894b557843806de5ccc81f281e) | Volunteer transcription, HTML; pictures left out |
+| Story of the Bible Animals | J. G. Wood | 1888 | Natural history | [GITenberg 44685](https://github.com/GITenberg/Story-of-the-Bible-Animalsis-made-to-them_44685/tree/01069fccfe8173d4f05e66972f9ac2ba2cf56cf8) | Volunteer transcription, HTML; pictures left out |
+| World English Bible Glossary | World English Bible editors | not dated | Glossary | [seven1m/open-bibles](https://github.com/seven1m/open-bibles) | Publisher's digital text (USFX) |
+
+## Not imported
+
+| Title | Author | Year | Category | Source | Text quality | Why not yet |
+|---|---|---|---|---|---|---|
+| The Literature and History of New Testament Times | J. Gresham Machen | 1915 | Book introductions | [Project Gutenberg 43685](https://www.gutenberg.org/ebooks/43685) | Volunteer transcription | Lesson course; Pullan covers the same books |
+| The Literature of the Old Testament | George Foot Moore | 1913 | Book introductions | [Project Gutenberg 40173](https://www.gutenberg.org/ebooks/40173) | Volunteer transcription | McFadyen covers the same books |
+| A Bird's-Eye View of the Bible | Frank Nelson Palmer | 1914 | How to study | [Project Gutenberg 16461](https://www.gutenberg.org/ebooks/16461) | Volunteer transcription | Mostly charts; needs layout checks (scan of an earlier edition dated 1906) |
+| A Plain Introduction to the Criticism of the New Testament (2 vols.) | F. H. A. Scrivener | 1894 | Text and translations | [Project Gutenberg 36548](https://www.gutenberg.org/ebooks/36548) | Volunteer transcription; volume 2 is ebook 36549 | Specialist; large tables and Greek |
+| Introduction to the Textual Criticism of the Greek New Testament | Eberhard Nestle | 1901 | Text and translations | [Project Gutenberg 76224](https://www.gutenberg.org/ebooks/76224) | Volunteer transcription | Specialist; no GITenberg copy found |
+| The Traditional Text of the Holy Gospels | J. W. Burgon, E. Miller | 1896 | Text and translations | [Project Gutenberg 38960](https://www.gutenberg.org/ebooks/38960) | Volunteer transcription | Argues one side of a textual dispute |
+| The Ancestry of Our English Bible | Ira Maurice Price | 1907 | Text and translations | [Internet Archive](https://archive.org/details/theancestrybible00pricuoft) | Scan with uncorrected OCR | OCR |
+| Our Bible and the Ancient Manuscripts | Frederic G. Kenyon | 1896 | Text and translations | [Internet Archive](https://archive.org/details/dli.ernet.236685) | Scan with uncorrected OCR | OCR |
+| How We Got Our Bible | J. Paterson Smyth | 1912 | Text and translations | [Internet Archive](https://archive.org/details/howwegotourbibl03smytgoog) | Scan with uncorrected OCR | OCR |
+| The History of the English Bible | T. Harwood Pattison | 1894 | Text and translations | [Internet Archive](https://archive.org/details/historyofenglis00patt) | Scan with uncorrected OCR | OCR |
+| The Bible Hand-book | Joseph Angus | 1865 | How to study | [Internet Archive](https://archive.org/details/biblehandbook00angu) | Scan with uncorrected OCR | OCR; a strong candidate for proofreading |
+| How to Study the Bible for Greatest Profit | R. A. Torrey | 1896 | How to study | [Internet Archive](https://archive.org/details/howtostudybiblef00torr) | Scan with uncorrected OCR | OCR |
+| Figures of Speech Used in the Bible | E. W. Bullinger | 1898 | How to study | [Internet Archive](https://archive.org/details/figuresofspeechu00bull) | Scan with uncorrected OCR | OCR; Hebrew and Greek |
+| The Land and the Book | W. M. Thomson | 1859 | Manners and customs | [Internet Archive](https://archive.org/details/landandbookorbi00thomgoog) | Scan with uncorrected OCR | OCR |
+| Hand-book of Bible Manners and Customs | James M. Freeman | 1874 | Manners and customs | [Internet Archive](https://archive.org/details/handbookofbiblem00free) | Scan with uncorrected OCR | OCR; arranged by verse, so a strong candidate |
+| Sketches of Jewish Social Life | Alfred Edersheim | 1876 | Manners and customs | [Internet Archive](https://archive.org/details/sketchesjewishs00edergoog) | Scan with uncorrected OCR | OCR |
+| The Temple: Its Ministry and Services | Alfred Edersheim | 1874 | Money, measures, time and feasts | [Internet Archive](https://archive.org/details/templeitsminist00edergoog) | Scan with uncorrected OCR | OCR; covers the feasts |
+| The Syrian Christ | Abraham M. Rihbany | 1916 | Manners and customs | [Project Gutenberg 40285](https://www.gutenberg.org/ebooks/40285) | Volunteer transcription | One writer's reflections on the Gospels |
+| Hebrew Life and Times | Harold B. Hunting | 1921 | Manners and customs | [Project Gutenberg 18187](https://www.gutenberg.org/ebooks/18187) | Volunteer transcription | Church-school textbook |
+| Social Life among the Assyrians and Babylonians | A. H. Sayce | 1893 | Manners and customs | [Project Gutenberg 77217](https://www.gutenberg.org/ebooks/77217) | Volunteer transcription | Background rather than the Bible |
+| The Students' Historical Geography of the Holy Land | William W. Smith | 1911 | Geography | [Internet Archive](https://archive.org/details/studentsillustra00smitrich) | Scan with uncorrected OCR | OCR |
+| The Historical Geography of the Holy Land | George Adam Smith | 1896 | Geography | [Internet Archive](https://archive.org/details/dli.ernet.237757) | Scan with uncorrected OCR | OCR |
+| Bible Atlas | Jesse L. Hurlbut | 1899 | Geography | [Project Gutenberg 41140](https://www.gutenberg.org/ebooks/41140) | Volunteer transcription | Its value is in the map pictures, which need many files |
+| Names and Places in the Old and New Testament and Apocrypha | George Armstrong and others | 1889 | Geography | [Project Gutenberg 73117](https://www.gutenberg.org/ebooks/73117) | Volunteer transcription | Gazetteer; the site's places data is newer |
+| A Class-Book of Biblical History and Geography | H. S. Osborn | 1890 | Geography | [Project Gutenberg 56019](https://www.gutenberg.org/ebooks/56019) | Volunteer transcription | Kent is later |
+| Tent Work in Palestine | C. R. Conder | 1878 | Geography | [Project Gutenberg 46641](https://www.gutenberg.org/ebooks/46641) | Volunteer transcription | Travel narrative |
+| Discoveries among the Ruins of Nineveh and Babylon | Austen H. Layard | 1853 | Archaeology | [Project Gutenberg 39897](https://www.gutenberg.org/ebooks/39897) | Volunteer transcription | Excavation narrative |
+| Patriarchal Palestine | A. H. Sayce | 1895 | Archaeology | [Project Gutenberg 14405](https://www.gutenberg.org/ebooks/14405) | Volunteer transcription | Dated reconstruction |
+| The Babylonian Story of the Deluge | E. A. Wallis Budge | 1920 | Archaeology | [Project Gutenberg 7096](https://www.gutenberg.org/ebooks/7096) | Volunteer transcription | One subject |
+| Mesopotamian Archaeology | Percy S. P. Handcock | 1912 | Archaeology | [Project Gutenberg 45229](https://www.gutenberg.org/ebooks/45229) | Volunteer transcription | Background rather than the Bible |
+| The Religion of Ancient Palestine | Stanley A. Cook | 1908 | Archaeology | [Project Gutenberg 41704](https://www.gutenberg.org/ebooks/41704) | Volunteer transcription | One subject |
+| A Bible Hand-Book | F. C. Holliday | 1869 | Glossaries and indexes | [Project Gutenberg 52232](https://www.gutenberg.org/ebooks/52232) | Volunteer transcription | Verses arranged by doctrine: theology |
+
+For the books in this table the year of a Project Gutenberg title is the date of the Internet Archive's scan of the work where one was found; check the title page before importing. Books in this table were not read through.
+
+## Gaps
+
+- **Money, measures, time and feasts:** no standalone public-domain table was found with clean text. The WEB Glossary explains the units, Barton discusses weights and coins, and Grant has an appendix on the calendar.
+- **Indexes of well-known passages and stories:** none found. The Library's Topical Study section covers subjects, not stories.
+- **Recent archaeology:** every book here is over a century old.
+
+## Add a book
+
+1. Add an entry to `config/books.json`: raw file, SHA-256 of the uncompressed bytes, `format` (`html`, `txt` or `glossary`), and the heading levels that start a page (`split`, or `heading` for plain text). Give old archaeology, geography and introductions a one-line `warning`.
+2. Put the raw file in `sources/books/` (`python3 scripts/books.py fetch` downloads GITenberg files).
+3. Run `python3 scripts/books.py import`, then `python3 scripts/verify/books.py`.
+4. Run `python3 scripts/sources.py notices`, `python3 scripts/stage.py lock`, and `python3 scripts/stage.py push`.

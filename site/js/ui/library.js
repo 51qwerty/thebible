@@ -15,7 +15,8 @@ const GROUPS = [
   ['bible', 'Bible Versions', ofType('bible'), true],
   ['word', 'Word Study', wordStudy, true],
   ['topic', 'Topical Study', topical, true],
-  ['help', 'Creeds and Reading', (i) => i.type === 'guide' && !topical(i)],
+  ['help', 'Creeds and Reading', (i) => i.type === 'guide' && !i.book && !topical(i)],
+  ['books', 'Books', (i) => !!i.book],
   ['orig', 'Hebrew and Greek', ofType('original')],
   ['trans', 'Older Translations', ofType('translation')],
   ['geo', 'Maps', ofType('map')],
@@ -48,7 +49,7 @@ export function buildLibrary(root, app) {
         ondragstart: (e) => { e.dataTransfer.setData(MIME, i.id); e.dataTransfer.effectAllowed = 'copy'; },
         onclick: () => app.open(i.id),
       }, el('span', { class: 'nm' }, i.name, i.id === defaultText(manifest().items.filter((t) => t.type === 'bible' || t.type === 'translation'))?.id ? el('span', { class: 'rec' }, 'Default') : null,
-        LEVEL[i.id] || HINT[i.id] ? el('span', { class: 'lv' }, LEVEL[i.id] || HINT[i.id]) : null), b ? el('span', { class: 'bd' }, b) : (i.lang && !text ? el('span', { class: 'tg' }, i.lang) : null)),
+        LEVEL[i.id] || HINT[i.id] || i.category ? el('span', { class: 'lv' }, LEVEL[i.id] || HINT[i.id] || i.category) : null), b ? el('span', { class: 'bd' }, b) : (i.lang && !text ? el('span', { class: 'tg' }, i.lang) : null)),
       text ? el('button', { class: 'add', type: 'button', dataset: { k: `info:${i.id}` }, title: 'Sources and license', 'aria-label': `Sources and license of ${i.name}`, onclick: () => { app.open('sources'); bus.emit('source:focus', i.id); } }, icon('info')) : null,
       text ? el('button', { class: 'add', type: 'button', dataset: { k: `add:${i.id}` }, title: 'Show it with the Bible you are reading', 'aria-label': `Show ${i.name} with the Bible you are reading`, onclick: () => app.addToBible(i.id) }, icon('plus')) : null);
   }

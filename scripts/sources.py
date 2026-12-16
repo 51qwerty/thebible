@@ -447,7 +447,8 @@ def cmd_notices(a):
     out += ["", "## Lexicons, places and reading guides", "",
             "Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, "
             "with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are "
-            "converted and reformatted here; the places data is also shortened.", ""]
+            "converted and reformatted here; the places data is also shortened. Books are kept in `sources/books/`, pinned in "
+            "`config/books.json` (`scripts/books.py`).", ""]
     for m in extra:
         lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
         src = f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "") if m.get("source_url") else ""

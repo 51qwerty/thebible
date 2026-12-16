@@ -1,5 +1,7 @@
 # Dictionaries for every language on the site: research and plan
 
+> **Historical document.** This study predates the move to Cloudflare. Its hosting and size figures are out of date. For current work, see the [to-do list](TODO.md).
+
 Researched 2026-12-14. Research and planning only: no code or content was changed. The working tree was being edited while this was written, so check the code statements against the current files.
 
 ## Implementation status (2026-12-14)

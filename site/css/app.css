@@ -385,3 +385,5 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 /* translators' and study notes */
 .studynotes .entry .orig { font-size: calc(1.3rem * var(--size)); margin: 0 0 .3rem; }
 .studynotes table { border-collapse: collapse; display: block; overflow-x: auto; } .studynotes td { border: 1px solid var(--rule); padding: .2rem .5rem; vertical-align: top; }
+
+.guide pre { white-space: pre-wrap; font: inherit; margin: .6rem 0 .6rem 1.5rem; } .guide table { border-collapse: collapse; } .guide td { padding: .15rem .5rem; vertical-align: top; } .guide .scrollx { overflow-x: auto; }

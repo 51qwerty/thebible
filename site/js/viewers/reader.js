@@ -1,4 +1,5 @@
-// Reading guides: Bible topics, creeds and confessions, Daily Light. A list of pages, and one page at a time.
+// Reading guides (Bible topics, creeds and confessions, Daily Light) and books (scripts/books.py). A list of pages, and
+// one page at a time.
 import { el, norm } from '../core/dom.js';
 import { itemsOf, getGuide } from '../core/data.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
@@ -47,8 +48,18 @@ export default {
         el('button', { class: 'btn', type: 'button', onclick: () => show(today()) }, 'Today'),
         el('button', { class: 'btn', type: 'button', onclick: () => step(1) }, 'Next day'),
       ] : []),
+      ...(item.book ? [
+        el('button', { class: 'btn', type: 'button', onclick: () => turn(-1) }, 'Previous'),
+        el('button', { class: 'btn', type: 'button', onclick: () => turn(1) }, 'Next'),
+      ] : []),
       item.help ? version : null));
     host.append(out);
+    // A book has a first and a last page: from the contents, Next starts it.
+    const turn = (by) => {
+      if (!guide) return;
+      const next = guide.pages[current === null ? (by > 0 ? 0 : -1) : guide.pages.findIndex((p) => p.id === current) + by];
+      if (next) show(next.id); else contents();
+    };
 
     const matches = () => guide.pages.filter((p) => !q || [p.title, p.group, ...(p.words || [])].some((t) => norm(t).includes(q)));
     const review = () => (item.caveat ? el('p', { class: 'basis' }, item.caveat) : null);
@@ -74,11 +85,15 @@ export default {
 
     const passage = (r) => el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(parseOsis(r)) }, fmtRef(parseOsis(r)));
     function block([kind, value]) {
+      // A book's words are printed as they are: an asterisk or a brace in them is not a mark of ours.
+      const marked = (text) => (item.book ? [text] : rich(ctx, text));
+      if (kind === 'pre') return el('pre', {}, value);
+      if (kind === 'table') return el('div', { class: 'scrollx' }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, c)))))));
       if (kind === 'h') return el('h3', {}, value);
-      if (kind === 'q') return el('blockquote', {}, ...rich(ctx, value));
+      if (kind === 'q') return el('blockquote', {}, ...marked(value));
       if (kind === 'refs') return refList(value, { layer: () => layer, onOpen: (r) => ctx.goto(r), page: 50 });
       if (kind === 'cite') return el('p', { class: 'cite' }, ...value.flatMap((r, i) => [i ? '; ' : '', passage(r)]));
-      return el('p', {}, ...rich(ctx, value));
+      return el('p', {}, ...marked(value));
     }
 
     async function show(id) {

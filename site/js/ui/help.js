@@ -6,6 +6,7 @@ const HELP = [
   ['Going back', 'Your phone’s or browser’s Back button returns to where you were before you jumped somewhere else.'],
   ['Where you left off', 'This browser remembers the verse at the top of your screen and your recent passages (listed under Books). Nothing is sent anywhere.'],
   ['Choosing a translation', 'Open the Library. Bible Versions lists the King James Version and American Standard Version first, with a line on how each one reads. Choose your own default in Settings. The + button shows a second text beside the one you are reading.'],
+  ['Topics, Daily Light, sermons and maps', 'They are on the first screen. In the Library, look under “Topics, Creeds and Reading”, “Sermons” and “Maps”. Many map locations are uncertain.'],
   ['A verse', 'Select a verse number to highlight it, write a note, copy it, share a link to it or see related passages.'],
   ['A word', 'Select a word to look it up. Behind the English, “Strong’s” numbers are a standard way of pointing to the Hebrew or Greek word; the Word Study panel explains it.'],
   ['Panels', 'Each text or tool opens in its own panel. Some buttons call it a pane. The link button on a panel decides whether it moves along with your reading or stays where it is. The × closes it.'],

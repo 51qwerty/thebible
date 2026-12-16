@@ -1,0 +1,21 @@
+{
+ "id": "tr",
+ "type": "original",
+ "name": "Greek New Testament (Textus Receptus)",
+ "short": "TR",
+ "lang": "grc",
+ "order": 5,
+ "license": "Public domain",
+ "license_url": "https://github.com/byztxt/greektext-textus-receptus/blob/33af6e9361f8db0afd353714d05c75f44e5555b9/README.md",
+ "attribution": "Textus Receptus with Strong's numbers and parsing by Dr. Maurice A. Robinson, maintained by Dr. Ulrik Sandborg-Petersen. Public domain.",
+ "description": "Textus Receptus with Strong's numbers and parsing, from M. A. Robinson's files. No accents or punctuation.",
+ "tagging": "source",
+ "source": "byztxt/greektext-textus-receptus parsed/",
+ "source_url": "https://github.com/byztxt/greektext-textus-receptus/tree/33af6e9361f8db0afd353714d05c75f44e5555b9/parsed",
+ "repo_url": "https://github.com/byztxt/greektext-textus-receptus",
+ "commit": "33af6e9361f8db0afd353714d05c75f44e5555b9",
+ "coverage": "New Testament only (27 books)",
+ "partial": false,
+ "file": "text.json",
+ "note": "Two readings are shown as | A | B |. The source files do not name their editions; its README says they appear to be Stephanus 1550 (A) and Scrivener 1894 (B). (13:12) marks another verse numbering. Greek letters are converted from the source's Latin transliteration."
+}

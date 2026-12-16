@@ -9,7 +9,7 @@ The reviews are advice from AI agents. They didn't use a browser, and most licen
 - **Accuracy:** import only from a named source. Label what the site derives or what one tradition holds.
 - **Rights:** publish only what you may lawfully republish.
 - **File limit:** a site can have 20,000 files. About 13,700 are used. One whole-Bible commentary needs about 1,500, so bundle small files (hosting task C2) before you add large works.
-- **Review:** text that we write ourselves needs a named human reviewer.
+- **No AI-written content:** import published resources. Only short summaries and warnings may be our own.
 
 ## Order of work
 
@@ -34,15 +34,15 @@ These need few files, so they don't wait for bundling.
 | Greek Septuagint | What New Testament writers read | Brenton or Swete; verify edition and license |
 | French and other missing-language Bibles | Reaches more readers | eBible.org; its "public domain" labels need checking |
 
-### 3. Write short guides
+### 3. Find published guides
 
-These fit the existing guide format and need no new license. Each needs a reviewer.
+The site aggregates public-domain Bible study resources. It doesn't publish content written by AI, apart from short summaries of a resource and warnings. For each gap, find a published public-domain work and verify its license:
 
-- Book introductions that separate traditional and critical views
-- "New to the Bible?"
-- Well-known stories and passages
-- Money, measures, time, and feasts
-- Glossary of Bible words
+- Book introductions
+- Introductions to reading the Bible
+- Indexes of well-known stories and passages
+- Tables of money, measures, time, and feasts
+- Glossaries of Bible words
 
 ### 4. Add large works (after bundling)
 

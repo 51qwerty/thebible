@@ -40,12 +40,12 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [ ] Greek Septuagint
 - [ ] Missing-language Bibles, after checking each license
 
-**3. Write guides** (needs a named reviewer)
+**3. Find published guides** (public domain; no AI-written content)
 - [ ] Book introductions
-- [ ] "New to the Bible?"
-- [ ] Well-known stories and passages
+- [ ] Introductions to reading the Bible
+- [ ] Indexes of well-known stories and passages
 - [ ] Money, measures, time, and feasts
-- [ ] Glossary of Bible words
+- [ ] Glossaries of Bible words
 
 **4. Add large works** (after hosting task C2)
 - [ ] Translators' and study notes

@@ -10,7 +10,7 @@ const CLASSES = [
   ['sa', 'Creative Commons: share-alike (changes must stay under the same license)', (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
   ['other', 'Other terms (see each entry)', () => true],
 ];
-const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', manuscript: 'Manuscript images', map: 'Map' };
+const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map' };
 
 const link = (href, text) => (href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text) : text);
 
@@ -50,7 +50,7 @@ export default {
       if (!its.length) continue;
       sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${title} (${its.length})`), ...its.map(entry)));
     }
-    const helps = manifest().items.filter((i) => !TEXTS.includes(i.type));
+    const helps = manifest().items.filter((i) => !KIND[i.type]);
     if (helps.length) sections.push(el('section', { class: 'srcgroup g-helps' }, el('h2', {}, `Study helps (${helps.length})`), ...helps.map(entry)));
     body.append(
       el('p', { class: 'muted' }, 'Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.'),

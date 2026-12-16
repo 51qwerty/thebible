@@ -33,7 +33,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -426,13 +426,26 @@ def build_xrefs(m):
         by_book.setdefault(ref.split(".")[0], {})[ref] = targets
     for b, d in by_book.items():
         dump(OUT / "xrefs" / m["id"] / f"{b}.json", d, h)
-    kjv_file = m["_dir"].parent.parent / "bible" / "kjv" / "text.json"
     try:
-        extra = xrefs_index.build(data, read_text(kjv_file) if kjv_file.exists() else None, dump, OUT / "xrefs" / m["id"], h)
+        extra = xrefs_index.build(data, OUT / "xrefs" / m["id"], h)
     except Exception as e:  # noqa: BLE001
         WARN.append(f"crossrefs/{m['id']}: no reverse index: {e}")
         extra = {}
     return public(m, h=h.hexdigest()[:8], books=sorted(by_book), features={"verses": sum(len(d) for d in by_book.values()), **extra})
+
+
+def build_parallels(m):
+    """Groups of parallel passages (scripts/parallels.py). One file: the pane needs every group a verse is in."""
+    f = m["_dir"] / m.get("file", "parallels.json")
+    if not f.exists():
+        WARN.append(f"parallels/{m['id']}: {f.name} not found, item skipped")
+        return None
+    data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
+    for ref in data.get("unmapped", []):
+        WARN.append(f"parallels/{m['id']}: no English verse for {ref}")
+    dump(OUT / "parallels" / m["id"] / "groups.json", data["groups"], h)
+    books = {r.split(".")[0] for g in data["groups"] for member in g for r in member["r"]}
+    return public(m, h=h.hexdigest()[:8], books=sorted(books), features={"groups": len(data["groups"])})
 
 
 def build_commentary(m):
@@ -944,6 +957,8 @@ def main(argv=None):
             r = build_text(m, conc)
         elif t == "crossrefs":
             r = build_xrefs(m)
+        elif t == "parallels":
+            r = build_parallels(m)
         elif t == "commentary":
             r = build_commentary(m)
         elif t == "map":

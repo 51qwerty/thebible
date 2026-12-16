@@ -94,6 +94,8 @@ python3 scripts/serve.py                 # and view it at http://localhost:8000
 
 341,403 links from 29,323 verses, from [OpenBible.info](https://www.openbible.info/labs/cross-references/) (CC BY), export dated 2024-11-04. openbible.info was not reachable when this was added, so the file comes from the copy in [scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases) (`sources/scrollmapper/`). Compare it with a direct download when convenient. Links readers voted down to zero or below are left out. Ranges that run from one book into the next are split in two.
 
+Parallel passages: the UBS Parallel Passage Database (CC BY-SA 4.0, © 2023 United Bible Societies) from [ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license), in `sources/ubs-open-license/`. `python3 scripts/sources.py import ubs-parallels` converts it (`scripts/parallels.py`); checks are in docs/DATA_VERIFICATION.md 15.5.
+
 ## Punctuation
 
 The `web`, `asv` and `ylt` texts and their variants write apostrophes and single quotation marks as backticks. `build.py` turns them into ’ and ‘. The content files are unchanged.

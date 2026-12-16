@@ -1,7 +1,8 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { itemsOf, getXrefs, getIncoming, getCitedBy, getQuotes } from '../core/data.js';
+import { itemsOf, getXrefs, getIncoming, getCitedBy, getParallels } from '../core/data.js';
 import { parseRef, parseOsis, fmtRef } from '../core/refs.js';
+import { parallelsFor } from '../core/parallels.js';
 import { refList } from '../ui/reflist.js';
 import { defaultText } from '../ui/versions.js';
 
@@ -36,8 +37,9 @@ export default {
         const credit = el('p', { class: 'muted' }, s.attribution || s.license || '');
         blocks.push(el('h3', {}, s.name, refs.length ? el('span', { class: 'muted' }, ` (${refs.length})`) : null), refs.length
           ? refList(refs, { layer: () => layer, onOpen: (r) => { setFocus(r); ctx.goto(r); } })
-          : el('p', { class: 'muted' }, 'No cross references for this verse in this set.'), incoming(s, focus, refs), quotes(s, key), credit);
+          : el('p', { class: 'muted' }, 'No cross references for this verse in this set.'), incoming(s, focus, refs), credit);
       }
+      for (const s of itemsOf('parallels')) blocks.push(parallels(s, focus));
       out.replaceChildren(...blocks);
     }
     // The other direction: verses whose lists include this one, from the per-book index made at build time.
@@ -77,18 +79,18 @@ export default {
       box.append(btn);
       return box;
     }
-    // Old Testament quotations in the New Testament: a guess from shared wording in the KJV, made at build time.
-    function quotes(s, key) {
-      const box = el('div', {});
-      if (!s.features?.quotes) return box;
-      getQuotes(s.id).then((q) => {
-        const quoted = q[key];
-        const quoters = Object.keys(q).filter((k) => q[k].includes(key));
-        const list = quoted?.length ? quoted : quoters;
-        if (!list.length) return;
-        box.append(el('h4', {}, quoted?.length ? 'Old Testament quotation' : 'Quoted in the New Testament'),
-          el('p', { class: 'muted' }, 'Probable only: found by matching wording in the KJV, not from a scholar\'s list of quotations.'),
-          refList(list, { layer: () => layer, onOpen: (r) => { setFocus(r); ctx.goto(r); } }));
+    // Groups of parallel passages from a published database, which does not say what kind each group is.
+    function parallels(s, at) {
+      const box = el('div', {}, el('h3', {}, s.name));
+      const open = (r) => { setFocus(r); ctx.goto(r); };
+      getParallels(s.id).then((groups) => {
+        const found = groups && parallelsFor(groups, at);
+        if (found?.length) box.firstChild.append(el('span', { class: 'muted' }, ` (${found.length})`));
+        box.append(el('p', { class: 'muted' }, 'Includes Old Testament quotations in the New. The data does not mark which groups are quotations.'));
+        if (!found) box.append(el('p', { class: 'note' }, 'This list could not be loaded.'));
+        else if (!found.length) box.append(el('p', { class: 'muted' }, 'No parallel passages for this verse in this database.'));
+        else for (const g of found) box.append(el('h4', {}, `Parallel to ${g.here.map((r) => fmtRef(parseOsis(r))).join(', ')}`), refList(g.others, { layer: () => layer, onOpen: open }));
+        box.append(el('p', { class: 'muted' }, s.attribution));
       });
       return box;
     }

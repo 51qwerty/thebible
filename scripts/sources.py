@@ -452,6 +452,12 @@ def cmd_notices(a):
         lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
         src = f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "") if m.get("source_url") else ""
         out.append(f"- **{m['name']}.** {lic}. {m.get('attribution', '')}{src}")
+    out += ["", "## Background texts (not Scripture)", "",
+            "Raw TEI files are kept in `sources/background/` (`scripts/import_background.py`).", ""]
+    for p in sorted(CONTENT.glob("background/*/meta.json")):
+        m = json.loads(p.read_text(encoding="utf-8"))
+        out.append(f"- **{m['name']}.** [{m['license']}]({m['license_url']}). {m['attribution']} Source: {m['source_url']} at `{m['commit'][:12]}` "
+                   "(also OpenGreekAndLatin/First1KGreek).")
     out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]
     out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}" for m in words if m.get("managed") == "dictionaries"]
     out += ["", "## Verse numbering tables", "",

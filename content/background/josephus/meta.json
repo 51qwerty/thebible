@@ -1,0 +1,54 @@
+{
+ "id": "josephus",
+ "type": "background",
+ "name": "Josephus: Works",
+ "short": "Josephus",
+ "lang": "en",
+ "license": "CC BY-SA 4.0",
+ "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "share_alike": true,
+ "order": 1,
+ "description": "Flavius Josephus, first century: Antiquities, Jewish War, Life, Against Apion. Not part of the Bible.",
+ "attribution": "Flavius Josephus. English: William Whiston's translation (printing of 1856). Greek: edition of Benedikt Niese (1885-1895). Digital text: Perseus Digital Library (https://www.perseus.tufts.edu/), CC BY-SA 4.0.",
+ "source": "Perseus Digital Library and Open Greek and Latin (GitHub), CC BY-SA 4.0",
+ "source_url": "https://github.com/PerseusDL/canonical-greekLit",
+ "repo_url": "https://github.com/PerseusDL/canonical-greekLit",
+ "commit": "a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0",
+ "caveat": "Background text. Not part of the Bible.",
+ "managed": "background",
+ "works": [
+  {
+   "id": "antiquities",
+   "title": "Antiquities of the Jews",
+   "langs": [
+    "en",
+    "grc"
+   ],
+   "warning": "The Greek editor, Niese, brackets the passage about Jesus (book 18, sections 63-64) as not original."
+  },
+  {
+   "id": "war",
+   "title": "The Wars of the Jews",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "life",
+   "title": "The Life of Flavius Josephus",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "apion",
+   "title": "Against Apion",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  }
+ ]
+}

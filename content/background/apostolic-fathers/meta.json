@@ -1,0 +1,93 @@
+{
+ "id": "apostolic-fathers",
+ "type": "background",
+ "name": "Apostolic Fathers",
+ "short": "Fathers",
+ "lang": "en",
+ "license": "CC BY-SA 4.0",
+ "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "share_alike": true,
+ "order": 2,
+ "description": "Early Christian writings after the New Testament, in Kirsopp Lake's edition. Not part of the Bible.",
+ "attribution": "Greek text and English translation: Kirsopp Lake, The Apostolic Fathers (Loeb Classical Library, 1912-1917). Digital text: Perseus Digital Library (https://www.perseus.tufts.edu/) and Open Greek and Latin, CC BY-SA 4.0.",
+ "source": "Perseus Digital Library and Open Greek and Latin (GitHub), CC BY-SA 4.0",
+ "source_url": "https://github.com/PerseusDL/canonical-greekLit",
+ "repo_url": "https://github.com/PerseusDL/canonical-greekLit",
+ "commit": "a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0",
+ "caveat": "Background text. Not part of the Bible.",
+ "managed": "background",
+ "works": [
+  {
+   "id": "1-clement",
+   "title": "1 Clement",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "2-clement",
+   "title": "2 Clement",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "ignatius",
+   "title": "Letters of Ignatius",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "polycarp",
+   "title": "Polycarp to the Philippians",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "martyrdom-polycarp",
+   "title": "Martyrdom of Polycarp",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "didache",
+   "title": "Didache",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "barnabas",
+   "title": "Epistle of Barnabas",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "hermas",
+   "title": "Shepherd of Hermas",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  },
+  {
+   "id": "diognetus",
+   "title": "Epistle to Diognetus",
+   "langs": [
+    "en",
+    "grc"
+   ]
+  }
+ ]
+}

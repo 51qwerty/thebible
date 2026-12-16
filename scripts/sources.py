@@ -467,6 +467,12 @@ def cmd_notices(a):
                    "(also OpenGreekAndLatin/First1KGreek).")
     out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]
     out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}" for m in words if m.get("managed") == "dictionaries"]
+    out += ["", "## Encyclopedia, lexicons and handbooks", "",
+            "Originals are kept in `sources/isbe/` and `sources/ubs-dictionaries/`, pinned by SHA-256 in `config/articles.json` "
+            "(`scripts/articles.py`). They are converted and reformatted here. The CC BY-SA ones may be copied, changed and "
+            "redistributed if you credit the source, say what you changed and use the same license.", ""]
+    out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}"
+            + (f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "")) for m in words if m.get("managed") == "articles"]
     out += ["", "## Verse numbering tables", "",
             "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
             "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "

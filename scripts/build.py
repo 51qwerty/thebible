@@ -931,6 +931,39 @@ def build_word_dictionary(m):
     return public(m, h=h.hexdigest()[:8], features={"words": True})
 
 
+# ---- works made of whole articles (encyclopedias, lexicons; scripts/articles.py) -------------------------------
+ARTICLE_SHARD = 900_000  # bytes of text in one file, before compression
+
+
+def build_articles(m):
+    """articles/<id>/index.json.gz: [[headword, file, Strong's numbers, gloss]] in the order of the source, and
+    articles/<id>/NNN.json.gz: {position in that list: text}, consecutive articles, about 1 MB of text to a file."""
+    f = m["_dir"] / m["file"]
+    if not f.exists():
+        WARN.append(f"lexicon/{m['id']}: {f.name} not found, item skipped")
+        return None
+    h, folder, rows, part, size, n = hashlib.sha1(), OUT / "articles" / m["id"], [], {}, 0, 0
+
+    def pack(name, obj):
+        raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_bytes(raw)
+        ALL.update(raw)
+        h.update(raw)
+
+    for i, (head, numbers, gloss, text) in enumerate(json.loads(gzip.decompress(f.read_bytes()))):
+        if part and size + len(text.encode("utf-8")) > ARTICLE_SHARD:
+            pack(f"{n:03d}.json.gz", part)
+            part, size, n = {}, 0, n + 1
+        part[str(i)] = text
+        size += len(text.encode("utf-8"))
+        rows.append([head, n, " ".join(numbers), gloss])
+    pack(f"{n:03d}.json.gz", part)
+    pack("index.json.gz", rows)
+    print(f"  articles {m['id']}: {len(rows)} articles in {n + 1} files")
+    return public(m, h=h.hexdigest()[:8], features={"articles": len(rows)})
+
+
 # ---- main ----------------------------------------------------------------------------------------------------
 def discover():
     items = []
@@ -996,7 +1029,7 @@ def main(argv=None):
         ERR.append(f"duplicate id {dup!r}: every item id must be unique across all types")
     print(f"Building {len(items)} content items")
     ERR.extend(originals.drift())
-    words = lambda m: str(m.get("file", "")).endswith(".json.gz")  # noqa: E731
+    words = lambda m: str(m.get("file", "")).endswith(".json.gz") and m.get("kind") != "articles"  # noqa: E731
     VOCABULARY.clear()
     HEBREW_TOKENS.clear()
     ORIGINAL_IDS.clear()
@@ -1029,6 +1062,8 @@ def main(argv=None):
             r = build_background(m)
         elif t == "notes":
             r = build_notes(m)
+        elif m.get("kind") == "articles":
+            r = build_articles(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":

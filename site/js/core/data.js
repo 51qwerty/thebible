@@ -239,6 +239,13 @@ export async function wordPrefix(prefix, dictId) {
 // ---- background texts, not Scripture (gzipped; scripts/build.py build_background) --------------------------------------
 export const getBackground = (id, name) => getPacked(url('background', id, `${name}.json.gz`));
 
+// ---- works made of whole articles (scripts/articles.py) -------------------------------------------------------
+// [[headword, file, Strong's numbers, gloss]]; an article's number is its place in this list.
+export const getArticleIndex = (id) => getPacked(url('articles', id, 'index.json.gz'));
+export async function getArticle(id, file, n) {
+  return (await getPacked(url('articles', id, `${String(file).padStart(3, '0')}.json.gz`)))[n] ?? null;
+}
+
 // ---- reading guides and fuller lexicons -----------------------------------------------------------------------
 export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
 export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));

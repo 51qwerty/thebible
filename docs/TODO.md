@@ -42,18 +42,20 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [ ] Missing-language Bibles, after checking each license
 
 **3. Find published guides** (public domain; no AI-written content)
-- [ ] Book introductions
-- [ ] Introductions to reading the Bible
+- [x] Book introductions ([BOOKS.md](BOOKS.md))
+- [x] Introductions to reading the Bible
 - [ ] Indexes of well-known stories and passages
 - [ ] Money, measures, time, and feasts
-- [ ] Glossaries of Bible words
+- [x] Glossaries of Bible words
 
 **4. Add large works** (after hosting task C2)
 - [x] Translators' and study notes ([NOTES.md](NOTES.md)); Tyndale introductions, themes and profiles need the official download
-- [ ] ISBE and Easton
-- [ ] UBS and STEPBible lexicons and names
-- [ ] Commentaries from more traditions
-- [ ] Josephus and the Apostolic Fathers
+- [x] ISBE
+- [ ] Easton and Hitchcock's Bible Names: CrossWire's modules are CCEL text, so they wait on the CCEL decision
+- [x] UBS dictionaries and handbooks
+- [ ] STEPBible lexicons and names: waits on your decision ([SOURCES.md](SOURCES.md#encyclopedia-lexicons-and-handbooks))
+- [ ] Commentaries from more traditions (Calvin and Rashi added; Ryle has no proofread copy; Catena Aurea waits on the CCEL decision)
+- [x] Josephus and the Apostolic Fathers
 
 **5. Waiting on you**
 - [ ] Decide on UBS Bible routes, non-commercial licenses, CCEL permission, and archaeology

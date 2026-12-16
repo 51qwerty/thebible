@@ -96,6 +96,26 @@ python3 scripts/serve.py                 # and view it at http://localhost:8000
 
 Parallel passages: the UBS Parallel Passage Database (CC BY-SA 4.0, © 2023 United Bible Societies) from [ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license), in `sources/ubs-open-license/`. `python3 scripts/sources.py import ubs-parallels` converts it (`scripts/parallels.py`); checks are in docs/DATA_VERIFICATION.md 15.5.
 
+## Encyclopedia, lexicons and handbooks
+
+`scripts/articles.py fetch` downloads these into `sources/`, pinned by SHA-256 in `config/articles.json`; `import` converts them into `content/lexicon/<id>/`; `python3 scripts/verify/articles.py` checks the result against the raw files. On 2026-12-16 it found no differences. It also reports that 89% of the Hebrew dictionary's references to one-number words reach a verse tagged with that number, about the same where the Hebrew and English verse numbers differ as where they agree.
+
+| Work | Source | License |
+|---|---|---|
+| ISBE | CrossWire module `ISBE` (`sources/isbe/`) | Public domain by CrossWire's statement. The module names no text source. It names the revising editor, M. G. Kyle, so it's the revision of 1929 or so; the 1915 edition and the revision are both past the US term of 95 years |
+| UBS Greek and Hebrew dictionaries, 6 languages each | [ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license) at `b5ec693` (`sources/ubs-dictionaries/`) | CC BY-SA 4.0 |
+| UBS animals, plants, and human-made things, 3 languages each | the same | CC BY-SA 4.0 |
+
+Not copied:
+
+- Definitions that the UBS Hebrew files mark `AIGenerated="true"` (Spanish, French, and Portuguese). The raw files in `sources/` still hold them.
+- The handbooks' pictures and sound. They have their own licenses, some non-commercial, and some pictures are AI-generated.
+
+Skipped:
+
+- **Easton's Bible Dictionary and Hitchcock's Bible Names:** CrossWire's modules say `TextSource=CCEL`. Wikisource's Easton is unfinished and also from CCEL.
+- **STEPBible:** the repository allows use without permission (CC BY 4.0), but each data file asks you not to post copies of it elsewhere, and `sources/` would be a public copy. The Hebrew brief lexicon also says to get permission from Online Bible for its definitions.
+
 ## Punctuation
 
 The `web`, `asv` and `ylt` texts and their variants write apostrophes and single quotation marks as backticks. `build.py` turns them into ’ and ‘. The content files are unchanged.

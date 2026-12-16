@@ -13,11 +13,11 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 - [ ] A6. (owner approval) Remove large raw files from git, without rewriting history
 
 **Phase B: Cloudflare** (waits for the owner's account)
-- [ ] B1. (owner) Cloudflare account, API token and account ID as GitHub secrets
-- [ ] B2. Port `thebible-cloudflare.patch`; pin the action; separate stage and prod Workers
-- [ ] B3. Stage detection and service worker for a stage Worker served at its root
-- [ ] B4. CI report of files, size and headroom; fail over the limits
-- [ ] B5. After checking the live site: remove the Filebase data upload and `gh-pages` publishing, and unpublish Pages
+- [x] B1. (owner) Cloudflare account, API token and account ID as GitHub secrets
+- [x] B2. Port `thebible-cloudflare.patch`; pin the action; separate stage and prod Workers
+- [x] B3. Stage detection and service worker for a stage Worker served at its root
+- [x] B4. CI report of files, size and headroom; fail over the limits
+- [ ] B5. (the workflow no longer uploads data or publishes Pages; the live check and clean-up remain) After checking the live site: remove the Filebase data upload and `gh-pages` publishing, and unpublish Pages
 
 **Phase C: growth**
 - [ ] C1. Base address per content item in the manifest

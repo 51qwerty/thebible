@@ -19,3 +19,7 @@ import/
 
 # scripts/stage.py pull works in this folder while it verifies
 .stage-tmp-*/
+
+# wrangler local state; written by the deploy workflow
+.wrangler/
+site/build-info.json

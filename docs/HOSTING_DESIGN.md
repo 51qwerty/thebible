@@ -13,9 +13,9 @@ The site is to be a source of truth for many Bible versions, dictionaries, comme
 | Git | code, config, `config/stage.lock.json` (what each raw file must be) | exists; the lock file is new |
 | Filebase free, private bucket `thebible` | the raw files needed to build, as archives | bucket and key exist |
 | GitHub Actions | fetches, verifies, builds, publishes | exists for the interim setup |
-| Cloudflare Workers Free, static assets only | serves stage and prod | waits for the owner's account |
+| Cloudflare Workers Free, static assets only | serves stage and prod | account made; not yet deployed |
 
-The interim setup ([HOSTING.md](HOSTING.md): app on GitHub Pages, data in Filebase) stays until Cloudflare is checked. Its data is not readable by visitors, because Filebase free has no public reads.
+The interim setup (app on GitHub Pages, data in Filebase) is replaced by the Cloudflare workflow ([HOSTING.md](HOSTING.md)). Its data was never readable by visitors, because Filebase free has no public reads.
 
 ## Rules
 1. Accuracy first: raw files are never trimmed, converted or re-encoded by staging. What is fetched is byte for byte what was packed.

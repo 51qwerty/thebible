@@ -8,7 +8,7 @@ A static Bible study workspace: no server and no database. It runs from plain HT
 - **Click any word** for its original Hebrew or Greek word, Strong's number, meaning, KJV usage, the Webster's entry, and every other verse that uses it.
 - **Red letters, cross-reference markers, verse highlights and notes**, with Markdown export for sermon prep.
 - **45 Bible texts and Matthew Henry's commentary in more than 20 languages** from public repositories, each with its license and a link back to its source. See [docs/SOURCES.md](docs/SOURCES.md).
-- **Stage and production**: the app on GitHub Pages, the data in a Filebase bucket (`prod/`, `stage/`), published by moving a tag. See [docs/HOSTING.md](docs/HOSTING.md).
+- **Stage and production**: two Cloudflare Workers serving static files, published by moving a tag. See [docs/HOSTING.md](docs/HOSTING.md).
 - **Admin-friendly:** add content by dropping a folder in `content/` or running one command. See [docs/ADMIN.md](docs/ADMIN.md).
 
 The reasoning behind the design, including how it was evaluated from the points of view of a biblical scholar, a pastor and a layperson, is in [docs/DESIGN.md](docs/DESIGN.md).
@@ -25,11 +25,11 @@ python3 scripts/serve.py                   # open http://localhost:8000
 
 ## Publish
 
-The app is published to GitHub Pages and the data files to the `prod/` and `stage/` prefixes of a Filebase bucket (the free plan refuses HTML); only changed files are sent. Setup and rollback are in [docs/HOSTING.md](docs/HOSTING.md). In short:
+The built site is deployed to the Cloudflare Worker `thebible` or `thebible-stage`; only changed files are sent. Setup and rollback are in [docs/HOSTING.md](docs/HOSTING.md).
 
 ```bash
-scripts/release.sh stage          # moves the "stage" tag; app at /stage/, data in stage/
-scripts/release.sh prod           # moves the "prod" tag (on main); app at /, data in prod/
+scripts/release.sh stage          # moves the "stage" tag; Worker thebible-stage
+scripts/release.sh prod           # moves the "prod" tag (on main); Worker thebible
 ```
 
 Pushing to `main` alone publishes nothing.

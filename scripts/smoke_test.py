@@ -88,6 +88,9 @@ def main(argv=None):
     print("Entry page")
     st, h, body = fetch(base + "index.html")
     show("index.html", base + "index.html", st, h)
+    if st in (301, 307, 308):  # Cloudflare serves the page at the directory and redirects index.html there
+        st, h, body = fetch(base)
+        show("directory", base, st, h)
     if st != 200:
         fail(f"index.html returned HTTP {st}")
     elif "html" not in h.get("content-type", ""):
@@ -167,7 +170,7 @@ def main(argv=None):
         step = max(1, len(files) // 6)
         for rel in files[::step][:7]:  # a spread of the files the offline copy needs
             st, h, _ = fetch(base + rel, method="HEAD")
-            if st != 200:
+            if st != 200 and not (rel.endswith(".html") and st in (301, 307, 308)):
                 fail(f"{rel} is listed in data/shell.json but returned HTTP {st}")
     except (ValueError, KeyError):
         fail(f"data/shell.json is missing or not valid (HTTP {st})")

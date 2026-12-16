@@ -18,6 +18,8 @@ def serve(files, extra=None):
         def do_GET(self):
             path = self.path.split("?")[0].removeprefix("/prod/")
             f = files.get(path)
+            if f and f[0] == "redirect":  # as Cloudflare does for index.html
+                self.send_response(307); self.send_header("Location", "./"); self.end_headers(); return
             if f is None:
                 self.send_response(404); self.end_headers(); return
             self.send_response(200)
@@ -52,6 +54,10 @@ class SmokeTest(unittest.TestCase):
 
     def test_good_site_passes(self):
         self.assertEqual(self.run_against(good()), 0)
+
+    def test_index_html_redirecting_to_the_directory_passes(self):
+        f = good(); f[""] = f["index.html"]; f["index.html"] = ("redirect", b"")
+        self.assertEqual(self.run_against(f), 0, T.FAILS)
 
     def test_wrong_js_type_fails(self):
         f = good(); f["js/main.js"] = ("text/plain", b"1")

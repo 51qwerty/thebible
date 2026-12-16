@@ -1,0 +1,20 @@
+// Cloudflare Workers static assets: two Workers, `thebible` (prod) and `thebible-stage`. Design: docs/HOSTING_DESIGN.md.
+//
+// There is deliberately no "main" (no Worker script). Every request is a static asset request, which Cloudflare serves
+// free and unmetered, so heavy or hostile traffic cannot create a bill. Do not add a script, "run_worker_first",
+// Workers Caching or R2.
+{
+  "name": "thebible",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    // "/" serves index.html; /index.html redirects to "/" (site/sw.js copes with that).
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "env": {
+    "stage": { "name": "thebible-stage", "workers_dev": true, "preview_urls": false }
+  }
+}

@@ -32,10 +32,12 @@ async function appCache() {
 }
 const appFile = async (file) => (await appCache())?.cache.match(new URL(file, self.registration.scope).href, { ignoreVary: true });
 
+// Cloudflare redirects /index.html to /. A stored response marked "redirected" may not answer a page load, so copy it.
+const plain = (res) => (res.redirected ? new Response(res.body, { status: res.status, statusText: res.statusText, headers: res.headers }) : res);
 async function get(url, ms) {
   const res = await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(ms) });
   if (!res.ok) throw new Error(`${res.status} ${url}`);
-  return res;
+  return plain(res);
 }
 async function download(listMs, fileMs) {
   const list = await (await get(LIST, listMs)).text();
@@ -77,7 +79,7 @@ async function dataFile(req, e) {
 async function networkFirst(req, file, e) {
   const cache = await caches.open(DATA);
   try {
-    const res = await fetch(req, { cache: 'no-cache' });
+    const res = plain(await fetch(req, { cache: 'no-cache' }));
     if (res.ok) e.waitUntil(cache.put(req, res.clone()).catch(() => {}));
     return res;
   } catch (err) {

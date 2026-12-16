@@ -54,3 +54,12 @@ The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) mus
 - **Vaticanus and P75:** [the Vatican Library](https://digi.vatlib.it/) requires authorisation for any reproduction.
 - **Dead Sea Scrolls:** [written permission needed](https://www.deadseascrolls.org.il/terms) beyond single private copies.
 - **Sinaiticus:** terms still unverified (site unreachable).
+
+## Private reference copy
+
+`python3 scripts/manuscript_images.py` copies the imported images into `manuscript-images/` (gitignored; `--dest`, `--only`, `--limit`, `--dry-run`). Not for hosting or publishing. Tests: `python3 -m unittest tests/test_manuscript_images.py`.
+
+- One request at a time per host, one a second; Chester Beatty one in 10 seconds, as its robots.txt asks. HTTP 403 or 429 stops that host.
+- Terms looked at on 2026-12-16: Bodleian (personal study allowed; nothing found on automated download), Chester Beatty (CC BY 4.0; same), Internet Archive (public domain items; its current terms page could not be read as text, older copies say "scholarship and research purposes only").
+- **Held back: Cambridge (Bezae, Nash).** The site terms page answered HTTP 403, and the CC BY-NC grant names images "made available for download", not those on the zoom server. After reading <https://cudl.lib.cam.ac.uk/terms/>: `--accept-terms codex-bezae,nash-papyrus`.
+- A new host or a licence other than public domain, CC0 or CC BY is skipped until reviewed.

@@ -82,13 +82,19 @@ Made by the free-bible project with large language models, not by a translation 
 
 Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are in `sources/manuscripts/`.
 
+- **Greek uncials at the Bodleian: Luke, John and Acts.** CC BY-NC 4.0 (non-commercial use only). Photo: © Bodleian Libraries, University of Oxford, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Hebrew Bibles and Targums (British Library).** Public domain. British Library images and descriptions (CC0), from OPenn, University of Pennsylvania Libraries.
 - **Chester Beatty Biblical Papyri (2nd to 4th century).** CC BY 4.0. Images © The Trustees of the Chester Beatty Library, Dublin, CC BY 4.0.
 - **Codex Alexandrinus, New Testament (facsimile, 1909).** Public domain. British Museum facsimile (1909). Scan: Internet Archive.
 - **Codex Bezae (5th century): Gospels and Acts.** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Nn.2.41, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
 - **Codex Sinaiticus (4th century): the whole New Testament.** Public domain. Codex Sinaiticus Petropolitanus, photographic facsimile by H. and K. Lake (1911). Scan: Internet Archive. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Cairo Genizah Bible fragments (University of Pennsylvania).** Public domain, or CC BY or BY-SA where a picture's caption says so. Images and descriptions: University of Pennsylvania Libraries, OPenn. Descriptions CC BY 4.0.
 - **Kennicott Bible (1476): the whole Hebrew Old Testament.** CC BY-NC 4.0 (non-commercial use only). Photo: © Bodleian Libraries, University of Oxford. MS. Kennicott 1, CC BY-NC 4.0.
+- **Early Latin Gospels and Acts (6th to 8th century).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library (MS Kk.1.24) and © Bodleian Libraries, University of Oxford, CC BY-NC 4.0.
 - **More manuscripts, on their holders' sites.** Links only; nothing is republished here. 
 - **Nash Papyrus (about 2nd century BC).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Or.233, CC BY-NC 4.0.
+- **Mark in Coptic and in Arabic (18th to 19th century).** Public domain. Images: University of Pennsylvania Libraries, OPenn. Descriptions © University of Pennsylvania Libraries, CC BY 4.0.
+- **Buchanan Bible (Syriac, about the 12th century).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Oo.1.1,2, CC BY-NC 4.0.
 - **Washington Codex of the Gospels (facsimile, 1912).** Public domain. Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.
 
 ## From CrossWire SWORD modules

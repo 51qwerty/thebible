@@ -1,0 +1,197 @@
+{
+ "Gen": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Genesis/English/Rashi Chumash, Metsudah Publications, 2009.json",
+  "generation": "1796096778935529",
+  "sha256": "14a2b5c30b07a9764d76b7a05b48f2fd8006caca9d8f5fc4c79bbbd69c429106"
+ },
+ "Exod": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Exodus/English/Rashi Chumash, Metsudah Publications, 2009.json",
+  "generation": "1796096778837926",
+  "sha256": "f0050c0458bec793de1c25e5a8d7c6cb470f2db8aad9f7a2ed049ec5fa70b8d6"
+ },
+ "Lev": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Leviticus/English/Rashi Chumash, Metsudah Publications, 2009.json",
+  "generation": "1796096778967080",
+  "sha256": "484644c41044e00e0d4aefd6b1f674b8034a1d9e89a30c01558b3b463f91bac7"
+ },
+ "Num": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Numbers/English/Rashi Chumash, Metsudah Publications, 2009.json",
+  "generation": "1796096779193993",
+  "sha256": "a5a82d5776d1548f57888949938499162d96beab3b0ab12d667799b7888700f4"
+ },
+ "Deut": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Torah/Rashi on Deuteronomy/English/Rashi Chumash, Metsudah Publications, 2009.json",
+  "generation": "1796096778749799",
+  "sha256": "aed54dbe2dbbfce3b024bb2b150132bcc3d380e060e246dc9816272659f2e50d"
+ },
+ "Josh": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Joshua/English/The Book of Joshua, Metsudah Publications, 1997.json",
+  "generation": "1796096778779358",
+  "sha256": "86256950efa0abca956964c57be7e6cff3d7ea3ad637c923acd1847e747b3179"
+ },
+ "Judg": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Judges/English/The Metsudah Tanach series, Lakewood, N.J.json",
+  "generation": "1796096778571718",
+  "sha256": "c8d7723c9b72b1121645da5c65e88317c17014cc2322735ba2a01d768e3fe4ec"
+ },
+ "Ruth": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Ruth/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779348882",
+  "sha256": "7f4a4f3dc6cb4fa302d4d8fd031ab310e8a504564fdfb32d5af88c2c2870a68c"
+ },
+ "1Sam": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on I Samuel/English/The Metsudah Tanach series, Lakewood, N.J.json",
+  "generation": "1796096778177693",
+  "sha256": "0f0a447517915ceb116e8b2ea1a62beed5ba894a87bd40b8071332f7da2a5c9a"
+ },
+ "2Sam": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on II Samuel/English/The Metsudah Tanach series, Lakewood, N.J.json",
+  "generation": "1796096778215908",
+  "sha256": "3e622b0a82ebfc23d4bac0106b100462e6fc48e5c446e22d82ff2457b741b069"
+ },
+ "1Kgs": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on I Kings/English/The Metsudah Tanach series, Lakewood, N.J.json",
+  "generation": "1796096778204845",
+  "sha256": "c8842324c801a956053d4cd2acdcae557448aa38242dbda0b1a3878cbed196b2"
+ },
+ "2Kgs": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on II Kings/English/The Metsudah Tanach series, Lakewood, N.J.json",
+  "generation": "1796096778201819",
+  "sha256": "ba45fadab09eec391296b8bf3362c72a4a3810b461d9157795c2d9412ceb9e56"
+ },
+ "1Chr": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on I Chronicles/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779098052",
+  "sha256": "9155f0d09c5fd0844408254ce7d120da57b263b8d50de00d8b05765bcecea973"
+ },
+ "2Chr": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on II Chronicles/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779209480",
+  "sha256": "fbe4584aed16a59dc995216e532bc62131b3b1eed1a3ba8ea136953a075ed2c0"
+ },
+ "Ezra": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Ezra/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779071440",
+  "sha256": "6d12acd507ac1abcc70da48269a7c2369c0027b7c6572da9e9379d0c9c989f45"
+ },
+ "Neh": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Nehemiah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779308664",
+  "sha256": "d20d00cc74fb2878dea2565b432b4d01ea73778d7a4fa6c0648630daf8d8542c"
+ },
+ "Esth": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Esther/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779082683",
+  "sha256": "68229e0975509313f73f593b9dbe2718d85662e4c9c42d72bc3436cbf77c9371"
+ },
+ "Job": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Job/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779262742",
+  "sha256": "29da8d20b74fea1f0de2435ba8f9df63bca88a83253122b617585197d2eab863"
+ },
+ "Ps": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Psalms/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779453483",
+  "sha256": "8086df711ac7b63da03c4c43acbc9f4e4a804fdc2f5c1119649681dabd8ad42f"
+ },
+ "Prov": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Proverbs/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779317096",
+  "sha256": "8c877a27f5349263fffa4799194b9a5f200996ad99cde94e7a9de341157c065f"
+ },
+ "Eccl": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Ecclesiastes/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779050264",
+  "sha256": "27adf7f3804adc2543fea588e6670b994b7fbc542a7c8bb5c4a6c8de35fa2a75"
+ },
+ "Song": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Song of Songs/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779396061",
+  "sha256": "1e787a2618e6988f124594f415b58cf506dc0e394f8a065ded2919aa058a0748"
+ },
+ "Isa": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Isaiah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778281861",
+  "sha256": "e35a969fee6ac0529aa4b7d46aeb48d0b2e9304a36ac6f7eb7a4c1d0b10b43d1"
+ },
+ "Jer": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Jeremiah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778422330",
+  "sha256": "f34fa501c9c74a2a99e34fed663f9149e075d52d7f35e256de0b3282e9d395db"
+ },
+ "Lam": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Lamentations/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096780996076",
+  "sha256": "db68eb8cc41d4ba012a16027f94bccc1ddc7a8ffeaa6f10a9f30ee590cbbc7ec"
+ },
+ "Ezek": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Ezekiel/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096777994748",
+  "sha256": "c5143ece71983556fc1342bd646065ebf73d15ac2c3e4b2a562d781bc26bc5b3"
+ },
+ "Dan": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Writings/Rashi on Daniel/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779009542",
+  "sha256": "3cffe4692fa4a919c919f33454af086530f66d42101068dfb7ce113da758b9a0"
+ },
+ "Hos": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Hosea/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778117514",
+  "sha256": "da84b2be2d2366f02f0f34830c7e9a4e535b2e63b2d27b458db297a8004e97f2"
+ },
+ "Joel": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Joel/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096779230457",
+  "sha256": "52ff51ff8e7c11247332b5e5c4e916a4ef0a424a363b6b75c1f4a6b38e450e49"
+ },
+ "Amos": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Amos/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096777881033",
+  "sha256": "cb1a006fd536e747d81b4df0d764e9e1569dd0b3bec7e875003e3b7b6dab23d8"
+ },
+ "Obad": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Obadiah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778647422",
+  "sha256": "bfd3201aabf58e2a4cae08f1caf1eb0e669b13678af27886e529b6b44d2af9ef"
+ },
+ "Jonah": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Jonah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778940632",
+  "sha256": "49df3e2166e950f076aa4086c547a3fc9ba12d5cc2a7550d71da18bb8cbd694a"
+ },
+ "Mic": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Micah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778715117",
+  "sha256": "207afdb9fe26438f394bde067cadc1cae8a54bfdd4552a62db9c19f7190d25cd"
+ },
+ "Nah": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Nahum/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778583699",
+  "sha256": "ceab52d3a364c0177fb8a1bcee1de34dbae99b9c084727cd3e8aebf950ef2341"
+ },
+ "Hab": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Habakkuk/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096777982717",
+  "sha256": "e84fefe5512431d5c84b581df0e0bc62bf84ae8fbc440cae3be36dd7dc7c46a9"
+ },
+ "Zeph": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Zephaniah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778706303",
+  "sha256": "4e219b8a1db3e89475e2fe7fdb1b00591d03bf28999750c79b8a1eb0fec9ed07"
+ },
+ "Hag": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Haggai/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778052355",
+  "sha256": "5d001aff4a0d0a41308ca83a3c794413609d3a3d4352de6572b682c42c676cc5"
+ },
+ "Zech": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Zechariah/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778656637",
+  "sha256": "44253684c6a980b81057d035f88f2dad0c9da061b3c3da5aef248786f7ce0535"
+ },
+ "Mal": {
+  "object": "json/Tanakh/Rishonim on Tanakh/Rashi/Prophets/Rashi on Malachi/English/The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg.json",
+  "generation": "1796096778563899",
+  "sha256": "c5f383dfe151372f7a6823df86fba055f33665c34dc0496f22d15a8e40935b1e"
+ }
+}

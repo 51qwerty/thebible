@@ -108,6 +108,13 @@ Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is
 - **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
 - **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.
 
+## Calvin and Rashi
+
+Files are kept in `sources/tcp-calvin/` (`scripts/calvin.py`) and `sources/sefaria-rashi/` (`scripts/rashi.py`), pinned by SHA-256 in `config/`.
+
+- **John Calvin: Commentaries (early English translations).** CC0 1.0 (transcription); the work is public domain. John Calvin; translators as on each title page. Transcription: Text Creation Partnership (CC0). Changes: long s written as s; margin notes moved after their comment; verse ranges assigned. Source: https://github.com/textcreationpartnership
+- **Rashi: Commentary on the Hebrew Bible.** CC BY. Rashi. English: Metsudah Publications (Rashi Chumash, 2009: Genesis to Deuteronomy; Joshua, 1997; Metsudah Tanach series: Judges, Samuel, Kings) and The Judaica Press complete Tanach with Rashi, translated by A. J. Rosenberg (the other books). Digital text: Sefaria (sefaria.org), which marks these versions CC BY. Changes: converted from HTML; footnotes moved after their comment; verses renumbered. Source: https://github.com/Sefaria/Sefaria-Export
+
 ## Lexicons, places, reading guides and notes
 
 Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are converted and reformatted here; the places data is also shortened. The translators' and study notes are kept in `sources/unfoldingword-*` and `sources/tyndale-notes*`, pinned by commit in `config/notes.json` (`scripts/studynotes.py`).

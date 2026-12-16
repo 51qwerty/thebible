@@ -3,6 +3,7 @@
 
     python3 scripts/serve.py          # http://localhost:8000
     python3 scripts/serve.py 8123     # another port
+    python3 scripts/serve.py --lan    # also reachable from other devices on your network, e.g. to try a phone
 """
 import functools
 import http.server
@@ -16,7 +17,9 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
         super().end_headers()
 
 
-port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+args = [a for a in sys.argv[1:] if a != "--lan"]
+host = "" if "--lan" in sys.argv else "127.0.0.1"
+port = int(args[0]) if args else 8000
 root = Path(__file__).resolve().parent.parent / "site"
 print(f"Serving {root} at http://localhost:{port}  (Ctrl+C to stop)")
-http.server.ThreadingHTTPServer(("", port), functools.partial(NoCache, directory=str(root))).serve_forever()
+http.server.ThreadingHTTPServer((host, port), functools.partial(NoCache, directory=str(root))).serve_forever()

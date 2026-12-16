@@ -1,0 +1,18 @@
+{
+ "unresolved": {
+  "Exod 38": "The Septuagint orders the tabernacle account (Exodus 36-39) differently from the Hebrew. The table moves only 36:9-38 (to English 39:2-30, confirmed by the text). Brenton Exodus 37-39 stay under their Greek numbers; no verse-for-verse English equivalent can be shown from the text, so nothing was moved."
+ },
+ "overrides": {
+  "Deut 5:17-18": "Brenton prints 'murder' at 17 and 'adultery' at 18 (KJV order); the table swapped them. Overlap with KJV at the printed number 0.75 vs 0.25.",
+  "Deut 29": "Brenton 29:1 = KJV 29:1; the table shifted every verse by one. Overlap 0.546 own number vs 0.053 table.",
+  "Ps 12 (English 13)": "Brenton's verse 1 holds the title and the first line, so numbers are already English; the table treated the title as a verse and merged two verses (5 verses instead of 6).",
+  "Ezra 17 (English Neh 7)": "Table covers 1-72 and shifts the tail; Brenton 17:69-73 equal KJV Neh 7:69-73 verse for verse (70-73 text compared).",
+  "Dan 4:1-2": "The table's duplicate entry DAG 4:1-2 -> DAN 4:4-5 sent the king's greeting to English 4:7-8; Brenton 4:1-2 is KJV 4:1-2.",
+  "Dan (all)": "The importer looked up Greek Daniel under 'DAG' but the tables call it 'DanGr', so no Daniel verse was moved and the committed text was stale (Dan 3 had 93 verses). Now Dan 3:91-97 = English 3:24-30, 3:24-90 = PrAzar (table), 5:1-30 as is, 6:1 = Dan 5:31, 6:2-29 = Dan 6:1-28."
+ },
+ "source_differences": {
+  "Lev 8:21-28": "Brenton's verses 21-28 carry the text of KJV 22-29 (the Greek divides the verses differently); numbers are the source's own.",
+  "Sir 1:1": "The Prologue (verses 1-1g in the USFM, then 1h = 'All wisdom cometh from the Lord') is merged into Sirach 1:1 by the table's rule that lettered verses join the numbered one; the label shows 1:1-1h.",
+  "Lam 1:1": "Text before verse 1 ('And it came to pass, after Israel was taken captive ...') is put in front of verse 1, as in the Greek verse 1."
+ }
+}

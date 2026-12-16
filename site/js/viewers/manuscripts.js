@@ -1,26 +1,61 @@
-import { el, norm } from '../core/dom.js';
+import { el } from '../core/dom.js';
 import { itemsOf, getChapter, getImages } from '../core/data.js';
 import { bookOf } from '../core/refs.js';
-import { isTokens, plain } from '../core/text.js';
+import { MAQAF, isTokens, plain } from '../core/text.js';
 
-// Longest-common-subsequence diff of two word lists; returns the words unique to each side.
-function diff(a, b) {
-  const A = a.map(norm);
-  const B = b.map(norm);
+// What two editions may differ in without it counting as a different word. Punctuation, capitals and editorial signs
+// are always ignored; accents, breathings and Hebrew points only when `marks` is set.
+const SIGNS = /[⸀-⸅]\d?/g; // apparatus signs, with the number that tells two in one verse apart
+const key = (w, marks) => {
+  const s = w.normalize('NFD').replace(SIGNS, '').replace(/[\p{P}\p{S}\p{N}]/gu, '');
+  return (marks ? s.replace(/\p{M}/gu, '') : s).toLowerCase().normalize('NFC');
+};
+
+// Longest-common-subsequence diff of two word lists; returns the positions of the words unique to each side.
+// A "word" that is nothing but punctuation or signs has an empty key and takes no part.
+function diff(a, b, marks) {
+  const keys = (ws) => ws.map((w, i) => [key(w.w, marks), i]).filter(([k]) => k);
+  const A = keys(a);
+  const B = keys(b);
   const dp = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
-  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) dp[i][j] = A[i][0] === B[j][0] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
   const ea = new Set();
   const eb = new Set();
   let i = 0;
   let j = 0;
   while (i < A.length && j < B.length) {
-    if (A[i] === B[j]) { i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) ea.add(i++); else eb.add(j++);
+    if (A[i][0] === B[j][0]) { i++; j++; } else if (dp[i + 1][j] >= dp[i][j + 1]) ea.add(A[i++][1]); else eb.add(B[j++][1]);
   }
-  while (i < A.length) ea.add(i++);
-  while (j < B.length) eb.add(j++);
+  while (i < A.length) ea.add(A[i++][1]);
+  while (j < B.length) eb.add(B[j++][1]);
   return [ea, eb];
 }
-const words = (v) => (isTokens(v) ? v.map((t) => t[0]) : plain(v).split(/\s+/).filter(Boolean));
+// Each word with what follows it, so the text is shown as the edition prints it.
+const words = (v) => (isTokens(v)
+  ? v.map((t) => ({ w: t[0], post: t[1] || '' }))
+  : plain(v).split(/\s+|(?<=־)/).filter(Boolean).map((w) => ({ w, post: '' })));
+
+// Mark 16 has two endings. Nestle 1904 holds the shorter one as "verse 99"; SBLGNT prints it in double brackets at
+// the end of verse 8. When one side has the separate verse, take it out of both so like is compared with like.
+function shorterEnding(ra, rb) {
+  if (!ra[98]?.length && !rb[98]?.length) return null;
+  return [ra, rb].map((r) => {
+    if (r[98]?.length) return words(r.splice(98)[0]);
+    const v = words(r[7] || '');
+    const at = v.findIndex((w, i) => i > 0 && w.w.startsWith('⟦'));
+    if (at < 0) return [];
+    r[7] = v.slice(0, at).map((w) => [w.w, w.post]);
+    return v.slice(at);
+  });
+}
+
+const LEGEND = [
+  ['⸀', 'the next word has a variant reading'],
+  ['⸂ ⸃', 'the words between them have a variant reading'],
+  ['⸁, ⸄ ⸅', 'the same, for a second variant in one verse (a number may follow a sign for the same reason)'],
+  ['[ ]', 'words whose place in the text is doubtful'],
+  ['⟦ ⟧', 'a passage the editor does not take to be part of the original text'],
+];
 
 function collate(ctx) {
   const { host, bar } = ctx;
@@ -36,7 +71,8 @@ function collate(ctx) {
     return { refresh() {}, destroy() {} };
   }
   const first = eds.find((e) => e.lang === pairs[0]);
-  cfg.a = eds.some((e) => e.id === cfg.a) ? cfg.a : first.id;
+  cfg.a = eds.some((e) => e.id === cfg.a && pairs.includes(e.lang)) ? cfg.a : first.id;
+  cfg.marks ??= true;
   const A = () => eds.find((e) => e.id === cfg.a);
   const others = () => eds.filter((e) => e.lang === A().lang && e.id !== A().id);
   const pick = (get, set, list, label) => el('select', { 'aria-label': label, onchange: (e) => { set(e.target.value); ctx.save(); buildBar(); draw(); } },
@@ -45,7 +81,10 @@ function collate(ctx) {
     if (!others().some((e) => e.id === cfg.b)) cfg.b = others()[0]?.id;
     bar.replaceChildren(el('div', { class: 'searchbar' },
       pick(() => cfg.a, (v) => { cfg.a = v; }, eds.filter((e) => pairs.includes(e.lang)), 'First edition'),
-      pick(() => cfg.b, (v) => { cfg.b = v; }, others(), 'Second edition')));
+      pick(() => cfg.b, (v) => { cfg.b = v; }, others(), 'Second edition'),
+      el('label', { class: 'cmp-opt' },
+        el('input', { type: 'checkbox', checked: cfg.marks, onchange: (e) => { cfg.marks = e.target.checked; ctx.save(); draw(); } }),
+        ` Ignore ${A().lang === 'he' ? 'vowel points and accents' : 'accents and breathings'}`)));
   }
   let seq = 0;
   async function draw() {
@@ -53,23 +92,55 @@ function collate(ctx) {
     const p = ctx.passage();
     const a = A();
     const b = eds.find((e) => e.id === cfg.b);
-    const [ra, rb] = await Promise.all([getChapter(a.id, p.b, p.c), getChapter(b.id, p.b, p.c)]);
+    const chapters = await Promise.all([getChapter(a.id, p.b, p.c), getChapter(b.id, p.b, p.c)]);
     if (my !== seq) return;
-    const blocks = [el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`)];
-    if (!ra.length || !rb.length) blocks.push(el('p', { class: 'note' }, 'One of these editions does not include this book.'));
-    let same = 0;
-    for (let n = 1; n <= Math.max(ra.length, rb.length); n++) {
-      const wa = words(ra[n - 1] || '');
-      const wb = words(rb[n - 1] || '');
-      const [da, db] = diff(wa, wb);
-      if (!da.size && !db.size) { same++; continue; }
-      const line = (ws, d, ed) => el('p', { class: 'line', lang: ed.lang, dir: ed.lang === 'he' ? 'rtl' : null },
-        el('span', { class: 'tag' }, ed.short), ...ws.flatMap((w, i) => [d.has(i) ? el('mark', {}, w) : w, ' ']));
-      blocks.push(el('div', { class: 'verse' }, el('span', { class: 'num' }, n), el('div', { class: 'lines' }, line(wa, da, a), line(wb, db, b))));
+    const [ra, rb] = chapters.map((c) => [...c]); // copies: the Mark 16 step below edits them
+    const title = el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`);
+    if (!ra.length || !rb.length) {
+      out.replaceChildren(title, el('p', { class: 'note' }, 'One of these editions does not include this book.'), credits([a, b]));
+      return;
     }
-    blocks.splice(1, 0, el('p', { class: 'muted' }, `${same} verses are identical in both editions (accents and capitalization ignored). Words that differ are marked below.`));
-    out.replaceChildren(...blocks);
+    const ending = p.b === 'Mark' && p.c === 16 ? shorterEnding(ra, rb) : null;
+    const rows = [];
+    for (let n = 1; n <= Math.max(ra.length, rb.length); n++) rows.push([n, words(ra[n - 1] || ''), words(rb[n - 1] || '')]);
+    if (ending) rows.push(['', ...ending]);
+
+    let same = 0;
+    let differ = 0;
+    let shown = '';
+    const verses = [];
+    for (const [n, wa, wb] of rows) {
+      if (!wa.length && !wb.length) continue; // a number neither edition has
+      const [da, db] = diff(wa, wb, cfg.marks);
+      if (!da.size && !db.size) { same++; continue; }
+      differ++;
+      const line = (ws, d, ed) => {
+        shown += ws.map((w) => w.w + w.post).join(' ');
+        return el('p', { class: 'line', lang: ed.lang, dir: ed.lang === 'he' ? 'rtl' : null },
+          el('span', { class: 'tag' }, ed.short),
+          ...(ws.length ? ws.flatMap((w, i) => [d.has(i) ? el('mark', {}, w.w) : w.w, w.post, w.post.endsWith(MAQAF) || w.w.endsWith(MAQAF) ? '' : ' '])
+            : [el('span', { class: 'muted', lang: 'en', dir: 'ltr' }, 'not in this edition')]));
+      };
+      if (n === '') verses.push(el('h3', {}, 'The shorter ending of Mark'));
+      verses.push(el('div', { class: 'verse' }, el('span', { class: 'num' }, n), el('div', { class: 'lines' }, line(wa, da, a), line(wb, db, b))));
+    }
+
+    const ignored = ['punctuation', 'capital letters', 'apparatus signs and brackets',
+      ...(cfg.marks ? [a.lang === 'he' ? 'vowel points and accents' : 'accents, breathings and iota subscripts'] : [])];
+    out.replaceChildren(...[title,
+      el('p', { class: 'muted' }, `${differ} of ${same + differ} verses differ; ${same} read the same. Ignored in comparing: ${ignored.join(', ')}. Words that differ are marked below.`),
+      ending ? el('p', { class: 'muted' }, 'The shorter ending of Mark is compared on its own, after verse 20, wherever each edition prints it.') : null,
+      /[⸀-⸅⟦[]/.test(shown) ? legend() : null,
+      ...verses,
+      credits([a, b])].filter(Boolean));
   }
+  const legend = () => el('details', { class: 'entry' }, el('summary', {}, 'What the signs in the text mean'),
+    el('dl', { class: 'cmp-signs' }, ...LEGEND.flatMap(([sign, meaning]) => [el('dt', {}, sign), el('dd', {}, meaning)])),
+    el('p', { class: 'muted' }, 'The apparatus that lists the other readings is not included on this site.'));
+  const credits = (list) => el('details', { class: 'credits' }, el('summary', {}, 'Editions and licences'),
+    ...list.map((e) => el('p', {}, el('strong', {}, `${e.name}. `),
+      e.license_url ? external(e.license_url, e.license || 'licence') : e.license || 'licence not recorded',
+      e.attribution ? el('span', { class: 'attr' }, e.attribution) : null)));
   buildBar();
   draw();
   return { refresh: draw, destroy() {} };

@@ -102,6 +102,14 @@ The `web`, `asv` and `ylt` texts and their variants write apostrophes and single
 
 `sources/mhenry/` holds [lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete), a markdown edition of Matthew Henry's complete commentary, dedicated CC0 1.0 (the work itself is public domain). It is registered in `config/sources.json` like the Bible texts and converted by `scripts/commentary.py` into `content/commentary/mhenry/`.
 
+## Spurgeon's sermons
+
+`sources/spurgeon/` holds [lyteword/chspurgeon-sermons](https://github.com/lyteword/chspurgeon-sermons) at commit `e119f87bf728b36b04aa738cd723c004ccce25da`, byte for byte (3,599 markdown files, one per sermon, with its CC0 1.0 `LICENSE`, `SOURCE.txt` and a `SHA256SUMS` of every file). Spurgeon (d. 1892) is public domain and the compiler dedicates the digital edition to CC0 1.0. `python3 scripts/import_spurgeon.py fetch` fetches it again; `convert` writes `content/sermon/spurgeon/vol-NN.json`; `verify` compares the result with the raw files.
+
+Other sources: elcafe7/spurgeon-json (CC0; adds dates and venues, but its text is re-flowed and cleaned, and it says it comes from the Spurgeon Gems PDFs) was looked at and not used. The Spurgeon Gems site's terms and CCEL's terms were not examined and nothing was fetched from either, because a CC0 edition was available. Both edition lineages print Spurgeon in a lightly modernised re-typeset; the text is shown exactly as the edition has it, and the Scripture lines at the head of the sermons (the edition's own wording, not always the King James) are kept as printed. The edition has no dates or places of preaching.
+
+Normalisation, and nothing else: the front matter and the title line are read into fields (N1); blocks are the lines between blank lines, a block of `>` lines is a quotation with the `>` removed (N2); `##` begins a heading, anything else is a paragraph (N3); trailing white space on a line and runs of blank lines are dropped (N4); the quotation at the head is split into its text and its last line, the reference as printed, which `scripts/spurgeon_refs.py` reads into OSIS only when it can with confidence (N5). Sermons whose reference cannot be read are kept and listed in `content/sermon/spurgeon/unindexed.json`; they are in the list but not the passage index. `verify` checks that every sermon has the same words in the same order as its source, the same number of blocks, and that 200 sampled sermons equal their source character for character after N1 and N4. `tests/test_sermon_pack.py` proves the gzip-packed files unpack to the converted data.
+
 It was checked for coverage: all 66 books and 1,189 chapters, every verse, plus book introductions and volume prefaces. The repository does not say which transcription it was made from. Seven chapters (Genesis 3, Ruth 1, Psalm 23, Isaiah 53, John 1, John 3, Romans 8) were compared with the [CCEL](https://ccel.org/ccel/henry) text on 2026-12-14: at least 99.9% of words match in order, and the differences seen were in how Bible references are written.
 
 ## Verse numbering
@@ -203,7 +211,7 @@ Read the compare link before you accept an update: a license in the README table
 
 ## Size
 
-44 texts add about 237 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 310 MB per site, and production plus stage is about 625 MB against GitHub Pages' roughly 1 GB limit per site.
+44 texts add about 237 MB to `site/data/` (each plain text is 4 to 5 MB; the Strong's-tagged ones are larger: WEB BE 16, Douay-Rheims 15, BSB 14, Biblia en Español Sencillo 12, Versión Biblia Libre 11, Palabra de Dios para ti 11, RV 1909 10). With your original content that is about 310 MB per site unpacked (about 230 MB with `--pack`, which the deploy uses). Production plus stage must fit the bucket's 5 GB; `build.py` fails a copy over 2000 MB (see docs/HOSTING.md).
 
 To make room, in order of effort:
 
@@ -211,4 +219,10 @@ To make room, in order of effort:
 2. Remove duplicates of what you already had (`kjv-ob`, `asv-ob`, `web-ob`, `darby-ob`).
 3. Raise `"order"` on the texts you use so they appear first (no size effect, but it hides the rest in the library).
 
-The deploy stops with an explanation if the combined site passes 950 MB, and CI warns at 470 MB.
+`build.py` stops with an explanation if one built copy passes 2000 MB (`--site-limit-mb`).
+
+## Rights and provenance schema
+
+Every `content/<type>/<id>/meta.json` must record: `license` (its name), `source` (where it came from, in words) or `source_url`, and `attribution` (the credit line; required for any CC BY license). The build (`check_rights` in `scripts/build.py`) fails if these are missing, and warns when there is no `source_url`. From the license it derives `rights` (`read`, `copy`, `share`, `print`, `redistribute`, `conditions`, `line`), which the Sources pane shows as "What may I do with this?". A license the build does not recognise needs an explicit `rights` object in meta.json.
+
+Texts copied from the project's earlier repository (`asv`, `darby`, `web`, `ylt`, `strongs`, `webster1828`) have no verified upstream; their `source` says so. `webster1828` is a Webster's dictionary of the 1913 edition (it defines radium and the telephone), not the 1828 edition; the id is kept so saved links still work.

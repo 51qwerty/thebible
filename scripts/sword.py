@@ -21,6 +21,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import limits  # noqa: E402
 from canon import NAMES, ORDER  # noqa: E402
 from versify import kjv_counts  # noqa: E402
 
@@ -33,6 +34,8 @@ ITEMS = {
     "torrey": ("Torrey", "lexicon", {
         "kind": "dictionary", "name": "Torrey's New Topical Textbook", "short": "Torrey", "order": 3,
         "description": "R. A. Torrey's topics (1897), each a list of points with the verses for them.",
+        "caveat": "Torrey's headings state one position on some disputed matters (for example divorce and remarriage). "
+                  "Read the passages themselves with what surrounds them, and ask your pastor.",
         "attribution": "R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module."}),
     "smith": ("Smith", "lexicon", {
         "kind": "dictionary", "name": "Smith's Bible Dictionary", "short": "Smith", "order": 4,
@@ -44,6 +47,12 @@ ITEMS = {
         "caveat": "Clarke affirmed the deity of Christ but rejected the doctrine of his eternal Sonship (see his note "
                   "on Luke 1:35), which the Nicene Creed teaches. Other Methodists of his day disputed him on it.",
         "attribution": "Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module."}),
+    "keil-delitzsch": ("KD", "commentary", {
+        "name": "Keil and Delitzsch: Commentary on the Old Testament", "short": "Keil & Delitzsch", "order": 4,
+        "description": "The scholarly Lutheran commentary on all 39 books of the Old Testament, working from the Hebrew "
+                       "(German 1864-1875, English translation from 1866).",
+        "attribution": "C. F. Keil and F. Delitzsch. Digital text: Wikisource (public domain; transcription credit to its "
+                       "contributors), by way of CrossWire's KD module."}),
     "treasury-of-david": ("TDavid", "commentary", {
         "name": "Spurgeon: The Treasury of David (Psalms)", "short": "Treasury of David", "order": 3,
         "description": "C. H. Spurgeon on every psalm (1869-1885): his exposition, with notes gathered from other writers "
@@ -54,7 +63,7 @@ ITEMS = {
 }
 
 
-def fetch():
+def fetch(accept=False):
     RAW.mkdir(parents=True, exist_ok=True)
     pins = json.loads(PINS.read_text(encoding="utf-8")) if PINS.exists() else {}
     for module, _, _ in ITEMS.values():
@@ -65,6 +74,8 @@ def fetch():
                 f.write_bytes(r.read())
             print("  fetched", module)
         digest = hashlib.sha256(f.read_bytes()).hexdigest()
+        if module not in pins and not accept:
+            sys.exit(f"{f.name}: no SHA-256 pinned in config/sword.json. Review the file, then run fetch --accept.")
         if pins.setdefault(module, digest) != digest:
             sys.exit(f"{f.name} differs from the SHA-256 in config/sword.json. Review it, then remove that line to accept it.")
     PINS.write_text(json.dumps(pins, indent=2) + "\n", encoding="utf-8")
@@ -78,7 +89,7 @@ class Module:
         self.zip = zipfile.ZipFile(f)
 
     def read(self, ending):
-        return self.zip.read(next(n for n in self.zip.namelist() if n.endswith(ending)))
+        return limits.member(self.zip, next(n for n in self.zip.namelist() if n.endswith(ending)))
 
     def dictionary(self):
         """A RawLD module: [(headword, markup)]."""
@@ -87,7 +98,7 @@ class Module:
             key, _, body = data[offset:offset + size].partition(b"\r\n")
             yield decode(key), decode(body)
 
-    def verses(self):
+    def verses(self, spans=False):
         """A zCom or zCom4 module compressed by book, KJV numbering: ((book, chapter, verse), markup). Chapter 0 and verse 0
         are introductions."""
         counts = kjv_counts()
@@ -102,10 +113,38 @@ class Module:
             index = list(struct.iter_unpack(record, self.read(f"{testament}.bzv")))
             if len(index) != len(slots):
                 sys.exit(f"sword: {testament} has {len(index)} entries where KJV numbering needs {len(slots)}")
-            blocks = [zlib.decompress(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
+            blocks = [limits.inflate(data[o:o + n]) if n else b"" for o, n, _ in struct.iter_unpack("<III", sizes)]
+            # spans: KD records the length of only the first piece of each slot, with the next comments, unindexed,
+            # following it in the block. An entry then runs to the next one, so that nothing is lost.
+            sizes = whole_sizes(testament, blocks, index, 16 if record.endswith("H") else 32, spans)
             for ref, (block, start, size) in zip(slots, index):
                 if ref and size:
-                    yield ref, decode(blocks[block][start:start + size])
+                    yield ref, decode(blocks[block][start:start + sizes[(block, start)]])
+
+
+def whole_sizes(testament, blocks, index, bits, spans=False):
+    """{(block, start): length} of every entry. zCom stores a length in 16 bits, so a longer entry is recorded with what
+    is left over; the rest of it lies before the next entry. Every byte of every block must belong to one entry."""
+    entries = {}
+    for block, start, size in index:
+        if size:
+            entries.setdefault(block, {})[start] = size
+    out = {}
+    for block, data in enumerate(blocks):
+        starts = sorted(entries.get(block, {}))
+        if not starts or starts[0]:
+            if data:
+                sys.exit(f"sword: {testament} block {block} has bytes that no entry claims")
+            continue
+        for start, end in zip(starts, starts[1:] + [len(data)]):
+            size = entries[block][start]
+            if spans and end - start >= size:
+                out[(block, start)] = end - start
+                continue
+            if end - start < size or (end - start - size) % (1 << bits):
+                sys.exit(f"sword: {testament} block {block} at {start}: {size} bytes recorded, {end - start} before the next entry")
+            out[(block, start)] = end - start
+    return out
 
 
 def decode(raw):
@@ -191,7 +230,8 @@ def entry_text(markup, counts, tally):
 
 
 def _ref(passage, label, counts, tally):
-    label = " ".join(re.sub(r"<[^>]*>", "", label).replace("\xa0", " ").split())
+    label = re.sub(r"<[^>]*>", "", re.sub(r"<br\s*/?>", " ", label))  # a line may break inside a reference
+    label = " ".join(label.replace("\xa0", " ").split())
     if passage is None:  # Torrey: the text is the reference
         return links(label, counts, tally)
     tallied = collections.Counter()
@@ -201,6 +241,37 @@ def _ref(passage, label, counts, tally):
     return "{%s|%s}" % (first.group(1), label) if first else label
 
 
+def errata(entries, rows):
+    """Correct the references listed in config/smith-errata.json; each must be found, or the list is out of date."""
+    for word, book, wrong, right in rows:
+        (chapter, verses), (to, corrected) = wrong.split(":"), right.split(":")
+        old = re.compile(r"\{%s\.%s(\.(?:%s)(?![0-9])[^|]*)\|([^{}]*)\}" % (book, chapter, "|".join(
+            v.split("-")[0] for v in verses.split(","))))
+        def fix(m):
+            ref, label = m[1], re.sub(rf"(?<!\d){chapter}:", f"{to}:", m[2])
+            if corrected != verses:  # the verse itself was wrong
+                ref, label = f".{corrected}", re.sub(rf"(?<=:){verses}(?!\d)", corrected, label)
+            return "{%s.%s%s|%s}" % (book, to, ref, label)
+
+        done = 0
+        for e in entries:
+            if e["word"] == word:
+                e["definition"], n = old.subn(fix, e["definition"])
+                done += n
+        if not done:
+            sys.exit(f"config/smith-errata.json: {word} {book} {wrong} is not in the module")
+
+
+def distinct(entries):
+    """Entries filed under the same letters become one, each marked with its own heading so they can be told apart."""
+    groups = {}
+    for e in entries:
+        groups.setdefault(re.sub(r"[^a-z]", "", e["word"].lower()), []).append(e)
+    return [g[0] if len(g) == 1 else {"word": g[0]["word"], "definition": "\n".join(
+        f"*{e['word']}* ({i} of {len(g)} entries with this name)\n{e['definition']}" for i, e in enumerate(g, 1))}
+        for g in groups.values()]
+
+
 def dictionary(module):
     counts, tally = kjv_counts(), collections.Counter()
     out = []
@@ -208,11 +279,34 @@ def dictionary(module):
         text = entry_text(markup, counts, tally)
         if key and text:
             out.append({"word": title_case(key), "definition": text})
+    if module == "Smith":
+        errata(out, json.loads((ROOT / "config" / "smith-errata.json").read_text(encoding="utf-8"))["errata"])
+    out = distinct(out)
     return out, f"{len(out)} entries, references: {tally['linked']} linked, {tally['left as text']} left as text"
+
+
+def _reference(m, counts):
+    """<reference osisRef="Joh.3.8">Joh 3:8</reference>, with the module's own book codes -> {John.3.8|Joh 3:8}."""
+    label = " ".join(re.sub(r"<[^>]*>", "", m[2]).split())
+    parts = [x.split(".") for x in m[1].split("-")]
+    book = BOOKS.get(_key(parts[0][0]))
+    if not (label and book and all(len(p) in (2, 3) and all(n.isdigit() for n in p[1:]) for p in parts)):
+        return label
+    chapter, verse = int(parts[0][1]), int(parts[0][2]) if len(parts[0]) == 3 else 0
+    if (book, chapter) not in counts or verse > counts[(book, chapter)]:
+        return label
+    end = parts[-1]
+    last = verse and len(parts) == 2 and len(end) == 3 and BOOKS.get(_key(end[0])) == book and int(end[1]) == chapter
+    ve = f"-{end[2]}" if last and verse < int(end[2]) <= counts[(book, chapter)] else ""
+    return "{%s.%s%s%s|%s}" % (book, chapter, f".{verse}" if verse else "", ve, label.replace("|", "/"))
 
 
 def plain(markup):
     markup = markup.replace("*", "\u2217")  # an asterisk in the source is a manuscript symbol, not emphasis
+    markup = markup.replace("{", "(").replace("}", ")")  # braces mark the references made below
+    counts = kjv_counts()
+    markup = re.sub(r"<reference\b[^>]*?osisRef=\"([^\"]*)\"[^>]*>(.*?)</reference>", lambda m: _reference(m, counts), markup,
+                    flags=re.S)
     s = re.sub(r"<title\b[^>]*>(.*?)</title>", r"\n\n\1\n\n", markup, flags=re.S)
     s = re.sub(r"<div\b[^>]*x-p[^>]*>|<lb\s*/?>|<br\s*/?>|</?p\b[^>]*>|</?(?:row|table|list|item|l|lg)\b[^>]*>", "\n\n", s)
     s = re.sub(r"<hi type=\"italic\">(.*?)</hi>", r"*\1*", s, flags=re.S)
@@ -220,16 +314,27 @@ def plain(markup):
     return "\n\n".join(x for x in (" ".join(p.split()) for p in re.split(r"\n\s*\n", s)) if x)
 
 
+def footnotes(markup):
+    """(markup without its footnotes, [footnote text, ...]): a scholarly work sets its notes apart from the comment."""
+    notes = [plain(n) for n in re.findall(r"<note\b[^>]*>(.*?)</note>", markup, flags=re.S)]
+    return re.sub(r"<note\b[^>]*>.*?</note>", "", markup, flags=re.S), [n for n in notes if n]
+
+
 def commentary(module):
     out = {}
+    with_notes = module == "KD"  # Keil and Delitzsch: 8,000 footnotes of Hebrew and Greek detail
     marker = re.compile(r"<hi type=\"bold\">\s*Verses? [\d\s,\-]+</hi>")
-    for (b, c, v), markup in Module(module).verses():
+    for (b, c, v), markup in Module(module).verses(spans=with_notes):
         chapter = out.setdefault(b, {}).setdefault(str(max(c, 1)), [])
         if not c or not v:
             text = plain(markup)
             if text:
                 chapter.append({"kind": "intro", "title": "Introduction to this " + ("chapter" if c else "book"), "text": text})
             continue
+        notes = []
+        if with_notes:
+            markup, notes = footnotes(markup)
+            markup = re.sub(r"^\s*<reference[^>]*>[^<]*</reference>\s*(?=<div)", "", markup)  # the verse label that heads each comment
         found = marker.search(markup)
         if found:  # anything before "Verse N" is a preface or chapter introduction filed with the first verse
             before, markup = plain(markup[:found.start()]), markup[found.end():]
@@ -238,6 +343,8 @@ def commentary(module):
         text = plain(markup)
         if not text:
             continue
+        if notes:
+            text += "".join(f"\n\nNote. {n}" for n in notes)
         last = chapter[-1] if chapter else None
         if last and last.get("text") == text and "ve" in last:
             last["ve"] = v
@@ -250,12 +357,16 @@ def commentary(module):
 # The Treasury files each whole psalm in one block: sections under headings, verses marked at the start of paragraphs.
 SECTIONS = (("EXPOSITION", None, "Exposition"), ("EXPLANATORY", "notes", "Explanatory notes and quaint sayings"),
             ("HINTS", "hints", "Hints to preachers"))
+PROSE_IN_HEADING = re.compile(r"(?:HINTS|EXPOSITION)[A-Z ]*?\s*([*(].*[a-z].*)\Z", re.S)
 VERSE = re.compile(r"^\*?(?:Verses|Verse|Vers|Ver)\b\.?\s*(\d+)((?:\s*(?:-|,|&|and|to)\s*\d+)*)")
 
 
 def treasury(module):
     counts, out = kjv_counts(), {}
+    preface = []
     for (b, c, v), markup in Module(module).verses():
+        if b == "Ps" and not c and plain(markup):
+            preface.append(plain(markup))
         if b != "Ps" or not c or not v:
             continue
         front, verses, section, current = [], {}, None, None  # verses: (first, section number, last) -> paragraphs
@@ -263,6 +374,9 @@ def treasury(module):
         for heading, body in zip([""] + pieces[1::2], pieces[0::2]):
             name = plain(heading).upper()
             found = next((n for n, (start, _, _) in enumerate(SECTIONS) if name.startswith(start)), None)
+            typed = PROSE_IN_HEADING.match(plain(heading))
+            if typed:  # prose typed inside the heading's own element
+                body = typed.group(1) + "\n\n" + body
             if found is not None:
                 section = found
             elif name.startswith("WORKS") or (name and section is None):  # title, subject, division, list of books
@@ -273,7 +387,7 @@ def treasury(module):
             if found is not None or section is None:
                 current = None
             for p in filter(None, plain(body).split("\n\n")):
-                if re.fullmatch(r"Psalms? \d+:\d+\*?", p):  # stray anchors in the source
+                if re.fullmatch(r"Psalms? \d+:\d+\u2217?", p):  # stray anchors in the source (plain() writes * as \u2217)
                     continue
                 m = VERSE.match(p) if section is not None else None
                 if m and (current[0] if current else 1) <= int(m.group(1)) <= counts[("Ps", c)]:
@@ -292,6 +406,9 @@ def treasury(module):
                 entry.update(kind=kind, title=f"{label}: {title.lower()}")
             entries.append(entry)
         if entries:
+            if preface:
+                entries.insert(0, {"kind": "intro", "title": "Preface", "text": "\n\n".join(preface)})
+                preface = []
             out.setdefault("Ps", {})[str(c)] = entries
     return out, f"{len(out.get('Ps', {}))} psalms, {sum(map(len, out.get('Ps', {}).values()))} entries"
 
@@ -315,4 +432,4 @@ def build():
 
 if __name__ == "__main__":
     command = sys.argv[1] if len(sys.argv) > 1 else ""
-    {"fetch": fetch, "import": build}.get(command, lambda: sys.exit(__doc__))()
+    {"fetch": lambda: fetch("--accept" in sys.argv), "import": build}.get(command, lambda: sys.exit(__doc__))()

@@ -1,0 +1,147 @@
+{
+ "note": "SHA-256 of the uncompressed originals used by scripts/originals.py, and the places where the content differs from them.",
+ "sha256": {
+  "osis-bibles/en/kjv.xml.gz": "28a1cfa2f5260093f3befe70b1da9b2662add052dfeba44e9251925c97dd1732",
+  "osis-bibles/en/asv.xml.gz": "a54b0fb622cef09041c05c0f489db78ee31c2ca2c153db73793fd8d634638e29",
+  "osis-bibles/en/web.xml.gz": "ac13f272c076e2ebbfbc4dd0cf61f32c46f9e5b4e3c8630d8da9bd8fc57b1452",
+  "osis-bibles/en/ylt.xml.gz": "bf2cf0c8a06db756190dee0d8e13eca88445f1578d97d722ffe66a383e93c88b",
+  "osis-bibles/en/darby.xml.gz": "a464bfa23f8a3f0ad24e891fe2581b161a250f91f00437afe167e40b109b903a",
+  "strongs/HebrewStrong.xml.gz": "a628f4f89f8bdaf2483fd3faf1abc8653cc6717758dfc9f24beb7571d9bdd0c4",
+  "strongs/strongsgreek.xml.gz": "df928f01b37632f8af9f16289ce58d10b958014cb5dbd1e1ea715a8d311a0625",
+  "strongs/strongs-greek-dictionary.js.gz": "3cff9824b373b3fb2f48355e23d4119b666014baed79069e9ec0787b343759e2",
+  "webster/WebstersEnglishDictionary.txt.gz": "bc9275cdebef71c5c26bbc65201ae93e005276a9b86ab1770c25e8200df390dd"
+ },
+ "errata_note": "Verses the OSIS source holds wrong. ASV 1 Samuel 17:20 is a placeholder there; the wording here is that of the open-bibles ASV (sources/open-bibles/eng-asv.zefania.xml).",
+ "errata": {
+  "asv": {
+   "1Sam.17.20": "And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle."
+  }
+ },
+ "hebrew_older_note": "hebrew.json was converted from an earlier revision of HebrewStrong.xml. These are its values where the vendored XML now differs; delete one to take the newer value.",
+ "hebrew_older": {
+  "H269": {
+   "note": ""
+  },
+  "H381": {
+   "note": ""
+  },
+  "H581": {
+   "note": ""
+  },
+  "H728": {
+   "note": ""
+  },
+  "H769": {
+   "note": ""
+  },
+  "H859": {
+   "note": ""
+  },
+  "H1010": {
+   "note": ""
+  },
+  "H1112": {
+   "note": ""
+  },
+  "H1421": {
+   "note": ""
+  },
+  "H1469": {
+   "note": ""
+  },
+  "H1511": {
+   "note": ""
+  },
+  "H1806": {
+   "note": ""
+  },
+  "H1905": {
+   "note": ""
+  },
+  "H2152": {
+   "note": ""
+  },
+  "H2201": {
+   "note": ""
+  },
+  "H2252": {
+   "note": ""
+  },
+  "H2431": {
+   "note": ""
+  },
+  "H2438": {
+   "note": ""
+  },
+  "H2579": {
+   "usage": ""
+  },
+  "H2825": {
+   "note": ""
+  },
+  "H3460": {
+   "note": ""
+  },
+  "H3672": {
+   "note": ""
+  },
+  "H4125": {
+   "note": ""
+  },
+  "H4161": {
+   "note": ""
+  },
+  "H4172": {
+   "note": ""
+  },
+  "H4425": {
+   "note": ""
+  },
+  "H4441": {
+   "note": ""
+  },
+  "H4723": {
+   "note": ""
+  },
+  "H5019": {
+   "source": "<source>or <w pron=\"neb-oo-kadnets-tsar'\" xlit=\"Nᵉbukadneʼtstsar\">נְבֻּכַדְנֶאצַּר</w>; (2 Kings 24:1,10), or <w pron=\"neb-oo-kad-nets-tsar'\" xlit=\"Nᵉbûwkadnetstsar\">נְבוּכַדְנֶצַּר</w>; (Esther 2:6; Daniel 1:18), or <w pron=\"neb-oo-kad-rets-tsar'\" xlit=\"Nᵉbûwkadreʼtstsar\">נְבוּכַדְרֶאצַּר</w>; or <w pron=\"neb-oo-kadrets-tsore'\" xlit=\"Nᵉbûwkadreʼtstsôwr\">נְבוּכַדְרֶאצּוֹר</w>; (Ezra 2:1; Jeremiah 49:28), or foreign derivation;</source>"
+  },
+  "H5960": {
+   "usage": ""
+  },
+  "H6677": {
+   "note": ""
+  },
+  "H7090": {
+   "note": ""
+  },
+  "H7214": {
+   "note": ""
+  },
+  "H7216": {
+   "note": ""
+  },
+  "H7461": {
+   "note": ""
+  },
+  "H7802": {
+   "note": ""
+  },
+  "H7893": {
+   "usage": ""
+  },
+  "H7984": {
+   "note": ""
+  },
+  "H8303": {
+   "w": {
+    "pos": "n-pr",
+    "pron": "shir-yone'",
+    "xlit": "Shiryôwn",
+    "src": "",
+    "w": "שִׁרְיוֹן"
+   },
+   "source": "<source>and <w pron=\"sir-yone'\" xlit=\"Siryôn\">שִׂרְיֹן</w>; the same as <w src=\"H8304\">8304</w> (i.e. sheeted with snow);</source>"
+  }
+ }
+}

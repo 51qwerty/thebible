@@ -71,4 +71,45 @@ def mhenry_to_commentary(folder):
         books[book].setdefault(1, []).insert(0, preface)
     if not books:
         raise ValueError(f"No volume-*/<book>/chapter-N.md files found in {folder}")
-    return {b: {str(c): books[b][c] for c in sorted(books[b])} for b in ORDER if b in books}
+    return link_refs({b: {str(c): books[b][c] for c in sorted(books[b])} for b in ORDER if b in books})[0]
+
+
+# ---- Bible references inside comments ------------------------------------------------------------------------------
+# One code path for every commentary: "Ro 10:17, 19" in the text becomes "{Rom.10.17|Ro 10:17}, {Rom.10.19|19}", the form
+# the viewers turn into a link. Only references to verses that exist (KJV numbering) are coded; the rest stay text.
+_REF = re.compile(r"(?<![A-Za-z0-9.])((?:[1-3] ?)?[A-Z][a-z]{1,11}\.? ?\d+:\d+(?:[-\u2013]\d+)?(?:, ?\d+(?![\d:A-Za-z])(?:[-\u2013]\d+)?)*)")
+_CODED = re.compile(r"(\{[^{}]*\})")
+
+
+def link_refs(data, counts=None):
+    """Code the references in every entry of {book: {chapter: [entry]}}. Returns (data, tally). Safe to run twice."""
+    import collections
+    import sword
+    from versify import kjv_counts
+    counts, tally = counts or kjv_counts(), collections.Counter()
+    for short, b in (("Exo", "Exod"), ("Psa", "Ps"), ("Mat", "Matt"), ("Act", "Acts"), ("Deu", "Deut"), ("Luk", "Luke"), ("Mar", "Mark"),
+                     ("Jdg", "Judg"), ("Pro", "Prov"), ("Ecc", "Eccl"), ("Sol", "Song"), ("Zac", "Zech"), ("Phi", "Phil"), ("Jam", "Jas"), ("Amo", "Amos"), ("Est", "Esth"), ("Rut", "Ruth"),
+                     ("Jde", "Jude"), ("Plm", "Phlm"), ("1Thes", "1Thess"), ("2Thes", "2Thess")):
+        sword.BOOKS.setdefault(sword._key(short), b)  # Clarke's and Henry's spellings
+
+    def one(m):
+        return sword.links(m.group(1).replace("\u2013", "-"), counts, tally)
+
+    def text(t):
+        return "".join(x if i % 2 else _REF.sub(one, x) for i, x in enumerate(_CODED.split(t)))
+
+    for chapters in data.values():
+        for entries in chapters.values():
+            for e in entries:
+                e["text"] = text(e["text"])
+    return data, tally
+
+
+if __name__ == "__main__":
+    import json
+    import sys
+    for f in sys.argv[1:]:
+        f = Path(f)
+        d, t = link_refs(json.loads(f.read_text(encoding="utf-8")))
+        f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"{f}: {dict(t)}")

@@ -1,0 +1,27 @@
+{
+ "_how": "Per-text verse placement the general tables cannot give. Rules: {\"own\": \"c:v-c:v\", \"kjv\": \"c:v\", \"as\": \"seq\"} puts the text's own verses one after another from that KJV verse (chapters roll over by KJV verse counts); \"as\": \"same\" puts all of them in that one KJV verse (their texts are joined in order). Only verses named here move. Remove an entry to undo it. Each entry says what was compared; the alignment tool is scripts/versify_align.py (verse lengths, numbers and names against the KJV), and every entry was also checked by reading the verses on either side of the change.",
+ "danish": [
+  {"book": "Gen", "own": "42:39-43:33", "kjv": "43:1", "as": "seq", "evidence": "Danish 42:39 is 'Men Hungersnoeden var haard i Landet' = KJV 43:1 'the famine was sore in the land'; Danish 43:1 'og da de havde fortaeret det Korn' = KJV 43:2. Danish 42 has 39 verses (KJV 38), 43 has 33 (KJV 34): 72 in both."},
+  {"book": "John", "own": "1:38-1:39", "kjv": "1:38", "as": "same", "evidence": "Danish 38 'Men Jesus vendte sig om ... siger han til dem:' and 39 '\"Hvad soege I efter?\"' are the two halves of KJV 38."},
+  {"book": "John", "own": "1:40-1:52", "kjv": "1:39", "as": "seq", "evidence": "Danish 40 'Han siger til dem: Kommer og ser!' = KJV 39 'Come and see'; the verses after it are one number high up to 52 (KJV 51)."},
+  {"book": "Isa", "own": "63:20-63:20", "kjv": "64:1", "as": "seq", "evidence": "Danish 63:20 'Gid du soenderrev Himlen og steg ned' = KJV 64:1 'Oh that thou wouldest rend the heavens'; Danish 64:1 is empty and 64:2 = KJV 64:2."}
+ ],
+ "bkr": [
+  {"book": "Exod", "own": "2:11-2:11", "kjv": "2:11", "as": "same", "evidence": "Czech 2:11 holds KJV 11 and 12 ('I stalo se ve dnech tech ... a hle'); Czech 12 'Vysed potom druheho dne' = KJV 13."},
+  {"book": "Exod", "own": "2:12-2:24", "kjv": "2:13", "as": "seq", "evidence": "Czech 12 = KJV 13, 14 = KJV 15, 22 'umrel kral Egyptsky' = KJV 23, 24 = KJV 25; 24 verses against KJV 25."},
+  {"book": "John", "own": "1:38-1:39", "kjv": "1:38", "as": "same", "evidence": "Czech 38 'I obrativ se Jezis ... di jim:' and 39 'Co hledate?' are the two halves of KJV 38."},
+  {"book": "John", "own": "1:40-1:52", "kjv": "1:39", "as": "seq", "evidence": "Czech 40 'Di jim: Pojdte a vizte' = KJV 39; later verses one number high."}
+ ],
+ "karoli": [
+  {"book": "John", "own": "1:38-1:39", "kjv": "1:38", "as": "same", "evidence": "Hungarian 38 'Jezus pedig hatrafordulvan ... monda nekik:' and 39 'Mit kerestek?' are the two halves of KJV 38."},
+  {"book": "John", "own": "1:40-1:52", "kjv": "1:39", "as": "seq", "evidence": "Hungarian 40 'Monda nekik: Jojjetek es lassatok meg' = KJV 39; later verses one number high."}
+ ],
+ "swedish": [
+  {"book": "1Sam", "own": "3:22-3:22", "kjv": "4:1", "as": "same", "evidence": "Swedish 3:22 'Och Samuels ord kom till hela Israel' is the first sentence of KJV 4:1 ('And the word of Samuel came to all Israel. Now Israel went out'); Swedish 4:1 continues 'Och Israel drog ut till strid'."}
+ ],
+ "unresolved": {
+  "all four texts, Job 16-17, 31, 36-41": "Verse lengths and names carry too little signal in Job to place verses; counts differ from the KJV by several verses. Not moved.",
+  "bkr and swedish Acts 19:40, swedish Ezra 7:28-29, Prov 8:36-37, danish Prov 30:32-33, bkr and karoli Job and others": "The text has one verse where the KJV has two at the end of a chapter (or the reverse); nothing after it has to move, and the split point inside the verse is not marked in the text, so nothing was changed.",
+  "karoli Exod 35-36, Prov 11-12, Eccl 1-2, 8-12, Song 5 and 7, Isa 2-4, Hos 1-2, Luke 23": "Hungarian chapter division differs from the KJV here (verses carried over a chapter boundary). Alignment scores were too low to name the boundary verse without a Hungarian reader; not moved."
+ }
+}

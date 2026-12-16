@@ -11,3 +11,15 @@ site/data/
 .venv/
 venv/
 node_modules/
+
+.DS_Store
+
+# files handed in for checking; reviewed before anything is committed
+import/
+
+# scripts/stage.py pull works in this folder while it verifies
+.stage-tmp-*/
+
+# wrangler local state; written by the deploy workflow
+.wrangler/
+site/build-info.json

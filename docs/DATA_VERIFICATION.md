@@ -59,7 +59,7 @@ After a change that is meant to move or remove verses: `python3 scripts/build.py
 ### Before merging onto the newer main (`7f17890`)
 
 - Re-apply the code changes, then regenerate `content/` with `sources.py`, `sword.py` and `dictionaries.py`; do not merge the JSON.
-- `raw.py` needs rules for that commit's Smith errata and merged same-letter entries, and braces shown as parentheses in commentaries.
+- Done 2026-12-16: `raw.py` applies the Smith errata and merged same-letter entries; commentaries keep the source's braces.
 - `check.yml` should also run the newer importers, so that `unchanged.py` covers their output.
 - `textnotes.py` of that commit, run against the texts built here, finds at least as many italic, footnote, heading and title positions as before.
 

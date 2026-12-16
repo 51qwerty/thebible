@@ -234,6 +234,7 @@ export async function wordPrefix(prefix, dictId) {
 
 // ---- reading guides and fuller lexicons -----------------------------------------------------------------------
 export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
+export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));
 export async function getLexica(id, sid) {
   const p = parseStrongs(sid);
   if (!p) return null;

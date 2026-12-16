@@ -523,8 +523,14 @@ def build_sermon(m):
 def build_lexica(m):
     """A fuller lexicon, {"H430": text}, split like Strong's into files of 100 numbers (scripts/extras.py)."""
     h, shards = hashlib.sha1(), collections.defaultdict(dict)
+    script = r"[\u0590-\u05ff]+" if m["lang"] == "he" else r"[\u0370-\u03ff\u1f00-\u1fff]+"
+    rows = []  # [[number, headword]]: the entry's own Hebrew or Greek word, or its first line where it has none
     for key, text in json.loads(gzip.decompress((m["_dir"] / "entries.json.gz").read_bytes())).items():
         shards[(key[0], (int(key[1:]) - 1) // 100)][key] = text
+        first = text.split("\n", 1)[0]
+        word = re.search(script, first)
+        rows.append([key, word.group(0) if word else first.replace("*", "")])
+    dump(OUT / "lexica" / m["id"] / "_index.json", sorted(rows, key=lambda r: (r[0][0], int(r[0][1:]))), h)
     for (letter, n), data in sorted(shards.items()):
         dump(OUT / "lexica" / m["id"] / letter / f"{n:03d}.json", data, h)
     return public(m, h=h.hexdigest()[:8])

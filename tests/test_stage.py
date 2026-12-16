@@ -1,0 +1,298 @@
+"""Offline tests for scripts/stage.py with an in-memory fake S3 client. Run: python3 -m unittest tests.test_stage -v"""
+import gzip
+import hashlib
+import io
+import os
+import subprocess
+import sys
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
+sys.path.insert(0, str(SCRIPTS))
+import stage as S  # noqa: E402
+
+
+class Missing(Exception):
+    response = {"Error": {"Code": "NoSuchKey"}}
+
+
+class FakeS3:
+    def __init__(self, page=1000):
+        self.objects, self.log, self.page = {}, [], page
+
+    def list_objects_v2(self, Bucket, Prefix="", ContinuationToken=None):
+        keys = sorted(k for k in self.objects if k.startswith(Prefix))
+        start = int(ContinuationToken or 0)
+        r = {"Contents": [{"Key": k, "Size": len(self.objects[k])} for k in keys[start:start + self.page]],
+             "IsTruncated": start + self.page < len(keys)}
+        if r["IsTruncated"]:
+            r["NextContinuationToken"] = str(start + self.page)
+        return r
+
+    def upload_file(self, Filename, Bucket, Key, ExtraArgs=None):
+        self.objects[Key] = Path(Filename).read_bytes()
+        self.log.append(("PUT", Key))
+
+    def get_object(self, Bucket, Key):
+        self.log.append(("GET", Key))
+        if Key not in self.objects:
+            raise Missing(Key)
+        return {"Body": io.BytesIO(self.objects[Key])}
+
+
+FILES = {
+    "content/bible/kjv/meta.json": b'{"id":"kjv"}',
+    "content/bible/kjv/text.json": "In the beginning בראשית\r\n".encode(),
+    "content/map/starter/places.json": b"{}",
+    "content/bible/README.md": b"loose in a type folder",
+    "sources/webster/a.gz": bytes(range(256)) * 100,
+    "sources/webster/deep/er/" + "n" * 120 + ".txt": b"a long name",
+    "sources/webster/.gitattributes": b"* -text\n",
+    "sources/webster/empty": b"",
+    "sources/NOTES": b"loose under sources",
+}
+
+
+def write(root, files):
+    for rel, data in files.items():
+        p = Path(root) / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+
+
+def contents(root):
+    return {p.relative_to(root).as_posix(): p.read_bytes() for p in Path(root).rglob("*") if p.is_file()}
+
+
+def archive(members, gz=True):
+    """members: [(name, bytes) or a prepared TarInfo]."""
+    out = io.BytesIO()
+    with tarfile.open(fileobj=out, mode="w", format=tarfile.GNU_FORMAT) as tar:
+        for m in members:
+            if isinstance(m, tarfile.TarInfo):
+                tar.addfile(m)
+            else:
+                info = tarfile.TarInfo(m[0])
+                info.size = len(m[1])
+                tar.addfile(info, io.BytesIO(m[1]))
+    return gzip.compress(out.getvalue(), mtime=0) if gz else out.getvalue()
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        base = Path(self.tmp.name)
+        self.root, self.dest = base / "repo", base / "dest"
+        write(self.root, FILES)
+        self.lock_path = self.root / S.LOCK
+        self.s3, self.msgs = FakeS3(page=2), []
+
+    def lock(self, **kw):
+        return S.lock(self.root, self.lock_path, log=self.msgs.append, **kw)
+
+    def push(self, **kw):
+        return S.push(self.s3, self.root, "b", S.read_lock(self.lock_path), log=self.msgs.append, **kw)
+
+    def pull(self, entries=None, **kw):
+        return S.pull(self.s3, "b", entries or S.read_lock(self.lock_path), self.dest, log=self.msgs.append, **kw)
+
+
+class LockTest(Base):
+    def test_items(self):
+        self.assertEqual([e["path"] for e in self.lock()],
+                         ["content/bible", "content/bible/kjv", "content/map/starter", "sources", "sources/webster"])
+        self.assertEqual(S.read_lock(self.lock_path)[-1]["files"], 4)
+
+    def test_deterministic_with_other_times_and_modes(self):
+        self.lock()
+        first = self.lock_path.read_bytes()
+        for p in self.root.rglob("*"):
+            if p.is_file() and p != self.lock_path:
+                os.utime(p, (12345, 67890))
+                p.chmod(0o755)
+        self.lock(repack=True)
+        self.assertEqual(self.lock_path.read_bytes(), first)
+
+    def test_check_finds_changed_missing_and_new(self):
+        entries = self.lock()
+        self.assertEqual(S.check(self.root, entries), [])
+        (self.root / "content/bible/kjv/text.json").write_bytes(b"changed")
+        (self.root / "content/map/starter/places.json").unlink()
+        write(self.root, {"sources/new/x": b"1"})
+        found = " | ".join(S.check(self.root, entries))
+        for expected in ("content/bible/kjv: differs", "content/map/starter: missing", "sources/new: not in the lock"):
+            self.assertIn(expected, found)
+
+    def test_links_are_refused(self):
+        os.symlink("/etc/passwd", self.root / "sources/webster/link")
+        with self.assertRaises(S.StageError):
+            self.lock()
+
+    def test_ignored_junk_is_not_staged(self):
+        first = self.lock()
+        write(self.root, {"sources/webster/.DS_Store": b"x", "sources/webster/__pycache__/m.pyc": b"x"})
+        self.assertEqual(S.check(self.root, first), [])
+
+    def test_dry_run_writes_nothing(self):
+        self.lock(dry_run=True)
+        self.assertFalse(self.lock_path.exists())
+
+    def test_lock_file_paths_are_validated(self):
+        for bad in ("/etc", "content/../x", "scripts", "content/a/b/c", "sources/a/b", "sources/.."):
+            with self.assertRaises(S.StageError, msg=bad):
+                S.check_item_path(bad)
+
+    def test_lock_and_check_need_no_boto3(self):
+        code = ("import sys; sys.modules['boto3'] = None; sys.path.insert(0, sys.argv[1]); import stage; "
+                "stage.main(['lock', '--root', sys.argv[2]]); stage.main(['check', '--root', sys.argv[2]])")
+        subprocess.run([sys.executable, "-c", code, str(SCRIPTS), str(self.root)], check=True, capture_output=True)
+
+
+class BucketTest(Base):
+    def setUp(self):
+        super().setUp()
+        self.entries = self.lock()
+
+    def test_round_trip(self):
+        self.push()
+        self.assertTrue(all(k.startswith("raw/") and k.endswith(".tar.gz") for k in self.s3.objects))
+        for e in self.entries:
+            self.assertEqual(hashlib.sha256(self.s3.objects[S.object_key(e)]).hexdigest(), e["archive_sha256"])
+        self.pull()
+        self.assertEqual(contents(self.dest), FILES)  # and no working folder left behind
+
+    def test_present_objects_are_not_uploaded_or_downloaded_again(self):
+        self.push()
+        self.pull()
+        self.s3.log.clear()
+        self.assertEqual(self.push(), [])
+        self.assertEqual(self.pull(), [])
+        self.assertEqual(self.s3.log, [])
+
+    def test_only_the_changed_item_is_uploaded_and_old_objects_stay(self):
+        self.push()
+        old = set(self.s3.objects)
+        (self.root / "content/bible/kjv/text.json").write_bytes(b"new text")
+        self.lock()
+        self.s3.log.clear()
+        self.push()
+        self.assertEqual(len(self.s3.log), 1)
+        self.assertTrue(old < set(self.s3.objects))
+
+    def test_dry_runs(self):
+        self.push(dry_run=True)
+        self.assertEqual(self.s3.objects, {})
+        self.push()
+        self.s3.log.clear()
+        self.pull(dry_run=True)
+        self.assertEqual(self.s3.log, [])
+        self.assertFalse(self.dest.exists())
+
+    def test_push_refuses_files_that_do_not_match_the_lock(self):
+        (self.root / "sources/NOTES").write_bytes(b"edited")
+        with self.assertRaises(S.StageError):
+            self.push()
+        self.assertEqual(self.s3.objects, {})
+
+    def test_push_refuses_to_overwrite_an_object_of_the_wrong_size(self):
+        key = S.object_key(self.entries[0])
+        self.s3.objects[key] = b"half"
+        with self.assertRaises(S.StageError):
+            self.push()
+        self.assertEqual(self.s3.objects[key], b"half")
+
+    def test_checksum_mismatch_writes_nothing(self):
+        self.push()
+        key = S.object_key(self.entries[-1])  # the last one: the earlier items are already downloaded and verified
+        data = bytearray(self.s3.objects[key])
+        data[-1] ^= 1
+        for broken in (bytes(data), self.s3.objects[key] + b"more", self.s3.objects[key][:-5]):
+            self.s3.objects[key] = broken
+            with self.assertRaisesRegex(S.StageError, "checksum mismatch"):
+                self.pull()
+            self.assertEqual(contents(self.dest), {})
+
+    def test_missing_object(self):
+        self.push()
+        del self.s3.objects[S.object_key(self.entries[-1])]
+        with self.assertRaisesRegex(S.StageError, "missing on the bucket"):
+            self.pull()
+        self.assertEqual(contents(self.dest), {})
+
+    def test_tree_hash_mismatch(self):
+        self.push()
+        entries = [dict(e) for e in self.entries]
+        entries[0]["tree_sha256"] = "0" * 64
+        with self.assertRaisesRegex(S.StageError, "do not match the lock"):
+            self.pull(entries)
+        self.assertEqual(contents(self.dest), {})
+
+    def test_differing_local_files_need_force(self):
+        self.push()
+        write(self.dest, {"sources/webster/a.gz": b"my own work"})
+        with self.assertRaisesRegex(S.StageError, "local files differ"):
+            self.pull()
+        self.assertEqual(contents(self.dest), {"sources/webster/a.gz": b"my own work"})
+        self.pull(force=True)
+        self.assertEqual(contents(self.dest), FILES)
+
+    def test_extra_local_files_are_kept_and_reported(self):
+        self.push()
+        write(self.dest, {"sources/webster/mine": b"keep"})
+        with self.assertRaisesRegex(S.StageError, "does not match"):
+            self.pull()
+        self.assertEqual(contents(self.dest), {**FILES, "sources/webster/mine": b"keep"})
+
+    def test_pull_does_not_write_through_a_link(self):
+        self.push()
+        outside = Path(self.tmp.name) / "outside"
+        outside.mkdir()
+        (self.dest / "sources").mkdir(parents=True)
+        os.symlink(outside, self.dest / "sources/webster")
+        with self.assertRaisesRegex(S.StageError, "symbolic link"):
+            self.pull(force=True)
+        self.assertEqual(list(outside.iterdir()), [])
+
+
+class MaliciousArchiveTest(Base):
+    """The archive's hash matches the lock file, so only the unpacking rules stand between it and the disk."""
+
+    def attack(self, data, path="sources/evil"):
+        entry = {"path": path, "archive_sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "files": 1,
+                 "tree_sha256": "0" * 64}
+        self.s3.objects[S.object_key(entry)] = data
+        with self.assertRaises(S.StageError) as cm:
+            self.pull([entry], force=True)
+        self.assertEqual(contents(self.dest), {})
+        self.assertFalse((Path(self.tmp.name) / "escaped").exists())
+        return str(cm.exception)
+
+    def test_names(self):
+        for name in ("/tmp/escaped", "../escaped", "../../../escaped", "a/../../escaped", "a//b", "./a", "a\\..\\b"):
+            with self.subTest(name):
+                self.assertIn("unsafe archive member", self.attack(archive([("ok", b"1"), (name, b"x")])))
+
+    def test_links_folders_and_devices(self):
+        for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.DIRTYPE, tarfile.CHRTYPE, tarfile.FIFOTYPE):
+            info = tarfile.TarInfo("thing")
+            info.type, info.linkname = kind, "../../escaped"
+            with self.subTest(kind):
+                self.assertIn("unsafe archive member", self.attack(archive([info])))
+
+    def test_duplicate_and_file_as_folder(self):
+        self.assertIn("twice", self.attack(archive([("a", b"1"), ("a", b"2")])))
+        self.assertIn("cannot unpack", self.attack(archive([("a", b"1"), ("a/b", b"2")])))
+
+    def test_loose_item_cannot_make_folders(self):
+        self.assertIn("unsafe archive member", self.attack(archive([("kjv/text.json", b"x")]), "content/bible"))
+
+    def test_not_an_archive(self):
+        self.assertIn("cannot unpack", self.attack(b"not a gzip file"))
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,6 +1,7 @@
 """The places of the map, from OpenBible.info's Bible geocoding data (CC BY 4.0). See extras.py.
 
-Each place gets the best-supported identification in the data. Hand-written notes and extra places are in
+Each place's marker is at the best-scored identification that has a position; every identification the data proposes is
+kept beside it with the source's score (score.time_total), unchanged. Hand-written notes and extra places are in
 config/places.json.
 """
 import collections
@@ -10,7 +11,9 @@ import re
 import extras
 from versify import kjv_counts
 
-SURE, LIKELY = 800, 500  # the data's confidence score for an identification runs from 0 to 1000
+# Thresholds chosen by this site on the data's score.time_total, which the source calls "best viewed as a fraction of 1000"
+# (a few values in the data are below 0 or above 1000).
+SURE, LIKELY = 800, 500
 
 
 def text(markup):
@@ -18,14 +21,31 @@ def text(markup):
 
 
 def best(place):
-    """(score, [lon, lat], description) of the best-supported identification that has a position."""
+    """(score, [lon, lat], description, identification, resolution) of the best-scored identification with a position."""
     found = sorted(place.get("identifications", []), key=lambda i: -(i.get("score", {}).get("time_total") or 0))
     for i in found:
         for r in i.get("resolutions", []):
             if r.get("lonlat"):
                 lon, lat = (float(x) for x in r["lonlat"].split(","))
-                return i.get("score", {}).get("time_total") or 0, (lon, lat), text(i.get("description"))
+                return i.get("score", {}).get("time_total") or 0, (lon, lat), text(i.get("description")), i, r
     return None
+
+
+def proposals(place, used, at):
+    """Every identification of a place, best score first: {d: description, s: score, to?: the locations the source
+    resolves it to (when not just d again), use?: the marker comes from this one, at?: which of `to` it is}."""
+    out = []
+    for i in sorted(place["identifications"], key=lambda i: -i["score"]["time_total"]):
+        row = {"d": text(i["description"]), "s": i["score"]["time_total"]}
+        to = [text(r["description"]) for r in i.get("resolutions", [])]
+        if to != [row["d"]]:
+            row["to"] = to
+        if i is used:
+            row["use"] = True
+            if "to" in row and len(to) > 1:
+                row["at"] = text(at["description"])
+        out.append(row)
+    return out
 
 
 def base(name):
@@ -52,7 +72,7 @@ def build():
     shared = collections.Counter(base(p["friendly_id"]) for p, _, _ in located)
     places, used, regions = [], set(), {}
     REGION_FILES = set(json.loads((extras.ROOT / "config" / "region-files.json").read_text(encoding="utf-8")))
-    for p, (score, (lon, lat), modern), refs in located:
+    for p, (score, (lon, lat), modern, used_id, used_at), refs in located:
         key = p["friendly_id"]
         plain = base(key)
         name = plain if shared[plain] == 1 else re.sub(r" (\d+)$", r" (\1)", key)
@@ -67,7 +87,8 @@ def build():
         if p.get("geojson_file") in REGION_FILES:
             regions[p["id"]] = p["geojson_file"]
         entry = {"id": p["id"], "name": name, "lat": lat, "lon": lon, "type": kind,
-                 "refs": refs, "desc": " ".join(filter(None, [hand["notes"].get(key), position]))}
+                 "refs": refs, "desc": " ".join(filter(None, [hand["notes"].get(key), position])),
+                 "ids": proposals(p, used_id, used_at)}
         others = sorted({n for n in p.get("translation_name_counts", {}) if n.lower() != plain.lower()})
         if others:
             entry["alt"] = others

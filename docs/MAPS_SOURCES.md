@@ -5,6 +5,7 @@ journey on the map is copied from a source below. What the site adds is labelled
 "Derived by us". Raw files are kept unmodified in `sources/places/`; their SHA-256 (of the uncompressed bytes) is pinned in
 `config/extras.json` and checked on every build. Records we could not use are listed in `docs/MAPS_UNMAPPED.md`
 (generated). `python3 scripts/tests/places_verify.py <built data dir>` checks that counts, coordinates, verse links,
+every proposed identification and its score,
 Paul's lines and the region outline files in the output equal the raw sources.
 
 ## Used
@@ -38,11 +39,25 @@ checked by the owner before any use.
 
 ## Derived by us (labelled on the map)
 
-1. **Jesus: events in text order.** Events, places and verses are Theographic's. Each segment pairs the place of one event with the place of the next event in the source's text order (verseSort), and draws a straight dashed line. It is the order of the events in the text, not a verified itinerary. Events with more than one location are chained in the order the source lists them.
+1. **Jesus: order of mention, not travel.** Events, places and verses are Theographic's. Each segment pairs the place of one event with the place of the next event in the source's text order (verseSort), and draws a straight dashed line. It is the order of the events in the text, not a verified itinerary. Events with more than one location are chained in the order the source lists them.
 2. **Paul's lines and stops**: unchanged from Theographic. Which stops a line joins is found from its end points (within 0.05 degrees of a stop); the passage of a segment is that of the stop it reaches. 8 of 67 lines have an end near no stop and carry no passage.
 3. **Order of mention** (optional grey dotted line): the places named in the chapter or book, in verse order, from the OpenBible verse links. Not a verified itinerary.
-4. OpenBible's place position is the identification with the best confidence score that has a position; verse links outside the KJV numbering used here (apocryphal books) are listed as left out.
+4. OpenBible's place position is the identification with the best confidence score that has a position (all proposals are
+   listed, see below); verse links outside the KJV numbering used here (apocryphal books) are listed as left out.
 5. 19 one-sentence notes in `config/places.json` ("Birthplace of Jesus and of David") are prose written for this site, not geography.
+
+## Identifications and scores
+
+Each OpenBible place carries `ids`: every identification in `ancient.jsonl`, best score first, as `{d: description,
+s: score.time_total, to: the resolutions' descriptions (only if they differ from d), use: the marker comes from this one,
+at: which of several resolutions the marker is at}`. Markup tags are removed from descriptions; nothing else is changed.
+The records left off the map (MAPS_UNMAPPED.md) are not listed.
+
+The source's readme (same commit) says of `time_total` that it "is the same as the last value in `time_values` and, in
+theory, reflects the confidence of current scholarship", and of those values that they are "derived from the vote scores"
+and are "an integer best viewed as a fraction of 1000, where 1000 represents very high confidence". The data also holds
+values below 0 and above 1000; they are shown as given. The score summarises published opinion; it is not archaeological
+proof. The thresholds behind "Usually identified with", "Probably" (800, 500) and the hollow marker (below 500) are ours.
 
 ## Data model (`data/map/starter/journeys.json`)
 

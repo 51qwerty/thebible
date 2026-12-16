@@ -121,6 +121,8 @@ python3 scripts/admin.py add manuscript --id codex-a --name "Codex Alexandrinus"
 ### I. Lexicons
 Strong's: `add lexicon --id strongs --kind strongs --hebrew hebrew.json --greek greek.js`. Dictionary: `add lexicon --id webster1828 --kind dictionary --file dictionary.json` (an object of word to definition, or a list of `{word, definition}`). Add `"index": true` to `meta.json` when headings are phrases (topics, names): the pane then lists and searches them as printed. In an entry, `*text*` is emphasis and `{Ps.46.5|Ps 46:5}` is a clickable reference.
 
+Calvin's commentaries are made with `python3 scripts/calvin.py fetch` then `import`, and Rashi with `scripts/rashi.py` the same way (see [Sources](SOURCES.md#commentary)).
+
 Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept in `sources/sword/`: `python3 scripts/sword.py fetch` then `import`.
 
 ## Before you publish

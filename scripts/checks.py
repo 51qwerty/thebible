@@ -332,12 +332,13 @@ def shards(out, items):
 
 # ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
 def source_audits():
-    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus and the SBLGNT apparatus against content/."""
+    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus, the SBLGNT apparatus, Calvin and Rashi
+    against content/."""
     import contextlib
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus"):
+    for name in ("brenton", "byz", "tr", "apparatus", "commentaries"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

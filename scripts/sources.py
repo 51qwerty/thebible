@@ -441,6 +441,11 @@ def cmd_notices(a):
     sword = [m for m in sword if str(m.get("source", "")).startswith("CrossWire")]
     out += ["", "## From CrossWire SWORD modules", "", "Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.", ""]
     out += [f"- **{m['name']}.** {m.get('attribution', '')}" for m in sword]
+    other = [json.loads((CONTENT / "commentary" / i / "meta.json").read_text(encoding="utf-8")) for i in ("calvin", "rashi")]
+    out += ["", "## Calvin and Rashi", "",
+            "Files are kept in `sources/tcp-calvin/` (`scripts/calvin.py`) and `sources/sefaria-rashi/` (`scripts/rashi.py`), "
+            "pinned by SHA-256 in `config/`.", ""]
+    out += [f"- **{m['name']}.** {m['license']}. {m.get('attribution', '')} Source: {m['source_url']}" for m in other]
     words = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("lexicon/*/meta.json"))]
     extra = [json.loads(p.read_text(encoding="utf-8")) for kind in ("lexica", "map", "guide")
              for p in sorted(CONTENT.glob(f"{kind}/*/meta.json"))]

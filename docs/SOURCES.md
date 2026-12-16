@@ -104,6 +104,8 @@ The `web`, `asv` and `ylt` texts and their variants write apostrophes and single
 
 `sources/mhenry/` holds [lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete), a markdown edition of Matthew Henry's complete commentary, dedicated CC0 1.0 (the work itself is public domain). It is registered in `config/sources.json` like the Bible texts and converted by `scripts/commentary.py` into `content/commentary/mhenry/`.
 
+`sources/tcp-calvin/` holds twelve Text Creation Partnership transcriptions (CC0 1.0, stated in each file) of English translations of Calvin printed 1570-1620, pinned by git commit and SHA-256 in `config/tcp-calvin.json`; `scripts/calvin.py` converts them. `sources/sefaria-rashi/` holds one English version of Rashi for each of the 39 books from [Sefaria's data export](https://github.com/Sefaria/Sefaria-Export), each marked CC-BY in the file (Metsudah, Judaica Press), pinned in `config/sefaria-rashi.json`; `scripts/rashi.py` converts them and moves Hebrew verse numbers to KJV numbers. `scripts/verify/commentaries.py` compares both with the raw files in every strict build.
+
 ## Spurgeon's sermons
 
 `sources/spurgeon/` holds [lyteword/chspurgeon-sermons](https://github.com/lyteword/chspurgeon-sermons) at commit `e119f87bf728b36b04aa738cd723c004ccce25da`, byte for byte (3,599 markdown files, one per sermon, with its CC0 1.0 `LICENSE`, `SOURCE.txt` and a `SHA256SUMS` of every file). Spurgeon (d. 1892) is public domain and the compiler dedicates the digital edition to CC0 1.0. `python3 scripts/import_spurgeon.py fetch` fetches it again; `convert` writes `content/sermon/spurgeon/vol-NN.json`; `verify` compares the result with the raw files.

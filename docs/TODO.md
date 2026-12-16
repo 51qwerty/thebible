@@ -29,7 +29,6 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 **1. Fix what's live**
-- [ ] Match crisis phrases anywhere in a topic search, and add missing wordings
 - [ ] Correct the apparatus and Byzantine statements in the compare view
 - [ ] Verify the variant notes, or remove the attribution to NA28, UBS, and Metzger
 - [ ] Link topics, Daily Light, sermons, and maps from the start screen and help
@@ -60,6 +59,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 **Later**
 - [ ] Pastoral care content
+- [ ] Crisis phrases in topic search (deferred by the owner, 2026-12-16)
 
 ## Where things stand (2026-12-16)
 

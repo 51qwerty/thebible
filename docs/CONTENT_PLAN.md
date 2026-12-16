@@ -17,7 +17,6 @@ The reviews are advice from AI agents. They didn't use a browser, and most licen
 
 | Problem | Source |
 |---|---|
-| Topic search misses crisis phrases, such as "i want to die" | Pastor, confirmed in code |
 | The compare view says the SBLGNT apparatus isn't on the site, but it is | Professor, confirmed in code |
 | Variant notes cite NA28, UBS, and Metzger without a second check | Professor, pastor |
 | The "probable quotation" list is 63% precise | All three scholarly and preaching reviews |
@@ -64,7 +63,7 @@ These fit the existing guide format and need no new license. Each needs a review
 
 ### Later: pastoral care
 
-Visit and service sheets, prayers, more topics (such as miscarriage, dementia, and divorce), a new-believer course, and crisis pages in other languages. The crisis search fix isn't deferred: it's in step 1.
+Visit and service sheets, prayers, more topics (such as miscarriage, dementia, and divorce), a new-believer course, crisis pages in other languages, and matching crisis phrases in topic search. The site is a Bible study tool; pastoral care isn't a core function now.
 
 ## Don't add
 

@@ -294,6 +294,11 @@ def shards(out, items):
                 errors.append(f"{name}: chapter files differ from content/: {sorted(have ^ set(want))[:5]}")
             elif any(read_json(folder / f.removesuffix(".gz")) != e for f, e in want.items()):
                 errors.append(f"{name}: a chapter file differs from content/")
+        elif m["type"] == "notes":
+            want = {f.name: f.read_bytes() for f in m["_dir"].glob("*.json.gz")}
+            have = {f: (out / "notes" / i / f).read_bytes() for f in _files(out / "notes" / i)}
+            if have != want:
+                errors.append(f"{name}: the files differ from content/: {sorted(set(want) ^ set(have))[:5]}")
         elif m["type"] == "sermon":
             errors += sermons(out / "sermon" / i, m, r, name)
         elif m["type"] == "parallels":
@@ -332,12 +337,12 @@ def shards(out, items):
 
 # ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
 def source_audits():
-    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus and the SBLGNT apparatus against content/."""
+    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus, the SBLGNT apparatus and the study notes against content/."""
     import contextlib
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus"):
+    for name in ("brenton", "byz", "tr", "apparatus", "notes"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

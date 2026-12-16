@@ -1,0 +1,26 @@
+{
+ "note": "Pinned upstream files of the translators' and study notes (scripts/studynotes.py). Why these commits: docs/NOTES.md.",
+ "forks": {},
+ "repos": {
+  "unfoldingword-tn": {
+   "url": "https://github.com/richmahn/en_tn",
+   "ref": "916ee9091475ca08ba07b951ecc58bff088ead3f",
+   "files": ["/tn_*.tsv", "/LICENSE.md", "/manifest.yaml"]
+  },
+  "unfoldingword-ta": {
+   "url": "https://github.com/richmahn/en_ta",
+   "ref": "5a714ee130ddfb854768460935194f0d9130da97",
+   "files": ["/translate/", "/checking/", "/process/", "/intro/", "/LICENSE.md", "/manifest.yaml"]
+  },
+  "tyndale-notes": {
+   "url": "https://github.com/Proskomma/en-x-bcvnotes-New_testament_tyndale_study-notes",
+   "ref": "036393fc3f71cdf2bba344590e4e20308bd82c8f",
+   "files": ["/ingredients/", "/metadata.json"]
+  },
+  "tyndale-notes-xml": {
+   "url": "https://github.com/Freely-Given-org/OET_TyndaleOpenResources",
+   "ref": "a292d134da192637d41a45e2140954c8a05dc988",
+   "files": ["/Tyndale Open Study Notes/StudyNotes.xml", "/Tyndale Open Study Notes/_README.txt", "/ADAPTATION_NOTICE.md", "/adaptation_log.tsv", "/LICENSE"]
+  }
+ }
+}

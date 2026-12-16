@@ -108,9 +108,9 @@ Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is
 - **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
 - **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.
 
-## Lexicons, places and reading guides
+## Lexicons, places, reading guides and notes
 
-Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are converted and reformatted here; the places data is also shortened.
+Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are converted and reformatted here; the places data is also shortened. The translators' and study notes are kept in `sources/unfoldingword-*` and `sources/tyndale-notes*`, pinned by commit in `config/notes.json` (`scripts/studynotes.py`).
 
 - **Abbott-Smith: Manual Greek Lexicon of the New Testament.** Public domain. G. Abbott-Smith. Digital edition: translatable-exegetical-tools/Abbott-Smith. Source: https://github.com/translatable-exegetical-tools/Abbott-Smith at `8c00cb244761`.
 - **Brown-Driver-Briggs Hebrew Lexicon.** [Public domain text; digital edition CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open Scriptures Hebrew Bible Project (BDB; the printed lexicon is in the public domain). Source: https://github.com/openscriptures/HebrewLexicon at `21c9add13bc7`.
@@ -119,6 +119,9 @@ Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `source
 - **Creeds and Confessions.** Public domain. Historic texts. Digital copy: NonlinearFruit/Creeds.json Apostles’ Creed: Scottish Book of Common Prayer (1912), Project Gutenberg. Source: https://github.com/NonlinearFruit/Creeds.json at `2ae21a4c5387`.
 - **Daily Light on the Daily Path.** Public domain. Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module. Source: https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Daily.zip
 - **Bible Topics: passages on common subjects.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
+- **Tyndale Open Study Notes.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Tyndale Open Study Notes, © Tyndale House Publishers, CC BY-SA 4.0. Free at tyndaleopenresources.com. Reformatted for this site; wording unchanged. Source: https://github.com/Proskomma/en-x-bcvnotes-New_testament_tyndale_study-notes/tree/036393fc3f71cdf2bba344590e4e20308bd82c8f at `036393fc3f71`.
+- **unfoldingWord® Translation Academy.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). unfoldingWord® Translation Academy, version 14, © 2020 unfoldingWord. The original work by unfoldingWord is available from unfoldingword.org/uta. Reformatted for this site; wording unchanged. Source: https://github.com/richmahn/en_ta/tree/5a714ee130ddfb854768460935194f0d9130da97 at `5a714ee130dd`.
+- **unfoldingWord® Translation Notes.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). unfoldingWord® Translation Notes, version 83, © 2022 unfoldingWord. The original work by unfoldingWord is available from unfoldingword.org/utn. Reformatted for this site; wording unchanged. Source: https://github.com/richmahn/en_tn/tree/916ee9091475ca08ba07b951ecc58bff088ead3f at `916ee9091475`.
 
 ## Dictionaries for other languages
 

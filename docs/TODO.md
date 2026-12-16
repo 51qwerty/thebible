@@ -49,7 +49,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [ ] Glossaries of Bible words
 
 **4. Add large works** (after hosting task C2)
-- [ ] Translators' and study notes
+- [x] Translators' and study notes ([NOTES.md](NOTES.md)); Tyndale introductions, themes and profiles need the official download
 - [ ] ISBE and Easton
 - [ ] UBS and STEPBible lexicons and names
 - [ ] Commentaries from more traditions

@@ -70,6 +70,10 @@ export const getJourneys = (id) => getJSON(url('map', id, 'journeys.json')).catc
 export const getRegion = (id, file) => getJSON(url('map', id, `regions/${file}`)).catch(() => null); // OpenBible's own outline for a region
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));
 
+// Translators' and study notes (scripts/studynotes.py): one gzipped file per book, and the articles they point to.
+export const getNotes = (id, b) => getPacked(url('notes', id, `${b}.json.gz`));
+export const getArticles = (id) => getPacked(url('notes', id, 'articles.json.gz'));
+
 // The Hebrew or Greek text that covers a book (OT -> Hebrew, NT -> Greek).
 export const originalFor = (b) => itemsOf('original').find((i) => i.books.includes(b));
 export async function originalVerse(ref) {

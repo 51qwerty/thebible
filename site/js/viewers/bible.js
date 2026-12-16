@@ -329,6 +329,8 @@ export default {
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
+      // --- translators' and study notes (viewers/studynotes.js)
+      for (const c of itemsOf('notes')) if (c.books?.includes(p.b)) add(c.short || c.name, () => { ctx.open(c.id); bus.emit('notesAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       // --- sermons (viewers/sermons.js): the sermons on this verse, found from the passage index
       for (const c of itemsOf('sermon')) if (c.features?.by?.includes(p.b)) add(`Sermons on this verse: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('sermonsAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       // --- end sermons

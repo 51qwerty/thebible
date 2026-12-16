@@ -10,7 +10,7 @@ const CLASSES = [
   ['sa', 'Creative Commons: share-alike (changes must stay under the same license)', (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
   ['other', 'Other terms (see each entry)', () => true],
 ];
-const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map' };
+const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map', notes: 'Study and translation notes' };
 
 const link = (href, text) => (href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text) : text);
 

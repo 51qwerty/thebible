@@ -342,6 +342,12 @@ def shards(out, items):
             if ([[x[0], " ".join(x[1]), x[2]] for x in want] != [[x[0], x[2], x[3]] for x in rows]
                     or got != {str(n): x[3] for n, x in enumerate(want)}):
                 errors.append(f"{name}: the files do not add up to content/")
+        elif m["type"] == "wordlist":
+            data = json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes()))
+            for part in ("e", "f"):
+                got = _packed(out / "words" / i / part)[0] if data[part] else {}
+                if got != data[part]:
+                    errors.append(f"{name}: the {part} pieces do not add up to content/")
         elif r.get("features", {}).get("words"):
             want = collections.Counter((h, t) for h, t, _ in json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes())))
             got, keys = _packed(out / "dict" / i / "e")

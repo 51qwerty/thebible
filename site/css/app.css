@@ -395,3 +395,8 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
   body.printing-notes .notes-print { display: block; }
   .notes-print h2 { font-size: 13pt; margin: 1rem 0 .3rem; break-after: avoid; } .notes-print p { white-space: pre-wrap; margin: 0; }
 }
+
+/* press and hold: the definition of any word (site/js/ui/holdlookup.js) */
+.holdpop .wp-body { max-height: min(18rem, 45dvh); overflow: auto; overscroll-behavior: contain; }
+.holdpop .wp-def { white-space: pre-line; } .holdpop .wp-src { margin-bottom: 0; font-size: .8rem; }
+@media print { .wordpop { display: none !important; } }

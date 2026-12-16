@@ -447,7 +447,7 @@ def cmd_notices(a):
             "pinned by SHA-256 in `config/`.", ""]
     out += [f"- **{m['name']}.** {m['license']}. {m.get('attribution', '')} Source: {m['source_url']}" for m in other]
     words = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("lexicon/*/meta.json"))]
-    extra = [json.loads(p.read_text(encoding="utf-8")) for kind in ("lexica", "map", "guide", "notes")
+    extra = [json.loads(p.read_text(encoding="utf-8")) for kind in ("lexica", "map", "guide", "notes", "wordlist")
              for p in sorted(CONTENT.glob(f"{kind}/*/meta.json"))]
     out += ["", "## Lexicons, places, reading guides and notes", "",
             "Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, "

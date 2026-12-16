@@ -57,6 +57,16 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [ ] Commentaries from more traditions (Calvin and Rashi added; Ryle has no proofread copy; Catena Aurea waits on the CCEL decision)
 - [x] Josephus and the Apostolic Fathers
 
+**Word lookup** ([WORD_LOOKUP.md](WORD_LOOKUP.md))
+
+- [x] Phase 1: press and hold any word (not yet tried in a browser)
+- [ ] Phase 2: Greek in the background texts
+- [ ] Phase 3: French and other languages, as their Bibles are added
+
+**Bibles** ([BIBLES.md](BIBLES.md))
+
+- [ ] Settle the Danish 1931 Old Testament's rights
+
 **5. Waiting on others**
 
 - [ ] CCEL permission (Easton, Hitchcock, Catena Aurea, Nave) and STEPBible approval: requested by the owner on 2026-12-16; keep for later

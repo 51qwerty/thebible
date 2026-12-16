@@ -1,0 +1,37 @@
+import gzip
+import io
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import wiktionary  # noqa: E402
+
+
+def entry(word, pos="verb", gloss="g", forms=(), form_of=None):
+    sense = {"glosses": [gloss]}
+    if form_of:
+        sense["form_of"] = [{"word": form_of}]
+    return {"word": word, "pos": pos, "senses": [sense], "forms": [{"form": f} for f in forms], "lang_code": "en"}
+
+
+class Convert(unittest.TestCase):
+    def test_forms_lead_to_their_headword_and_only_needed_lines_are_kept(self):
+        rows = [entry("love", gloss="to hold dear", forms=["loveth"]), entry("begat", gloss="past of beget", form_of="beget"),
+                entry("beget", gloss="to father"), entry("zebra", pos="noun")]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(wiktionary, "CACHE", Path(tmp)):
+            with gzip.open(Path(tmp) / "en.jsonl.gz", "wt", encoding="utf-8") as f:
+                f.writelines(json.dumps(r) + "\n" for r in rows)
+            kept = io.BytesIO()
+            entries, links = wiktionary.convert("en", {"loveth", "begat"}, kept)
+        self.assertEqual(sorted(entries), ["begat", "beget", "love"])
+        self.assertEqual(links, {"loveth": ["love"], "begat": ["beget"]})
+        self.assertEqual(entries["love"], [["love", "verb", ["to hold dear"]]])
+        self.assertEqual([json.loads(x)["word"] for x in kept.getvalue().splitlines()], ["love", "begat", "beget"])
+
+
+if __name__ == "__main__":
+    unittest.main()

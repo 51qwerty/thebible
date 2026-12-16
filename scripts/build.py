@@ -34,7 +34,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -932,6 +932,21 @@ def build_word_dictionary(m):
     return public(m, h=h.hexdigest()[:8], features={"words": True})
 
 
+def build_wordlist(m):
+    """words/<id>/: a secondary dictionary for tapped words (scripts/wiktionary.py), in pieces keyed by the first letters:
+    e/<piece>.json.gz {key: [[headword, part of speech, [definitions]]]}, f/<piece>.json.gz {form: [keys]}."""
+    f = m["_dir"] / m["file"]
+    if not f.exists():
+        WARN.append(f"wordlist/{m['id']}: {f.name} not found, item skipped")
+        return None
+    data = json.loads(gzip.decompress(f.read_bytes()))
+    h, folder = hashlib.sha1(), OUT / "words" / m["id"]
+    index = {part: dump_shards(folder / part, data[part], h) if data[part] else [] for part in ("e", "f")}
+    dump(folder / "shards.json", index, h)
+    print(f"  wordlist {m['id']}: {len(data['e'])} headwords")
+    return public(m, h=h.hexdigest()[:8])
+
+
 # ---- works made of whole articles (encyclopedias, lexicons; scripts/articles.py) -------------------------------
 ARTICLE_SHARD = 900_000  # bytes of text in one file, before compression
 
@@ -1031,7 +1046,7 @@ def main(argv=None):
         ERR.append(f"duplicate id {dup!r}: every item id must be unique across all types")
     print(f"Building {len(items)} content items")
     ERR.extend(originals.drift())
-    words = lambda m: str(m.get("file", "")).endswith(".json.gz") and m.get("kind") != "articles"  # noqa: E731
+    words = lambda m: m["type"] == "lexicon" and str(m.get("file", "")).endswith(".json.gz") and m.get("kind") != "articles"  # noqa: E731
     VOCABULARY.clear()
     HEBREW_TOKENS.clear()
     ORIGINAL_IDS.clear()
@@ -1064,6 +1079,8 @@ def main(argv=None):
             r = build_background(m)
         elif t == "notes":
             r = build_notes(m)
+        elif t == "wordlist":
+            r = build_wordlist(m)
         elif m.get("kind") == "articles":
             r = build_articles(m)
         elif words(m):

@@ -17,6 +17,7 @@ import { findTopic } from './viewers/reader.js';
 // phone bottom sheet for study tools, word popup, offline download, renumbering notice (app shell block)
 import { decorate as toolDecorate, showTool, closeTools, isTool, initTools } from './ui/tools.js';
 import { showWordPop } from './ui/wordpop.js';
+import { initHoldLookup } from './ui/holdlookup.js';
 import { offlineSection } from './ui/offline.js';
 import { renumberNotice } from './ui/notice.js';
 
@@ -513,6 +514,7 @@ function buildSettings() {
     el('h2', {}, 'Settings'),
     el('label', { class: 'row' }, 'Default Bible', el('select', { onchange: (e) => { S.settings.bible = e.target.value; setDefault(S.settings.bible); persist(); } },
       ...itemsOf('bible', 'translation').filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
+    el('label', { class: 'row' }, el('input', { type: 'checkbox', checked: S.settings.hold !== false, onchange: (e) => { S.settings.hold = e.target.checked; persist(); } }), ' Press and hold a word to define it'),
     offlineSection(),
     el('fieldset', {}, el('legend', {}, 'Library position'), side('right', 'Right'), side('left', 'Left')),
     el('div', { class: 'row' }, el('span', {}, 'Text size'),
@@ -721,6 +723,7 @@ async function showEnvironment() {
   }
   showEnvironment();
   initTools(panesEl);
+  initHoldLookup(() => S.settings.hold !== false);
   bus.on('passage', () => { if (narrow()) closeTools(); }); // a verse chosen in a tool: show it in the reading
   renumberNotice();
   // The first visit reads its data before the worker is in control, so hand it the addresses to store (see sw.js).

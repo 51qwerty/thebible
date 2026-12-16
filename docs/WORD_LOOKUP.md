@@ -1,5 +1,27 @@
 # Tap any word: evaluation and plan
 
+## Phase 1: built 2026-12-16
+
+Press and hold a word in any text (or select it and press Alt+L). A plain tap does what it did before. Settings can turn it off.
+
+- **Order:** the printed dictionaries of the language come first. If they don't list a form, Wiktionary supplies its root and the root is looked up in them. Wiktionary's own definitions appear only when the printed dictionaries have nothing.
+- **Definitions:** English, Spanish, Portuguese, German, Russian, Italian, Dutch, Polish, Czech, Japanese, Korean, and Vietnamese use their own Wiktionary. Hebrew, Hungarian, Swedish, Danish, Norwegian, Swahili, Cherokee, Tagalog, and Latin use the English Wiktionary, so their Wiktionary definitions are in English.
+- **Code:** `scripts/wiktionary.py` (`fetch`, then `import`), `site/js/core/wordlookup.js`, `site/js/ui/holdlookup.js`.
+- **Sources:** the complete Wiktextract lines used are in `sources/wiktionary/` (354 MB). They're too large for git, so only Filebase and the machine that imported them hold them. Don't run `stage.py lock` without that folder, or it drops out of the lock file.
+
+Share of words answered in one Bible chapter per language (up to 250 words):
+
+| Coverage | Languages |
+|---|---|
+| 95% or more | English, Spanish, Portuguese, German, Russian, Italian, Dutch, Polish, Swedish, Vietnamese, Latin, Tagalog, Norwegian Nynorsk |
+| 82% to 93% | Korean, Hungarian, Danish, Norwegian Bokmål, Czech, Japanese |
+| 75% | Swahili |
+| 32% | Cherokee |
+
+Hebrew and Greek Bible words are answered by Strong's data. Greek outside the Bible is phase 2. Not yet tried in a real browser.
+
+## The evaluation this came from
+
 Request (2026-12-16): in every text, a tapped word opens a dictionary in the text's language, and in works with a Greek or Hebrew side, the reader can also reach the original-language lexicon. This document is a plan only. Nothing here is built.
 
 ## Verdict

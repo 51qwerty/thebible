@@ -6,6 +6,7 @@ import { store, download, today } from '../core/store.js';
 import { canEncrypt, encrypt, decrypt, isEncrypted } from './crypt.js';
 import { load } from '../core/state.js';
 import { plain } from '../core/text.js';
+import { htmlLang } from '../core/lang.js';
 import { defaultText } from '../ui/versions.js';
 import { asText, asDocx } from '../core/notesexport.js';
 
@@ -217,12 +218,13 @@ export default {
       const marks = store.bookmarks();
       const keys = [...new Set([...Object.keys(marks), ...Object.keys(notes), ...Object.keys(hl)])].sort(byPlace);
       const id = chosenText(textsOnScreen());
+      const textLang = id && htmlLang(item(id)); // of the verses quoted below
       const status = el('p', { class: 'muted', role: 'status' });
       const rows = keys.map((key) => {
         const r = refOf(key);
         const note = typeof notes[key] === 'string' ? notes[key] : '';
         const hidden = !!note && store.isPrivate(key) && !revealed.has(key);
-        const quote = el('span', { class: 'rt' });
+        const quote = el('span', { class: 'rt', lang: textLang });
         const kinds = [marks[key] ? 'bookmark' : null, note ? 'note' : null, hl[key] ? 'highlight' : null].filter(Boolean);
         const named = kinds.map((k) => (k === 'note' && !r.v ? 'chapter note' : k)).join(', ');
         const li = el('li', {},

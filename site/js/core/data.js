@@ -238,6 +238,23 @@ export async function wordPrefix(prefix, dictId) {
   return Object.keys(found).filter((k) => k.startsWith(p)).sort().slice(0, 12).map((k) => found[k][0][0]);
 }
 
+// ---- secondary dictionaries (scripts/wiktionary.py; gzipped pieces keyed by the first letters) ------------------
+async function wordPiece(id, part, key) {
+  const prefixes = (await getJSON(url('words', id, 'shards.json')))[part];
+  const chars = [...key];
+  for (let n = chars.length; n > 0; n--) {
+    const p = chars.slice(0, n).join('');
+    if (prefixes.includes(p)) return getPacked(url('words', id, `${part}/${hex(p)}.json.gz`));
+  }
+  return {};
+}
+// -> { entries: [[headword, part of speech, [definitions]]], lemmas: [keys this form leads to] }
+export async function getWordlist(id, key) {
+  if (!key) return { entries: [], lemmas: [] };
+  const [e, f] = await Promise.all([wordPiece(id, 'e', key), wordPiece(id, 'f', key)]);
+  return { entries: own(e, key) || [], lemmas: (own(f, key) || []).filter((l) => l !== key) };
+}
+
 // ---- background texts, not Scripture (gzipped; scripts/build.py build_background) --------------------------------------
 export const getBackground = (id, name) => getPacked(url('background', id, `${name}.json.gz`));
 

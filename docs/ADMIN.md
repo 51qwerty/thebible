@@ -8,7 +8,7 @@ content/<type>/<id>/
     <data files>  depend on the type (below)
 ```
 
-Types: `bible`, `translation`, `original`, `lexicon`, `crossrefs`, `commentary`, `sermon`, `notes` (see [NOTES.md](NOTES.md)), `map`, `manuscript`, `background` (texts that are not Scripture; see SOURCES.md).
+Types: `bible`, `translation`, `original`, `lexicon`, `crossrefs`, `commentary`, `sermon`, `notes` (see [NOTES.md](NOTES.md)), `wordlist` (see [WORD_LOOKUP.md](WORD_LOOKUP.md)), `map`, `manuscript`, `background` (texts that are not Scripture; see SOURCES.md).
 
 Bible texts that come from the public repositories listed in [SOURCES.md](SOURCES.md) are not added by hand: they are described in `config/sources.json` and created by `python3 scripts/sources.py sync` (their `meta.json` says `"managed": "sources"`). To turn one off, set `"enabled": false` in the registry; to add another from the same repositories, see SOURCES.md. Everything below is for content you bring yourself.
 

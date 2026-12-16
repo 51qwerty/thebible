@@ -50,8 +50,10 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 **4. Add large works** (after hosting task C2)
 - [ ] Translators' and study notes
-- [ ] ISBE and Easton
-- [ ] UBS and STEPBible lexicons and names
+- [x] ISBE
+- [ ] Easton and Hitchcock's Bible Names: CrossWire's modules are CCEL text, so they wait on the CCEL decision
+- [x] UBS dictionaries and handbooks
+- [ ] STEPBible lexicons and names: waits on your decision ([SOURCES.md](SOURCES.md#encyclopedia-lexicons-and-handbooks))
 - [ ] Commentaries from more traditions
 - [ ] Josephus and the Apostolic Fathers
 

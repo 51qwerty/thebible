@@ -309,6 +309,16 @@ def shards(out, items):
                 got.update(part)
             if got != data:
                 errors.append(f"{name}: the files do not add up to content/ ({len(data)} entries, {len(got)} written)")
+        elif r.get("features", {}).get("articles"):
+            want = json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes()))
+            folder = out / "articles" / i
+            rows = json.loads(gzip.decompress((folder / "index.json.gz").read_bytes()))
+            got = {}
+            for f in sorted({row[1] for row in rows}):
+                got.update(json.loads(gzip.decompress((folder / f"{f:03d}.json.gz").read_bytes())))
+            if ([[x[0], " ".join(x[1]), x[2]] for x in want] != [[x[0], x[2], x[3]] for x in rows]
+                    or got != {str(n): x[3] for n, x in enumerate(want)}):
+                errors.append(f"{name}: the files do not add up to content/")
         elif r.get("features", {}).get("words"):
             want = collections.Counter((h, t) for h, t, _ in json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes())))
             got, keys = _packed(out / "dict" / i / "e")

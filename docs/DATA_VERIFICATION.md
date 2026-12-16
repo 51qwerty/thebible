@@ -333,9 +333,20 @@ Chapters still differing from the KJV after `org+vul`: Danish 8 to 4, Czech (bkr
 
 Text: the commentary was rebuilt from `sources/mhenry` with `link_refs` off and compared with `content/commentary/mhenry` after replacing each `{Book.c.v|label}` by its label: 1,189 chapters, 4,608 entries, 0 differences in words and in spacing. Links: 75,196 in all (was 75,173; see below). Every link checked: the chapter and verse exist in KJV numbering, a label naming a book and numbers names those of its target, a bare number follows a link of the same book. 1 link fails (`Ps 68:28, 80, 17, 18`: Henry's own list; the 17 follows an unlinked 80). Seeded sample of 300 (seed 1): 0 mechanical failures; 40 read with their context, all plausible. One real fault was found and fixed: "(Ro 14:34, 1Ti 2:12)" linked the "1" of "1Ti" as Romans 14:1; the pattern no longer takes a number followed by a letter, and the file was regenerated (23 more links, no other change). Whether a link points to the verse the author meant cannot be tested by machine; the error rate above is for what can.
 
-### 15.5 "Probable Old Testament quotation" index
+### 15.5 Parallel passages (replaces the "probable quotation" guess)
 
-Best open source found: the Bible Quotation Database (github.com/spookylukey/bible-quotation-database, commit 4ef8a13), pairs from bible-researcher.com and kalvesmaki.com; licence: the data is placed in the public domain. 1,026 usable single-verse pairs over 530 NT verses. Compared with the heuristic (215 pairs, 174 NT verses): pair precision 63.3%, pair recall 13.3%; by NT verse precision 74.1%, recall 24.3% (`scripts/verify/quotes_compare.py`). The heuristic finds few quotations but most of what it finds is listed. Not replaced; the list could be added as a second source (verses in English numbering; LXX-based quotations are listed under English numbers, so some mismatches are numbering).
+The guess (shared wording in the KJV, `xrefs_index.py`) and `scripts/verify/quotes_compare.py` were removed on 2026-12-16. Its earlier score against the Bible Quotation Database (spookylukey, commit 4ef8a13) was: pair precision 63.3%, recall 13.3%.
+
+In its place: the UBS Parallel Passage Database (github.com/ubsicap/ubs-open-license, commit b5ec693, `parallel passages/`, CC BY-SA 4.0), unchanged in `sources/ubs-open-license/`, converted by `scripts/parallels.py`: 2,193 groups, 5,266 references, of which 249 groups hold both Old and New Testament passages. The file gives a group no kind (parallel or quotation), so the site claims none.
+
+**Removed list against the new data** (NT verse, OT verse; before removal): the guess had 215 pairs over 174 NT verses. The mixed UBS groups give 498 pairs over 365 NT verses. 120 pairs are in both (55.8% of the guess, 24.1% of UBS); 115 NT verses are in both. 95 guessed pairs are in no UBS group. This does not show that they are wrong: the two lists differ in scope.
+
+**Numbering.** References are in Hebrew (BHS) and Greek NT numbering and go through `versify.org_to_english`. Checked:
+- every verse exists in KJV numbering: 0 unmapped;
+- word-mark length against the word count of the same verse in `sources/morphhb` (groups without Greek): 2,495 of 2,522 references agree to within one word as numbered, against about 800 when shifted one verse either way; for Greek references against Nestle 1904, 2,354 of 2,470 agree to within two words (about 500 when shifted);
+- against `VerseMap.xml`: the only differences are 1 Kgs 22:21 (shown as 22:21-22, as for the Hebrew text) and the titles of Ps 18 and 53 (shown with verse 1, as everywhere on the site).
+
+Not checked: whether each group's passages are really parallel, and the word counts of Old Testament references in mixed groups (the source's marks there may count Septuagint words; their numbering was checked only against the verse tables).
 
 ### 15.6 Strong's and Webster
 

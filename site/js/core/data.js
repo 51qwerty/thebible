@@ -46,9 +46,10 @@ export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text
 // Footnotes, headings, psalm titles and added words that a text's source file has, for one book.
 export const getExtra = (id, b) => (item(id)?.features?.extra?.includes(b) ? getShard('text', id, `${b}.extra.json`).catch(() => ({})) : Promise.resolve({}));
 export const getXrefs = (id, b) => (item(id)?.books?.includes(b) ? getJSON(url('xrefs', id, `${b}.json`)).catch(() => ({})) : Promise.resolve({}));
-// Verses that point at a verse of book b ({ "c.v": [sources] }), and the NT verses that probably quote the OT (see scripts/xrefs_index.py).
+// Verses that point at a verse of book b ({ "c.v": [sources] }); see scripts/xrefs_index.py.
 export const getCitedBy = (id, b) => (item(id)?.features?.cited?.includes(b) ? getPacked(url('xrefs', id, `by/${b}.json.gz`)).catch(() => ({})) : Promise.resolve({}));
-export const getQuotes = (id) => (item(id)?.features?.quotes ? getJSON(url('xrefs', id, 'quotes.json')).catch(() => ({})) : Promise.resolve({}));
+// Groups of parallel passages (scripts/parallels.py); null when the file cannot be loaded.
+export const getParallels = (id) => getJSON(url('parallels', id, 'groups.json')).catch(() => null);
 // Verses (in Bible order) whose cross references include the verse `at`, also as part of a range.
 export async function getIncoming(id, at) {
   const order = books().map((b) => b.id).filter((b) => item(id)?.books?.includes(b));

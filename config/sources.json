@@ -317,7 +317,7 @@
    "license_url": "http://www.tanach.us/License.html",
    "attribution": "Hebrew Leningrad Codex, tanach.us. \"All biblical Hebrew text, in any format, may be viewed or copied without restriction. Citation...is appreciated. Please include the version number, 26.0, as a reference.\"",
    "description": "Plain text only. The source file has no spaces between words and no Strong's numbers, so it cannot be used word by word. The Westminster Leningrad Codex already in this site remains the interlinear Hebrew.",
-   "note": "Words run together in the source file; morpheme breaks are marked with a slash.",
+   "note": "Words run together in the source file; morpheme breaks are marked with a slash.", "rights": {"read": true, "copy": true, "share": true, "print": true, "redistribute": true, "conditions": "cite version 26.0", "line": "The publisher says this text may be viewed or copied without restriction; please cite it as Hebrew Leningrad Codex, version 26.0 (tanach.us)."},
    "type": "bible",
    "enabled": true,
    "versification": "org"

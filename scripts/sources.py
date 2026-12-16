@@ -329,7 +329,7 @@ def import_item(reg, it, force=False, adopt=False):
 def write_meta(reg, it, mf, key, file, **extra):
     r = reg["repos"][it["repo"]]
     meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
-                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification") if k in it}
+                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification", "rights") if k in it}
     meta.update(
         source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
         source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],

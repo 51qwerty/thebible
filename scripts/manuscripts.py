@@ -45,6 +45,31 @@ FILES = {
     "sinaiticus.json": f"https://iiif.archive.org/iiif/{SINAI}/manifest.json",
     "sinaiticus-ntvmr.xml": "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/liste/search/?docID=20001&detail=page",
 }
+# OPenn (University of Pennsylvania) publishes each manuscript with a TEI description that states its licence.
+OPENN = "https://openn.library.upenn.edu/Data"
+# Cairo Genizah fragments whose catalogue title is a Bible passage (commentaries, midrash and liturgy are left out).
+GENIZAH = {
+    "0002": "h002 h004 h005 h006 h007 h008 h009 h010 h012a h012b h014 h015 h016 h017 h018 h019 h020 h021 h022 h023 h024 h026 "
+            "h027 h028 h029 h030 h031 h032 h033 h034 h035 h036 h040 h041 h043 h044 h045 h046 h333 h444 82_313_25 85_126_13a 85_126_39",
+    "0016": "e16514"}
+# British Library Hebrew manuscripts. In the first list the catalogue's page for a book is where that book starts; in the
+# second the manuscript is in pieces, so only entries that give their own verses are used.
+BRITISH = ("or_4445 or_2363 or_2540 add_ms_4708 add_ms_15451 add_ms_9398 add_ms_26879 harley_ms_5506 arundel_or_2 add_ms_9400 "
+           "add_ms_9403 harley_ms_5721 harley_ms_5520 add_ms_27031").split()
+BRITISH_PARTS = "add_ms_16915 or_2542".split()
+PENN_GOSPELS = ["kcajs_rar_ms189", "kcajs_rar_ms169"]
+TEI_FILES = ([(r, i) for r, ids in GENIZAH.items() for i in ids.split()] + [("0047", i) for i in BRITISH + BRITISH_PARTS]
+             + [("0002", i) for i in PENN_GOSPELS])
+FILES.update({f"openn/{r}-{i}.xml": f"{OPENN}/{r}/{i}/data/{i}_TEI.xml" for r, i in TEI_FILES})
+
+BODLEY = "https://digital.bodleian.ox.ac.uk/objects"
+BODLEY_IDS = {"lambda": "87e778b1-66a4-4aec-8eb8-ab6faacef25f", "laud": "55b2e494-4845-403e-9ba6-d812bda79329",
+              "oxon": "777ab50a-7451-45c3-a755-ada79753af55", "selden": "12e49e0a-4075-4fbe-ba26-d91dfa6d4f27"}
+FILES.update({f"bodleian-{k}.json": f"https://iiif.bodleian.ox.ac.uk/iiif/manifest/{v}.json" for k, v in BODLEY_IDS.items()})
+NTVMR = "https://ntvmr.uni-muenster.de/community/vmr/api/metadata/liste/search/?docID={}&detail=page"
+FILES.update({"lambda-ntvmr.xml": NTVMR.format(20039), "laud-ntvmr.xml": NTVMR.format(20008),
+              "buchanan.json": f"{CUDL}/iiif/MS-OO-00001-00001", "kk-1-24.json": f"{CUDL}/iiif/MS-KK-00001-00024"})
+
 CBL_QUERY = {"query": "PI:BP_* AND ISWORK:true", "count": 2000, "resultFields": ["PI", "LABEL"]}
 
 # Held by institutions that require permission (or whose terms could not be read): a link, never a copy.
@@ -61,6 +86,16 @@ LINKS = [
     ("Codex Sinaiticus (4th century)", "https://codexsinaiticus.org/", ORDER[:66], "All the New Testament, much of the Old."),
     ("Codex Vaticanus (4th century)", "https://digi.vatlib.it/view/MSS_Vat.gr.1209", ORDER[:66],
      "Vatican Library. Most of both Testaments; the end of the New Testament is lost."),
+    ("Every Greek New Testament manuscript, catalogued", "https://ntvmr.uni-muenster.de/manuscript-workspace", NT,
+     "INTF New Testament Virtual Manuscript Room. Its images may not be used elsewhere without the holder's permission."),
+    ("P49 (Ephesians), Yale University Library", "https://collections.library.yale.edu/catalog/33171852", ["Eph"], ""),
+    ("P50 (Acts), Yale University Library", "https://collections.library.yale.edu/catalog/33163769", ["Acts"], ""),
+    ("P24 (Revelation), Yale Divinity Library", "https://digital.library.yale.edu/catalog/17147600", ["Rev"], ""),
+    ("P9 (1 John), Houghton Library", "https://iiif.lib.harvard.edu/manifests/view/drs:10651370", ["1John"], ""),
+    ("P10 (Romans), Houghton Library", "https://iiif.lib.harvard.edu/manifests/view/drs:7456384", ["Rom"], ""),
+    ("P20 (James), Princeton University Library", "https://dpul.princeton.edu/papyri/catalog/sb397c77k", ["Jas"], ""),
+    ("Genesis in Greek uncials, fragment (10th century)", f"{BODLEY}/403c2c20-5072-4ad2-831d-a43edbdfcf47/", ["Gen"],
+     "Bodleian Libraries, MS. Auct. T. inf. 2. 1. Not matched to chapters."),
     ("P52, the oldest fragment of John (John 18)", "https://www.digitalcollections.manchester.ac.uk/view/MS-GREEK-P-00457", ["John"],
      "University of Manchester Library."),
     ("P66 (John), Bodmer Library", "https://bodmerlab.unige.ch/", ["John"], "Bodmer Lab."),
@@ -96,6 +131,7 @@ def check_pins(accept=False):
 
 def fetch(accept=False):
     (RAW / "cbl").mkdir(parents=True, exist_ok=True)
+    (RAW / "openn").mkdir(exist_ok=True)
     for name, url in FILES.items():
         if not (RAW / name).exists():
             (RAW / name).write_bytes(get(url))
@@ -365,6 +401,190 @@ def sinaiticus():
     return out
 
 
+# ---- more manuscripts --------------------------------------------------------------------------------------------
+TEI = {"t": "http://www.tei-c.org/ns/1.0"}
+
+
+def text_of(e):
+    return " ".join("".join(e.itertext()).split()) if e is not None else ""
+
+
+class Openn:
+    """One OPenn manuscript: what its TEI description says, and the addresses of its images."""
+
+    def __init__(self, repo, ident):
+        root = ET.parse(RAW / "openn" / f"{repo}-{ident}.xml").getroot()
+        licence = root.find(".//t:licence", TEI)  # the first one is for the images
+        target = "" if licence is None else licence.get("target") or ""
+        if not re.search(r"creativecommons\.org/(publicdomain/|licenses/by(-sa)?/)", target):
+            sys.exit(f"openn/{repo}-{ident}.xml: the images carry no open licence")
+        by = re.search(r"/licenses/(by(?:-sa)?)/([\d.]+)", target)
+        self.licence = f"; image CC {by[1].upper()} {by[2]}" if by else ""
+        self.base, self.page = f"{OPENN}/{repo}/{ident}/data/", f"{OPENN}/{repo}/html/{ident}.html"
+        self.shelf = text_of(root.find(".//t:msIdentifier/t:idno[@type='call-number']", TEI))
+        self.date = text_of(root.find(".//t:origDate", TEI))
+        self.summary = text_of(root.find(".//t:msContents/t:summary", TEI))
+        self.items = []  # (title, the folio it starts on or None)
+        for item in root.iterfind(".//t:msItem", TEI):
+            locus = item.find("t:locus", TEI)
+            self.items.append((text_of(item.find("t:title", TEI)),
+                               None if locus is None else (locus.get("from") or text_of(locus))))
+        self.surfaces = {}
+        for surface in root.iterfind(".//t:surface", TEI):
+            urls = [g.get("url") for g in surface.iterfind("t:graphic", TEI)]
+            web = next((u for u in urls if u.startswith("web/")), None)
+            if web:
+                thumb = next((u for u in urls if u.startswith("thumb/")), web)
+                self.surfaces[surface.get("n")] = (self.base + web, self.base + thumb)
+
+    def image(self, side, refs, label):
+        url, thumb = self.surfaces[side]
+        dated = f" (catalogue date: {self.date})" if self.date else ""
+        return {"ref": refs, "label": f"{self.shelf}, {side}: {label}{dated}{self.licence}", "url": url, "thumb": thumb, "page": self.page}
+
+
+PASSAGE = re.compile(r"(?:[12] )?(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Samuel|Kings|Isaiah|Jeremiah|"
+                     r"Ezekiel|Psalms|Job|Proverbs|Ruth|Song of Solomon|Lamentations|Ecclesiastes|Esther|Daniel) \d")
+
+
+def passage_refs(title):
+    """Chapters named by a catalogue title such as 'Targum Onkelos, Leviticus 4:10-8:' or '1st Kings 1:29-2:13'."""
+    t = title.replace("1st ", "1 ").replace("2nd ", "2 ")
+    m = PASSAGE.search(t)
+    if not m:
+        return []
+    refs = []
+    for part in t[m.start():].split(";"):
+        found = chapters(part, greek_psalms=False)
+        long = re.search(r"(\d+)[.:]\d+\s*-\s*(\d+)[.:]\d+", part)
+        if found and long:  # chapters() stops after six; a fragment's title can span more
+            book = found[0].split(".")[0]
+            found = [f"{book}.{c}" for c in range(int(long[1]), int(long[2]) + 1)]
+        refs += found
+    return list(dict.fromkeys(refs))
+
+
+def genizah():
+    out = []
+    for repo, ids in GENIZAH.items():
+        for ident in ids.split():
+            ms = Openn(repo, ident)
+            title = ms.items[0][0]
+            refs = passage_refs(title)
+            if not refs:
+                sys.exit(f"openn/{repo}-{ident}.xml: no passage in the title {title!r}")
+            out += [ms.image(side, refs, title) for side in ms.surfaces]
+    return out
+
+
+PART_BOOKS = {"samuel": "1Sam", "kings": "1Kgs", "chronicles": "1Chr", "habakuk": "Hab", "ezranehemiah": "Ezra",
+              "obadiahjonah": "Obad"}
+
+
+def british():
+    out = []
+    for ident in BRITISH + BRITISH_PARTS:
+        ms = Openn("0047", ident)
+        work = re.sub(r"\s*\([^()]*[\u0590-\u05ff][^()]*\)", "", ms.items[0][0])  # drop the Hebrew repeat of the title
+        for title, folio in ms.items[1:]:
+            if folio not in ms.surfaces:
+                continue
+            plain_title = re.sub(r"\s*\(.*?\)", "", title).strip()
+            book = PART_BOOKS.get(_key(plain_title)) or BOOKS.get(_key(plain_title))
+            if book and ident in BRITISH:
+                out.append(ms.image(folio, [f"{book}.1"], f"{work}; {title} begins"))
+            elif re.match(r"[A-Z][a-z]+ \(?\d+:", title):  # the catalogue gives the verses
+                refs = chapters(title.replace("(", "").replace(")", ""), greek_psalms=False)
+                if refs:  # the folio is where the passage starts, so only its first chapter is claimed
+                    out.append(ms.image(folio, refs[:1], f"{work}; {title} begins"))
+    return out
+
+
+def penn_gospels():
+    """Two later copies of Mark. The first chapter pictured comes from the catalogue's summary."""
+    out = []
+    for ident, ref in zip(PENN_GOSPELS, ("Mark.1", "Mark.2")):
+        ms = Openn("0002", ident)
+        out.append(ms.image("1r", [ref], ms.summary.rstrip(".")))
+    return out
+
+
+def bodleian(key):
+    """(canvas label -> {url, thumb, page}, manifest)"""
+    m = load(f"bodleian-{key}.json")
+    if "creativecommons.org/licenses/by-nc/4.0" not in str(m.get("attribution")):
+        sys.exit(f"bodleian-{key}.json: the licence is no longer CC BY-NC 4.0")
+    pages = {}
+    for c in m["sequences"][0]["canvases"]:
+        service = c["images"][0]["resource"]["service"]["@id"]
+        surface = c["@id"].rsplit("/", 1)[-1].removesuffix(".json")
+        pages[c["label"]] = {"url": f"{service}/full/1400,/0/default.jpg", "thumb": f"{service}/full/400,/0/default.jpg",
+                             "page": f"{BODLEY}/{BODLEY_IDS[key]}/surfaces/{surface}/", "canvas": c["@id"]}
+    return pages, m
+
+
+def bodleian_image(page, refs, label):
+    return {"ref": refs, "label": label, "url": page["url"], "thumb": page["thumb"], "page": page["page"]}
+
+
+def uncials():
+    out = []
+    for key, name in (("lambda", "Codex Tischendorfianus III (039), MS. Auct. T. inf. 1. 1"),
+                      ("laud", "Codex Laudianus (08), MS. Laud Gr. 35, Latin and Greek")):
+        pages, _ = bodleian(key)
+        for p in ET.parse(RAW / f"{key}-ntvmr.xml").getroot().iter("page"):
+            content, folio = p.get("indexContent") or "", p.get("folio")
+            refs = chapters(content, greek_psalms=False)
+            if refs and f"fol. {folio}" in pages:
+                out.append(bodleian_image(pages[f"fol. {folio}"], refs, f"{name}, fol. {folio}: {content}"))
+    return out
+
+
+def cudl_books(name, manuscript, shelf):
+    """One picture per book: the page where the manifest says the book begins."""
+    m = load(name)
+    words = str(m.get("attribution"))
+    if "CC BY-NC" not in words or "All rights reserved" in words:
+        sys.exit(f"{name}: the images are no longer offered under CC BY-NC")
+    canvases = m["sequences"][0]["canvases"]
+    number = {c["@id"]: i for i, c in enumerate(canvases)}
+    out = []
+    for s in m.get("structures", []):
+        title = s.get("label", "").removeprefix("Gospel of ")
+        book = BOOKS.get(_key(title))
+        if not book or not s.get("canvases"):
+            continue
+        i = number[s["canvases"][0]]
+        jp2 = canvases[i]["images"][0]["resource"]["@id"].rsplit("/", 1)[-1]
+        out.append(cudl_image(jp2, f"{shelf}, {canvases[i]['label']}: {title} begins", [f"{book}.1"],
+                              f"{CUDL}/view/{manuscript}/{i + 1}"))
+    return out
+
+
+def syriac():
+    return cudl_books("buchanan.json", "MS-OO-00001-00001", "Buchanan Bible, Oo.1.1,2")
+
+
+def latin():
+    out = cudl_books("kk-1-24.json", "MS-KK-00001-00024", "Gospel book, Kk.1.24")
+    pages, m = bodleian("oxon")
+    by_canvas = {p["canvas"]: (label, p) for label, p in pages.items()}
+    for s in m["structures"]:
+        book = BOOKS.get(_key(s.get("label", "")))
+        if book and s.get("canvases"):
+            label, page = by_canvas[s["canvases"][0]]
+            out.append(bodleian_image(page, [f"{book}.1"], f"Codex Oxoniensis, MS. Auct. D. 2. 14, {label}: {s['label']} begins"))
+    pages, m = bodleian("selden")
+    if "pp. 1" not in str(m["metadata"]):
+        sys.exit("bodleian-selden.json: the catalogue no longer says that Acts starts on p. 1")
+    out.append(bodleian_image(pages["p. 1"], ["Acts.1"], "Acts (Vulgate), MS. Selden Supra 30, p. 1: Acts begins"))
+    return out
+
+
+def linked(name, url, books, note=""):
+    return {"name": name, "url": url, "books": books, "note": note}
+
+
 ITEMS = [
     ("kennicott-bible", kennicott, {
         "name": "Kennicott Bible (1476): the whole Hebrew Old Testament", "short": "Kennicott", "lang": "he", "order": 0,
@@ -401,6 +621,55 @@ ITEMS = [
         "description": "Photographs of a 4th or 5th century Greek codex, in its order: Matthew, John, Luke, Mark. Pages whose printed caption could not be read are not listed.",
         "license": "Public domain", "attribution": "Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.",
         "source_url": f"https://archive.org/details/{WASH}"}),
+    ("genizah-penn", genizah, {
+        "name": "Cairo Genizah Bible fragments (University of Pennsylvania)", "short": "Genizah", "lang": "he", "order": 6,
+        "description": "Fragments of Bibles, Targums and Arabic translations in Hebrew letters. Passages are the catalogue's titles.",
+        "license": "Public domain, or CC BY or BY-SA where a picture's caption says so",
+        "license_url": "https://openn.library.upenn.edu/ReadMe.html",
+        "attribution": "Images and descriptions: University of Pennsylvania Libraries, OPenn. Descriptions CC BY 4.0.",
+        "source_url": "https://openn.library.upenn.edu/html/genizah_contents.html"}),
+    ("british-library-hebrew", british, {
+        "name": "Hebrew Bibles and Targums (British Library)", "short": "BL Hebrew", "lang": "he", "order": 6.1,
+        "description": "Only the page where the catalogue says a book or passage begins is shown. Follow \"at the holder\" "
+                       "for the rest of the manuscript.",
+        "license": "Public domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attribution": "British Library images and descriptions (CC0), from OPenn, University of Pennsylvania Libraries.",
+        "source_url": "https://openn.library.upenn.edu/html/0047.html",
+        "links": [
+            linked("Or 9879, the First Gaster Bible (fragments)", f"{OPENN}/0047/html/or_9879.html", OT),
+            linked("Or 9882, Bible fragments", f"{OPENN}/0047/html/or_9882.html", OT),
+            linked("Or 9881, three fragments of the Pentateuch", f"{OPENN}/0047/html/or_9881.html", OT[:5]),
+            linked("Add MS 4707, Pentateuch scroll", f"{OPENN}/0047/html/add_ms_4707.html", OT[:5]),
+            linked("Or 11016, fragment of Psalms", f"{OPENN}/0047/html/or_11016.html", ["Ps"])]}),
+    ("bodleian-uncials", uncials, {
+        "name": "Greek uncials at the Bodleian: Luke, John and Acts", "short": "Uncials", "lang": "grc", "order": 6.2,
+        "description": "Codex Tischendorfianus III (Luke and John) and Codex Laudianus (Acts).",
+        "license": "CC BY-NC 4.0 (non-commercial use only)", "license_url": NC,
+        "attribution": "Photo: © Bodleian Libraries, University of Oxford, CC BY-NC 4.0. Verse index: INTF New Testament Virtual "
+                       "Manuscript Room.",
+        "source_url": f"{BODLEY}/{BODLEY_IDS['laud']}/"}),
+    ("syriac-buchanan", syriac, {
+        "name": "Buchanan Bible (Syriac, about the 12th century)", "short": "Syriac", "lang": "syr", "order": 6.3,
+        "description": "A Bible in Syriac. Only the first page of each book is shown, as listed by the Library.",
+        "license": "CC BY-NC 4.0 (non-commercial use only)", "license_url": NC,
+        "attribution": "Cambridge University Library, MS Oo.1.1,2, CC BY-NC 4.0.",
+        "source_url": f"{CUDL}/view/MS-OO-00001-00001/1"}),
+    ("latin-gospels", latin, {
+        "name": "Early Latin Gospels and Acts (6th to 8th century)", "short": "Latin", "lang": "la", "order": 6.4,
+        "description": "Only the first page of each book is shown, as listed by the holder.",
+        "license": "CC BY-NC 4.0 (non-commercial use only)", "license_url": NC,
+        "attribution": "Cambridge University Library (MS Kk.1.24) and © Bodleian Libraries, University of Oxford, CC BY-NC 4.0.",
+        "source_url": f"{BODLEY}/{BODLEY_IDS['oxon']}/"}),
+    ("penn-mark", penn_gospels, {
+        "name": "Mark in Coptic and in Arabic (18th to 19th century)", "short": "Coptic", "order": 6.5,
+        "description": "Two later copies. Only the first page is shown.",
+        "license": "Public domain", "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+        "attribution": "Images: University of Pennsylvania Libraries, OPenn. Descriptions © University of Pennsylvania Libraries, CC BY 4.0.",
+        "source_url": f"{OPENN}/0002/html/kcajs_rar_ms189.html",
+        "links": [
+            linked("Selections from the New Testament and Psalms in Coptic (Columbia)", f"{OPENN}/0032/html/ms_or_397.html",
+                   NT + ["Ps"]),
+            linked("The four Gospels in Arabic, 1792", f"{OPENN}/0002/html/kcajs_rar_ms168.html", NT[:4])]}),
 ]
 
 ALEXANDRINUS = {
@@ -434,7 +703,8 @@ def build():
     write("manuscripts-elsewhere", {
         "name": "More manuscripts, on their holders' sites", "short": "Elsewhere", "order": 9,
         "description": "These holders require permission to republish, or their terms could not be read, so the site links to them.",
-        "links": [{"name": n, "url": u, "books": b, "note": note} for n, u, b, note in LINKS]})
+        "links": [{"name": n, "url": u, "books": b, "note": note} for n, u, b, note in LINKS],
+        "license": "Links only; nothing is republished here", "source": "Links to the holding libraries' own sites"})
 
 
 if __name__ == "__main__":

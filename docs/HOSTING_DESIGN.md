@@ -60,7 +60,7 @@ After changing anything under `content/` or `sources/`: `stage.py lock`, commit 
 
 ## Growth (Phase C)
 - The manifest names a base address per content item, so content can be spread over more Workers. The account's cap on Workers is not checked yet.
-- Loaders ask for a logical key, and small files are bundled to about 1 MB where that does not make a reader download much more than asked for.
+- Done: the deploy builds with `--pack --bundle`. `scripts/bundle.py` joins each item's small files into bundles of about 600 KB (plain JSON) or 256 KB (gzipped) and writes a `_bundles.json` index; `site/js/core/bundles.js` answers the app's requests from them. This takes the site from about 16,100 files to about 1,450. Reading one small file downloads its whole bundle, which is then cached. A local build without `--bundle` is unchanged.
 - Builds are incremental: an item is rebuilt only when its raw files or its converter change.
 - Large images and map tiles may need their own home.
 

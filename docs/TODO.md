@@ -21,7 +21,7 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 
 **Phase C: growth**
 - [ ] C1. Base address per content item in the manifest
-- [ ] C2. Loaders ask for logical keys; bundle small files
+- [x] C2. Loaders ask for logical keys; bundle small files (`build.py --bundle`; not yet checked in a browser)
 - [ ] C3. Incremental builds per content item
 
 ## Content phases

@@ -28,6 +28,7 @@ from convert import LIMIT
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from searchindex import build as search_index
 import xrefs_index
+from bundle import bundle
 from versify import kjv_counts, overrides_for, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1017,6 +1018,7 @@ def main(argv=None):
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--pack", action="store_true", help="store the large text shards gzipped (.json.gz); the content is identical")
     ap.add_argument("--site-limit-mb", type=int, default=SITE_LIMIT_MB, help="fail when the built site is larger (the deploy uses the default)")
+    ap.add_argument("--bundle", action="store_true", help="join small data files (scripts/bundle.py), as the deploy does")
     args = ap.parse_args(argv)
     OUT = Path(args.out)
     PACK = args.pack
@@ -1116,6 +1118,8 @@ def main(argv=None):
     base = args.data_base.strip()
     if base and not re.match(r"^https://[^/\s]+/(\S*/)?$", base):
         sys.exit(f"--data-base must be an https address ending with /, got {base!r}")
+    if args.bundle and not ERR:  # after the checks, which read the files one by one
+        bundle(OUT, [r for _, r in built])
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
     write_shell()
 

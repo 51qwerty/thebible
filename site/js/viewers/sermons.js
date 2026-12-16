@@ -1,6 +1,7 @@
 import { el, norm } from '../core/dom.js';
 import { item, dataUrl } from '../core/data.js';
 import { bookOf, parseRef } from '../core/refs.js';
+import { dataFetch } from '../core/bundles.js';
 import * as bus from '../core/bus.js';
 
 // Sermons found by Bible passage (scripts/build.py build_sermon). Files, all gzipped:
@@ -13,7 +14,7 @@ const PAGE = 100;
 const files = new Map();
 async function packed(url) {
   if (!files.has(url)) {
-    files.set(url, fetch(url).then(async (r) => {
+    files.set(url, dataFetch(url).then(async (r) => {
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       const bytes = new Uint8Array(await r.arrayBuffer());
       if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes)); // a server that unpacks it

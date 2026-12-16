@@ -56,7 +56,7 @@ jobs:
 
       - name: Build # no secrets in this step
         run: |
-          python scripts/build.py --strict --pack
+          python scripts/build.py --strict --pack --bundle
           printf '{"env": "%s", "tag": "%s", "sha": "%s", "built": "%s"}\n' "$ENV_NAME" "$ENV_NAME" "$(git rev-parse HEAD)" "$(date -u +%Y-%m-%dT%H:%MZ)" > site/build-info.json
 
       - name: Check the Cloudflare static file limits

@@ -2,6 +2,7 @@
 import { fold } from './fold.js';
 import { baseLang } from './lang.js';
 import { books, parseOsis } from './refs.js';
+import { dataFetch, useItems } from './bundles.js';
 
 const cache = new Map();
 let M;
@@ -15,7 +16,7 @@ export const dataUrl = (rel) => (BASE && rel.startsWith('data/') && !OWN.has(rel
 
 function getJSON(url) {
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
+    cache.set(url, dataFetch(url).then((r) => {
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       return r.json();
     }).catch((e) => { cache.delete(url); throw e; }));
@@ -25,6 +26,7 @@ function getJSON(url) {
 
 export async function loadManifest() { M = await getJSON('data/manifest.json'); BASE = typeof M.dataBase === 'string' ? M.dataBase : ''; return M; }
 export const manifest = () => M;
+useItems((id) => M?.items.find((i) => i.id === id));
 export const item = (id) => M.items.find((i) => i.id === id);
 export const itemsOf = (...types) => M.items.filter((i) => types.includes(i.type));
 export const lexicon = (kind) => M.items.find((i) => i.type === 'lexicon' && i.kind === kind);
@@ -182,7 +184,7 @@ export const wordDicts = (lang) => itemsOf('lexicon').filter((i) => i.features?.
 // The files are stored gzipped to save space; a server that unpacks them itself is fine too.
 async function getPacked(u) {
   if (!cache.has(u)) {
-    cache.set(u, fetch(u).then(async (r) => {
+    cache.set(u, dataFetch(u).then(async (r) => {
       if (!r.ok) throw new Error(`${r.status} ${u}`);
       const bytes = new Uint8Array(await r.arrayBuffer());
       if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));

@@ -64,6 +64,7 @@ Pushing a branch doesn't publish anything. For setup and rollback, see [Hosting]
 | To | Read |
 |---|---|
 | Add or edit content | [Admin guide](docs/ADMIN.md) |
+| Update the translators' and study notes | [Notes](docs/NOTES.md) |
 | Check licenses and credits | [Sources](docs/SOURCES.md), [NOTICE](NOTICE.md) |
 | Publish the site | [Hosting](docs/HOSTING.md) |
 | See what's planned | [To-do list](docs/TODO.md), [Content plan](docs/CONTENT_PLAN.md) |

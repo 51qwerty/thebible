@@ -381,3 +381,7 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 .bgtext h4 { margin: 1.2rem 0 .3rem; font: 600 calc(.95rem * var(--size)) var(--sans); }
 .bgmark { all: unset; cursor: pointer; color: var(--accent); padding: 0 .15rem; vertical-align: super; font-size: .75em; } .bgmark:focus-visible { outline: 2px solid var(--accent); }
 .bgnote { color: var(--muted); font-size: .85em; }
+
+/* translators' and study notes */
+.studynotes .entry .orig { font-size: calc(1.3rem * var(--size)); margin: 0 0 .3rem; }
+.studynotes table { border-collapse: collapse; display: block; overflow-x: auto; } .studynotes td { border: 1px solid var(--rule); padding: .2rem .5rem; vertical-align: top; }

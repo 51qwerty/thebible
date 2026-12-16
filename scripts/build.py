@@ -33,7 +33,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -576,6 +576,26 @@ def build_guide(m):
     return public(m, h=h.hexdigest()[:8])
 
 
+def build_notes(m):
+    """Translators' notes and study notes (scripts/studynotes.py): one gzipped file per book (or one of articles), copied
+    byte for byte from content/ and read with getPacked."""
+    h, books = hashlib.sha1(), []
+    files = sorted(m["_dir"].glob("*.json.gz"))
+    if not files:
+        WARN.append(f"notes/{m['id']}: no *.json.gz files, item skipped")
+        return None
+    folder = OUT / "notes" / m["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        data = f.read_bytes()
+        (folder / f.name).write_bytes(data)
+        ALL.update(data)
+        h.update(data)
+        if m.get("kind") == "verses":
+            books.append(f.name[: -len(".json.gz")])
+    return public(m, h=h.hexdigest()[:8], **({"books": [b for b in ORDER if b in books]} if books else {}))
+
+
 def build_map(m):
     f = m["_dir"] / m.get("file", "places.json")
     if not f.exists():
@@ -1007,6 +1027,8 @@ def main(argv=None):
             r = build_sermon(m)
         elif t == "background":
             r = build_background(m)
+        elif t == "notes":
+            r = build_notes(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":

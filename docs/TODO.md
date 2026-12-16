@@ -57,7 +57,11 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [ ] Commentaries from more traditions (Calvin and Rashi added; Ryle has no proofread copy; Catena Aurea waits on the CCEL decision)
 - [x] Josephus and the Apostolic Fathers
 
-**5. Waiting on you**
+**5. Waiting on others**
+
+- [ ] CCEL permission (Easton, Hitchcock, Catena Aurea, Nave) and STEPBible approval: requested by the owner on 2026-12-16; keep for later
+
+**6. Waiting on you**
 - [ ] Decide on UBS Bible routes, non-commercial licenses, CCEL permission, and archaeology
 
 **Later**

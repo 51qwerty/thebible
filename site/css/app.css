@@ -387,3 +387,11 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 .studynotes table { border-collapse: collapse; display: block; overflow-x: auto; } .studynotes td { border: 1px solid var(--rule); padding: .2rem .5rem; vertical-align: top; }
 
 .guide pre { white-space: pre-wrap; font: inherit; margin: .6rem 0 .6rem 1.5rem; } .guide table { border-collapse: collapse; } .guide td { padding: .15rem .5rem; vertical-align: top; } .guide .scrollx { overflow-x: auto; }
+
+/* "PDF (print)" in the notes pane: only the notes are printed */
+.notes-print { display: none; }
+@media print {
+  body.printing-notes > :not(.notes-print) { display: none !important; }
+  body.printing-notes .notes-print { display: block; }
+  .notes-print h2 { font-size: 13pt; margin: 1rem 0 .3rem; break-after: avoid; } .notes-print p { white-space: pre-wrap; margin: 0; }
+}

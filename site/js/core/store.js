@@ -58,7 +58,7 @@ function save(patch) {
     document.querySelectorAll('.savefail').forEach((n) => n.remove());
     changedSinceBackup(patch, s);
   } else {
-    warn('Not saved: this browser refused to store your notes or highlights (storage is full or blocked). Copy your text, or use “Export all” in the Notes pane, before closing this page.');
+    warn('Not saved: this browser refused to store your notes or highlights (storage is full or blocked). Copy your text, or use “Save a backup file” in the Notes pane, before closing this page.');
   }
   paint(s);
   return ok;
@@ -127,10 +127,10 @@ function remind() {
   if (!due || document.querySelector('.savefail, .backupnote')) return;
   const later = () => { setBackupState({ ...backupState(), snooze: Date.now() + 7 * DAY }); box.remove(); };
   const message = due.open
-    ? 'Your notes are kept only in this browser, which can lose them. Export a copy to keep somewhere safe.'
+    ? 'Your notes are kept only in this browser, and clearing its data deletes them. Save a backup file somewhere safe.'
     : 'Your private notes have no recent backup. Open Notes and choose “Back up with private notes”.';
   const box = el('div', { class: 'backupnote', role: 'status' }, el('span', {}, message),
-    due.open ? el('button', { class: 'btn', type: 'button', onclick: () => { store.exportFile(); box.remove(); } }, 'Export now') : null,
+    due.open ? el('button', { class: 'btn', type: 'button', onclick: () => { store.exportFile(); box.remove(); } }, 'Save a backup now') : null,
     el('button', { class: 'btn', type: 'button', onclick: later }, 'Remind me later'));
   document.body.append(box);
 }

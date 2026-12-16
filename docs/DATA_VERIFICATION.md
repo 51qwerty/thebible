@@ -340,3 +340,15 @@ Best open source found: the Bible Quotation Database (github.com/spookylukey/bib
 ### 15.6 Strong's and Webster
 
 Recomputed on 2026-12-15 from raw.githubusercontent.com at the recorded commits: `HebrewStrong.xml` (HebrewLexicon `21c9add`, SHA-256 `a628f4f8...`) and `strongsgreek.xml` (strongs `0acd2f2`, `df928f01...`) are byte-identical to the unpacked files in `sources/strongs`; `strongs-greek-dictionary.js` equals the upstream file plus one final newline (`3cff9824...`, as stated); `WebstersEnglishDictionary.txt` (commit `6fb9c92`, `bc9275cd...`) is byte-identical. Hashes equal those in `config/originals.json`. Only the files in `sources/` were compared; `content/lexicon` is a conversion of them.
+
+## 16. Greek Septuagint from First1KGreek: not imported (2026-12-16)
+
+Source: github.com/OpenGreekAndLatin/First1KGreek at `7e515cb79f2a`, `data/tlg0527/` (Swete). Licence: **CC BY-SA 4.0, not public domain**, stated in each of the 57 Greek files. Repeat with `python3 -I scripts/verify/swete.py <clone>`.
+
+- Ecclesiastes has no text file.
+- Words are lost: Exodus 20:13 reads `Οὐ σεῖς.`; the file's own footnote shows the commandment is `οὐ μοιχεύσεις`.
+- Page apparatus is inside verse text (Judges 18:8, 1 Kingdoms 11:11).
+- Of 28,121 verses read, 2,239 have a fault visible without a printed edition (Latin letters, digits, stray signs, missing breathings, words run together). Faults that look like Greek are not counted.
+- Some verse numbers are wrong (2 Chronicles 4 has a verse "220"), and 281 words are still broken by line-end hyphens.
+
+The text is not corrected by hand here. It needs a corrected upstream text, or another source.

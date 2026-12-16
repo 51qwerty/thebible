@@ -46,6 +46,35 @@ left = len(rows) - used
 check(left == len(re.findall(r"^- place: .*(no position|no verse in|people group)", unm, re.M)), f"OpenBible places not used ({left}) are not all listed in docs/MAPS_UNMAPPED.md")
 print(f"OpenBible: {len(rows)} source places, {used} on the map, {left} listed as left out")
 
+# 1b. OpenBible: every proposed identification and its score, read straight from the raw records
+plain = lambda s: " ".join(re.sub(r"<[^>]*>", "", s).split())  # noqa: E731
+total = several = 0
+for p in rows:
+    o = byid.get(p["id"])
+    if not o:
+        continue
+    name, got = p["friendly_id"], o.get("ids", [])
+    raw = [(plain(i["description"]), i["score"]["time_total"], [plain(r["description"]) for r in i["resolutions"]],
+            [r.get("lonlat") for r in i["resolutions"]]) for i in p["identifications"]]
+    total += len(got)
+    several += len(got) > 1
+    check(sorted((x["d"], x["s"], x.get("to", [x["d"]])) for x in got) == sorted(r[:3] for r in raw), f"{name}: identifications or scores differ")
+    check([x["s"] for x in got] == sorted((r[1] for r in raw), reverse=True), f"{name}: identifications not in score order")
+    use = [x for x in got if x.get("use")]
+    check(len(use) == 1, f"{name}: the marker must come from exactly one identification")
+    if len(use) != 1:
+        continue
+    u = use[0]
+    check(u["s"] == max(r[1] for r in raw if any(r[3])), f"{name}: the marker is not from the best-scored located identification")
+    spot = [(d, tuple(float(x) for x in ll.split(","))) for r in raw if r[:3] == (u["d"], u["s"], u.get("to", [u["d"]]))
+            for d, ll in [next(((d, ll) for d, ll in zip(r[2], r[3]) if ll), ("", ""))] if ll]
+    check(any(ll == (o["lon"], o["lat"]) and u.get("at", d) == d for d, ll in spot), f"{name}: the marker is not at the location named")
+    check(bool(o.get("unsure")) == (u["s"] < P.LIKELY), f"{name}: the uncertainty flag does not follow the score")
+check(not any("ids" in p for p in places if p.get("src") == "theographic"), "a Theographic place has OpenBible identifications")
+multi = sum(len(p["identifications"]) > 1 for p in rows)
+print(f"Identifications: {total} with scores on the map; {several} places there have more than one ({multi} source records do)")
+check(all("order of mention, not travel" in r["name"] for r in J["routes"] if r["derived"]), "a derived route is not labelled as order of mention")
+
 # 2. Theographic places added, events
 tp = {r["id"]: r["fields"] for r in R.theo("places")}
 tv = {r["id"]: r["fields"] for r in R.theo("verses")}

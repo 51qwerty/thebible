@@ -125,12 +125,12 @@ def build(places, regions):
             if last is not None and place != last:
                 segs.append({"ev": ev["id"], "from": last, "to": place, "r": ev["r"]})
             last = place
-    jesus = {"id": "jesus", "name": "Jesus: events in text order",
+    jesus = {"id": "jesus", "name": "Jesus: order of mention, not travel",
              "kind": "events", "derived": True,
              "source": "Theographic Bible Metadata events (people: Jesus; locations; verses)",
              "note": "The events, their places and verses are from Theographic. The pairing of one event's place with the "
                      "next, and the straight line between them, are drawn by this site: it is the order the events come "
-                     "in the text, not a verified itinerary.",
+                     "in the text (order of mention), not a record of travel and not a verified itinerary.",
              "segs": segs, "events": [ev["id"] for ev, _ in chain]}
 
     # 4. Paul: the source's lines and stops, unchanged

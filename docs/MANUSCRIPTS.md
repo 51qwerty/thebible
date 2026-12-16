@@ -14,15 +14,35 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Codex Bezae, Greek pages | 418 | CC BY-NC 4.0 | NTVMR page index |
 | Nash papyrus | 2 | CC BY-NC 4.0 | Hand |
 | Washington Gospels, 1912 facsimile | 264 | Public domain | Printed captions read by text recognition. Unreadable or out-of-order pages are left out (John 15 and 17 have no page listed, and other chapters may be missing some pages) |
+| Cairo Genizah Bible fragments, Penn (44) | 124 | Public domain; 7 pictures CC BY 4.0 or BY-SA 2.0, said in the caption | Passage in the catalogue title (OPenn TEI) |
+| British Library Hebrew Bibles and Targums (16) | 165 | Public domain (OPenn) | Folio where the catalogue says a book or passage begins; first chapter only |
+| Codex Tischendorfianus III (Luke, John) and Codex Laudianus (Acts), Bodleian | 755 | CC BY-NC 4.0 | NTVMR page index, by folio |
+| Buchanan Bible, Syriac, Cambridge | 62 | CC BY-NC 4.0 | Start of each book, from the manifest |
+| Latin: Kk.1.24 (Luke, John), Codex Oxoniensis (Gospels), Selden Supra 30 (Acts) | 7 | CC BY-NC 4.0 | Start of each book, from manifest or catalogue |
+| Mark in Coptic and in Arabic (18th to 19th century), Penn | 2 | Public domain | Catalogue summary; first page only |
 | Alexandrinus New Testament, 1909 facsimile | link to the volume | Public domain | Not matched |
 
-The CC BY-NC items (Kennicott, Bezae, Nash) must come out if the project ever becomes commercial.
+The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) must come out if the project ever becomes commercial.
 
 **Kennicott matching.** `config/kennicott-anchors.json` records what was read at the top of the first column of 177 pages, including every page of Psalms. The pages between are placed by the length of the Hebrew text; their captions say "about" and give chapters only. Decorative and blank pages are skipped. On pages not used as anchors the error was at most 0.13 of a page in 24 prose-and-mixed pages plus 5 poetry pages, with one exception (a Psalm 12 page, 0.58), which is why every Psalms page is now read. Neighbouring pages are offered where a chapter could spill onto them. The readings were made once, by Claude from the images, and matched to the text by script; no Hebrew reader has checked them.
 
 **Not covered:** the Apocrypha.
 
 **Links only:** Leningrad, Aleppo, Great Isaiah Scroll, Dead Sea Scrolls, Cairo Geniza, Sinaiticus colour photographs, Vaticanus, P52, P66, P75. The Israel Museum, Sinaiticus and Geniza links did not answer from the build machine, so click them once.
+
+**Added 2026-12-16.** OPenn's read-me and its British Library page, the NTVMR licence page, the Digital Bodleian terms and each Bodleian and Cambridge manifest were read. Bodleian images are linked through IIIF; the terms page does not mention hotlinking. A Cambridge item is used only if its manifest offers CC BY-NC and does not say "All rights reserved". Nothing was matched by looking at a picture. A book-start picture is listed under chapter 1 (or the first chapter of the range the catalogue gives) and nowhere else.
+
+**Links only, added:** P9, P10, P20, P24, P49, P50 (holder pages taken from their Wikimedia Commons file records), the NTVMR, the Bodleian Genesis uncial, five British Library fragments without verse data, a Coptic New Testament selection and Arabic Gospels on OPenn.
+
+**Rejected:**
+- Wikimedia Commons papyrus files: sources are mixed (holder pages, CSNTM, books, blogs) and the holders' own terms could not be read from the build machine.
+- NTVMR images: no use outside the NTVMR without the holder's permission.
+- Walters Art Museum Gospels on OPenn (Ethiopian and others): the repository page says CC0 but the file metadata says CC BY-NC-SA 3.0.
+- Cambridge Genizah fragments looked at (T-S 12.182, A1.1, NS 3.21): "All rights reserved" or written permission to put on the web.
+- Manchester P52: unchanged (zoomable image all rights reserved).
+- Genizah commentaries, midrash and liturgy at Penn; British Library books whose catalogue entry says they are in pieces and gives no verses.
+
+**Not reachable from the build machine** (no terms read, nothing imported): Yale (Beinecke, collections), Harvard, Princeton, Duke, papyri.info, the Met, Cleveland, Art Institute of Chicago, Library of Congress, World Digital Library, e-codices, SLUB Dresden, Heidelberg, Bavarian State Library, Trinity College Dublin, Austrian National Library, Berlin papyri, Trismegistos, Fragmentarium, Princeton Geniza, the Walters site, Morgan, Getty, Wellcome, Europeana, HMML, Smithsonian (Freer). Refused (403): University of Michigan, Gallica, asia.si.edu, Cambridge help pages. These are worth another try elsewhere, above all for Coptic and Syriac fragments.
 
 **P52:** its zoomable image is "All rights reserved"; only the copy from the holder's Download button is CC BY-NC. To show it, download both sides in a browser and add them.
 
@@ -34,3 +54,12 @@ The CC BY-NC items (Kennicott, Bezae, Nash) must come out if the project ever be
 - **Vaticanus and P75:** [the Vatican Library](https://digi.vatlib.it/) requires authorisation for any reproduction.
 - **Dead Sea Scrolls:** [written permission needed](https://www.deadseascrolls.org.il/terms) beyond single private copies.
 - **Sinaiticus:** terms still unverified (site unreachable).
+
+## Private reference copy
+
+`python3 scripts/manuscript_images.py` copies the imported images into `manuscript-images/` (gitignored; `--dest`, `--only`, `--limit`, `--dry-run`). Not for hosting or publishing. Tests: `python3 -m unittest tests/test_manuscript_images.py`.
+
+- One request at a time per host, one a second; Chester Beatty one in 10 seconds, as its robots.txt asks. HTTP 403 or 429 stops that host.
+- Terms looked at on 2026-12-16: Bodleian (personal study allowed; nothing found on automated download), Chester Beatty (CC BY 4.0; same), Internet Archive (public domain items; its current terms page could not be read as text, older copies say "scholarship and research purposes only").
+- **Held back: Cambridge (Bezae, Nash).** The site terms page answered HTTP 403, and the CC BY-NC grant names images "made available for download", not those on the zoom server. After reading <https://cudl.lib.cam.ac.uk/terms/>: `--accept-terms codex-bezae,nash-papyrus`.
+- A new host or a licence other than public domain, CC0 or CC BY is skipped until reviewed.

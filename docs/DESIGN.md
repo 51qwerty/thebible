@@ -62,7 +62,7 @@ scripts/build.py                               ← validates and writes site/dat
 site/                                          ← plain HTML, CSS and ES modules; no framework, no build step for JS
 ```
 
-- **Library** groups: Bible Versions, Word Study, Original Languages, Translations, Geography, Original Manuscripts (the sketch's order), then Cross References, Commentary and My Study.
+- **Library** groups: Bible Versions, Word Study (dictionaries and lexicons), Topical Study, Creeds and Reading, Original Languages, Translations, Maps, Manuscripts, Cross References, Commentary, Sermons, My Study, and Sources. Bible Versions, Word Study, and Topical Study are subdivided by language.
 - **Panes** are free-form: drag a pane by its header, resize it from its corner, fit it to the full width, collapse it, or use Settings > Arrange panes to tidy them. Sizes and positions are remembered. On narrow screens panes stack.
 - **Viewers** are modules registered by content type. Each viewer has a toolbar with its own search and navigation and responds to a shared passage. A pane can be unlinked from the shared passage to browse separately.
 - **Loading:** `manifest.json` lists the library. A chapter is one file per book. A Strong's entry is one of ~100-entry shards. Webster's is sharded by first two letters (three for very common prefixes). The concordance is sharded by number. Files carry a content hash in the query string, so browsers and the service worker cache them for good.
@@ -81,27 +81,16 @@ True word-for-word alignment between English and Hebrew or Greek needs a text th
 
 References are English (KJV) everywhere: passages, highlights, notes, cross references and the concordance. Texts keep their own numbering in `content/`, and the build converts it (`scripts/versify.py`), labelling each verse whose number changed.
 
-## Third-party texts and stage/production
+## Third-party texts
 
-**Texts from other projects are described and kept.** `config/sources.json` pins each repository to a commit and records license, credit and notes per text; the files used are committed under `sources/`, and `sources.py` converts them into the same tagged format everything else uses; the converted output is committed too. A reader can see where every text came from and under what license (the Sources and Licenses pane, the credit line under the verses), and a scholar can rely on a text not changing silently. Texts are grouped by language in the library, and only languages and scripts the site has been checked with are rendered with word lookups: plain, non-English text is not made clickable, because the Strong's lookup there would be wrong.
+`config/sources.json` pins each upstream repository to a commit and records its license, credit, and notes. The files that the build uses are committed under `sources/`. `sources.py` converts them into the site's format, and the converted output is committed too. Readers can see where each text comes from, and a text can't change without a commit.
 
-**Production and stage share one Pages site** (`/` and `/staging/`) because Pages cannot hold two independent deployments. Each deploy rebuilds both from git, production from the `prod` tag and stage from the `stage` tag. Stage has its own storage keys and cache name.
+Only languages that have been checked get word lookups. Other text isn't clickable, because a Strong's lookup would be wrong.
 
-## What is not finished
+## Stage and production
 
-- The KJV you already have is not word-tagged. Several of the added English texts (BSB, WEB British, Douay-Rheims) carry Strong's tags from their sources, but those are noisy and are labeled so (SOURCES.md).
-- Red-letter data ships only for a few demonstration verses. Full data must be supplied.
-- Cross references are the OpenBible.info set (CC BY). Incoming links are not shown yet.
-- The map's base image shows modern coastlines, rivers and lakes (Natural Earth, drawn by `scripts/basemap.py`). The places come from OpenBible.info geocoding data (`scripts/places.py`).
-- Greek words in the Nestle data carry no punctuation, because the source has none.
-- Manuscript images are supported as links only; there is no zoomable image viewer.
-- Words in the text can be clicked but not tabbed to; the lookup box is the keyboard path.
+Stage and production are two Cloudflare Workers that serve static files. Each has its own address, so their saved notes and offline copies are separate. See [Hosting](HOSTING.md).
 
-## Roadmap
+## Planned work
 
-1. Import a Strong's-tagged KJV and full red-letter data.
-2. Show incoming cross references.
-3. Add a Byzantine/Textus Receptus Greek edition to activate comparison.
-4. Add a print-friendly view and a large-text presentation mode.
-5. Add more places.
-6. Add commentary (the viewer is ready; data is needed).
+See the [to-do list](TODO.md).

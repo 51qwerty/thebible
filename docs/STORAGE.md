@@ -13,10 +13,7 @@ anything described here; `content/` and `sources/` are untouched.
 | sermons, dictionaries (already `.json.gz`) | unchanged | unchanged |
 | whole `site/data`, per build output "MB uncompressed" | 488.3 MB | 226.9 MB |
 
-Production and staging are both published, so the Pages artifact is about twice one site: roughly 977 MB plain
-(over the 475 MB per-site guard in `scripts/build.py` and the deploy workflow) against roughly 454 MB packed.
-Hosting is now a 5 GB bucket holding both copies (see HOSTING.md): the deploy builds with `--pack` (about 227 MB per copy) and the guard in
-`scripts/build.py` is 2000 MB per copy.
+The deploy workflow builds with `--pack`. The host limits the number of files (20,000 per site), not the total size, so packing reduces downloads but not the file count. See [Hosting](HOSTING.md).
 
 ## What packing does
 

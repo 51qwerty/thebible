@@ -33,6 +33,11 @@ SCHEMES = ("org", "vul", "wlc")
 WLC_SPLITS = {("1Kgs", 18, 34): 10, ("1Kgs", 20, 3): 6, ("1Kgs", 22, 21): 8, ("Isa", 63, 19): 9, ("Ps", 13, 6): 6}
 
 
+# The two English verses that the halves of a split Hebrew verse belong to
+WLC_HALVES = {("1Kgs", 18, 34): ((18, 33), (18, 34)), ("1Kgs", 20, 3): ((20, 2), (20, 3)), ("1Kgs", 22, 21): ((22, 21), (22, 22)),
+              ("Isa", 63, 19): ((63, 19), (64, 1)), ("Ps", 13, 6): ((13, 5), (13, 6))}
+
+
 # eng.json follows newer English Bibles in two places; the KJV, which the site is numbered by, ends a verse earlier.
 KJV_DIFFERS = {("3John", 1): 14, ("Rev", 12): 17}
 KJV_MOVES = {("3John", 1, 15): ("3John", 1, 14), ("Rev", 12, 18): ("Rev", 13, 1)}
@@ -110,6 +115,18 @@ def table(scheme):
     return {r: to_english.get(moves.get(r, r), moves.get(r, r)) for r in set(moves) | set(to_english)}
 
 
+def org_to_english(book, chapter, verse):
+    """The English (KJV) verses of one verse given in Hebrew (BHS) or Nestle-Aland numbering, for references (not texts):
+    two where the Hebrew verse divides inside an English one, none where the KJV has no such verse."""
+    own = (book, chapter, verse)
+    if own in WLC_HALVES:
+        return [(book, *half) for half in WLC_HALVES[own]]
+    b, c, v = table("org").get(own, own)
+    b, c, v = KJV_MOVES.get((b, c, v), (b, c, v))
+    v = max(v, 1) if (b, c, v) != own else v  # verse 0 is a Psalm title: it belongs to verse 1
+    return [(b, c, v)] if 1 <= v <= kjv_counts().get((b, c), 0) else []
+
+
 def _split(verse, n):
     if isinstance(verse, list):
         return verse[:n], verse[n:]
@@ -169,9 +186,7 @@ def _pieces(scheme, book, chapters, overrides=None):
             if n:
                 first, second = _split(verse, n)
                 # which English verses the two halves belong to
-                a, z = {("1Kgs", 18, 34): ((18, 33), (18, 34)), ("1Kgs", 20, 3): ((20, 2), (20, 3)),
-                        ("1Kgs", 22, 21): ((22, 21), (22, 22)), ("Isa", 63, 19): ((63, 19), (64, 1)),
-                        ("Ps", 13, 6): ((13, 5), (13, 6))}[own]
+                a, z = WLC_HALVES[own]
                 yield (book, *a), own, first
                 yield (book, *z), own, second
                 continue

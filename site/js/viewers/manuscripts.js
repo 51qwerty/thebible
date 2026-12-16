@@ -1,5 +1,5 @@
 import { el } from '../core/dom.js';
-import { itemsOf, getChapter, getImages } from '../core/data.js';
+import { item, itemsOf, getChapter, getImages } from '../core/data.js';
 import { bookOf } from '../core/refs.js';
 import { MAQAF, isTokens, plain } from '../core/text.js';
 
@@ -67,7 +67,7 @@ function collate(ctx) {
   if (!pairs.length) {
     out.append(el('h2', {}, 'Compare original editions'),
       el('p', {}, 'This tool lines up two editions of the Hebrew or Greek text, verse by verse, and marks the words that differ. It needs two editions in the same language.'),
-      el('p', { class: 'muted' }, `Installed: ${eds.map((e) => e.name).join('; ') || 'none'}. Add another edition (for example a Byzantine or Textus Receptus Greek text) with scripts/admin.py; see docs/ADMIN.md.`));
+      el('p', { class: 'muted' }, `Installed: ${eds.map((e) => e.name).join('; ') || 'none'}. Add another edition with scripts/admin.py; see docs/ADMIN.md.`));
     return { refresh() {}, destroy() {} };
   }
   const first = eds.find((e) => e.lang === pairs[0]);
@@ -136,7 +136,8 @@ function collate(ctx) {
   }
   const legend = () => el('details', { class: 'entry' }, el('summary', {}, 'What the signs in the text mean'),
     el('dl', { class: 'cmp-signs' }, ...LEGEND.flatMap(([sign, meaning]) => [el('dt', {}, sign), el('dd', {}, meaning)])),
-    el('p', { class: 'muted' }, 'The apparatus that lists the other readings is not included on this site.'));
+    item('sblgnt-apparatus') ? el('p', { class: 'muted' }, 'Other readings for the SBLGNT text: ',
+      el('button', { class: 'link', type: 'button', onclick: () => ctx.open('sblgnt-apparatus') }, 'SBLGNT critical apparatus'), '.') : null);
   const credits = (list) => el('details', { class: 'credits' }, el('summary', {}, 'Editions and licences'),
     ...list.map((e) => el('p', {}, el('strong', {}, `${e.name}. `),
       e.license_url ? external(e.license_url, e.license || 'licence') : e.license || 'licence not recorded',

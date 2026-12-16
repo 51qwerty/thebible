@@ -303,7 +303,8 @@ def _reference(m, counts):
 
 def plain(markup):
     markup = markup.replace("*", "\u2217")  # an asterisk in the source is a manuscript symbol, not emphasis
-    markup = markup.replace("{", "(").replace("}", ")")  # braces mark the references made below
+    # braces with a | would read as the references made below; other braces are the source's own and stay
+    markup = re.sub(r"\{([^{}]*\|[^{}]*)\}", r"(\1)", markup)
     counts = kjv_counts()
     markup = re.sub(r"<reference\b[^>]*?osisRef=\"([^\"]*)\"[^>]*>(.*?)</reference>", lambda m: _reference(m, counts), markup,
                     flags=re.S)
@@ -375,8 +376,8 @@ def treasury(module):
             name = plain(heading).upper()
             found = next((n for n, (start, _, _) in enumerate(SECTIONS) if name.startswith(start)), None)
             typed = PROSE_IN_HEADING.match(plain(heading))
-            if typed:  # prose typed inside the heading's own element
-                body = typed.group(1) + "\n\n" + body
+            # prose typed inside the heading's own element; it is plain already, so it must not go through plain() again
+            extra = typed.group(1).split("\n\n") if typed else []
             if found is not None:
                 section = found
             elif name.startswith("WORKS") or (name and section is None):  # title, subject, division, list of books
@@ -386,7 +387,7 @@ def treasury(module):
                 body = heading + "\n\n" + body
             if found is not None or section is None:
                 current = None
-            for p in filter(None, plain(body).split("\n\n")):
+            for p in filter(None, extra + plain(body).split("\n\n")):
                 if re.fullmatch(r"Psalms? \d+:\d+\u2217?", p):  # stray anchors in the source (plain() writes * as \u2217)
                     continue
                 m = VERSE.match(p) if section is not None else None

@@ -12,12 +12,21 @@ const short = (s, n = 220) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+
 export function closeWordPop() { seq++; pop?.remove(); pop = null; }
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeWordPop(); });
 document.addEventListener('click', (e) => { if (pop && !e.target.closest('.wordpop, .w, .cell')) closeWordPop(); });
-window.addEventListener('scroll', () => { if (pop && !window.matchMedia('(max-width: 56rem)').matches) closeWordPop(); }, true);
+// On a wide screen the popup sits beside its word, so it closes when that word moves. Other scrolling (another panel, or
+// the reading pane loading more text above without moving what is on screen) leaves it open.
+let opened = null; // { word, top, left } where the word was when the popup opened
+window.addEventListener('scroll', () => {
+  if (!pop || !opened || window.matchMedia('(max-width: 56rem)').matches) return;
+  const r = opened.word.isConnected && opened.word.getBoundingClientRect();
+  if (!r || Math.abs(r.top - opened.top) > 24 || Math.abs(r.left - opened.left) > 24) closeWordPop();
+}, true);
 
 export async function showWordPop(w, study) {
   closeWordPop();
   const my = seq;
   const anchor = tapped;
+  const at = anchor?.getBoundingClientRect();
+  opened = at ? { word: anchor, top: at.top, left: at.left } : null;
   const box = el('div', { class: 'wordpop', role: 'dialog', 'aria-label': `Meaning of ${w.text}` });
   pop = box;
   const body = el('div', { class: 'wp-body' }, el('p', { class: 'muted' }, 'Looking up…'));

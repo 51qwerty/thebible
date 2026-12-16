@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commentary  # noqa: E402
 import convert  # noqa: E402
+import parallels  # noqa: E402
 import versify  # noqa: E402
 from canon import NAMES, OT, ORDER  # noqa: E402
 
@@ -39,10 +40,11 @@ GEN = "text.generated.json"
 GENRED = "redletter.generated.json"
 GENCOMM = "commentary.generated.json"
 GENXREF = "xrefs.generated.json"
+GENPAR = "parallels.generated.json"
 
 
 def generated(item):
-    return {"commentary": GENCOMM, "crossrefs": GENXREF}.get(item["type"], GEN)
+    return {"commentary": GENCOMM, "crossrefs": GENXREF, "parallels": GENPAR}.get(item["type"], GEN)
 
 
 # ---- registry ----------------------------------------------------------------------------------------------------
@@ -179,14 +181,15 @@ def blob_url(reg, it):
     base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
     sha = reg["repos"][it["repo"]]["ref"]
     kind = "tree" if it["path"] == "." or it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
-    return f"{base}/{kind}/{sha}" + ("" if it["path"] == "." else "/" + it["path"])
+    return f"{base}/{kind}/{sha}" + ("" if it["path"] == "." else "/" + it["path"].replace(" ", "%20"))
 
 
 def build_key(reg, it):
     h = hashlib.sha1()
     h.update(json.dumps(it, sort_keys=True).encode())
     h.update(reg["repos"][it["repo"]]["ref"].encode())
-    for f in ("commentary.py" if it["type"] == "commentary" else "convert.py", "canon.py"):
+    code = {"commentary": ("commentary.py",), "parallels": ("parallels.py", "versify.py")}.get(it["type"], ("convert.py",))
+    for f in (*code, "canon.py"):
         h.update((Path(__file__).resolve().parent / f).read_bytes())
     return h.hexdigest()[:12]
 
@@ -281,6 +284,18 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  {it['id']}: {links:,} links from {len(data):,} verses, {(d / GENXREF).stat().st_size / 1e6:.1f} MB")
         return True
 
+    if it["type"] == "parallels":
+        if fmt != "ubs-parallels":
+            sys.exit(f"{it['id']}: unknown parallel-passage format {fmt}")
+        data = parallels.convert(src)
+        d.mkdir(parents=True, exist_ok=True)
+        write_json(d / GENPAR, data)
+        for ref in data["unmapped"]:
+            print(f"    note: no English verse for {ref}")
+        write_meta(reg, it, mf, key, GENPAR, coverage=f"{len(data['groups']):,} groups")
+        print(f"  {it['id']}: {len(data['groups']):,} groups, {len(data['unmapped'])} unmapped, {(d / GENPAR).stat().st_size / 1e6:.1f} MB")
+        return True
+
     red, extra = {}, {}
     if fmt in ("usfx", "zefania", "osis"):
         tagged, red, info = convert.convert_bible(src, fmt)
@@ -329,7 +344,7 @@ def import_item(reg, it, force=False, adopt=False):
 def write_meta(reg, it, mf, key, file, **extra):
     r = reg["repos"][it["repo"]]
     meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
-                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification") if k in it}
+                              "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification", "rights") if k in it}
     meta.update(
         source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
         source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],

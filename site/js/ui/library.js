@@ -6,13 +6,16 @@ import { baseLang, langName, badge } from '../core/lang.js';
 import { FIRST, LEVEL, REPEATS, defaultText } from './versions.js';
 
 // Order follows the original sketch; groups added since come after it.
-const lexicons = (dictionary) => (i) => i.type === 'lexicon' && (i.kind === 'dictionary') === dictionary;
 const ofType = (t) => (i) => i.type === t;
+// Topical study resources arrange passages by subject; dictionaries and lexicons explain words.
+const TOPICAL = new Set(['torrey', 'find-help']);
+const topical = (i) => TOPICAL.has(i.id);
+const wordStudy = (i) => (i.type === 'lexicon' || i.type === 'lexica') && !topical(i);
 const GROUPS = [
   ['bible', 'Bible Versions', ofType('bible'), true],
-  ['help', 'Topics, Creeds and Reading', ofType('guide')],
-  ['word', 'Word Study', lexicons(false)],
-  ['dict', 'Topics and Dictionaries', lexicons(true)],
+  ['word', 'Word Study', wordStudy, true],
+  ['topic', 'Topical Study', topical, true],
+  ['help', 'Creeds and Reading', (i) => i.type === 'guide' && !topical(i)],
   ['orig', 'Hebrew and Greek', ofType('original')],
   ['trans', 'Older Translations', ofType('translation')],
   ['geo', 'Maps', ofType('map')],
@@ -25,7 +28,8 @@ const GROUPS = [
 ];
 // A line under the name where the name alone does not say what the thing is.
 const HINT = { strongs: 'The Hebrew or Greek word behind the English.' };
-const OPEN_LANGS = new Set(['en']); // other languages start collapsed so a long list stays short
+// Other languages start collapsed so a long list stays short.
+const OPEN_LANGS = { bible: ['en'], word: ['en', 'he', 'grc'], topic: ['en'] };
 
 export function buildLibrary(root, app) {
   let filter = '';
@@ -67,19 +71,21 @@ export function buildLibrary(root, app) {
     ];
   }
 
-  // Bible versions by language: English first, then A to Z by the language's own English name.
-  function byLanguage(its) {
+  // A section by language: English first, then A to Z by the language's English name. A work that covers more than one
+  // language (Strong's: Hebrew and Greek) has none and stays at the top.
+  function byLanguage(section, its) {
     const groups = new Map();
-    for (const i of its) {
+    const any = section === 'bible' ? [] : its.filter((i) => !i.lang);
+    for (const i of its.filter((x) => !any.includes(x))) {
       const code = baseLang(i.lang) || 'und';
       if (!groups.has(code)) groups.set(code, []);
       groups.get(code).push(i);
     }
     const codes = [...groups.keys()].sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : langName(a).localeCompare(langName(b))));
-    return codes.flatMap((code) => {
-      const key = `lang:${code}`;
+    return [...any.map(row), ...codes.flatMap((code) => {
+      const key = section === 'bible' ? `lang:${code}` : `lang:${section}:${code}`;
       const stored = app.S.settings.collapsed[key];
-      const closed = !filter && (stored ?? !OPEN_LANGS.has(code));
+      const closed = !filter && (stored ?? !OPEN_LANGS[section].includes(code));
       return [
         el('li', { class: 'lang' }, el('button', {
           class: 'lh2', type: 'button', dataset: { k: key }, 'aria-expanded': !closed,
@@ -87,7 +93,7 @@ export function buildLibrary(root, app) {
         }, el('span', {}, langName(code)), el('span', { class: 'count' }, groups.get(code).length))),
         ...(closed ? [] : versions(code, groups.get(code))),
       ];
-    });
+    })];
   }
 
   function draw() {
@@ -101,7 +107,7 @@ export function buildLibrary(root, app) {
       return el('section', { class: 'group' },
         el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
           el('span', {}, title), el('span', { class: 'count' }, its.length)),
-        closed ? null : el('ul', {}, ...(grouped ? byLanguage(its) : its.map(row))));
+        closed ? null : el('ul', {}, ...(grouped ? byLanguage(key, its) : its.map(row))));
     }).filter(Boolean);
     list.replaceChildren(...(groups.length ? groups : [el('p', { class: 'empty' }, 'Nothing matches that.')]));
     if (held) [...list.querySelectorAll('button')].find((b) => b.dataset.k === held)?.focus({ preventScroll: true });

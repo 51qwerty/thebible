@@ -128,7 +128,7 @@ Torrey, Smith and Clarke's commentary are made from CrossWire SWORD modules kept
 - **Licenses.** Everything under `site/data/` is public and downloadable. Only add texts whose license allows republishing, and fill in `license` and `source`. The old project holds some texts (RSV, ISV, LEB, NSB and others) that may not be redistributable. For share-alike (CC BY-SA) texts the license has to travel with the data; SOURCES.md explains what that means here. `license_url` and `attribution` in `meta.json` appear under the verses and in the Sources and Licenses pane.
 - **Tagging licenses.** A text can be public domain while its morphological tagging is not. The Nestle 1904 morphology is CC0 (`sources/nestle1904/`); check any file you add.
 - **Strong's numbers.** The build fails on a number outside the lexicon (above G5624 or H8674). Such numbers are usually grammar codes.
-- **Size.** GitHub warns at 50 MB and blocks at 100 MB per file. The build fails if any generated file passes 2.5 MB. The whole site must stay under about 475 MB, because production and stage are published together (DEPLOY.md).
+- **Size.** GitHub warns about files over 50 MB and blocks files over 100 MB. The build fails if a generated file exceeds 2.5 MB. The host allows 20,000 files per site and 25 MiB per file. See [Hosting](HOSTING.md).
 
 ## Troubleshooting
 

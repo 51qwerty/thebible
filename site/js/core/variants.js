@@ -17,6 +17,7 @@ export async function show(x) {
   const d = el('dialog', { class: 'variant-note' },
     el('h3', {}, x.title),
     el('p', {}, x.summary),
+    el('p', { class: 'muted' }, meta.review),
     el('p', { class: 'muted' }, `Source: ${meta.source} Licence: ${meta.license}.`),
     el('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Close'));
   d.addEventListener('close', () => d.remove());

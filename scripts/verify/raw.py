@@ -502,22 +502,65 @@ def commentary(tally):
     yield "treasury-of-david", len(data), faults
 
 
+# the codes Smith's scripRef passages use for the books named in config/smith-errata.json
+SMITH_BOOKS = dict(zip("Gen Exod Num Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Isa Jer Amos Zech Matt Mark Luke Acts Rom".split(),
+                       "ge ex nu jos jud ru 1sa 2sa 1ki 2ki 1ch 2ch ezr isa jer am zec mt mr lu ac ro".split()))
+
+
+def smith_errata(word, body, rows, used):
+    """The corrections listed in config/smith-errata.json, made to the source's own reference labels. A reference that
+    should not have changed makes content/ differ, so it fails the comparison."""
+    for n, (heading, book, wrong, right) in enumerate(rows):
+        if heading.upper() != word.upper():
+            continue
+        (chapter, verses), (to, corrected) = wrong.split(":"), right.split(":")
+        firsts = {v.split("-")[0] for v in verses.split(",")}
+
+        def fix(m):
+            if m[2] != chapter or m[3] not in firsts:
+                return m[0]
+            used.add(n)
+            label = re.sub(rf"(?<!\d){chapter}:", f"{to}:", m[4])
+            if corrected != verses:
+                label = re.sub(rf"(?<=:){verses}(?!\d)", corrected, label)
+            return m[1] + label
+
+        body = re.sub(r'(<scripRef passage="%s (\d+):(\d+)[^"]*">)([^<]*)' % SMITH_BOOKS[book], fix, body)
+    return body
+
+
 def dictionaries(tally):
+    errata = json.loads((ROOT / "config" / "smith-errata.json").read_text(encoding="utf-8"))["errata"]
     for item, module in (("torrey", "Torrey"), ("smith", "Smith")):
         idx, dat, faults = member(module, ".idx"), member(module, ".dat"), []
-        want = []
+        want, used = [], set()
         for offset, size in struct.iter_unpack("<IH", idx):
             key, _, body = dat[offset:offset + size].partition(b"\r\n")
             body = re.sub(r"<br\s*/?>", " ", decode(body))
+            if item == "smith":
+                body = smith_errata(decode(key), body, errata, used)
             body = re.sub(r"(?:^|(?<=\n))\s*- ", "", body)
             s = ascii_free(bare(body))
             if key and s:
                 want.append((decode(key), s))
+        # entries filed under the same letters are one entry on the site, in source order, each under an added heading
+        if item == "smith":
+            faults += [f"config/smith-errata.json: {e[0]} {e[1]} {e[2]} is not in the source"
+                       for n, e in enumerate(errata) if n not in used]
+        groups = {}
+        for key, s in want:
+            groups.setdefault(re.sub(r"[^a-z]", "", key.lower()), []).append((key, s))
+        want = [(g[0][0], [s for _, s in g]) for g in groups.values()]
         data = json.loads((ROOT / "content" / "lexicon" / item / "dictionary.generated.json").read_text(encoding="utf-8"))
         if len(data) != len(want):
             faults.append(f"{len(want)} entries in the source, {len(data)} in content/")
-        for (key, a), e in zip(want, data):
-            z = unmarked(e["definition"])
+        for (key, parts), e in zip(want, data):
+            definition, a = e["definition"], "".join(parts)
+            if len(parts) > 1:
+                definition, n = re.subn(r"(?m)^\*[^*\n]+\* \(\d+ of %d entries with this name\)$" % len(parts), "", definition)
+                if n != len(parts):
+                    faults.append(f"{key}: {len(parts)} entries in the source, {n} headings in content/")
+            z = unmarked(definition)
             if a.replace("-", "") != z.replace("-", ""):
                 faults.append(f"{key}: {_where(a, z)}")
         yield item, len(data), faults

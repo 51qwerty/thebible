@@ -1,5 +1,7 @@
 # Implementation plan for FEATURE.md
 
+> **Historical document.** This plan predates the move to Cloudflare. Its hosting and size figures are out of date. For current work, see the [to-do list](TODO.md).
+
 Written 2026-12-14 from a review of branch `enhance_scroll` and five planning passes. Phase 1 and the deploy alignment (phase 0, item 2) are built but not yet checked in a browser; the rest is not started.
 
 The site already fits the goal: plain HTML, CSS and JavaScript reading JSON that `scripts/build.py` generates from `content/`. A `--strict` build passes (332.8 MB, 4,673 files). There is no test suite, and no headless browser was found, so interface changes need checking by hand.

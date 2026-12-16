@@ -13,7 +13,7 @@ The site is to be a source of truth for many Bible versions, dictionaries, comme
 | Git | code, config, `config/stage.lock.json` (what each raw file must be) | exists; the lock file is new |
 | Filebase free, private bucket `thebible` | the raw files needed to build, as archives | bucket and key exist |
 | GitHub Actions | fetches, verifies, builds, publishes | exists for the interim setup |
-| Cloudflare Workers Free, static assets only | serves stage and prod | account made; not yet deployed |
+| Cloudflare Workers Free, static assets only | serves stage and prod | stage deployed on 2026-12-16; prod pending |
 
 The interim setup (app on GitHub Pages, data in Filebase) is replaced by the Cloudflare workflow ([HOSTING.md](HOSTING.md)). Its data was never readable by visitors, because Filebase free has no public reads.
 

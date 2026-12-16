@@ -296,10 +296,14 @@ def shards(out, items):
                 errors.append(f"{name}: a chapter file differs from content/")
         elif m["type"] == "sermon":
             errors += sermons(out / "sermon" / i, m, r, name)
+        elif m["type"] == "parallels":
+            data = json.loads((m["_dir"] / m.get("file", "parallels.json")).read_text(encoding="utf-8"))
+            if json.loads((out / "parallels" / i / "groups.json").read_text(encoding="utf-8")) != data["groups"]:
+                errors.append(f"{name}: groups.json differs from content/")
         elif m["type"] == "crossrefs":
             data = json.loads((m["_dir"] / m.get("file", "xrefs.json")).read_text(encoding="utf-8"))
             got = {}
-            for f in sorted(x for x in _files(out / "xrefs" / i) if "/" not in x and x != "quotes.json"):  # not by/ and quotes.json
+            for f in sorted(x for x in _files(out / "xrefs" / i) if "/" not in x):  # not by/
                 part = json.loads((out / "xrefs" / i / f).read_text(encoding="utf-8"))
                 errors += [f"{name}: {ref} is in the file for {f}" for ref in part if ref.split(".")[0] + ".json" != f]
                 got.update(part)
@@ -328,12 +332,12 @@ def shards(out, items):
 
 # ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
 def source_audits():
-    """Errors from re-reading the raw files of Brenton, the Byzantine text and the SBLGNT apparatus against content/."""
+    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus and the SBLGNT apparatus against content/."""
     import contextlib
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "apparatus"):
+    for name in ("brenton", "byz", "tr", "apparatus"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

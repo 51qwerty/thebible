@@ -406,6 +406,7 @@ function addToBible(id) {
 
 function welcome() {
   const version = reading();
+  const opener = (it) => (it ? () => open(it.id) : null);
   panesEl.append(start({
     version,
     onGospel: () => {
@@ -417,6 +418,10 @@ function welcome() {
     onBigger: () => resize(0.1),
     onHelp: showHelp,
     onPlan: BUILTIN.plans ? () => open('plans') : null,
+    onTopics: opener(dataItem('find-help')),
+    onDaily: opener(dataItem('daily-light')),
+    onSermons: opener(dataItem('spurgeon')),
+    onMaps: opener(itemsOf('map')[0]),
   }));
 }
 

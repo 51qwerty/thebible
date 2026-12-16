@@ -15,6 +15,7 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 - **[openscriptures/morphhb](https://github.com/openscriptures/morphhb)** at `db6c5c9b46b8` (2026-11-14). The text of the Westminster Leningrad Codex is public domain; the lemma and morphology data are CC BY 4.0 (LICENSE.md).
 - **[lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete)** at `bc3dd9242398` (2026-12-11). Matthew Henry's commentary (1706-1721) is public domain; the repository dedicates its markdown edition under CC0 1.0 (LICENSE). It does not say which transcription it was made from.
 - **[scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases)** at `59b18c5af584` (2026-12-14). Used only for its copy of the OpenBible.info cross-reference export, whose header states CC-BY (dated 2024-11-04).
+- **[ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license)** at `b5ec693622d2` (2026-12-02). Used only for the Parallel Passage Database (parallel passages/). Its LICENSE.md and README.md are CC BY-SA 4.0: "UBS Parallel Passage Database, © 2023 United Bible Societies."
 
 ## Texts
 
@@ -38,6 +39,7 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 | Open English Bible, US Edition (`oeb-us`) | en | Public Domain | [eng-us-oeb.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-us-oeb.osis.xml) |
 | OpenBible.info cross references (`openbible`) | en | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [sources/extras/cross_references.txt](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/extras/cross_references.txt) |
 | Spoken English (Open Source English) (`osen`) | en | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [generate/bibles_raw/osen](https://github.com/flogvit/free-bible/tree/50e07365dfcbee9f1f0e1247cbf27db76e2e721e/generate/bibles_raw/osen) |
+| UBS Parallel Passages (`ubs-parallels`) | en | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [parallel passages/ParallelPassages.xml](https://github.com/ubsicap/ubs-open-license/blob/b5ec693622d2a116eb3b0442e37b7e078275e16d/parallel%20passages/ParallelPassages.xml) |
 | World English Bible (open-bibles) (`web-ob`) | en | Public Domain | [eng-web.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-web.usfx.xml) |
 | World English Bible, British Edition (`webbe`) | en | Public Domain | [eng-gb-webbe.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/eng-gb-webbe.usfx.xml) |
 | La Biblia en Español Sencillo (`bes`) | es | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [spa-bes.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-bes.usfx.xml) |
@@ -70,7 +72,7 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 
 ## Share-alike texts
 
-These are licensed CC BY-SA. If you copy, change or redistribute the text, you must credit the source, say what you changed, and release your version under the same license: Bíblia Desbloqueada Literal, Biblica® Open Nova Bíblia Viva 2007, A Bíblia Sagrada, Tradução para Tradutores (NT), Palabra de Dios para ti / God's Word for You, Versión Biblia Libre / Spanish Free Bible Version.
+These are licensed CC BY-SA. If you copy, change or redistribute the text, you must credit the source, say what you changed, and release your version under the same license: Bíblia Desbloqueada Literal, Biblica® Open Nova Bíblia Viva 2007, A Bíblia Sagrada, Tradução para Tradutores (NT), Palabra de Dios para ti / God's Word for You, Versión Biblia Libre / Spanish Free Bible Version, UBS Parallel Passages.
 
 ## Machine translations
 
@@ -80,12 +82,19 @@ Made by the free-bible project with large language models, not by a translation 
 
 Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are in `sources/manuscripts/`.
 
+- **Greek uncials at the Bodleian: Luke, John and Acts.** CC BY-NC 4.0 (non-commercial use only). Photo: © Bodleian Libraries, University of Oxford, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Hebrew Bibles and Targums (British Library).** Public domain. British Library images and descriptions (CC0), from OPenn, University of Pennsylvania Libraries.
 - **Chester Beatty Biblical Papyri (2nd to 4th century).** CC BY 4.0. Images © The Trustees of the Chester Beatty Library, Dublin, CC BY 4.0.
 - **Codex Alexandrinus, New Testament (facsimile, 1909).** Public domain. British Museum facsimile (1909). Scan: Internet Archive.
 - **Codex Bezae (5th century): Gospels and Acts.** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Nn.2.41, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
 - **Codex Sinaiticus (4th century): the whole New Testament.** Public domain. Codex Sinaiticus Petropolitanus, photographic facsimile by H. and K. Lake (1911). Scan: Internet Archive. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Cairo Genizah Bible fragments (University of Pennsylvania).** Public domain, or CC BY or BY-SA where a picture's caption says so. Images and descriptions: University of Pennsylvania Libraries, OPenn. Descriptions CC BY 4.0.
 - **Kennicott Bible (1476): the whole Hebrew Old Testament.** CC BY-NC 4.0 (non-commercial use only). Photo: © Bodleian Libraries, University of Oxford. MS. Kennicott 1, CC BY-NC 4.0.
+- **Early Latin Gospels and Acts (6th to 8th century).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library (MS Kk.1.24) and © Bodleian Libraries, University of Oxford, CC BY-NC 4.0.
+- **More manuscripts, on their holders' sites.** Links only; nothing is republished here. 
 - **Nash Papyrus (about 2nd century BC).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Or.233, CC BY-NC 4.0.
+- **Mark in Coptic and in Arabic (18th to 19th century).** Public domain. Images: University of Pennsylvania Libraries, OPenn. Descriptions © University of Pennsylvania Libraries, CC BY 4.0.
+- **Buchanan Bible (Syriac, about the 12th century).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Oo.1.1,2, CC BY-NC 4.0.
 - **Washington Codex of the Gospels (facsimile, 1912).** Public domain. Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.
 
 ## From CrossWire SWORD modules
@@ -93,8 +102,8 @@ Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are 
 Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.
 
 - **Adam Clarke: Commentary and Critical Notes.** Adam Clarke. Digital text: Wikisource, by way of CrossWire's Clarke module.
+- **Keil and Delitzsch: Commentary on the Old Testament.** C. F. Keil and F. Delitzsch. Digital text: Wikisource (public domain; transcription credit to its contributors), by way of CrossWire's KD module.
 - **Spurgeon: The Treasury of David (Psalms).** Charles H. Spurgeon. Digital text: archive.spurgeon.org (The Spurgeon Center), by way of CrossWire's TDavid module.
-- **Keil and Delitzsch: Commentary on the Old Testament.** C. F. Keil and F. Delitzsch. Digital text: Wikisource (public domain), by way of CrossWire's KD module.
 - **Daily Light on the Daily Path.** Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module.
 - **Smith's Bible Dictionary.** Dr. William Smith. Digital text: CrossWire's Smith module.
 - **Torrey's New Topical Textbook.** R. A. Torrey. Digital text: Bible Foundation (bf.org), by way of CrossWire's Torrey module.
@@ -106,7 +115,7 @@ Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `source
 - **Abbott-Smith: Manual Greek Lexicon of the New Testament.** Public domain. G. Abbott-Smith. Digital edition: translatable-exegetical-tools/Abbott-Smith. Source: https://github.com/translatable-exegetical-tools/Abbott-Smith at `8c00cb244761`.
 - **Brown-Driver-Briggs Hebrew Lexicon.** [Public domain text; digital edition CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open Scriptures Hebrew Bible Project (BDB; the printed lexicon is in the public domain). Source: https://github.com/openscriptures/HebrewLexicon at `21c9add13bc7`.
 - **Dodson Greek Lexicon.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). John Jeffrey Dodson. Digital edition: biblicalhumanities/Dodson-Greek-Lexicon. Source: https://github.com/biblicalhumanities/Dodson-Greek-Lexicon at `74f70358d4ac`.
-- **Places of the Bible.** [CC BY 4.0 (places); base map public domain](https://creativecommons.org/licenses/by/4.0/). Places: OpenBible.info Bible Geocoding Data (CC BY 4.0), shortened here; some coordinates come from OpenStreetMap (© OpenStreetMap contributors, ODbL). Base map: Natural Earth. Source: https://github.com/openbibleinfo/Bible-Geocoding-Data at `7eb18a5ee62f`.
+- **Places of the Bible.** [CC BY 4.0 (OpenBible places); CC BY-SA 4.0 (Theographic events, routes, added places); base map public domain](https://creativecommons.org/licenses/by-sa/4.0/). Places and region outlines: OpenBible.info Bible Geocoding Data (CC BY 4.0), some coordinates from OpenStreetMap (© OpenStreetMap contributors, ODbL). Events, journeys and some further places: Theographic Bible Metadata (CC BY-SA 4.0); Paul's routes there draw on the Digital Atlas of the Roman Empire. Base map: Natural Earth. Source: https://github.com/openbibleinfo/Bible-Geocoding-Data at `7eb18a5ee62f`.
 - **Creeds and Confessions.** Public domain. Historic texts. Digital copy: NonlinearFruit/Creeds.json Apostles’ Creed: Scottish Book of Common Prayer (1912), Project Gutenberg. Source: https://github.com/NonlinearFruit/Creeds.json at `2ae21a4c5387`.
 - **Daily Light on the Daily Path.** Public domain. Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module. Source: https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Daily.zip
 - **Bible Topics: passages on common subjects.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
@@ -154,6 +163,8 @@ Used by `scripts/build.py` to show every text under English (KJV) verse numbers:
 **Spoken Norwegian Nynorsk (Open Source Norsk Nynorsk).** Translated by the free-bible project (github.com/flogvit/free-bible) from the Leningrad Codex (tanach.us) and the SBL Greek New Testament (sblgnt.com, CC BY 4.0).
 
 **Spoken Spanish (Open Source Español).** Translated by the free-bible project (github.com/flogvit/free-bible) from the Leningrad Codex (tanach.us) and the SBL Greek New Testament (sblgnt.com, CC BY 4.0).
+
+**UBS Parallel Passages.** UBS Parallel Passage Database, © 2023 United Bible Societies, CC BY-SA 4.0. Verse numbers converted here to English (KJV) numbering.
 
 **Versión Biblia Libre / Spanish Free Bible Version.** copyright © 2018-2020 Jonathan Gallagher y Shelly Barrios de Avila. Made available under the Creative Commons Attribution Share-Alike license 4.0 (ebible.org/details.php?id=spavbl). Changes must be indicated, and redistribution must be under the same license.
 

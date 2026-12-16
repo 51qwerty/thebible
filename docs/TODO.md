@@ -5,10 +5,10 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 ## Hosting phases (decided 2026-12-16; design: [HOSTING_DESIGN.md](HOSTING_DESIGN.md))
 
 **Phase A: stage the raw files in Filebase** (no Cloudflare account needed)
-- [ ] A1. `scripts/stage.py`: deterministic archives, `config/stage.lock.json`, `lock` and `check`
-- [ ] A2. `push` and `pull` with checksum verification and safe unpacking; offline tests with a fake S3
-- [ ] A3. Prove that a pull into an empty folder reproduces the raw files, and that a build from it equals today's build byte for byte
-- [ ] A4. Manual GitHub workflow: pull, verify, build (publishes nothing); document the owner's steps
+- [x] A1. `scripts/stage.py`: deterministic archives, `config/stage.lock.json`, `lock` and `check`
+- [x] A2. `push` and `pull` with checksum verification and safe unpacking; offline tests with a fake S3
+- [x] A3. Prove that a pull into an empty folder reproduces the raw files, and that a build from it equals today's build byte for byte
+- [x] A4. Manual GitHub workflow: pull, verify, build (publishes nothing); document the owner's steps (written, not yet run on GitHub: that is A5)
 - [ ] A5. (owner) First real `push`, then run the workflow from A4
 - [ ] A6. (owner approval) Remove large raw files from git, without rewriting history
 

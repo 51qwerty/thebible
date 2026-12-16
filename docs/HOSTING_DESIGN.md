@@ -31,7 +31,26 @@ The interim setup ([HOSTING.md](HOSTING.md): app on GitHub Pages, data in Fileba
 - **Object key:** `raw/<item path>/<archive sha256>.tar.gz`. The prefix `raw/` is separate from the interim `prod/` and `stage/`.
 - **Lock file** `config/stage.lock.json`, sorted, one entry per item: `path`, `archive_sha256`, `bytes`, `files`, `tree_sha256` (hash over each file's name and content hash). Licence and source URL stay in the existing metadata, not copied here.
 - **Tool** `scripts/stage.py`: `lock` (write the lock file), `check` (do local files match it?), `push` (upload what the bucket lacks), `pull` (download, verify, unpack; `--into` another folder), `--dry-run`. Endpoint, bucket and keys come from the `FILEBASE_*` variables. It never deletes objects.
-- **Unpacking:** refuses absolute paths, `..`, links and anything outside the item's folder. It does not overwrite local files that differ unless `--force`.
+- **Left out:** only what `.gitignore` already ignores (`.DS_Store`, `__pycache__`, `*.pyc`). A symbolic link in an item is an error.
+- **Stable lock:** `check` compares file contents (`tree_sha256`), and `lock` keeps the entry of an unchanged item. Compressed bytes, and so `archive_sha256`, can differ between zlib versions; if `push` cannot reproduce a locked archive it stops and asks for `lock --repack`.
+- **Unpacking:** refuses absolute paths, `..`, links and anything outside the item's folder. It does not overwrite local files that differ unless `--force`. All needed archives are verified before the first file is put in place. Local files the lock does not know are kept, and reported as a failure.
+- **Proof on the real data** (repeatable, no network; about 3 GB of disk): `flock /tmp/thebible-build.lock python3 scripts/stage_prove.py`. Tests: `python3 -m unittest tests.test_stage`.
+
+## Owner's steps (Phase A)
+1. Merge this work into `main`: a manual workflow is offered only when its file is on the default branch.
+2. In the Filebase console, check that `thebible` is private.
+3. First upload, from a clean checkout on your machine (about 420 MB, 108 objects). Set the four `FILEBASE_*` variables in that shell only (`FILEBASE_ENDPOINT` is `https://s3.filebase.io`):
+
+       python3 -m pip install 'boto3~=1.35'
+       python3 scripts/stage.py check
+       python3 scripts/stage.py push --dry-run
+       python3 scripts/stage.py push
+
+   If `push` says the archive differs from the locked one, run `stage.py lock --repack`, commit the lock file and push again. On Windows, turn off `core.autocrlf` before checking out, or `check` will report changed files.
+4. GitHub > Settings > Environments > `stage` > *Deployment branches and tags*: add the branch `main`. It now allows only the tag `stage` ([HOSTING.md](HOSTING.md), setup step 3), so a run from `main` is refused. After this, any workflow on `main` that names `stage` can use the keys, so protect `main`.
+5. Actions > *Check the staged raw files* > Run workflow, on `main`. It downloads the whole set each time (about 420 MB), so mind the plan's download allowance.
+
+After changing anything under `content/` or `sources/`: `stage.py lock`, commit the lock file, `stage.py push`.
 
 ## Publishing (Phase B)
 - Two Workers, one for stage and one for prod, each with its own 20,000-file budget. Stage is then at its root, so stage detection must use `build-info.json` or the host name, not a `/staging/` path (`env.js`, `main.js`, `sw.js`).

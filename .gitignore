@@ -23,3 +23,6 @@ import/
 # wrangler local state; written by the deploy workflow
 .wrangler/
 site/build-info.json
+
+# private reference copies of manuscript images (scripts/manuscript_images.py); never committed or published
+/manuscript-images/

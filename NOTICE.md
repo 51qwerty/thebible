@@ -120,6 +120,13 @@ Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `source
 - **Daily Light on the Daily Path.** Public domain. Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module. Source: https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Daily.zip
 - **Bible Topics: passages on common subjects.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
 
+## Background texts (not Scripture)
+
+Raw TEI files are kept in `sources/background/` (`scripts/import_background.py`).
+
+- **Apostolic Fathers.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Greek text and English translation: Kirsopp Lake, The Apostolic Fathers (Loeb Classical Library, 1912-1917). Digital text: Perseus Digital Library (https://www.perseus.tufts.edu/) and Open Greek and Latin, CC BY-SA 4.0. Source: https://github.com/PerseusDL/canonical-greekLit at `a0ba24d352ce` (also OpenGreekAndLatin/First1KGreek).
+- **Josephus: Works.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Flavius Josephus. English: William Whiston's translation (printing of 1856). Greek: edition of Benedikt Niese (1885-1895). Digital text: Perseus Digital Library (https://www.perseus.tufts.edu/), CC BY-SA 4.0. Source: https://github.com/PerseusDL/canonical-greekLit at `a0ba24d352ce` (also OpenGreekAndLatin/First1KGreek).
+
 ## Dictionaries for other languages
 
 Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).

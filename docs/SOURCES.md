@@ -114,6 +114,15 @@ Normalisation, and nothing else: the front matter and the title line are read in
 
 It was checked for coverage: all 66 books and 1,189 chapters, every verse, plus book introductions and volume prefaces. The repository does not say which transcription it was made from. Seven chapters (Genesis 3, Ruth 1, Psalm 23, Isaiah 53, John 1, John 3, Romans 8) were compared with the [CCEL](https://ccel.org/ccel/henry) text on 2026-12-14: at least 99.9% of words match in order, and the differences seen were in how Bible references are written.
 
+## Background texts (not Scripture)
+
+`sources/background/` holds TEI files byte for byte from [PerseusDL/canonical-greekLit](https://github.com/PerseusDL/canonical-greekLit) at `a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0` and [OpenGreekAndLatin/First1KGreek](https://github.com/OpenGreekAndLatin/First1KGreek) at `7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888`, with their `license.md`, `README.md` and a `SHA256SUMS`. Each file's header states CC BY-SA 4.0. `python3 scripts/import_background.py fetch` fetches them again; `convert` writes `content/background/`; `python3 scripts/verify/background.py` compares the result with the raw files (also run by the build). The conversion rules are at the top of the script.
+
+- **Josephus:** Whiston's English (1856 printing) and Niese's Greek: Antiquities, War, Life, Against Apion.
+- **Apostolic Fathers:** Kirsopp Lake's Greek and English: 1 and 2 Clement, Ignatius (seven letters), Polycarp, Martyrdom of Polycarp, Didache, Barnabas, Hermas, Diognetus.
+
+Not imported: Whiston's Discourse on Hades and his dissertations (not in these files); the longer recension of Ignatius and the Clementine writings (in First1KGreek; spurious or outside the collection); Papias and Quadratus fragments (not found in these repositories); Lightfoot's translation (no openly licensed structured copy checked); CCEL copies (they need permission).
+
 ## Verse numbering
 
 The site uses English (KJV) references. A text numbered differently declares `"versification"` (`org` Hebrew and Nestle-Aland, `vul` Latin Vulgate, `wlc` the Hebrew source), and `build.py` converts it with the tables in `sources/versification/` ([Copenhagen Alliance](https://github.com/Copenhagen-Alliance/versification-specification), data CC BY-SA 4.0) or `sources/morphhb/wlc/VerseMap.xml`. Content files keep their source's numbering. Where a number changes, the reader shows the original beside the verse. The build warns about an undeclared text whose verse counts differ widely.

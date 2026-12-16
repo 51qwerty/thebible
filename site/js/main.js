@@ -280,7 +280,7 @@ function mountPane(p) {
   const it = itemOf(p.item);
   const viewer = it && viewerFor(it);
   if (!viewer) return false;
-  const passageAware = !['lexicon', 'guide', 'about'].includes(it.type);
+  const passageAware = !['lexicon', 'guide', 'background', 'about'].includes(it.type);
   const bar = el('div', { class: 'pbar' });
   const body = el('div', { class: 'pbody' });
   const linkBtn = iconButton(p.linked ? 'link' : 'unlink', '', () => {

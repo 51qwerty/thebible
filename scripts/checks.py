@@ -263,6 +263,22 @@ def sermons(folder, m, r, name):
     return errors
 
 
+def background(folder, m, name):
+    """The packed books must hold exactly what content/ holds, book for book."""
+    errors, want = [], {"index.json.gz"}
+    for w in m["works"]:
+        for lang in w["langs"]:
+            d = json.loads((m["_dir"] / f"{w['id']}.{lang}.json").read_text(encoding="utf-8"))
+            for i, b in enumerate(d["books"]):
+                f = f"{w['id']}.{lang}.{i}.json.gz"
+                want.add(f)
+                if not (folder / f).exists() or _gz(folder / f) != {"front": d["front"] if i == 0 else [], "nodes": b["nodes"]}:
+                    errors.append(f"{name}: {f} differs from content/")
+    if _files(folder) != want:
+        errors.append(f"{name}: files differ from the list of works: {sorted(_files(folder) ^ want)[:5]}")
+    return errors
+
+
 def shards(out, items):
     """Errors in the written files: each must be expected, and together they must hold what content/ holds.
     `items` is [(meta with _dir, manifest entry)]."""
@@ -296,6 +312,8 @@ def shards(out, items):
                 errors.append(f"{name}: a chapter file differs from content/")
         elif m["type"] == "sermon":
             errors += sermons(out / "sermon" / i, m, r, name)
+        elif m["type"] == "background":
+            errors += background(out / "background" / i, m, name)
         elif m["type"] == "parallels":
             data = json.loads((m["_dir"] / m.get("file", "parallels.json")).read_text(encoding="utf-8"))
             if json.loads((out / "parallels" / i / "groups.json").read_text(encoding="utf-8")) != data["groups"]:
@@ -332,12 +350,13 @@ def shards(out, items):
 
 # ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
 def source_audits():
-    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus and the SBLGNT apparatus against content/."""
+    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus and the SBLGNT apparatus and
+    the background texts against content/."""
     import contextlib
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus"):
+    for name in ("brenton", "byz", "tr", "apparatus", "background"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

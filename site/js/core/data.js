@@ -232,6 +232,9 @@ export async function wordPrefix(prefix, dictId) {
   return Object.keys(found).filter((k) => k.startsWith(p)).sort().slice(0, 12).map((k) => found[k][0][0]);
 }
 
+// ---- background texts, not Scripture (gzipped; scripts/build.py build_background) --------------------------------------
+export const getBackground = (id, name) => getPacked(url('background', id, `${name}.json.gz`));
+
 // ---- reading guides and fuller lexicons -----------------------------------------------------------------------
 export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
 export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));

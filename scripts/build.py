@@ -33,7 +33,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -134,7 +134,7 @@ def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
             "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
-            "help", "daily", "extra_source")
+            "help", "daily", "extra_source", "works")
     d = {k: m[k] for k in keys if k in m}
     r = rights_for(m)
     if r:
@@ -518,6 +518,34 @@ def build_sermon(m):
         pack(base / "by" / f"{b}.json.gz", [[i, c, v, ec, ve] for c, v, ec, ve, i in sorted(entries)])
     print(f"  sermon {m['id']}: {len(rows)} sermons, {sum(1 for r in rows if r[3])} with a text, {len(by)} books indexed")
     return public(m, h=h.hexdigest()[:8], features={"count": len(rows), "per_shard": SERMONS_PER_SHARD, "by": sorted(by)})
+
+
+def build_background(m):
+    """Texts that are not Scripture (scripts/import_background.py): one gzipped file per book and language, and a list
+    of the works, books and chapters. Read with getPacked (site/js/viewers/background.js)."""
+    h, base, works = hashlib.sha1(), OUT / "background" / m["id"], []
+
+    def pack(path, obj):
+        raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        ALL.update(raw)
+        h.update(raw)
+
+    for w in m["works"]:
+        entry = {k: w[k] for k in ("id", "title", "warning") if k in w}
+        entry["langs"] = {}
+        for lang in w["langs"]:
+            d = json.loads((m["_dir"] / f"{w['id']}.{lang}.json").read_text(encoding="utf-8"))
+            books = []
+            for i, b in enumerate(d["books"]):
+                pack(base / f"{w['id']}.{lang}.{i}.json.gz", {"front": d["front"] if i == 0 else [], "nodes": b["nodes"]})
+                books.append([b["n"], b["label"]])
+            entry["langs"][lang] = {"url": d["source_url"], "books": books}
+        works.append(entry)
+    pack(base / "index.json.gz", {"works": works})
+    print(f"  background {m['id']}: {len(works)} works")
+    return public({k: v for k, v in m.items() if k != "works"}, h=h.hexdigest()[:8])
 
 
 def build_lexica(m):
@@ -977,6 +1005,8 @@ def main(argv=None):
             r = build_guide(m)
         elif t == "sermon":
             r = build_sermon(m)
+        elif t == "background":
+            r = build_background(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":

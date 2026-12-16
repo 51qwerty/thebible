@@ -23,6 +23,7 @@ const GROUPS = [
   ['xref', 'Cross References', ofType('crossrefs')],
   ['comm', 'Commentary', ofType('commentary')],
   ['serm', 'Sermons', ofType('sermon')],
+  ['bg', 'Background (not Scripture)', ofType('background')],
   ['mine', 'My Study', ofType('builtin')],
   ['about', 'Sources and Licenses', ofType('about')],
 ];

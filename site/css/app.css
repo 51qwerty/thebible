@@ -376,3 +376,8 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 
 /* map journeys legend (maps.js) */
 .legend ol { margin: .2em 0 .5em 1.4em; padding: 0; } .legend .swatch { display: inline-block; width: .9em; height: .9em; vertical-align: -.1em; border-radius: 2px; }
+/* background texts (not Scripture) */
+.bgtext p { font: calc(1.1rem * var(--size)) / 1.65 var(--serif); max-width: 64ch; } .bgtext[lang=grc] p { font-family: var(--greek); }
+.bgtext h4 { margin: 1.2rem 0 .3rem; font: 600 calc(.95rem * var(--size)) var(--sans); }
+.bgmark { all: unset; cursor: pointer; color: var(--accent); padding: 0 .15rem; vertical-align: super; font-size: .75em; } .bgmark:focus-visible { outline: 2px solid var(--accent); }
+.bgnote { color: var(--muted); font-size: .85em; }

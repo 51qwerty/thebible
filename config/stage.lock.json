@@ -1,4 +1,6 @@
 {"version": 1, "items": [
+  {"archive_sha256": "1790e854e5c2f7e4a61c6be7a7114ed6da8d6334d274a7000352e60cce6028f5", "bytes": 446321, "files": 19, "path": "content/background/apostolic-fathers", "tree_sha256": "7b64229cac911dca5c571d4d8bbe2c4b4b18439a9ae6dfc9a11679e487109148"},
+  {"archive_sha256": "90fc37ed3e2a6fe12581afef24e227c82660ff39a245210d3b178531c0692459", "bytes": 3324989, "files": 9, "path": "content/background/josephus", "tree_sha256": "47129628ada7e3f4c8da2204c12078081d89ce3ed1fe32ea68563575e603849a"},
   {"archive_sha256": "eda7e99bfc7b6931fb500a16f8d88cdb2af7aaab0cbbf92163ab5add25a008d1", "bytes": 1320005, "files": 2, "path": "content/bible/arc1911", "tree_sha256": "542a5cd7dfd7b6382cbb8af99fc9e4c38562182dbc978d31d95e2e307aea802d"},
   {"archive_sha256": "b624f6e3e69e370747282cb007e399dd612ed1015ce6cbf2189d717cc3308117", "bytes": 1501671, "files": 2, "path": "content/bible/asv", "tree_sha256": "5f3edcaa7291c003324083289af61251f8b67a83bf7ac74b99a3874e0895ba1b"},
   {"archive_sha256": "38edd4d6dd388462c018349730550f46d758aa689c3d4a6c2d6e8044cd6ffdf9", "bytes": 1323079, "files": 2, "path": "content/bible/asv-fr", "tree_sha256": "94763d2157ce089dd92d0770a703242a129324ff239e5791d1b80b195264d87e"},
@@ -91,6 +93,7 @@
   {"archive_sha256": "d5298d2b4fc793abbb322f000cfc4cdc8d3c6ffdff99d56239c381b0160f61c2", "bytes": 39425, "files": 2, "path": "content/parallels/ubs-parallels", "tree_sha256": "a3958bc0377eaf64dd5d8a8875b07f7dd5dfa27bb50a86596ed8100927f82fa8"},
   {"archive_sha256": "f9e59f7a5867f8bdf2185dc4853ef56427aca762e94fbc2f4533ee19b58c28a4", "bytes": 46855114, "files": 66, "path": "content/sermon/spurgeon", "tree_sha256": "5a6b9465a9fdd775ac1373cc3801de27fb0d5f5df4d94e1e77ffcf0c98574876"},
   {"archive_sha256": "c5d71fe1d8682bf281aef775c67f76f8e9f7c161780df8897b6c6d986adf3f47", "bytes": 1490035, "files": 2, "path": "content/translation/clementine", "tree_sha256": "7182f01ab34c48a5299db249beab12ee18887cfbdd7ae0b88c763ba14f108aac"},
+  {"archive_sha256": "9dca2fbb6a1db48ddb9bbcbf115d190bbbd365fdf87c667619c6be7dc1539787", "bytes": 4005356, "files": 32, "path": "sources/background", "tree_sha256": "76f3008a4665c801b12bedfdbfa3f2672cb7df8b7cb6708f8b3321feb7918c89"},
   {"archive_sha256": "3c10fedaaccae6793c99682fccdbfccee5a01cd4c8664c8eeeff469aaf66c709", "bytes": 1285664, "files": 55, "path": "sources/brenton", "tree_sha256": "10e60f647156d0f495213c8e1295e11e2b85a2523ab8f21d702ae4a50f43f776"},
   {"archive_sha256": "0805b79e4899277f9ce894d31f0d8c104d88a6409fe3ba7f332af0f7e5471ad6", "bytes": 1121888, "files": 56, "path": "sources/byzantine", "tree_sha256": "793f84fa55dd77c00157d56da58acce2a11b4ca5d74ada1a67610de998d29084"},
   {"archive_sha256": "fefb4912c6cee05504a805bf2f49f3534c00deba60b053ff34db756d530a702f", "bytes": 443825, "files": 7, "path": "sources/creeds", "tree_sha256": "d0405b668568314f9102e5c4b492dc34d53ff0879ae0de3e5ec0c509ca400e87"},

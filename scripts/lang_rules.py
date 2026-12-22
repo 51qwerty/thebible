@@ -20,6 +20,8 @@ def fold(word, lang):
     keep = KEEP.get(lang, "")
     w = unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", w)
                                              if not unicodedata.combining(c) or c in keep))
+    if lang == "ar":
+        w = w.replace("\u0671", "\u0627").replace("\u0640", "")  # alef wasla is written as a plain alef; no tatweel (the vowel marks went above)
     if lang == "tl":
         w = w.replace("-", "")  # pag-ibig and pagibig are one word
     if lang == "grc":

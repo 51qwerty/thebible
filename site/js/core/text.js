@@ -14,7 +14,8 @@ function foldChar(ch) {
   let f = folds.get(ch);
   if (f === undefined) {
     f = ch.normalize('NFD').replace(/[\p{M}\p{Cf}/]/gu, '').normalize('NFC').toLowerCase()
-      .replace(/[’‘ʼ᾽᾿]/g, "'").replace(/ς/g, 'σ').replaceAll(MAQAF, ' ');
+      .replace(/[’‘ʼ᾽᾿]/g, "'").replace(/ς/g, 'σ').replaceAll(MAQAF, ' ')
+      .replace(/\u0671/g, '\u0627').replace(/\u0640/g, ''); // Arabic: alef wasla is typed as a plain alef; tatweel is only for looks
     folds.set(ch, f);
   }
   return f;

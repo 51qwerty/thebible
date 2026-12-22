@@ -5,5 +5,8 @@
  {"item": "bpm", "match": "'Oração de Jesus, filho de Sirac\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},
  {"item": "bes", "match": "^text outside any verse after \\('\\w+', \\d+\\): .* in usfx/book/p$", "count": 159, "reason": "Paragraphs before a first verse: the chapter named in words ('Génesis dos.') and psalm superscriptions."},
  {"item": "tftp", "match": "'Deus e vence o mal da sociedade humana\\.'", "reason": "The end of a chapter heading that the source closes too early (before 1 John 5:1)."},
- {"item": "tftp", "match": "'da maneira como você se comporta\\.'", "reason": "The end of a book heading that the source closes too early (before 3 John 1)."}
+ {"item": "tftp", "match": "'da maneira como você se comporta\\.'", "reason": "The end of a book heading that the source closes too early (before 3 John 1)."},
+ {"item": "arb-vd", "match": "^text outside any verse after \\('Neh', 7\\): '\\(إلى عدد73\\)'", "reason": "A note before Nehemiah 7:1, 'to verse 73', in a paragraph that has no verse number. The importer leaves it out."},
+ {"item": "arb-vd", "match": "^text outside any verse after \\('Neh', 8\\): ", "reason": "The first clause of the chapter (the end of the Van Dyck verse that the KJV numbers Neh 7:73), set before Nehemiah 8:1 with no verse number. The importer leaves it out; the source is not edited."},
+ {"item": "arb-vd", "match": "^text outside any verse after \\('Jer', 39\\): ", "reason": "The first clause of the chapter (the end of the verse that the KJV numbers Jer 38:28), set before Jeremiah 39:1 with no verse number. The importer leaves it out; the source is not edited."}
 ]

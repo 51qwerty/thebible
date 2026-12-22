@@ -19,5 +19,10 @@ eq('greek capital with breathing', fold('Ἀθηναίων', 'grc'), 'αθηνα
 eq('greek capital sigma at the end', fold('ΛΌΓΟΣ', 'grc'), 'λογοσ');
 eq('greek elision', fold('ἀλλʼ', 'grc'), 'αλλ');
 eq('other languages keep their sigma', fold('ς', 'en'), 'ς');
+// Arabic (LANG-03): vowel marks, alef wasla and tatweel fold away; hamza on alef folds to a plain alef. scripts/lang_rules.py does the same.
+eq('arabic Allah, vowelled', fold('\u0671\u0644\u0644\u064e\u0651\u0647\u064f', 'ar'), '\u0627\u0644\u0644\u0647');
+eq('arabic Allah, marks in the other order', fold('\u0671\u0644\u0644\u0651\u064e\u0647\u064f', 'ar'), fold('\u0627\u0644\u0644\u0647', 'ar'));
+eq('arabic alef with hamza', fold('\u0623\u064e\u0628\u0652', 'ar'), '\u0627\u0628');
+eq('arabic tatweel', fold('\u0627\u0644\u0644\u0640\u0647', 'ar'), '\u0627\u0644\u0644\u0647');
 console.log(bad ? `${bad} failed` : 'word lookup: all passed');
 process.exit(bad ? 1 : 0);

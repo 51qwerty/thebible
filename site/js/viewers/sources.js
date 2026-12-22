@@ -1,3 +1,4 @@
+import { creditLine } from '../core/credit.js';
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { manifest } from '../core/data.js';
@@ -22,7 +23,7 @@ function entry(i) {
   if (i.features?.native) notes.push('Verses are shown under English (KJV) numbers; where this edition numbers one differently, its own number appears beside it. Conversion tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); Hebrew: the Open Scriptures verse map (CC BY 4.0).');
   if (i.partial) notes.push('Partial edition.');
   if (i.note) notes.push(i.note);
-  return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}`.toLowerCase() } },
+  return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}${i.via ? ` ${i.via}` : ''}${i.publisher ? ` ${i.publisher}` : ''}`.toLowerCase() } },
     el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${KIND[i.type] || i.type} · ${i.short}${i.lang ? ` · ${langName(i.lang)}` : ''}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
     i.coverage ? el('p', { class: 'muted' }, i.coverage) : null,
     el('p', {}, el('strong', {}, 'License: '), link(i.license_url, i.license || 'not recorded'), i.license_url_2 ? [' and ', link(i.license_url_2, 'CC BY-SA 3.0')] : null),
@@ -30,6 +31,7 @@ function entry(i) {
       ? el('p', {}, el('strong', {}, 'Source: '), link(i.source_url, i.source || i.path), i.commit ? [' at commit ', el('code', {}, i.commit.slice(0, 10))] : null,
         i.repo_url ? [' (', link(i.repo_url, 'repository'), ')'] : null)
       : (i.source ? el('p', {}, el('strong', {}, 'Source: '), i.source) : null),
+    creditLine(i) ? el('p', {}, ...creditLine(i)) : null,
     i.attribution ? el('p', { class: 'attr' }, i.attribution) : null,
     i.rights?.line ? el('p', { class: 'rights' }, el('strong', {}, 'What may I do with this? '), i.rights.line) : null,
     ...notes.map((n) => el('p', { class: 'muted' }, n)));

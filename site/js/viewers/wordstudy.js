@@ -1,3 +1,4 @@
+import { creditNodes } from '../core/credit.js';
 import { el, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { item, itemsOf, getStrongs, getGlosses, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, wordDicts, lookupWord, wordPrefix, manifest, lexicon } from '../core/data.js';
@@ -204,7 +205,7 @@ async function otherDictionaries(ctx, w, lang) {
     let found = [];
     try { found = await lookupWord(w.text, d.id, w.strongs); } catch { out.push(el('p', { class: 'muted' }, `${d.name} could not be loaded.`)); continue; }
     out.push(found.length
-      ? el('details', { class: 'dict', open: !out.length }, el('summary', {}, `${w.text} in ${d.short}`), ...articles(ctx, d, found), el('p', { class: 'muted' }, d.attribution || d.name))
+      ? el('details', { class: 'dict', open: !out.length }, el('summary', {}, `${w.text} in ${d.short}`), ...articles(ctx, d, found), el('p', { class: 'muted' }, ...creditNodes(d, d.attribution || d.name)))
       : el('p', { class: 'muted' }, `No entry for “${w.text}” in ${d.short}.${d.absent?.includes(w.text.toLowerCase()) ? ' The digital copy of this dictionary lacks some basic words.' : ''}`));
   }
   return out;
@@ -228,13 +229,13 @@ function dictionary(ctx) {
   async function define(w, heading, strongs) {
     if (foreign) {
       const found = await lookupWord(w, item.id, strongs);
-      out.replaceChildren(...(found.length ? [...articles(ctx, item, found), el('p', { class: 'muted' }, item.attribution || item.name)]
+      out.replaceChildren(...(found.length ? [...articles(ctx, item, found), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || item.name))]
         : [el('p', { class: 'muted' }, `No entry for “${w}”.`)]));
       host.scrollTop = 0;
       return;
     }
     const d = await getDictionary(w, item.id);
-    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, item.attribution || d.source))
+    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || d.source)))
       : el('p', { class: 'muted' }, `No entry for “${w}”.`));
     host.scrollTop = 0;
   }

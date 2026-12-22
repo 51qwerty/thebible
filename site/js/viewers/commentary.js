@@ -1,3 +1,4 @@
+import { creditNodes } from '../core/credit.js';
 import { el, norm } from '../core/dom.js';
 import { getCommentary, dataUrl } from '../core/data.js';
 import { bookOf, fmtRef } from '../core/refs.js';
@@ -112,7 +113,7 @@ export default {
         caveat(),
         ...(entries.length ? nodes : [el('p', { class: 'muted' }, q ? 'Nothing in this chapter matches.' : 'No commentary for this passage in this work.')]),
         rest ? el('button', { class: 'btn', type: 'button', onclick: () => { shown = ''; drawChapter(all, p); } }, 'Show the whole chapter') : '',
-        el('p', { class: 'muted' }, `${item.name}. ${item.attribution || ''} ${item.license || ''}`, item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, 'source')] : ''),
+        el('p', { class: 'muted' }, ...creditNodes(item, `${item.name}. ${item.attribution || ''} ${item.license || ''}`), item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, 'source')] : ''),
       );
       shown = want;
       host.scrollTop = 0;

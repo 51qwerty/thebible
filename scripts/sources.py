@@ -394,6 +394,7 @@ def write_meta(reg, it, mf, key, file, **extra):
     r = reg["repos"][it["repo"]]
     meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
                               "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification", "rights") if k in it}
+    meta.update({k: it[k] for k in ("via", "via_url", "publisher", "publisher_url") if it.get(k)})
     meta.update(
         source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
         source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
@@ -455,6 +456,13 @@ def cmd_pin(a):
     print("Registry updated. Re-run `sync`, check the texts, then commit config/sources.json.")
 
 
+def via_note(it):
+    """INFRA-01: ' Obtained through <via>.' (linked) for an item that came through another site; empty for any other item."""
+    if not it.get("via"):
+        return ""
+    return f" Obtained through [{it['via']}]({it['via_url']})." if it.get("via_url") else f" Obtained through {it['via']}."
+
+
 def cmd_notices(a):
     reg = load()
     its = [i for i in reg["items"] if i.get("enabled", True)]
@@ -473,7 +481,7 @@ def cmd_notices(a):
     out += ["", "## Texts", "", "| Text | Language | License | Source (pinned) |", "|---|---|---|---|"]
     for it in sorted(its, key=lambda i: (i["lang"], i["name"])):
         lic = f"[{it['license']}]({it['license_url']})" if it.get("license_url") else it["license"]
-        out.append(f"| {it['name']} (`{it['id']}`) | {it['lang']} | {lic} | [{it['path'] if it['path'] != '.' else it['repo']}]({blob_url(reg, it)}) |")
+        out.append(f"| {it['name']} (`{it['id']}`) | {it['lang']} | {lic} | [{it['path'] if it['path'] != '.' else it['repo']}]({blob_url(reg, it)}){via_note(it)} |")
     noted = [i for i in its if i.get("note")]
     if noted:
         out += ["", "## Notes on particular texts", "", "The Sources pane shows the same notes under each text.", ""]
@@ -533,7 +541,7 @@ def cmd_notices(a):
     out += ["", "## Credit lines", ""]
     for it in sorted(its, key=lambda i: i["name"]):
         if it.get("attribution"):
-            out += [f"**{it['name']}.** {it['attribution']}", ""]
+            out += [f"**{it['name']}.** {it['attribution']}{via_note(it)}", ""]
     (ROOT / "NOTICE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("Wrote NOTICE.md")
 

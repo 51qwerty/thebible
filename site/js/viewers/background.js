@@ -2,6 +2,7 @@
 // Files, all gzipped (scripts/build.py build_background):
 //   index.json.gz                 { works: [{ id, title, warning?, langs: { en: { url, books: [[n, label]] } } }] }
 //   <work>.<lang>.<book>.json.gz  { front, nodes }   the node kinds are listed in scripts/import_background.py
+import { creditNodes } from '../core/credit.js';
 import { el } from '../core/dom.js';
 import { getBackground } from '../core/data.js';
 
@@ -138,7 +139,7 @@ export default {
             text.querySelector('.bgdel') ? ' Words in [square brackets] are marked by the editor as not original.' : ''),
           el('h2', {}, label ? `${w.title}: ${label}` : w.title),
           text,
-          el('p', { class: 'muted' }, `${it.attribution || ''} Licence: ${it.license}. `, el('a', { href: side.url, target: '_blank', rel: 'noopener' }, 'Source file')));
+          el('p', { class: 'muted' }, ...creditNodes(it, `${it.attribution || ''} Licence: ${it.license}. `), el('a', { href: side.url, target: '_blank', rel: 'noopener' }, 'Source file')));
         host.scrollTop = 0;
         pane.cfg = { ...pane.cfg, at: { ...at } };
         ctx.save();

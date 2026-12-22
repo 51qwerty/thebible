@@ -1,5 +1,6 @@
 // A fuller lexicon (Brown-Driver-Briggs, Abbott-Smith, Dodson) as its own resource: find an entry by its Hebrew or Greek
 // headword or its Strong's number. The headwords are the first line of each entry (scripts/build.py, build_lexica).
+import { creditNodes } from '../core/credit.js';
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { getLexica, getLexicaIndex, parseStrongs } from '../core/data.js';
@@ -31,7 +32,7 @@ export default {
       if (my !== seq) return;
       entry.replaceChildren(text
         ? el('article', { class: 'entry' }, el('p', { class: 'sn' }, sid), ...text.split('\n').map((t, i) => el(i ? 'p' : 'h3', i ? {} : { lang: item.lang, dir }, ...rich(ctx, t))),
-          el('p', { class: 'muted' }, [item.attribution, item.license, item.description].filter(Boolean).join(' · ')))
+          el('p', { class: 'muted' }, ...creditNodes(item, [item.attribution, item.license, item.description].filter(Boolean).join(' · '))))
         : el('p', { class: 'muted' }, `No entry for ${sid}.`));
       host.scrollTop = 0;
     }

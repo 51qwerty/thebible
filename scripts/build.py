@@ -117,6 +117,18 @@ def rights_for(m):
     return None
 
 
+CREDIT_KEYS = ("via", "via_url", "publisher", "publisher_url")  # INFRA-01: who it was obtained through, and the original publisher
+
+
+def check_credit(m, where):
+    """A `via` or `publisher` must come with a web address, so the viewers can always show the link back (site/js/core/credit.js)."""
+    for name, url in (("via", "via_url"), ("publisher", "publisher_url")):
+        if m.get(name) and not re.match(r"https?://", m.get(url) or ""):
+            ERR.append(f"{where}: \"{name}\" needs \"{url}\", a web address that the credit line links to")
+        if m.get(url) and not m.get(name):
+            ERR.append(f"{where}: \"{url}\" needs \"{name}\" (the text of the link)")
+
+
 def check_rights(m, where):
     """Build check: every item must record its rights and provenance."""
     if not m.get("license"):
@@ -129,6 +141,7 @@ def check_rights(m, where):
         ERR.append(f"{where}: a CC BY license needs an \"attribution\" credit line")
     if not m.get("source_url"):
         WARN.append(f"{where}: no source_url recorded")
+    check_credit(m, where)
 
 
 def public(m, **extra):
@@ -137,6 +150,7 @@ def public(m, **extra):
             "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
             "help", "daily", "extra_source", "works", "book", "category")
     d = {k: m[k] for k in keys if k in m}
+    d.update({k: m[k] for k in CREDIT_KEYS if m.get(k)})
     r = rights_for(m)
     if r:
         d["rights"] = r

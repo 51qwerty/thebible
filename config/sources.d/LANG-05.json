@@ -48,7 +48,7 @@
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "share_alike": true,
-   "attribution": "Biblia Takatifu: The Holy Bible in the Swahili language, Unlocked Literal Bible version. Copyright © 2019 Door43 World Missions Community. CC BY-SA 4.0. Text from eBible.org. The first word of Psalm 28:1, which the file sets at the end of the psalm title, is put back in the verse; nothing else is changed.",
+   "attribution": "Biblia Takatifu: The Holy Bible in the Swahili language, Unlocked Literal Bible version. Copyright © 2019 Door43 World Missions Community. CC BY-SA 4.0. Text from eBible.org. The first word of Psalm 28:1, which the file sets at the end of the psalm title, is put back in the verse. Letter headings in Psalm 119 are moved to the stanza they introduce, and backticks are shown as quotation marks; no other wording is changed.",
    "description": "The Swahili Unlocked Literal Bible (Biblia Takatifu) of 2019, 66 books.",
    "type": "bible",
    "enabled": true,

@@ -123,7 +123,7 @@ Numbers from G5627 to G5772 are tense codes, not Strong's entries. They are on 2
 - [x] Remove the legacy `vulgate`; `clementine` is now labelled "VUL"
 - [ ] On stage: "Psalm 23" in Douay-Rheims and the Vulgate, Ezekiel in Hebrew, Joel 2:28 side by side
 - [ ] Tell users that highlights or notes made on renumbered verses may now sit on a different verse
-- [ ] Later: label the Aramaic passages; spot-check Danish, Czech, Swedish and Hungarian chapters that still differ
+- [ ] Later: label the Aramaic passages; a speaker reads the Danish, Czech, Swedish and Hungarian chapters changed by QA-01 (owner check C9; the list of what is left is in DATA_VERIFICATION.md 15.3)
 
 **Done when:** "Psalm 23" shows the shepherd psalm in every text, Ezekiel has Hebrew under `Ezek`, and Joel 2:28 lines up across Hebrew and English.
 

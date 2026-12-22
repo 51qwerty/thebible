@@ -162,8 +162,8 @@ def check_thml(body, url="the address"):
     while head.startswith(b"<!--"):  # a comment may come before the root, but the root must be ThML
         head = head.split(b"-->", 1)[-1].lstrip()
     head = re.sub(rb"^<!DOCTYPE[^>]*>\s*", b"", head, flags=re.S)
-    while head.startswith(b"<!--"):
-        head = head.split(b"-->", 1)[-1].lstrip()
+    while head.startswith((b"<!--", b"<?")):  # comments and processing instructions (xml-stylesheet) may come before the root
+        head = head.split(b"-->" if head.startswith(b"<!--") else b"?>", 1)[-1].lstrip()
     if not head.startswith(b"<ThML"):
         raise CcelError(f"{url}: not ThML (the body starts {head[:40]!r}); CCEL answers a work with no ThML with an HTML page")
 
@@ -366,7 +366,7 @@ def linker(counts, tally):
     """A function (osisRef, label) -> '{Book.ch.v|label}' (or a chapter, or a verse range inside one chapter), or None
     when the reference names a verse the site's verse table lacks. A list of references links the first one."""
     def link(osis, label):
-        first = osis.replace("Bible:", "").split()[0] if osis.strip() else ""
+        first = re.sub(r"^Bible(?:\.\w+)?:", "", osis.strip()).split()[0] if osis.strip() else ""  # "Bible:Gen.1.1" or "Bible.asv:Gen.1.1"
         parts = first.split("-")
         a = parts[0].split(".")
         ok = len(a) in (2, 3) and all(x.isdigit() for x in a[1:]) and (a[0], int(a[1])) in counts
@@ -389,23 +389,166 @@ def linker(counts, tally):
 # `description` is the one short summary the site writes.
 WORKS = {
     "easton/ebd2": {
-        "id": "easton", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 5, "index": True,
+        "id": "easton", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 5, "index": True, "parser": "glossary",
         "name": "Easton's Bible Dictionary", "short": "Easton", "author": "M. G. Easton", "title": "Easton's Bible Dictionary", "year": 1897,
         "description": "M. G. Easton's dictionary of Bible people, places and things (third edition, 1897), without its pictures.",
         "note": "Public domain: published in 1897, and the file at CCEL says Public Domain. CCEL's description, cover art, title page and "
                 "indexes are not included.",
     },
+    "hitchcock/bible_names": {
+        "id": "hitchcock", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 6, "index": True, "parser": "glossary",
+        "name": "Hitchcock's Bible Names Dictionary", "short": "Hitchcock", "author": "Roswell D. Hitchcock",
+        "title": "Hitchcock's Bible Names Dictionary", "year": 1869,
+        "description": "Roswell D. Hitchcock's list of Bible proper names, each with the meaning of the name (from his New and Complete Analysis of the Holy Bible, 1869).",
+        "note": "Public domain: first published in 1869 (this printing 1874), and the file at CCEL says Public Domain. CCEL's title page is not included.",
+    },
+    "schaff/dictionarybible": {
+        "id": "schaff", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 7, "index": True, "parser": "schaff",
+        "name": "Schaff's Dictionary of the Bible", "short": "Schaff", "author": "Philip Schaff", "title": "A Dictionary of the Bible", "year": 1880,
+        "description": "Philip Schaff's one-volume Dictionary of the Bible (American Sunday-School Union, about 1880), without its pictures and maps.",
+        "note": "Public domain: the print source is the American Sunday-School Union edition, c1880 by the file's own statement (its preface to the "
+                "third edition is dated 1885; Schaff died in 1893), and the file at CCEL says Public Domain. Entries are the alphabetical articles; the preface, list of maps, list of works, appendix and indexes are not "
+                "included. Headwords are shown with the capitals reduced; the stress marks in them are the print edition's. Footnotes follow their paragraph as [n].",
+    },
 }
 
 
-def easton(work, data):
+def entries_glossary(work, data, ctx):
+    entries = [{"word": term, "definition": "\n".join(paras)} for term, paras in glossary(parse(data), ctx)]
+    if ctx.notes:
+        raise CcelError(f"{work}: footnotes found in a dictionary; the importer has no place for them")
+    return entries
+
+
+# Schaff's Dictionary has no <term>/<def>: an entry is a top-level paragraph that opens with a bold headword; what follows
+# (paragraphs, numbered lists, quotations, captions, sub-headings) belongs to it until the next such paragraph.
+LETTER_DIV = re.compile(r"^[A-Z]\.?$")
+SUBHEAD = re.compile(r"^[IVX]+\.?$")  # a bold Roman numeral opens a section of an article, not an entry
+BLOCKS = {"p", "ol", "ul", "li", "div", "blockquote", "verse", "table", "tr", "h1", "h2", "h3", "h4", "h5", "h6", "pre"}
+
+
+def schaff_head(p):
+    """The bold headword that opens paragraph `p`, or None."""
+    if len(p) and p[0].tag == "strong" and not (p.text or "").strip():
+        word = " ".join("".join(p[0].itertext()).split())
+        return None if SUBHEAD.match(word) else word
+    return None
+
+
+def blocks(e, ctx):
+    """The text of element `e` as a list of paragraphs: lists become lines starting with a bullet, a table row one line (cells apart by an em space),
+    footnotes are put after the paragraph that holds them as `[n] text`."""
+    if e.tag in ("ol", "ul"):
+        out = []
+        for li in e:
+            sub = blocks(li, ctx)
+            if sub:
+                out.append("\u2022 " + sub[0])
+                out.extend(sub[1:])
+        return out
+    if e.tag == "table":
+        rows = ["\u2003".join(inline(c, ctx) for c in tr if inline(c, ctx)) for tr in e.iter("tr")]
+        return [r for r in rows if r]
+    if not any(c.tag in BLOCKS for c in e):
+        before = len(ctx.notes)
+        text = inline(e, ctx)
+        out = [text] if text else []
+        marks = [n.attrib.get("n", "") for n in e.iter("note")]
+        for n, note in zip(marks, ctx.notes[before:]):
+            out.append(f"[{n}] {note}")
+        return out
+    out = []
+    lead = inline(ET.Element("x", text=e.text or ""), ctx)
+    if lead:
+        out.append(lead)
+    for c in e:
+        if c.tag in BLOCKS:
+            out.extend(blocks(c, ctx))
+        else:
+            text = inline(c, ctx)
+            if text:
+                out.append(text)
+        tail = (c.tail or "").strip()
+        if tail:
+            out.append(" ".join(tail.split()))
+    return out
+
+
+def _split_list(lst):
+    """The pieces of a list in which an entry starts inside an item: a list of the items before and the item's text up to the
+    headword (as a one-item list), then the headword paragraph and what follows it in the item as separate elements."""
+    out, run = [], []
+
+    def flush():
+        if run:
+            out.append(ET.Element(lst.tag))
+            out[-1].extend(run)
+            run.clear()
+    for li in lst:
+        if not any(schaff_head(p) for p in li if p.tag == "p"):
+            run.append(li)
+            continue
+        before = []
+        for k in list(li):
+            if k.tag == "p" and schaff_head(k):
+                if before:
+                    item = ET.Element("li")
+                    item.extend(before)
+                    run.append(item)
+                    before = []
+                flush()
+                out.append(k)
+            elif out and not run and not before and out[-1].tag == "p" and schaff_head(out[-1]):
+                out.append(k)  # what follows the headword in the same item belongs to that entry
+            else:
+                before.append(k)
+        if before:
+            item = ET.Element("li")
+            item.extend(before)
+            run.append(item)
+    flush()
+    return out
+
+
+def entries_schaff(work, data, ctx):
+    import sword
+    out, orphans = [], 0
+    for div in parse(data).iter("div1"):
+        title = div.attrib.get("title", "")
+        if not LETTER_DIV.match(title):
+            continue
+        current = None
+        for i, c in enumerate(div):
+            if c.tag == "h1" and i == 0:
+                continue  # the letter heading
+            # A fault in the source: a few entries were typed inside the last item of the list above them (<li><p>..</p><p>HEAD..).
+            # Such an item is cut at its headword; the text is unchanged.
+            nested = c.tag in ("ol", "ul") and any(schaff_head(p) for li in c for p in li if p.tag == "p")
+            for part in (_split_list(c) if nested else [c]):
+                head = schaff_head(part) if part.tag == "p" else None
+                if head:
+                    current = {"word": sword.title_case(re.sub(r"[\s,.;:]+$", "", head)), "definition": []}
+                    out.append(current)
+                if current is None:
+                    orphans += 1
+                    continue
+                current["definition"].extend(blocks(part, ctx))
+    for e in out:
+        e["definition"] = "\n".join(e["definition"])
+    if orphans:
+        raise CcelError(f"{work}: {orphans} elements before the first entry of a letter")
+    return out
+
+
+PARSERS = {"glossary": entries_glossary, "schaff": entries_schaff}
+
+
+def convert(work, data):
     """[{'word', 'definition'}] and the reference tally."""
     import sword
     tally = {"linked": 0, "left as text": 0}
     ctx = Ctx(linker(sword.kjv_counts(), tally))
-    entries = [{"word": term, "definition": "\n".join(paras)} for term, paras in glossary(parse(data), ctx)]
-    if ctx.notes:
-        raise CcelError(f"{work}: footnotes found in a dictionary; the importer has no place for them")
+    entries = PARSERS[WORKS[work]["parser"]](work, data, ctx)
     return sword.distinct(entries), {**tally, "refs": ctx.refs}
 
 
@@ -416,7 +559,7 @@ def import_work(work):
     pin = load_pin(work)
     if tier_of(pin["rights"]) != "A" and not pin.get("tier_b_confirmation"):
         raise CcelError(f"{work}: tier {tier_of(pin['rights'])} without a recorded confirmation from CCEL (CCEL-00)")
-    entries, tally = easton(work, raw(work))
+    entries, tally = convert(work, raw(work))
     d = CONTENT / spec["type"] / spec["id"]
     d.mkdir(parents=True, exist_ok=True)
     meta = {k: spec[k] for k in ("id", "type", "kind", "name", "short", "lang", "order", "description", "note", "index")}

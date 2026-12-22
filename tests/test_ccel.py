@@ -208,10 +208,52 @@ class Easton(unittest.TestCase):
 
     def test_import_matches_the_committed_content(self):
         import json
-        entries, tally = ccel.easton("easton/ebd2", ccel.raw("easton/ebd2"))
+        entries, tally = ccel.convert("easton/ebd2", ccel.raw("easton/ebd2"))
         committed = json.loads((ROOT / "content" / "lexicon" / "easton" / "dictionary.json").read_text(encoding="utf-8"))
         self.assertEqual(entries, committed)
         self.assertEqual(tally["linked"] + tally["left as text"], tally["refs"])
+
+
+SCHAFF = b"""<ThML><ThML.body>
+<div1 title="PREFACE"><h1>PREFACE</h1><p>Not an entry.</p></div1>
+<div1 title="A"><h1>A</h1>
+<p><strong>AA'RON</strong> (<em>lofty</em>), brother. <scripRef osisRef="Bible.asv:Exod.6.20">Ex 6:20</scripRef>.</p>
+<p>Second paragraph.<note n="1" place="foot"><p>A note.</p></note></p>
+<ol><li><p>First item.</p></li><li><p>Last item.</p>
+<p><strong>AB'BA</strong> (<em>father</em>), nested in the list.</p></li></ol>
+<p><strong>II</strong> a Roman numeral is a section of the article, not a headword.</p>
+<table><tr><td>Kings</td><td>Queen</td></tr></table>
+<p><strong>AB'BA</strong> again.</p></div1>
+<div1 title="APPENDIX"><h1>APPENDIX</h1><p><strong>NOT</strong> an entry.</p></div1>
+</ThML.body></ThML>"""
+
+
+class TestSchaff(unittest.TestCase):
+    def test_entries(self):
+        got = ccel.entries_schaff("schaff/x", SCHAFF, ccel.Ctx(ccel.linker({("Exod", 6): 30}, {"linked": 0, "left as text": 0})))
+        self.assertEqual([e["word"] for e in got], ["Aa'ron", "Ab'ba", "Ab'ba"])
+        self.assertIn("{Exod.6.20|Ex 6:20}", got[0]["definition"])  # "Bible.asv:" osisRef is read
+        self.assertIn("Second paragraph.\n[1] A note.\n\u2022 First item.\n\u2022 Last item.", got[0]["definition"])
+        self.assertTrue(got[1]["definition"].startswith("AB'BA (*father*), nested in the list."))
+        self.assertIn("II a Roman numeral", got[1]["definition"])
+        self.assertIn("Kings\u2003Queen", got[1]["definition"])
+        self.assertNotIn("Not an entry", str(got))
+
+    def test_stylesheet_before_the_root_is_thml(self):
+        ccel.check_thml(b'<?xml version="1.0"?>\n<!DOCTYPE ThML PUBLIC "x" "y">\n<?xml-stylesheet type="text/xml"\n href="a" ?>\n <?xml-stylesheet href="b" ?>\n<!-- c -->\n<ThML>')
+        with self.assertRaises(ccel.CcelError):
+            ccel.check_thml(b'<?xml version="1.0"?><?xml-stylesheet href="b" ?><html>')
+
+
+class TestNewWorks(unittest.TestCase):
+    def test_committed_content(self):
+        import json
+        for work in ("hitchcock/bible_names", "schaff/dictionarybible"):
+            entries, _ = ccel.convert(work, ccel.raw(work))
+            spec = ccel.WORKS[work]
+            committed = json.loads((ROOT / "content" / "lexicon" / spec["id"] / "dictionary.json").read_text(encoding="utf-8"))
+            self.assertEqual(entries, committed)
+            self.assertEqual(ccel.load_pin(work)["tier"], "A")
 
 
 if __name__ == "__main__":

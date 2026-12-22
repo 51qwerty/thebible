@@ -38,6 +38,36 @@ def raw_entries(text):
     return out
 
 
+SCHAFF_LETTER = re.compile(r"^[A-Z]\.?$")
+SUBHEAD = re.compile(r"^[IVX]+\.?$")
+
+
+def raw_schaff(text):
+    """[(headword as filed, text, [osisRef], [(n, note text)])] for Schaff's Dictionary: an entry runs from a line-initial
+    paragraph that opens with a bold word to the next one, inside the lettered divisions A to Z."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import sword
+    body = re.search(r"<ThML\.body[^>]*>(.*)</ThML\.body>", text, re.S).group(1)
+    out = []
+    for part in re.split(r"(?=<div1\b)", body):
+        m = re.match(r'<div1\b[^>]*\btitle="([^"]*)"', part)
+        if not m or not SCHAFF_LETTER.match(m.group(1)):
+            continue
+        marks = [x for x in re.finditer(r"^<p\b[^>]*>\s*<strong\b[^>]*>(.*?)</strong>", part, re.S | re.M)
+                 if not SUBHEAD.match(" ".join(html.unescape(re.sub(r"<[^>]+>", "", x.group(1))).split()))]
+        lead = html.unescape(re.sub(r"<[^>]+>", "", part[:marks[0].start()]))
+        if squash(lead) != squash(m.group(1)):
+            raise ValueError(f"text before the first entry of {m.group(1)}: {lead[:60]!r}")
+        for a, b in zip(marks, marks[1:] + [None]):
+            seg = part[a.start():b.start() if b else len(part)]
+            word = " ".join(html.unescape(re.sub(r"<[^>]+>", "", a.group(1))).split())
+            refs = re.findall(r'<scripRef\b[^>]*\bosisRef="([^"]*)"', seg)
+            notes = [(n, html.unescape(re.sub(r"<[^>]+>", "", t)).replace("*", "\u2217")) for n, t in re.findall(r'<note\b[^>]*\bn="([^"]*)"[^>]*>(.*?)</note>', seg, re.S)]
+            seg = re.sub(r"<note\b.*?</note>", "", seg, flags=re.S)
+            out.append((sword.title_case(re.sub(r"[\s,.;:]+$", "", word)), html.unescape(re.sub(r"<[^>]+>", "", seg)).replace("*", "\u2217"), refs, notes))
+    return out
+
+
 def expected(entries):
     """What the importer should have made: entries filed under the same letters become one, each with its own heading."""
     groups = {}
@@ -87,7 +117,15 @@ def verify(work):
         errs.append("license is not public domain")
 
     entries = json.loads((d / "dictionary.json").read_text(encoding="utf-8"))
-    raws = raw_entries(text)
+    notes = []
+    if spec["parser"] == "schaff":
+        full = raw_schaff(text)
+        raws = [(w, t, r) for w, t, r, _ in full]
+        notes = {}
+        for w, _, _, ns in full:
+            notes.setdefault(w, []).extend(ns)
+    else:
+        raws = raw_entries(text)
     exp = expected(raws)
     nrefs = sum(len(r) for _, _, r in raws)
     print(f"{work}: raw {len(raws)} term/def pairs, {nrefs} scripRef; content {len(entries)} entries (expected {len(exp)})")
@@ -97,10 +135,13 @@ def verify(work):
     for e, (term, want, refs) in zip(entries, exp):
         if e["word"] != term:
             errs.append(f"headword {e['word']!r}, raw {term!r}")
-        if plain(e["definition"]) != want:
+        got_text = plain(e["definition"]).replace("\u2022", "")  # a bullet marks a list item
+        for n, note in (notes.get(term, []) if notes else []):  # a note is put after its paragraph as [n] text
+            got_text = got_text.replace(squash(f"[{n}]" + note), "", 1)
+        if got_text != want:
             errs.append(f"{term}: text differs from the raw file")
         got = [m.split("-")[0] for m in re.findall(r"\{([^|{}]+)\|", e["definition"])]
-        have = [r.replace("Bible:", "").split()[0].split("-")[0] for r in refs]
+        have = [re.sub(r"^Bible(?:\.\w+)?:", "", r).split()[0].split("-")[0] for r in refs]
         it = iter(have)
         if not all(any(g == h for h in it) for g in got):
             errs.append(f"{term}: links are not the raw osisRefs in order")

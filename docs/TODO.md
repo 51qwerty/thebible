@@ -85,7 +85,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 ## Where things stand (2026-12-16)
 
-- Stage is live on Cloudflare. The first prod deploy failed because the token couldn't create the `thebible` Worker.
+- Stage and prod are live on Cloudflare (prod deployed 2026-12-16 from `phasec_hostingandcontent`).
 - Source files are staged in Filebase. The check workflow hasn't run.
 - Bundling (hosting phase C) is on hold.
 - Check the site on a real phone and desktop browser. Offline use and most new viewers haven't been tried.

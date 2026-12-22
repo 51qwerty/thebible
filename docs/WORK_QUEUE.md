@@ -27,7 +27,7 @@ These block the most work. Resolve them in this order.
 
 | # | Type | What | Blocks |
 |---|---|---|---|
-| O1 | A | Save CCEL's written approval and its credit wording in `docs/` (CCEL-00). Ask CCEL to confirm that blank-rights works (tier B) are covered | All of CCEL after CCEL-01's first import; Nave, Catena Aurea, Expositor's |
+| O1 | A | CCEL's written permission is held by the owner (confirmed 2026-12-22; kept outside the repo, not shown on the site). Still open (CCEL-00): CCEL's credit wording, and whether blank-rights works (tier B) are covered | All of CCEL after CCEL-01's first import; Nave, Catena Aurea, Expositor's |
 | O2 | A | Download the files the sandbox can't reach (eBible.org USFX, open.bible USX or USFM and the live catalogue, Tyndale's official download) into a folder the dispatcher names | LANG-01 (partly), LANG-02 to LANG-09, IMP-01's test, OB-01 to OB-07, QA-04 |
 | O3 | A | Run `stage.py lock` and `stage.py push` after each wave, on the machine that holds the full raw set (it includes the 354 MB `sources/wiktionary/`) | Every wave's hand-over; raw files for stage and prod builds |
 | O4 | D | Approve open.bible wave 3 (245 minority-language texts), and the maps gallery | OB-08 to OB-10 |
@@ -37,7 +37,7 @@ These block the most work. Resolve them in this order.
 | O8 | D | Archaeology: scope, reviewer, stance on disputed claims, sources, format, sign-off | ARCH-01 |
 | O9 | D | STEPBible approval (requested 2026-12-16), UBS Bible routes, non-commercial licenses (Dead Sea Scrolls, Peshitta, Samaritan Pentateuch), Leningrad Codex image permission | STEP-01, ROUTE-01, MS-01 |
 | O10 | A | Real-browser checks, listed under [Owner checks](#owner-checks-real-browser) | Ticking off 12 built items; HOST-04 |
-| O11 | A | GitHub: run the staged-files check workflow (A5); fix the prod Worker token and run the first prod deploy; live-check both sites | HOST-04 |
+| O11 | A | GitHub: run the staged-files check workflow (A5); live-check both sites. Prod has been deployed since 2026-12-16, so the Worker token fix is done | HOST-04 |
 | O12 | D | Biblica, API.Bible and YouVersion terms and keys for the remote-Bible design (API-01) | API-01 to API-03 |
 
 ## Tasks

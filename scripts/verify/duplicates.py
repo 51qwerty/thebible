@@ -67,6 +67,8 @@ def lists_from_json(data):
                 for v in ch["verses"]:
                     verses.extend([None] * (v["n"] - len(verses)))
                     verses[v["n"] - 1] = convert.render(v["w"]) if "w" in v else v["t"]
+            if n < 1:  # chapter 0 (the Prologue of Sirach in Brenton) has no English number to compare
+                continue
             chapters.extend([[]] * (n - len(chapters)))
             chapters[n - 1] = verses
         out[b["osisID"]] = chapters

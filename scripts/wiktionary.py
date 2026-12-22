@@ -28,6 +28,8 @@ CONFIG = ROOT / "config" / "wiktionary.json"
 BASE = "https://kaikki.org/dictionary/"
 NATIVE = ["es", "pt", "de", "ru", "it", "nl", "pl", "cs", "ja", "ko", "vi"]
 ENGLISH = ["en", "he", "hu", "sv", "da", "nb", "nn", "sw", "chr", "tl", "la"]  # read from the English edition
+GREEK = ["grc"]  # Ancient Greek: its own extract from the English edition (LOOK-01)
+GREEK_URL = BASE + "Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl"
 ALSO = {"nb": ["no"], "nn": ["no"]}  # Norwegian entries not split by written standard
 
 
@@ -57,7 +59,8 @@ def edition(name, url, langs):
     with urllib.request.urlopen(req, timeout=120) as r:
         stream = Hashing(r)
         modified, expected = r.headers.get("Last-Modified"), r.headers.get("Content-Length")
-        with gzip.GzipFile(fileobj=io.BufferedReader(stream, 1 << 20)) as lines:
+        plain = io.BufferedReader(stream, 1 << 20)
+        with (plain if not url.endswith(".gz") else gzip.GzipFile(fileobj=plain)) as lines:  # per-language extracts are not packed
             for line in lines:
                 code = json.loads(line).get("lang_code")
                 if code in wanted:
@@ -81,7 +84,7 @@ TEXTS = ("bible", "translation", "original", "commentary", "guide", "sermon", "b
 NAMES = {"en": "English", "es": "Spanish", "pt": "Portuguese", "de": "German", "ru": "Russian", "it": "Italian", "nl": "Dutch",
          "pl": "Polish", "cs": "Czech", "ja": "Japanese", "ko": "Korean", "vi": "Vietnamese", "he": "Hebrew", "hu": "Hungarian",
          "sv": "Swedish", "da": "Danish", "nb": "Norwegian Bokmål", "nn": "Norwegian Nynorsk", "sw": "Swahili", "chr": "Cherokee",
-         "tl": "Tagalog", "la": "Latin"}
+         "tl": "Tagalog", "la": "Latin", "grc": "Ancient Greek"}
 WORD = re.compile(r"(?:[^\W\d_]|[\u0300-\u036f\u0591-\u05c7\u3099\u309a'’-])+")
 SKIP_FORMS = {"romanization", "table-tags", "inflection-template", "class", "transliteration"}
 MAX_SPAN = 8  # longest Japanese headword looked for
@@ -100,7 +103,7 @@ def strings(node):
 
 def vocabulary():
     """{lang: set of folded words} of every text on the site; for ja and ko the runs of characters as written."""
-    found = {lang: set() for lang in NATIVE + ENGLISH}
+    found = {lang: set() for lang in NATIVE + ENGLISH + GREEK}
     for kind in TEXTS:
         for meta in sorted((ROOT / "content").glob(f"{kind}/*/meta.json")):
             default = json.loads(meta.read_text(encoding="utf-8")).get("lang") or "en"
@@ -189,7 +192,7 @@ def build(only):
     words = vocabulary()
     pins = json.loads(CONFIG.read_text(encoding="utf-8"))
     (ROOT / "sources" / "wiktionary").mkdir(parents=True, exist_ok=True)
-    for lang in only or NATIVE + ENGLISH:
+    for lang in only or NATIVE + ENGLISH + GREEK:
         if not words[lang] or not (CACHE / f"{lang}.jsonl.gz").exists():
             print(f"{lang}: no texts or not downloaded, skipped")
             continue
@@ -207,7 +210,7 @@ def build(only):
         for n, part in enumerate(parts):
             (src / (f"{lang}.jsonl.gz" if len(parts) == 1 else f"{lang}.{n}.jsonl.gz")).write_bytes(part)
         native = lang in NATIVE or lang == "en"
-        pin = pins[lang if lang in NATIVE else "english"]
+        pin = pins[lang if lang in NATIVE or lang in GREEK else "english"]
         ident = f"wiktionary-{lang}"
         folder = ROOT / "content" / "wordlist" / ident
         folder.mkdir(parents=True, exist_ok=True)
@@ -228,6 +231,7 @@ def build(only):
 def fetch(only):
     jobs = [(lang, f"{BASE}downloads/{lang}/{lang}-extract.jsonl.gz", [lang]) for lang in NATIVE]
     jobs.append(("english", f"{BASE}raw-wiktextract-data.jsonl.gz", ENGLISH))
+    jobs.append(("grc", GREEK_URL, GREEK))
     failed = []
     for name, url, langs in jobs:
         if only and not set(only) & set(langs):

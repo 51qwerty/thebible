@@ -7,5 +7,6 @@ export function fold(word, lang) {
   const keep = KEEP[lang] || '';
   w = w.toLowerCase().normalize('NFD').replace(/\p{M}/gu, (m) => (keep.includes(m) ? m : '')).normalize('NFC');
   if (lang === 'tl') w = w.replace(/-/g, '');
+  if (lang === 'grc') w = w.replace(/[ςϲ]/g, 'σ'); // final and lunate sigma are one letter (toLowerCase itself makes a final ς)
   return w.replace(/^[ .,;:!?"'()[\]]+|[ .,;:!?"'()[\]]+$/g, '');
 }

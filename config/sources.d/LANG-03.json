@@ -1,0 +1,71 @@
+{
+ "repos": {
+  "ebible-arb-vd": {
+   "url": "https://ebible.org/Scriptures/arb-vd_usfx.zip",
+   "download": "arb-vd_usfx.zip",
+   "extract": [
+    "arb-vd_usfx.xml",
+    "copr.htm",
+    "arb-vdmetadata.xml"
+   ],
+   "ref": "bd89b5ef444fb06f5babc044f4d13786750bfd677c69f41fe087966404982985",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. Both say \"Public Domain\" (translation by the Syrian Mission, contributor American Bible Society)."
+  },
+  "ebible-arbnav": {
+   "url": "https://ebible.org/Scriptures/arbnav_usfx.zip",
+   "download": "arbnav_usfx.zip",
+   "extract": [
+    "arbnav_usfx.xml",
+    "copr.htm",
+    "arbnavmetadata.xml"
+   ],
+   "ref": "fbf02ab40e26614fa9a6ef588cc4befbcfac5425539ea58c0e3ce7152e0b35aa",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. They say Copyright 1988, 1997, 2012 Biblica, Inc., licensed CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0), and give Biblica's trademark terms."
+  }
+ },
+ "items": [
+  {
+   "id": "arb-vd",
+   "repo": "ebible-arb-vd",
+   "path": "arb-vd_usfx.xml",
+   "format": "usfx",
+   "name": "Smith and Van Dyck Arabic Bible 1865",
+   "short": "AVD",
+   "lang": "ar",
+   "year": 1865,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Arabic Bible translated by Eli Smith and Cornelius Van Dyck (Syrian Mission), 1865. Public domain, as stated on eBible.org's copyright page for arb-vd. Text from eBible.org.",
+   "description": "The Arabic Smith and Van Dyck Bible of 1865, fully vowelled, 66 books. Right to left.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata both say public domain. CrossWire's AraSVD module (arasvd.conf, read 2026-12-22) says \"Copyrighted; Permission granted to distribute non-commercially in SWORD format\" and was not used. The two sources disagree, so the more open label is kept (owner decision of 2026-12-22) and both are recorded here. The text carries full Arabic vowel marks.",
+   "sha256": "7770c1783d2bdd813e6bd062d8c3b8dbbaf5a1272e8efb9c5c5bf1f3c1b2faac",
+   "tagging": "source"
+  },
+  {
+   "id": "arbnav",
+   "repo": "ebible-arbnav",
+   "path": "arbnav_usfx.xml",
+   "format": "usfx",
+   "name": "Ketab El Hayat (Biblica Open New Arabic Version 2012)",
+   "short": "KEHM",
+   "lang": "ar",
+   "year": 2012,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Arabic Version (Ketab El Hayat Majani). Copyright © 1988, 1997, 2012 by Biblica, Inc.® Used with permission. CC BY-SA 4.0. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Biblica owns the rights to the original work, which is available for free download at www.biblica.com and open.bible. Text from eBible.org, unchanged.",
+   "description": "The Biblica Open New Arabic Version 2012 (Ketab El Hayat Majani), 66 books. Right to left.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata say CC BY-SA 4.0 with Biblica's trademark terms; open.bible lists the same text as CC-BY-SA (docs/OPEN_BIBLE.md), so the sources agree. The text is kept as published, so Biblica's trademark line stays.",
+   "sha256": "011a067481842f4a3601d926ba5f69400b8162af47fb6fc9a21ed8a5d1a519a7",
+   "tagging": "source"
+  }
+ ]
+}

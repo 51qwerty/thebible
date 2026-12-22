@@ -515,6 +515,9 @@ def _where(a, b):
 
 def bibles(ids, tally):
     reg = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))
+    for frag in sorted((ROOT / "config" / "sources.d").glob("*.json")):  # items of the registry fragments (INFRA-02)
+        part = json.loads(frag.read_text(encoding="utf-8"))
+        reg["items"] += part if isinstance(part, list) else part.get("items", [])
     for it in reg["items"]:
         if it["type"] not in ("bible", "translation", "original") or not it.get("enabled", True) or ids and it["id"] not in ids:
             continue

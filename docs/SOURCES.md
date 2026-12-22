@@ -145,6 +145,41 @@ It was checked for coverage: all 66 books and 1,189 chapters, every verse, plus 
 
 Not imported: Whiston's Discourse on Hades and his dissertations (not in these files); the longer recension of Ignatius and the Clementine writings (in First1KGreek; spurious or outside the collection); Papias and Quadratus fragments (not found in these repositories); Lightfoot's translation (no openly licensed structured copy checked); CCEL copies (they need permission).
 
+## open.bible
+
+[open.bible](https://open.bible/) is Biblica, Inc.'s hub for free Bible texts, audio Bibles and maps (not [openbible.info](https://www.openbible.info/), which supplies this site's cross references and places). Nothing from it is imported yet. The survey, plan, duplicates and exclusions are in [OPEN_BIBLE.md](OPEN_BIBLE.md); the per-Bible list (532 entries, with id, license, status and reason) is [open-bible-catalogue.tsv](open-bible-catalogue.tsv). The owner holds Biblica's permission for content downloadable from open.bible. Anything offered only through api.bible or platform.youversion.com stays out. Each text's own license still applies and is recorded below and per item.
+
+**How it was read.** open.bible and its download hosts weren't reachable from the research machine (2026-12-22). Pages come from Internet Archive captures; the study notes come from GitHub. Rate: under 1 request per second, generic identity `docs-survey-script/1.0`. The 2025 `robots.txt` disallows only `/wp-admin/`.
+
+**Pages and repositories.**
+
+| What | Where | Pin |
+|---|---|---|
+| Home, About, Resources | [open.bible](https://open.bible/), [/about/](https://open.bible/about/), [/resources](https://open.bible/resources) | 2026 captures; SHA-256 of the raw captures: home `3a332608b514c5451903741f786eeedf50a2a25ea1a802a6ae92ea10a6677042`, about `85a2d76fc621128d40aa35e2f7af393f0efef63394007ff06e0da19be88860d5`, resources `0c36057664280e747c94af9384ae83ecbe3cac46dc5261d7bde0af1742be0d2f` |
+| Bible listing (532 entries) | [/bibles/](https://web.archive.org/web/20250909105634/https://open.bible/bibles/) | Capture 2025-09-09; SHA-256 `23d583338440ef2347c8afa0f8418f27a01480e6cb650eb99152e93030cfb131` |
+| Per-Bible pages | `https://open.bible/bibles/<id>/` (id in the TSV); downloads USX, Paratext (USFM), Word, or MP3 plus timing files from `openbible-api-1.biblica.com/artifactContent/<id>` | Not downloaded |
+| Maps | [/maps/](https://web.archive.org/web/20250717054331/https://open.bible/maps/); files under `open.bible/wp-content/uploads/` | Capture 2025-07-17; SHA-256 `ad4b7a73d104413cfe2fb2288a28167dcf3e7bef81bda683babefc22c580a56c`. The 2026 `/maps/` page is gone |
+| Study notes | [BibleAquifer/BiblicaStudyNotes](https://github.com/BibleAquifer/BiblicaStudyNotes), [BookIntros](https://github.com/BibleAquifer/BiblicaStudyNotesBookIntros), [KeyTerms](https://github.com/BibleAquifer/BiblicaStudyNotesKeyTerms), release `v2026-11-02` | Commits `1a4501d9571f021bc99d07efb14c7bac79e5e13f`, `f1e56e241be2d46b51100e45f5a7f7739f10eb56`, `0252088a77d59ba116acbc163401e36173cfad04` |
+| Bible Image Library | [bibleimagelibrary.org](https://bibleimagelibrary.org/) | Not readable (loads by script) |
+
+**Bibles and downloads.**
+
+| Item | Count | License (evidence) | Status | Pin or SHA-256 |
+|---|---|---|---|---|
+| Text Bibles, CC BY or CC BY-SA | 331 (52 are Biblica Open editions) | Per entry page; [license text](https://open.bible/bibles) | To add, in waves; see OPEN_BIBLE.md | Record file SHA-256 and artifact id at import |
+| Texts already loaded | 5 (`bsb`, `onbv`, `pddpt`, `vbl`, `tftp`) | Site records | Duplicate | |
+| Repeats and script variants inside open.bible | 35 | Same entry | Duplicate | |
+| Non-commercial, no-derivatives, mixed labels | 59 | Entry page labels | Excluded | |
+| Audio Bibles, timing files, video | 102 in the 2025 list (319 audio in 2026) | CC labels per entry | Out of scope | |
+| Biblica Open Bible Maps (70 maps; PDF, AI, JPG, ZIP) | 1 collection | CC BY-SA, © 2023 Biblica, Inc. ([maps page](https://web.archive.org/web/20250717054331/https://open.bible/maps/)) | To add, optional (pictures only, no coordinates) | Sample `01-The-Holy-Land_relief.pdf` SHA-256 `3a9f3bd6a219f11d0674383d90ffa2e24e0f490cc7aed27742fcb19467f5e00b` |
+| Biblica Study Notes, English (751) | 1 | CC BY-SA 4.0 © 2023 Biblica Inc. ([README](https://github.com/BibleAquifer/BiblicaStudyNotes/blob/1a4501d9571f021bc99d07efb14c7bac79e5e13f/README.md)) | To add | `English-json.zip` `1a249f0e55fc1f3d3976a0ead5f3e04d3b2ab21d43162e272d3b4ce13ed74a4c` |
+| Biblica Study Notes: Book Introductions, English (66) | 1 | CC BY-SA 4.0 (same) | To add | `English-json.zip` `a95cde00919203e8f2ea5764f064bcd90fa53ae65d85c145ea9b7d408efe2dde` |
+| Biblica Study Notes: Key Terms, English (551) | 1 | CC BY-SA 4.0 (same) | To add | `English-json.zip` `c9c9849d05e34e03cfe387ef9195794445c56bd7c8460b6620bd48c70c2fe843` |
+| The same three in 10 other languages ("adapted ... by Mission Mutual") | 3 | CC BY-SA 4.0; method of translation not stated | Excluded until people-made is confirmed | |
+| Bible Image Library | 1 | Per image; not read | Excluded for now | |
+
+Each import needs a `config/sources.json` (or `config/notes.json`) item pinned by file SHA-256, a credit line, and a check against the loaded texts (OPEN_BIBLE.md, "Check each import"). Credits should say the item came through open.bible and link both the original publisher and open.bible; Biblica texts keep Biblica's trademark line. The in-app Sources pane and NOTICE.md should show that origin through two optional fields, `via` and `via_url` (see OPEN_BIBLE.md, "Credits"). The items above are not loaded, so neither file lists them yet.
+
 ## Verse numbering
 
 The site uses English (KJV) references. A text numbered differently declares `"versification"` (`org` Hebrew and Nestle-Aland, `vul` Latin Vulgate, `wlc` the Hebrew source), and `build.py` converts it with the tables in `sources/versification/` ([Copenhagen Alliance](https://github.com/Copenhagen-Alliance/versification-specification), data CC BY-SA 4.0) or `sources/morphhb/wlc/VerseMap.xml`. Content files keep their source's numbering. Where a number changes, the reader shows the original beside the verse. The build warns about an undeclared text whose verse counts differ widely.

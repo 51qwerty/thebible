@@ -4,6 +4,8 @@ Researched 2026-12-22. This page is research and a plan. Nothing was imported an
 
 On 2026-12-22 the owner reported that the Christian Classics Ethereal Library (CCEL, [ccel.org](https://ccel.org)) approved republishing its **public-domain** resources on this site, on one condition: every CCEL resource is cited and links back to CCEL. CCEL works that it licenses otherwise stay excluded. This page lists what CCEL offers, which works fit the site, and how to add them. The approval was given to the owner; there is no written copy in the repository. Keep one in `docs/` before the first import.
 
+**Written permission:** the owner holds CCEL's written permission (confirmed 2026-12-22). The owner keeps the document. It is not stored in this repository, and the site doesn't display it; it only shows the credit and link back to CCEL. Whether it covers the tier B works (rights field empty in the file) is the owner's to confirm from its wording.
+
 ## Summary
 
 - CCEL publishes each work as ThML (an XML format) at a fixed address. There is no API, bulk download, or SWORD module. The site-wide catalogue is one page.
@@ -233,7 +235,7 @@ Effort is for one person, in days, after the first step. Each import needs the c
 
 | # | Step | Tier | Effort | Why this order |
 |---|---|---|---|---|
-| 0 | Get CCEL's approval in writing and its credit wording; save both in `docs/` | | 0.5 | Everything else depends on it |
+| 0 | Written permission: held by the owner (2026-12-22), kept outside the repo. Remaining: confirm the credit wording and whether tier B is covered | Owner | 0.5 | Tier A work can start; tier B waits for the owner's answer |
 | 1 | `scripts/ccel.py`: fetch (10 s apart, pinned), ThML parser, `config/ccel.json`, credit helper in the readers, `NOTICE.md` section | | 3 | Shared by all later steps |
 | 2 | Easton and Hitchcock into Word Study; Schaff's Dictionary after checking its date | A | 1.5 | Smallest, clearest rights, and a long-standing gap |
 | 3 | JFB and Wesley | A | 2.5 | Both blocked until now; verse anchors in JFB make it easy; Wesley needs verse splitting |
@@ -254,7 +256,7 @@ Update these pages, which now say otherwise: [Books](BOOKS.md) ("CCEL copies are
 
 ## What was not verified
 
-- The written approval was not seen; it is reported by the owner.
+- The written approval was not seen by the agent that wrote this page; the owner confirmed on 2026-12-22 that they hold it.
 - **Rights come from each file's `DC.Rights` field**. The work pages show none. The wording of 35 Expositor's volumes, Nave, Torrey, Catena Aurea, and others is empty, so their status rests on the publication date.
 - Only the first 20 KB of about 250 files was read; 14 works were downloaded whole. Text quality (typing errors, missing verses) was not checked beyond structure counts. Reference counts show that the markup is present, not that it is right.
 - The 1930 to 1933 dates for *Word Pictures*, the edition of *Helps to the Study of the Bible*, Berkhof, and the sixth edition of *Creeds of Christendom* were not checked against a library catalogue.

@@ -562,6 +562,8 @@ def cmd_notices(a):
             "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
             "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "
             "(data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0)."]
+    import ccel
+    out += ccel.notice_lines()  # CCEL-01: works from the Christian Classics Ethereal Library, from config/ccel/
     out += ["", "## Credit lines", ""]
     for it in sorted(its, key=lambda i: i["name"]):
         if it.get("attribution"):

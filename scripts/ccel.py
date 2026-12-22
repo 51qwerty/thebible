@@ -1,0 +1,465 @@
+#!/usr/bin/env python3
+"""Shared tooling for works from the Christian Classics Ethereal Library (CCEL, https://ccel.org). Standard library only.
+
+    python3 scripts/ccel.py fetch easton/ebd2 [--accept]   # download the ThML, 10 s apart, pinned by SHA-256
+    python3 scripts/ccel.py import easton/ebd2             # convert into content/ (Easton's Bible Dictionary so far)
+    python3 scripts/ccel.py verify easton/ebd2             # compare the content with the raw file, entry by entry
+    python3 scripts/ccel.py status                         # the works listed in config/ccel/
+
+CCEL approved republishing its public-domain works if each is credited and links back to ccel.org (the owner holds the
+approval; it is not stored here and not shown on the site). The site shows the credit and the link, nothing else.
+
+Pieces, each usable on its own:
+  * Fetcher: one request every 10 seconds (CCEL's robots.txt crawl delay), across processes, one fetcher at a time, a
+    generic user agent, robots.txt read first, and a body that must start with `<ThML` (CCEL answers some `.xml`
+    addresses with an HTML page and status 200).
+  * Pins: config/ccel/<author>--<work>.json holds the work page, the file address, the SHA-256 of the file as
+    downloaded, the file's own rights text and the date fetched. The raw file is kept gzipped in sources/ccel/.
+  * Tier: read from the file's DC.Rights. "Public Domain" is tier A. An empty field is tier B and is refused unless the
+    caller passes `--tier-b-confirmed <note>` naming CCEL's written confirmation (task CCEL-00).
+  * ThML parser: headings, notes, and scripRef with osisRef; drops CCEL's own description, cover art and
+    acknowledgements.
+  * Credit: `credit_fields(pin)` gives `attribution`, `via`, `via_url`, `source`, `source_url` for meta.json
+    (site/js/core/credit.js prints them), and `notice_lines()` the CCEL section of NOTICE.md.
+"""
+import argparse
+import datetime
+import fcntl
+import gzip
+import hashlib
+import json
+import os
+import re
+import sys
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW = ROOT / "sources" / "ccel"
+PINS = ROOT / "config" / "ccel"
+CONTENT = ROOT / "content"
+HOST = "https://ccel.org"
+AGENT = "bible-study-catalogue-script"
+DELAY = 10.0  # seconds between requests: CCEL's robots.txt `Crawl-delay: 10`
+LOCK = Path(tempfile.gettempdir()) / "ccel-fetch.lock"  # holds the time of the last request; one fetcher at a time
+VIA = "Christian Classics Ethereal Library"
+
+
+class CcelError(Exception):
+    pass
+
+
+# ---- fetcher -------------------------------------------------------------------------------------------------
+class Fetcher:
+    """One request per `delay` seconds, shared by every process on this machine through a lock file.
+
+    `clock`, `sleep` and `opener` are parameters so that tests run offline and instantly."""
+
+    def __init__(self, delay=DELAY, lock=LOCK, clock=time.time, sleep=time.sleep, opener=None):
+        if delay < DELAY:
+            raise CcelError(f"CCEL asks for one request every {DELAY:g} seconds; {delay:g} is faster")
+        self.delay, self.lock, self.clock, self.sleep = delay, Path(lock), clock, sleep
+        self.opener = opener or self._open
+        self.fh = None
+        self.robots_checked = False
+
+    @staticmethod
+    def _open(url, timeout=120):
+        req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept-Encoding": "identity"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.status, r.read()
+
+    def __enter__(self):
+        self.fh = open(self.lock, "a+")
+        try:
+            fcntl.flock(self.fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            self.fh.close()
+            self.fh = None
+            raise CcelError(f"another CCEL fetcher is running ({self.lock}); only one may run at a time")
+        return self
+
+    def __exit__(self, *exc):
+        if self.fh:
+            fcntl.flock(self.fh, fcntl.LOCK_UN)
+            self.fh.close()
+            self.fh = None
+
+    def _last(self):
+        self.fh.seek(0)
+        try:
+            return float(self.fh.read().strip() or 0)
+        except ValueError:
+            return 0.0
+
+    def _stamp(self):
+        self.fh.seek(0)
+        self.fh.truncate()
+        self.fh.write(repr(self.clock()))
+        self.fh.flush()
+
+    def request(self, url):
+        """The body of `url`, after waiting until `delay` seconds have passed since the last request of any process."""
+        if self.fh is None:
+            raise CcelError("use the fetcher in a `with` block: it holds the one-fetcher lock")
+        if not url.startswith(HOST + "/"):
+            raise CcelError(f"only {HOST} may be fetched: {url}")
+        wait = self._last() + self.delay - self.clock()
+        if wait > 0:
+            self.sleep(wait)
+        try:
+            status, body = self.opener(url)
+        finally:
+            self._stamp()
+        if status != 200:
+            raise CcelError(f"{url}: HTTP {status}")
+        return body
+
+    def robots(self):
+        """Read robots.txt once; stop if it forbids the path or asks for a longer delay than ours."""
+        if self.robots_checked:
+            return
+        text = self.request(HOST + "/robots.txt").decode("utf-8", "replace")
+        agent, rules = None, {"*": {"delay": None, "disallow": []}}
+        for line in text.splitlines():
+            line = line.split("#")[0].strip()
+            if ":" not in line:
+                continue
+            k, v = (x.strip() for x in line.split(":", 1))
+            if k.lower() == "user-agent":
+                agent = v
+                rules.setdefault(agent, {"delay": None, "disallow": []})
+            elif agent and k.lower() == "crawl-delay":
+                rules[agent]["delay"] = float(v)
+            elif agent and k.lower() == "disallow" and v:
+                rules[agent]["disallow"].append(v)
+        star = rules["*"]
+        if star["delay"] and star["delay"] > self.delay:
+            raise CcelError(f"robots.txt now asks for a crawl delay of {star['delay']:g} s; raise DELAY in scripts/ccel.py")
+        if any(p == "/" or "/ccel/".startswith(p) for p in star["disallow"]):
+            raise CcelError("robots.txt disallows /ccel/")
+        self.robots_checked = True
+
+    def thml(self, url):
+        """The ThML at `url`. An HTML page answering an `.xml` address is refused: the body must start with <ThML."""
+        self.robots()
+        body = self.request(url)
+        check_thml(body, url)
+        return body
+
+
+def check_thml(body, url="the address"):
+    head = body.lstrip(b"\xef\xbb\xbf").lstrip()
+    if head.startswith(b"<?xml"):
+        head = head.split(b"?>", 1)[-1].lstrip()
+    while head.startswith(b"<!--"):  # a comment may come before the root, but the root must be ThML
+        head = head.split(b"-->", 1)[-1].lstrip()
+    head = re.sub(rb"^<!DOCTYPE[^>]*>\s*", b"", head, flags=re.S)
+    while head.startswith(b"<!--"):
+        head = head.split(b"-->", 1)[-1].lstrip()
+    if not head.startswith(b"<ThML"):
+        raise CcelError(f"{url}: not ThML (the body starts {head[:40]!r}); CCEL answers a work with no ThML with an HTML page")
+
+
+# ---- pins ----------------------------------------------------------------------------------------------------
+def slug(work):
+    return work.replace("/", "--")
+
+
+def work_url(work):
+    return f"{HOST}/ccel/{work}"
+
+
+def file_url(work):
+    return f"{HOST}/ccel/{work}.xml"
+
+
+def pin_path(work):
+    return PINS / f"{slug(work)}.json"
+
+
+def raw_path(work):
+    return RAW / f"{slug(work)}.xml.gz"
+
+
+def load_pin(work):
+    p = pin_path(work)
+    if not p.exists():
+        raise CcelError(f"{work} is not pinned: run `python3 scripts/ccel.py fetch {work} --accept` and review it")
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
+def raw(work):
+    """The file as downloaded, refused if it is not the pinned bytes."""
+    pin = load_pin(work)
+    data = gzip.decompress(raw_path(work).read_bytes())
+    if hashlib.sha256(data).hexdigest() != pin["sha256"]:
+        raise CcelError(f"{raw_path(work)} differs from the SHA-256 in {pin_path(work).relative_to(ROOT)}")
+    return data
+
+
+def rights_of(data):
+    """The file's DC.Rights text ('' when the field is empty or missing)."""
+    root = ET.fromstring(data)
+    for e in root.iter("DC.Rights"):
+        return " ".join("".join(e.itertext()).split())
+    return ""
+
+
+def tier_of(rights):
+    r = rights.lower()
+    if "public domain" in r:
+        return "A"
+    return "B" if not r.strip() else "X"
+
+
+def fetch(work, accept=False, tier_b_note=None, fetcher=None, today=None):
+    """Download one work, keep it gzipped under sources/ccel/ and pin it in config/ccel/. Returns the pin."""
+    pin_file = pin_path(work)
+    if raw_path(work).exists() and pin_file.exists():
+        raw(work)  # checks the SHA-256
+        print(f"{work}: already here")
+        return load_pin(work)
+    with (fetcher or Fetcher()) as f:
+        data = f.thml(file_url(work))
+    rights = rights_of(data)
+    tier = tier_of(rights)
+    if tier == "X":
+        raise CcelError(f"{work}: the file says {rights!r}, which is not public domain; do not import")
+    if tier == "B" and not tier_b_note:
+        raise CcelError(f"{work}: the rights field is empty (tier B). Import only with --tier-b-confirmed <note> naming CCEL's written "
+                        "confirmation that it covers blank-rights works (CCEL-00)")
+    if pin_file.exists():
+        want = json.loads(pin_file.read_text(encoding="utf-8"))["sha256"]
+        if hashlib.sha256(data).hexdigest() != want:
+            raise CcelError(f"{work}: the download differs from the pinned SHA-256 (CCEL replaces files in place; review before re-pinning)")
+    elif not accept:
+        raise CcelError(f"{work}: nothing pinned yet. Review the file, then run again with --accept")
+    pin = {"work": work, "work_url": work_url(work), "file_url": file_url(work), "sha256": hashlib.sha256(data).hexdigest(),
+           "bytes": len(data), "rights": rights, "tier": tier, "date_fetched": today or datetime.date.today().isoformat()}
+    if tier_b_note:
+        pin["tier_b_confirmation"] = tier_b_note
+    RAW.mkdir(parents=True, exist_ok=True)
+    PINS.mkdir(parents=True, exist_ok=True)
+    raw_path(work).write_bytes(gzip.compress(data, 9, mtime=0))
+    pin_file.write_text(json.dumps(pin, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{work}: {len(data) / 1e6:.1f} MB, rights {rights!r}, tier {tier}")
+    return pin
+
+
+# ---- credit --------------------------------------------------------------------------------------------------
+def credit_fields(pin, author, title, year, license_text="Public domain, as stated by CCEL"):
+    """The meta.json fields that carry the credit and the link back to CCEL (`via` and `via_url`, INFRA-01)."""
+    return {
+        "license": license_text,
+        "attribution": f"{author}, {title} ({year}). Text from the {VIA}, ccel.org/ccel/{pin['work']}. Public domain.",
+        "via": VIA, "via_url": pin["work_url"],
+        "source": VIA, "source_url": pin["work_url"],
+    }
+
+
+def notice_lines():
+    """The CCEL section of NOTICE.md (generated by `sources.py notices`): every pinned work, with its file and SHA-256."""
+    pins = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(PINS.glob("*.json"))] if PINS.is_dir() else []
+    if not pins:
+        return []
+    out = ["", "## Christian Classics Ethereal Library", "",
+           "These works come from the Christian Classics Ethereal Library (https://ccel.org), which approved their republication. "
+           "Each is public domain; CCEL's own introductions, cover art and descriptions are not included. Each file is kept "
+           "gzipped in `sources/ccel/` and pinned by SHA-256 in `config/ccel/` (`scripts/ccel.py`).", "",
+           "| Work | Page at CCEL | File (SHA-256) | Rights text in the file | Fetched |", "|---|---|---|---|---|"]
+    for p in pins:
+        out.append(f"| `{p['work']}` | [{p['work_url']}]({p['work_url']}) | [{p['file_url']}]({p['file_url']}) `{p['sha256']}` | "
+                   f"{p['rights'] or '(empty)'} | {p['date_fetched']} |")
+    return out
+
+
+# ---- ThML parser ---------------------------------------------------------------------------------------------
+# Elements whose content is not the work's text: CCEL's own anchors, indexes, pictures and additions.
+SKIP = {"scripCom", "insertIndex", "pb", "added", "img", "scripContext"}
+# Whole divisions that are CCEL's own: cover art credit, its description, the generated indexes
+CCEL_OWN = re.compile(r"^(acknowledge?ments?|indexes?|index of .*|title page|cover|about this book)$", re.I)
+
+
+def parse(data):
+    """The ThML as an element tree. CCEL's DOCTYPE points at a DTD that is not fetched; entities it would define are not used."""
+    return ET.fromstring(re.sub(rb"<!DOCTYPE[^>]*>", b"", data, count=1, flags=re.S))
+
+
+def head(root):
+    """What the work says about itself: title, author, year printed, rights. (Its description is CCEL's own text and is not kept.)"""
+    one = lambda tag: next((" ".join("".join(e.itertext()).split()) for e in root.iter(tag)), "")  # noqa: E731
+    return {"title": one("DC.Title"), "author": one("DC.Creator"), "published": one("published"), "rights": one("DC.Rights"),
+            "source": one("DC.Source"), "language": one("DC.Language")}
+
+
+class Ctx:
+    """Where inline text goes: footnotes found, references counted, and how a reference becomes a link."""
+
+    def __init__(self, link=None):
+        self.link, self.notes, self.refs = link, [], 0
+
+
+def inline(el, ctx):
+    """The text of an element as the site writes it: *emphasis*, {Book.ch.v|label} for a scripRef the link function accepts,
+    footnotes collected in ctx.notes, white space collapsed. Returns one string."""
+    out = []
+    text = lambda t: re.sub(r"\s+", " ", (t or "").replace("*", "\u2217"))  # noqa: E731  (a line break in the source is a space)
+
+    def walk(e):
+        out.append(text(e.text))
+        for c in e:
+            if c.tag == "scripRef":
+                label = " ".join("".join(c.itertext()).split())
+                ctx.refs += 1
+                linked = ctx.link(c.attrib.get("osisRef", ""), label) if ctx.link else None
+                out.append(linked or label)
+            elif c.tag in ("i", "em"):
+                inner = inline(c, ctx).strip()
+                out.append(f"*{inner}*" if inner else "")
+            elif c.tag == "note":
+                ctx.notes.append(inline(c, ctx))
+            elif c.tag == "br":
+                out.append("\n")
+            elif c.tag in SKIP:
+                pass
+            else:
+                walk(c)
+            out.append(text(c.tail))
+
+    walk(el)
+    return "\n".join(" ".join(x.split()) for x in "".join(out).split("\n")).strip()
+
+
+def glossary(root, ctx):
+    """[(term, [paragraph, ...])] for every <term>/<def> pair of the work's glossaries, outside CCEL's own divisions."""
+    out = []
+    own = {id(e) for d in root.iter() if d.tag in ("div1", "div2", "div3") and CCEL_OWN.match(d.attrib.get("title", "")) for e in d.iter()}
+    for g in root.iter("glossary"):
+        if id(g) in own:
+            continue
+        term = None
+        for c in g:
+            if c.tag == "term":
+                term = " ".join("".join(c.itertext()).split())
+            elif c.tag == "def" and term is not None:
+                paras = [inline(p, ctx) for p in c if p.tag == "p"] or [inline(c, ctx)]
+                out.append((term, [x for x in paras if x]))
+                term = None
+    return out
+
+
+def headings(root):
+    """[(level, title, id)] of the divisions, in order."""
+    return [(int(d.tag[3]), d.attrib.get("title", ""), d.attrib.get("id", "")) for d in root.iter() if re.fullmatch(r"div[1-6]", d.tag)]
+
+
+# ---- scripture links -------------------------------------------------------------------------------------------
+def linker(counts, tally):
+    """A function (osisRef, label) -> '{Book.ch.v|label}' (or a chapter, or a verse range inside one chapter), or None
+    when the reference names a verse the site's verse table lacks. A list of references links the first one."""
+    def link(osis, label):
+        first = osis.replace("Bible:", "").split()[0] if osis.strip() else ""
+        parts = first.split("-")
+        a = parts[0].split(".")
+        ok = len(a) in (2, 3) and all(x.isdigit() for x in a[1:]) and (a[0], int(a[1])) in counts
+        verse = int(a[2]) if ok and len(a) == 3 else 0
+        if not ok or verse > counts[(a[0], int(a[1]))]:
+            tally["left as text"] += 1
+            return None
+        end = ""
+        if verse and len(parts) == 2:
+            b = parts[1].split(".")
+            if len(b) == 3 and b[0] == a[0] and b[1] == a[1] and b[2].isdigit() and verse < int(b[2]) <= counts[(a[0], int(a[1]))]:
+                end = f"-{b[2]}"
+        tally["linked"] += 1
+        return "{%s.%s%s%s|%s}" % (a[0], a[1], f".{verse}" if verse else "", end, label.replace("|", "/"))
+    return link
+
+
+# ---- works ---------------------------------------------------------------------------------------------------
+# One entry per imported work: how it is shown. Easton is the first (CCEL-01's proof). The text is the file's own;
+# `description` is the one short summary the site writes.
+WORKS = {
+    "easton/ebd2": {
+        "id": "easton", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 5, "index": True,
+        "name": "Easton's Bible Dictionary", "short": "Easton", "author": "M. G. Easton", "title": "Easton's Bible Dictionary", "year": 1897,
+        "description": "M. G. Easton's dictionary of Bible people, places and things (third edition, 1897), without its pictures.",
+        "note": "Public domain: published in 1897, and the file at CCEL says Public Domain. CCEL's description, cover art, title page and "
+                "indexes are not included.",
+    },
+}
+
+
+def easton(work, data):
+    """[{'word', 'definition'}] and the reference tally."""
+    import sword
+    tally = {"linked": 0, "left as text": 0}
+    ctx = Ctx(linker(sword.kjv_counts(), tally))
+    entries = [{"word": term, "definition": "\n".join(paras)} for term, paras in glossary(parse(data), ctx)]
+    if ctx.notes:
+        raise CcelError(f"{work}: footnotes found in a dictionary; the importer has no place for them")
+    return sword.distinct(entries), {**tally, "refs": ctx.refs}
+
+
+def import_work(work):
+    spec = WORKS.get(work)
+    if not spec:
+        raise CcelError(f"{work}: no importer yet (scripts/ccel.py WORKS)")
+    pin = load_pin(work)
+    if tier_of(pin["rights"]) != "A" and not pin.get("tier_b_confirmation"):
+        raise CcelError(f"{work}: tier {tier_of(pin['rights'])} without a recorded confirmation from CCEL (CCEL-00)")
+    entries, tally = easton(work, raw(work))
+    d = CONTENT / spec["type"] / spec["id"]
+    d.mkdir(parents=True, exist_ok=True)
+    meta = {k: spec[k] for k in ("id", "type", "kind", "name", "short", "lang", "order", "description", "note", "index")}
+    meta.update(credit_fields(pin, spec["author"], spec["title"], spec["year"]))
+    meta.update(managed="ccel", file="dictionary.json")
+    dump = lambda name, obj: (d / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731
+    dump("meta.json", meta)
+    dump("dictionary.json", entries)
+    print(f"  {spec['id']}: {len(entries)} entries, references {tally['refs']}: {tally['linked']} linked, {tally['left as text']} left as text")
+
+
+def status():
+    for p in sorted(PINS.glob("*.json")):
+        pin = json.loads(p.read_text(encoding="utf-8"))
+        print(f"{pin['work']:24} tier {pin['tier']}  {pin['bytes']:>9} bytes  {pin['sha256'][:12]}  fetched {pin['date_fetched']}  importer: {'yes' if pin['work'] in WORKS else 'no'}")
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("fetch")
+    p.add_argument("works", nargs="+")
+    p.add_argument("--accept", action="store_true", help="pin the SHA-256 of a work seen for the first time, after you reviewed it")
+    p.add_argument("--tier-b-confirmed", metavar="NOTE", help="for a work whose rights field is empty: where CCEL's written confirmation is recorded")
+    for name in ("import", "verify"):
+        sub.add_parser(name).add_argument("works", nargs="*")
+    sub.add_parser("status")
+    a = ap.parse_args()
+    try:
+        if a.cmd == "fetch":
+            for w in a.works:
+                fetch(w, a.accept, a.tier_b_confirmed)
+        elif a.cmd == "import":
+            for w in a.works or WORKS:
+                import_work(w)
+        elif a.cmd == "verify":
+            import verify.ccel as v
+            sys.exit(v.main(a.works or list(WORKS)))
+        else:
+            status()
+    except CcelError as e:
+        sys.exit(f"ccel: {e}")
+
+
+if __name__ == "__main__":
+    main()

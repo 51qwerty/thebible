@@ -739,6 +739,21 @@
   "differs": {},
   "other": {}
  },
+ "chiunl": {
+  "books": "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev",
+  "cleaned": 0,
+  "differs": {
+   "Deut.15": "-23",
+   "2Kgs.11": "-21",
+   "Matt.6": "-34",
+   "Luke.17": "-37",
+   "John.5": "-47",
+   "Acts.2": "-47",
+   "Acts.12": "-25",
+   "Gal.1": "-24"
+  },
+  "other": {}
+ },
  "clementine": {
   "books": "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev Tob Jdt Wis Sir Bar 1Macc 2Macc PrAzar",
   "cleaned": 0,

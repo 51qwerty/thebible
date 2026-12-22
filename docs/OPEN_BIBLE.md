@@ -15,6 +15,53 @@ The research machine could not resolve `open.bible`, `downloads.open.bible`, `op
 
 Request rate was under 1 per second with the generic identity `docs-survey-script/1.0`. The captured `robots.txt` (2025) disallows only `/wp-admin/`. open.bible's `llms.txt` invites agents to read its Markdown catalogue; that file wasn't captured.
 
+## Live survey (OB-01, 2026-12-22)
+
+Run by `scripts/openbible_catalogue.py` (`fetch`, `manifest`, `build`, `check`); tests in `tests/test_openbible_catalogue.py`. The raw listing and every entry page are kept unchanged in `sources/open-bible-catalogue/` (SHA-256 of each in `MANIFEST.tsv`). The table is [open-bible-catalogue.tsv](open-bible-catalogue.tsv); the 2025 snapshot it replaces is kept as [open-bible-catalogue-2025.tsv](open-bible-catalogue-2025.tsv) because `build` reads it to carry each entry's old status, wave and note.
+
+**What was reachable.** `open.bible` answers scripts (generic user agent `bible-study-catalogue-script`, one request every 2.5 seconds, 1,123 requests, no error or block). Its `robots.txt` (2026) disallows `/admin/`, `/api/` and `/next/` only. The listing `/bibles` shows "1123 Bible translations found" and its filter counts load through `/api/`, which robots.txt forbids, so they were not read. Instead the site's own Markdown catalogue (`/bibles.md`, named in `/llms.txt`) and its per-entry pages (`/bibles/<slug>.md`) were read. `downloads.open.bible` answered `robots.txt` with `403 AccessDenied` (an S3 error page); nothing was tried to get around it. **The links to the Bible files are on a third host, `api.open.bible/artifactContent/<id>`, which the task didn't name. No file was downloaded from it.** See "Owner action" below.
+
+**Counts** (entry pages, not the page's filters):
+
+| Measure | Count |
+|---|---|
+| Entries in the listing | 1,123 (two entries repeat under the same address, so 1,121 distinct pages; the table has 1,121 rows) |
+| With a text download | 589 (all text-only entries; none has text and audio) |
+| With an audio download | 470 |
+| With a video download | 36 |
+| With no download listed | 26 (23 of them are CC BY or CC BY-SA, so "no download" in the table) |
+| Rows with a rights holder, a license and an AI-note field | 1,121 of 1,121 |
+
+The earlier "509 text, 319 audio, 1 video" figures (an earlier 2026 capture of the page's filters) don't match: the live catalogue has grown to 1,121 entries, and they can't be re-checked because the filters are behind `/api/`. The 2025 snapshot had 532 rows.
+
+**Text entries by status** (589): to add 378 (CC BY or CC BY-SA, text download), excluded 108 (one NC or ND label), mixed 23 (two labels, for OB-05), duplicate 35, review 45. The 45 "review" entries are marked `PD` by open.bible: 37 have eBible.org as rights holder (World English Bible, Brenton, Reina Valera 1909, Diodati, Leningrad Codex and similar), the rest are United Bible Societies 3, Bible Society of Uganda 2, and one each from BSB Publishing, Bibles et Publications Chretiennes and Wycliffe Bible Translators. Most probably repeat texts the site already has or lists in [Candidate Bibles](BIBLES.md); compare them first (DUP-01). They have a different rights basis than the CC texts, so read each one's statement.
+
+**Waves.** 45 entries carry wave 1 (46 in 2025), 26 carry wave 2 (40 in 2025) and 122 carry wave 3 (245 in 2025). 185 "to add" entries have no wave (new since 2025, or the title changed so the old row couldn't be matched). `build` prints the 151 rows of the 2025 snapshot that match no live title (122 wave 3, 14 wave 2, 15 others) and `open-bible-catalogue-2025.tsv` keeps them. The 14 wave 2 rows are the IRV entries and one more whose 2025 titles now belong to Davar Audio Bibles recordings (audio only, e.g. "Hindi Indian Revised Version (IRV) Old Testament"); the text IRV entries are Bridge Connectivity Solutions' ("Indian Revised Version (IRV) Assamese - 2019" and so on) and carry wave 2. Of the 122 unmatched wave 3 rows, 77 have no live "to add" entry at all in that language, so wave 3 needs re-planning before the owner decision O4; matching was by language and title only.
+
+**Changes against the 2025 notes.**
+
+- One wave 1 entry has no download: Tamil, "Biblica Open Indian Tamil Contemporary Version" (status `no download`). Another Biblica entry, the Cebuano audio edition, also lists none.
+- Free Bible Version, Literal Standard Version and Biblia Livre Para Todos still carry two labels (mixed; OB-05). Versión Biblia Libre now carries "CC-BY-SA + CC-BY-ND" on the live page, so it is mixed too (it is already loaded as `vbl`, from eBible).
+- Berean Standard Bible: the live page now says `PD` (BSB Publishing, LLC), the same as the site's label. The owner's decision stands either way. The status is `duplicate`.
+- Palabra de Dios para ti is `CC-BY` on the live page; the site holds it as CC BY-SA from eBible, and the more open label is allowed (owner decision, 2026-12-22), with both labels recorded in the item's `note`.
+
+**AI and machine translation.** The pages carry only a rights holder, a license list, scope, dates, download links and a one-line description. None of the 1,121 pages mentions machine or AI translation (words searched: machine, AI, artificial, automat, generated, Google Translate, ChatGPT, GPT, LLM, neural, software). **That is absence of a statement, not a clearance**: there is no description field to read. Rows are marked `none stated on the open.bible page` or, for the entries named in the task and the notes above, `unverified`:
+
+| Entry | Rights holder on open.bible | Page says |
+|---|---|---|
+| Gods Boek (Dutch, Belgium) | Operation Mobilization International | "Bible Translation in Dutch (Belgium)", CC-BY-SA |
+| Plain Indonesian Translation Project | The Our Language Bible Organization | "Plain Indonesian Translation", CC-BY-SA |
+| Free Easy-to-read Bible (Mandarin) | Free Bible Ministry, Inc. | no method note, CC-BY-SA |
+| Ndwewe Bible Version | The Word for the World International | CC-BY-SA |
+| Southern Arabic | Pioneer Bible Translators | "Southern Arabic", CC-BY-SA |
+| Indian Revised Version Malayalam 2025 | Bridge Connectivity Solutions Pvt. Ltd. | CC-BY-SA |
+
+Each of these six needs the publisher's own page, or the copyright and method text inside the downloaded file, read before import (OB-05). Until then none is cleared.
+
+**Publisher names.** The pages say "Rights holder", not "Provided by"; the table column is `rights_holder`. The biggest holders: Hosanna/Faith Comes By Hearing 198 (audio), The Word for the World International 149, Davar Audio Bibles 136 (audio), The Seed Company 93, Biblica, Inc. 88 (70 text to add, 15 audio, 2 with no download, 1 duplicate), Rhema for the Nations 67, eBible.org 56.
+
+**Owner action.** To import any of these, the download files are needed. `open.bible` and `downloads.open.bible` were the granted hosts. Either approve `api.open.bible` (the host the "artifactContent" links use) or save the files by hand. The exact addresses are in each entry page under "Downloads", for example the Biblica New Arabic Version USX file: `https://api.open.bible/artifactContent/c4de893e-b328-4f89-b41d-59352e4e1541` (`b17e246951402e50-rev7-release.zip`). `sources/open-bible-catalogue/pages/<slug>.md` lists every file's name and address for an entry. No Bible was imported or downloaded in this task.
+
 ## What open.bible is
 
 Open.Bible says it is "your online hub for free Bible texts, audio Bibles, and maps, all freely released for use under Creative Commons licensing" ([home](https://open.bible/), [about](https://open.bible/about/)). Biblica manages it, and says translations reach it "within hours" of release into Creative Commons through the Digital Bible Library (DBL). The resources "are provided by their respective agencies under various CC license types", so the publisher differs per item. Pages show a "Provided by" line, such as Biblica, eBible.org, Pioneer Bible Translators, The Word for the World International, Wycliffe Bible Translators, Operation Mobilization and Davar Partners.
@@ -74,7 +121,7 @@ The owner keeps every version, so these are added and the title carries the date
 
 #### Biblica Open editions (52 to add)
 
-All 52 are CC BY-SA 4.0 on open.bible and Biblica is the publisher, so they follow the permission above and the usual CC BY-SA duties (credit, link, say what changed, share alike, and Biblica's trademark terms). The license in each source file still has to be read at import. The `Biblica` rows of [open-bible-catalogue.tsv](open-bible-catalogue.tsv) list them. They include the only open.bible texts in: Chinese (Simplified 2022, Traditional 2023), Arabic (New Arabic Version 2012), Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Nepali, Urdu, Persian, Hebrew (Living NT 2009), Spanish (Nueva Biblia Viva), Vietnamese (2015), Hungarian, Czech, Polish, Finnish, Icelandic, Slovak, Croatian, Serbian (2 scripts), Ukrainian, Estonian, Lithuanian (Luke and Acts), Norwegian (NT 2005), Swahili (2), Hausa, Yoruba, Igbo, Cebuano, Hiligaynon, Ndebele, Shona, Tswana, Twi (2), Luganda, Lingala, Kikuyu, Luo, Chichewa, Chhattisgarhi, Central Kurdish, Oromo (2 scripts), Kiyombe and Ewe. The Arabic text also appears as eBible `arbnav` in [Candidate Bibles](BIBLES.md); import it once and compare.
+All 52 are CC BY-SA 4.0 on open.bible and Biblica is the publisher, so they follow the permission above and the usual CC BY-SA duties (credit, link, say what changed, share alike, and Biblica's trademark terms). The license in each source file still has to be read at import. The `Biblica` rows of [open-bible-catalogue.tsv](open-bible-catalogue.tsv) (2025 snapshot: [open-bible-catalogue-2025.tsv](open-bible-catalogue-2025.tsv)) list them. They include the only open.bible texts in: Chinese (Simplified 2022, Traditional 2023), Arabic (New Arabic Version 2012), Hindi, Bengali, Tamil, Telugu, Kannada, Malayalam, Marathi, Nepali, Urdu, Persian, Hebrew (Living NT 2009), Spanish (Nueva Biblia Viva), Vietnamese (2015), Hungarian, Czech, Polish, Finnish, Icelandic, Slovak, Croatian, Serbian (2 scripts), Ukrainian, Estonian, Lithuanian (Luke and Acts), Norwegian (NT 2005), Swahili (2), Hausa, Yoruba, Igbo, Cebuano, Hiligaynon, Ndebele, Shona, Tswana, Twi (2), Luganda, Lingala, Kikuyu, Luo, Chichewa, Chhattisgarhi, Central Kurdish, Oromo (2 scripts), Kiyombe and Ewe. The Arabic text also appears as eBible `arbnav` in [Candidate Bibles](BIBLES.md); import it once and compare.
 
 Nothing from api.bible or YouVersion is on open.bible, and none was looked at.
 

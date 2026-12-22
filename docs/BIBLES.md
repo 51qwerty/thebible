@@ -172,3 +172,5 @@ f4d76e69fe548ca9bd5e79a6029a9c7577472b3b32a822cccb7ffed974909535  cmn-cmnfeb.txt
 56244a00de20e216679c8031cce7452b82ae0e1ac40e608419bb1850ab08a829  deu-deu1951.txt
 1a227ab3c479f053162e469f1f8653d69f440d1f95e0e7fb936819e4bae784b0  ita-ita1885.txt
 ```
+
+**Owner decisions, 2026-12-22 (French):** the Louis Segond 1910 stays as the eBible version (`lsg1910`), with its Strong's numbers kept (eBible states the whole file is public domain; the more open source wins). The editorial introductions and outlines in that file stay in `sources/` and are not imported.

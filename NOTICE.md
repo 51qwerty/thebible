@@ -237,6 +237,14 @@ Originals are kept in `sources/isbe/` and `sources/ubs-dictionaries/`, pinned by
 
 Used by `scripts/build.py` to show every text under English (KJV) verse numbers: [Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) (data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0).
 
+## Christian Classics Ethereal Library
+
+These works come from the Christian Classics Ethereal Library (https://ccel.org), which approved their republication. Each is public domain; CCEL's own introductions, cover art and descriptions are not included. Each file is kept gzipped in `sources/ccel/` and pinned by SHA-256 in `config/ccel/` (`scripts/ccel.py`).
+
+| Work | Page at CCEL | File (SHA-256) | Rights text in the file | Fetched |
+|---|---|---|---|---|
+| `easton/ebd2` | [https://ccel.org/ccel/easton/ebd2](https://ccel.org/ccel/easton/ebd2) | [https://ccel.org/ccel/easton/ebd2.xml](https://ccel.org/ccel/easton/ebd2.xml) `10e3f432e38ee8197c30a613576dc363af3f29fa4aa90ebd0782533df906e5f1` | Public Domain | 2026-12-22 |
+
 ## Credit lines
 
 **A Bíblia Sagrada, Tradução para Tradutores (NT).** Copyright © 2018 Ellis W. Deibler, Jr. CC BY-SA 4.0 (ebible.org/details.php?id=portft). New Testament; combined verse ranges are kept as in the source.

@@ -179,6 +179,14 @@ class UsfxTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 convert.convert_bible(self.f, "usfx")
 
+    def test_dropped_elements_leave_the_verses_whole(self):
+        xml = ('<usfx><book id="SNG"><c id="1" /><q><v id="1" />One<bdit>(Gen 1:1) </bdit>two.</q><s>Heading</s><p><k>Bride</k><ve /></p>'
+               '<q><v id="2" />Three</q><p style="sp">Friends</p><p style="r">Gen 2:2</p><q>four.<ve /></q></book></usfx>')
+        self.f.write_text(xml, encoding="utf-8")
+        get = lambda opt: list(verses(convert.convert_bible(self.f, "usfx", opt)[0]).values())  # noqa: E731
+        self.assertEqual(get({"drop": ["bdit", "s", "k", "p:sp", "p:r"]}), ["One two.", "Three four."])
+        self.assertIn("Heading", get(None)[0])  # only a text that asks for it is changed
+
     def test_usfx_zip_as_downloaded_is_read(self):
         z = self.f.parent / "x_usfx.zip"
         with zipfile.ZipFile(z, "w") as zf:

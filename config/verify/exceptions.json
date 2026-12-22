@@ -11,5 +11,8 @@
  {"item": "arb-vd", "match": "^text outside any verse after \\('Jer', 39\\): ", "reason": "The last clause of Jeremiah 38:28, printed under the heading of chapter 39. The item's errata puts it back in 38:28."},
  {"item": "swhulb", "match": "^text outside any verse after \\('Ps', 28\\): 'Zaburi ya Daudi\\. Kwako,'", "reason": "The psalm title with the first word of verse 1 (Kwako, 'to you') at its end. The word is put back in Psalm 28:1 by the item's errata; the title is left out."},
  {"item": "swhulb", "match": "^text outside any verse after \\('Ps', \\d+\\): ", "count": 108, "reason": "Psalm titles, and the letter heading before Psalm 119:1. All read on 2026-12-22: no verse text among them except in Psalm 28 (above)."},
- {"item": "swhulb", "match": "^text outside any verse after \\('1Sam', [359]\\): ", "count": 3, "reason": "Stray labels in the file: '4', '1 Sammweli 5: 1-3', 'Samweli 9: 1-2'."}
+ {"item": "swhulb", "match": "^text outside any verse after \\('1Sam', [359]\\): ", "count": 3, "reason": "Stray labels in the file: '4', '1 Sammweli 5: 1-3', 'Samweli 9: 1-2'."},
+ {"item": "irv-bn", "match": "^text outside any verse after \\('Ps', (22|30|39)\\): ", "count": 3, "reason": "The second line of three psalm titles, set as a poetry line. Psalm titles are left out, as in the other texts."},
+ {"item": "irv-bn", "match": "^text outside any verse after \\('Prov', 9\\): ", "reason": "The second line of the heading of Proverbs 9 ('and the invitation of folly')."},
+ {"item": "irv-bn", "match": "^text outside any verse after \\('Song', 5\\): ", "reason": "A speaker label ('friends')."}
 ]

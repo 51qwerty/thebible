@@ -1,0 +1,380 @@
+{
+ "repos": {
+  "ebible-hin2017": {
+   "url": "https://ebible.org/Scriptures/hin2017_usfx.zip",
+   "download": "hin2017_usfx.zip",
+   "extract": [
+    "hin2017_usfx.xml",
+    "copr.htm",
+    "hin2017metadata.xml"
+   ],
+   "ref": "a7b044c466d6d3d4bd40014ff77d4295cff7f5957458e7e4e3f5d3535282a7da",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2017, 2018, 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-benirv": {
+   "url": "https://ebible.org/Scriptures/benirv_usfx.zip",
+   "download": "benirv_usfx.zip",
+   "extract": [
+    "benirv_usfx.xml",
+    "copr.htm",
+    "benirvmetadata.xml"
+   ],
+   "ref": "ca850463602a134c196ff3b71b68cfda89f9c9c94f8eb0067df143aa8ef9e034",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2018, 2019 Bridge Connectivity Solutions Pvt. Ltd., Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-urd": {
+   "url": "https://ebible.org/Scriptures/urd_usfx.zip",
+   "download": "urd_usfx.zip",
+   "extract": [
+    "urd_usfx.xml",
+    "copr.htm",
+    "urdmetadata.xml"
+   ],
+   "ref": "2a929aa2d5888d62ac7e3303268f582889229f214a06f748cf6e86937f0ed96d",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2019 Bridge Connectivity Solutions Pvt. Ltd., Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-mar": {
+   "url": "https://ebible.org/Scriptures/mar_usfx.zip",
+   "download": "mar_usfx.zip",
+   "extract": [
+    "mar_usfx.xml",
+    "copr.htm",
+    "marmetadata.xml"
+   ],
+   "ref": "13acfd33eb6eeb0502425b280738c43f245691b5d76ad28047e22aa329d3896e",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2017, 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-pan": {
+   "url": "https://ebible.org/Scriptures/pan_usfx.zip",
+   "download": "pan_usfx.zip",
+   "extract": [
+    "pan_usfx.xml",
+    "copr.htm",
+    "panmetadata.xml"
+   ],
+   "ref": "17102dacc8018b2667b69917355b5dd912db76e83ec0481fe134656d683bb6bd",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2017, 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-tam2017": {
+   "url": "https://ebible.org/Scriptures/tam2017_usfx.zip",
+   "download": "tam2017_usfx.zip",
+   "extract": [
+    "tam2017_usfx.xml",
+    "copr.htm",
+    "tam2017metadata.xml"
+   ],
+   "ref": "a157d751a279330d877ac24743a0015cf7d12c12c9b7e455e92b4a5f008d0bb1",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2017, 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-tel2017": {
+   "url": "https://ebible.org/Scriptures/tel2017_usfx.zip",
+   "download": "tel2017_usfx.zip",
+   "extract": [
+    "tel2017_usfx.xml",
+    "copr.htm",
+    "tel2017metadata.xml"
+   ],
+   "ref": "64bff5dac3f055ef87cd27f017068ff780628059f3f774154c467d9bba189dc4",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2017, 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-guj2017": {
+   "url": "https://ebible.org/Scriptures/guj2017_usfx.zip",
+   "download": "guj2017_usfx.zip",
+   "extract": [
+    "guj2017_usfx.xml",
+    "copr.htm",
+    "guj2017metadata.xml"
+   ],
+   "ref": "db8d18c033c4e3c091da6babb835eae9d4fe8475590239fe4ddcac8b1c2ba1f0",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-kanirv": {
+   "url": "https://ebible.org/Scriptures/kanirv_usfx.zip",
+   "download": "kanirv_usfx.zip",
+   "extract": [
+    "kanirv_usfx.xml",
+    "copr.htm",
+    "kanirvmetadata.xml"
+   ],
+   "ref": "fbd574cada0a26e8728cf4ae62b5cab8632ae047dc011b79b46bf1ea73523309",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright © 2017, 2019 Bridge Connectivity Solutions, Creative Commons Attribution Share-Alike license 4.0."
+  }
+ },
+ "items": [
+  {
+   "id": "irv-hi",
+   "repo": "ebible-hin2017",
+   "path": "hin2017_usfx.xml",
+   "format": "usfx",
+   "name": "Hindi Indian Revised Version 2019",
+   "short": "IRV-HI",
+   "lang": "hi",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Hindi. Copyright © 2017, 2018, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The translation is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Hindi, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,104 numbered verses in the file. Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop); so are 2,519 cross-references in brackets that this file prints in the verses. Eleven more references stand in the verses without a mark of their own (for example at John 1:23) and are kept as printed.",
+   "sha256": "3bfd51f7c9f11d300c09f460cd4c7a63a6901f94f5727dfae5341539ba34ea8b",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "bdit",
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-bn",
+   "repo": "ebible-benirv",
+   "path": "benirv_usfx.xml",
+   "format": "usfx",
+   "name": "Bengali Indian Revised Version 2019",
+   "short": "IRV-BN",
+   "lang": "bn",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Bengali. Copyright © 2018, 2019 Bridge Connectivity Solutions Pvt. Ltd.. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Bengali, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,096 numbered verses in the file, 8 of them joined (shown at the first number). Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop). One cross-reference, at Exodus 37:28, stands in the verse without a mark of its own and is kept as printed.",
+   "sha256": "ba01fde4935cc282f9dd0b87f28b70656a4d419b6038f245498eec8aa0d7775b",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-ur",
+   "repo": "ebible-urd",
+   "path": "urd_usfx.xml",
+   "format": "usfx",
+   "name": "Urdu Indian Revised Version 2019 (Devanagari script)",
+   "short": "IRV-UR",
+   "lang": "ur",
+   "script": "Deva",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Urdu. Copyright © 2019 Bridge Connectivity Solutions Pvt. Ltd.. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Urdu, 2019, 66 books, in the Devanagari script.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,104 numbered verses in the file. The text is Urdu in the Devanagari script, which is written left to right. Revelation 12:18 has no text of its own in the file: the words stand at the end of 12:17. Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop).",
+   "sha256": "6f995df867993c90cdb34de6856e89a84528c0d5bb6e3bbed5e5c545d1d8a61b",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-mr",
+   "repo": "ebible-mar",
+   "path": "mar_usfx.xml",
+   "format": "usfx",
+   "name": "Marathi Indian Revised Version 2019",
+   "short": "IRV-MR",
+   "lang": "mr",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Marathi. Copyright © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The translation is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Marathi, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,087 numbered verses in the file, 17 of them joined (shown at the first number). Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop). A stray control character (U+0090) in Zechariah 8:3 is removed (errata).",
+   "sha256": "edef308e36cb081e52d521b9188d8749cda58437d411ac584f630f776b578832",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   },
+   "errata": {
+    "Zech.8.3": "सेनाधीश परमेश्वर म्हणतो, “मी सियोनेत परत आलो आहे आणि यरूशलेमेत राहीन. यरूशलेम ‘सत्य नगरी’ म्हणून ओळखली जाईल. सेनाधीश परमेश्वराचा पर्वत हा ‘पवित्र पर्वत’ म्हणून ओळखला जाईल.”"
+   }
+  },
+  {
+   "id": "irv-pa",
+   "repo": "ebible-pan",
+   "path": "pan_usfx.xml",
+   "format": "usfx",
+   "name": "Punjabi Indian Revised Version 2019",
+   "short": "IRV-PA",
+   "lang": "pa",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Punjabi. Copyright © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Punjabi, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,104 numbered verses in the file. The file has a Latin letter l in 196 places, mostly where a full stop (danda) belongs; it is kept as the source has it. Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop).",
+   "sha256": "da20cd3422929d1ea9e8d45b9878e68bf47279089bdc2983eeee99ca34ddb27e",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-ta",
+   "repo": "ebible-tam2017",
+   "path": "tam2017_usfx.xml",
+   "format": "usfx",
+   "name": "Tamil Indian Revised Version 2019",
+   "short": "IRV-TA",
+   "lang": "ta",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Tamil. Copyright © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Tamil, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,103 numbered verses in the file, 1 of them joined (shown at the first number). Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop).",
+   "sha256": "24f98529e7af219abceb2ead0e0af746337cc0b6c8e65c64f9f83630993eba1c",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-te",
+   "repo": "ebible-tel2017",
+   "path": "tel2017_usfx.xml",
+   "format": "usfx",
+   "name": "Telugu Indian Revised Version 2019",
+   "short": "IRV-TE",
+   "lang": "te",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Telugu. Copyright © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Telugu, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,004 numbered verses in the file, 88 of them joined (shown at the first number). Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop).",
+   "sha256": "d6937dab2e04091da1ae55325e38cf3b6578f866151582e74e092b5e3b5f832c",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-gu",
+   "repo": "ebible-guj2017",
+   "path": "guj2017_usfx.xml",
+   "format": "usfx",
+   "name": "Gujarati Indian Revised Version 2019",
+   "short": "IRV-GU",
+   "lang": "gu",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Gujarati. Copyright © 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Gujarati, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,104 numbered verses in the file. Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop).",
+   "sha256": "cd8ef9e67cdabfa71f55e68e3954c7c1098678880b215207f17d966085cd3ec2",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  },
+  {
+   "id": "irv-kn",
+   "repo": "ebible-kanirv",
+   "path": "kanirv_usfx.xml",
+   "format": "usfx",
+   "name": "Kannada Indian Revised Version 2019",
+   "short": "IRV-KN",
+   "lang": "kn",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV), Kannada. Copyright © 2017, 2019 Bridge Connectivity Solutions. CC BY-SA 4.0. Text from eBible.org. The wording is unchanged; section headings, psalm titles, cross-references and footnotes are not part of the verse text.",
+   "description": "The Indian Revised Version in Kannada, 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). 31,031 numbered verses in the file, 71 of them joined (shown at the first number). eBible's file name was kan2017 when docs/BIBLES.md was written; that address is now a 404. Section headings, speaker labels, Psalm 119 letter headings and reference lines that the file sets inside verses are left out (books.drop).",
+   "sha256": "dcb9d8757346f0d1b5bc39891694ec27b0a9a11d256e2fca13c26b08f7d35067",
+   "tagging": "source",
+   "books": {
+    "drop": [
+     "s",
+     "d",
+     "k",
+     "p:sp",
+     "p:r"
+    ]
+   }
+  }
+ ]
+}

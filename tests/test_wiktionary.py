@@ -46,5 +46,14 @@ class AncientGreek(unittest.TestCase):
         self.assertNotIn("αλλα", links)
 
 
+
+class Fold(unittest.TestCase):
+    def test_indian_scripts_keep_their_vowels(self):  # site/js/core/fold.js does the same (tests/wordlookup.test.mjs)
+        import lang_rules
+        self.assertEqual(lang_rules.fold("दिन", "hi"), "दिन")
+        self.assertEqual(lang_rules.fold("ரோம", "ta"), "ரோம")
+        self.assertEqual(lang_rules.fold("été", "fr"), "ete")
+
+
 if __name__ == "__main__":
     unittest.main()

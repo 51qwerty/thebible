@@ -9,11 +9,16 @@ export const plain = (v) => (isTokens(v)
 // ---- search ---------------------------------------------------------------------------------------------------------
 // Case, accents, Hebrew points and Greek breathings never prevent a match. Folding is done one character at a time, so
 // that a match can be traced back to the original text. "/" marks a morpheme break in one Hebrew text.
+// The scripts of India and South-East Asia write their vowels as combining marks, so those are kept: without them
+// Hindi "day" (din) would find "gift" (dan). Only the dot that marks a borrowed sound (nukta) is dropped, as many leave it out.
+const VOWEL_MARKS = /[\u0900-\u109f\u1780-\u17ff]/;
+const NUKTA = /[\u093c\u09bc\u0a3c\u0abc\u0b3c\u0cbc]/;
+const dropMark = (m) => (VOWEL_MARKS.test(m) && !NUKTA.test(m) ? m : '');
 const folds = new Map();
 function foldChar(ch) {
   let f = folds.get(ch);
   if (f === undefined) {
-    f = ch.normalize('NFD').replace(/[\p{M}\p{Cf}/]/gu, '').normalize('NFC').toLowerCase()
+    f = ch.normalize('NFD').replace(/[\p{M}\p{Cf}/]/gu, dropMark).normalize('NFC').toLowerCase()
       .replace(/[’‘ʼ᾽᾿]/g, "'").replace(/ς/g, 'σ').replaceAll(MAQAF, ' ')
       .replace(/\u0671/g, '\u0627').replace(/\u0640/g, ''); // Arabic: alef wasla is typed as a plain alef; tatweel is only for looks
     folds.set(ch, f);
@@ -35,13 +40,13 @@ function matchOne(query, whole) {
   const q = String(query).trim();
   const phrase = /^["“](.+)["”]$/.exec(q);
   const terms = (phrase ? [phrase[1]] : q.split(/\s+/))
-    .map((c) => foldText(c).split(/[^\p{L}\p{N}']+/u).map((w) => w.replace(/^'+|'+$/g, '')).filter(Boolean))
+    .map((c) => foldText(c.normalize('NFC')).split(/[^\p{L}\p{M}\p{N}']+/u).map((w) => w.replace(/^'+|'+$/g, '')).filter(Boolean))
     .filter((parts) => parts.length);
-  // [for text with words, for text without] ; parts hold only letters, digits and apostrophes, so need no escaping
+  // [for text with words, for text without] ; parts hold only letters, vowel marks, digits and apostrophes, so need no escaping
   const res = terms.map((parts) => {
-    const body = parts.join('[^\\p{L}\\p{N}]+');
+    const body = parts.join('[^\\p{L}\\p{M}\\p{N}]+');
     return [
-      new RegExp(whole ? `(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}]|'(?!s(?![\\p{L}\\p{N}]))[\\p{L}\\p{N}])` : body, 'u'),
+      new RegExp(whole ? `(?<![\\p{L}\\p{M}\\p{N}])${body}(?![\\p{L}\\p{M}\\p{N}]|'(?!s(?![\\p{L}\\p{N}]))[\\p{L}\\p{N}])` : body, 'u'),
       new RegExp(parts.join('[^\\p{L}\\p{N}]*'), 'u'),
     ];
   });

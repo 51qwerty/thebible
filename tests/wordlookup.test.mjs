@@ -24,5 +24,7 @@ eq('arabic Allah, vowelled', fold('\u0671\u0644\u0644\u064e\u0651\u0647\u064f', 
 eq('arabic Allah, marks in the other order', fold('\u0671\u0644\u0644\u0651\u064e\u0647\u064f', 'ar'), fold('\u0627\u0644\u0644\u0647', 'ar'));
 eq('arabic alef with hamza', fold('\u0623\u064e\u0628\u0652', 'ar'), '\u0627\u0628');
 eq('arabic tatweel', fold('\u0627\u0644\u0644\u0640\u0647', 'ar'), '\u0627\u0644\u0644\u0647');
+eq('hindi keeps its vowels', fold('दिन', 'hi'), 'दिन'); // scripts/lang_rules.py does the same (tests/test_wiktionary.py)
+eq('tamil keeps its vowels', fold('ரோம', 'ta'), 'ரோம');
 console.log(bad ? `${bad} failed` : 'word lookup: all passed');
 process.exit(bad ? 1 : 0);

@@ -32,7 +32,7 @@ Id is the folder name under `content/` and the tab label in the app. Sizes are w
 
 **Original languages.** `sblgnt` (Greek NT with morphology), `hlc` Hebrew Leningrad Codex (plain text), `clementine` Latin Vulgate.
 
-**Other languages.** Cherokee `cherokee`; Czech `bkr`; Danish `danish` (OT 1931, NT 1907; see the rights note in [Bibles](BIBLES.md)), `danish1871` (OT 1871, NT 1907; from scrollmapper); Dutch `statenvertaling`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`, `swhulb`; Greek (modern) `vamvas`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
+**Other languages.** Cherokee `cherokee`; Czech `bkr`; Danish `danish` (OT 1931, NT 1907; see the rights note in [Bibles](BIBLES.md)), `danish1871` (OT 1871, NT 1907; from scrollmapper); Dutch `statenvertaling`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`, `swhulb`; Greek (modern) `vamvas`; Indian Revised Version `irv-hi`, `irv-bn`, `irv-ur`, `irv-mr`, `irv-pa`, `irv-ta`, `irv-te`, `irv-gu`, `irv-kn`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
 
 Run `python3 scripts/sources.py status` for the full list with license, state and pinned commit.
 

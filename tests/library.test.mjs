@@ -29,6 +29,8 @@ for (const c of ['en', 'zh', 'grc', 'ku', 'kmr']) eq(`ltr ${c}`, isRtl(c), false
 eq('Kurdish in Arabic script', isRtl('ku', 'Arab'), true);
 eq('Kurdish in Latin script', isRtl('ku', 'Latn'), false);
 eq('Syriac script', isRtl('xx', 'Syrc'), true);
+eq('Urdu', isRtl('ur'), true);
+eq('Urdu in Devanagari script', isRtl('ur', 'Deva'), false);
 
 // OPEN_LANGS keeps English open in each grouped section (read from the source, since library.js needs a browser).
 import { readFileSync } from 'node:fs';

@@ -89,7 +89,8 @@ def parse(path, start, end, data):
         p.ParseFile(f)
 
 
-def read_xml(path, fmt):
+def read_xml(path, fmt, drop=()):
+    """`drop` (USFX): the item's books.drop, elements such as "s" or paragraphs such as "p:sp" whose words are not verse text."""
     rules, t = RULES[fmt], Text()
     skip, block, headings = set(rules["skip"]), set(rules["block"]), set(rules["heading_elements"])
     stack = []  # (name, attributes, what it did)
@@ -179,6 +180,9 @@ def read_xml(path, fmt):
 
     def data(s):
         if state["skip"]:
+            return
+        if drop and any(n in drop or f"{n}:{style(a)}" in drop for n, a, _ in stack):
+            t.add(" ")
             return
         if t.cur:
             # inside a verse an OSIS heading is kept only if it is part of the text ("canonical")
@@ -530,7 +534,7 @@ def bibles(ids, tally):
             print(f"{it['id']:18} {'':6} see scripts/verify/lxx_greek.py")
             continue
         if fmt in ("usfx", "osis", "zefania"):
-            raw = read_xml(path, fmt)
+            raw = read_xml(path, fmt, (it.get("books") or {}).get("drop") or ())
         elif fmt in ("usx", "usfm"):
             raw = {"usx": read_usx, "usfm": read_usfm}[fmt](path)
         elif fmt in ("fordham-json", "freebible-json"):

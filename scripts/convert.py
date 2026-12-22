@@ -297,10 +297,11 @@ def _book_options(books):
         {"rename": {"ESG": "Esth"}, "split": {"EZR": ["Neh", 11]}}
     rename: a book id of the file is stored under another OSIS id. split: chapters from the given one onward of a book
     that holds two (Brenton's Esdras B holds Ezra 1-10 and Nehemiah 1-13 as chapters 1-23) go to the named book,
-    numbered from 1. Nothing is changed unless a text asks for it."""
+    numbered from 1. drop: elements ("s", "k") or paragraphs by style ("p:sp") whose words are left out even where the file
+    sets them before a verse's end mark (headings, speakers, cross-references). Nothing is changed unless a text asks for it."""
     books = books or {}
     for k in books:
-        if k not in ("rename", "split"):
+        if k not in ("rename", "split", "drop"):
             raise ValueError(f"unknown books option {k!r}")
     rename = {k.upper(): v for k, v in (books.get("rename") or {}).items()}
     split = {k.upper(): tuple(v) for k, v in (books.get("split") or {}).items()}
@@ -314,14 +315,25 @@ def usfx_to_collector(path, books=None):
     rename, split = _book_options(books)
     root = ET.parse(_open_xml(path)).getroot()
     C = Collector()
-    now = {"osis": None, "split": None}
+    now = {"osis": None, "split": None, "mute": 0}
+    drop = set((books or {}).get("drop") or [])
+
+    def text(s):
+        if not now["mute"]:
+            C.text(s)
 
     def walk(e):
-        C.text(e.text)
+        text(e.text)
         for c in e:
             t = _tag(c)
             if t in USFX_SKIP:
                 pass
+            elif drop and not now["mute"] and (t in drop or f"{t}:{c.get('sfm') or c.get('style')}" in drop):
+                C.space()
+                now["mute"] += 1  # its words are left out, but a verse mark inside it still counts
+                walk(c)
+                now["mute"] -= 1
+                C.space()
             elif t == "c":
                 try:
                     n = int(re.match(r"\d+", c.get("id", "")).group())
@@ -340,7 +352,7 @@ def usfx_to_collector(path, books=None):
                     C.start_verse(int(m.group(1)), int(m.group(2)) if m.lastindex and m.lastindex > 1 else None)
             elif t == "ve":
                 C.end_verse()
-            elif t == "w" and strongs_ids(c.get("s") or c.get("strong") or c.get("lemma")):
+            elif t == "w" and not now["mute"] and strongs_ids(c.get("s") or c.get("strong") or c.get("lemma")):
                 C.word("".join(c.itertext()), " ".join(strongs_ids(c.get("s") or c.get("strong") or c.get("lemma"))), c.get("morph", ""))
             elif t == "wj":
                 C.red_depth += 1
@@ -359,7 +371,7 @@ def usfx_to_collector(path, books=None):
                 C.space()
             else:
                 walk(c)
-            C.text(c.tail)
+            text(c.tail)
 
     seen = set()
     for book in root.iter("book"):

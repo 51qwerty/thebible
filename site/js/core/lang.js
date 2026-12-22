@@ -1,6 +1,6 @@
 // Language names and text direction for the library and the Bible viewer.
 // Languages written right to left. Kurdish (ku) and Turkmen-like codes are only right to left in Arabic script, see RTL_SCRIPTS.
-const RTL = new Set(['he', 'ar', 'arb', 'apc', 'arz', 'fa', 'pes', 'prs', 'glk', 'mzn', 'ur', 'yi', 'syr', 'arc', 'jrb', 'ps', 'pbt', 'dv', 'ckb', 'sdh', 'lki', 'ug', 'sd', 'ks', 'ku-arab']);
+const RTL = new Set(['he', 'ar', 'arb', 'apc', 'arz', 'fa', 'pes', 'prs', 'glk', 'mzn', 'ur', 'yi', 'syr', 'arc', 'jrb', 'ps', 'pbt', 'dv', 'ckb', 'sdh', 'lki', 'ug', 'sd', 'ks']);
 const RTL_SCRIPTS = new Set(['arab', 'hebr', 'syrc', 'thaa', 'nkoo', 'adlm', 'rohg', 'samr', 'mand']);
 // English names for codes Intl.DisplayNames lacks (ISO 639-3 codes and some old browsers). Names only, no other text.
 const NAMES = {
@@ -16,11 +16,11 @@ const dnEn = dnOf(['en']);
 const ask = (d, b) => { try { const n = d?.of(b); return n && n.toLowerCase() !== b ? n : null; } catch { return null; } };
 
 export const baseLang = (c) => String(c || '').split('-')[0].toLowerCase();
-// Right to left by language, or by script when the item says so (script: 'Arab' for Kurdish, 'Syrc' for Syriac).
+// Right to left by script when the item says which (script: 'Arab' for Kurdish, 'Deva' for Urdu in Devanagari, which is
+// left to right), and by language when it does not.
 export const isRtl = (c, script) => {
-  if (script && RTL_SCRIPTS.has(String(script).toLowerCase())) return true;
-  const b = baseLang(c);
-  return RTL.has(b) || (script ? RTL.has(`${b}-${String(script).toLowerCase()}`) : false);
+  if (script) return RTL_SCRIPTS.has(String(script).toLowerCase());
+  return RTL.has(baseLang(c));
 };
 // The name shown in the library: in the reader's language, then English, then our table, then the code.
 export const langName = (c) => { const b = baseLang(c) || 'und'; return ask(dn, b) || NAMES[b] || b; };

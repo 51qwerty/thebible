@@ -307,6 +307,8 @@ def import_item(reg, it, force=False, adopt=False):
         tagged = convert.morphhb_to_tagged(src)
     elif fmt == "freebible-json":
         tagged = convert.freebible_to_tagged(src)
+    elif fmt == "scrollmapper":
+        tagged = convert.scrollmapper_to_tagged(src)
     elif fmt == "morphgnt":
         bridge = {}
         bf = CONTENT / it["bridge_from"] / "text.json" if it.get("bridge_from") else None
@@ -425,6 +427,10 @@ def cmd_notices(a):
     for it in sorted(its, key=lambda i: (i["lang"], i["name"])):
         lic = f"[{it['license']}]({it['license_url']})" if it.get("license_url") else it["license"]
         out.append(f"| {it['name']} (`{it['id']}`) | {it['lang']} | {lic} | [{it['path'] if it['path'] != '.' else it['repo']}]({blob_url(reg, it)}) |")
+    noted = [i for i in its if i.get("note")]
+    if noted:
+        out += ["", "## Notes on particular texts", "", "The Sources pane shows the same notes under each text.", ""]
+        out += [f"- **{i['name']}.** {i['note']}" for i in sorted(noted, key=lambda i: i["name"])]
     sa = [i for i in its if i.get("share_alike")]
     if sa:
         out += ["", "## Share-alike texts", "",

@@ -223,6 +223,22 @@ def read_json(path, fmt):
     return t
 
 
+def read_scrollmapper(path):
+    """scrollmapper/bible_databases: {"books": [{"name", "chapters": [{"chapter", "verses": [{"verse", "text"}]}]}]}.
+    Books are taken by their place in the file, not by name (this reader is meant to catch a wrong name reading), and the
+    file must have exactly the 66 books of the Protestant canon in order. Brackets stay in the text."""
+    t = Text()
+    books = json.loads(path.read_text(encoding="utf-8"))["books"]
+    if len(books) != 66:
+        t.faults.append(f"{len(books)} books in the file, not 66")
+    for n, b in enumerate(books[:66]):
+        for ch in b["chapters"]:
+            for v in ch["verses"]:
+                t.start(BOOKS[n], int(ch["chapter"]), int(v["verse"]))
+                t.add(v.get("text") or "")
+    return t
+
+
 def read_morphgnt(path):
     t = Text()
     for f in sorted(path.glob("[0-9][0-9]-*-morphgnt.txt")):
@@ -373,10 +389,15 @@ def bibles(ids, tally):
             continue
         path = ROOT / "sources" / it["repo"] / ("" if it["path"] == "." else it["path"])
         fmt = it["format"]
+        if it.get("sha256") and hashlib.sha256(path.read_bytes()).hexdigest() != it["sha256"]:
+            yield it["id"], 0, [f"{path.relative_to(ROOT)} is not the file whose SHA-256 is pinned in config/sources.json"]
+            continue
         if fmt in ("usfx", "osis", "zefania"):
             raw = read_xml(path, fmt)
         elif fmt in ("fordham-json", "freebible-json"):
             raw = read_json(path, fmt)
+        elif fmt == "scrollmapper":
+            raw = read_scrollmapper(path)
         else:
             raw = {"morphgnt": read_morphgnt, "morphhb": read_morphhb}[fmt](path)
         content = content_verses(ROOT / "content" / it["type"] / it["id"] / "text.generated.json")

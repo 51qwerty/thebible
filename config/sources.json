@@ -323,7 +323,16 @@
    "license_url": "http://www.tanach.us/License.html",
    "attribution": "Hebrew Leningrad Codex, tanach.us. \"All biblical Hebrew text, in any format, may be viewed or copied without restriction. Citation...is appreciated. Please include the version number, 26.0, as a reference.\"",
    "description": "Plain text only. The source file has no spaces between words and no Strong's numbers, so it cannot be used word by word. The Westminster Leningrad Codex already in this site remains the interlinear Hebrew.",
-   "note": "Words run together in the source file; morpheme breaks are marked with a slash.", "rights": {"read": true, "copy": true, "share": true, "print": true, "redistribute": true, "conditions": "cite version 26.0", "line": "The publisher says this text may be viewed or copied without restriction; please cite it as Hebrew Leningrad Codex, version 26.0 (tanach.us)."},
+   "note": "Words run together in the source file; morpheme breaks are marked with a slash.",
+   "rights": {
+    "read": true,
+    "copy": true,
+    "share": true,
+    "print": true,
+    "redistribute": true,
+    "conditions": "cite version 26.0",
+    "line": "The publisher says this text may be viewed or copied without restriction; please cite it as Hebrew Leningrad Codex, version 26.0 (tanach.us)."
+   },
    "type": "bible",
    "enabled": true,
    "versification": "org"
@@ -417,15 +426,48 @@
    "path": "dan-danish.osis.xml",
    "format": "osis",
    "name": "Danish Bible (OT 1931, NT 1907)",
-   "short": "DA",
+   "short": "DA 1931",
    "lang": "da",
-   "license": "Public Domain",
+   "license": "OT © Det Danske Bibelselskab (1931); NT public domain (1907)",
    "license_url": null,
-   "attribution": "",
-   "description": "",
+   "attribution": "Old Testament (1931): © Det Danske Bibelselskab, as credited on eBible.org's copyright page for this text (dan-dan1931). New Testament (1907): public domain.",
+   "description": "Danish Old Testament of 1931 with the New Testament of 1907, original spelling.",
    "type": "bible",
    "enabled": true,
-   "versification": "org+vul"
+   "versification": "org+vul",
+   "note": "Rights: eBible.org's copyright page for this text credits the 1931 Old Testament to Det Danske Bibelselskab and calls only the New Testament public domain. The Old Testament enters the US public domain on 2027-01-01. The site owner approved its use here on 2026-12-22. The Danish term was not checked, so check your own country's law before you copy it elsewhere.",
+   "rights": {
+    "read": true,
+    "copy": true,
+    "share": true,
+    "print": true,
+    "redistribute": false,
+    "conditions": "credit Det Danske Bibelselskab for the Old Testament",
+    "line": "The 1907 New Testament is public domain. The 1931 Old Testament is © Det Danske Bibelselskab and enters the US public domain on 2027-01-01; it is shown here with the site owner's approval (2026-12-22). You may read, copy, share and print it with credit, but do not republish the Old Testament as your own edition before then."
+   }
+  },
+  {
+   "id": "danish1871",
+   "repo": "scrollmapper",
+   "path": "sources/da/DaOT1871NT1907/DaOT1871NT1907.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/da/DaOT1871NT1907/DaOT1871NT1907.json",
+    "/sources/da/DaOT1871NT1907/README.md"
+   ],
+   "name": "Danish Bible (OT 1871, NT 1907)",
+   "short": "DA 1871",
+   "lang": "da",
+   "year": 1871,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Danish Old Testament authorized in 1871 and New Testament authorized in 1907, original spelling. OCR-scanning, proof-reading and post-processing by Dr. Ulrik Sandborg-Petersen, Scripture Systems ApS, Denmark (CrossWire module DaOT1871NT1907, which states \"Public Domain. Copy freely.\"; scrollmapper's README for the file states \"License: Public Domain\").",
+   "description": "Danish Old Testament of 1871 with the New Testament of 1907, original spelling. Square brackets are the source's own: words supplied by the translators, or passages that the editors doubt.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Square brackets are kept as the source prints them. They mark words the translators supplied and, in the New Testament, passages the editors doubt (for example Mark 16:9-20 and John 7:53-8:11). 41 verses are empty in the source and are left out.",
+   "sha256": "f2321426df4d6a82cd90947fcde3651e31a9cdb47828df1b6444609290e79de8"
   },
   {
    "id": "statenvertaling",

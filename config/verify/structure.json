@@ -955,6 +955,31 @@
   },
   "other": {}
  },
+ "danish1871": {
+  "books": "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev",
+  "cleaned": 0,
+  "differs": {
+   "Gen.43": "-34",
+   "Lev.6": "-1..7",
+   "Num.29": "-40",
+   "1Sam.23": "-29",
+   "Job.38": "-39..41",
+   "Job.41": "-1..8 -34",
+   "Eccl.5": "-1",
+   "Isa.64": "-1",
+   "Dan.5": "-31",
+   "Dan.10": "-21",
+   "Hos.11": "-12",
+   "Hos.13": "-16",
+   "Joel.3": "-1..5",
+   "Jonah.1": "-17",
+   "Mic.5": "-1",
+   "Nah.1": "-15",
+   "Zech.1": "-18..21",
+   "2Cor.13": "-13"
+  },
+  "other": {}
+ },
  "darby": {
   "books": "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev",
   "cleaned": 0,

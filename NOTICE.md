@@ -23,7 +23,8 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 |---|---|---|---|
 | Cherokee New Testament (`cherokee`) | chr | Public Domain | [chr-cherokee.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/chr-cherokee.usfx.xml) |
 | Bible kralická (`bkr`) | cs | Public Domain | [cze-bkr.zefania.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/cze-bkr.zefania.xml) |
-| Danish Bible (OT 1931, NT 1907) (`danish`) | da | Public Domain | [dan-danish.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/dan-danish.osis.xml) |
+| Danish Bible (OT 1871, NT 1907) (`danish1871`) | da | Public Domain | [sources/da/DaOT1871NT1907/DaOT1871NT1907.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/da/DaOT1871NT1907/DaOT1871NT1907.json) |
+| Danish Bible (OT 1931, NT 1907) (`danish`) | da | OT © Det Danske Bibelselskab (1931); NT public domain (1907) | [dan-danish.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/dan-danish.osis.xml) |
 | Luther Bible 1912 (`luther1912`) | de | Public Domain | [deu-luther1912.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/deu-luther1912.osis.xml) |
 | Luther Bible 1912 (Fordham JSON) (`luther1912-fr`) | de | Public Domain | [German/Luther-1912](https://github.com/FordhamRamFan/public-domain-bible-translations/tree/5da94bf8efc7984e88d07fd16084d5149e95cf70/German/Luther-1912) |
 | American Standard Version (Fordham JSON) (`asv-fr`) | en | Public Domain | [English/American-Standard-Version](https://github.com/FordhamRamFan/public-domain-bible-translations/tree/5da94bf8efc7984e88d07fd16084d5149e95cf70/English/American-Standard-Version) |
@@ -69,6 +70,16 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 | Swahili Bible (`swahili`) | sw | Public Domain | [swa-swahili.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/swa-swahili.osis.xml) |
 | Tagalog Bible (Ang Dating Biblia) (`tagalog`) | tl | Public Domain | [tgl-tagalog.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/tgl-tagalog.osis.xml) |
 | Vietnamese Cadman Bible 1934 (`cadman`) | vi | Public Domain | [vie-cadman.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/vie-cadman.osis.xml) |
+
+## Notes on particular texts
+
+The Sources pane shows the same notes under each text.
+
+- **American Standard Version (Fordham JSON).** 1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there.
+- **American Standard Version (open-bibles).** 1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there.
+- **Danish Bible (OT 1871, NT 1907).** Square brackets are kept as the source prints them. They mark words the translators supplied and, in the New Testament, passages the editors doubt (for example Mark 16:9-20 and John 7:53-8:11). 41 verses are empty in the source and are left out.
+- **Danish Bible (OT 1931, NT 1907).** Rights: eBible.org's copyright page for this text credits the 1931 Old Testament to Det Danske Bibelselskab and calls only the New Testament public domain. The Old Testament enters the US public domain on 2027-01-01. The site owner approved its use here on 2026-12-22. The Danish term was not checked, so check your own country's law before you copy it elsewhere.
+- **Hebrew Leningrad Codex (tanach.us text).** Words run together in the source file; morpheme breaks are marked with a slash.
 
 ## Share-alike texts
 
@@ -224,6 +235,10 @@ Used by `scripts/build.py` to show every text under English (KJV) verse numbers:
 **Biblica® Open Nova Bíblia Viva 2007.** Biblica® Open Nova Bíblia Viva™. Copyright © 2007, 2010 by Biblica, Inc. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Original work: biblica.com and open.bible. CC BY-SA 4.0.
 
 **Bíblia Desbloqueada Literal.** Wycliffe Associates, Brazilian Portuguese Unlocked Literal Bible 6.10 (door43.org), CC BY-SA 4.0. Converted from USFM to USFX by open-bibles; 2 Samuel 17:5-7 restored from an earlier revision.
+
+**Danish Bible (OT 1871, NT 1907).** Danish Old Testament authorized in 1871 and New Testament authorized in 1907, original spelling. OCR-scanning, proof-reading and post-processing by Dr. Ulrik Sandborg-Petersen, Scripture Systems ApS, Denmark (CrossWire module DaOT1871NT1907, which states "Public Domain. Copy freely."; scrollmapper's README for the file states "License: Public Domain").
+
+**Danish Bible (OT 1931, NT 1907).** Old Testament (1931): © Det Danske Bibelselskab, as credited on eBible.org's copyright page for this text (dan-dan1931). New Testament (1907): public domain.
 
 **Hebrew Leningrad Codex (tanach.us text).** Hebrew Leningrad Codex, tanach.us. "All biblical Hebrew text, in any format, may be viewed or copied without restriction. Citation...is appreciated. Please include the version number, 26.0, as a reference."
 

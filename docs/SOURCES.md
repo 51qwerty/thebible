@@ -32,7 +32,7 @@ Id is the folder name under `content/` and the tab label in the app. Sizes are w
 
 **Original languages.** `sblgnt` (Greek NT with morphology), `hlc` Hebrew Leningrad Codex (plain text), `clementine` Latin Vulgate.
 
-**Other languages.** Cherokee `cherokee`; Czech `bkr`; Danish `danish`; Dutch `statenvertaling`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
+**Other languages.** Cherokee `cherokee`; Czech `bkr`; Danish `danish` (OT 1931, NT 1907; see the rights note in [Bibles](BIBLES.md)), `danish1871` (OT 1871, NT 1907; from scrollmapper); Dutch `statenvertaling`; German `luther1912`, `luther1912-fr`; Hungarian `karoli`; Italian `riveduta`; Japanese `bungo`; Korean `krv`; Polish `gdanska`; Portuguese `arc1911`, `bdl`, `bpm`, `onbv`, `tftp`; Russian `synodal`; Spanish `bes`, `pddpt`, `rv1909`, `vbl`, `oses`; Swahili `swahili`; Swedish `swedish`; Tagalog `tagalog`; Vietnamese `cadman`; Norwegian `osnb`, `osnn`.
 
 Run `python3 scripts/sources.py status` for the full list with license, state and pinned commit.
 
@@ -162,7 +162,7 @@ Add an object to `items` in `config/sources.json`. Copy a neighbor of the same f
   "description": "Zefania edition of the 1901 ASV.", "year": 1901, "order": 12 }
 ```
 
-Formats: `usfx`, `zefania`, `osis`, `fordham-json`, `freebible-json`, `morphgnt`. Then run `sources.py sync <id>` and `build.py`, and `sources.py notices` so NOTICE.md matches (CI fails if it does not).
+Formats: `usfx`, `zefania`, `osis`, `fordham-json`, `freebible-json`, `scrollmapper`, `morphgnt`. A `scrollmapper` item is one JSON file (`path`); list it and the folder's `README.md` under `sparse` so the publisher's license statement is kept, and set `sha256` to the file's hash (`scripts/verify/raw.py` checks it). Then run `sources.py sync <id>` and `build.py`, and `sources.py notices` so NOTICE.md matches (CI fails if it does not).
 
 A text from some other place: download the file and use `python3 scripts/admin.py add bible --id ... --file thefile.xml` (the format is detected: USFX, Zefania or OSIS). Fill in `--license` and `--source`, and see [ADMIN.md](ADMIN.md).
 

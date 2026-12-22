@@ -1,6 +1,6 @@
 # Candidate Bible texts
 
-Researched on 2026-12-16. Nothing here is imported yet. The list covers public domain, CC0, CC BY, and CC BY-SA texts that the site doesn't carry.
+Researched on 2026-12-16. Nothing here is imported yet. For the Bibles on open.bible (Biblica's free-Bible hub), including Biblica Open editions of some of these languages, see [open.bible](OPEN_BIBLE.md) and [Sources](SOURCES.md#openbible). The list covers public domain, CC0, CC BY, and CC BY-SA texts that the site doesn't carry.
 
 ## How to read the tables
 

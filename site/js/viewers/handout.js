@@ -1,5 +1,6 @@
 // Sermons and handouts: passages from any chapter and text, with headings and comments, to print or export.
 // The handout stores only references; the wording is read from the text files each time.
+import { creditText } from '../core/credit.js';
 import { el, copy, toast } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { item, itemsOf, isText, getChapter } from '../core/data.js';
@@ -28,7 +29,7 @@ export async function compose(handout) {
     const s = verses.length > 1 ? verses.map(([v, t]) => `${v} ${t}`).join(' ') : verses[0][1];
     return { k: 'p', ref: entryName(x), short: it.short, s, lang: htmlLang(it), dir: isRtl(it.lang) ? 'rtl' : null };
   }));
-  const credits = [...used.values()].map((it) => [`${it.short}: ${it.name}.`, it.license ? `${it.license}.` : 'License not recorded.', it.attribution, it.source_url].filter(Boolean).join(' '));
+  const credits = [...used.values()].map((it) => [`${it.short}: ${it.name}.`, it.license ? `${it.license}.` : 'License not recorded.', it.attribution, it.source_url, creditText(it)].filter(Boolean).join(' '));
   return { title: handout.title || 'Untitled handout', blocks, credits, failed: blocks.filter((b) => b.failed).map((b) => `${b.ref} (${b.short})`) };
 }
 

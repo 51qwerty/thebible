@@ -1,5 +1,6 @@
 // Reading guides (Bible topics, creeds and confessions, Daily Light) and books (scripts/books.py). A list of pages, and
 // one page at a time.
+import { creditNodes } from '../core/credit.js';
 import { el, norm } from '../core/dom.js';
 import { itemsOf, getGuide } from '../core/data.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
@@ -64,7 +65,7 @@ export default {
     const matches = () => guide.pages.filter((p) => !q || [p.title, p.group, ...(p.words || [])].some((t) => norm(t).includes(q)));
     const review = () => (item.caveat ? el('p', { class: 'basis' }, item.caveat) : null);
     const notice = () => (guide.notice ? el('p', { class: 'muted' }, ...rich(ctx, guide.notice)) : null);
-    const credit = () => el('p', { class: 'muted' }, `${item.attribution || ''} ${item.license || ''}`);
+    const credit = () => el('p', { class: 'muted' }, ...creditNodes(item, `${item.attribution || ''} ${item.license || ''}`));
 
     function contents() {
       if (!guide) return;

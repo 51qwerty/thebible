@@ -1,5 +1,7 @@
 # To-do
 
+The master list of outstanding work, split into tasks for sub-agents and grouped into waves, is [WORK_QUEUE.md](WORK_QUEUE.md); the standing rules for those agents are in [AGENT_BRIEF.md](AGENT_BRIEF.md).
+
 Work through steps 1 to 4 in order. Each step is finished when its "Done when" line is true. Background is in [PLAN.md](PLAN.md), and the request and all review findings are in [FEATURE.md](../FEATURE.md).
 
 ## Hosting phases (decided 2026-12-16; design: [HOSTING_DESIGN.md](HOSTING_DESIGN.md))

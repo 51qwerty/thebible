@@ -196,8 +196,8 @@ function rich(ctx, text) {
 
 // Entries of a dictionary in another language, written in that language's direction.
 const articles = (ctx, d, found) => found.map((e) => el('article', { class: 'entry' },
-  el('h3', { lang: d.lang, dir: isRtl(d.lang) ? 'rtl' : 'ltr' }, e.head),
-  ...e.text.split('\n').map((t) => el('p', { lang: d.gloss_lang || d.lang, dir: isRtl(d.gloss_lang || d.lang) ? 'rtl' : 'ltr' }, ...rich(ctx, t)))));
+  el('h3', { lang: d.lang, dir: isRtl(d.lang, d.script) ? 'rtl' : 'ltr' }, e.head),
+  ...e.text.split('\n').map((t) => el('p', { lang: d.gloss_lang || d.lang, dir: (d.gloss_lang ? isRtl(d.gloss_lang) : isRtl(d.lang, d.script)) ? 'rtl' : 'ltr' }, ...rich(ctx, t)))));
 
 async function otherDictionaries(ctx, w, lang) {
   const out = [];

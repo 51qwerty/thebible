@@ -264,7 +264,7 @@ export default {
           if (r === tokenRow && isTokens(v)) {
             const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
             const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
-            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
+            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : 'ltr' },
               ownTag,
               study.aramaicTag(v, r.it.lang),
               ...v.map((t, i) => el('button', { class: `cell${study.aramaicClass(t, r.it.lang)}`, type: 'button', title: study.cellTitle(t, r.it.lang), dataset: { l: r.id, s: t[2] || '', t: t[0], ...study.wordData(t) } },
@@ -272,7 +272,7 @@ export default {
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
-            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
+            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (ownTag) line.append(ownTag);
             const arc = isOrig(r.it) && study.aramaicTag(v, r.it.lang);
@@ -537,7 +537,7 @@ export default {
       function snippet({ it, v }) {
         const s = plain(v);
         const marks = sid ? (isTokens(v) ? tokenRanges(v, (t) => (t[2] || '').split(' ').includes(sid.id)) : []) : match.ranges(s);
-        const out = el('span', { class: 'rt', lang: htmlLang(it), dir: isRtl(it.lang) ? 'rtl' : 'ltr' });
+        const out = el('span', { class: 'rt', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' });
         let end = 0;
         for (const [a, z] of marks) { out.append(s.slice(end, a), el('mark', {}, s.slice(a, z))); end = z; }
         out.append(s.slice(end));

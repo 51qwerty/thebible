@@ -27,7 +27,7 @@ export async function compose(handout) {
     if (!verses.length) return { k: 'p', ref: entryName(x), short: it?.short || x.t, failed: true };
     used.set(it.id, it);
     const s = verses.length > 1 ? verses.map(([v, t]) => `${v} ${t}`).join(' ') : verses[0][1];
-    return { k: 'p', ref: entryName(x), short: it.short, s, lang: htmlLang(it), dir: isRtl(it.lang) ? 'rtl' : null };
+    return { k: 'p', ref: entryName(x), short: it.short, s, lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : null };
   }));
   const credits = [...used.values()].map((it) => [`${it.short}: ${it.name}.`, it.license ? `${it.license}.` : 'License not recorded.', it.attribution, it.source_url, creditText(it)].filter(Boolean).join(' '));
   return { title: handout.title || 'Untitled handout', blocks, credits, failed: blocks.filter((b) => b.failed).map((b) => `${b.ref} (${b.short})`) };

@@ -1,0 +1,63 @@
+{
+ "repos": {
+  "ebible-swhulb": {
+   "url": "https://ebible.org/Scriptures/swhulb_usfx.zip",
+   "download": "swhulb_usfx.zip",
+   "extract": [
+    "swhulb_usfx.xml",
+    "copr.htm",
+    "swhulbmetadata.xml"
+   ],
+   "ref": "5d297bd18435682960d16f96ac53df9f3a84f881ad933c53a200bfda4cb99137",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says copyright 2019 Door43 World Missions Community, Creative Commons Attribution Share-Alike license 4.0."
+  }
+ },
+ "items": [
+  {
+   "id": "vamvas",
+   "repo": "scrollmapper",
+   "path": "sources/el/GreVamvas/GreVamvas.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/el/GreVamvas/GreVamvas.json",
+    "/sources/el/GreVamvas/README.md"
+   ],
+   "name": "Vamvas Modern Greek Bible 1850",
+   "short": "Vamvas",
+   "lang": "el",
+   "year": 1850,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Neophytos Vamvas's translation of the Bible into modern Greek, 1850. Public domain, as stated in CrossWire's grevamvas.conf and in scrollmapper's README for the file. CrossWire names www.theword.gr as the text source.",
+   "description": "Neophytos Vamvas's translation into modern Greek (katharevousa, the formal written style of its time), 66 books, printed here with single accents.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: see attribution (both read 2026-12-22). 31,102 verses, none empty, in the King James verse numbers. The file has single-accent (monotonic) spelling. Psalm titles stand in « » at the start of verse 1, as the source has them.",
+   "sha256": "bfdb5aa5fad4094dbca9eb8009e8dbae169e23673d09bd6993b9638f3e923c67"
+  },
+  {
+   "id": "swhulb",
+   "repo": "ebible-swhulb",
+   "path": "swhulb_usfx.xml",
+   "format": "usfx",
+   "name": "Swahili Unlocked Literal Bible 2019",
+   "short": "SWHULB",
+   "lang": "sw",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblia Takatifu: The Holy Bible in the Swahili language, Unlocked Literal Bible version. Copyright © 2019 Door43 World Missions Community. CC BY-SA 4.0. Text from eBible.org. The first word of Psalm 28:1, which the file sets at the end of the psalm title, is put back in the verse; nothing else is changed.",
+   "description": "The Swahili Unlocked Literal Bible (Biblia Takatifu) of 2019, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-22). It is a different translation from the Swahili New Testament already here: of the 7,853 verses both have, 15 are equal and 34 more nearly equal (scripts/verify/duplicates.py). It adds the Old Testament and Philippians, which that text lacks. Psalm titles, the letter heading before Psalm 119 and three stray labels in 1 Samuel stand outside the verses in the file and are left out. The file joins 1 Chronicles 6:78-79 and 8:17-18 (shown at the first number) and leaves out Luke 17:36. It has 3 John 15 and Revelation 12:18 as verses of their own.",
+   "sha256": "ddd9ba4f69f24fb5fb5c41248507287dcd6142559b60b48ffebf98315f98cd8d",
+   "tagging": "source",
+   "errata": {
+    "Ps.28.1": "Kwako, Yahwe, ninalia; mwamba wangu, usinipuuze. Ikiwa haunijibu, nitaungana na wale waendao chini kaburini."
+   }
+  }
+ ]
+}

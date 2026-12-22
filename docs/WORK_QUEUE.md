@@ -9,7 +9,7 @@ This page replaces no other. The reasons and evidence stay in [BIBLES.md](BIBLES
 Merged into `word_lookup` by 2026-12-22:
 
 - Wave 1, all of it: INFRA-01, INFRA-02, DUP-01, IMP-01, IMP-02, LANG-01, LOOK-01, QA-01, QA-02.
-- Wave 2, in part: LIB-01, LANG-02, LANG-03, LANG-04, OB-01, CCEL-01. Still to do: HOST-01, HOST-02, LANG-05 to LANG-09, OB-02, OB-03, QA-03.
+- Wave 2, in part: LIB-01, LANG-02, LANG-03, LANG-04, LANG-05, OB-01, CCEL-01. Still to do: HOST-01, HOST-02, LANG-06 to LANG-09, OB-02, OB-03, QA-03.
 - Wave 3, in part: CCEL-02.
 
 ## How to read a task

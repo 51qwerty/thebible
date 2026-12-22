@@ -16,6 +16,7 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 - **[lyteword/mhenry-complete](https://github.com/lyteword/mhenry-complete)** at `bc3dd9242398` (2026-12-11). Matthew Henry's commentary (1706-1721) is public domain; the repository dedicates its markdown edition under CC0 1.0 (LICENSE). It does not say which transcription it was made from.
 - **[scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases)** at `59b18c5af584` (2026-12-14). Used only for its copy of the OpenBible.info cross-reference export, whose header states CC-BY (dated 2024-11-04).
 - **[ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license)** at `b5ec693622d2` (2026-12-02). Used only for the Parallel Passage Database (parallel passages/). Its LICENSE.md and README.md are CC BY-SA 4.0: "UBS Parallel Passage Database, © 2023 United Bible Societies."
+- **[https://ebible.org/Scriptures/fraLSG_usfx.zip](https://ebible.org/Scriptures/fraLSG_usfx.zip)** at `4ae77dc26b7a` (2026-12-22). One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. eBible's copyright page and the file's own metadata both say: "Public Domain. Cette Bible est dans le domaine public. Il n'est pas protégé par copyright."
 
 ## Texts
 
@@ -48,6 +49,10 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 | Reina-Valera 1909 (`rv1909`) | es | Public Domain | [spa-rv1909.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-rv1909.usfx.xml) |
 | Spoken Spanish (Open Source Español) (`oses`) | es | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [generate/bibles_raw/oses](https://github.com/flogvit/free-bible/tree/50e07365dfcbee9f1f0e1247cbf27db76e2e721e/generate/bibles_raw/oses) |
 | Versión Biblia Libre / Spanish Free Bible Version (`vbl`) | es | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [spa-vbl.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/spa-vbl.usfx.xml) |
+| Bible Crampon 1923 (`crampon1923`) | fr | Public Domain | [sources/fr/FreCrampon/FreCrampon.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreCrampon/FreCrampon.json) |
+| Bible David Martin 1744 (`martin1744`) | fr | Public Domain | [sources/fr/FreBDM1744/FreBDM1744.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreBDM1744/FreBDM1744.json) |
+| Louis Segond 1910 (`lsg1910`) | fr | Public Domain | [fraLSG_usfx.xml](https://ebible.org/Scriptures/fraLSG_usfx.zip) |
+| Version Synodale 1921 (New Testament and Psalms) (`synodale1921`) | fr | Public Domain | [sources/fr/FreSynodale1921/FreSynodale1921.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreSynodale1921/FreSynodale1921.json) |
 | SBL Greek New Testament (MorphGNT) (`sblgnt`) | grc | [CC BY 4.0 (text) / CC BY-SA 3.0 (morphology)](https://sblgnt.com/license/) | [morphgnt-sblgnt](https://github.com/morphgnt/sblgnt/tree/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d) |
 | Hebrew Leningrad Codex (tanach.us text) (`hlc`) | he | [Free to copy; cite version 26.0](http://www.tanach.us/License.html) | [heb-leningrad.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/heb-leningrad.usfx.xml) |
 | Hebrew Old Testament (WLC, Strong's tagged) (`wlc`) | he | [Public domain text; lemma and morphology CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [wlc](https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc) |
@@ -77,9 +82,13 @@ The Sources pane shows the same notes under each text.
 
 - **American Standard Version (Fordham JSON).** 1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there.
 - **American Standard Version (open-bibles).** 1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there.
+- **Bible Crampon 1923.** Rights: scrollmapper's README and CrossWire's frecrampon.conf both say public domain; Augustin Crampon died in 1894 and this is the 1923 edition. Not the néo-Crampon (CC BY-SA, modernised). The file has 73 books; the deuterocanonical books are Tobit, Judith, Wisdom, Sirach, Baruch (6 chapters, the sixth being the Letter of Jeremiah), 1 and 2 Maccabees, and the additions to Esther and Daniel stand inside Esther (16 chapters) and Daniel (14 chapters). Square brackets are kept as the source prints them. Verses empty in the source are left out.
+- **Bible David Martin 1744.** Rights: scrollmapper's README and CrossWire's frebdm1744.conf both say public domain; the translation was printed in 1744. Other editions of Martin's Bible (for example 1855, 1880) are different texts and were not imported. Square brackets are kept as the source prints them. Verses empty in the source are left out.
 - **Danish Bible (OT 1871, NT 1907).** Square brackets are kept as the source prints them. They mark words the translators supplied and, in the New Testament, passages the editors doubt (for example Mark 16:9-20 and John 7:53-8:11). 41 verses are empty in the source and are left out.
 - **Danish Bible (OT 1931, NT 1907).** Rights: eBible.org's copyright page for this text credits the 1931 Old Testament to Det Danske Bibelselskab and calls only the New Testament public domain. The Old Testament enters the US public domain on 2027-01-01. The site owner approved its use here on 2026-12-22. The Danish term was not checked, so check your own country's law before you copy it elsewhere.
 - **Hebrew Leningrad Codex (tanach.us text).** Words run together in the source file; morpheme breaks are marked with a slash.
+- **Louis Segond 1910.** Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata both say public domain; no other source for this file was found that says otherwise. CrossWire's Segond module (FreSegond1910, with Strong's numbers) is permission-only and was not used. The BibleNLP corpus file for this text loses Joel 4, Numbers 17:14 onward and Malachi 3:19 onward; this import is from the full USFX file.
+- **Version Synodale 1921 (New Testament and Psalms).** Rights: scrollmapper's README and CrossWire's fresynodale1921.conf both say public domain; printed in Paris in 1921. Only the New Testament and Psalms are in the file; the other 38 Old Testament books are empty in it. CrossWire notes that the source text was adjusted to the KJV's verse numbering and that the print's paragraphs and poetry were not kept. Verses empty in the source are left out.
 
 ## Share-alike texts
 
@@ -161,6 +170,7 @@ Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `source
 - **Wiktionary: German.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz
 - **Wiktionary: English.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz
 - **Wiktionary: Spanish.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz
+- **Wiktionary: Ancient Greek (definitions in English).** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl
 - **Wiktionary: Hebrew (definitions in English).** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz
 - **Wiktionary: Hungarian (definitions in English).** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz
 - **Wiktionary: Italian.** [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Wiktionary contributors; extracted by Wiktextract (kaikki.org). Source: https://kaikki.org/dictionary/downloads/it/it-extract.jsonl.gz
@@ -191,6 +201,7 @@ Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).
 
 - **Calderón: Tagalog to English (reverse lookup, 1915).** Public domain. Sofronio G. Calderón, Diccionario Inglés-Español-Tagalog (Manila, 1915), reversed.
 - **Figueiredo: Novo Diccionário da Língua Portuguesa (1913).** Public domain. Cândido de Figueiredo, Novo Diccionário da Língua Portuguesa (1913).
+- **Liddell-Scott-Jones: A Greek-English Lexicon (Perseus).** CC BY-SA 4.0. Henry George Liddell and Robert Scott, A Greek-English Lexicon, revised and augmented throughout by Sir Henry Stuart Jones with the assistance of Roderick McKenzie (Oxford: Clarendon Press, 1940). Digital edition: Perseus Digital Library, Tufts University (http://www.perseus.tufts.edu/), CC BY-SA 4.0, source files at https://github.com/PerseusDL/lexica. Changes: the Greek, written in beta code in the source, is converted to Unicode; the markup is reduced to plain text with italics; the citation links are not kept.
 - **Radak: Sefer HaShorashim (Hebrew roots).** Public domain. David Kimhi, Sefer HaShorashim (Berlin 1847). Digital text: Sefaria (Public Domain).
 - **Real Academia Española: Diccionario de la lengua castellana (1914).** Public domain. Real Academia Española, Diccionario de la lengua castellana, 14th edition (Madrid, 1914). Uncorrected OCR of the Internet Archive's scan of the 1914 printing.
 - **Ordförklaringar till 1917 års Bibel.** Public domain. Ordförklaringar och sakupplysningar (Swedish Bible, 1917). CrossWire module Swe1917Of.
@@ -232,6 +243,10 @@ Used by `scripts/build.py` to show every text under English (KJV) verse numbers:
 
 **Almeida Revista e Corrigida (1911).** Depósito das Escripturas Sagradas, Lisbon, 1911. Structured transcription: github.com/mazza/biblia-arc1911 (text public domain; the Markdown structure is CC0 1.0).
 
+**Bible Crampon 1923.** La Bible Augustin Crampon, 1923 edition (Catholic, with the deuterocanonical books). Public domain: scrollmapper's README for the file says "License: Public Domain" and CrossWire's frecrampon.conf says "DistributionLicense=Public Domain". Digitisation (OCR) by Jean-Marie Weber; the text source is fr.wikisource.org (Bible Crampon 1923).
+
+**Bible David Martin 1744.** La Sainte Bible, version David Martin, 1744 edition. Public domain: scrollmapper's README for the file says "License: Public Domain" and CrossWire's frebdm1744.conf says "DistributionLicense=Public Domain". Text source named by CrossWire: earnestlycontending.com/BibleMartin.
+
 **Biblica® Open Nova Bíblia Viva 2007.** Biblica® Open Nova Bíblia Viva™. Copyright © 2007, 2010 by Biblica, Inc. “Biblica” é uma marca registrada na Oficina de Patentes e Marcas dos Estados Unidos por Biblica, Inc. Usado com permissão. Original work: biblica.com and open.bible. CC BY-SA 4.0.
 
 **Bíblia Desbloqueada Literal.** Wycliffe Associates, Brazilian Portuguese Unlocked Literal Bible 6.10 (door43.org), CC BY-SA 4.0. Converted from USFM to USFX by open-bibles; 2 Samuel 17:5-7 restored from an earlier revision.
@@ -245,6 +260,8 @@ Used by `scripts/build.py` to show every text under English (KJV) verse numbers:
 **Hebrew Old Testament (WLC, Strong's tagged).** Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb
 
 **La Biblia en Español Sencillo.** © 2018 AudioBiblia.org / Irma Flores. La Biblia en Español Sencillo is published under CC BY 4.0 (creativecommons.org/licenses/by/4.0). It may be copied and redistributed with acknowledgment to AudioBiblia.org/Irma Flores. info@audiobiblia.org
+
+**Louis Segond 1910.** Louis Segond Bible, first published in 1910. Public domain, as stated on eBible.org's copyright page for fraLSG ("Cette Bible est dans le domaine public"). Text from eBible.org.
 
 **OpenBible.info cross references.** Cross references from OpenBible.info (https://www.openbible.info/labs/cross-references/), CC BY.
 
@@ -261,6 +278,8 @@ Used by `scripts/build.py` to show every text under English (KJV) verse numbers:
 **Spoken Spanish (Open Source Español).** Translated by the free-bible project (github.com/flogvit/free-bible) from the Leningrad Codex (tanach.us) and the SBL Greek New Testament (sblgnt.com, CC BY 4.0).
 
 **UBS Parallel Passages.** UBS Parallel Passage Database, © 2023 United Bible Societies, CC BY-SA 4.0. Verse numbers converted here to English (KJV) numbering.
+
+**Version Synodale 1921 (New Testament and Psalms).** Le Nouveau Testament, version Synodale 1921, et le livre des Psaumes (Société biblique de France, Paris). Public domain: scrollmapper's README for the file says "License: Public Domain" and CrossWire's fresynodale1921.conf says "DistributionLicense=Public Domain". OCR by Yves Petrakian (2011); text source named by CrossWire: 456-bible.123-bible.com.
 
 **Versión Biblia Libre / Spanish Free Bible Version.** copyright © 2018-2020 Jonathan Gallagher y Shelly Barrios de Avila. Made available under the Creative Commons Attribution Share-Alike license 4.0 (ebible.org/details.php?id=spavbl). Changes must be indicated, and redistribution must be under the same license.
 

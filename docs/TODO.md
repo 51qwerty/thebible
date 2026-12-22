@@ -40,7 +40,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [x] All place identifications with scores
 - [x] Textus Receptus
 - [ ] Other Greek editions
-- [ ] Greek Septuagint: First1KGreek was rejected (Ecclesiastes missing, scanning faults); find another edition
+- [x] Greek Septuagint: First1KGreek was rejected (Ecclesiastes missing, scanning faults); Brenton's Greek text from eBible is imported as `grcbrent` (LANG-02)
 - [ ] Missing-language Bibles, after checking each license
 
 **3. Find published guides** (public domain; no AI-written content)
@@ -53,7 +53,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 **4. Add large works** (after hosting task C2)
 - [x] Translators' and study notes ([NOTES.md](NOTES.md)); Tyndale introductions, themes and profiles need the official download
 - [x] ISBE
-- [ ] Easton and Hitchcock's Bible Names: CrossWire's modules are CCEL text, so they wait on the CCEL decision
+- [x] Easton, Hitchcock's Bible Names and Schaff's Dictionary: imported from CCEL (CCEL-01, CCEL-02)
 - [x] UBS dictionaries and handbooks
 - [ ] STEPBible lexicons and names: waits on your decision ([SOURCES.md](SOURCES.md#encyclopedia-lexicons-and-handbooks))
 - [ ] Commentaries from more traditions (Calvin and Rashi added; Ryle has no proofread copy; Catena Aurea waits on the CCEL decision)

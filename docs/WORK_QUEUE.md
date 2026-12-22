@@ -4,6 +4,14 @@ The master list of outstanding work, written 2026-12-22. Each task can go to one
 
 This page replaces no other. The reasons and evidence stay in [BIBLES.md](BIBLES.md), [OPEN_BIBLE.md](OPEN_BIBLE.md), [CCEL.md](CCEL.md), [WORD_LOOKUP.md](WORD_LOOKUP.md), [HOSTING_GROWTH.md](HOSTING_GROWTH.md), [TODO.md](TODO.md) and the reviews. When a task finishes, the integrator ticks it here and in TODO.md.
 
+## Done
+
+Merged into `word_lookup` by 2026-12-22:
+
+- Wave 1, all of it: INFRA-01, INFRA-02, DUP-01, IMP-01, IMP-02, LANG-01, LOOK-01, QA-01, QA-02.
+- Wave 2, in part: LIB-01, LANG-02, LANG-03, LANG-04, OB-01, CCEL-01. Still to do: HOST-01, HOST-02, LANG-05 to LANG-09, OB-02, OB-03, QA-03.
+- Wave 3, in part: CCEL-02.
+
 ## How to read a task
 
 - **Size** is S (under 3 hours), M (3 to 8) or L (over 8). **h** is the estimate of Claude's working time, not elapsed time.

@@ -2,6 +2,7 @@
 import { fold } from './fold.js';
 import { baseLang } from './lang.js';
 import { books, parseOsis } from './refs.js';
+import { chapterOf } from './text.js';
 import { dataFetch, useItems } from './bundles.js';
 
 const cache = new Map();
@@ -41,7 +42,9 @@ const getShard = (dir, id, name) => (packed(id) ? getPacked : getJSON)(url(dir, 
 // ---- Bible text -----------------------------------------------------------------------------------------------
 export const hasBook = (id, b) => !!item(id)?.books?.includes(b);
 export const getBook = (id, b) => (hasBook(id, b) ? getShard('text', id, `${b}.json`).catch(() => null) : Promise.resolve(null));
-export async function getChapter(id, b, c) { return (await getBook(id, b))?.c[c - 1] || []; }
+export async function getChapter(id, b, c) { return chapterOf(await getBook(id, b), c) || []; }
+// Whether text `id` has a chapter 0 of book b (only Brenton's Sirach: the Prologue).
+export const hasZero = (id, b) => !!item(id)?.features?.zero?.includes(b);
 export const getRed = (id) => (item(id)?.features?.red ? getJSON(url('text', id, 'red.json')).catch(() => ({})) : Promise.resolve({}));
 // Verses whose number in the text's own edition differs from the English one used by the site: { 'Ps.51.1': '51:1–3' }.
 export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text', id, 'native.json')).catch(() => ({})) : Promise.resolve({}));

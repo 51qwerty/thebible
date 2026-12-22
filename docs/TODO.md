@@ -191,5 +191,5 @@ Geography and archaeology
 
 Original texts and manuscripts
 - [ ] Aramaic passages are labelled; word-level Aramaic tagging is not done; choose the edition per language
-- [ ] Byzantine Majority Text and the Brenton Septuagint (English) are built; Textus Receptus is not. Brenton verse-by-verse checks of Psalms, Jeremiah, Daniel, Esther and Ezra-Nehemiah are done (QA-02, DATA_VERIFICATION 15.1); Exodus 36-39 numbering and the Sirach prologue stay open
+- [ ] Byzantine Majority Text and the Brenton Septuagint (English) are built; Textus Receptus is not. Brenton verse-by-verse checks of Psalms, Jeremiah, Daniel, Esther and Ezra-Nehemiah are done (QA-02, DATA_VERIFICATION 15.1); the Sirach prologue is chapter 0 of Sirach in Brenton (owner decision 2026-12-22; real-browser check of Sirach 0, the chapter picker and a cross reference pending); Exodus 36-39 numbering stays open
 - [ ] Manuscript links and Leningrad Codex images, mapped to passages

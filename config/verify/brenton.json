@@ -12,7 +12,7 @@
  },
  "source_differences": {
   "Lev 8:21-28": "Brenton's verses 21-28 carry the text of KJV 22-29 (the Greek divides the verses differently); numbers are the source's own.",
-  "Sir 1:1": "The Prologue (verses 1-1g in the USFM, then 1h = 'All wisdom cometh from the Lord') is merged into Sirach 1:1 by the table's rule that lettered verses join the numbered one; the label shows 1:1-1h.",
+  "Sir 0:1-8": "The Prologue (raw verses 1, 1a ... 1g of chapter 1 in the USFM) is chapter 0 of Sirach (owner decision, 2026-12-22): 0:1 to 0:8 in the source's order, labelled 1:1, 1:1a ... 1:1g. The poem begins at raw 1h = Sirach 1:1 (label 1:1h). Wording unchanged.",
   "Lam 1:1": "Text before verse 1 ('And it came to pass, after Israel was taken captive ...') is put in front of verse 1, as in the Greek verse 1."
  },
  "reordered": {

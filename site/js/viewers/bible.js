@@ -1,10 +1,10 @@
 import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
-import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote } from '../core/text.js';
+import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
@@ -238,7 +238,7 @@ export default {
       const missing = rows.filter((r) => !r.v.length && r !== tokenRow);
       const out = [heading(p)];
       if (missing.length) {
-        out.push(el('p', { class: 'note' }, `${missing.map((r) => r.it.short).join(', ')} ${missing.length > 1 ? 'do' : 'does'} not include ${bookOf(p.b)?.name || p.b}.`));
+        out.push(el('p', { class: 'note' }, `${missing.map((r) => r.it.short).join(', ')} ${missing.length > 1 ? 'do' : 'does'} not include ${p.c === 0 ? 'a chapter 0 of ' : ''}${bookOf(p.b)?.name || p.b}.`));
       }
       const count = Math.max(0, ...live.map((r) => r.v.length));
       if (!count) out.push(el('p', { class: 'note' }, 'There is nothing to show for this passage in the selected texts.'));
@@ -298,7 +298,7 @@ export default {
 
     // ---- scrolling -------------------------------------------------------------------------------------------
     // Books that none of this pane's texts include are passed over while scrolling.
-    const covered = (b) => cfg.layers.some((id) => hasBook(id, b));
+    const covered = (b, c) => cfg.layers.some((id) => hasBook(id, b) && (c !== 0 || hasZero(id, b)));
     const scroller = createScroller({
       host, container: text,
       build: buildChapter,
@@ -643,12 +643,12 @@ export default {
           if (texts.some((t) => !t.book)) failed.add(b);
           const have = texts.filter((t) => t.book);
           const chapters = Math.max(0, ...have.map((t) => t.book.c.length));
-          for (let c = 0; c < chapters; c++) {
-            const verses = Math.max(0, ...have.map((t) => t.book.c[c]?.length || 0));
+          for (let c = have.some((t) => t.book.c0) ? -1 : 0; c < chapters; c++) { // -1 is chapter 0 (Sirach's Prologue)
+            const verses = Math.max(0, ...have.map((t) => chapterOf(t.book, c + 1)?.length || 0));
             for (let v = 0; v < verses; v++) {
               const found = [];
               for (const { it, book } of have) {
-                const verse = book.c[c]?.[v];
+                const verse = chapterOf(book, c + 1)?.[v];
                 if (verse == null) continue;
                 if (sid) {
                   if (isTokens(verse) && verse.some((t) => (t[2] || '').split(' ').includes(sid.id))) found.push({ it, v: verse });

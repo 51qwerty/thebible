@@ -9,6 +9,7 @@
    verses placed in it, joined by one space. Nothing may be left over on either side.
 2. every raw word outside titles and the INT file is in the built text (word count per book).
 3. labels: labels.json names the Greek number of every verse whose number changed (and verses of merged letters).
+   Sirach's Prologue (raw verses 1 to 1g of chapter 1) must be chapter 0, verses 1 to 8, labelled 1:1 ... 1:1g, and Sirach 1:1 the raw 1h.
 5. verse by verse (needs content/bible/kjv): a verse whose text shares clearly more words with the KJV verse 1 to 3 places away
    than with the KJV verse of its own number is flagged. Every chapter with a flag must be explained under "reordered" in
    config/verify/brenton.json (the Greek orders or divides those verses differently; the numbers are the source's own).
@@ -127,8 +128,23 @@ def main(report=False, show_table=False):
             lead = re.sub(r"\s+", " ", re.sub(r"\\[a-z0-9]+\*?", "", rest)).strip()
             verses[i] = (ch, verses[i][1], lead + " " + verses[i][2])
         book = USFM_TO_OSIS[usfm]
+        # the Prologue of Sirach (chapter 1, from the first verse up to the verse before "1h") is chapter 0: own reading of the rule
+        pro = {}
+        if usfm == "SIR":
+            first_poem = next(i for i, (c, lab, _) in enumerate(verses) if c == 1 and lab == "1h")
+            pro = {(c, lab): n for n, (c, lab, _) in enumerate(verses[:first_poem], 1)}
+            prologue_raw = [t for _, _, t in verses[:first_poem]]
+            if [lab for _, lab, _ in verses[:first_poem]] != ["1"] + [f"1{x}" for x in "abcdefg"]:
+                bad.append("Sirach prologue: the raw verses before 1h are not 1, 1a ... 1g")
+            if [built.get(("Sir", 0, n)) for n in range(1, len(prologue_raw) + 1)] != prologue_raw or ("Sir", 0, len(prologue_raw) + 1) in built:
+                bad.append("Sirach prologue: chapter 0 is not the raw verses 1 to 1g, one verse each, in the source's order")
+            if built.get(("Sir", 1, 1)) != next(t for c, lab, t in verses if lab == "1h"):
+                bad.append("Sirach 1:1 is not the raw verse 1h alone")
+            for n, (_, lab, _) in enumerate(verses[:first_poem], 1):
+                if labels.get(f"Sir.0.{n}") != f"1:{lab}":
+                    bad.append(f"Sirach 0:{n}: label should be 1:{lab}")
         for c, lab, t in verses:
-            key = ib.place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]))
+            key = ib.place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]), pro.get((c, lab)))
             expect.setdefault(key, []).append(t)
             own.setdefault(key, []).append((c, lab))
             rawwords += len(t.split())

@@ -3,7 +3,7 @@
 import { el } from '../core/dom.js';
 import { item, itemsOf, manifest, getBook, getNative, getStrongs, getLemmas, getConcordance, parseStrongs } from '../core/data.js';
 import { books, bookOf } from '../core/refs.js';
-import { plain, tokenRanges } from '../core/text.js';
+import { plain, tokenRanges, chapterOf, chaptersOf } from '../core/text.js';
 import { htmlLang, isRtl } from '../core/lang.js';
 import { contextGlosses, usageHeads, ENGLISH_WORD } from '../core/align.js';
 import { describe, decode } from '../core/morph.js';
@@ -134,10 +134,12 @@ export function createSearch(ctx) {
       if (my !== seq) return undefined;
       for (const [b, book] of batch) {
         if (!book) { failed.push(b); continue; }
-        book.c.forEach((ch, c) => ch.forEach((verse, v) => {
-          const at = matchVerse(verse, q, it.lang, near);
-          if (at.length) hits.push({ b, c: c + 1, v: v + 1, verse, at });
-        }));
+        for (const [c, ch] of chaptersOf(book)) {
+          ch.forEach((verse, v) => {
+            const at = matchVerse(verse, q, it.lang, near);
+            if (at.length) hits.push({ b, c, v: v + 1, verse, at });
+          });
+        }
       }
       say(`Searching… ${Math.min(i + 6, wanted.length)} of ${wanted.length} books`);
     }
@@ -170,7 +172,7 @@ export function createSearch(ctx) {
     const gl = Object.fromEntries(entries.map(([id, [primary, weak]]) => [id, ['', '', primary, weak]]));
     const text = Object.fromEntries(english);
     for (const h of hits) {
-      const s = plain(text[h.b]?.c[h.c - 1]?.[h.v - 1]);
+      const s = plain(chapterOf(text[h.b], h.c)?.[h.v - 1]);
       // only the matched words are paired, so that other words cannot take theirs
       const all = contextGlosses(h.at.map((i) => h.verse[i]), gl, s);
       h.words = all.map((x) => (x.ctx ? { w: x.g, at: x.at } : null));
@@ -216,7 +218,7 @@ export function createSearch(ctx) {
     async function row(h) {
       const trans = item(transPick.value);
       const [book, tn] = await Promise.all([trans ? getBook(trans.id, h.b) : null, trans ? getNative(trans.id) : {}]);
-      const s = plain(book?.c[h.c - 1]?.[h.v - 1]);
+      const s = plain(chapterOf(book, h.c)?.[h.v - 1]);
       // only the text the renderings were read from can have them marked
       const at = trans?.id === RENDER_TEXT && h.words ? new Set(h.words.filter(Boolean).map((w) => w.at)) : new Set();
       const spans = [...s.matchAll(ENGLISH_WORD)].flatMap((m, i) => (at.has(i) ? [[m.index, m.index + m[0].length]] : []));
@@ -282,7 +284,7 @@ export function createSearch(ctx) {
         h.at.forEach((i, k) => {
           const t = h.verse[i];
           table.push([refLabel(h), ownNumbers(native, h.b, h.c, h.v) || `${h.c}:${h.v}`, bookOf(h.b)?.name || h.b, h.c, h.v, t[0], lemmaOf(t, it.lang, L), t[2] || '',
-            describe(t[3], it.lang), t[3] || '', h.words?.[k]?.w || '', plain(h.verse), plain(text[h.b]?.c[h.c - 1]?.[h.v - 1]), ownNumbers(tn, h.b, h.c, h.v) || `${h.c}:${h.v}`,
+            describe(t[3], it.lang), t[3] || '', h.words?.[k]?.w || '', plain(h.verse), plain(chapterOf(text[h.b], h.c)?.[h.v - 1]), ownNumbers(tn, h.b, h.c, h.v) || `${h.c}:${h.v}`,
             it.name, it.license || '', manifest().build]);
         });
       }

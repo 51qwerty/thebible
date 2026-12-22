@@ -205,6 +205,9 @@ def read_text(path):
                 for v in ch["verses"]:
                     verses.extend([None] * (v["n"] - len(verses)))
                     verses[v["n"] - 1] = v["w"] if "w" in v else v["t"]
+            if n == 0:  # a chapter 0 (Sirach's Prologue in Brenton): kept as a one-chapter book of its own, see checks.ZERO
+                out[checks.ZERO + b["osisID"]] = [verses]
+                continue
             chapters.extend([[]] * (n - len(chapters)))
             chapters[n - 1] = verses
         out[b["osisID"]] = chapters
@@ -346,7 +349,13 @@ def build_text(m, conc):
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
-    source = books  # in the content file's own numbering, for checks.py
+    # Chapter 0 of a book is held beside the book (a one-chapter "book" named checks.ZERO + id) and stored in its shard as "c0";
+    # the numbering conversion and the book list know only chapters 1 and up.
+    zero = {k: books.pop(k) for k in [k for k in books if k.startswith(checks.ZERO)]}
+    for k in zero:
+        if k[len(checks.ZERO):] not in books:
+            ERR.append(f"{m['type']}/{m['id']}: chapter 0 of {k[len(checks.ZERO):]}, which has no other chapter")
+    source = {**books, **zero}  # in the content file's own numbering, for checks.py
     labels, places = {}, {}
     if (f.parent / "labels.json").exists():  # numbers the importer converted itself (Brenton): the source's own verse numbers
         labels = json.loads((f.parent / "labels.json").read_text(encoding="utf-8"))
@@ -361,11 +370,12 @@ def build_text(m, conc):
     else:
         check_source_tags(m, books)
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
-    holes = [f"{b}.{ci}.{vi}" for b in order for ci, ch in enumerate(books[b], 1) for vi, v in enumerate(ch, 1)
+    with_zero = {**books, **zero}
+    holes = [f"{b}.{ci}.{vi}" for b in with_zero for ci, ch in enumerate(with_zero[b], 1) for vi, v in enumerate(ch, 1)
              if isinstance(v, str) and PLACEHOLDER in v.lower()]
     if holes:
         ERR.append(f"{m['type']}/{m['id']}: placeholder text in place of {', '.join(holes[:5])}")
-    broken = cleanup.damaged(books)
+    broken = cleanup.damaged(with_zero)
     if broken:
         ERR.append(f"{m['type']}/{m['id']}: markup or control characters in {len(broken)} verses, e.g. {', '.join(broken[:5])}")
     odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
@@ -373,7 +383,7 @@ def build_text(m, conc):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
     h, tagged = hashlib.sha1(), False
     for b in order:
-        dump_packed(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
+        dump_packed(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b], **({"c0": zero[checks.ZERO + b][0]} if checks.ZERO + b in zero else {})}, h)
         for ci, ch in enumerate(books[b], 1):
             for vi, v in enumerate(ch, 1):
                 if isinstance(v, list):
@@ -389,7 +399,8 @@ def build_text(m, conc):
                   for t in v if len(t) > 2 for sid in t[2].split() if not 0 < int(sid[1:]) <= LIMIT[sid[0]]})
     if bad:
         ERR.append(f"{m['type']}/{m['id']}: {len(bad)} Strong's numbers outside the lexicon, e.g. {', '.join(bad[:5])}")
-    feats = {"tagged": tagged, **({"packed": True} if PACK else {})}
+    feats = {"tagged": tagged, **({"packed": True} if PACK else {}),
+             **({"zero": [b for b in order if checks.ZERO + b in zero]} if zero else {})}  # books with a chapter 0 in this text
     red = m["_dir"] / m.get("redfile", "redletter.json")
     if red.exists():
         try:
@@ -422,8 +433,9 @@ def build_text(m, conc):
     ERR.extend(checks.books_known(name, order))
     ERR.extend(checks.golden(m["id"], site))
     checks.found[m["id"]] = checks.structure(site, cleaned)
-    collect(m, books)
+    collect(m, with_zero)
     m["_chapters"] = {b: len(books[b]) for b in order}
+    m["features_zero"] = feats.get("zero", [])
     return public(m, h=h.hexdigest()[:8], books=order, features=feats)
 
 
@@ -1142,7 +1154,9 @@ def main(argv=None):
         known = [b for b in ORDER if b in chapters] + [b for b in APOCRYPHA if b in chapters]
         known += sorted(b for b in chapters if b not in known)
         books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP"),
-                  **({"plan": usual[b]} if chapters[b] > usual[b] else {})}  # reading plans keep to the usual chapters
+                  **({"plan": usual[b]} if chapters[b] > usual[b] else {}),  # reading plans keep to the usual chapters
+                  # the texts that have a chapter 0 of this book (Sirach: Brenton). Only these make "Sir 0" a chapter.
+                  **({"zero": z} if (z := [m["id"] for m in texts if b in m["features_zero"]]) else {})}
                  for b in known]
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")

@@ -15,7 +15,7 @@ function tidyPanes(panes) {
 }
 const defaults = () => ({ passage: { b: 'John', c: 1, v: null }, place: null, recent: [], panes: [], settings: { side: 'right', size: 1, collapsed: {} } });
 
-const isPlace = (p) => !!p && typeof p.b === 'string' && p.c > 0;
+const isPlace = (p) => !!p && typeof p.b === 'string' && Number.isInteger(p.c) && p.c >= 0;
 export const hasSaved = () => { try { return localStorage.getItem(KEY) != null; } catch { return false; } };
 
 export function load() {
@@ -42,7 +42,7 @@ export function fromHash(h) {
   const [from, to] = (v || '').split('-').map(Number);
   const o = rest.find((x) => x.startsWith('o='));
   return {
-    passage: b ? { b, c: +c || 1, v: from || null, ve: from && to > from ? to : undefined } : null,
+    passage: b ? { b, c: c !== undefined && /^\d+$/.test(c) ? +c : 1, v: from || null, ve: from && to > from ? to : undefined } : null,
     open: o ? unique(o.slice(2, 6000).split(',').filter(Boolean).map((x) => unique(x.split('+'), (y) => y, MAX_LAYERS)), (x) => x[0], MAX_PANES) : null,
   };
 }

@@ -145,7 +145,8 @@ def golden(item, site):
         if text_id == item:
             book, c, v = ref.rsplit(".", 2)
             try:
-                verse = site[book][int(c) - 1][int(v) - 1]
+                chapter = site[book][int(c) - 1] if int(c) else site[ZERO + book][0]  # chapter 0 is held beside its book
+                verse = chapter[int(v) - 1]
             except (KeyError, IndexError):
                 verse = None
             if not chars(verse).startswith("".join(start.split())):

@@ -126,5 +126,16 @@ class Build(unittest.TestCase):
             checks.found.clear()
 
 
+
+class Golden(unittest.TestCase):
+    def test_a_golden_verse_of_chapter_0_is_read_from_chapter_0(self):
+        start = next(s for t, r, s in json.loads(build.checks.GOLDEN.read_text(encoding="utf-8")) if (t, r) == ("grcbrent", "Sir.0.1"))
+        ours = lambda errors: [e for e in errors if "Sir.0.1" in e]  # noqa: E731
+        zero = build.checks.ZERO + "Sir"
+        self.assertEqual(ours(build.checks.golden("grcbrent", {"Sir": [["one"], ["last"]], zero: [[start + " etc."]]})), [])
+        self.assertTrue(ours(build.checks.golden("grcbrent", {"Sir": [["one"], [start]], zero: [["other"]]})))  # not the last chapter
+        self.assertTrue(ours(build.checks.golden("grcbrent", {"Sir": [["one"], [start]]})))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -12,7 +12,7 @@ The upstream files are kept in this repository under sources/<repo>/, so convert
 the upstream still existing. The network is only needed to add a text or to move to a newer pinned commit: `git`
 fetches it into .cache/ and the files are copied into sources/. The license and source links written into each
 content/<type>/<id>/meta.json point at the pinned commit. To fetch from your own fork, set its URL under "forks" in
-config/sources.json (see docs/SOURCES.md).
+config/sources.json and config/sources.d/*.json (see docs/SOURCES.md).
 """
 import argparse
 import datetime
@@ -33,6 +33,9 @@ from canon import NAMES, OT, ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "config" / "sources.json"
+FRAG = ROOT / "config" / "sources.d"  # one JSON file per import task; merged by load()
+_PARTS = {}   # fragment file name -> its other keys
+_OWNER = {}   # "item:<id>" / "repo:<key>" -> fragment file name, for entries that did not come from sources.json
 CACHE = ROOT / ".cache" / "sources"  # scratch git clones, only used while downloading
 RAW = ROOT / "sources"  # committed copies of the upstream files
 CONTENT = ROOT / "content"
@@ -48,12 +51,56 @@ def generated(item):
 
 
 # ---- registry ----------------------------------------------------------------------------------------------------
+def fragment_files():
+    return sorted(FRAG.glob("*.json")) if FRAG.is_dir() else []
+
+
 def load():
-    return json.loads(REG.read_text(encoding="utf-8"))
+    """The registry: config/sources.json plus the items (and repos) of config/sources.d/*.json in file-name order.
+
+    A fragment is {"items": [...], "repos": {...}} (both optional) or a bare list of items. Fragment items go after the
+    main items. A repeated item id, or a repeated repo key, stops the run. `save` writes each part back to its own file.
+    """
+    reg = json.loads(REG.read_text(encoding="utf-8"))
+    owner = {i["id"]: REG.name for i in reg["items"]}
+    repo_owner = {k: REG.name for k in reg.get("repos", {})}
+    _PARTS.clear()
+    for f in fragment_files():
+        frag = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(frag, list):
+            frag = {"items": frag}
+        _PARTS[f.name] = {k: v for k, v in frag.items() if k not in ("items", "repos")}
+        for it in frag.get("items", []):
+            if it["id"] in owner:
+                sys.exit(f"Duplicate item id {it['id']!r}: in {owner[it['id']]} and {f.name}.")
+            owner[it["id"]] = f.name
+            reg["items"].append(it)
+        for k, r in (frag.get("repos") or {}).items():
+            if k in repo_owner:
+                sys.exit(f"Duplicate repo key {k!r}: in {repo_owner[k]} and {f.name}.")
+            repo_owner[k] = f.name
+            reg.setdefault("repos", {})[k] = r
+    _OWNER.clear()
+    _OWNER.update({"item:" + i: n for i, n in owner.items() if n != REG.name})
+    _OWNER.update({"repo:" + k: n for k, n in repo_owner.items() if n != REG.name})
+    return reg
 
 
 def save(reg):
-    REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    """Write the main file without fragment items or repos; write each fragment back with its own entries."""
+    main = dict(reg)
+    main["items"] = [i for i in reg["items"] if "item:" + i["id"] not in _OWNER]
+    main["repos"] = {k: r for k, r in reg.get("repos", {}).items() if "repo:" + k not in _OWNER}
+    REG.write_text(json.dumps(main, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for f in fragment_files():
+        frag = dict(_PARTS.get(f.name, {}))
+        frag["items"] = [i for i in reg["items"] if _OWNER.get("item:" + i["id"]) == f.name]
+        repos = {k: r for k, r in reg.get("repos", {}).items() if _OWNER.get("repo:" + k) == f.name}
+        if repos:
+            frag["repos"] = repos
+        text = json.dumps(frag, ensure_ascii=False, indent=1) + "\n"
+        if f.read_text(encoding="utf-8") != text and (frag["items"] or repos):
+            f.write_text(text, encoding="utf-8")
 
 
 def repo_url(reg, key):

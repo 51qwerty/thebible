@@ -294,3 +294,7 @@ To make room, in order of effort:
 Every `content/<type>/<id>/meta.json` must record: `license` (its name), `source` (where it came from, in words) or `source_url`, and `attribution` (the credit line; required for any CC BY license). The build (`check_rights` in `scripts/build.py`) fails if these are missing, and warns when there is no `source_url`. From the license it derives `rights` (`read`, `copy`, `share`, `print`, `redistribute`, `conditions`, `line`), which the Sources pane shows as "What may I do with this?". A license the build does not recognise needs an explicit `rights` object in meta.json.
 
 Texts copied from the project's earlier repository (`asv`, `darby`, `web`, `ylt`, `strongs`, `webster1828`) have no verified upstream; their `source` says so. `webster1828` is a Webster's dictionary of the 1913 edition (it defines radium and the telephone), not the 1828 edition; the id is kept so saved links still work.
+
+## Registry fragments
+
+`config/sources.d/<task-id>.json` adds items without editing `config/sources.json`. A fragment is `{"items": [...]}` (optionally `"repos": {...}`) or a bare list of items. `scripts/sources.py` merges fragments in file-name order after the main items and stops on a repeated item id or repo key. `save` writes each entry back to the file it came from.

@@ -66,10 +66,25 @@ class Text:
         return {k: nsp("".join(v)) for k, v in self.verses.items()}
 
 
+def files_of(path, tails):
+    """(name, bytes) of the files with one of these endings in a file, a folder or a zip, in name order."""
+    if path.is_dir():
+        return [(f.name, f.read_bytes()) for f in sorted(path.rglob("*")) if f.is_file() and f.suffix.lower() in tails]
+    if path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(path) as z:
+            return [(n, z.read(n)) for n in sorted(z.namelist()) if n.lower().endswith(tails) and "__MACOSX" not in n
+                    and not re.search(r"metadata|vernacular|booknames", n, re.I)]
+    return [(path.name, path.read_bytes())]
+
+
 def parse(path, start, end, data):
     p = expat.ParserCreate()
     p.buffer_text = True
     p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, data
+    if path.suffix.lower() == ".zip":
+        (_, raw), = files_of(path, (".xml",))
+        p.Parse(raw, True)
+        return
     with open(path, "rb") as f:
         p.ParseFile(f)
 
@@ -192,6 +207,110 @@ def read_xml(path, fmt):
                         f"in {'/'.join(n for n, _, _ in stack[-3:])}")
 
     parse(path, start, end, data)
+    return t
+
+
+# ---- USX and USFM (written from the format descriptions, not from convert.py) -----------------------------------
+HEADINGS = set("id ide usfm sts rem h h1 h2 h3 toc1 toc2 toc3 toca1 toca2 toca3 mt mt1 mt2 mt3 mt4 mte mte1 mte2 ms ms1 ms2 ms3 mr "
+               "s s1 s2 s3 s4 s5 sr r sp qa cl cd cp periph lit imt imt1 imt2 is is1 is2 ip ipi im imi ipq imq ipr iq iq1 iq2 "
+               "ili ili1 ili2 iot io io1 io2 io3 ior iex ib ie esb esbe".split())
+NOTE_STYLES = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt"}
+
+
+def read_usfm(path):
+    t = Text()
+    for name, raw in files_of(path, (".usfm", ".sfm", ".ptx")):
+        text = raw.decode("utf-8-sig")
+        text = re.sub(r"\\(f|fe|ef|x|ex|fig|va|vp|ca|cp|pro|rq)\b.*?\\\1\*", "", text, flags=re.S)  # notes, number variants
+        text = re.sub(r"\\\+?w\s([^\\|]*)(\|[^\\]*)?\\\+?w\*",                                   # words: the text; its numbers aside
+                      lambda m: m[1] + "\x01" + " ".join(strongs(m[2] or "")) + "\x01", text)
+        text = re.sub(r"\\[A-Za-z0-9-]+\s*(\|[^\\]*)?\\\*", "", text)                           # milestones
+        book, chapter = None, 0
+        for line in text.splitlines():
+            m = re.match(r"\\(\+?[A-Za-z][A-Za-z0-9]*)\s?(.*)", line)
+            if m and m[1] == "id":
+                code = m[2].split()[0].upper() if m[2].split() else ""
+                book = USFM.get(code)
+                t.cur = t.last = None
+                if not book and code not in RULES["usfx"]["not_scripture"]:
+                    t.faults.append(f"{name}: book {code!r} is unknown")
+                chapter = 0
+                continue
+            if m and m[1] in HEADINGS and m[1] != "id":
+                continue
+            if m and m[1] == "c":
+                chapter = int(re.match(r"\s*(\d+)", m[2])[1])
+                t.cur = t.last = None
+                continue
+            # verse markers can stand anywhere in a line
+            for piece in re.split(r"(\\v\s+\S+)", line):
+                v = re.match(r"\\v\s+(\d+)", piece)
+                if v:
+                    t.start(book, chapter, int(v[1]))
+                else:
+                    if t.cur:
+                        t.ids[t.cur] += [n for g in re.findall(r"\x01([^\x01]*)\x01", piece) for n in g.split()]
+                    t.add(" " + re.sub(r"\x01[^\x01]*\x01", "", re.sub(r"\\\+?[A-Za-z][A-Za-z0-9-]*(?:\*| ?)", "", piece)))
+            t.add(" ")
+    return t
+
+
+def read_usx(path):
+    t = Text()
+    for name, raw in files_of(path, (".usx",)):
+        state = {"book": None, "chapter": 0, "skip": 0, "heading": 0}
+        stack = []
+
+        def start(tag, a):
+            if state["skip"] or tag in ("note", "figure", "ms", "optbreak") or (tag == "char" and a.get("style") in NOTE_STYLES):
+                state["skip"] += 1
+                stack.append("skip")
+                return
+            if tag == "para" and a.get("style") in HEADINGS:
+                state["skip"] += 1
+                stack.append("skip")
+                return
+            stack.append(tag)
+            if tag == "book":
+                code = a.get("code", "").upper()
+                state.update(book=USFM.get(code), chapter=0)
+                t.cur = t.last = None
+                if not state["book"] and code not in RULES["usfx"]["not_scripture"]:
+                    t.faults.append(f"{name}: book {code!r} is unknown")
+                state["skip"] += 1
+                stack[-1] = "skip"
+            elif tag == "chapter":
+                if a.get("number"):
+                    state["chapter"] = int(re.match(r"\d+", a["number"])[0])
+                t.cur = t.last = None if a.get("number") else t.cur
+            elif tag == "verse":
+                if a.get("eid"):
+                    t.cur = None
+                else:
+                    t.start(state["book"], state["chapter"], int(re.match(r"\d+", a["number"])[0]))
+            elif tag == "char" and a.get("style") == "w" and a.get("strong"):
+                t.ids[t.cur] += strongs(a["strong"]) if t.cur else []
+            elif tag == "para" and a.get("style") in ("lh", "lf") and t.cur is None and t.last:
+                t.cur = t.last
+                t.add(" ")
+            elif tag in ("para", "row", "cell"):
+                t.add(" ")
+
+        def end(tag):
+            what = stack.pop()
+            if what == "skip":
+                state["skip"] -= 1
+            elif what in ("para", "row", "cell"):
+                t.add(" ")
+
+        def data(s):
+            if not state["skip"]:
+                t.add(s)
+
+        p = expat.ParserCreate()
+        p.buffer_text = True
+        p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, data
+        p.Parse(raw.lstrip(b"\xef\xbb\xbf"), True)
     return t
 
 
@@ -389,11 +508,13 @@ def bibles(ids, tally):
             continue
         path = ROOT / "sources" / it["repo"] / ("" if it["path"] == "." else it["path"])
         fmt = it["format"]
-        if it.get("sha256") and hashlib.sha256(path.read_bytes()).hexdigest() != it["sha256"]:
+        if it.get("sha256") and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() != it["sha256"]:
             yield it["id"], 0, [f"{path.relative_to(ROOT)} is not the file whose SHA-256 is pinned in config/sources.json"]
             continue
         if fmt in ("usfx", "osis", "zefania"):
             raw = read_xml(path, fmt)
+        elif fmt in ("usx", "usfm"):
+            raw = {"usx": read_usx, "usfm": read_usfm}[fmt](path)
         elif fmt in ("fordham-json", "freebible-json"):
             raw = read_json(path, fmt)
         elif fmt == "scrollmapper":

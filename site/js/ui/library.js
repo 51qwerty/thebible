@@ -2,7 +2,7 @@ import { el, MIME, icon } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { manifest, isText } from '../core/data.js';
 import { BUILTIN } from '../viewers/index.js';
-import { baseLang, langName, badge } from '../core/lang.js';
+import { langName, languageGroups, badge } from '../core/lang.js';
 import { FIRST, LEVEL, REPEATS, defaultText } from './versions.js';
 
 // Order follows the original sketch; groups added since come after it.
@@ -32,14 +32,37 @@ const GROUPS = [
 // A line under the name where the name alone does not say what the thing is.
 const HINT = { strongs: 'The Hebrew or Greek word behind the English.' };
 // Other languages start collapsed so a long list stays short.
-const OPEN_LANGS = { bible: ['en'], word: ['en', 'he', 'grc'], topic: ['en'] };
+export const OPEN_LANGS = { bible: ['en'], word: ['en', 'he', 'grc'], topic: ['en'] };
 
 export function buildLibrary(root, app) {
   let filter = '';
   const list = el('div', { class: 'groups' });
   const input = el('input', { type: 'search', placeholder: 'Filter the library', 'aria-label': 'Filter the library', oninput: (e) => { filter = e.target.value.toLowerCase(); draw(); } });
   const helpBtn = app.help ? el('button', { class: 'libhelp', type: 'button', onclick: () => app.help() }, 'Help') : null;
-  root.replaceChildren(el('div', { class: 'lhrow' }, ...[el('h2', { class: 'lh' }, 'Library'), helpBtn].filter(Boolean)), input, list);
+  const jump = el('select', { 'aria-label': 'Go to a language', class: 'langjump', onchange: (e) => goTo(e.target.value) });
+  root.replaceChildren(el('div', { class: 'lhrow' }, ...[el('h2', { class: 'lh' }, 'Library'), helpBtn].filter(Boolean)), input, jump, list);
+
+  // Open one language of Bible Versions and bring it into view, so a long list needs no scrolling.
+  function goTo(code) {
+    if (!code) return;
+    const S = app.S.settings;
+    S.collapsed.bible = false;
+    S.collapsed[`lang:${code}`] = false;
+    filter = ''; input.value = '';
+    app.save();
+    draw();
+    const b = [...list.querySelectorAll('button')].find((x) => x.dataset.k === `lang:${code}`);
+    b?.scrollIntoView({ block: 'start' });
+    b?.focus({ preventScroll: true });
+    jump.value = '';
+  }
+  // Only worth showing when the list is long.
+  function drawJump(bibles) {
+    const groups = languageGroups(bibles);
+    jump.hidden = groups.length < 6;
+    jump.replaceChildren(el('option', { value: '' }, 'Go to a language...'),
+      ...groups.map(({ code, items }) => el('option', { value: code }, `${langName(code)} (${items.length})`)));
+  }
 
   function row(i) {
     const text = isText(i);
@@ -77,15 +100,9 @@ export function buildLibrary(root, app) {
   // A section by language: English first, then A to Z by the language's English name. A work that covers more than one
   // language (Strong's: Hebrew and Greek) has none and stays at the top.
   function byLanguage(section, its) {
-    const groups = new Map();
     const any = section === 'bible' ? [] : its.filter((i) => !i.lang);
-    for (const i of its.filter((x) => !any.includes(x))) {
-      const code = baseLang(i.lang) || 'und';
-      if (!groups.has(code)) groups.set(code, []);
-      groups.get(code).push(i);
-    }
-    const codes = [...groups.keys()].sort((a, b) => (a === 'en' ? -1 : b === 'en' ? 1 : langName(a).localeCompare(langName(b))));
-    return [...any.map(row), ...codes.flatMap((code) => {
+    const groups = languageGroups(its.filter((x) => !any.includes(x)));
+    return [...any.map(row), ...groups.flatMap(({ code, items }) => {
       const key = section === 'bible' ? `lang:${code}` : `lang:${section}:${code}`;
       const stored = app.S.settings.collapsed[key];
       const closed = !filter && (stored ?? !OPEN_LANGS[section].includes(code));
@@ -93,8 +110,8 @@ export function buildLibrary(root, app) {
         el('li', { class: 'lang' }, el('button', {
           class: 'lh2', type: 'button', dataset: { k: key }, 'aria-expanded': !closed,
           onclick: () => { app.S.settings.collapsed[key] = !closed; app.save(); },
-        }, el('span', {}, langName(code)), el('span', { class: 'count' }, groups.get(code).length))),
-        ...(closed ? [] : versions(code, groups.get(code))),
+        }, el('span', {}, langName(code)), el('span', { class: 'count' }, items.length))),
+        ...(closed ? [] : versions(code, items)),
       ];
     })];
   }
@@ -112,6 +129,7 @@ export function buildLibrary(root, app) {
           el('span', {}, title), el('span', { class: 'count' }, its.length)),
         closed ? null : el('ul', {}, ...(grouped ? byLanguage(key, its) : its.map(row))));
     }).filter(Boolean);
+    drawJump(all.filter(ofType('bible')));
     list.replaceChildren(...(groups.length ? groups : [el('p', { class: 'empty' }, 'Nothing matches that.')]));
     if (held) [...list.querySelectorAll('button')].find((b) => b.dataset.k === held)?.focus({ preventScroll: true });
   }

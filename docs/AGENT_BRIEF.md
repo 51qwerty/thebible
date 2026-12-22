@@ -15,7 +15,7 @@ A static Bible study site. Plain ES-module JavaScript in `site/js`, raw inputs i
    - CC BY 4.0 and CC BY-SA 4.0 (credit, link, a note of changes, and `share_alike` set for BY-SA);
    - Christian Classics Ethereal Library (CCEL) public-domain works, each with credit and a link back to CCEL.
 
-   Reject non-commercial (NC), no-derivatives (ND), "permission only", and "all rights reserved". If a source's label and its publisher's statement disagree, use the stricter one and say so in the item's `note`. Don't import anything whose license you could not read at the source.
+   Reject non-commercial (NC), no-derivatives (ND), "permission only", and "all rights reserved" when that is all a source says. **If two sources disagree about a text's license, use the more open one** (owner decision, 2026-12-22), and record both labels, with their evidence URLs, in the item's `note`. Don't import anything whose license you could not read at any source.
 3. **Recorded owner decisions.** These are settled. Don't reopen them, and record them as written:
    - The Danish 1931 Old Testament (`danish`) is usable (approved 2026-12-22; US public domain from 2027-01-01).
    - The Berean Bible (`bsb`) is public domain. open.bible labels it CC BY-NC-ND; keep the site's label.

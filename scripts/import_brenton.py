@@ -128,7 +128,8 @@ def convert():
     labels = {}  # the Greek verse number, where it is not the English one: "Ps.51.1": "50:1-2"
     for (b, c, v), refs in own.items():
         nums = [(rc, int(re.match(r"\d+", rl)[0])) for rc, rl in refs]
-        if set(nums) != {(c, v)}:
+        # also where lettered verses (1b, 1c ...) were joined to the numbered verse: Esther's Additions, Sirach's Prologue
+        if set(nums) != {(c, v)} or any(rl != str(v) for _, rl in refs):
             f, z = refs[0], refs[-1]
             lab = f"{f[0]}:{f[1]}"
             if z != f:

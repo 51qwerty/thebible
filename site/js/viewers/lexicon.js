@@ -14,7 +14,7 @@ const PAGE = 100;
 export default {
   mount(ctx) {
     const { host, bar, item } = ctx;
-    const dir = isRtl(item.lang) ? 'rtl' : 'ltr';
+    const dir = isRtl(item.lang, item.script) ? 'rtl' : 'ltr';
     const L = item.lang === 'he' ? 'H' : 'G';
     let index = []; // [[number, headword]]
     let shown = 0;

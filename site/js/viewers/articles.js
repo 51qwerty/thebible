@@ -14,8 +14,8 @@ export default {
   mount(ctx) {
     const { host, bar, item } = ctx;
     const L = { he: 'H', grc: 'G' }[baseLang(item.lang)]; // the Strong's letter of an original-language dictionary
-    const head = { lang: item.lang, dir: isRtl(item.lang) ? 'rtl' : 'ltr' };
-    const body = { lang: item.gloss_lang || item.lang, dir: isRtl(item.gloss_lang || item.lang) ? 'rtl' : 'ltr' };
+    const head = { lang: item.lang, dir: isRtl(item.lang, item.script) ? 'rtl' : 'ltr' };
+    const body = { lang: item.gloss_lang || item.lang, dir: (item.gloss_lang ? isRtl(item.gloss_lang) : isRtl(item.lang, item.script)) ? 'rtl' : 'ltr' };
     let rows = []; // [[headword, file, Strong's numbers, gloss]]
     let keys = []; // the folded headword and gloss of each, to search
     let found = [];

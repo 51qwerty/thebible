@@ -73,11 +73,19 @@ def align(own, kjv, ratio):
     return steps[::-1], best[(n, m)][0]
 
 
+def plain(verse):
+    if not isinstance(verse, list):
+        return verse
+    return "".join(t[0] + (t[1] if len(t) > 1 else "") + " " for t in verse).strip()
+
+
 def load(tid):
     d = ROOT / "content" / "bible" / tid
     import json
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     books = to_english(read_text(d / meta.get("file", "text.json")), meta["versification"])[0]
+    # a text with tagged words keeps each verse as a list of tokens: the alignment needs its plain text
+    books = {b: [[plain(v) for v in ch] for ch in chs] for b, chs in books.items()}
     return books, read_text(ROOT / "content/bible/kjv/text.json")
 
 

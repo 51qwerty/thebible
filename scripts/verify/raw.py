@@ -203,6 +203,9 @@ def read_xml(path, fmt):
         if state["book"] is None and fmt == "usfx":
             t.excluded["front matter"] += len(s.split())
             return
+        if fmt == "usfx" and not t.last and not state["chapter"]:   # a book's introduction, before its first chapter
+            t.excluded["book introduction"] += len(s.split())
+            return
         t.faults.append(f"text outside any verse after {t.last or (state['book'], state['chapter'])}: {s.strip()[:50]!r} "
                         f"in {'/'.join(n for n, _, _ in stack[-3:])}")
 
@@ -342,18 +345,27 @@ def read_json(path, fmt):
     return t
 
 
+# The 73 books of scrollmapper's Crampon file (the Vulgate's order, with the seven deuterocanonical books among the others),
+# written out here and not taken from the importer
+CRAMPON_ORDER = ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Tob Jdt Esth 1Macc 2Macc Job Ps Prov Eccl "
+                 "Song Wis Sir Isa Jer Lam Bar Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts "
+                 "Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev").split()
+
+
 def read_scrollmapper(path):
     """scrollmapper/bible_databases: {"books": [{"name", "chapters": [{"chapter", "verses": [{"verse", "text"}]}]}]}.
     Books are taken by their place in the file, not by name (this reader is meant to catch a wrong name reading), and the
-    file must have exactly the 66 books of the Protestant canon in order. Brackets stay in the text."""
+    file must have either the 66 books of the Protestant canon in order or the 73 of CRAMPON_ORDER. Brackets stay in the text."""
     t = Text()
     books = json.loads(path.read_text(encoding="utf-8"))["books"]
-    if len(books) != 66:
-        t.faults.append(f"{len(books)} books in the file, not 66")
-    for n, b in enumerate(books[:66]):
+    order = {66: BOOKS, 73: CRAMPON_ORDER}.get(len(books))
+    if not order:
+        t.faults.append(f"{len(books)} books in the file, not 66 or 73")
+        return t
+    for n, b in enumerate(books):
         for ch in b["chapters"]:
             for v in ch["verses"]:
-                t.start(BOOKS[n], int(ch["chapter"]), int(v["verse"]))
+                t.start(order[n], int(ch["chapter"]), int(v["verse"]))
                 t.add(v.get("text") or "")
     return t
 

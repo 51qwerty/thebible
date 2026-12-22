@@ -929,9 +929,19 @@ def freebible_to_tagged(folder):
 ROMAN_PREFIX = re.compile(r"^(I{1,3})\s+(?=\S)")
 
 
+# Deuterocanonical books by the names scrollmapper uses (after "I Maccabees" becomes "1 Maccabees"). Esther and Daniel carry
+# their additions inside their own chapters in these files, so they need no entry here.
+SCROLLMAPPER_DEUTERO = {"tobit": "Tob", "judith": "Jdt", "wisdom": "Wis", "sirach": "Sir", "baruch": "Bar",
+                        "1maccabees": "1Macc", "2maccabees": "2Macc"}
+
+
 def scrollmapper_book(name):
-    """OSIS id of a scrollmapper book name: 'I Samuel', 'III John', 'Revelation of John'; None when it is not one of the 66."""
+    """OSIS id of a scrollmapper book name: 'I Samuel', 'III John', 'Revelation of John', 'Tobit', 'II Maccabees'; None when
+    it is not one of the 66 or the seven deuterocanonical books above."""
     name = ROMAN_PREFIX.sub(lambda m: str(len(m.group(1))) + " ", name.strip())
+    deutero = SCROLLMAPPER_DEUTERO.get(re.sub(r"[^a-z0-9]", "", name.lower()))
+    if deutero:
+        return deutero
     words = name.split()
     while words:
         b = osis_id(" ".join(words))
@@ -946,7 +956,7 @@ def scrollmapper_to_tagged(path):
     "verses": [{"verse", "text"}]}]}]}. The verse text is kept exactly as the file has it, with its brackets: in this
     family of files they mark both words the translators supplied and passages the editors doubt, and one mark cannot
     stand for both. A verse whose text is empty is left out. Books are found by name, and a name that is not one of the
-    66 is an error rather than a guess."""
+    66 or the seven deuterocanonical books of Crampon's canon is an error rather than a guess."""
     import json
     from pathlib import Path
     data = json.loads(Path(path).read_text(encoding="utf-8"))

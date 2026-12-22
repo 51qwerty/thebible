@@ -140,7 +140,29 @@ def source_path(item):
 
 
 # ---- fetch -------------------------------------------------------------------------------------------------------
+def fetch_download(reg, key):
+    """A "repo" that is one file on a web site (eBible's USFX zips): `download` is the file name, `url` where it is, `ref`
+    its SHA-256 as downloaded, and `extract` the members to unpack beside it. The zip is kept as downloaded."""
+    import urllib.request
+    import zipfile
+    r = reg["repos"][key]
+    data = urllib.request.urlopen(urllib.request.Request(r["url"], headers={"User-Agent": "bible-study-catalogue-script"}), timeout=120).read()
+    if hashlib.sha256(data).hexdigest() != r["ref"]:
+        sys.exit(f"{key}: {r['url']} has SHA-256 {hashlib.sha256(data).hexdigest()}, but config/sources.json pins {r['ref']}")
+    shutil.rmtree(RAW / key, ignore_errors=True)
+    (RAW / key).mkdir(parents=True)
+    (RAW / key / r["download"]).write_bytes(data)
+    with zipfile.ZipFile(RAW / key / r["download"]) as z:
+        for name in r["extract"]:
+            if "/" in name or "\\" in name or name.startswith("."):
+                sys.exit(f"{key}: refusing to unpack {name!r}")
+            (RAW / key / name).write_bytes(z.read(name))
+    (RAW / key / "COMMIT").write_text(r["ref"] + "\n", encoding="utf-8")
+
+
 def fetch_repo(reg, key, items):
+    if reg["repos"][key].get("download"):
+        return fetch_download(reg, key)
     sha = reg["repos"][key]["ref"]
     url = repo_url(reg, key)
     d = CACHE / key
@@ -225,6 +247,8 @@ def coverage(tagged):
 
 
 def blob_url(reg, it):
+    if reg["repos"][it["repo"]].get("download"):
+        return reg["repos"][it["repo"]]["url"]
     base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
     sha = reg["repos"][it["repo"]]["ref"]
     kind = "tree" if it["path"] == "." or it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
@@ -437,7 +461,7 @@ def cmd_status(a):
 def cmd_pin(a):
     reg = load()
     for key, r in reg["repos"].items():
-        if a.repo and key != a.repo:
+        if a.repo and key != a.repo or r.get("download"):   # a downloaded file has no upstream HEAD: its SHA-256 is the pin
             continue
         ref = a.ref or "HEAD"
         url = repo_url(reg, key)   # follows the fork when one is configured

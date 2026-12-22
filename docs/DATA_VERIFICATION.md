@@ -327,7 +327,29 @@ Not resolved: Exodus 36-39 (the Septuagint orders the tabernacle account differe
 
 ### 15.3 Verse numbering of Danish, Czech, Swedish and Hungarian
 
-Chapters still differing from the KJV after `org+vul`: Danish 8 to 4, Czech (bkr) 8 to 6, Swedish 7 to 6, Hungarian (karoli) 28 to 27. Per-text overrides are in `config/verify/versify_overrides.json` (applied by `versify.overrides_for`, one entry each, each with its evidence; delete an entry to undo it): Danish Gen 42:39 to 43:33 (= KJV 43:1-34), Danish John 1:38-39 (= KJV 38) and 40-52 (= KJV 39-51), Danish Isa 63:20 (= KJV 64:1), Czech Exod 2:11 (= KJV 11-12) and 12-24 (= KJV 13-25), Czech and Hungarian John 1:38-39 and 40-52, Swedish 1 Sam 3:22 (= first sentence of KJV 4:1). `scripts/versify_align.py` aligns by verse length, numbers and names; its output was always checked by reading the verses (it was wrong about Danish John 1). The file also lists what is not resolved: Job 16-17, 31, 36-41 (no names or numbers to align on), chapter-end merges where the text has one verse for two KJV verses (nothing after them moves; the split point is not in the text), and the Hungarian chapters Exod 35-36, Prov 11-12, Eccl 1-2 and 8-12, Song 5 and 7, Isa 2-4, Hos 1-2, Luke 23, which need a Hungarian reader. 1 Sam 20:42-43 does not show as differing in these four texts. 2 Cor 13 still differs by one in the baselines (the last verse, 13:14, is empty because 13:12 holds the KJV 12 and 13 together); no evidence was gathered to split it.
+Per-text overrides are in `config/verify/versify_overrides.json` (applied by `versify.overrides_for`, one entry per run of verses, each with its evidence; delete an entry to undo it). `scripts/versify_align.py` aligns by verse length, numbers and names; it is a lead only (it was wrong about Danish John 1 and gives low scores in Job), so every entry below was set by reading the own verses against the KJV on either side of the change. QA-01 (2026-12-22) added the entries marked new.
+
+Chapters that still differed from the KJV after `org+vul` (`python3 scripts/versify_check.py`), before and after QA-01:
+
+| Text | Before | After |
+|---|---|---|
+| `danish` | 4 (Job 38, 39, 41, Prov 30) | 1 (Prov 30) |
+| `danish1871` | 12 (Gen 43, Num 29, 1 Sam 23, Job 38, 41, Dan 5, 10, Hos 11, 13, Jonah 1, Nah 1, Zech 1) | 9 (see below) |
+| `bkr` | 6 (Job 31, 36, 37, 39, 41, Acts 19) | 1 (Acts 19) |
+| `swedish` | 6 (Ezra 7, Job 38, 39, 41, Prov 8, Acts 19) | 1 (Acts 19) |
+| `karoli` | 27 | 1 (Acts 19) |
+
+What the fixes are. The old count differs from the new for `danish1871` only because the same chapter count can hide a shift: Danish 1871 follows the Hebrew chapter ends in Num, 1 Sam, Dan, Hos, Jonah, Nah and Zech but merges the last KJV verses of a chapter into one verse, so after the shift the chapter is one or more verses short at the end (Num 30, 1 Sam 24, Dan 6, Hos 12 and 14, Jonah 2, Nah 2, Zech 2, Job 39). The numbering inside those chapters is now right; only the verses that share a text verse stay empty (`unresolved` in the file). Entries (own verse = KJV verse; `seq` shifts a run, `same` joins two text verses into one KJV verse):
+- Danish 1931 (new): Job 39:1-41:25 from KJV 38:39 (the text has 38+28+25 = 91 verses for KJV 38:39-41:34).
+- Danish 1871 (new): Gen 43:1-33 from 43:2 (the text lacks "the famine was sore"); Num 30:1-16 from 29:40; 1 Sam 24:1-22 from 23:29; Job 39:1-30 from 38:39, 40:1-24 from 40:6, 41:1-25 from 41:10; Dan 6:1-28 from 5:31; Dan 10:19-20 from 10:20; Hos 12:1-14 from 11:12 and 14:1-9 from 13:16; Jonah 2:1-10 from 1:17; Nah 2:1-13 from 1:15; Zech 2:1-13 from 1:18.
+- Czech `bkr` (new): Job 31:40-41 as one KJV verse (the words "The words of Job are ended" printed as a verse); Job 36:34-37:23 from 37:1; Job 39:31-41:25 from 40:1 (so 40:1-5 are 39:31-35).
+- Swedish (new): Ezra 7:28-29 as one KJV verse; Prov 8:36-37 as one KJV verse; Job 39:1-41:25 from 38:39.
+- Hungarian `karoli` (new): Exod 35:36-36:37 from 36:1; Job 16:23-17:15 from 17:1; Job 36:34-37:23 from 37:1; Job 39:1-40:19 from 38:39; Prov 11:32-12:27 from 12:1; Eccl 2:1-27 from 1:18, 9:1-2 from 8:16, 9:3-20 from 9:1, 9:21-23 from 10:1, 10:1-17 from 10:4, 12:1-2 from 11:9, 12:3-16 from 12:1; Song 5:17-19 from 6:1 and 6:1-10 from 6:4; Isa 3:1-28 from 2:22 and 4:1-5 from 4:2; Hos 1:12-2:22 from 2:1; Luke 23:56-57 as one KJV verse.
+- From before QA-01: Danish Gen 42:39 to 43:33 (= KJV 43:1-34), Danish John 1:38-39 and 40-52, Danish Isa 63:20 (= KJV 64:1), Czech Exod 2:11 and 12-24, Czech and Hungarian John 1:38-39 and 40-52, Swedish 1 Sam 3:22.
+
+Left as the texts have them: Acts 19:40 in Czech, Swedish and Hungarian (one verse for KJV 40 and 41), Danish Prov 30:32 (one verse for KJV 32 and 33), and the Danish 1871 verses that carry the end of a chapter (listed above). The text has no mark where the second verse begins, so nothing is split. The Hebrew Job numbering of 38-41, the Hungarian Eccl 9-10 shift of three and Hos 1-2 are the texts' own divisions, not faults of the import. 1 Sam 20:42-43 does not show as differing. 2 Cor 13 still differs by one in the baselines (13:14 is empty because 13:12 holds the KJV 12 and 13 together); no evidence was gathered to split it.
+
+Checks (all offline, from `content/`): `python3 -I scripts/verify/versify_overlap.py` prints, for each overridden chapter, the mean pair score (verse length in the text's own proportion, numbers and names) with the KJV before and after, and fails if a chapter drops by more than 0.05. Examples (before to after): Danish 1871 Dan 6 -0.36 to 0.54, 1 Sam 24 -0.07 to 0.51, Zech 2 -0.51 to -0.07; Hungarian Eccl 2 -0.51 to 0.05, Isa 3 -0.53 to 0.12, Hos 2 -0.49 to 0.40, Song 6 -0.42 to 0.17; Czech Job 40 -0.23 to 0.02; Swedish Job 40 -0.18 to 0.00. `tests/test_versify_overrides.py` checks the placements, the overlap and the list of chapters that still differ. 80 golden verses were added (`config/verify/golden.json`). Not checked: a native reader has not read the changed chapters (owner check C9); the quoted words in the evidence strings are written without accents.
 
 ### 15.4 Matthew Henry reference links
 

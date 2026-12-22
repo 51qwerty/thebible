@@ -17,11 +17,16 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 - **[scrollmapper/bible_databases](https://github.com/scrollmapper/bible_databases)** at `59b18c5af584` (2026-12-14). Used only for its copy of the OpenBible.info cross-reference export, whose header states CC-BY (dated 2024-11-04).
 - **[ubsicap/ubs-open-license](https://github.com/ubsicap/ubs-open-license)** at `b5ec693622d2` (2026-12-02). Used only for the Parallel Passage Database (parallel passages/). Its LICENSE.md and README.md are CC BY-SA 4.0: "UBS Parallel Passage Database, © 2023 United Bible Societies."
 - **[https://ebible.org/Scriptures/fraLSG_usfx.zip](https://ebible.org/Scriptures/fraLSG_usfx.zip)** at `4ae77dc26b7a` (2026-12-22). One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. eBible's copyright page and the file's own metadata both say: "Public Domain. Cette Bible est dans le domaine public. Il n'est pas protégé par copyright."
+- **[https://ebible.org/Scriptures/grcbrent_usfx.zip](https://ebible.org/Scriptures/grcbrent_usfx.zip)** at `275b0ab4b806` (2026-12-22). One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm, dated 2026-12-19) and the file's metadata are kept beside it. eBible's copyright page says "Public Domain" and the metadata's copyright statement says "Public Domain".
+- **[https://ebible.org/Scriptures/arb-vd_usfx.zip](https://ebible.org/Scriptures/arb-vd_usfx.zip)** at `bd89b5ef444f` (2026-12-22). One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. Both say "Public Domain" (translation by the Syrian Mission, contributor American Bible Society).
+- **[https://ebible.org/Scriptures/arbnav_usfx.zip](https://ebible.org/Scriptures/arbnav_usfx.zip)** at `fbf02ab40e26` (2026-12-22). One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. They say Copyright 1988, 1997, 2012 Biblica, Inc., licensed CC BY-SA 4.0 (http://creativecommons.org/licenses/by-sa/4.0), and give Biblica's trademark terms.
 
 ## Texts
 
 | Text | Language | License | Source (pinned) |
 |---|---|---|---|
+| Ketab El Hayat (Biblica Open New Arabic Version 2012) (`arbnav`) | ar | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | [arbnav_usfx.xml](https://ebible.org/Scriptures/arbnav_usfx.zip) |
+| Smith and Van Dyck Arabic Bible 1865 (`arb-vd`) | ar | Public Domain | [arb-vd_usfx.xml](https://ebible.org/Scriptures/arb-vd_usfx.zip) |
 | Cherokee New Testament (`cherokee`) | chr | Public Domain | [chr-cherokee.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/chr-cherokee.usfx.xml) |
 | Bible kralická (`bkr`) | cs | Public Domain | [cze-bkr.zefania.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/cze-bkr.zefania.xml) |
 | Danish Bible (OT 1871, NT 1907) (`danish1871`) | da | Public Domain | [sources/da/DaOT1871NT1907/DaOT1871NT1907.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/da/DaOT1871NT1907/DaOT1871NT1907.json) |
@@ -53,6 +58,7 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 | Bible David Martin 1744 (`martin1744`) | fr | Public Domain | [sources/fr/FreBDM1744/FreBDM1744.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreBDM1744/FreBDM1744.json) |
 | Louis Segond 1910 (`lsg1910`) | fr | Public Domain | [fraLSG_usfx.xml](https://ebible.org/Scriptures/fraLSG_usfx.zip) |
 | Version Synodale 1921 (New Testament and Psalms) (`synodale1921`) | fr | Public Domain | [sources/fr/FreSynodale1921/FreSynodale1921.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreSynodale1921/FreSynodale1921.json) |
+| Greek Septuagint (Brenton's Greek text, 1851) (`grcbrent`) | grc | [Public Domain](http://en.wikipedia.org/wiki/Public_domain) | [grcbrent_usfx.xml](https://ebible.org/Scriptures/grcbrent_usfx.zip) |
 | SBL Greek New Testament (MorphGNT) (`sblgnt`) | grc | [CC BY 4.0 (text) / CC BY-SA 3.0 (morphology)](https://sblgnt.com/license/) | [morphgnt-sblgnt](https://github.com/morphgnt/sblgnt/tree/aaed91e57c8e4a8dc9a2383e129ca5e75fe6393d) |
 | Hebrew Leningrad Codex (tanach.us text) (`hlc`) | he | [Free to copy; cite version 26.0](http://www.tanach.us/License.html) | [heb-leningrad.usfx.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/heb-leningrad.usfx.xml) |
 | Hebrew Old Testament (WLC, Strong's tagged) (`wlc`) | he | [Public domain text; lemma and morphology CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | [wlc](https://github.com/openscriptures/morphhb/tree/db6c5c9b46b8f39346f10915ddb1a70dcd429901/wlc) |
@@ -75,6 +81,7 @@ When the site is built, leftover footnotes and markup are removed, encoding dama
 | Swahili Bible (`swahili`) | sw | Public Domain | [swa-swahili.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/swa-swahili.osis.xml) |
 | Tagalog Bible (Ang Dating Biblia) (`tagalog`) | tl | Public Domain | [tgl-tagalog.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/tgl-tagalog.osis.xml) |
 | Vietnamese Cadman Bible 1934 (`cadman`) | vi | Public Domain | [vie-cadman.osis.xml](https://github.com/seven1m/open-bibles/blob/3c3298f0e12b14f279c3080851e07745d8403d0a/vie-cadman.osis.xml) |
+| Chinese Union Version, Literary (Wenli) (`chiunl`) | zh | Public Domain | [sources/lzh/ChiUnL/ChiUnL.json](https://github.com/scrollmapper/bible_databases/blob/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/lzh/ChiUnL/ChiUnL.json) |
 
 ## Notes on particular texts
 
@@ -84,15 +91,19 @@ The Sources pane shows the same notes under each text.
 - **American Standard Version (open-bibles).** 1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there.
 - **Bible Crampon 1923.** Rights: scrollmapper's README and CrossWire's frecrampon.conf both say public domain; Augustin Crampon died in 1894 and this is the 1923 edition. Not the néo-Crampon (CC BY-SA, modernised). The file has 73 books; the deuterocanonical books are Tobit, Judith, Wisdom, Sirach, Baruch (6 chapters, the sixth being the Letter of Jeremiah), 1 and 2 Maccabees, and the additions to Esther and Daniel stand inside Esther (16 chapters) and Daniel (14 chapters). Square brackets are kept as the source prints them. Verses empty in the source are left out.
 - **Bible David Martin 1744.** Rights: scrollmapper's README and CrossWire's frebdm1744.conf both say public domain; the translation was printed in 1744. Other editions of Martin's Bible (for example 1855, 1880) are different texts and were not imported. Square brackets are kept as the source prints them. Verses empty in the source are left out.
+- **Chinese Union Version, Literary (Wenli).** Rights: see attribution. eBible.org has no Wenli text (its translations.csv, 2026-12-22, lists none; ChiUnL_usfx.zip is a 404), so the file is scrollmapper's, as docs/BIBLES.md lists. The file has 31,104 verse slots; 9 are empty in the source and are left out (31,095 stored): Deuteronomy 15:23, 2 Kings 11:21, Matthew 6:34, Luke 17:37, John 5:47, Acts 2:47, Acts 12:25, Galatians 1:24 and Revelation 12:18. The Wenli text puts the last verse of those chapters into the one before. The only punctuation is the enumeration comma (、, 121,602 times) and the end-of-paragraph circle (○, 2,361 times), kept as the source has them. The Mandarin Free Easy-to-read Bible NT (cmnfeb) was not added here; its method is unstated.
 - **Danish Bible (OT 1871, NT 1907).** Square brackets are kept as the source prints them. They mark words the translators supplied and, in the New Testament, passages the editors doubt (for example Mark 16:9-20 and John 7:53-8:11). 41 verses are empty in the source and are left out.
 - **Danish Bible (OT 1931, NT 1907).** Rights: eBible.org's copyright page for this text credits the 1931 Old Testament to Det Danske Bibelselskab and calls only the New Testament public domain. The Old Testament enters the US public domain on 2027-01-01. The site owner approved its use here on 2026-12-22. The Danish term was not checked, so check your own country's law before you copy it elsewhere.
+- **Greek Septuagint (Brenton's Greek text, 1851).** Edition: eBible.org's grcbrent, described by the publisher as "The Greek Septuagint with Apocrypha, compiled by Sir Lancelot C. L. Brenton", completed 1851; file header "Brenton Greek Text". Rights: eBible's copyright page (copr.htm in the downloaded zip) and the file's metadata both say public domain; no source that says otherwise was found. Replaces the First1KGreek (Swete) copy, which was rejected (docs/DATA_VERIFICATION.md section 16). Numbering: the 52 books have the same chapters and verse labels as eBible's English Brenton (englxxup) except in a few places (docs/DATA_VERIFICATION.md section 17), so each verse is placed as scripts/import_brenton.py places the English one. Source faults kept as the file has them: Proverbs 30 and 31:1-9 are not in the file (their text stands in Proverbs 24, in the Greek order).
 - **Hebrew Leningrad Codex (tanach.us text).** Words run together in the source file; morpheme breaks are marked with a slash.
+- **Ketab El Hayat (Biblica Open New Arabic Version 2012).** Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata say CC BY-SA 4.0 with Biblica's trademark terms; open.bible lists the same text as CC-BY-SA (docs/OPEN_BIBLE.md), so the sources agree. The text is kept as published, so Biblica's trademark line stays.
 - **Louis Segond 1910.** Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata both say public domain; no other source for this file was found that says otherwise. CrossWire's Segond module (FreSegond1910, with Strong's numbers) is permission-only and was not used. The BibleNLP corpus file for this text loses Joel 4, Numbers 17:14 onward and Malachi 3:19 onward; this import is from the full USFX file.
+- **Smith and Van Dyck Arabic Bible 1865.** Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata both say public domain. CrossWire's AraSVD module (arasvd.conf, read 2026-12-22) says "Copyrighted; Permission granted to distribute non-commercially in SWORD format" and was not used. The two sources disagree, so the more open label is kept (owner decision of 2026-12-22) and both are recorded here. The text carries full Arabic vowel marks.
 - **Version Synodale 1921 (New Testament and Psalms).** Rights: scrollmapper's README and CrossWire's fresynodale1921.conf both say public domain; printed in Paris in 1921. Only the New Testament and Psalms are in the file; the other 38 Old Testament books are empty in it. CrossWire notes that the source text was adjusted to the KJV's verse numbering and that the print's paragraphs and poetry were not kept. Verses empty in the source are left out.
 
 ## Share-alike texts
 
-These are licensed CC BY-SA. If you copy, change or redistribute the text, you must credit the source, say what you changed, and release your version under the same license: Bíblia Desbloqueada Literal, Biblica® Open Nova Bíblia Viva 2007, A Bíblia Sagrada, Tradução para Tradutores (NT), Palabra de Dios para ti / God's Word for You, Versión Biblia Libre / Spanish Free Bible Version, UBS Parallel Passages.
+These are licensed CC BY-SA. If you copy, change or redistribute the text, you must credit the source, say what you changed, and release your version under the same license: Bíblia Desbloqueada Literal, Biblica® Open Nova Bíblia Viva 2007, A Bíblia Sagrada, Tradução para Tradutores (NT), Palabra de Dios para ti / God's Word for You, Versión Biblia Libre / Spanish Free Bible Version, UBS Parallel Passages, Ketab El Hayat (Biblica Open New Arabic Version 2012).
 
 ## Machine translations
 
@@ -244,6 +255,8 @@ These works come from the Christian Classics Ethereal Library (https://ccel.org)
 | Work | Page at CCEL | File (SHA-256) | Rights text in the file | Fetched |
 |---|---|---|---|---|
 | `easton/ebd2` | [https://ccel.org/ccel/easton/ebd2](https://ccel.org/ccel/easton/ebd2) | [https://ccel.org/ccel/easton/ebd2.xml](https://ccel.org/ccel/easton/ebd2.xml) `10e3f432e38ee8197c30a613576dc363af3f29fa4aa90ebd0782533df906e5f1` | Public Domain | 2026-12-22 |
+| `hitchcock/bible_names` | [https://ccel.org/ccel/hitchcock/bible_names](https://ccel.org/ccel/hitchcock/bible_names) | [https://ccel.org/ccel/hitchcock/bible_names.xml](https://ccel.org/ccel/hitchcock/bible_names.xml) `43390f72248bb3687cc69598b4dc6fd80dc6e406225eed3cd05e66594386d836` | Public Domain | 2026-12-22 |
+| `schaff/dictionarybible` | [https://ccel.org/ccel/schaff/dictionarybible](https://ccel.org/ccel/schaff/dictionarybible) | [https://ccel.org/ccel/schaff/dictionarybible.xml](https://ccel.org/ccel/schaff/dictionarybible.xml) `40a5c8aee33505bb38627c3deeb4875301b0b914584487ddc8c146bce665bd9f` | Public Domain | 2026-12-22 |
 
 ## Credit lines
 
@@ -259,13 +272,19 @@ These works come from the Christian Classics Ethereal Library (https://ccel.org)
 
 **Bíblia Desbloqueada Literal.** Wycliffe Associates, Brazilian Portuguese Unlocked Literal Bible 6.10 (door43.org), CC BY-SA 4.0. Converted from USFM to USFX by open-bibles; 2 Samuel 17:5-7 restored from an earlier revision.
 
+**Chinese Union Version, Literary (Wenli).** Union Version in Literary Chinese (Wenli, 文理和合本), 1919. Public domain, as stated in CrossWire's chiunl.conf and in scrollmapper's README for the file. The text source is Chinese Wikisource.
+
 **Danish Bible (OT 1871, NT 1907).** Danish Old Testament authorized in 1871 and New Testament authorized in 1907, original spelling. OCR-scanning, proof-reading and post-processing by Dr. Ulrik Sandborg-Petersen, Scripture Systems ApS, Denmark (CrossWire module DaOT1871NT1907, which states "Public Domain. Copy freely."; scrollmapper's README for the file states "License: Public Domain").
 
 **Danish Bible (OT 1931, NT 1907).** Old Testament (1931): © Det Danske Bibelselskab, as credited on eBible.org's copyright page for this text (dan-dan1931). New Testament (1907): public domain.
 
+**Greek Septuagint (Brenton's Greek text, 1851).** The Greek Septuagint with Apocrypha, compiled by Sir Lancelot C. L. Brenton (1851). Public domain, as stated on eBible.org's copyright page for grcbrent. Text from eBible.org.
+
 **Hebrew Leningrad Codex (tanach.us text).** Hebrew Leningrad Codex, tanach.us. "All biblical Hebrew text, in any format, may be viewed or copied without restriction. Citation...is appreciated. Please include the version number, 26.0, as a reference."
 
 **Hebrew Old Testament (WLC, Strong's tagged).** Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb
+
+**Ketab El Hayat (Biblica Open New Arabic Version 2012).** Biblica® Open New Arabic Version (Ketab El Hayat Majani). Copyright © 1988, 1997, 2012 by Biblica, Inc.® Used with permission. CC BY-SA 4.0. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Biblica owns the rights to the original work, which is available for free download at www.biblica.com and open.bible. Text from eBible.org, unchanged.
 
 **La Biblia en Español Sencillo.** © 2018 AudioBiblia.org / Irma Flores. La Biblia en Español Sencillo is published under CC BY 4.0 (creativecommons.org/licenses/by/4.0). It may be copied and redistributed with acknowledgment to AudioBiblia.org/Irma Flores. info@audiobiblia.org
 
@@ -276,6 +295,8 @@ These works come from the Christian Classics Ethereal Library (https://ccel.org)
 **Palabra de Dios para ti / God's Word for You.** copyright © 2017-2022 Asociacion Biblica Latinoamericana. Made available under the Creative Commons Attribution Share-Alike license 4.0 (ebible.org/details.php?id=SPAPDT). Changes must be indicated, and redistribution must be under the same license.
 
 **SBL Greek New Testament (MorphGNT).** The Greek New Testament: SBL Edition, Michael W. Holmes (ed.), © 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0 (sblgnt.com). Morphology and lemmas: MorphGNT SBLGNT, James K. Tauber (ed.), CC BY-SA 3.0. Strong's numbers are linked by lemma from the Nestle 1904 data and are not part of the upstream files.
+
+**Smith and Van Dyck Arabic Bible 1865.** Arabic Bible translated by Eli Smith and Cornelius Van Dyck (Syrian Mission), 1865. Public domain, as stated on eBible.org's copyright page for arb-vd. Text from eBible.org.
 
 **Spoken English (Open Source English).** Translated by the free-bible project (github.com/flogvit/free-bible) from the Leningrad Codex (tanach.us) and the SBL Greek New Testament (sblgnt.com, CC BY 4.0).
 

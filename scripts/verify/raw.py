@@ -526,6 +526,9 @@ def bibles(ids, tally):
         if it.get("sha256") and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() != it["sha256"]:
             yield it["id"], 0, [f"{path.relative_to(ROOT)} is not the file whose SHA-256 is pinned in config/sources.json"]
             continue
+        if fmt == "usfx-lxx":  # renumbered on import, so labels differ from the file; scripts/verify/lxx_greek.py compares it, in every build
+            print(f"{it['id']:18} {'':6} see scripts/verify/lxx_greek.py")
+            continue
         if fmt in ("usfx", "osis", "zefania"):
             raw = read_xml(path, fmt)
         elif fmt in ("usx", "usfm"):

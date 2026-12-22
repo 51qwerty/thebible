@@ -120,6 +120,13 @@ export function tokenRanges(v, keep) {
   return out;
 }
 
+// ---- chapters -------------------------------------------------------------------------------------------------------
+// A book shard is { b, c: [chapter 1, chapter 2 ...], c0?: chapter 0 }. Chapter 0 exists only in a text that has one
+// (the Prologue of Sirach in Brenton); every other chapter is c[number - 1].
+export const chapterOf = (book, c) => (c === 0 ? book?.c0 : book?.c?.[c - 1]);
+// [[number, verses]] of every chapter of a shard, chapter 0 first when there is one.
+export const chaptersOf = (book) => [...(book?.c0 ? [[0, book.c0]] : []), ...(book?.c || []).map((ch, i) => [i + 1, ch])];
+
 // ---- quoting --------------------------------------------------------------------------------------------------------
 // Verses `from` to `to` of one chapter of one text. `from` and `to` of the result are the first and last verse the text
 // actually has in that span, so the reference never claims more than was copied. Null if it has none.

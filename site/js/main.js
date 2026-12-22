@@ -1,7 +1,7 @@
 import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
-import { loadManifest, item as dataItem, itemsOf, lexicon, isText } from './core/data.js';
-import { setBooks, books, parseRef, fmtRef, step } from './core/refs.js';
+import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero } from './core/data.js';
+import { setBooks, books, parseRef, fmtRef, step, validChapter } from './core/refs.js';
 import { load, save, hasSaved, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
 import { sameChapter, samePassage, remember, topVerse, scrollToVerse } from './core/place.js';
 import { IS_STAGE, buildInfo, otherCopy } from './core/env.js';
@@ -153,14 +153,16 @@ function showPassage(from) {
 
 // Make sure a passage chosen by name can be seen: a linked Bible must be open, and (unless only stepping on) one
 // that has the book. The Apocrypha is in few texts.
-function ensureReading(b, needBook) {
+function ensureReading(b, needBook, c) {
   const open_ = [...live.values()].filter((x) => x.pane.linked && isText(itemOf(x.pane.item)));
-  const has = (x) => (x.pane.cfg?.layers || [x.pane.item]).some((id) => itemOf(id)?.books?.includes(b));
+  // chapter 0 (Sirach's Prologue) is only in the texts that have it
+  const holds = (id) => itemOf(id)?.books?.includes(b) && (c !== 0 || hasZero(id, b));
+  const has = (x) => (x.pane.cfg?.layers || [x.pane.item]).some(holds);
   const fits = open_.find((x) => x.pane.uid === lastBible && has(x)) || open_.find(has);
   if (fits) return fits.pane.uid;
   if (open_.length && !needBook) return null;
   const texts = [reading(), ...['web-ob', 'kjv-ob', 'webbe', 'dra'].map(dataItem), ...itemsOf('bible', 'translation')];
-  const it = texts.find((i) => i?.books?.includes(b));
+  const it = texts.find((i) => i && holds(i.id));
   return it ? open(it.id)?.uid : null;
 }
 
@@ -188,7 +190,7 @@ function setPassage(r, from, { needBook = true } = {}) {
   persist();
   bus.emit('passage', next);
   if (study) showPassage(from);
-  else if (!from) return ensureReading(next.b, needBook);
+  else if (!from) return ensureReading(next.b, needBook, next.c);
 }
 
 // A pane was scrolled into another chapter: update the reference and bring the other linked panes along, without
@@ -619,7 +621,7 @@ function wire() {
     const have = toHash(S).split('&o=')[1] || '';
     // A pasted workspace link with a different set of panes: reload so it is rebuilt from the link.
     if (h.open && h.open.map((a) => a.join('+')).join(',') !== have) { location.reload(); return; }
-    if (!h.passage || !books().some((b) => b.id === h.passage.b)) return;
+    if (!h.passage || !books().some((b) => b.id === h.passage.b) || (h.passage.c === 0 && !validChapter(h.passage))) return;
     history.replaceState({ ...snapshot(), over: false }, ''); // the new address is already an entry of its own
     depth++;
     movedOn();
@@ -658,7 +660,7 @@ async function showEnvironment() {
   for (const b of M.books) if (NAMES[b.id]) b.name = NAMES[b.id];
   setBooks(M.books);
   $('#booklist').replaceChildren(...M.books.map((b) => el('option', { value: b.name })));
-  const known = (p) => !!p && M.books.some((b) => b.id === p.b);
+  const known = (p) => !!p && M.books.some((b) => b.id === p.b) && (p.c !== 0 || validChapter(p));
   const h = fromHash(location.hash);
   const linked = known(h.passage) ? h.passage : null;
   const own = history.state?.tb ? history.state : null; // a reload, or a return through history
@@ -703,7 +705,7 @@ async function showEnvironment() {
   lib = buildLibrary($('#library'), { S, save: persist, open, addToBible, isOpen: (id) => S.panes.some((p) => p.item === id), help: showHelp });
   S.panes = S.panes.filter((p) => mountPane(p));
   if (!S.panes.length) {
-    if (linked && arriving) ensureReading(S.passage.b, true);
+    if (linked && arriving) ensureReading(S.passage.b, true, S.passage.c);
     else welcome();
   }
   $('#ref').value = fmtRef(S.passage);

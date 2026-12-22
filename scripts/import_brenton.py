@@ -10,7 +10,9 @@ from github.com/curran-gehring/modern-brenton-septuagint (data/source/usfm), whi
 
 The Septuagint numbers some books differently from English Bibles (Psalms, Jeremiah, Daniel, Esther, Ezra-Nehemiah, ...).
 The LXX table in sources/versification/lxx.json (Copenhagen Alliance, CC BY-SA 4.0) moves each verse to the English
-number so that it lines up with the other texts. Verses with letters (4a, 4b) are joined into verse 4.
+number so that it lines up with the other texts. Verses with letters (4a, 4b) are joined into verse 4, with one exception:
+the Prologue of Sirach (the translator's foreword, raw verses 1 to 1g of chapter 1) is chapter 0 of Sirach, its verses numbered
+0:1, 0:2 ... in the source's own order (owner decision, 2026-12-22); the poem begins at 1h = Sirach 1:1.
 """
 import json
 import re
@@ -94,8 +96,31 @@ CHAPTER_IDENTITY = {("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13), ("Ezra",
 VERSE_IDENTITY = {("Deut", 5, 17), ("Deut", 5, 18)}
 
 
-def place(moves, usfm, book, c, v):
-    """English (book, chapter, verse) of a Brenton verse."""
+# The Prologue of Sirach. The USFM prints the foreword as verses 1, 1a ... 1g of chapter 1 and the first verse of the poem as 1h
+# (sources/brenton/SIRenglxxup.usfm). The verses of the chapter up to and including `last` become chapter 0 of the book,
+# numbered 1, 2 ... in file order; the label (labels.json) keeps the source's number ("1:1a").
+PROLOGUE = {"SIR": {"chapter": 1, "last": "1g"}}
+
+
+def prologue(usfm, verses):
+    """{(chapter, label): number in chapter 0} for the raw verses [(chapter, label), ...] of one file, in file order."""
+    rule = PROLOGUE.get(usfm)
+    if not rule:
+        return {}
+    out = {}
+    for c, lab in verses:
+        if c != rule["chapter"]:
+            continue
+        out[(c, lab)] = len(out) + 1
+        if lab == rule["last"]:
+            return out
+    raise ValueError(f"{usfm}: no verse {rule['last']} in chapter {rule['chapter']}")
+
+
+def place(moves, usfm, book, c, v, zero=None):
+    """English (book, chapter, verse) of a Brenton verse. `zero` is its number in chapter 0 if it is part of a prologue."""
+    if zero:
+        return book, 0, zero
     if (book, c) in CHAPTER_IDENTITY and usfm != "DAG":
         return (*CHAPTER_IDENTITY[(book, c)], v)
     if (book, c, v) in VERSE_IDENTITY:
@@ -120,15 +145,16 @@ def convert():
         if not book:
             print("skipped", usfm)
             continue
+        pro = prologue(usfm, [(c, lab) for c, lab, _ in verses])
         for c, lab, text in verses:
-            b2, c2, v2 = place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]))
+            b2, c2, v2 = place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]), pro.get((c, lab)))
             slot = new.setdefault(b2, {}).setdefault(c2, {})
             slot[v2] = (slot.get(v2, "") + " " + text).strip() if v2 in slot else text
             own.setdefault((b2, c2, v2), []).append((c, lab))
     labels = {}  # the Greek verse number, where it is not the English one: "Ps.51.1": "50:1-2"
     for (b, c, v), refs in own.items():
         nums = [(rc, int(re.match(r"\d+", rl)[0])) for rc, rl in refs]
-        # also where lettered verses (1b, 1c ...) were joined to the numbered verse: Esther's Additions, Sirach's Prologue
+        # also where lettered verses (1b, 1c ...) were joined to the numbered verse (Esther's Additions), and the Prologue of Sirach
         if set(nums) != {(c, v)} or any(rl != str(v) for _, rl in refs):
             f, z = refs[0], refs[-1]
             lab = f"{f[0]}:{f[1]}"

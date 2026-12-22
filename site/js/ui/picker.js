@@ -4,7 +4,8 @@ import { books, fmtRef } from '../core/refs.js';
 import { ABOUT, CHAPTERS, APOCRYPHA_NOTE } from './books.js';
 
 const GROUPS = [['OT', 'Old Testament'], ['NT', 'New Testament'], ['AP', 'Apocrypha']];
-const chaptersOf = (b) => CHAPTERS[b.id] || Array.from({ length: b.ch }, (_, i) => i + 1);
+// Chapter 0 only where a text has one (Sirach: the Prologue in Brenton).
+const chaptersOf = (b) => CHAPTERS[b.id] || Array.from({ length: b.ch + (b.zero?.length ? 1 : 0) }, (_, i) => i + (b.zero?.length ? 0 : 1));
 
 export function picker({ passage, recent, onPick }) {
   function book(b) {

@@ -150,7 +150,7 @@ function cleanHandout(h) {
   if (!isMap(h) || !Array.isArray(h.items)) return null;
   const items = h.items.flatMap((x) => {
     if (x?.k === 'h' || x?.k === 'c') return [{ k: x.k, s: String(x.s ?? '') }];
-    if (x?.k === 'p' && typeof x.b === 'string' && typeof x.t === 'string' && x.c > 0) {
+    if (x?.k === 'p' && typeof x.b === 'string' && typeof x.t === 'string' && x.c >= 0 && x.c !== '' && x.c !== null) {
       return [{ k: 'p', b: x.b, c: +x.c, from: +x.from || null, to: +x.to || null, t: x.t }];
     }
     return [];

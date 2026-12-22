@@ -42,10 +42,15 @@ export function parseRef(text) {
   let ve = m[4] ? +m[4] : undefined;
   // A book with one chapter is cited by verse: "Jude 5". ("Jude 1" stays the whole chapter.)
   if (b.ch === 1 && v == null && (c > 1 || ve)) { v = c; c = 1; }
-  if (c < 1 || c > b.ch) return null;
+  if (c < firstChapter(b) || c > b.ch) return null;
   if (v == null) ve = undefined;
   return { b: b.id, c, v, ve };
 }
+
+// Chapter 0 exists only in the books the manifest marks with `zero` (the texts that have one: Sirach's Prologue in Brenton).
+// With `has(id, 0)` a caller can ask whether the texts it shows have it.
+export const firstChapter = (b, has = () => true) => (b?.zero?.length && has(b.id, 0) ? 0 : 1);
+export const validChapter = (r) => { const b = bookOf(r?.b); return !!b && Number.isInteger(r.c) && r.c >= firstChapter(b) && r.c <= b.ch; };
 
 export function parseOsis(s) {
   const [a, z] = String(s).split('-');
@@ -67,12 +72,13 @@ export function fmtRef(r) {
 }
 export const osisKey = (r) => `${r.b}.${r.c}.${r.v}`;
 
-// The chapter before (dir -1) or after (dir 1) `r`. Books for which has(id) is false are passed over.
+// The chapter before (dir -1) or after (dir 1) `r`. Books for which has(id) is false are passed over; has(id, 0) says
+// whether chapter 0 of a book is shown (it is only stepped into then).
 export function step(r, dir, has = () => true) {
   const i = BOOKS.findIndex((b) => b.id === r.b);
-  if (dir < 0 ? r.c > 1 : r.c < BOOKS[i]?.ch) return { b: r.b, c: r.c + dir };
+  if (dir < 0 ? r.c > firstChapter(BOOKS[i], has) : r.c < BOOKS[i]?.ch) return { b: r.b, c: r.c + dir };
   for (let k = i + dir; k >= 0 && k < BOOKS.length; k += dir) {
-    if (has(BOOKS[k].id)) return { b: BOOKS[k].id, c: dir < 0 ? BOOKS[k].ch : 1 };
+    if (has(BOOKS[k].id)) return { b: BOOKS[k].id, c: dir < 0 ? BOOKS[k].ch : firstChapter(BOOKS[k], has) };
   }
   return null;
 }

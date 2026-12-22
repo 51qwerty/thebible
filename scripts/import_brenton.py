@@ -134,11 +134,12 @@ def place(moves, usfm, book, c, v, zero=None):
     return ("Dan" if b2 == "DanGr" else b2), c2, max(v2, 1)
 
 
-def convert():
+def assemble(parsed):
+    """(books in tagged-1 form, labels) for [(usfm id, [(chapter, label, text)]), ...] in file order, each verse placed by `place`.
+    Shared with scripts/lxx_greek.py, which places Brenton's Greek text the same way."""
     moves = versify.table("lxx")
     new, own = {}, {}
-    for f in sorted(RAW.glob("*.usfm")):
-        usfm, verses = parse(f)
+    for usfm, verses in parsed:
         if usfm == "INT":
             continue
         book = USFM_TO_OSIS.get(usfm)
@@ -165,6 +166,11 @@ def convert():
     for b, chs in new.items():
         books.append({"osisID": b, "chapters": [
             {"n": c, "verses": [{"n": v, "t": t} for v, t in sorted(vs.items())]} for c, vs in sorted(chs.items())]})
+    return books, labels
+
+
+def convert():
+    books, labels = assemble(parse(f) for f in sorted(RAW.glob("*.usfm")))
     commit = (RAW / "COMMIT").read_text().strip()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "text.json").write_text(json.dumps({"format": "tagged-1", "books": books}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

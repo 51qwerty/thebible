@@ -1,0 +1,129 @@
+{
+ "note": "Where the Greek file (grcbrent) and eBible's English Brenton (englxxup) differ, found by scripts/verify/lxx_greek.py by reading both raw files. The Greek uses lettered verses (50a) in places where the English file numbers on (51); the Greek is not changed to fit. Evidence for each cause: the raw verse ids of sources/ebible-grcbrent/grcbrent_usfx.xml and sources/brenton/*.usfm.",
+ "chapters": {
+  "1Chr.16": {
+   "cause": "Greek raw 16:23 and 16:23a; English raw 16:23 and 16:24",
+   "greek_only": [],
+   "english_only": [
+    24
+   ]
+  },
+  "4Macc.10": {
+   "cause": "Greek raw 10:3 and 10:3a; English raw 10:3 and 10:4",
+   "greek_only": [],
+   "english_only": [
+    4
+   ]
+  },
+  "4Macc.11": {
+   "cause": "Greek raw 11:6, 6a, 6b; English raw 11:6, 7, 8",
+   "greek_only": [],
+   "english_only": [
+    7,
+    8
+   ]
+  },
+  "Exod.25": {
+   "cause": "Greek raw 25:5 and 25:5a; English raw 25:5 and 25:6",
+   "greek_only": [],
+   "english_only": [
+    6
+   ]
+  },
+  "Gen.31": {
+   "cause": "Greek raw 31:50 and 31:50a; English raw 31:50 and 31:51",
+   "greek_only": [],
+   "english_only": [
+    51
+   ]
+  },
+  "Lam.3": {
+   "cause": "Greek raw 3:21, 21a, 21b, 21c; English raw 3:21, 22, 23, 24",
+   "greek_only": [],
+   "english_only": [
+    22,
+    23,
+    24
+   ]
+  },
+  "Neh.3": {
+   "cause": "Greek raw Ezra 13:6 and 13:6a (Nehemiah 3:6); English raw 13:6 and 13:7",
+   "greek_only": [],
+   "english_only": [
+    7
+   ]
+  },
+  "Prov.31": {
+   "cause": "The Greek file has no verses in chapter 30 and none before 31:10: the Agur and Lemuel material stands in Proverbs 24 in the Greek order (24:22a to 24:22n and the verses after); the English file has it there and again as chapters 30 and 31:1-9 (the horse-leech verse is English raw 24:35 and 30:15)",
+   "greek_only": [],
+   "english_only": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ]
+  },
+  "Ps.116": {
+   "cause": "Greek raw Psalm 115:4 and 115:4a (English Psalm 116:13); English raw 115:4 and 115:5",
+   "greek_only": [],
+   "english_only": [
+    14
+   ]
+  },
+  "Sir.6": {
+   "cause": "Greek raw 6:2a and 6:2b where English raw has 6:1 and 6:2",
+   "greek_only": [],
+   "english_only": [
+    1
+   ]
+  },
+  "Tob.4": {
+   "cause": "Greek raw 4:7, 7a to 7l (twelve lettered verses); English raw 4:7 to 4:19",
+   "greek_only": [],
+   "english_only": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+   ]
+  },
+  "Tob.13": {
+   "cause": "Greek raw 13:7, 7a to 7c; English raw 13:7 to 13:10",
+   "greek_only": [],
+   "english_only": [
+    8,
+    9,
+    10
+   ]
+  }
+ },
+ "english_only_chapters": [
+  "Prov.30"
+ ],
+ "labels": {
+  "Gen.31.50": "31:50–50a",
+  "Exod.25.5": "25:5–5a",
+  "1Chr.16.23": "16:23–23a",
+  "Neh.3.6": "13:6–6a",
+  "Ps.116.13": "115:4–4a",
+  "Lam.3.21": "3:21–21c",
+  "Tob.4.7": "4:7–7l",
+  "Tob.13.7": "13:7–7c",
+  "Sir.6.2": "6:2a–2b",
+  "Sir.7.17": "7:17–17b",
+  "4Macc.10.3": "10:3–3a",
+  "4Macc.11.6": "11:6–6b"
+ }
+}

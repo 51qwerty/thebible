@@ -260,6 +260,8 @@ def build_key(reg, it):
     h.update(json.dumps(it, sort_keys=True).encode())
     h.update(reg["repos"][it["repo"]]["ref"].encode())
     code = {"commentary": ("commentary.py",), "parallels": ("parallels.py", "versify.py")}.get(it["type"], ("convert.py",))
+    if it["format"] == "usfx-lxx":
+        code += ("lxx_greek.py", "import_brenton.py", "versify.py")
     for f in (*code, "canon.py"):
         h.update((Path(__file__).resolve().parent / f).read_bytes())
     return h.hexdigest()[:12]
@@ -367,11 +369,14 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  {it['id']}: {len(data['groups']):,} groups, {len(data['unmapped'])} unmapped, {(d / GENPAR).stat().st_size / 1e6:.1f} MB")
         return True
 
-    red, extra = {}, {}
+    red, extra, extra_files = {}, {}, {}
     if fmt in ("usfx", "zefania", "osis", "usx", "usfm"):
         tagged, red, info = convert.convert_bible(src, fmt, it.get("books"))
         for w in info["warnings"][:3]:
             print(f"    note: {w}")
+    elif fmt == "usfx-lxx":  # LANG-02: Brenton's Greek text, placed as the English Brenton is (scripts/lxx_greek.py)
+        import lxx_greek
+        tagged, extra_files["labels.json"] = lxx_greek.to_tagged(src)
     elif fmt == "fordham-json":
         tagged = convert.fordham_to_tagged(src)
     elif fmt == "morphhb":
@@ -399,6 +404,8 @@ def import_item(reg, it, force=False, adopt=False):
     cov, partial = coverage(tagged)
     d.mkdir(parents=True, exist_ok=True)
     write_json(d / GEN, tagged)
+    for name, data in extra_files.items():
+        write_json(d / name, data)
     for stale in (d / GENRED,):
         stale.unlink(missing_ok=True)
     if red:

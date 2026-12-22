@@ -344,8 +344,8 @@ def import_item(reg, it, force=False, adopt=False):
         return True
 
     red, extra = {}, {}
-    if fmt in ("usfx", "zefania", "osis"):
-        tagged, red, info = convert.convert_bible(src, fmt)
+    if fmt in ("usfx", "zefania", "osis", "usx", "usfm"):
+        tagged, red, info = convert.convert_bible(src, fmt, it.get("books"))
         for w in info["warnings"][:3]:
             print(f"    note: {w}")
     elif fmt == "fordham-json":

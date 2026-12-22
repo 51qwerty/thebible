@@ -30,11 +30,12 @@ def write_json(path, obj):
     path.write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 
-BIBLE_XML = {"bible-xml": None, "osis-xml": "osis", "usfx": "usfx", "zefania": "zefania"}
+BIBLE_XML = {"bible-xml": None, "osis-xml": "osis", "usfx": "usfx", "zefania": "zefania", "usx": "usx", "usfm": "usfm"}
 
 
 def convert_text(src, fmt, dst, red_dst=None):
-    fmt = fmt or {".xml": "bible-xml", ".csv": "nestle-csv", ".tsv": "nestle-csv"}.get(src.suffix.lower(), "copy")
+    fmt = fmt or ("bible-xml" if src.is_dir() else None) or {".xml": "bible-xml", ".csv": "nestle-csv", ".tsv": "nestle-csv",
+                       ".usx": "usx", ".usfm": "usfm", ".sfm": "usfm", ".zip": "bible-xml"}.get(src.suffix.lower(), "copy")
     if fmt in BIBLE_XML:
         tagged, red, info = convert.convert_bible(src, BIBLE_XML[fmt])
         write_json(dst, tagged)
@@ -158,7 +159,7 @@ def main():
     for k in FIELDS:
         add.add_argument(f"--{k}", type=int if k == "order" else str)
     add.add_argument("--file")
-    add.add_argument("--format", choices=["bible-xml", "osis-xml", "usfx", "zefania", "nestle-csv", "copy", "openbible", "json"])
+    add.add_argument("--format", choices=["bible-xml", "osis-xml", "usfx", "zefania", "usx", "usfm", "nestle-csv", "copy", "openbible", "json"])
     add.add_argument("--redletter")
     add.add_argument("--basemap")
     add.add_argument("--bounds", help="south,west,north,east of the basemap image")

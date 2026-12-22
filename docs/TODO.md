@@ -65,7 +65,10 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 **Bibles** ([BIBLES.md](BIBLES.md))
 
-- [ ] Settle the Danish 1931 Old Testament's rights
+- [x] Settle the Danish 1931 Old Testament's rights: the owner approved its use on 2026-12-22 (US public domain from 2027-01-01); recorded in the registry, Sources pane and NOTICE.md
+- [x] Import Danish OT 1871 + NT 1907 (`danish1871`) and the reusable `scrollmapper` format
+- [ ] Spot-check the 12 chapters of `danish1871` that still differ from the KJV after conversion (list in BIBLES.md)
+- [ ] Import the other scrollmapper texts in BIBLES.md with the same format
 
 **5. Waiting on others**
 

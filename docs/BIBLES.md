@@ -1,6 +1,6 @@
 # Candidate Bible texts
 
-Researched on 2026-12-16. Nothing here is imported yet. The list covers public domain, CC0, CC BY, and CC BY-SA texts that the site doesn't carry.
+Researched on 2026-12-16. Imported since: Danish OT 1871, NT 1907 (2026-12-22); the rest are not imported yet. The list covers public domain, CC0, CC BY, and CC BY-SA texts that the site doesn't carry.
 
 ## How to read the tables
 
@@ -24,7 +24,7 @@ Researched on 2026-12-16. Nothing here is imported yet. The list covers public d
 | Chinese (Literary) | Union Version, Wenli (和合文理), 1919/1923 | PD, [CrossWire `chiunl.conf`](https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz) | 66 books; 31,095 v | [scrollmapper `lzh/ChiUnL`](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/lzh/ChiUnL) | JSON | Yes: note 2 |
 | Arabic | Smith and Van Dyck, 1865 | [PD notice](https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licenses/arb-arb-vd-copr.htm) | 66 books; 31,104 v | [eBible `arb-vd`](https://ebible.org/Scriptures/arb-vd_usfx.zip) | USFX | Yes: note 3 |
 | Greek (modern) | Vamvas, 1850 | PD, [CrossWire `grevamvas.conf`](https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz) | 66 books; 31,102 v | [scrollmapper `el/GreVamvas`](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/el/GreVamvas) | JSON | Yes |
-| Danish | OT 1871, NT 1907 | PD, [CrossWire `daot1871nt1907.conf`](https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz) | 66 books; 31,063 v | [scrollmapper `da/DaOT1871NT1907`](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/da/DaOT1871NT1907) | JSON | Yes: note 4 |
+| Danish | OT 1871, NT 1907 | PD, [CrossWire `daot1871nt1907.conf`](https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz) | 66 books; 31,063 v | [scrollmapper `da/DaOT1871NT1907`](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/da/DaOT1871NT1907) | JSON | Yes: note 4. **Imported 2026-12-22 as `danish1871`** |
 
 ### Second: fuller coverage and more major languages
 
@@ -60,10 +60,10 @@ Researched on 2026-12-16. Nothing here is imported yet. The list covers public d
 ## Importing
 
 - **USFX:** download the file from eBible.org, then use `python3 scripts/admin.py add bible --id ID --file FILE.xml`. No new code is needed.
-- **JSON:** `scripts/sources.py` has no importer for scrollmapper's layout (`books[].chapters[].verses[]`). Write one (`scrollmapper-json`). The repository is already pinned in `config/sources.json` at the same commit, so each text is one more `items` entry.
+- **JSON:** `scripts/sources.py` imports scrollmapper's layout (`books[].chapters[].verses[]`) as format `scrollmapper` (`convert.scrollmapper_to_tagged`; checked by `scripts/verify/raw.py`). Each text is one more `items` entry: `path` is the JSON file, `sparse` lists it and the folder's `README.md`, and `sha256` pins the file. Books are found by name (`I Samuel`, `Revelation of John`); a name that isn't one of the 66 stops the import, so texts with deuterocanonical books need the name list extended first. Empty verses are left out.
 - **Don't import from the BibleNLP corpus files.** They lose text. In `fra-fraLSG.txt`, Joel 4 (English Joel 3), Numbers 17:14 onward, and Malachi 3:19 onward are blank. Use them only to sample text.
 - **Versification:** check each text. Crampon numbers Joel and Malachi as Hebrew does and has deuterocanonical books. Martin has 9 verses in Psalm 3. Church Slavonic uses Septuagint psalm numbers. `rsc`, `lxx`, `org`, and `vul` tables are in `sources/versification/`.
-- **Markup:** some JSON texts keep brackets for supplied words or variant readings (Crampon, Martin, Danish, Nynorsk). `DaOT1871NT1907` uses both `[ ]` and braces.
+- **Markup:** some JSON texts keep brackets for supplied words or variant readings (Crampon, Martin, Danish, Nynorsk). `DaOT1871NT1907` uses `[ ]` and, in places, `( )`; it has no braces (the earlier note said it did). Brackets are kept in the verse text as printed, because they mean two things (words the translators supplied, and passages the editors doubt, such as Mark 16:9-20 and John 7:53-8:11) and the site's italic ranges can mark only the first. Brackets that open in one verse and close in a later one (Mark 16:9-20, John 5:3-4, John 8:1-11, Acts 24:6-8, Romans 16:23-24) can't be paired within a verse either. The site uses `{ }` itself for psalm titles, so no braces may be added to a text.
 - **Share-alike:** the CC BY-SA obligations in [Sources](SOURCES.md) apply. Biblica texts also have trademark terms.
 
 ## Notes
@@ -71,7 +71,7 @@ Researched on 2026-12-16. Nothing here is imported yet. The list covers public d
 1. **Septuagint:** the sample has Ecclesiastes, and Exodus 20 has all three commandments that were checked. These are two of the places where First1KGreek failed. Nehemiah, Daniel, and Esther are absent from the BibleNLP sample, probably because the extraction drops combined or Greek book codes. Confirm them in the eBible USFX.
 2. **Wenli:** the punctuation is the old style (、 only), so the problem in note 13 doesn't apply. The text source is Chinese Wikisource.
 3. **Van Dyck:** CrossWire's `AraSVD` module restricts its own digitization to non-commercial SWORD use. Use the eBible file, not that module. The text isn't in Unicode NFC order. Don't assume that search matches without normalization.
-4. **Danish:** this can replace the loaded `danish` text. See [Problems found in loaded texts](#problems-found-in-loaded-texts).
+4. **Danish:** both editions are on the site as separate Bibles under Danish: `danish` (OT 1931, NT 1907) and `danish1871` (OT 1871, NT 1907). Rights of the second were read in the source itself: scrollmapper's `README.md` for the file says "License: Public Domain", and CrossWire's `daot1871nt1907.conf` says "Public Domain. Copy freely." and credits Dr. Ulrik Sandborg-Petersen (Scripture Systems ApS) for the OCR and proof-reading. File SHA-256 `f2321426…c2118` (the full value is in the Checksums table). The file has 66 books, 31,104 verse slots, 41 of them empty (31,063 stored). Its numbering follows the Hebrew in some chapters and the KJV in others; after `org+vul`, 12 chapters still differ from the KJV by 1 to 4 verses: Gen 43, Num 29, 1 Sam 23, Job 38, Job 41, Dan 5, Dan 10, Hos 11, Hos 13, Jonah 1, Nah 1, Zech 1. `scripts/versify_align.py` gave only low-confidence alignments for them, so no override was written; they are the edition's own numbers, to be read against the print. The CrossWire module list also has `daot1931nt1907` (the 1931 OT, with the same original spelling); it was not imported.
 5. The license comes from eBible's catalog only: the copyright pages weren't read (Bengali's isn't in the mirror). Read them before import.
 6. **Persian:** eBible credits "Wycliffe Bible Translators", which can't be right for a 19th-century translation. Fix the credit line from a better source.
 7. A recent, one-ministry translation developed from the English Free Bible Version. Review its method and quality before import.
@@ -121,7 +121,7 @@ Researched on 2026-12-16. Nothing here is imported yet. The list covers public d
 
 ## Problems found in loaded texts
 
-- **Danish (`danish`):** eBible's [copyright page for the same 1907/1931 text](https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licenses/dan-dan1931-copr.htm) says that only the NT is public domain and that the OT is © 1931 Det Danske Bibelselskab. The loaded OT differs from the 1871 text, so it appears to be the 1931 one. In the US, 1931 works enter the public domain on 2027-01-01; Danish term wasn't checked.
+- **Danish (`danish`):** *Decided 2026-12-22: the owner approved using this Old Testament. The registry (`config/sources.json`) records the credit to Det Danske Bibelselskab, the 2027-01-01 date and the approval; the Sources pane and NOTICE.md show them. The text is unchanged.* Finding: eBible's [copyright page for the same 1907/1931 text](https://github.com/BibleNLP/ebible/blob/2bde52b4c2cfd7056cf4ed07c48969647df79744/metadata/licenses/dan-dan1931-copr.htm) says that only the NT is public domain and that the OT is © 1931 Det Danske Bibelselskab. The loaded OT differs from the 1871 text, so it appears to be the 1931 one. In the US, 1931 works enter the public domain on 2027-01-01; Danish term wasn't checked.
 
 ## Checksums
 

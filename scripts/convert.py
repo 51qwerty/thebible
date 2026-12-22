@@ -527,6 +527,57 @@ def freebible_to_tagged(folder):
     return _pack(books)
 
 
+ROMAN_PREFIX = re.compile(r"^(I{1,3})\s+(?=\S)")
+
+
+def scrollmapper_book(name):
+    """OSIS id of a scrollmapper book name: 'I Samuel', 'III John', 'Revelation of John'; None when it is not one of the 66."""
+    name = ROMAN_PREFIX.sub(lambda m: str(len(m.group(1))) + " ", name.strip())
+    words = name.split()
+    while words:
+        b = osis_id(" ".join(words))
+        if b in NAMES:
+            return b
+        words.pop()
+    return None
+
+
+def scrollmapper_to_tagged(path):
+    """scrollmapper/bible_databases `sources/<lang>/<name>/<name>.json`: {"books": [{"name", "chapters": [{"chapter",
+    "verses": [{"verse", "text"}]}]}]}. The verse text is kept exactly as the file has it, with its brackets: in this
+    family of files they mark both words the translators supplied and passages the editors doubt, and one mark cannot
+    stand for both. A verse whose text is empty is left out. Books are found by name, and a name that is not one of the
+    66 is an error rather than a guess."""
+    import json
+    from pathlib import Path
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    books = {}
+    for b in data["books"]:
+        osis = scrollmapper_book(b["name"])
+        if not osis:
+            raise ValueError(f"{path}: book name not recognised: {b['name']!r}")
+        if osis in books:
+            raise ValueError(f"{path}: {b['name']!r} appears twice")
+        books[osis] = {}
+        for ch in b["chapters"]:
+            n = int(ch["chapter"])
+            if n in books[osis]:
+                raise ValueError(f"{path}: {b['name']} chapter {n} appears twice")
+            books[osis][n] = {}
+            for v in ch["verses"]:
+                k = int(v["verse"])
+                if k in books[osis][n]:
+                    raise ValueError(f"{path}: {b['name']} {n}:{k} appears twice")
+                text = (v.get("text") or "").strip()
+                if text:
+                    books[osis][n][k] = [[text, "", "", "", ""]]
+    books = {b: {c: vs for c, vs in chs.items() if vs} for b, chs in books.items()}
+    books = {b: chs for b, chs in books.items() if chs}
+    if not books:
+        raise ValueError(f"No books found in {path}")
+    return _pack(books)
+
+
 def strongs_bridge(tagged):
     """lemma -> most frequent Strong's id, learned from an existing tagged original (e.g. Nestle 1904)."""
     import collections

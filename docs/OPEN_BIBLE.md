@@ -31,7 +31,7 @@ open.bible says that CC BY and CC BY-SA translations "may be freely used" and th
 
 | Item | open.bible label | Publisher or repository says | Rule applied |
 |---|---|---|---|
-| Berean Standard Bible | CC BY-NC-ND | Public domain. The site's `bsb` record says so | Duplicate; keep the site's label |
+| Berean Standard Bible | CC BY-NC-ND | Public domain. The site's `bsb` record says so | Duplicate; keep the site's label. The owner confirmed on 2026-12-22 that the Berean Bible is public domain |
 | Palabra de Dios para ti | CC BY | CC BY-SA 4.0 (eBible; site's `pddpt`) | Use the stricter label |
 | Versión Biblia Libre | CC BY-ND + CC BY-SA | CC BY-SA 4.0 (eBible; site's `vbl`) | Duplicate |
 | Biblia Livre Para Todos | CC BY-ND + CC BY-SA | CC BY-SA 4.0 for the NT in open-bibles | Excluded until the SA file is identified |

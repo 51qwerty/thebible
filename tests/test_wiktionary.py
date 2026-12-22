@@ -33,5 +33,18 @@ class Convert(unittest.TestCase):
         self.assertEqual([json.loads(x)["word"] for x in kept.getvalue().splitlines()], ["love", "begat", "beget"])
 
 
+class AncientGreek(unittest.TestCase):
+    def test_forms_with_accents_and_sigmas_lead_to_the_lemma(self):
+        rows = [entry("λόγος", pos="noun", gloss="word", forms=["λόγου", "λόγους"]), entry("ἀλλά", pos="conj", gloss="but"),
+                entry("λόγου", pos="noun", gloss="genitive of λόγος", form_of="λόγος")]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(wiktionary, "CACHE", Path(tmp)):
+            with gzip.open(Path(tmp) / "grc.jsonl.gz", "wt", encoding="utf-8") as f:
+                f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+            entries, links = wiktionary.convert("grc", {"λογουσ", "αλλ", "λογοσ"}, io.BytesIO())
+        self.assertIn("λογοσ", entries)
+        self.assertEqual(links["λογουσ"], ["λογοσ"])  # λόγους, with its final sigma
+        self.assertNotIn("αλλα", links)
+
+
 if __name__ == "__main__":
     unittest.main()

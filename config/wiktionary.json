@@ -45,6 +45,15 @@
     "sha256": "0a7a02456ecf34dd3419e0d5adf4f18da5531487dde31829d126afe86eade861",
     "url": "https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz"
   },
+  "grc": {
+    "bytes": 409139720,
+    "last_modified": "Fri, 30 Oct 2026 23:03:13 GMT",
+    "lines": {
+      "grc": 69171
+    },
+    "sha256": "35266c9e5b785153c875c16184b8b3b66e1a29787bbfad5a8d9a71a24dc220be",
+    "url": "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl"
+  },
   "it": {
     "bytes": 43849715,
     "last_modified": "Fri, 30 Oct 2026 20:52:48 GMT",

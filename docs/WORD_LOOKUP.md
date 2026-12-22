@@ -18,7 +18,27 @@ Share of words answered in one Bible chapter per language (up to 250 words):
 | 75% | Swahili |
 | 32% | Cherokee |
 
-Hebrew and Greek Bible words are answered by Strong's data. Greek outside the Bible is phase 2. Not yet tried in a real browser.
+Hebrew and Greek Bible words are answered by Strong's data. Greek outside the Bible: see Phase 2 below. Not yet tried in a real browser.
+
+## Phase 2, Greek: built 2026-12-22 (LOOK-01)
+
+Two additions, so that Greek words in Josephus and the Apostolic Fathers have an answer:
+
+- **LSJ.** Liddell-Scott-Jones, *A Greek-English Lexicon* (9th ed., 1940), Perseus digital edition: 116,497 entries (all of the source's `entryFree` elements), its own entry `lsj` in the Word Study group for Greek. `scripts/lsj.py fetch` pins the 27 XML files at one commit of `PerseusDL/lexica` in `sources/lsj/` (SHA-256 in `config/lsj.json`); `scripts/lsj.py import` writes `content/lexicon/lsj/`. The source writes Greek in beta code and the importer converts it to Unicode; the English, the citations and the abbreviations are left as written. The citation links to the Perseus texts are not kept. The words in italics are marked as emphasis.
+- **Form to lemma.** The Perseus lexica repository has no morphology data, so the lemma table comes from Wiktionary's Ancient Greek entries (`wiktionary.py fetch grc`, `import grc`): a word list `wiktionary-grc` with 20,437 headwords and 37,871 inflected forms that lead to a headword, for the words that occur in the site's Greek texts. A form is traced to its lemma through this table and the lemma is looked up in LSJ, as for every other language.
+- **Folding.** Greek keys lose accents, breathings and capitals, and the three sigmas (σ, ς, ϲ) are one letter (`fold` in `scripts/lang_rules.py` and `site/js/core/fold.js`).
+- **Licenses.** LSJ: CC BY-SA 4.0 (the repository's `license.md`, its README and the TEI header of each file agree); credit to the Perseus Digital Library with a link to http://www.perseus.tufts.edu/ and to the repository, `share_alike` set. Wiktionary: CC BY-SA 4.0.
+- **Not wired yet.** The tap on Greek text outside the Bible is LOOK-02. These data are ready for it: the word list answers by `wiktionary-grc`, and its lemmas lead into `lsj`.
+
+Share of the Greek words of Josephus (473,559 running words, 55,556 distinct) and the Apostolic Fathers (65,206 running, 12,460 distinct) that lead to an answer, measured by `python3 scripts/verify/lsj.py` (only words written in Greek letters count):
+
+| | Running words | Distinct words |
+|---|---|---|
+| Before: forms that also occur in the Greek New Testament | 74.7% | 16.4% |
+| After: LSJ, directly or through the Wiktionary lemma | 87.3% | 52.2% |
+| After: LSJ or an entry of Wiktionary's own | 91.5% | 58.5% |
+
+The rest are mostly inflected forms of names and rare words that Wiktionary has no form entry for. No guessing by suffix was added: the site shows only what a source says.
 
 ## The evaluation this came from
 

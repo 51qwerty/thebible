@@ -22,6 +22,8 @@ def fold(word, lang):
                                              if not unicodedata.combining(c) or c in keep))
     if lang == "tl":
         w = w.replace("-", "")  # pag-ibig and pagibig are one word
+    if lang == "grc":
+        w = w.replace("ς", "σ").replace("ϲ", "σ")  # final and lunate sigma are one letter (lower() itself makes a final ς)
     return w.strip(" .,;:!?\"'()[]")
 
 

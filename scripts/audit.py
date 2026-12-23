@@ -37,6 +37,8 @@ sys.path.insert(0, str(ROOT / "scripts" / "verify"))
 import raw  # noqa: E402  the independent verse readers; nothing here comes from an importer or the build
 
 PARA, SEP = "\x02", "\x03"  # a paragraph break; the end of a file or entry, which no match may cross
+# a list of the Hebrew letters that heads Psalm 119's stanzas in some files: a heading, not a Psalm's title
+ALPHABET = re.compile(r"(?i)^(ALEPH|ÁLEFE|アレフ|आलेफ)")
 GRAM, STEP = 16, 8
 KEY = 48  # characters of each word start that the index of a large source is sorted by
 LARGE, SCANS = 3_000_000, 3000  # a source this long is indexed, and then read from end to end only this many times
@@ -623,6 +625,15 @@ def around(stream, at, width=60):
     return stream.text[max(0, at - width // 2):at + width].replace(SEP, " | ")
 
 
+def shown_titles(site, item):
+    """The Psalm titles and headings the page draws above the verses (text/<id>/Ps.extra.json, "Headings and footnotes")."""
+    for path in (site / "text" / item).glob("Ps.extra.json*"):
+        extra = load(path)
+        yield from extra.get("t", {}).values()
+        for headings in extra.get("h", {}).values():
+            yield from headings
+
+
 def psalm_titles(paths, fmt):
     """The Psalm titles ("A Psalm of David") that the source marks as titles, outside Psalm 119's letter names. None if the
     format does not mark them, so they cannot be checked."""
@@ -661,16 +672,16 @@ def psalm_titles(paths, fmt):
             elif ((fmt == "usfx" and name == "d") or (fmt == "usx" and name == "para" and a.get("style") == "d")
                   or (fmt == "osis" and name == "title" and (a.get("type") == "psalm" or a.get("canonical") == "true"
                                                              or not a and stack[-1:] == ["chapter"]))):
-                kind = "title"
+                kind = "psalm-title"  # not the element's own name: other <title> elements are not Psalm titles
             stack.append(kind or name)
 
         def end(name):
-            if stack.pop() == "title" and state["psalms"] and state["chapter"] != "119":
+            if stack.pop() == "psalm-title" and state["psalms"] and state["chapter"] != "119":
                 titles.append("".join(piece))
                 piece.clear()
 
         def chars(t):
-            if "title" in stack and "note" not in stack:
+            if "psalm-title" in stack and "note" not in stack:
                 piece.append(t)
 
         for _, data in raw.files_of(path, (".xml", ".usx")):
@@ -689,7 +700,7 @@ def missing_titles(titles, psalms, repairs=None):
     squeeze = lambda t: "".join(t.translate(DECORATION).translate(table).split())  # noqa: E731
     have = [squeeze(t) for t in titles]
     shown, out = squeeze(psalms), []
-    for t, n in collections.Counter(x for x in have if x).items():
+    for t, n in collections.Counter(x for x in have if x and not ALPHABET.match(x)).items():
         need = sum(h.count(t) for h in have)
         if shown.count(t) < need:
             out.append((t, n, max(0, n - (need - shown.count(t)))))
@@ -866,7 +877,7 @@ def main(argv=None):
         psalms = []
         if titles:
             units = list(units)
-            psalms = [t for ref, t in units if ref.startswith("Ps.")]
+            psalms = [t for ref, t in units if ref.startswith(("Ps.", "Ps151."))] + list(shown_titles(site, item))
         n, found = audit(units, stream, config.get("site_text", []) + entry.get("site_text", []),
                          paragraph_check=kind != "text", order_check=kind == "text",
                          prefixes=entry.get("site_prefix", []), repairs=entry.get("repairs"))

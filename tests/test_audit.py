@@ -1,4 +1,6 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -77,6 +79,13 @@ class AuditTest(unittest.TestCase):
         stream = audit.Stream(["He said `go' to them"])
         n = audit.audit([("1", "He said \u2018go\u2019 to them"), ("2", "He said run to them")], stream)[0]
         self.assertEqual((n["formatting only"], n["DIFFERENT"]), (1, 1))
+
+    def test_titles_drawn_above_a_psalm_count_as_shown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "text" / "x"
+            folder.mkdir(parents=True)
+            (folder / "Ps.extra.json").write_text(json.dumps({"t": {"3": "A Psalm of David."}, "h": {"119.9": ["BETH"]}}))
+            self.assertEqual(list(audit.shown_titles(Path(tmp), "x")), ["A Psalm of David.", "BETH"])
 
 
 if __name__ == "__main__":

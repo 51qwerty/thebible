@@ -44,3 +44,10 @@ A finding is something to look at, not proof of a fault. A source file laid out 
 - Letters, punctuation and accents are compared as they are. Only `*`, `∗`, `•`, a hyphen that opens a list item, and the site's own link, heading and list marks are ignored.
 - Words the site writes itself are reported unless `site_text` in `config/audit.json` names them. Each pattern there can hide a difference, so keep them narrow.
 - Concordances, cross references, parallels, maps, manuscripts and the Wiktionary word lists.
+
+## First results (2026-12-23)
+
+- Bibles: the word differences looked at are the build's own repairs (backticks and control characters turned into quotation marks, Hungarian letters, leftover footnotes and tags, Psalm 119 letter headings moved into verses, one declared erratum). Not yet explained: Exodus 39 in `grcbrent` and `brenton`.
+- Bibles with tagged words show spaces the source lacks, because the site joins words with one space (`lsg1910` 21,123 verses, `bsb` 837, `webbe` 181, `vbl` 97, `bes` 37, `brenton` 23, `rv1909` 2).
+- Commentaries, dictionaries, guides and notes have many findings that are not yet sorted into real differences and limits of the source readers. The UBS dictionaries are composed by the site from structured data, so this audit says little about them.
+- Too slow to finish: `lsj` and `figueiredo` (over 25 minutes), and `ubs-hebrew-pt`, `-zhs`, `-zht` (not run).

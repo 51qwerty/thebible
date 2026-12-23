@@ -412,6 +412,16 @@
   },
   "text/tr": {
    "no_source": "the source is a word-by-word file with codes; scripts/verify/tr.py compares it"
+  },
+  "text/web": {
+   "sources": [
+    "sources/osis-bibles/en/web.xml.gz"
+   ]
+  },
+  "text/ylt": {
+   "sources": [
+    "sources/osis-bibles/en/ylt.xml.gz"
+   ]
   }
  }
 }

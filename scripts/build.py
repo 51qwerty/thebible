@@ -480,7 +480,8 @@ def build_commentary(m):
     if not f.exists():
         WARN.append(f"commentary/{m['id']}: {f.name} not found, item skipped")
         return None
-    data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
+    raw = f.read_bytes()  # the large ones (CCEL) are kept gzipped in content/
+    data, h = json.loads(gzip.decompress(raw) if f.suffix == ".gz" else raw), hashlib.sha1()
     for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
         for c, entries in chapters.items():
             dump_packed(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
@@ -563,7 +564,7 @@ def build_background(m):
         entry = {k: w[k] for k in ("id", "title", "warning") if k in w}
         entry["langs"] = {}
         for lang in w["langs"]:
-            d = json.loads((m["_dir"] / f"{w['id']}.{lang}.json").read_text(encoding="utf-8"))
+            d = checks.background_doc(m, w, lang)
             books = []
             for i, b in enumerate(d["books"]):
                 pack(base / f"{w['id']}.{lang}.{i}.json.gz", {"front": d["front"] if i == 0 else [], "nodes": b["nodes"]})

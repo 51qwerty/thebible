@@ -292,12 +292,18 @@ def sermons(folder, m, r, name):
     return errors
 
 
+def background_doc(m, w, lang):
+    """One work of a background item in one language, from content/ (the large ones are gzipped there)."""
+    f = m["_dir"] / f"{w['id']}.{lang}.{w.get('ext', 'json')}"
+    return json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_bytes())
+
+
 def background(folder, m, name):
     """The packed books must hold exactly what content/ holds, book for book."""
     errors, want = [], {"index.json.gz"}
     for w in m["works"]:
         for lang in w["langs"]:
-            d = json.loads((m["_dir"] / f"{w['id']}.{lang}.json").read_text(encoding="utf-8"))
+            d = background_doc(m, w, lang)
             for i, b in enumerate(d["books"]):
                 f = f"{w['id']}.{lang}.{i}.json.gz"
                 want.add(f)
@@ -329,7 +335,8 @@ def shards(out, items):
                             for sid in (t[2].split() if len(t) > 2 else []):
                                 conc[(i, sid[0])].setdefault(sid, set()).add(f"{b}.{c}.{v}")
         elif m["type"] == "commentary":
-            data = json.loads((m["_dir"] / m.get("file", "commentary.json")).read_text(encoding="utf-8"))
+            f = m["_dir"] / m.get("file", "commentary.json")
+            data = json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_bytes())
             gz = ".gz" if r["features"].get("packed") else ""
             want = {f"{b}/{c}.json{gz}": e for b, chapters in data.items() for c, e in chapters.items()}
             folder = out / "commentary" / i

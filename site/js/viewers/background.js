@@ -50,6 +50,14 @@ export function render(nodes, state, depth = 0) {
       return el('span', { class: 'nat', title: 'Whiston’s chapter and section', dataset: jump == null ? {} : { ch: jump } },
         state.byChapter && state.chapter ? `[${state.chapter}.${num}]` : `[${num}]`);
     }
+    if (kind === 't') { // a division of the printed work: it can be jumped to, and prints nothing
+      const key = String(state.chapters.length);
+      state.chapters.push([key, n[1]]);
+      return el('span', { dataset: { ch: key } });
+    }
+    if (kind === 'table') return el('div', { class: 'scrollx' }, el('table', {}, el('tbody', {}, ...kids())));
+    if (kind === 'tr') return el('tr', {}, ...kids());
+    if (kind === 'td') return el('td', {}, ...kids());
     if (kind === 'h') return el('h3', {}, ...kids());
     if (kind === 'p') return el('p', {}, ...kids());
     if (kind === 'q') {
@@ -139,7 +147,7 @@ export default {
             text.querySelector('.bgdel') ? ' Words in [square brackets] are marked by the editor as not original.' : ''),
           el('h2', {}, label ? `${w.title}: ${label}` : w.title),
           text,
-          el('p', { class: 'muted' }, ...creditNodes(it, `${it.attribution || ''} Licence: ${it.license}. `), el('a', { href: side.url, target: '_blank', rel: 'noopener' }, 'Source file')));
+          el('p', { class: 'muted' }, ...creditNodes(it, `${it.attribution || ''} Licence: ${it.license}. `), ' · ', el('a', { href: side.url, target: '_blank', rel: 'noopener' }, 'Source file')));
         host.scrollTop = 0;
         pane.cfg = { ...pane.cfg, at: { ...at } };
         ctx.save();

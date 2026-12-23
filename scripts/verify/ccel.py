@@ -155,10 +155,236 @@ def verify(work):
     return not errs
 
 
+# ---- commentaries (CCEL-03 to CCEL-05) -------------------------------------------------------------------------
+LEFT_OUT = re.compile(r"^(acknowledge?ments?|indexes|subject index(es)?|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
+                      r"|(greek|hebrew|latin|french|german) words and phrases|title page|cover|about this book|about the electronic edition)$", re.I)
+BREAKS = re.compile(r"\u2003|</?(?:p|div[1-6]?|h[1-6]|li|tr|td|th|table|ol|ul|blockquote|verse|pre|ThML\.body)\b[^>]*>")
+
+
+def words(s):
+    return " ".join(s.split())
+
+
+def raw_paragraphs(text):
+    """(paragraphs, footnotes) of a ThML body, outside CCEL's own divisions, as plain words."""
+    body = re.search(r"<ThML\.body[^>]*>(.*)</ThML\.body>", text, re.S).group(1)
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    body = re.sub(r"<(added|style)\b[^>]*?(?<!/)>.*?</\1>", "", body, flags=re.S)
+    kept, out_until = [], None
+    pos = 0
+    for m in re.finditer(r"<(/?)(div[1-6])\b([^>]*)>", body):  # cut CCEL's own divisions, nested ones included
+        level = int(m.group(2)[3])
+        title = re.search(r'\btitle="([^"]*)"', m.group(3))
+        if out_until is None and not m.group(1) and title and LEFT_OUT.match(words(html.unescape(title.group(1)))):
+            kept.append(body[pos:m.start()])
+            out_until, depth = level, 0
+        if out_until == level:
+            depth += -1 if m.group(1) else 1
+            if depth == 0:
+                out_until, pos = None, m.end()
+    kept.append(body[pos:])
+    body = "".join(kept)
+    notes = []
+
+    def plain_text(s):
+        s = re.sub(r"<br\b[^>]*>|</?l\b[^>]*>", " ", s)
+        return words(html.unescape(re.sub(r"<[^>]+>", "", s)).replace("*", "\u2217"))
+
+    def take(m):
+        notes.append(plain_text(BREAKS.sub(" ", m.group(1))))
+        return ""
+
+    body = re.sub(r"<note\b[^>]*?(?<!/)>(.*?)</note>", take, body, flags=re.S)
+    body = re.sub(r"<br\b[^>]*>(?:(?:\s|</?(?:span|b|i)\b[^>]*>)*<br\b[^>]*>)+", "\u2003", body)  # two breaks in a row show as a new paragraph
+    body = body.replace("&emsp;", "\u2003").replace("&#8195;", "\u2003")
+    return [p for p in (plain_text(x) for x in BREAKS.split(body)) if p], [n for n in notes if n]
+
+
+def content_paragraphs(data):
+    paras, notes = [], []
+    for chapters in data.values():
+        for entries in chapters.values():
+            for e in entries:
+                for p in re.split("\n\n|\u2003", e["text"]):
+                    p = re.sub(r"\{[\w.-]+\|([^{}]*)\}", r"\1", p).replace("*", "")
+                    m = re.match(r"\[[0-9]*\] ", p)
+                    if m:
+                        notes.append(words(p[m.end():]))
+                    paras.append(words(p.removeprefix("\u2022 ")))
+    return paras, notes
+
+
+def verify_commentary(spec_id):
+    """Every paragraph and footnote of the raw files stands, word for word, in content/, and nothing else does."""
+    import collections
+    import ccel_commentary
+    spec = ccel_commentary.WORKS[spec_id]
+    errs, raws, raw_notes = [], collections.Counter(), collections.Counter()
+    for work in spec["works"]:
+        slug = work.replace("/", "--")
+        pin = json.loads((ROOT / "config" / "ccel" / f"{slug}.json").read_text(encoding="utf-8"))
+        data = gzip.decompress((ROOT / "sources" / "ccel" / f"{slug}.xml.gz").read_bytes())
+        if hashlib.sha256(data).hexdigest() != pin["sha256"]:
+            errs.append(f"{work}: raw file differs from the pinned SHA-256")
+        if pin["tier"] != "A" and not pin.get("tier_b_confirmation"):
+            errs.append(f"{work}: not tier A and no confirmation recorded")
+        p, n = raw_paragraphs(data.decode("utf-8"))
+        raws.update(p)
+        raw_notes.update(n)
+    d = ROOT / "content" / "commentary" / spec_id
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    if meta.get("via") != "Christian Classics Ethereal Library" or "ccel.org/ccel/" not in meta.get("attribution", "") \
+            or not meta.get("source_url", "").startswith("https://ccel.org/ccel/"):
+        errs.append("meta.json lacks the credit and link to CCEL")
+    paras, _ = content_paragraphs(json.loads(gzip.decompress((d / meta["file"]).read_bytes())))
+    # a footnote line is content's own "[n] text"; compare notes apart from the text
+    got = collections.Counter(x for x in paras if not re.match(r"\[[0-9]*\] ", x))
+    whole = "".join("".join(x.split()) for x in paras)
+    missing = raws - got
+    extra = [p for p in got if p not in raws and not re.match(r"\[[^\]]{0,6}\]$", p)]
+    lost_notes = [n for n in raw_notes if "".join(n.split()) not in whole]
+    in_notes = "".join("".join(n.split()) for n in raw_notes)
+    extra = [p for p in extra if "".join(p.split()) not in in_notes]  # two line breaks inside a footnote
+    print(f"{spec_id}: raw {sum(raws.values())} paragraphs, {sum(raw_notes.values())} footnotes; "
+          f"missing {sum(missing.values())}, not in the raw file {len(extra)}, footnotes missing {len(lost_notes)}")
+    errs += [f"missing: {p[:100]!r}" for p in list(missing)[:10]] + [f"not in raw: {p[:100]!r}" for p in extra[:10]]
+    errs += [f"footnote missing: {p[:100]!r}" for p in lost_notes[:5]]
+    for e in errs:
+        print("  FAIL", e)
+    print("  ok" if not errs else "  problems")
+    return not errs
+
+
+def verify_guide(spec_id):
+    """As verify_commentary, for the creeds and catechisms."""
+    import collections
+    import ccel_guides
+    spec = ccel_guides.WORKS[spec_id]
+    slug = spec["work"].replace("/", "--")
+    pin = json.loads((ROOT / "config" / "ccel" / f"{slug}.json").read_text(encoding="utf-8"))
+    data = gzip.decompress((ROOT / "sources" / "ccel" / f"{slug}.xml.gz").read_bytes())
+    errs = [] if hashlib.sha256(data).hexdigest() == pin["sha256"] else ["raw file differs from the pinned SHA-256"]
+    raws, raw_notes = raw_paragraphs(data.decode("utf-8"))
+    d = ROOT / "content" / "guide" / spec_id
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    if meta.get("source_url") != pin["work_url"] or pin["work_url"].replace("https://", "") not in meta.get("attribution", ""):
+        errs.append("meta.json lacks the credit and link to CCEL")
+    texts = []
+    for page in json.loads((d / "guide.json").read_text(encoding="utf-8"))["pages"]:
+        for kind, value in page["blocks"]:
+            texts += [c for row in value for c in row] if kind == "table" else [value]
+    paras, _ = content_paragraphs({"": {"": [{"text": t} for t in texts]}})
+    got = collections.Counter(x for x in paras if x and not re.match(r"\[\w*\] ", x))
+    want = collections.Counter(x for x in raws if not re.match(r"\[\w*\] ", x))
+    missing, extra = want - got, [p for p in got if p not in want and not re.match(r"\[[^\]]{0,6}\]$", p)]
+    whole = "".join("".join(x.split()) for x in paras)
+    lost = [n for n in raw_notes if "".join(n.split()) not in whole]
+    print(f"{spec_id}: raw {len(raws)} paragraphs, {len(raw_notes)} footnotes; missing {sum(missing.values())}, "
+          f"not in the raw file {len(extra)}, footnotes missing {len(lost)}")
+    errs += [f"missing: {p[:100]!r}" for p in list(missing)[:10]] + [f"not in raw: {p[:100]!r}" for p in extra[:10]]
+    errs += [f"footnote missing: {p[:100]!r}" for p in lost[:5]]
+    for e in errs:
+        print("  FAIL", e)
+    print("  ok" if not errs else "  problems")
+    return not errs
+
+
+def node_paragraphs(nodes, paras, notes, buf):
+    """The text of background nodes as paragraphs in `paras` and footnotes in `notes`."""
+    def flush():
+        for p in re.split(r"\n\s*\n|\u2003", "".join(buf)):
+            if p.split():
+                paras.append(words(p))
+        buf.clear()
+    for n in nodes:
+        if isinstance(n, str):
+            buf.append(n.replace("*", "\u2217"))
+        elif n[0] == "note":
+            inner, sub = [], []
+            node_paragraphs(n[2], inner, sub, [])
+            notes.append(" ".join(inner + sub))
+        elif n[0] == "br":
+            buf.append("\n")
+        elif n[0] in ("p", "h", "item", "td", "tr", "table", "list", "block", "t"):
+            flush()
+            if n[0] != "t":
+                node_paragraphs(n[1], paras, notes, buf)
+                flush()
+        else:  # italic and verse lines run on
+            buf.append(" " if n[0] == "l" else "")
+            node_paragraphs_inline(n[1], paras, notes, buf)
+            buf.append(" " if n[0] == "l" else "")
+    flush()
+
+
+def node_paragraphs_inline(nodes, paras, notes, buf):
+    for n in nodes:
+        if isinstance(n, str):
+            buf.append(n.replace("*", "\u2217"))
+        elif n[0] == "note":
+            inner, sub = [], []
+            node_paragraphs(n[2], inner, sub, [])
+            notes.append(" ".join(inner + sub))
+        elif n[0] == "br":
+            buf.append("\n")
+        elif n[0] != "t":
+            node_paragraphs_inline(n[-1], paras, notes, buf)
+
+
+def verify_background(spec_id):
+    """Every paragraph and footnote of each volume stands in content/, word for word, and nothing else does."""
+    import collections
+    import ccel_background
+    spec = ccel_background.SERIES[spec_id]
+    d = ROOT / "content" / "background" / spec_id
+    meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
+    errs, totals = [], collections.Counter()
+    for work in spec["works"]:
+        slug, wid = work.replace("/", "--"), work.split("/")[1]
+        pin = json.loads((ROOT / "config" / "ccel" / f"{slug}.json").read_text(encoding="utf-8"))
+        data = gzip.decompress((ROOT / "sources" / "ccel" / f"{slug}.xml.gz").read_bytes())
+        if hashlib.sha256(data).hexdigest() != pin["sha256"]:
+            errs.append(f"{work}: raw file differs from the pinned SHA-256")
+        if pin["tier"] != "A" and not pin.get("tier_b_confirmation"):
+            errs.append(f"{work}: not tier A and no confirmation recorded")
+        text = data.decode("utf-8")
+        text = re.sub(r"<ThML\.head\b.*?</ThML\.head>", "", text[text.index("<ThML.body"):], flags=re.S)
+        raws, raw_notes = raw_paragraphs(text)
+        doc = json.loads(gzip.decompress((d / f"{wid}.en.json.gz").read_bytes()))
+        if doc["source_url"] != pin["work_url"]:
+            errs.append(f"{work}: the link back to CCEL is missing")
+        paras, notes = [], []
+        for book in doc["books"]:
+            buf = []
+            node_paragraphs(book["nodes"], paras, notes, buf)
+        want, got = collections.Counter(raws), collections.Counter(paras)
+        missing, extra = want - got, got - want
+        whole = "".join("".join(x.split()) for x in notes)
+        lost = [n for n in raw_notes if "".join(n.split()) not in whole]
+        totals.update(paragraphs=len(raws), footnotes=len(raw_notes), missing=sum(missing.values()), extra=sum(extra.values()), lost=len(lost))
+        errs += [f"{work} missing: {p[:100]!r}" for p in list(missing)[:2]] + [f"{work} not in raw: {p[:100]!r}" for p in list(extra)[:2]]
+        errs += [f"{work} footnote missing: {p[:100]!r}" for p in lost[:2]]
+    if meta.get("source_url") != "https://ccel.org/ccel/schaff" or "ccel.org/ccel/schaff" not in meta.get("attribution", ""):
+        errs.append("meta.json lacks the credit and link to CCEL")
+    print(f"{spec_id}: raw {totals['paragraphs']} paragraphs, {totals['footnotes']} footnotes; missing {totals['missing']}, "
+          f"not in the raw file {totals['extra']}, footnotes missing {totals['lost']}")
+    for e in errs[:40]:
+        print("  FAIL", e)
+    print("  ok" if not errs else "  problems")
+    return not errs
+
+
 def main(works=None):
     sys.path.insert(0, str(ROOT / "scripts"))
     import ccel
-    return 0 if all([verify(w) for w in works or list(ccel.WORKS)]) else 1
+    import ccel_commentary
+    import ccel_background
+    import ccel_guides
+    check = {**{w: verify_background for w in ccel_background.SERIES},**{w: verify for w in ccel.WORKS}, **{w: verify_commentary for w in ccel_commentary.WORKS},
+             **{w: verify_guide for w in ccel_guides.WORKS}}
+    if works is None:  # the build's audit: only the small works (the commentaries and the Fathers take five minutes)
+        works = [*ccel.WORKS, *ccel_guides.WORKS]
+    return 0 if all([check[w](w) for w in works or list(check)]) else 1
 
 
 if __name__ == "__main__":

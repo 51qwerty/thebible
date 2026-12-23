@@ -547,6 +547,7 @@ def cmd_notices(a):
             "converted and reformatted here; the places data is also shortened. The translators' and study notes are kept in "
             "`sources/unfoldingword-*` and `sources/tyndale-notes*`, pinned by commit in `config/notes.json` (`scripts/studynotes.py`). Books are "
             "kept in `sources/books/`, pinned in `config/books.json` (`scripts/books.py`).", ""]
+    extra += [m for m in words if m.get("managed") == "studynotes"]  # Biblica's dictionary (OB-03)
     for m in extra:
         lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
         src = f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "") if m.get("source_url") else ""
@@ -555,6 +556,8 @@ def cmd_notices(a):
             "Raw TEI files are kept in `sources/background/` (`scripts/import_background.py`).", ""]
     for p in sorted(CONTENT.glob("background/*/meta.json")):
         m = json.loads(p.read_text(encoding="utf-8"))
+        if m.get("managed") == "ccel":  # listed in the CCEL section below
+            continue
         out.append(f"- **{m['name']}.** [{m['license']}]({m['license_url']}). {m['attribution']} Source: {m['source_url']} at `{m['commit'][:12]}` "
                    "(also OpenGreekAndLatin/First1KGreek).")
     out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]

@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="e4581313051f2861" revision="3">
+    <identification>
+      <name>Biblica® Open Icelandic Living New Testament and Psalms</name>
+      <nameLocal>Biblica® Opna Lifandi Orð Nýja testamentið og Sálmarnir™</nameLocal>
+      <description>Icelandic: Biblica® Opna Lifandi Orð Nýja testamentið og Sálmarnir™ (New Testament+)</description>
+      <descriptionLocal>Nýja testamentið og Sálmarnir</descriptionLocal>
+      <abbreviation>OLO</abbreviation>
+      <abbreviationLocal>OLO</abbreviationLocal>
+      <scope>New Testament+</scope>
+      <dateCompleted>1995-02-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>e4581313051f2861a135748d396737437be6b5e7</id>
+        <csetId>e5f697d44fd88bd008461bf8bef0fd8f766cdd44</csetId>
+        <name>isOLO95</name>
+        <fullName>Biblica® Open Icelandic Living New Testament and Psalms</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>HwTWEFosMrieaSjNw</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>isl</iso>
+      <name>Icelandic</name>
+      <nameLocal>Íslenska</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>is</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>IS</iso>
+        <name>Iceland</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-psa">
+        <abbr>Sálmarnir</abbr>
+        <short>Sálmarnir</short>
+        <long>Sálmarnir</long>
+      </name>
+      <name id="book-mat">
+        <abbr>Matteus</abbr>
+        <short>Matteus</short>
+        <long>Matteus</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Markús</abbr>
+        <short>Markús</short>
+        <long>Markús</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Lúkas</abbr>
+        <short>Lúkas</short>
+        <long>Lúkas</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Jóhannes</abbr>
+        <short>Jóhannes</short>
+        <long>Jóhannes</long>
+      </name>
+      <name id="book-act">
+        <abbr>Post.</abbr>
+        <short>Postulasagan</short>
+        <long>Postulasagan</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Rómverjabréfið</abbr>
+        <short>Rómverjabréfið</short>
+        <long>Rómverjabréfið</long>
+      </name>
+      <name id="book-1co">
+        <abbr>I. Korintubréf</abbr>
+        <short>I. Korintubréf</short>
+        <long>I. Korintubréf</long>
+      </name>
+      <name id="book-2co">
+        <abbr>II. Korintubréf</abbr>
+        <short>II. Korintubréf</short>
+        <long>II. Korintubréf</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Galatabréfið</abbr>
+        <short>Galatabréfið</short>
+        <long>Galatabréfið</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Efesusbréfið</abbr>
+        <short>Efesusbréfið</short>
+        <long>Efesusbréfið</long>
+      </name>
+      <name id="book-php">
+        <abbr>Filippíbréfið</abbr>
+        <short>Filippíbréfið</short>
+        <long>Filippíbréfið</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kólossubréfið</abbr>
+        <short>Kólossubréfið</short>
+        <long>Kólossubréfið</long>
+      </name>
+      <name id="book-1th">
+        <abbr>I. Þessaloníkubréf</abbr>
+        <short>I. Þessaloníkubréf</short>
+        <long>I. Þessaloníkubréf</long>
+      </name>
+      <name id="book-2th">
+        <abbr>II. Þessaloníkubréf</abbr>
+        <short>II. Þessaloníkubréf</short>
+        <long>II. Þessaloníkubréf</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>I. Tímóteusarbréf</abbr>
+        <short>I. Tímóteusarbréf</short>
+        <long>I. Tímóteusarbréf</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>II. Tímóteusarbréf</abbr>
+        <short>II. Tímóteusarbréf</short>
+        <long>II. Tímóteusarbréf</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Títusarbréfið</abbr>
+        <short>Títusarbréfið</short>
+        <long>Títusarbréfið</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Fílemonsbréfið</abbr>
+        <short>Fílemonsbréfið</short>
+        <long>Fílemonsbréfið</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Hebreabréfið</abbr>
+        <short>Hebreabréfið</short>
+        <long>Hebreabréfið</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jakobsbréf</abbr>
+        <short>Jakobsbréf</short>
+        <long>Jakobsbréf</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>I. Pétursbréf</abbr>
+        <short>I. Pétursbréf</short>
+        <long>I. Pétursbréf</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>II. Pétursbréf</abbr>
+        <short>II. Pétursbréf</short>
+        <long>II. Pétursbréf</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>I. Jóhannesarbréf</abbr>
+        <short>I. Jóhannesarbréf</short>
+        <long>I. Jóhannesarbréf</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>II. Jóhannesarbréf</abbr>
+        <short>II. Jóhannesarbréf</short>
+        <long>II. Jóhannesarbréf</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>III. Jóhannesarbréf</abbr>
+        <short>III. Jóhannesarbréf</short>
+        <long>III. Jóhannesarbréf</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Júdasarbréf</abbr>
+        <short>Júdasarbréf</short>
+        <long>Júdasarbréf</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Opinberun Jóhannesar</abbr>
+        <short>Opinberun Jóhannesar</short>
+        <long>Opinberun Jóhannesar</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="3eb59287228254cfbaa647180f082b2b" mimeType="application/xml" size="108428" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="a97fa249f8f767d40d3fa859ac2f46d1" mimeType="application/xml" size="26534" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="40c4993a84fbcb389c7dede159c37de0" mimeType="application/xml" size="28870" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="e8a393226ffdbefeb5f009306c031edd" mimeType="application/xml" size="20979" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="02961627bc684340ace644088de523fd" mimeType="application/xml" size="28007" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="b9d4eadd8f26bd6d8c6167dd4b3f0eed" mimeType="application/xml" size="69672" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="c44a71356a3704a5f491098454703912" mimeType="application/xml" size="3758" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="8910c3cdaa2737cc3e6d4ceca703ca30" mimeType="application/xml" size="17234" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="aa7ff6e962bc75c34951202363533aaa" mimeType="application/xml" size="11294" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="05374c168726fdb9f69997677b8d11c7" mimeType="application/xml" size="20376" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="39f3b9ebc10582eece43717cf85079bc" mimeType="application/xml" size="4274" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="3ab7e369f54ee9da2395e8bfad207e26" mimeType="application/xml" size="232485" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="dd515ccc998c99d68dfbb1bac28c9b62" mimeType="application/xml" size="23602" uri="release/USX_1/COL.usx"/>
+      <resource checksum="3d265ced431cfe5cc9310cdf5b01d0c4" mimeType="application/xml" size="36850" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="8b7dbdd3fc055be9603f8808bdaadc60" mimeType="application/xml" size="39246" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="b4a2e6dd46d16673de9dbadc9724ce14" mimeType="application/xml" size="79423" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="1097d96662c826249d72f5a586642b38" mimeType="application/xml" size="25248" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="b7f0c988da95d098688d65eb07a4264f" mimeType="application/xml" size="187605" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="2f64c650a8ff15b460987678e315797d" mimeType="application/xml" size="7650" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="dc59d3358bf19bb5f2ff73d58a1fbeec" mimeType="application/xml" size="250638" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="b76b926ed0a3744acd0e0ebbedfecb8c" mimeType="application/xml" size="228791" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="7414f432a03eb0caff05a7670469653a" mimeType="application/xml" size="148176" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="fb51115416ce71ac322ad70925890fe8" mimeType="application/xml" size="5945" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="788f2a7ae8b43164c01db250f781d951" mimeType="application/xml" size="25986" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="c017c0d488b802ec61f27db279c953a3" mimeType="application/xml" size="429048" uri="release/USX_1/PSA.usx"/>
+      <resource checksum="ae5137e078b35b2aab00fa218aac8538" mimeType="application/xml" size="103297" uri="release/USX_1/REV.usx"/>
+      <resource checksum="17bc822fa84af1c3270c852f49885329" mimeType="application/xml" size="114463" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="28eedf8f53badf009b3524f8e80c47b4" mimeType="application/xml" size="11545" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="b1b87ccf08e4ebd8a0b7c4e9f210bdb2" mimeType="application/xml" size="9949" uri="release/isl_is.ldml"/>
+      <resource checksum="b6ef924f1d57b1c09a2b6906fe608374" mimeType="application/xml" size="106118" uri="release/styles.xml"/>
+      <resource checksum="a65d809bcbda594e53f39daf77531b02" mimeType="text/plain" size="15363" uri="release/versification.vrs"/>
+      <resource checksum="12cda1d8c011fea039a6263abd9551d3" mimeType="application/zip" size="567523" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="PSA"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Icelandic Contemporary New Testament and Psalms</name>
+        <nameLocal>Biblica® Opna Nýja testamentið og Sálmarnir endursagðir á daglegu máli</nameLocal>
+        <description>Protestant NT and Psalms</description>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="PSA"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+          <content name="book-psa" src="release/USX_1/PSA.usx" role="PSA"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Opna Lifandi Orð Nýja testamentið og Sálmarnir™</p>
+          <p>Höfundarréttarvarið © 1979, 1995 af Biblica, Inc.</p>
+          <p>Biblica® Open Icelandic Living New Testament and Psalms™</p>
+          <p>Copyright © 1979, 1995 by Biblica, Inc. </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Opna Lifandi Orð Nýja testamentið og Sálmarnir™</p>
+        <p>Höfundarréttarvarið © 1979, 1995 af Biblica, Inc.</p>
+        <p>Biblica® Open Icelandic Living New Testament and Psalms™</p>
+        <p>Copyright © 1979, 1995 by Biblica, Inc.</p>
+        <p>“Biblica” er vörumerki skráð hjá bandarísku einkaleyfa- og vörumerkjaskrifstofunni af Biblica, Inc. Notað með leyfi.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <h3>Creative Commons License</h3>
+        <p>Þetta verk er gert aðgengilegt samkvæmt CC BY-SA leyfinu (Creative Commons Attribution-ShareAlike 4.0 International License). Til að skoða afrit af þessu leyfi skaltu fara á <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.</a><a href="http://creativecommons.org/licenses/by-sa/4.0">0</a> eða senda bréf til Creative Commons, PO Box 1866, Mountain View, CA 94042, Bandaríkjunum.</p>
+        <p>Biblica® er vörumerki skráð af Biblica, Inc., og notkun á Biblica® vörumerkinu krefst skriflegs leyfis Biblica, Inc. Samkvæmt skilmálum CC BY-SA leyfisins geturðu afritað og endurdreift þessu óbreyttu verki svo framarlega sem þú heldur Biblica® vörumerkinu óskertu. Ef þú breytir afriti eða þýðir þetta verk og býrð þannig til afleitt verk, verður þú að fjarlægja Biblica® vörumerkið. Á afleidda verkinu verður þú að tilgreina hvaða breytingar þú hefur gert og eigna verkið á eftirfarandi hátt: "Upprunalega verkið eftir Biblica, Inc. er fáanlegt ókeypis á <a href="https://biblica.com">www.biblica.com</a> og <a href="https://open.bible">open.bible</a>."</p>
+        <p>Tilkynning um höfundarrétt verður að birtast á titla- eða höfundarréttarsíðu verksins sem hér segir:</p>
+        <p>Biblica® Opna Lifandi Orð Nýja testamentið og Sálmarnir™</p>
+        <p>Höfundarréttarvarið © 1979, 1995 af Biblica, Inc.</p>
+        <p>Biblica® Open Icelandic Living New Testament and Psalms™</p>
+        <p>Copyright © 1979, 1995 by Biblica, Inc.</p>
+        <p>“Biblica” er vörumerki skráð hjá bandarísku einkaleyfa- og vörumerkjaskrifstofunni af Biblica, Inc. Notað með leyfi.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Þú verður einnig að gera afleidda verkið þítt aðgengilegt samkvæmt sama leyfi (CC BY-SA).</p>
+        <p>Ef þú vilt láta Biblica, Inc. vita um þýðingu þína á þessu verki, vinsamlegast hafðu samband við okkur á <a href="https://open.bible/contact">https://open.bible/contact</a>.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.</a><a href="http://creativecommons.org/licenses/by-sa/4.0">0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="https://biblica.com">www.biblica.com</a> and <a href="https://open.bible">open.bible</a>.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Opna Lifandi Orð Nýja testamentið og Sálmarnir™</p>
+        <p>Höfundarréttarvarið © 1979, 1995 af Biblica, Inc.</p>
+        <p>Biblica® Open Icelandic Living New Testament and Psalms™</p>
+        <p>Copyright © 1979, 1995 by Biblica, Inc.</p>
+        <p>“Biblica” er vörumerki skráð hjá bandarísku einkaleyfa- og vörumerkjaskrifstofunni af Biblica, Inc. Notað með leyfi.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/contact">https://open.bible/contact</a>.</p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2023-02-23T18:37:33.723051</dateArchived>
+      <dateUpdated>2024-04-30T16:07:22.623239</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

@@ -339,7 +339,8 @@ def build_text(m, conc):
         raw = read_text(f)
         cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
         cleanup.psalm_titles(books)
-        fix_quotes(books)
+        if m["id"] != "wycliffe":  # its source sets a ` before single words, with no closing mark: kept as it is
+            fix_quotes(books)
         # counted before Strong's numbers are linked: how many verses the clean-up changed
         cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
         if m["type"] == "original":
@@ -480,7 +481,8 @@ def build_commentary(m):
     if not f.exists():
         WARN.append(f"commentary/{m['id']}: {f.name} not found, item skipped")
         return None
-    data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
+    raw = f.read_bytes()  # the large ones (CCEL) are kept gzipped in content/
+    data, h = json.loads(gzip.decompress(raw) if f.suffix == ".gz" else raw), hashlib.sha1()
     for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
         for c, entries in chapters.items():
             dump_packed(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
@@ -563,7 +565,7 @@ def build_background(m):
         entry = {k: w[k] for k in ("id", "title", "warning") if k in w}
         entry["langs"] = {}
         for lang in w["langs"]:
-            d = json.loads((m["_dir"] / f"{w['id']}.{lang}.json").read_text(encoding="utf-8"))
+            d = checks.background_doc(m, w, lang)
             books = []
             for i, b in enumerate(d["books"]):
                 pack(base / f"{w['id']}.{lang}.{i}.json.gz", {"front": d["front"] if i == 0 else [], "nodes": b["nodes"]})
@@ -807,7 +809,7 @@ def build_dictionary(m):
         pick = lambda r, ks: next((r[k] for k in ks if k in r), "")  # noqa: E731
         pairs = ((pick(r, ("word", "term", "name")), pick(r, ("definition", "def", "meaning", "text"))) for r in raw)
     for word, d in pairs:
-        w = re.sub(r"[^a-z]", "", str(word).lower())
+        w = re.sub(r"[^a-z0-9]" if m.get("digits") else r"[^a-z]", "", str(word).lower())
         if w:
             d = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
             s = shards.setdefault((w + "__")[:2], {})
@@ -827,11 +829,12 @@ def build_dictionary(m):
     if m.get("index"):  # headings as printed, with the key each one is filed under
         titles = {}
         for word, _ in (raw.items() if isinstance(raw, dict) else ((r.get("word"), r) for r in raw)):
-            key = re.sub(r"[^a-z]", "", str(word).lower())
+            key = re.sub(r"[^a-z0-9]" if m.get("digits") else r"[^a-z]", "", str(word).lower())
             if key:
                 titles.setdefault(key, str(word))
         dump(OUT / "dict" / m["id"] / "_index.json", sorted(([t, k] for k, t in titles.items())), h)
-    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {})})
+    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {}),
+                                  **({"digits": True} if m.get("digits") else {})})
 
 
 # ---- word dictionaries for other languages -------------------------------------------------------------------

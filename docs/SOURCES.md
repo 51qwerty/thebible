@@ -147,7 +147,7 @@ Not imported: Whiston's Discourse on Hades and his dissertations (not in these f
 
 ## open.bible
 
-[open.bible](https://open.bible/) is Biblica, Inc.'s hub for free Bible texts, audio Bibles and maps (not [openbible.info](https://www.openbible.info/), which supplies this site's cross references and places). Nothing from it is imported yet. The survey, plan, duplicates and exclusions are in [OPEN_BIBLE.md](OPEN_BIBLE.md); the per-Bible list (532 entries, with id, license, status and reason) is [open-bible-catalogue.tsv](open-bible-catalogue.tsv). The owner holds Biblica's permission for content downloadable from open.bible. Anything offered only through api.bible or platform.youversion.com stays out. Each text's own license still applies and is recorded below and per item.
+[open.bible](https://open.bible/) is Biblica, Inc.'s hub for free Bible texts, audio Bibles and maps (not [openbible.info](https://www.openbible.info/), which supplies this site's cross references and places). What has been imported is listed in [OPEN_BIBLE.md](OPEN_BIBLE.md). The survey, plan, duplicates and exclusions are in [OPEN_BIBLE.md](OPEN_BIBLE.md); the per-Bible list (532 entries, with id, license, status and reason) is [open-bible-catalogue.tsv](open-bible-catalogue.tsv). The owner holds Biblica's permission for content downloadable from open.bible. Anything offered only through api.bible or platform.youversion.com stays out. Each text's own license still applies and is recorded below and per item.
 
 **How it was read.** open.bible and its download hosts weren't reachable from the research machine (2026-12-22). Pages come from Internet Archive captures; the study notes come from GitHub. Rate: under 1 request per second, generic identity `docs-survey-script/1.0`. The 2025 `robots.txt` disallows only `/wp-admin/`.
 
@@ -172,9 +172,9 @@ Not imported: Whiston's Discourse on Hades and his dissertations (not in these f
 | Non-commercial, no-derivatives, mixed labels | 59 | Entry page labels | Excluded | |
 | Audio Bibles, timing files, video | 102 in the 2025 list (319 audio in 2026) | CC labels per entry | Out of scope | |
 | Biblica Open Bible Maps (70 maps; PDF, AI, JPG, ZIP) | 1 collection | CC BY-SA, © 2023 Biblica, Inc. ([maps page](https://web.archive.org/web/20250717054331/https://open.bible/maps/)) | To add, optional (pictures only, no coordinates) | Sample `01-The-Holy-Land_relief.pdf` SHA-256 `3a9f3bd6a219f11d0674383d90ffa2e24e0f490cc7aed27742fcb19467f5e00b` |
-| Biblica Study Notes, English (751) | 1 | CC BY-SA 4.0 © 2023 Biblica Inc. ([README](https://github.com/BibleAquifer/BiblicaStudyNotes/blob/1a4501d9571f021bc99d07efb14c7bac79e5e13f/README.md)) | To add | `English-json.zip` `1a249f0e55fc1f3d3976a0ead5f3e04d3b2ab21d43162e272d3b4ce13ed74a4c` |
-| Biblica Study Notes: Book Introductions, English (66) | 1 | CC BY-SA 4.0 (same) | To add | `English-json.zip` `a95cde00919203e8f2ea5764f064bcd90fa53ae65d85c145ea9b7d408efe2dde` |
-| Biblica Study Notes: Key Terms, English (551) | 1 | CC BY-SA 4.0 (same) | To add | `English-json.zip` `c9c9849d05e34e03cfe387ef9195794445c56bd7c8460b6620bd48c70c2fe843` |
+| Biblica Study Notes, English (751) | 1 | CC BY-SA 4.0 © 2023 Biblica Inc. ([README](https://github.com/BibleAquifer/BiblicaStudyNotes/blob/1a4501d9571f021bc99d07efb14c7bac79e5e13f/README.md)) | Loaded (`biblica-notes`) | Commit pin in `config/notes.json` |
+| Biblica Study Notes: Book Introductions, English (66) | 1 | CC BY-SA 4.0 (same) | Loaded (with `biblica-notes`) | Commit pin in `config/notes.json` |
+| Biblica Study Notes: Key Terms, English (551) | 1 | CC BY-SA 4.0 (same) | Loaded (`biblica-terms`) | Commit pin in `config/notes.json` |
 | The same three in 10 other languages ("adapted ... by Mission Mutual") | 3 | CC BY-SA 4.0; method of translation not stated | Excluded until people-made is confirmed | |
 | Bible Image Library | 1 | Per image; not read | Excluded for now | |
 

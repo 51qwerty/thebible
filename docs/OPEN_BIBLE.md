@@ -1,6 +1,6 @@
 # open.bible: survey and import plan
 
-Surveyed on 2026-12-22. Nothing here is imported.
+Surveyed on 2026-12-22; what has been imported since is listed below.
 
 **Permission.** The owner holds Biblica's permission to use and download the content published on open.bible. The permission is the owner's to keep and isn't quoted here. It covers open.bible downloads only. Anything offered only through api.bible or platform.youversion.com (the NIV family and similar) stays out, because that content can't be held on the site. Each text still gets its own license check, and its credit names Biblica and links back to Biblica and to open.bible.
 
@@ -61,6 +61,16 @@ Each of these six needs the publisher's own page, or the copyright and method te
 **Publisher names.** The pages say "Rights holder", not "Provided by"; the table column is `rights_holder`. The biggest holders: Hosanna/Faith Comes By Hearing 198 (audio), The Word for the World International 149, Davar Audio Bibles 136 (audio), The Seed Company 93, Biblica, Inc. 88 (70 text to add, 15 audio, 2 with no download, 1 duplicate), Rhema for the Nations 67, eBible.org 56.
 
 **Owner action.** To import any of these, the download files are needed. `open.bible` and `downloads.open.bible` were the granted hosts. Either approve `api.open.bible` (the host the "artifactContent" links use) or save the files by hand. The exact addresses are in each entry page under "Downloads", for example the Biblica New Arabic Version USX file: `https://api.open.bible/artifactContent/c4de893e-b328-4f89-b41d-59352e4e1541` (`b17e246951402e50-rev7-release.zip`). `sources/open-bible-catalogue/pages/<slug>.md` lists every file's name and address for an entry. No Bible was imported or downloaded in this task.
+
+## Imported (OB-02, OB-03, OB-06, OB-07; 2026-12-23)
+
+- **Biblica study notes, book introductions and key terms:** see [NOTES.md](NOTES.md).
+- **54 Bibles and New Testaments** from waves 1 and 2, by `scripts/openbible.py` (entries in `config/sources.d/OB-06.json` and `OB-07.json`; zips in `sources/open.bible/`). Each zip's own metadata names CC BY or CC BY-SA. `scripts/verify/raw.py` finds every verse equal to its source.
+- **Not in the verse text:** section headings, footnotes, cross-reference lines and paragraph or poetry layout (the site stores verse by verse). Psalm titles that stand before verse 1 are shown as titles. Verses the source joins ("11-12") show under the first number.
+- **Not imported, already on the site** (99.8% or more of verses equal): New Arabic Version (`arbnav`) and the Bengali, Gujarati, Kannada, Marathi, Punjabi, Tamil, Telugu and Urdu IRV.
+- **Not imported, method not stated:** Gods Boek, Plain Indonesian, Free Easy-to-read Bible (Chinese), Ndwewe, Southern Arabic, IRV Malayalam 2025.
+- **Not imported, no licence inside the file:** Orthodox Jewish Bible, Bib Sen An (Haitian). Their open.bible pages say CC BY and CC BY-SA.
+- **Still open:** OB-04 (the other loaded duplicates), OB-05 (mixed labels), Biblica entries with no wave, and waves 3 and the maps (owner decision O4).
 
 ## What open.bible is
 

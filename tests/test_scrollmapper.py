@@ -30,7 +30,7 @@ class ScrollmapperTest(unittest.TestCase):
         for name, osis in (("Tobit", "Tob"), ("Judith", "Jdt"), ("Wisdom", "Wis"), ("Sirach", "Sir"), ("Baruch", "Bar"),
                            ("I Maccabees", "1Macc"), ("II Maccabees", "2Macc")):
             self.assertEqual(convert.scrollmapper_book(name), osis, name)
-        self.assertIsNone(convert.scrollmapper_book("III Maccabees"))
+        self.assertEqual(convert.scrollmapper_book("III Maccabees"), "3Macc")
         self.assertIsNone(convert.scrollmapper_book("Enoch"))
 
     def test_text_is_kept_with_its_brackets_and_empty_verses_are_left_out(self):

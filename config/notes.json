@@ -21,6 +21,21 @@
    "url": "https://github.com/Freely-Given-org/OET_TyndaleOpenResources",
    "ref": "a292d134da192637d41a45e2140954c8a05dc988",
    "files": ["/Tyndale Open Study Notes/StudyNotes.xml", "/Tyndale Open Study Notes/_README.txt", "/ADAPTATION_NOTICE.md", "/adaptation_log.tsv", "/LICENSE"]
+  },
+  "biblica-notes": {
+   "url": "https://github.com/BibleAquifer/BiblicaStudyNotes",
+   "ref": "1a4501d9571f021bc99d07efb14c7bac79e5e13f",
+   "files": ["/eng/json/", "/eng/metadata.json"]
+  },
+  "biblica-intros": {
+   "url": "https://github.com/BibleAquifer/BiblicaStudyNotesBookIntros",
+   "ref": "f1e56e241be2d46b51100e45f5a7f7739f10eb56",
+   "files": ["/eng/json/", "/eng/metadata.json"]
+  },
+  "biblica-terms": {
+   "url": "https://github.com/BibleAquifer/BiblicaStudyNotesKeyTerms",
+   "ref": "0252088a77d59ba116acbc163401e36173cfad04",
+   "files": ["/eng/json/", "/eng/metadata.json"]
   }
  }
 }

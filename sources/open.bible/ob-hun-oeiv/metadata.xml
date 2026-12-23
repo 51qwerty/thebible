@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="fcfc25677b0a53c9" revision="3">
+    <identification>
+      <name>Biblica® Open Hungarian New Testament: Life, Truth and Light 2003</name>
+      <nameLocal>Biblica® Nyitott Újszövetség: élet, igazság és világosság</nameLocal>
+      <description>Hungarian: Biblica® Nyitott Újszövetség: élet, igazság és világosság (New Testament)</description>
+      <abbreviation>OEIV</abbreviation>
+      <abbreviationLocal>NEIV</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>2015-10-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>fcfc25677b0a53c96854433884e787ee288862c0</id>
+        <csetId>669c55899658d2b323e28c85f6359fe9b3e676b3</csetId>
+        <name>huOEIV03</name>
+        <fullName>Biblica® Open Hungarian New Testament: Life, Truth and Light 2003</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>FYWkctfZYbDh9sSPQ</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>hun</iso>
+      <name>Hungarian</name>
+      <nameLocal>Magyar</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>hu</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>HU</iso>
+        <name>Hungary</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Mt</abbr>
+        <short>Máté</short>
+        <long>Máté evangéliuma</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mk</abbr>
+        <short>Márk</short>
+        <long>Márk evangéliuma</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Lk</abbr>
+        <short>Lukács</short>
+        <long>Lukács evangéliuma</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Jn</abbr>
+        <short>János</short>
+        <long>János evangéliuma</long>
+      </name>
+      <name id="book-act">
+        <abbr>ApCsel</abbr>
+        <short>Apostolok</short>
+        <long>Az apostolok cselekedetei</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Róm</abbr>
+        <short>Rómaiakhoz</short>
+        <long>Pál apostolnak a római gyülekezethez írt levele</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1Kor</abbr>
+        <short>1 Korintusi</short>
+        <long>Pál apostolnak a korinthusi gyülekezethez írt első levele</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2Kor</abbr>
+        <short>2 Korintusi</short>
+        <long>Pál apostolnak a korinthusi gyülekezethez írt második levele</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Gal</abbr>
+        <short>Galatákhoz</short>
+        <long>Pál apostolnak a galatákhoz írt levele</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Ef</abbr>
+        <short>Efézusiakhoz</short>
+        <long>Pál apostolnak az efezusbeliekhez írt levele</long>
+      </name>
+      <name id="book-php">
+        <abbr>Fil</abbr>
+        <short>Filippiekhez</short>
+        <long>Pál apostolnak a filippibeliekhez írt levele</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kolosséiakhoz</abbr>
+        <short>Kolosséiakhoz</short>
+        <long>Pál apostolnak a kolosséiakhoz írt levele</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1Thess</abbr>
+        <short>1 Tesszalonika</short>
+        <long>Pál apostolnak a thesszalonikai gyülekezethez írt első levele</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2Thess</abbr>
+        <short>2 Tesszalonika</short>
+        <long>Pál apostolnak a thesszalonikai gyülekezethez írt második levele</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1Tim</abbr>
+        <short>1 Timóteushoz</short>
+        <long>Pál apostolnak Timóteushoz írt első levele</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2Tim</abbr>
+        <short>2 Timóteushoz</short>
+        <long>Pál apostol Timóteushoz írt második levele</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tit</abbr>
+        <short>Titushoz</short>
+        <long>Pál apostolnak Tituszhoz írt levele</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Filem</abbr>
+        <short>Filemonhoz</short>
+        <long>Pál apostolnak Filemonhoz írt levele</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Zsid</abbr>
+        <short>Zsidókhoz</short>
+        <long>Zsidókhoz írt levél</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jak</abbr>
+        <short>Jakab</short>
+        <long>Jakab apostol levele</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1Pt</abbr>
+        <short>1 Péter</short>
+        <long>Péter apostol első levele</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2Pt</abbr>
+        <short>2 Péter</short>
+        <long>2 Péter</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1Jn</abbr>
+        <short>1 János</short>
+        <long>János apostol első levele</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2Jn</abbr>
+        <short>2 János</short>
+        <long>János apostol második levele</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3Jn</abbr>
+        <short>3 János</short>
+        <long>János Apostol Harmadik Levele</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Júd</abbr>
+        <short>Júdás</short>
+        <long>Júdás apostol levele</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Jel</abbr>
+        <short>Jelenések</short>
+        <long>A jelenések könyve</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="0c63db65255d4eef740711fa034973f1" mimeType="application/xml" size="90170" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="173ccdf5d643f5bc072a01d768775e16" mimeType="application/xml" size="22679" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="8863b4b7b0b79538e3fe9c578d3cce74" mimeType="application/xml" size="23623" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="0b388ef9ef57e5d59a0f2a119de29fd9" mimeType="application/xml" size="18800" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="78b3b779637e828e326f9e756325f8d7" mimeType="application/xml" size="23633" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="dc32eb676312a17a118d931bc1980d22" mimeType="application/xml" size="57057" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="ae5b5640ed2a4a1a620655c3c4da5b8b" mimeType="application/xml" size="3271" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="a1ff2c37534709c0f91e624394f0b930" mimeType="application/xml" size="14177" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="7397292926f2b2cca758179a8a90a00e" mimeType="application/xml" size="10501" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="0567f1133028fd145f8676379f406941" mimeType="application/xml" size="18055" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="702764838403c14f33bdf8373e04d4be" mimeType="application/xml" size="3583" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="f80f4fb8875ba1920dc5e86f7266d643" mimeType="application/xml" size="230887" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="e913a90143fce878bc9de8a3df0fa6ff" mimeType="application/xml" size="21416" uri="release/USX_1/COL.usx"/>
+      <resource checksum="f18e338d58d8a15d5125b70026916d5c" mimeType="application/xml" size="31436" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="56b69bf57f5c3a41476e03ca2fa0a153" mimeType="application/xml" size="30617" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="6ebc1a1f29f22c8d304121da13408d38" mimeType="application/xml" size="67815" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="b96ec7a4ecc67b67b2ec3303eecf3b57" mimeType="application/xml" size="22949" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="a273955a9a11bfca00dafb12fc2817b4" mimeType="application/xml" size="189849" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="1fe212ed9578240e3c517e39a309a2e7" mimeType="application/xml" size="6408" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="bd906fd9744eb403d5ccbacc88fa6627" mimeType="application/xml" size="258140" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="2f2aaea1079559a1a392287f07d249e3" mimeType="application/xml" size="246924" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="716dc972a4e8823053fd17e4f5e5e542" mimeType="application/xml" size="157848" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="424122eae6eaac8cb78251fdbb52c138" mimeType="application/xml" size="4988" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="8a1141d0ce60cba9dd644d1d5a250487" mimeType="application/xml" size="22968" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="d5da5c900df99aa90b5498d0b23c722c" mimeType="application/xml" size="104335" uri="release/USX_1/REV.usx"/>
+      <resource checksum="05a30606ec2c70b144a44f6cda1aea17" mimeType="application/xml" size="96695" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="004bcbe34991091d09260203dda930d5" mimeType="application/xml" size="10046" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="35e2cb37b75eeaa6e9616c2a9d6c9433" mimeType="application/xml" size="3488" uri="release/hun_hu.ldml"/>
+      <resource checksum="08717494caaf3afcbc3bbda0ca5de60d" mimeType="application/xml" size="107917" uri="release/styles.xml"/>
+      <resource checksum="7caca5315af64a04b301a1193f07da3a" mimeType="text/plain" size="15442" uri="release/versification.vrs"/>
+      <resource checksum="7d2d9e82021fd912ca9f793909de4c43" mimeType="application/zip" size="418323" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Hungarian New Testament: Life, Truth and Light 2003</name>
+        <nameLocal>Biblica® Nyitott Újszövetség: élet, igazság és világosság</nameLocal>
+        <description>Open Hungarian Life, Truth and Light  New Testament: (Nyitott Újszövetség: élet, igazság és világosság) 2003</description>
+        <descriptionLocal>Nyitott Újszövetség: élet, igazság és világosság (2003)</descriptionLocal>
+        <abbreviation>OEIV</abbreviation>
+        <abbreviationLocal>NEIV</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Nyitott Újszövetség: élet, igazság és világosság™</p>
+          <p>Copyright © 2003 by Biblica, Inc.</p>
+          <p>Biblica® Open Hungarian New Testament: Life, Truth and Light™</p>
+          <p>Copyright © 2003 by Biblica, Inc.</p>
+          <p>A “Biblica” egy, az USA Szabadalmi és Védjegy Hivatala által bejegyzett névjegy a Biblica, Inc. tulajdona. Felhasználása engedéllyel történt.</p>
+          <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>A mű létrejöttét a Creative Commons Attribution-ShareAlike 4‪.0 Nemzetközi Licensz (CC BY-SA) tette lehetővé. A licensz megtekintéséhez látogasson el a http://creativecommons.org/licenses/by-sa/4‪.0 honlapra, vagy írjon levelet a Creative Commons, PO Box 1866, Mountain View, CA 94042, USA. címre.</p>
+        <p>A Biblica® egy, a Biblica, Inc. által bejegyzett névjegy, és ennek a védjegynek a használata a Biblica, Inc. írásos engedélyéhez kötött. A CC BY-SA licensz értelmében lehetséges a módosítás nélküli művet másolni és továbbadni, amíg a Biblica® védjegy nem sérül. Amennyiben a másolat módosításokat, vagy fordítást tartalmaz – ami által az eredeti egy módosított változata jön létre – a Biblica® védjegyet el kell távolítani a műről. A módosításokat fel kell tüntetni a megváltozott másolati példányon, és ki kell egészíteni a kiadványt a következőkkel: “ Az eredeti, Biblica, Inc. által készített mű ingyen elérhető a www.biblica.com és az open.bible oldalról.”</p>
+        <p>A szerzői jogi tájékoztatót fel kell tüntetni a cím-, vagy a copyright oldalon, a következőképpen:</p>
+        <p>Biblica® Nyitott Újszövetség: élet, igazság és világosság™</p>
+        <p>Copyright © 2003 by Biblica, Inc.</p>
+        <p>Biblica® Open Hungarian New Testament: Life, Truth and Light™</p>
+        <p>Copyright © 2003 by Biblica, Inc.</p>
+        <p>A “Biblica” egy, az USA Szabadalmi és Védjegy Hivatala által bejegyzett névjegy a Biblica, Inc. tulajdona. Felhasználása engedéllyel történt.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <p>A módosított változatot szintén elérhetővé kell tenni a CC BY-SA licensz értelmében.</p>
+        <p>Amennyiben szeretné tájékoztatni a Biblica, Inc.-et ennek a műnek a fordításáról, úgy kérjük, lépjen velünk kapcsolatba a https://open.bible/contact-us weboldalon keresztül. </p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4‪.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Nyitott Újszövetség: élet, igazság és világosság™</p>
+        <p>Copyright © 2003 by Biblica, Inc.</p>
+        <p>Biblica® Open Hungarian New Testament: Life, Truth and Light™</p>
+        <p>Copyright © 2003 by Biblica, Inc.</p>
+        <p>A “Biblica” egy, az USA Szabadalmi és Védjegy Hivatala által bejegyzett névjegy a Biblica, Inc. tulajdona. Felhasználása engedéllyel történt.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us.</p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-01-07T21:34:26.945721</dateArchived>
+      <dateUpdated>2024-04-30T16:04:36.326437</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

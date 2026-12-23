@@ -14,6 +14,7 @@ python3 scripts/verify/notes.py        # compare content/ with sources/ (also ru
 |---|---|---|---|
 | unfoldingWord® Translation Notes, version 83 | CC BY-SA 4.0: `LICENSE.md` and `manifest.yaml` of the repository | `richmahn/en_tn` at `916ee909` (tag `v83.1`, 2024-08-05) | 97,037 notes, 66 books |
 | unfoldingWord® Translation Academy, version 14 | CC BY-SA 4.0: `LICENSE.md` and `manifest.yaml` | `richmahn/en_ta` at `5a714ee1` (2020-10-15) | 233 articles |
+| Biblica Study Notes, Book Introductions and Key Terms (English), version 1.1.2 | CC BY-SA 4.0, © 2023 Biblica Inc.: `eng/metadata.json` and the README of each repository | `BibleAquifer/BiblicaStudyNotes` at `1a4501d9`, `…BookIntros` at `f1e56e24`, `…KeyTerms` at `0252088a` | 751 notes, 66 introductions, 551 terms |
 | Tyndale Open Study Notes, release 1.25 | CC BY-SA 4.0: the publisher's `_README.txt`, kept in `sources/tyndale-notes-xml/` | Text: `Proskomma/en-x-bcvnotes-New_testament_tyndale_study-notes` at `036393fc` (all 66 books despite the name) | 16,923 notes |
 
 The unfoldingWord licence lets you redistribute the unmodified work with the trademark. If you change the wording, remove the trademark and say what you changed.
@@ -23,6 +24,10 @@ The unfoldingWord licence lets you redistribute the unmodified work with the tra
 - **No AI-written notes.** unfoldingWord's current `master` has AI-generated notes for many chapters (commit messages such as "AI TN for EZK 46"). The first such commit found is dated 2025-01-18, so the last tagged release before it is used. Don't move the pin past that date without the owner's decision.
 - **Which mirror.** `git.door43.org` couldn't be reached from the build environment. The pinned commit is in two GitHub copies (`richmahn/en_tn` and `ding0t/en_tn`); it wasn't compared with door43.org.
 - **Tyndale.** `tyndaleopenresources.com` couldn't be reached either. Proskomma's table has the text unchanged but no verse ranges or licence file. The publisher's XML is taken from `Freely-Given-org/OET_TyndaleOpenResources`, which inserted names into it (such as "Israel/Yisrael"). The importer uses the XML only for verse ranges and link targets, and requires every note to equal the XML's text apart from the insertions listed in that project's `adaptation_log.tsv`. All 16,923 match.
+
+## Biblica (OB-02, OB-03)
+
+The files are read from the pinned commits, not the release zips. The introductions show at chapter 1 with the notes; the key terms are the **Biblica Bible Dictionary** in Word Study, and a term named in a note opens in the notes pane. Every one of the 751, 66 and 551 items has the same words as its source (`scripts/verify/notes.py`). Terms named inside a term's own text show as plain words. The other languages aren't included: they say they were "adapted" by Mission Mutual, not how.
 
 ## How it is shown
 

@@ -747,6 +747,22 @@ USFM_CHARS = {"w", "wj", "add", "qs", "qac", "nd", "k", "bk", "tl", "sig", "sls"
               "xo", "xk", "xq", "xt", "xta", "xop", "xot", "xnt", "xdc", "ior", "iqt", "ndx", "cat", "sup", "w"}
 
 
+def _default_publication(path):
+    """The members a Digital Bible Library zip lists for its default publication, or None. Such a zip can hold the same
+    books twice (the whole Bible and the New Testament on its own)."""
+    p = Path(path)
+    if p.suffix.lower() != ".zip" or not p.is_file():
+        return None
+    with zipfile.ZipFile(p) as z:
+        if "metadata.xml" not in z.namelist():
+            return None
+        root = ET.fromstring(z.read("metadata.xml"))
+    for pub in root.iter("publication"):
+        if pub.get("default") == "true":
+            return {c.get("src") for c in pub.iter("content") if c.get("src")} or None
+    return None
+
+
 def usx_to_collector(path):
     """A USX file (version 2 or 3), a folder of them, or the zip of them."""
     C = Collector()
@@ -799,6 +815,8 @@ def usx_to_collector(path):
                 walk(c)
             elif t in ("note", "figure", "ms", "periph", "sidebar", "optbreak"):
                 pass
+            elif t == "char" and style == "xt":  # outside a note, a reference is part of the sentence ("see ...")
+                walk(c)
             elif t == "char":
                 M.open(style, dict(c.attrib))
                 walk(c)
@@ -807,7 +825,10 @@ def usx_to_collector(path):
                 walk(c)
             M.text(c.tail)
 
+    listed = _default_publication(path)
     for name, raw in _text_members(path, (".usx",)):
+        if listed and name not in listed:
+            continue
         found += 1
         text = _decode(raw)
         _check_chars(C, text, name)
@@ -944,7 +965,10 @@ ROMAN_PREFIX = re.compile(r"^(I{1,3})\s+(?=\S)")
 # Deuterocanonical books by the names scrollmapper uses (after "I Maccabees" becomes "1 Maccabees"). Esther and Daniel carry
 # their additions inside their own chapters in these files, so they need no entry here.
 SCROLLMAPPER_DEUTERO = {"tobit": "Tob", "judith": "Jdt", "wisdom": "Wis", "sirach": "Sir", "baruch": "Bar",
-                        "1maccabees": "1Macc", "2maccabees": "2Macc"}
+                        "1maccabees": "1Macc", "2maccabees": "2Macc",
+                        "3maccabees": "3Macc", "iiimaccabees": "3Macc", "ivmaccabees": "4Macc", "1esdras": "1Esd", "2esdras": "2Esd",
+                        "prayerofmanasses": "PrMan", "epistleofjeremiah": "EpJer", "prayerofazariah": "PrAzar", "susanna": "Sus",
+                        "belandthedragon": "Bel", "additionalpsalm": "Ps151", "esthergreek": "EsthGr", "laodiceans": "EpLao"}
 
 
 def scrollmapper_book(name):
@@ -967,7 +991,7 @@ def scrollmapper_to_tagged(path):
     """scrollmapper/bible_databases `sources/<lang>/<name>/<name>.json`: {"books": [{"name", "chapters": [{"chapter",
     "verses": [{"verse", "text"}]}]}]}. The verse text is kept exactly as the file has it, with its brackets: in this
     family of files they mark both words the translators supplied and passages the editors doubt, and one mark cannot
-    stand for both. A verse whose text is empty is left out. Books are found by name, and a name that is not one of the
+    stand for both. A verse with no letter or digit is left out. Books are found by name, and a name that is not one of the
     66 or the seven deuterocanonical books of Crampon's canon is an error rather than a guess."""
     import json
     from pathlib import Path
@@ -990,7 +1014,7 @@ def scrollmapper_to_tagged(path):
                 if k in books[osis][n]:
                     raise ValueError(f"{path}: {b['name']} {n}:{k} appears twice")
                 text = (v.get("text") or "").strip()
-                if text:
+                if any(c.isalnum() for c in text):  # "[]" and "[-]" mark a verse the edition leaves out
                     books[osis][n][k] = [[text, "", "", "", ""]]
     books = {b: {c: vs for c, vs in chs.items() if vs} for b, chs in books.items()}
     books = {b: chs for b, chs in books.items() if chs}

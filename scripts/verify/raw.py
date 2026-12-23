@@ -153,7 +153,7 @@ def read_xml(path, fmt, drop=()):
         if name in block:
             t.add(" ")
         ids = []
-        if t.cur:
+        if t.cur and not (drop and any(n in drop or f"{n}:{style(x)}" in drop for n, x in [(name, a), *((n, x) for n, x, _ in stack)])):
             if name == "w" and fmt == "usfx":
                 ids = strongs(a.get("s") or a.get("strong") or a.get("lemma"))
             elif name == "w" and fmt == "osis" and "strong" in (a.get("lemma") or "").lower():
@@ -221,7 +221,7 @@ def read_xml(path, fmt, drop=()):
 HEADINGS = set("id ide usfm sts rem h h1 h2 h3 toc1 toc2 toc3 toca1 toca2 toca3 mt mt1 mt2 mt3 mt4 mte mte1 mte2 ms ms1 ms2 ms3 mr "
                "s s1 s2 s3 s4 s5 sr r sp qa cl cd cp periph lit imt imt1 imt2 is is1 is2 ip ipi im imi ipq imq ipr iq iq1 iq2 "
                "ili ili1 ili2 iot io io1 io2 io3 ior iex ib ie esb esbe".split())
-NOTE_STYLES = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt"}
+NOTE_STYLES = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt", "fm"}  # fm: a footnote caller mark
 
 
 def read_usfm(path):
@@ -262,9 +262,20 @@ def read_usfm(path):
     return t
 
 
+def default_publication(path):
+    """The book files a Digital Bible Library zip lists for its default publication, or None where it lists none."""
+    if not zipfile.is_zipfile(path):
+        return None
+    with zipfile.ZipFile(path) as z:
+        meta = z.read("metadata.xml").decode("utf-8-sig") if "metadata.xml" in z.namelist() else ""
+    found = [p for p in re.findall(r"<publication\b[^>]*>.*?</publication>", meta, re.S) if 'default="true"' in p.split(">")[0]]
+    return set(re.findall(r'<content\b[^>]*\bsrc="([^"]+)"', found[0])) or None if found else None
+
+
 def read_usx(path):
     t = Text()
-    for name, raw in files_of(path, (".usx",)):
+    listed = default_publication(path)
+    for name, raw in [f for f in files_of(path, (".usx",)) if not listed or f[0] in listed]:
         state = {"book": None, "chapter": 0, "skip": 0, "heading": 0}
         stack = []
 
@@ -356,15 +367,26 @@ CRAMPON_ORDER = ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 
                  "Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev").split()
 
 
+# Files whose books are in an order of their own, by file name (two of them have 78 books), written out here too
+_NT = BOOKS[39:]
+FILE_ORDERS = {
+    "CSlElizabeth": (BOOKS[:14] + ["PrMan", "Ezra", "Neh", "1Esd", "Tob", "Jdt"] + BOOKS[16:22] + ["Wis", "Sir", "Isa", "Jer", "Lam", "EpJer", "Bar"]
+                     + BOOKS[25:39] + ["1Macc", "2Macc", "3Macc", "2Esd"] + _NT[:5] + _NT[19:26] + _NT[5:19] + _NT[26:]),
+    "FinBiblia": (BOOKS[:39] + "Tob Jdt EsthGr Wis Sir Bar PrAzar Sus Bel 1Macc 2Macc 1Esd PrMan Ps151 3Macc 2Esd 4Macc".split() + _NT),
+    "Wycliffe": (BOOKS[:16] + ["Tob", "Jdt"] + BOOKS[16:22] + ["Wis", "Sir"] + BOOKS[22:25] + ["Bar"] + BOOKS[25:39] + ["1Macc", "2Macc"]
+                 + _NT + ["PrMan", "1Esd", "2Esd", "Ps151", "EpLao"]),
+}
+
+
 def read_scrollmapper(path):
     """scrollmapper/bible_databases: {"books": [{"name", "chapters": [{"chapter", "verses": [{"verse", "text"}]}]}]}.
     Books are taken by their place in the file, not by name (this reader is meant to catch a wrong name reading), and the
     file must have either the 66 books of the Protestant canon in order or the 73 of CRAMPON_ORDER. Brackets stay in the text."""
     t = Text()
     books = json.loads(path.read_text(encoding="utf-8"))["books"]
-    order = {66: BOOKS, 73: CRAMPON_ORDER}.get(len(books))
-    if not order:
-        t.faults.append(f"{len(books)} books in the file, not 66 or 73")
+    order = FILE_ORDERS.get(path.stem) or {66: BOOKS, 73: CRAMPON_ORDER}.get(len(books))
+    if not order or len(order) != len(books):
+        t.faults.append(f"{len(books)} books in the file, which is not the number expected")
         return t
     for n, b in enumerate(books):
         for ch in b["chapters"]:

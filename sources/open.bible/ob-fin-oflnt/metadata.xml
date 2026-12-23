@@ -1,0 +1,396 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="c739534f6a23acb2" revision="2">
+    <identification>
+      <name>Biblica® Open Finnish Living News New Testament 1976</name>
+      <nameLocal>Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna</nameLocal>
+      <description>Finnish: Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna (New Testament)</description>
+      <descriptionLocal>Uusi testamentti</descriptionLocal>
+      <abbreviation>OFLNT</abbreviation>
+      <abbreviationLocal>AEUUT</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>1976-12-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>c739534f6a23acb2bbab2d41532c698d93b2b737</id>
+        <csetId>f29d47d6a026fef277748ffa76832b2d357ab786</csetId>
+        <name>fiOEU76</name>
+        <fullName>Biblica® Open Finnish Living News New Testament 1976</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>4G8xpEDNbGJrw2w32</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>fin</iso>
+      <name>Finnish</name>
+      <nameLocal>Suomi</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>fi</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>FI</iso>
+        <name>Finland</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Matt.</abbr>
+        <short>Matteus</short>
+        <long>Matteus</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mark.</abbr>
+        <short>Markus</short>
+        <long>Markus</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Luuk.</abbr>
+        <short>Luukas</short>
+        <long>Luukas</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Joh.</abbr>
+        <short>Johannes</short>
+        <long>Johannes</long>
+      </name>
+      <name id="book-act">
+        <abbr>Ap.t.</abbr>
+        <short>Apostolien teot</short>
+        <long>Apostolien teot</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Room.</abbr>
+        <short>Kirje Roomalaisille</short>
+        <long>Paavalin kirje roomalaisille</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1 Kor.</abbr>
+        <short>1. kirje korinttolaisille</short>
+        <long>Paavalin ensimmäinen kirje korinttolaisille</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2 Kor.</abbr>
+        <short>2. kirje korinttolaisille</short>
+        <long>Paavalin toinen kirje korinttolaisille</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Gal.</abbr>
+        <short>Kirje galatalaisille</short>
+        <long>Paavalin kirje galatalaisille</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Ef.</abbr>
+        <short>Kirje efesolaisille</short>
+        <long>Paavalin kirje efesolaisille</long>
+      </name>
+      <name id="book-php">
+        <abbr>Fil.</abbr>
+        <short>Kirje filippiläisille</short>
+        <long>Paavalin kirje filippiläisille</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kol.</abbr>
+        <short>Kirje kolossalaisille</short>
+        <long>Paavalin kirje kolossalaisille</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1 Tess.</abbr>
+        <short>1. kirje tessalonikalaisille</short>
+        <long>Paavalin ensimmäinen kirje tessalonikalaisille</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2 Tess.</abbr>
+        <short>2. kirje tessalonikalaisille</short>
+        <long>Paavalin toinen kirje tessalonikalaisille</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1 Tim.</abbr>
+        <short>1. kirje Timoteukselle</short>
+        <long>Paavalin ensimmäinen kirje Timoteukselle</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2 Tim.</abbr>
+        <short>2. kirje Timoteukselle</short>
+        <long>Paavalin toinen kirje Timoteukselle</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tiit.</abbr>
+        <short>Kirje Tiitukselle</short>
+        <long>Paavalin kirje Tiitukselle</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Filem.</abbr>
+        <short>Kirje Filemonille</short>
+        <long>Paavalin kirje Filemonille</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Hep.</abbr>
+        <short>Kirje heprealaisille</short>
+        <long>Kirje heprealaisille</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jaak.</abbr>
+        <short>Jaakobin kirje</short>
+        <long>Jaakobin kirje</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1 Piet.</abbr>
+        <short>1. Pietarin kirje</short>
+        <long>Pietarin ensimmäinen kirje</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2 Piet.</abbr>
+        <short>2. Pietarin kirje</short>
+        <long>Pietarin toinen kirje</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1 Joh.</abbr>
+        <short>1. Johanneksen kirje</short>
+        <long>Johanneksen ensimmäinen kirje</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2 Joh.</abbr>
+        <short>2. Johanneksen kirje</short>
+        <long>Johanneksen toinen kirje</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3 Joh.</abbr>
+        <short>3. Johanneksen kirje</short>
+        <long>Johanneksen kolmas kirje</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Juud.</abbr>
+        <short>Juudaan kirje</short>
+        <long>Juudaan kirje</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Ilm.</abbr>
+        <short>Johanneksen ilmestys</short>
+        <long>Johanneksen ilmestys</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="55addaa54444a2564ef0880f404d8539" mimeType="application/xml" size="106561" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="e5c481abeae4c20a8a1794710338e42b" mimeType="application/xml" size="27466" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="76ba7d1e946aea0ef2ed125d3cb0ae42" mimeType="application/xml" size="26812" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="1d6295269b734edab5a8f5676bbdabb1" mimeType="application/xml" size="18419" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="48c3b3f05460d756bdd4c9369c65da17" mimeType="application/xml" size="27140" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="886ce68abb2e3e6bf738c62f3892ec21" mimeType="application/xml" size="66250" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="9331b4005cc3b70cf11331acadf23316" mimeType="application/xml" size="3696" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="b7d84f7a1d939cbdbc52c9818f95529f" mimeType="application/xml" size="15275" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="ba3b1777dd1a0ec69c369e3b012cb433" mimeType="application/xml" size="10989" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="1d007c9a94c8488851a73269a4ae4434" mimeType="application/xml" size="19728" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="a9eebdfeaef6965aa2bf0435ff7e0af2" mimeType="application/xml" size="3698" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="d74989196df74a8bec1edc20ecfb21ce" mimeType="application/xml" size="231366" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="229a7e5192dc5a05bae0c04e630cbfa2" mimeType="application/xml" size="22847" uri="release/USX_1/COL.usx"/>
+      <resource checksum="56080468745e44eb749bd680faf90a15" mimeType="application/xml" size="37045" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="1e4b501bad89e38962802b652f03b14b" mimeType="application/xml" size="37736" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="92b2c6234c39d731a5dbe5b31d0c6d1d" mimeType="application/xml" size="74570" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="612fa5ab84491721a6f3c6715b2ee0b9" mimeType="application/xml" size="26294" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="9b22dbbe07ad0e2cc97a040cff9a5446" mimeType="application/xml" size="197226" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="3a0be0021eb1912fe5b5dc883f4f0924" mimeType="application/xml" size="7288" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="3a9d7fc4855540ec24a6f0e48a9e0a03" mimeType="application/xml" size="259906" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="3c41e5594ca8f63e794f46def1af0833" mimeType="application/xml" size="238426" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="b4711b7909cf61e4a688c3c8d7d89a59" mimeType="application/xml" size="164309" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="af79e0cecb53b525c5b05598c318c1a6" mimeType="application/xml" size="5644" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="3c1585f7d08cbc97c1c3e8fe9b780143" mimeType="application/xml" size="26008" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="d1c46d610d8c222ad1eeb518c776193a" mimeType="application/xml" size="105652" uri="release/USX_1/REV.usx"/>
+      <resource checksum="0983f900d92da365fde142680cdeb801" mimeType="application/xml" size="117417" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="f1ec63391686132b81a6b05a7cc4bdd1" mimeType="application/xml" size="11453" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="2136ac384b91a15b7d7ab43700c0f5c6" mimeType="application/xml" size="10255" uri="release/fin_fi.ldml"/>
+      <resource checksum="4721c64ff8801aa1e9081afcecd81799" mimeType="application/xml" size="106106" uri="release/styles.xml"/>
+      <resource checksum="debf9dd2eb2cbcc3304b8bfbc9c87d90" mimeType="text/plain" size="15431" uri="release/versification.vrs"/>
+      <resource checksum="c477852932176e37a9abd1e238077963" mimeType="application/zip" size="462575" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Finnish Living News New Testament</name>
+        <nameLocal>Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna</nameLocal>
+        <description>New Testament</description>
+        <descriptionLocal>Uusi testamentti</descriptionLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna™</p>
+          <p>© 1976 by Biblica, Inc.</p>
+          <p>Biblica® Open Finnish Living News New Testament™</p>
+          <p>Copyright © 1976 by Biblica, Inc.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna™</p>
+        <p>© 1976 by Biblica, Inc.</p>
+        <p>Biblica® Open Finnish Living News New Testament™</p>
+        <p>Copyright © 1976 by Biblica, Inc.</p>
+        <p>“Biblica” on Biblica, Inc:n Yhdysvaltojen Patentti- ja rekisterivirastossa rekisteröimä tavaramerkki. Tavaramerkin käyttö on luvanvaraista.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <h3>Creative Commons License</h3>
+        <p>Tämä teos on saavutettavissa Creative Commons Nimeä-JaaSamoin Kansainvälinen-lisenssin (CC BY-SA) mukaisesti. Tarkastele lisenssiä osoitteessa <a href="http://creativecommons.org/licenses/by-sa/4.0">http://creativecommons.org/licenses/by-sa/4.0</a> tai lähetä postia osoitteeseen Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® on Biblica, Inc:n rekisteröimä tavaramerkki, jonka käyttö edellyttää Biblica, Inc:n kirjallista lupaa. CC BY-SA -lisenssin ehtojen mukaisesti tämän teoksen saa kopioida ja jakaa muokkaamattomana sikäli kuin Biblica®-tavaramerkin loukkaamattomuus säilyy. Jos tästä teoksesta luodaan muokattu versio, kopio tai käännös eli johdannaisteos, Biblica®-tavaramerkki on poistettava näkyvistä. Johdannaisteoksessa on ilmoitettava tehdyt muutokset, ja alkuperäisteokseen on viitattava seuraavasti: “Biblica, Inc:n julkaisema alkuperäisteos on avoimesti saavutettavissa osoitteissa <a href="www.biblica.com">www.biblica.com</a> ja <a href="open.bible">open.bible</a>.”</p>
+        <p>Copyright-ilmoituksen on oltava näkyvissä nimiö- tai copyright-lehdellä seuraavasti:</p>
+        <p>Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna™</p>
+        <p>© 1976 by Biblica, Inc.</p>
+        <p>Biblica® Open Finnish Living News New Testament™</p>
+        <p>Copyright © 1976 by Biblica, Inc.</p>
+        <p>“Biblica” on Biblica, Inc:n Yhdysvaltojen Patentti- ja rekisterivirastossa rekisteröimä tavaramerkki. Tavaramerkin käyttö on luvanvaraista.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Johdannaisteoksen on oltava saavutettavissa samalla lisenssillä (CC BY-SA).</p>
+        <p>Teoksesta laaditusta käännöksestä voidaan niin haluttaessa ilmoittaa Biblica, Inc:lle osoitteessa <a href="https://open.bible/contact-us">https://open.bible/contact-us</a>.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit <a href="http://creativecommons.org/licenses/by-sa/4.0">http://creativecommons.org/licenses/by-sa/4.0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="www.biblica.com">www.biblica.com</a> and <a href="open.bible">open.bible</a>.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Avoin Elävä uutinen: Uusi testamentti vapaasti kerrottuna™</p>
+        <p>© 1976 by Biblica, Inc.</p>
+        <p>Biblica® Open Finnish Living News New Testament™</p>
+        <p>Copyright © 1976 by Biblica, Inc.</p>
+        <p>“Biblica” on Biblica, Inc:n Yhdysvaltojen Patentti- ja rekisterivirastossa rekisteröimä tavaramerkki. Tavaramerkin käyttö on luvanvaraista.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/contact-us">https://open.bible/contact-us</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-09-29T16:44:31.488954</dateArchived>
+      <dateUpdated>2024-04-30T15:20:55.830009</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="7d49326ef827c7d1" revision="2">
+    <identification>
+      <name>Biblica® Open Slovak Hope for All New Testament 2023</name>
+      <nameLocal>Biblica® Nádej pre každého, verejne dostupné</nameLocal>
+      <description>Slovak: Biblica® Nádej pre každého, verejne dostupné (New Testament)</description>
+      <descriptionLocal>Nový zákon</descriptionLocal>
+      <abbreviation>ONPK</abbreviation>
+      <abbreviationLocal>ONPK</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>2023-12-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>7d49326ef827c7d181dccda8c0af0bf092c74c83</id>
+        <csetId>d3b0f36b7edbce42dc551d0069280caa7215d5a6</csetId>
+        <name>skONPK23</name>
+        <fullName>Biblica® Open Slovak Hope for All New Testament 2023</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>9D2uNJdKKRpuvqJiF</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>slk</iso>
+      <name>Slovak</name>
+      <nameLocal>Slovenčina</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>sk</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>SK</iso>
+        <name>Slovakia</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Mt</abbr>
+        <short>Matúš</short>
+        <long>Evanjelium podľa Matúša</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mk</abbr>
+        <short>Marek</short>
+        <long>Evanjelium podľa Marka</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Lk</abbr>
+        <short>Lukáš</short>
+        <long>Evanjelium podľa Lukáša</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Jn</abbr>
+        <short>Ján</short>
+        <long>Evanjelium podľa Jána</long>
+      </name>
+      <name id="book-act">
+        <abbr>Sk</abbr>
+        <short>Skutky</short>
+        <long>Skutky apoštolov</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Rim</abbr>
+        <short>Rimanom</short>
+        <long>List apoštola Pavla kresťanom v~Ríme</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1 Kor</abbr>
+        <short>1 Korinťanom</short>
+        <long>Prvý list apoštola Pavla kresťanom v~Korinte</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2 Kor</abbr>
+        <short>2 Korinťanom</short>
+        <long>Druhý list apoštola Pavla kresťanom v~Korinte</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Gal</abbr>
+        <short>Galaťanom</short>
+        <long>List apoštola Pavla kresťanom v~Galácii</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Ef</abbr>
+        <short>Efezanom</short>
+        <long>List apoštola Pavla kresťanom v~Efeze</long>
+      </name>
+      <name id="book-php">
+        <abbr>Flp</abbr>
+        <short>Filipanom</short>
+        <long>List apoštola Pavla kresťanom vo Filipách</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kol</abbr>
+        <short>Kolosanom</short>
+        <long>List apoštola Pavla kresťanom v~Kolosách</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1 Tes</abbr>
+        <short>1 Tesaloničanom</short>
+        <long>Prvý list apoštola Pavla kresťanom v~Tesalonike</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2 Tes</abbr>
+        <short>2 Tesaloničanom</short>
+        <long>Druhý list apoštola Pavla kresťanom v~Tesalonike</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1 Tim</abbr>
+        <short>1 Timotejovi</short>
+        <long>Prvý list apoštola Pavla Timotejovi</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2 Tim</abbr>
+        <short>2 Timotejovi</short>
+        <long>Druhý list apoštola Pavla Timotejovi</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tít</abbr>
+        <short>Títovi</short>
+        <long>List apoštola Pavla Títovi</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Fil</abbr>
+        <short>Filemonovi</short>
+        <long>List apoštola Pavla Filemonovi</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Žid</abbr>
+        <short>Židom</short>
+        <long>List Židom</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jak</abbr>
+        <short>Jakuba</short>
+        <long>List apoštola Jakuba</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1 Pt</abbr>
+        <short>1 Petra</short>
+        <long>Prvý list apoštola Petra</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2 Pt</abbr>
+        <short>2 Petra</short>
+        <long>Druhý list apoštola Petra</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1 Jn</abbr>
+        <short>1 Jána</short>
+        <long>Prvý list apoštola Jána</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2 Jn</abbr>
+        <short>2 Jána</short>
+        <long>Druhý list apoštola Jána</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3 Jn</abbr>
+        <short>3 Jána</short>
+        <long>Tretí list apoštola Jána</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Júd</abbr>
+        <short>Júdov</short>
+        <long>Júdov list</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Zjv</abbr>
+        <short>Zjavenie</short>
+        <long>Zjavenie apoštola Jána</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="0f02a469906be14459a8c02e8e742ed9" mimeType="application/xml" size="90269" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="61fd863f6c29df0e95c993e0753ff3fd" mimeType="application/xml" size="20857" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="11c3dd06878c4dcad1506305585bf738" mimeType="application/xml" size="24390" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="7e0bcfccbe05ad0e1bb799009ae4705f" mimeType="application/xml" size="18049" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="a9f689bfffbdae65ca4773c0240cccf6" mimeType="application/xml" size="23727" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="e47b5e45b7ae8adcdfd16f2f6c249d46" mimeType="application/xml" size="56409" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="ed9f4fe55173d7f38a4f4cbe04d73f00" mimeType="application/xml" size="2867" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="31f5845108c99d8588b04e219b27945e" mimeType="application/xml" size="13844" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="58e86a55fa7ed086054b9e69452f8f57" mimeType="application/xml" size="10006" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="8ea88844e4e984a3e5c9fcb8bcb5dea9" mimeType="application/xml" size="17091" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="42f9ca1d8345db4df691a2f7d555dd8a" mimeType="application/xml" size="3476" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="d72c65dd6544b34dcf4ada085fc8e2e0" mimeType="application/xml" size="211757" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="8d5201606ce1bc12c7185d6601b1a5d7" mimeType="application/xml" size="20086" uri="release/USX_1/COL.usx"/>
+      <resource checksum="bf2dcf693ed8fd318965eb22528f44e5" mimeType="application/xml" size="30572" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="7373118f8e41b761a324834cff5bcae1" mimeType="application/xml" size="31854" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="160bb3de8af087cd34afb95e3be34f7b" mimeType="application/xml" size="63818" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="713fe8c40b2592143a4b15ce301532a1" mimeType="application/xml" size="22639" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="0e6fbca64f626d2e70d4faaa6b16121a" mimeType="application/xml" size="182390" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="e8d4dcd38b0d1cdbcc3ed212d260f151" mimeType="application/xml" size="6656" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="261884dc2af24fcbd85ee1d8e978cdf7" mimeType="application/xml" size="234500" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="95c97f982681e34f0fc25f84c66a0564" mimeType="application/xml" size="217538" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="c3380a7286a6b55e130ffec980b7986c" mimeType="application/xml" size="137110" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="3650217211564a1dfbf4be5e4e23c3f4" mimeType="application/xml" size="4749" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="e70bff13ad6a0f5193763186a1451e42" mimeType="application/xml" size="21068" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="8ac1bbf15666621ad9faff2947fe628c" mimeType="application/xml" size="91952" uri="release/USX_1/REV.usx"/>
+      <resource checksum="3cbec7338dd775aeee9aa61ae877e2a8" mimeType="application/xml" size="92973" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="c26484f382abfb35ef3e0fcd8f8faccf" mimeType="application/xml" size="10039" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="3710baebef30bd981ad09f3fdce11159" mimeType="application/xml" size="2454" uri="release/slk_sk.ldml"/>
+      <resource checksum="acab676f8be1aeb57a0d5febb54c0725" mimeType="application/xml" size="106546" uri="release/styles.xml"/>
+      <resource checksum="aff29ab64f2c231b151f9a8c1ee9e942" mimeType="text/plain" size="15442" uri="release/versification.vrs"/>
+      <resource checksum="c975995c84168ea0ca6ffeb697a41d63" mimeType="application/zip" size="443825" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Slovak Hope for All New Testament</name>
+        <nameLocal>Biblica® Nádej pre každého, verejne dostupné</nameLocal>
+        <description>Protestant NT</description>
+        <abbreviation>ONPK</abbreviation>
+        <abbreviationLocal>ONPK</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Nádej pre každého, verejne dostupné™</p>
+          <p>Copyright © 1993, 2023 od Biblica, Inc.</p>
+          <p>Biblica® Open Slovak Hope for All New Testament™</p>
+          <p>Copyright © 1993, 2023 by Biblica, Inc.</p>
+          <p>„Biblica“ je ochranná známka registrovaná na Úrade pre patenty a ochranné známky Spojených štátov amerických spoločnosťou Biblica, Inc. Použité so súhlasom spoločnosti.</p>
+          <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Nádej pre každého, verejne dostupné™</p>
+        <p>Copyright © 1993, 2023 od Biblica, Inc.</p>
+        <p>Biblica® Open Slovak Hope for All New Testament™</p>
+        <p>Copyright © 1993, 2023 by Biblica, Inc.</p>
+        <p>„Biblica“ je ochranná známka registrovaná na Úrade pre patenty a ochranné známky Spojených štátov amerických spoločnosťou Biblica, Inc. Použité so súhlasom spoločnosti.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <h3>Creative Commons License</h3>
+        <p>Táto NZ alebo „dielo“ je sprístupnené pod licenciou vlastníka Creative Commons-Zdieľanie autorských práv 4.0 Medzinárodná licencia (CC BY-SA). Ak chcete vidieť túto licenciu, navštívte stránku <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> alebo pošlite list na adresu Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>„Biblica“ je ochranná známka registrovaná spoločnosťou Biblica, Inc. Pri každom použití ochrannej známky Biblica® musíte mať písomné povolenie od spoločnosti Biblica, Inc. Máte povolenie kopírovať a šíriť toto dielo, pokiaľ ho nezmeníte a zachováte jeho názov, ktorý obsahuje ochrannú známku „Biblica®“. Zmenou alebo prekladom tohto diela vznikne odvodené dielo, ktoré si bude vyžadovať odstránenie ochrannej známky Biblica®. Pri zverejnení tohto odvodeného diela musíte uviesť, aké zmeny ste vykonali, na mieste, kde ich ľudia môžu vidieť, napríklad na webovej stránke. Musíte tiež uviesť, odkiaľ pochádza pôvodné dielo: „Pôvodné dielo od spoločnosti Biblica, Inc. je k dispozícii zdarma na <a href="https://biblica.com">www.biblica.com</a> a <a href="https://open.bible">open.bible</a>.“</p>
+        <p>Bez ohľadu na to, či toto dielo použijete bez zmien alebo vytvoríte odvodené dielo, vyhlásenie o autorských právach musí byť uvedené na titulnej alebo autorskej strane diela/odvodeného diela takto:</p>
+        <p>Biblica® Nádej pre každého, verejne dostupné™</p>
+        <p>Copyright © 1993, 2023 od Biblica, Inc.</p>
+        <p>Biblica® Open Slovak Hope for All New Testament™</p>
+        <p>Copyright © 1993, 2023 by Biblica, Inc.</p>
+        <p>„Biblica“ je ochranná známka registrovaná na Úrade pre patenty a ochranné známky Spojených štátov amerických spoločnosťou Biblica, Inc. Použité so súhlasom spoločnosti.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Svoje odvodené dielo musíte tiež ponúkať s použitím rovnakej licencie (CC BY-SA) a podľa pravidiel.</p>
+        <p>Ak chcete informovať spoločnosť Biblica, Inc. o preklade tohto diela, kontaktujte nás na adrese <a href="https://open.bible/#feedback">https://open.bible/#feedback</a>.</p>
+        <p>‪</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>‪Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="https://biblica.com/">www.biblica.com</a> and <a href="https://open.bible/">open.bible</a>.”</p>
+        <p>‪Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Nádej pre každého, verejne dostupné™</p>
+        <p>Copyright © 1993, 2023 od Biblica, Inc.</p>
+        <p>Biblica® Open Slovak Hope for All New Testament™</p>
+        <p>Copyright © 1993, 2023 by Biblica, Inc.</p>
+        <p>„Biblica“ je ochranná známka registrovaná na Úrade pre patenty a ochranné známky Spojených štátov amerických spoločnosťou Biblica, Inc. Použité so súhlasom spoločnosti.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>‪You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/#feedback">https://open.bible/#feedback</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2023-12-06T23:12:07.947122</dateArchived>
+      <dateUpdated>2024-05-02T16:31:43.393043</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

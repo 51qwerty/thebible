@@ -157,7 +157,7 @@ def main(report=False):
             fail(f"{b} should have chapters 1 to {n}: {sorted(chapters.get(b, ()))[:3]}")
     raw_exod = next(v for u, v, _ in books if u == "EXO")
     r1320 = next(t for c, lab, t in raw_exod if (c, lab) == (20, "13"))
-    here = next(k for k, lab in labels.items() if k.startswith("Exod.20.") and lab == "20:13")
+    here = "Exod.20.13"  # kept at the Greek number, so it has no label
     print(f"named places: Eccl, Neh, Dan, Esth, Ps 150 chapters, Jer 52 chapters present; raw Exod 20:13 = {r1320!r}, built as {here}")
     if r1320 != "Οὐ μοιχεύσεις." or built[tuple([here.split(".")[0], 20, int(here.split(".")[2])])] != r1320:
         fail("raw Exodus 20:13 is not 'Οὐ μοιχεύσεις.' or is not built where the label says")

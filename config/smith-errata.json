@@ -1,5 +1,5 @@
 {
- "_about": "Wrong references found in CrossWire's Smith module: [heading, book, as printed, corrected]. Applied by scripts/sword.py. Each was checked against the text of both verses; other errors may remain.",
+ "_about": "Wrong references found in CrossWire's Smith module: [heading, book, as printed, corrected]. Applied by scripts/sword.py, which keeps the printed reference and adds the corrected one after it in square brackets. Each was checked against the text of both verses; other errors may remain.",
  "errata": [
   ["Arabia", "Jer", "26:24", "25:24"],
   ["Azariah", "1Chr", "8:12", "3:12"],

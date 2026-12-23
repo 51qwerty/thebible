@@ -286,6 +286,21 @@ def notice_lines():
 SKIP = {"scripCom", "insertIndex", "pb", "added", "img", "scripContext"}
 # Whole divisions that are CCEL's own: cover art credit, its description, the generated indexes
 CCEL_OWN = re.compile(r"^(acknowledge?ments?|indexes?|index of .*|title page|cover|about this book)$", re.I)
+# <added> is what CCEL put into its file. Most of it is remarks of CCEL's editors and is left out. Some of it gives back what
+# the printed book has and CCEL's scan lost, and is kept: a quotation mark, a verse number, and in Calvin's commentaries the
+# words of Romans 2:1 and a passage marked reason="MissinginAgesdocument".
+RESTORED_MARK = re.compile(r"[\u201c\u201d]|\d+\.?")
+RESTORED_TEXT = {"Therefore inexcusable art thou, O man."}
+
+
+def restored(el):
+    text = " ".join("".join(el.itertext()).split())
+    return bool(RESTORED_MARK.fullmatch(text)) or text in RESTORED_TEXT or el.get("reason") == "MissinginAgesdocument"
+
+
+def is_block(el):
+    """A block element, or a restored <added> that holds blocks (Calvin on Deuteronomy 10:6,7: a table CCEL put back)."""
+    return el.tag in BLOCKS or (el.tag == "added" and restored(el) and any(c.tag in BLOCKS for c in el))
 
 
 def parse(data):
@@ -344,7 +359,7 @@ def inline(el, ctx, strip=True):
                 ctx.notes.append(inline(c, ctx))
             elif c.tag == "br":
                 out.append("\n")
-            elif c.tag in SKIP:
+            elif c.tag in SKIP and not (c.tag == "added" and restored(c)):
                 pass
             else:
                 walk(c)
@@ -467,7 +482,7 @@ def blocks(e, ctx):
     if e.tag == "table":
         rows = ["\u2003".join(inline(c, ctx) for c in tr if inline(c, ctx)) for tr in e.iter("tr")]
         return [r for r in rows if r]
-    if not any(c.tag in BLOCKS for c in e):
+    if not any(is_block(c) for c in e):
         before = len(ctx.notes)
         text = inline(e, ctx)
         out = [text] if text else []
@@ -480,7 +495,7 @@ def blocks(e, ctx):
     if lead:
         out.append(lead)
     for c in e:
-        if c.tag in BLOCKS:
+        if is_block(c):
             out.extend(blocks(c, ctx))
         else:
             text = inline(c, ctx)

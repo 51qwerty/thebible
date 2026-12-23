@@ -187,7 +187,7 @@ def webster():
             head, definition, wrapped = wrapped + line, None, ""
         else:
             if line.startswith("Defn: "):
-                piece = line[5:]
+                piece = line  # the label is the transcription's own, so it stays
             elif definition is not None or line.startswith(("1.", "(a)")):
                 piece = line
             elif "]1. " in line:  # JEW'S-HARP: its first sense follows the etymology on the same line

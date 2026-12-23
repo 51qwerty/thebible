@@ -43,6 +43,12 @@ class Order(unittest.TestCase):
     def test_english(self):
         self.check([ib.parse(f) for f in sorted(ib.RAW.glob("*.usfm"))])
 
+    def test_jeremiah_49_keeps_the_greek_order(self):
+        moves = ib.versify.table("lxx")
+        at = lambda c, v: ib.place(moves, "JER", "Jer", c, v)  # noqa: E731
+        self.assertEqual([at(25, 14), at(25, 20), at(30, 1), at(30, 33)],
+                         [("Jer", 49, 1), ("Jer", 49, 7), ("Jer", 49, 8), ("Jer", 49, 40)])
+
     def test_greek(self):
         self.check(lxx_greek.usfx_verses(GREEK)[0])
 

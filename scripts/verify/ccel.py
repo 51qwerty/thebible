@@ -169,7 +169,15 @@ def raw_paragraphs(text):
     """(paragraphs, footnotes) of a ThML body, outside CCEL's own divisions, as plain words."""
     body = re.search(r"<ThML\.body[^>]*>(.*)</ThML\.body>", text, re.S).group(1)
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
-    body = re.sub(r"<(added|style)\b[^>]*?(?<!/)>.*?</\1>", "", body, flags=re.S)
+    body = re.sub(r"<style\b[^>]*?(?<!/)>.*?</style>", "", body, flags=re.S)
+
+    def added(m):  # CCEL's remarks are not the book; a quotation mark, verse number or text its scan lost is
+        text = words(html.unescape(re.sub(r"<[^>]+>", "", m.group(2))))
+        keep = (re.fullmatch(r"[\u201c\u201d]|\d+\.?", text) or text == "Therefore inexcusable art thou, O man."
+                or 'reason="MissinginAgesdocument"' in m.group(1))
+        return m.group(2) if keep else ""
+
+    body = re.sub(r"<added\b([^>]*?)(?<!/)>(.*?)</added>", added, body, flags=re.S)
     kept, out_until = [], None
     pos = 0
     for m in re.finditer(r"<(/?)(div[1-6])\b([^>]*)>", body):  # cut CCEL's own divisions, nested ones included

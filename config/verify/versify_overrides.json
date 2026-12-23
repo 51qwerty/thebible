@@ -74,5 +74,11 @@
  ],
  "finbiblia1776": [
   {"book": "Wis", "own": "19:20-19:21", "kjv": "19:21", "as": "seq", "evidence": "19:20 'Sitä vastaan tulen liekki' = KJV 19:21 'the flames wasted not the flesh'; 19:21 'Herra, sinä olet kaikissa' = KJV 19:22 'For in all things, O Lord'."}
+  ],
+ "ob-ukr-onpu": [
+  {"book": "Ps", "own": "10:2-10:7", "kjv": "11:2", "as": "seq", "evidence": "Ukrainian 10:1 holds the title and KJV 11:1 together; 10:2 'Бо ось нечестиві натягують луки' = KJV 11:2 'the wicked bend their bow'; 7 verses in both."},
+  {"book": "Ps", "own": "43:22-43:27", "kjv": "44:21", "as": "seq", "evidence": "Ukrainian 43:22 'хіба Бог не виявив би цього' = KJV 44:21 'Shall not God search this out'; 43:27 'Повстань, будь нам допомогою' = KJV 44:26."},
+  {"book": "Ps", "own": "55:11-55:14", "kjv": "56:10", "as": "seq", "evidence": "Ukrainian 55:11 'На Бога, Чиє слово я прославляю' = KJV 56:10; 55:14 'Бо Ти визволив мою душу від смерті' = KJV 56:13."},
+  {"book": "Ps", "own": "141:2-141:7", "kjv": "142:2", "as": "seq", "evidence": "Ukrainian 141:1 holds the title and KJV 142:1; 141:2 'Виливаю перед Ним скаргу мою' = KJV 142:2 'I poured out my complaint'; 7 verses in both."}
  ]
 }

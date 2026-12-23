@@ -91,6 +91,10 @@ export function blocks(text) {
 export function target(url, from = {}) {
   const u = String(url).trim();
   if (/^https?:\/\/./i.test(u)) return { url: u };
+  const verse = /^bible:(\w+)\.(\d+)\.(\d+)(?:-(\d+)\.(\d+))?$/.exec(u); // Biblica's notes (scripts/studynotes.py)
+  if (verse) return { ref: { b: verse[1], c: +verse[2], v: +verse[3], ...(verse[4] === verse[2] ? { ve: +verse[5] } : {}) } };
+  const term = /^dict:([\w-]+)\/([a-z0-9]+)$/.exec(u);
+  if (term) return { dict: term[1], word: term[2] };
   const rc = /^rc:\/\/[^/]*\/ta\/man\/(\w+)\/\s*([\w-]+)/.exec(u);
   if (rc) return { article: `${rc[1]}/${rc[2].toLowerCase()}` };
   if (u.startsWith('rc:')) return null; // unfoldingWord works that are not on this site

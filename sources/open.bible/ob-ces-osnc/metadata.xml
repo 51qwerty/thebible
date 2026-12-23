@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="c0209b58481727a2" revision="6">
+    <identification>
+      <name>Biblica® Open Slovo na cestu (Czech Living New Testament)</name>
+      <nameLocal>Biblica® Open Slovo na cestu</nameLocal>
+      <description>Czech: Biblica® Open Slovo na cestu (New Testament)</description>
+      <descriptionLocal>Nového zákona</descriptionLocal>
+      <abbreviation>OSNC</abbreviation>
+      <abbreviationLocal>OSNC</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>2012-01-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>c0209b58481727a2c1125326dba9b7793278d678</id>
+        <csetId>7665a3e6c3a02e6a32662371cc87217ff73b7960</csetId>
+        <name>ceOSNC12</name>
+        <fullName>Biblica® Open Slovo na cestu (Czech Living New Testament)</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>S4Z3MMhAbNLspicyM</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>ces</iso>
+      <name>Czech</name>
+      <nameLocal>Čeština</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>cs</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>CZ</iso>
+        <name>Czechia</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Mt</abbr>
+        <short>Matouš</short>
+        <long>Evangelium podle Matouše</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mk</abbr>
+        <short>Marek</short>
+        <long>Evangelium podle Marka</long>
+      </name>
+      <name id="book-luk">
+        <abbr>L</abbr>
+        <short>Lukáš</short>
+        <long>Evangelium podle Lukáše</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>J</abbr>
+        <short>Jan</short>
+        <long>Evangelium podle Jana</long>
+      </name>
+      <name id="book-act">
+        <abbr>Sk</abbr>
+        <short>Skutky</short>
+        <long>Skutky apoštolü</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Ř</abbr>
+        <short>Římanům</short>
+        <long>List Římanům</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1K</abbr>
+        <short>1. Korintským</short>
+        <long>První list Korintským</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2K</abbr>
+        <short>2. Korintským</short>
+        <long>Druhý list Korintským</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Ga</abbr>
+        <short>Galatským</short>
+        <long>List Galatským</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Ef</abbr>
+        <short>Efezským</short>
+        <long>List Efezským</long>
+      </name>
+      <name id="book-php">
+        <abbr>Fp</abbr>
+        <short>Filipským</short>
+        <long>List Filipským</long>
+      </name>
+      <name id="book-col">
+        <abbr>Ko</abbr>
+        <short>Koloským</short>
+        <long>List Koloským</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1Te</abbr>
+        <short>1. Tesalonickým</short>
+        <long>První list Tesalonickým</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2Te</abbr>
+        <short>2. Tesalonickým</short>
+        <long>Druhý list Tesalonickým</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1Tm</abbr>
+        <short>1. Timotejovi</short>
+        <long>První list Timotejovi</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2Tm</abbr>
+        <short>2. Timotejovi</short>
+        <long>Druhý list Timotejovi</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tt</abbr>
+        <short>Titovi</short>
+        <long>List Titovi</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Fm</abbr>
+        <short>Filemonovi</short>
+        <long>List Filemonovi</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Žd</abbr>
+        <short>Židům</short>
+        <long>List Židům</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jk</abbr>
+        <short>Jakubův</short>
+        <long>List Jakubův</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1Pt</abbr>
+        <short>1. Petrův</short>
+        <long>První list Petrův</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2Pt</abbr>
+        <short>2. Petrův</short>
+        <long>Druhý list Petrův</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1J</abbr>
+        <short>1. Janův</short>
+        <long>První list Janův</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2J</abbr>
+        <short>2. Janův</short>
+        <long>Druhý list Janův</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3J</abbr>
+        <short>3. Janův</short>
+        <long>Třetí list Janův</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Ju</abbr>
+        <short>Judův</short>
+        <long>List Judův</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Zj</abbr>
+        <short>Zjevení</short>
+        <long>Zjevení Janovo</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="9227e4ff0a303402faa3a597ce5e0779" mimeType="application/xml" size="87389" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="d5732a5629ed2b8f0f4bab7ae39b7774" mimeType="application/xml" size="19590" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="57a0318a902e993d87dd3837b6fc925e" mimeType="application/xml" size="25404" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="d76b96cb5faace8be16304f103b8eac4" mimeType="application/xml" size="17752" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="1dda37ef816f1ebe4eb16cda19d738ec" mimeType="application/xml" size="22907" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="92516440f969d57be3b2d9f4c326c9f5" mimeType="application/xml" size="56294" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="0023cc0c670ffd95796f7728e8e38ad2" mimeType="application/xml" size="2816" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="fffc4628788422235b0308090e45ed32" mimeType="application/xml" size="13618" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="0b0e4567006b826517e44052de7e5642" mimeType="application/xml" size="9226" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="830d3a6bb9d2af52bc45d816c1d0a4ed" mimeType="application/xml" size="17413" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="2c9dc3e6740a35b7cd5b6ad360ea1acc" mimeType="application/xml" size="3488" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="f86ca27e8739cc3917ac2a1bbe9385cb" mimeType="application/xml" size="209652" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="78bb14bedaaa78b45d487efdbcdbea71" mimeType="application/xml" size="20148" uri="release/USX_1/COL.usx"/>
+      <resource checksum="5b581076a06ce90c5c1432df12c69089" mimeType="application/xml" size="29112" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="e4c5d58c09aa73e60497ef4535252962" mimeType="application/xml" size="31446" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="9c5ebefcc10328a59367476ad9bcab5b" mimeType="application/xml" size="64537" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="49f7a7d6924de797a0aa4f0625e5e331" mimeType="application/xml" size="22129" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="3b677dc63f8f8ac4dd93db242e9f7ab4" mimeType="application/xml" size="166551" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="d79d0c984af18af9c02d71402a8c0299" mimeType="application/xml" size="6431" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="ac072bfab56457400470e05c02927583" mimeType="application/xml" size="224120" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="813874a036f52e3b73fcee0fb9d1e3ee" mimeType="application/xml" size="214532" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="42fc4478fe58c6a7617aaaf4ceaf199f" mimeType="application/xml" size="144603" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="06efb96f92bb961424c9b538cef8848a" mimeType="application/xml" size="4650" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="b754fa1d951cb90149717ee8848b7c96" mimeType="application/xml" size="21274" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="3086200a33a819f87782a7d1751b4f9e" mimeType="application/xml" size="93393" uri="release/USX_1/REV.usx"/>
+      <resource checksum="7eb8af7f8315141b1df85d327edf82de" mimeType="application/xml" size="83798" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="de6ed6bae411d04796d4225b4f7227d6" mimeType="application/xml" size="10213" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="16a29c58006dd27cb24b27929e2aec4f" mimeType="application/xml" size="3427" uri="release/ces_cs.ldml"/>
+      <resource checksum="e8e98d846de62808389e695373f8906a" mimeType="application/xml" size="105687" uri="release/styles.xml"/>
+      <resource checksum="9e9a9f53243dc8153660d6f05fd9ce84" mimeType="text/plain" size="15417" uri="release/versification.vrs"/>
+      <resource checksum="e5d6dbeb6e970f154481a9ffb5be1718" mimeType="application/zip" size="443342" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Czech Living New Testament</name>
+        <nameLocal>Biblica® Open Slovo na cestu</nameLocal>
+        <description>New Testament</description>
+        <descriptionLocal>Nového zákona</descriptionLocal>
+        <abbreviation>OSNC</abbreviation>
+        <abbreviationLocal>OSNC</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Open Slovo na cestu™</p>
+          <p>Biblica® Open Czech Living New Testament™</p>
+          <p>Copyright © 1988, 2000, 2012 by Biblica, Inc.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Open Slovo na cestu™</p>
+        <p>Biblica® Open Czech Living New Testament™</p>
+        <p>Copyright © 1988, 2000, 2012 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <h3>Creative Commons License</h3>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4‪.0/">creativecommons.org/licenses/by-sa/4‪.0/</a><a href="https://creativecommons.org/licenses/by-sa/4‪.0/ "> </a>or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="https://www.biblica.com">www.biblica.com</a> and <a href="https://open.bible">open.bible</a>.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Open Slovo na cestu™</p>
+        <p>Biblica® Open Czech Living New Testament™</p>
+        <p>Copyright © 1988, 2000, 2012 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/contact">https://open.bible/contact</a>.</p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-05-23T16:52:37.926702</dateArchived>
+      <dateUpdated>2024-04-29T22:06:24.840408</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

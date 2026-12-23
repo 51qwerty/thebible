@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="c6f92d2fda34d59d" revision="2">
+    <identification>
+      <name>Biblica® Open Lithuanian Luke-Acts</name>
+      <nameLocal>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“</nameLocal>
+      <description>Lithuanian: Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“ (Portions)</description>
+      <descriptionLocal>Luko evangelija ir Apaštalų darbai</descriptionLocal>
+      <abbreviation>OJJP</abbreviation>
+      <abbreviationLocal>OJJP</abbreviationLocal>
+      <scope>Portions</scope>
+      <dateCompleted>1995-05-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>c6f92d2fda34d59d2d5fdd9f5b666de9436a03bb</id>
+        <csetId>6e6f91873b29e8cbf3a10fa5d50615970a4c3856</csetId>
+        <name>ltOJJP95</name>
+        <fullName>Biblica® Open Lithuanian Luke-Acts</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>JkAZeDGN9gHmjdTRt</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>lit</iso>
+      <name>Lithuanian</name>
+      <nameLocal>Lietuvių</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>lt</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>LT</iso>
+        <name>Lithuania</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-luk">
+        <abbr>Luke</abbr>
+        <short>Luke</short>
+        <long>Luke</long>
+      </name>
+      <name id="book-act">
+        <abbr>Acts</abbr>
+        <short>Acts</short>
+        <long>Acts</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="fb508892f83924f47eb0498435b82b95" mimeType="application/xml" size="208441" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="abaf551417be03ef7a1d06e84613d18a" mimeType="application/xml" size="228002" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="72d89a54428e67e8f020fbeabaccccc9" mimeType="application/xml" size="60627" uri="release/lit_lt.ldml"/>
+      <resource checksum="509e4beed68522ed487268bff3f4b2cd" mimeType="application/xml" size="106275" uri="release/styles.xml"/>
+      <resource checksum="ad829a7d2ac2acbed7a573364ce818df" mimeType="text/plain" size="15359" uri="release/versification.vrs"/>
+      <resource checksum="c7226251fbb18423e3a87bc6ef7a3265" mimeType="application/zip" size="139641" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="ACT"/>
+        <book code="LUK"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Lithuanian Luke-Acts</name>
+        <nameLocal>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“</nameLocal>
+        <description>Protestant Luke-Acts</description>
+        <abbreviation>OJJP</abbreviation>
+        <abbreviationLocal>OJJP</abbreviationLocal>
+        <canonicalContent>
+          <book code="ACT"/>
+          <book code="LUK"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“™</p>
+          <p>Autorių teisės © 1995 Biblica, Inc.</p>
+          <p>Biblica® Open Lithuanian Luke-Acts™</p>
+          <p>Copyright © 1995 by Biblica, Inc.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“™</p>
+        <p>Autorių teisės © 1995 Biblica, Inc.</p>
+        <p>Biblica® Open Lithuanian Luke-Acts™</p>
+        <p>Copyright © 1995 by Biblica, Inc.</p>
+        <p>„Biblica“ yra firmos ženklas, įregistruotas Jungtinių Valstijų patentų ir prekių ženklų biure Biblica, Inc. Naudojamas su leidimu.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <h3>Creative Commons License</h3>
+        <p>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“, arba „Kūrinys“, yra prieinamas pagal Creative Commons Attribution-ShareAlike 4.0 tarptautinę licenciją (CC BY-SA). Šią licenciją galite rasti interneto svetainėje <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> arba užsisakyti paštu, išsiuntę laišką šiuo adresu: Creative Commons, PO Box 1866, Mountain View, CA 94042, JAV</p>
+        <p>„Biblica“ yra firmos ženklas, įregistruotas Biblica, Inc. Jeigu norite naudoti Biblica® firmos ženklą, turite gauti raštišką leidimą iš Biblica, Inc. Jums leidžiama kopijuoti ir platinti šį „Kūrinį“, jei nekeičiate jo turinio ir pavadinimo. Taip pat privalote nurodyti „Biblica®“ firmos ženklą. Pakeitus šio „Kūrinio“ turinį arba išvertus jį į kitą kalbą, bus sukurtas išvestinis kūrinys, todėl turėsite pašalinti Biblica® firmos ženklą. Jei norėsite publikuoti tokį išvestinį kūrinį, turėsite nurodyti, kokius pakeitimus atlikote, kad jie būtų aiškiai matomi. Taip pat turėsite nurodyti, kur patalpintas originalus „Kūrinys“: „Originalus „Kūrinys“, priklausantis Biblica, Inc., nemokamai yra prieinamas šiose interneto svetainėse: <a href="www.biblica.com">www.biblica.com</a> ir <a href="www.open.bible">www.open.bible</a>“.</p>
+        <p>Nesvarbu, ar naudosite šį „Kūrinį“ be pakeitimų, ar kursite išvestinį kūrinį, informacija apie autorių teises turi būti pateikta tituliniame arba autorių teisių puslapyje šitokiu būdu:</p>
+        <p>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“™</p>
+        <p>Autorių teisės © 1995 Biblica, Inc.</p>
+        <p>Biblica® Open Lithuanian Luke-Acts™</p>
+        <p>Copyright © 1995 by Biblica, Inc.</p>
+        <p>„Biblica“ yra firmos ženklas, įregistruotas Jungtinių Valstijų patentų ir prekių ženklų biure Biblica, Inc. Naudojamas su leidimu.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Jūsų išvestinis darbas taip pat turės būti prieinamas pagal tą pačią licenciją (CC BY-SA) ir taisykles.</p>
+        <p>Jei ketinate išversti šį „Kūrinį“ į kitą kalbą ir norite pranešti apie tai Biblica, Inc., susiekite su mumis šiuo internetiniu adresu: <a href="https://open.bible/#feedback">https://open.bible/#feedback</a>.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="https://registry.paratext.org/projects/www.biblica.com">www.biblica.com</a> and <a href="https://registry.paratext.org/projects/www.open.bible">www.open.bible</a>.”</p>
+        <p>‪</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Naudojimo teisės atviros „Jėzus ir Jo pasekėjai“™</p>
+        <p>Autorių teisės © 1995 Biblica, Inc.</p>
+        <p>Biblica® Open Lithuanian Luke-Acts™</p>
+        <p>Copyright © 1995 by Biblica, Inc.</p>
+        <p>„Biblica“ yra firmos ženklas, įregistruotas Jungtinių Valstijų patentų ir prekių ženklų biure Biblica, Inc. Naudojamas su leidimu.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/#feedback">https://open.bible/#feedback</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2024-01-25T00:29:34.295854</dateArchived>
+      <dateUpdated>2024-04-30T16:48:49.330572</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

@@ -10,6 +10,7 @@ inserted, so it may hold more), and the verses are those the item names. Academy
 """
 import collections
 import gzip
+import html
 import json
 import re
 import sys
@@ -136,11 +137,65 @@ def academy(problems):
     return len(got)
 
 
+def aquifer(key):
+    return [x for f in sorted((RAW / key / "eng" / "json").glob("*.content.json")) for x in json.loads(f.read_text(encoding="utf-8"))]
+
+
+def bare(source_html):
+    """The paragraphs of a source item, each as its words: tags out, entities read."""
+    parts = re.split(r"</?(?:p|ul|li)\b[^>]*>", source_html)
+    return [w for w in (" ".join(html.unescape(re.sub(r"<[^>]*>", "", x)).split()) for x in parts) if w]
+
+
+def shown(note):
+    """The paragraphs the site shows for a stored note or definition: link targets and the marks of the markup out."""
+    note = re.sub(r"\[([^\]]*)\]\((?:bible|dict):[^)]*\)", r"\1", note)
+    note = re.sub(r"\{[^|{}]+\|([^{}]*)\}", r"\1", note)
+    return [w for w in (" ".join(re.sub(r"^\* |\*\*", "", x).split()) for x in note.split("\n")) if w]
+
+
+def biblica(problems):
+    """Every item of Biblica's three English sets is one entry with the same words; verses exist; term links lead somewhere."""
+    terms = json.loads((ROOT / "content" / "lexicon" / "biblica-terms" / "dictionary.json").read_text(encoding="utf-8"))
+    source = aquifer("biblica-terms")
+    if [(x["title"], bare(x["content"])) for x in source] != [(t["word"], shown(t["definition"])) for t in terms]:
+        problems.append("biblica-terms: headings or words differ from the source")
+    keys = {re.sub(r"[^a-z0-9]", "", t["word"].lower()) for t in terms}
+    got, notes, intros = {}, 0, 0
+    for path in sorted((OUT / "biblica-notes").glob("*.json.gz")):
+        book = path.name.removesuffix(".json.gz")
+        for c, e in entries(load(path)):
+            got[e["id"]] = (c, e)
+            if bad_verses(book, c, e):
+                problems.append(f"biblica-notes: {e['ref']} points at verses that do not exist")
+            if any(k not in keys for k in re.findall(r"\(dict:biblica-terms/([^)]*)\)", e["t"])):
+                problems.append(f"biblica-notes: {e['ref']} names a term that is not there")
+    for key, intro in (("biblica-notes", False), ("biblica-intros", True)):
+        for x in aquifer(key):
+            c, e = got.pop(x["content_id"], (0, None))
+            if e is None or (c is None) != intro or e["ref"] != x["title"] or shown(e["t"]) != bare(x["content"]):
+                problems.append(f"{key}: {x['title']} is missing or differs")
+                continue
+            intros += intro
+            notes += not intro
+            if not intro:  # the start of the passage (the two numbers the KJV lacks move, as for the other notes)
+                first = x["index_reference"].split("-")[0]
+                if (c, e["v"]) != (int(first[2:5]), int(first[5:])):
+                    problems.append(f"{key}: {x['title']} starts at another verse than {first}")
+    if got:
+        problems.append(f"biblica-notes: {len(got)} entries are not in the sources")
+    if (notes, intros, len(terms)) != (751, 66, 551):
+        problems.append(f"biblica: {notes} notes, {intros} introductions, {len(terms)} terms; expected 751, 66, 551")
+    return notes, intros, len(terms)
+
+
 def main():
     problems = []
     counts = uw(problems), tyndale(problems), academy(problems)
+    notes, intros, terms = biblica(problems)
     for p in problems[:30]:
         print(p)
+    print(f"Biblica: {notes} study notes, {intros} book introductions, {terms} key terms")
     print(f"{counts[0]:,} translation notes, {counts[1]:,} study notes, {counts[2]} articles; {len(problems)} problems")
     return 1 if problems else 0
 

@@ -1,6 +1,7 @@
 // Translators' notes and study notes that follow the passage, and the Translation Academy articles they point to.
 import { el, norm } from '../core/dom.js';
-import { getNotes, getArticles, itemsOf } from '../core/data.js';
+import { getNotes, getArticles, getDictionary, dictionaryIndex, itemsOf } from '../core/data.js';
+import { rich } from './markup.js';
 import { bookOf, parseOsis } from '../core/refs.js';
 import { blocks, inline, target, entriesFor, heading } from '../core/notesmd.js';
 import * as bus from '../core/bus.js';
@@ -8,7 +9,7 @@ import * as bus from '../core/bus.js';
 const library = () => itemsOf('notes').find((i) => i.kind === 'articles');
 
 // Turns parsed Markdown into elements. `links` are the references a study note marks in italics: [[label, "Gen.1.3"]].
-function renderer(ctx, from, openArticle, articles, links = []) {
+function renderer(ctx, from, openArticle, articles, links = [], openTerm = null) {
   const queue = [...links];
   const button = (label, fn) => el('button', { class: 'link', type: 'button', onclick: fn }, ...label);
   const span = (node) => {
@@ -31,6 +32,7 @@ function renderer(ctx, from, openArticle, articles, links = []) {
     }
     if (!label.length) label = [a.split('/').at(-1)];
     if (to?.ref) return button(label, () => ctx.goto(to.ref));
+    if (to?.dict && openTerm) return button(label, () => openTerm(to.dict, to.word));
     if (to?.url) return el('a', { href: to.url, target: '_blank', rel: 'noopener' }, ...label);
     return el('span', {}, ...label);
   };
@@ -97,9 +99,23 @@ export default {
         found.length ? '' : el('p', { class: 'muted' }, 'No article matches.'), credit(item));
     }
 
+    // ---- a term of a dictionary that a note names
+    async function term(dict, word) {
+      const my = ++seq;
+      const work = itemsOf('lexicon').find((i) => i.id === dict);
+      const d = work && await getDictionary(word, dict);
+      if (my !== seq) return;
+      const titles = d ? await dictionaryIndex(dict).catch(() => []) : [];
+      if (my !== seq) return;
+      out.replaceChildren(
+        el('button', { class: 'btn', type: 'button', onclick: () => draw() }, 'Back to the notes'),
+        ...(d ? [el('h2', {}, titles.find(([, k]) => k === d.word)?.[0] || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), credit(work)] : [failed()]));
+      host.scrollTop = 0;
+    }
+
     // ---- notes on the passage
     function note({ entry, chapter }, p) {
-      const r = renderer(ctx, { b: p.b, c: chapter }, article, articles, entry.l);
+      const r = renderer(ctx, { b: p.b, c: chapter }, article, articles, entry.l, term);
       const head = heading(entry, chapter, p.c);
       if (entry.v === undefined) return el('details', { class: 'entry' }, el('summary', {}, head), ...r.all(entry.t || ''));
       const hebrew = /[֐-׿]/.test(entry.q || '');
@@ -127,7 +143,7 @@ export default {
       let shown = p.v ? entriesFor(data, p.c, p.v) : all;
       if (p.v && p.ve) shown = all.filter((x) => { for (let v = p.v; v <= p.ve; v++) if (entriesFor({ c: { [x.chapter]: [x.entry] } }, p.c, v).length) return true; return false; });
       const front = p.c === 1 && !p.v ? data?.front || [] : [];
-      const r = renderer(ctx, { b: p.b, c: p.c }, article, articles);
+      const r = renderer(ctx, { b: p.b, c: p.c }, article, articles, [], term);
       out.replaceChildren(
         el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}${p.v ? `:${p.v}${p.ve ? `-${p.ve}` : ''}` : ''}`),
         caveat(item),

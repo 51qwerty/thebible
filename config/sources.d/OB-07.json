@@ -1,0 +1,310 @@
+{
+ "repos": {
+  "open.bible/ob-asm-irvasm": {
+   "url": "https://api.open.bible/artifactContent/79217c01-491f-45e3-ab20-713f07fd6c04",
+   "download": "d199679f805f5b29-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "5e6500c3644201dcdd95e232c6575704aa11e8ac642b1c9610c48a517097ddc0",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © Bridge Connectivity Solutions Pvt. Ltd. CC BY-SA 4.0."
+  },
+  "open.bible/ob-hne-osca": {
+   "url": "https://api.open.bible/artifactContent/b01ef919-4f21-44df-8e5b-d10a3fd186ac",
+   "download": "7a45ff3b316d0102-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "8f2f7358ca900a771384b786710f4dad4e3d5090fabdc9e9d3cec88308e6611c",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). कापीराईट © 2012, 2016, 2021, 2024 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-eng-t4t": {
+   "url": "https://api.open.bible/artifactContent/1382ae31-b7ed-4d0c-9078-fdd3f89fa5ae",
+   "download": "66c22495370cdfc0-rev16-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "c201508e1e3656ef5213f1615cf62d59f5fa0b90d3c5e12fc13ca06bda900b6c",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 2008-2017 Ellis W. Deibler. Released under the Creative Commons Attribution Share-Alike license 4.0. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ekk-pkp": {
+   "url": "https://api.open.bible/artifactContent/8c669d74-6f70-4868-9cc8-a85f383f32ab",
+   "download": "e1c5cd49c0757432-rev1-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "abf4bff1fe0b12db98831596e7ca67898cb956509b75b05301b030ebe95a2211",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © Sihtasutus Piibel Kõigile CC BY-SA 4.0."
+  },
+  "open.bible/ob-ewe-oecs": {
+   "url": "https://api.open.bible/artifactContent/a22ddf99-03e0-4d07-bd19-3b7c7fa3ebdd",
+   "download": "ac90bfebd4ee9c4d-rev5-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "6923e85b10779a1ae44d89d20df85e05235219510a6a82278918b70c678e1820",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Nutɔnyenye © 1988, 2006, 2020 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ckb-okss": {
+   "url": "https://api.open.bible/artifactContent/7d91eaa6-9e54-43f2-8573-6a4a12d5d902",
+   "download": "9ab28a81b9c4587d-rev5-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "b53efa4836c277bfdea50cad0f956beffc636b16a34825f73c69cbe979a6130b",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1998, 2011, 2016, 2020 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ory-irvory": {
+   "url": "https://api.open.bible/artifactContent/a154c49f-8905-40ba-a231-e4a8849eaf94",
+   "download": "03e08e889c768aa7-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "1550eb35cbaa105938b9eed94be54497cff2c0870ef0cec34814580826936d90",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © Bridge Connectivity Solutions Pvt. Ltd. CC BY-SA 4.0."
+  },
+  "open.bible/ob-gaz-onocv": {
+   "url": "https://api.open.bible/artifactContent/d6106d8b-1a10-4741-b5fb-5f6a12083cba",
+   "download": "4aa6a1001d427a40-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "3fdc0e6b2d953f5885b5e3dfbf67f60d0c7d919bb396f8fb472e89a759e747ca",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). ምርግ ሴራን ኤገመ © 2022 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-gaz-onocv-2": {
+   "url": "https://api.open.bible/artifactContent/9eb53291-aea1-4698-9a25-0fa52f055a98",
+   "download": "1849509e461c9a00-rev5-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "f123d298ffd9ee9aa77c6c7baaa90895798998e7f974da5c32478828686e316f",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Mirgi seeraan eegama © 2022 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-yom-onwm": {
+   "url": "https://api.open.bible/artifactContent/a6ccd957-904d-48cb-9087-682c00380b14",
+   "download": "6f32a206da7dffb4-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "167e01899ddad2def02e906dff7b6e2d41621cd44877f1493dfca68f93dbeaa5",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 2002 mu dizina di Biblica, Inc. CC BY-SA 4.0."
+  }
+ },
+ "items": [
+  {
+   "id": "ob-asm-irvasm",
+   "repo": "open.bible/ob-asm-irvasm",
+   "path": "d199679f805f5b29-rev4-release.zip",
+   "format": "usx",
+   "name": "Indian Revised Version (IRV) Assamese - 2019",
+   "short": "IRVAsm",
+   "lang": "as",
+   "year": 2018,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version (IRV) Assamese - 2019. © Bridge Connectivity Solutions Pvt. Ltd. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Indian Revised Version (IRV) Assamese - 2019, from Bridge Connectivity Solutions Pvt. Ltd..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/%E0%A6%87%E0%A6%A3%E0%A6%A1%E0%A7%9F%E0%A6%A8-%E0%A7%B0%E0%A6%AD%E0%A6%87%E0%A6%9A-%E0%A6%AD%E0%A7%B0%E0%A6%9A%E0%A6%A8-irv-%E0%A6%86%E0%A6%9A%E0%A6%AE%E0%A6%9A-2019",
+   "sha256": "5e6500c3644201dcdd95e232c6575704aa11e8ac642b1c9610c48a517097ddc0",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Beng"
+  },
+  {
+   "id": "ob-hne-osca",
+   "repo": "open.bible/ob-hne-osca",
+   "path": "7a45ff3b316d0102-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Chhattisgarhi Contemporary Version",
+   "short": "OSCA",
+   "lang": "hne",
+   "year": 2024,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Chhattisgarhi Contemporary Version. कापीराईट © 2012, 2016, 2021, 2024 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Chhattisgarhi Contemporary Version, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-chhattisgarhi-contemporary-version",
+   "sha256": "8f2f7358ca900a771384b786710f4dad4e3d5090fabdc9e9d3cec88308e6611c",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Deva"
+  },
+  {
+   "id": "ob-eng-t4t",
+   "repo": "open.bible/ob-eng-t4t",
+   "path": "66c22495370cdfc0-rev16-release.zip",
+   "format": "usx",
+   "name": "Translation for Translators [eng] USA",
+   "short": "T4T",
+   "lang": "en",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Translation for Translators [eng] USA. Copyright © 2008-2017 Ellis W. Deibler. Released under the Creative Commons Attribution Share-Alike license 4.0. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Translation for Translators [eng] USA, from eBible.org.",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/translation-for-translators-eng-usa",
+   "sha256": "c201508e1e3656ef5213f1615cf62d59f5fa0b90d3c5e12fc13ca06bda900b6c",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-ekk-pkp",
+   "repo": "open.bible/ob-ekk-pkp",
+   "path": "e1c5cd49c0757432-rev1-release.zip",
+   "format": "usx",
+   "name": "Piibel Kõigile",
+   "short": "PKP",
+   "lang": "et",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Piibel Kõigile. © Sihtasutus Piibel Kõigile. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Piibel Kõigile, from Sihtasutus Piibel Kõigile.",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/piibel-k%C3%B5igile",
+   "sha256": "abf4bff1fe0b12db98831596e7ca67898cb956509b75b05301b030ebe95a2211",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-ewe-oecs",
+   "repo": "open.bible/ob-ewe-oecs",
+   "path": "ac90bfebd4ee9c4d-rev5-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Ewe Contemporary Scriptures 2020",
+   "short": "OECS",
+   "lang": "ee",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Ewe Contemporary Scriptures 2020. Nutɔnyenye © 1988, 2006, 2020 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Ewe Contemporary Scriptures 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-ewe-contemporary-scriptures-2020",
+   "sha256": "6923e85b10779a1ae44d89d20df85e05235219510a6a82278918b70c678e1820",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-ckb-okss",
+   "repo": "open.bible/ob-ckb-okss",
+   "path": "9ab28a81b9c4587d-rev5-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Kurdi Sorani Standard Version 2020",
+   "short": "OKSS",
+   "lang": "ckb",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Kurdi Sorani Standard Version 2020. Copyright © 1998, 2011, 2016, 2020 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Kurdi Sorani Standard Version 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-kurdi-sorani-standard-version-2020",
+   "sha256": "b53efa4836c277bfdea50cad0f956beffc636b16a34825f73c69cbe979a6130b",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Arab"
+  },
+  {
+   "id": "ob-ory-irvory",
+   "repo": "open.bible/ob-ory-irvory",
+   "path": "03e08e889c768aa7-rev4-release.zip",
+   "format": "usx",
+   "name": "Indian Revised Version(IRV) Odia - 2021",
+   "short": "IRVOry",
+   "lang": "or",
+   "year": 2018,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version(IRV) Odia - 2021. © Bridge Connectivity Solutions Pvt. Ltd. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Indian Revised Version(IRV) Odia - 2021, from Bridge Connectivity Solutions Pvt. Ltd..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/%E0%AC%87%E0%AC%A3%E0%AC%A1%E0%AD%9F%E0%AC%A8-%E0%AC%B0%E0%AD%B1%E0%AC%87%E0%AC%B8%E0%AC%A1-%E0%AD%B1%E0%AC%B0%E0%AC%B8%E0%AC%A8-%E0%AC%93%E0%AC%A1%E0%AC%86",
+   "sha256": "1550eb35cbaa105938b9eed94be54497cff2c0870ef0cec34814580826936d90",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Orya"
+  },
+  {
+   "id": "ob-gaz-onocv",
+   "repo": "open.bible/ob-gaz-onocv",
+   "path": "4aa6a1001d427a40-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open New Oromo Contemporary Version Ethiopic 2022",
+   "short": "ONOCV",
+   "lang": "om",
+   "year": 2023,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Oromo Contemporary Version Ethiopic 2022. ምርግ ሴራን ኤገመ © 2022 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open New Oromo Contemporary Version Ethiopic 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-new-oromo-contemporary-version-ethiopic-2022",
+   "sha256": "3fdc0e6b2d953f5885b5e3dfbf67f60d0c7d919bb396f8fb472e89a759e747ca",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Ethi"
+  },
+  {
+   "id": "ob-gaz-onocv-2",
+   "repo": "open.bible/ob-gaz-onocv-2",
+   "path": "1849509e461c9a00-rev5-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open New Oromo Contemporary Version Latin 2022",
+   "short": "ONOCV",
+   "lang": "om",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Oromo Contemporary Version Latin 2022. Mirgi seeraan eegama © 2022 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open New Oromo Contemporary Version Latin 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-new-oromo-contemporary-version-latin-2022",
+   "sha256": "f123d298ffd9ee9aa77c6c7baaa90895798998e7f974da5c32478828686e316f",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Latn"
+  },
+  {
+   "id": "ob-yom-onwm",
+   "repo": "open.bible/ob-yom-onwm",
+   "path": "6f32a206da7dffb4-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Kiyombe Contemporary New Testament and Psalms 2002",
+   "short": "ONWM",
+   "lang": "yom",
+   "year": 2002,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Kiyombe Contemporary New Testament and Psalms 2002. Copyright © 2002 mu dizina di Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Kiyombe Contemporary New Testament and Psalms 2002, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-kiyombe-contemporary-new-testament-and-psalms-2002",
+   "sha256": "167e01899ddad2def02e906dff7b6e2d41621cd44877f1493dfca68f93dbeaa5",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  }
+ ]
+}

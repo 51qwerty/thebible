@@ -809,7 +809,7 @@ def build_dictionary(m):
         pick = lambda r, ks: next((r[k] for k in ks if k in r), "")  # noqa: E731
         pairs = ((pick(r, ("word", "term", "name")), pick(r, ("definition", "def", "meaning", "text"))) for r in raw)
     for word, d in pairs:
-        w = re.sub(r"[^a-z]", "", str(word).lower())
+        w = re.sub(r"[^a-z0-9]" if m.get("digits") else r"[^a-z]", "", str(word).lower())
         if w:
             d = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
             s = shards.setdefault((w + "__")[:2], {})
@@ -829,11 +829,12 @@ def build_dictionary(m):
     if m.get("index"):  # headings as printed, with the key each one is filed under
         titles = {}
         for word, _ in (raw.items() if isinstance(raw, dict) else ((r.get("word"), r) for r in raw)):
-            key = re.sub(r"[^a-z]", "", str(word).lower())
+            key = re.sub(r"[^a-z0-9]" if m.get("digits") else r"[^a-z]", "", str(word).lower())
             if key:
                 titles.setdefault(key, str(word))
         dump(OUT / "dict" / m["id"] / "_index.json", sorted(([t, k] for k, t in titles.items())), h)
-    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {})})
+    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {}),
+                                  **({"digits": True} if m.get("digits") else {})})
 
 
 # ---- word dictionaries for other languages -------------------------------------------------------------------

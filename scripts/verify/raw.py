@@ -221,7 +221,7 @@ def read_xml(path, fmt, drop=()):
 HEADINGS = set("id ide usfm sts rem h h1 h2 h3 toc1 toc2 toc3 toca1 toca2 toca3 mt mt1 mt2 mt3 mt4 mte mte1 mte2 ms ms1 ms2 ms3 mr "
                "s s1 s2 s3 s4 s5 sr r sp qa cl cd cp periph lit imt imt1 imt2 is is1 is2 ip ipi im imi ipq imq ipr iq iq1 iq2 "
                "ili ili1 ili2 iot io io1 io2 io3 ior iex ib ie esb esbe".split())
-NOTE_STYLES = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt"}
+NOTE_STYLES = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt", "fm"}  # fm: a footnote caller mark
 
 
 def read_usfm(path):
@@ -262,9 +262,20 @@ def read_usfm(path):
     return t
 
 
+def default_publication(path):
+    """The book files a Digital Bible Library zip lists for its default publication, or None where it lists none."""
+    if not zipfile.is_zipfile(path):
+        return None
+    with zipfile.ZipFile(path) as z:
+        meta = z.read("metadata.xml").decode("utf-8-sig") if "metadata.xml" in z.namelist() else ""
+    found = [p for p in re.findall(r"<publication\b[^>]*>.*?</publication>", meta, re.S) if 'default="true"' in p.split(">")[0]]
+    return set(re.findall(r'<content\b[^>]*\bsrc="([^"]+)"', found[0])) or None if found else None
+
+
 def read_usx(path):
     t = Text()
-    for name, raw in files_of(path, (".usx",)):
+    listed = default_publication(path)
+    for name, raw in [f for f in files_of(path, (".usx",)) if not listed or f[0] in listed]:
         state = {"book": None, "chapter": 0, "skip": 0, "heading": 0}
         stack = []
 

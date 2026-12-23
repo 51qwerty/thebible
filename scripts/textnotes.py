@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from canon import USFM_TO_OSIS
+from convert import _default_publication, _text_members  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 # Texts not converted from sources/ that can take italics and titles from a source of the same wording, verse by verse.
@@ -35,6 +36,12 @@ USFX_SKIP = {"fe", "x", "ef", "ex", "rem", "fig", "periph", "va", "vp", "ca", "c
 def source_of(item_id):
     """(path, format, name, titles only) of the vendored file behind a text, or None. An item of an import task's
     fragment (config/sources.d/LANG-*.json) gives psalm titles only: its headings and notes have not been reviewed."""
+    for frag in sorted((ROOT / "config" / "sources.d").glob("OB-*.json")):  # open.bible's USX: psalm titles only
+        part = json.loads(frag.read_text(encoding="utf-8"))
+        for it in part.get("items", []):
+            if it["id"] == item_id and it.get("format") == "usx":
+                path = ROOT / "sources" / it["repo"] / it["path"]
+                return (path, "usx", f"open.bible · {it['path']}", False) if path.is_file() else None
     reg = ROOT / "config" / "sources.json"
     if not reg.exists():
         return None
@@ -295,6 +302,47 @@ def added_ranges(verse, segments):
     return out
 
 
+def usx(path, g):
+    """Psalm titles (style "d") that stand before a verse; the converter leaves those out of the verse text."""
+    def words(e):
+        out = [e.text or ""]
+        for c in e:
+            if c.tag == "verse":
+                return None  # the title is a verse's own text
+            if c.tag != "note":
+                inner = words(c)
+                if inner is None:
+                    return None
+                out.append(inner)
+            out.append(c.tail or "")
+        return "".join(out)
+
+    def walk(e):
+        for c in e:
+            if c.tag == "chapter" and c.get("number"):
+                g.chapter, g.verse = int(re.match(r"\d+", c.get("number"))[0]), 0
+            elif c.tag == "verse":
+                if c.get("eid"):
+                    g.verse = 0
+                else:
+                    g.start_verse(g.chapter, int(re.match(r"\d+", c.get("number"))[0]))
+            elif c.tag == "para" and c.get("style") == "d" and not g.verse and words(c) is not None:
+                g.note("t", words(c))
+            elif c.tag != "note":
+                walk(c)
+
+    listed = _default_publication(path)
+    for name, raw in _text_members(path, (".usx",)):
+        if listed and name not in listed:
+            continue
+        root = ET.fromstring(raw.decode("utf-8-sig").encode("utf-8"))
+        book = root.find("book")
+        osis_id = book is not None and USFM_TO_OSIS.get(book.get("code", "").upper())
+        if osis_id:
+            g.start_book(osis_id)
+            walk(root)
+
+
 def collect(item_id, books, places=None):
     """Extras for one built text (`books` under the site's verse numbers, `places` from versify.to_english), with the
     name of the file they came from when that is not the text's own source. None when there is nothing to add."""
@@ -307,7 +355,7 @@ def collect(item_id, books, places=None):
     if fmt == "usfx":
         usfx(path, g, (donor or item_id) in PLAIN_TITLES)
     else:
-        (twin if fmt == "twin" else osis)(path, g)
+        {"twin": twin, "usx": usx, "osis": osis}[fmt](path, g)
     if item_id in OWN_TITLES:
         own_titles(ROOT / OWN_TITLES[item_id], g)
     out = {}

@@ -1,0 +1,502 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="6c696cd1d82e2723" revision="3">
+    <identification>
+      <name>Biblica® Open New Ukrainian Translation 2022 (New Testament and Psalms)</name>
+      <nameLocal>Бібліка ® Відкрита Новий Переклад Українською</nameLocal>
+      <description>Ukrainian: Бібліка ® Відкрита Новий Переклад Українською (New Testament+)</description>
+      <descriptionLocal>Новий Завіт і Книга Псалмів</descriptionLocal>
+      <abbreviation>ONPU</abbreviation>
+      <abbreviationLocal>ВНПУ</abbreviationLocal>
+      <scope>New Testament+</scope>
+      <dateCompleted>2022-04-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>6c696cd1d82e27233febfb578e944c78ff3d98b7</id>
+        <csetId>d987c4358ebaf4bb29b119952b99d8e241ff2dce</csetId>
+        <name>ukrOPU22</name>
+        <fullName>Biblica® Open New Ukrainian Translation 2022 (New Testament and Psalms)</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>uhHhSvaB9MMRCiE7A</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>New</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>ukr</iso>
+      <name>Ukrainian</name>
+      <nameLocal>Українська</nameLocal>
+      <script>Cyrillic</script>
+      <scriptCode>Cyrl</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>uk</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>UA</iso>
+        <name>Ukraine</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-psa">
+        <abbr>Пс.</abbr>
+        <short>Псалми</short>
+        <long>Книга Псалмів</long>
+      </name>
+      <name id="book-mat">
+        <abbr>Мт.</abbr>
+        <short>Матвія</short>
+        <long>Євангеліє від Матвія</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Мк.</abbr>
+        <short>Марка</short>
+        <long>Євангеліє від Марка</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Лк.</abbr>
+        <short>Луки</short>
+        <long>Євангеліє від Луки</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Ів.</abbr>
+        <short>Івана</short>
+        <long>Євангеліє від Івана</long>
+      </name>
+      <name id="book-act">
+        <abbr>Дії</abbr>
+        <short>Дії Апостолів</short>
+        <long>Дії Апостолів</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Рим.</abbr>
+        <short>Римлян</short>
+        <long>Послання до Римлян</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1 Кор.</abbr>
+        <short>1 Коринфян</short>
+        <long>Перше послання до Коринфян</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2 Кор.</abbr>
+        <short>2 Коринфян</short>
+        <long>Друге послання до Коринфян</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Гал.</abbr>
+        <short>Галатів</short>
+        <long>Послання до Галатів</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Еф.</abbr>
+        <short>Ефесян</short>
+        <long>Послання до Ефесян</long>
+      </name>
+      <name id="book-php">
+        <abbr>Фил.</abbr>
+        <short>Филипʼян</short>
+        <long>Послання до Филипʼян</long>
+      </name>
+      <name id="book-col">
+        <abbr>Кол.</abbr>
+        <short>Колосян</short>
+        <long>Послання до Колосян</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1 Сол.</abbr>
+        <short>1 Солунян</short>
+        <long>Перше послання до Солунян</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2 Сол.</abbr>
+        <short>2 Солунян</short>
+        <long>Друге послання до Солунян</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1 Тим.</abbr>
+        <short>1 Тимофія</short>
+        <long>Перше послання до Тимофія</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2 Тим.</abbr>
+        <short>2 Тимофія</short>
+        <long>Друге послання до Тимофія</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Тит.</abbr>
+        <short>Тита</short>
+        <long>Послання до Тита</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Филим.</abbr>
+        <short>Филимона</short>
+        <long>Послання до Филимона</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Євр.</abbr>
+        <short>Євреїв</short>
+        <long>Послання до Євреїв</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Як.</abbr>
+        <short>Якова</short>
+        <long>Послання Якова</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1 Пет.</abbr>
+        <short>1 Петра</short>
+        <long>Перше послання Петра</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2 Пет.</abbr>
+        <short>2 Петра</short>
+        <long>Друге послання Петра</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1 Ів.</abbr>
+        <short>1 Івана</short>
+        <long>Перше послання Івана</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2 Ів.</abbr>
+        <short>2 Івана</short>
+        <long>Друге послання Івана</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>З Ів.</abbr>
+        <short>3 Івана</short>
+        <long>Третє послання Івана</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Юд.</abbr>
+        <short>Юди</short>
+        <long>Послання Юди</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Об.</abbr>
+        <short>Обʼявлення</short>
+        <long>Обʼявлення</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="0e67d1b64e30164d9bd6b3d95ddd0f47" mimeType="application/xml" size="131232" uri="release/USX_3/1CO.usx"/>
+      <resource checksum="074989c4315dcd235c0b943726d9c639" mimeType="application/xml" size="34926" uri="release/USX_3/1JN.usx"/>
+      <resource checksum="8408070cfd515f555b701a033b36f3a9" mimeType="application/xml" size="36189" uri="release/USX_3/1PE.usx"/>
+      <resource checksum="9dadcb8cfd334f63d9dbb37c2d88e517" mimeType="application/xml" size="24473" uri="release/USX_3/1TH.usx"/>
+      <resource checksum="9ee3074aa3d2547eb16838b6db790474" mimeType="application/xml" size="34263" uri="release/USX_3/1TI.usx"/>
+      <resource checksum="51c758b3a26a701a4f667f514ee572a7" mimeType="application/xml" size="79230" uri="release/USX_3/2CO.usx"/>
+      <resource checksum="fa079a162a74e81dd9b730040f18ea39" mimeType="application/xml" size="5732" uri="release/USX_3/2JN.usx"/>
+      <resource checksum="409bdfc4b136ef2e54ec8ba7492454a4" mimeType="application/xml" size="22161" uri="release/USX_3/2PE.usx"/>
+      <resource checksum="933609cc0b6e75cfd5cced78d6d96be6" mimeType="application/xml" size="14131" uri="release/USX_3/2TH.usx"/>
+      <resource checksum="63efecddd17b3486903e88bee8805684" mimeType="application/xml" size="26060" uri="release/USX_3/2TI.usx"/>
+      <resource checksum="cd04c3e96f138a851e5316f4de0c17c1" mimeType="application/xml" size="5157" uri="release/USX_3/3JN.usx"/>
+      <resource checksum="21fffeaaefe7de022186a75308fd16ad" mimeType="application/xml" size="310096" uri="release/USX_3/ACT.usx"/>
+      <resource checksum="b3e25e34246843bdcda78eab86ae049d" mimeType="application/xml" size="30764" uri="release/USX_3/COL.usx"/>
+      <resource checksum="03e5a70f955e5968b8a50aff71f2d9b5" mimeType="application/xml" size="44002" uri="release/USX_3/EPH.usx"/>
+      <resource checksum="5559d8daa184b79d78dc9c37d57f88a7" mimeType="application/xml" size="45596" uri="release/USX_3/GAL.usx"/>
+      <resource checksum="7705485f637b4b35c4628d1ddbdab8ae" mimeType="application/xml" size="103813" uri="release/USX_3/HEB.usx"/>
+      <resource checksum="a8fcff60242dce0642fb65305438eb7f" mimeType="application/xml" size="35627" uri="release/USX_3/JAS.usx"/>
+      <resource checksum="9e04bf9bfbd63132336516d22ad74784" mimeType="application/xml" size="274340" uri="release/USX_3/JHN.usx"/>
+      <resource checksum="1a7064cd4e99e03450d01fab8198a601" mimeType="application/xml" size="9603" uri="release/USX_3/JUD.usx"/>
+      <resource checksum="64dfe60317a6ad68ee948dc09d2eac44" mimeType="application/xml" size="361529" uri="release/USX_3/LUK.usx"/>
+      <resource checksum="1f87dd7f460db63e28ee6a582ecef0cb" mimeType="application/xml" size="350227" uri="release/USX_3/MAT.usx"/>
+      <resource checksum="5cd89f57b2ce87cc14cab60ffaa6669a" mimeType="application/xml" size="215699" uri="release/USX_3/MRK.usx"/>
+      <resource checksum="e2b01ed444d31c0cf900447bdb3fb178" mimeType="application/xml" size="7127" uri="release/USX_3/PHM.usx"/>
+      <resource checksum="e06c6e1fe4b2595ccc4d02744d30ef36" mimeType="application/xml" size="32297" uri="release/USX_3/PHP.usx"/>
+      <resource checksum="bb9e87ee28736a902b2f5129e02ca209" mimeType="application/xml" size="920207" uri="release/USX_3/PSA.usx"/>
+      <resource checksum="e7f9e8bd25269770ecf0efecd6c56f91" mimeType="application/xml" size="153502" uri="release/USX_3/REV.usx"/>
+      <resource checksum="daa946f17dca32c3d71ce2077b27ab63" mimeType="application/xml" size="138996" uri="release/USX_3/ROM.usx"/>
+      <resource checksum="bcec8eb23f07506250e3aebfe1695195" mimeType="application/xml" size="14837" uri="release/USX_3/TIT.usx"/>
+      <resource checksum="0e67d1b64e30164d9bd6b3d95ddd0f47" mimeType="application/xml" size="131232" uri="release/USX_4/1CO.usx"/>
+      <resource checksum="074989c4315dcd235c0b943726d9c639" mimeType="application/xml" size="34926" uri="release/USX_4/1JN.usx"/>
+      <resource checksum="8408070cfd515f555b701a033b36f3a9" mimeType="application/xml" size="36189" uri="release/USX_4/1PE.usx"/>
+      <resource checksum="9dadcb8cfd334f63d9dbb37c2d88e517" mimeType="application/xml" size="24473" uri="release/USX_4/1TH.usx"/>
+      <resource checksum="9ee3074aa3d2547eb16838b6db790474" mimeType="application/xml" size="34263" uri="release/USX_4/1TI.usx"/>
+      <resource checksum="51c758b3a26a701a4f667f514ee572a7" mimeType="application/xml" size="79230" uri="release/USX_4/2CO.usx"/>
+      <resource checksum="fa079a162a74e81dd9b730040f18ea39" mimeType="application/xml" size="5732" uri="release/USX_4/2JN.usx"/>
+      <resource checksum="409bdfc4b136ef2e54ec8ba7492454a4" mimeType="application/xml" size="22161" uri="release/USX_4/2PE.usx"/>
+      <resource checksum="933609cc0b6e75cfd5cced78d6d96be6" mimeType="application/xml" size="14131" uri="release/USX_4/2TH.usx"/>
+      <resource checksum="63efecddd17b3486903e88bee8805684" mimeType="application/xml" size="26060" uri="release/USX_4/2TI.usx"/>
+      <resource checksum="cd04c3e96f138a851e5316f4de0c17c1" mimeType="application/xml" size="5157" uri="release/USX_4/3JN.usx"/>
+      <resource checksum="21fffeaaefe7de022186a75308fd16ad" mimeType="application/xml" size="310096" uri="release/USX_4/ACT.usx"/>
+      <resource checksum="b3e25e34246843bdcda78eab86ae049d" mimeType="application/xml" size="30764" uri="release/USX_4/COL.usx"/>
+      <resource checksum="03e5a70f955e5968b8a50aff71f2d9b5" mimeType="application/xml" size="44002" uri="release/USX_4/EPH.usx"/>
+      <resource checksum="5559d8daa184b79d78dc9c37d57f88a7" mimeType="application/xml" size="45596" uri="release/USX_4/GAL.usx"/>
+      <resource checksum="7705485f637b4b35c4628d1ddbdab8ae" mimeType="application/xml" size="103813" uri="release/USX_4/HEB.usx"/>
+      <resource checksum="a8fcff60242dce0642fb65305438eb7f" mimeType="application/xml" size="35627" uri="release/USX_4/JAS.usx"/>
+      <resource checksum="9e04bf9bfbd63132336516d22ad74784" mimeType="application/xml" size="274340" uri="release/USX_4/JHN.usx"/>
+      <resource checksum="1a7064cd4e99e03450d01fab8198a601" mimeType="application/xml" size="9603" uri="release/USX_4/JUD.usx"/>
+      <resource checksum="64dfe60317a6ad68ee948dc09d2eac44" mimeType="application/xml" size="361529" uri="release/USX_4/LUK.usx"/>
+      <resource checksum="1f87dd7f460db63e28ee6a582ecef0cb" mimeType="application/xml" size="350227" uri="release/USX_4/MAT.usx"/>
+      <resource checksum="5cd89f57b2ce87cc14cab60ffaa6669a" mimeType="application/xml" size="215699" uri="release/USX_4/MRK.usx"/>
+      <resource checksum="e2b01ed444d31c0cf900447bdb3fb178" mimeType="application/xml" size="7127" uri="release/USX_4/PHM.usx"/>
+      <resource checksum="e06c6e1fe4b2595ccc4d02744d30ef36" mimeType="application/xml" size="32297" uri="release/USX_4/PHP.usx"/>
+      <resource checksum="e7f9e8bd25269770ecf0efecd6c56f91" mimeType="application/xml" size="153502" uri="release/USX_4/REV.usx"/>
+      <resource checksum="daa946f17dca32c3d71ce2077b27ab63" mimeType="application/xml" size="138996" uri="release/USX_4/ROM.usx"/>
+      <resource checksum="bcec8eb23f07506250e3aebfe1695195" mimeType="application/xml" size="14837" uri="release/USX_4/TIT.usx"/>
+      <resource checksum="b33ba0dd380e5f4c9071a5ca1fc50dc3" mimeType="application/xml" size="106060" uri="release/styles.xml"/>
+      <resource checksum="c413c16e0396004e1408b918aeaf9811" mimeType="application/xml" size="3069" uri="release/ukr_uk.ldml"/>
+      <resource checksum="187921ba5f9dc62ae5cfb9a497a9ecac" mimeType="text/plain" size="13040" uri="release/versification.vrs"/>
+      <resource checksum="0921649b659cddab5d21eb21441f9cde" mimeType="application/zip" size="601416" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="PSA"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p3" default="true">
+        <name>Biblica® Open New Ukrainian Translation 2022</name>
+        <nameLocal>Бібліка ® Відкрита Новий Переклад Українською 2022</nameLocal>
+        <description>New Testament and Psalms</description>
+        <descriptionLocal>Новий Заповіт і Книга Псалмів</descriptionLocal>
+        <abbreviation>ONPU</abbreviation>
+        <abbreviationLocal>ВНПУ</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="PSA"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_3/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_3/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_3/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_3/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_3/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_3/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_3/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_3/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_3/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_3/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_3/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_3/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_3/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_3/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_3/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_3/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_3/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_3/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_3/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_3/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_3/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_3/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_3/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_3/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_3/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_3/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_3/REV.usx" role="REV"/>
+          <content name="book-psa" src="release/USX_3/PSA.usx" role="PSA"/>
+        </structure>
+      </publication>
+      <publication id="p4">
+        <name>Biblica® Open New Ukrainian Translation 2022</name>
+        <nameLocal>Бібліка ® Відкрита Новий Переклад Українською 2022</nameLocal>
+        <description>New Testament</description>
+        <descriptionLocal>Новий Заповіт</descriptionLocal>
+        <abbreviation>ONPU</abbreviation>
+        <abbreviationLocal>ВНПУ</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_4/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_4/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_4/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_4/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_4/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_4/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_4/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_4/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_4/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_4/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_4/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_4/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_4/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_4/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_4/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_4/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_4/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_4/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_4/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_4/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_4/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_4/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_4/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_4/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_4/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_4/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_4/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Новий Завіт і Книга Псалмів, Бібліка ® Відкрита Новий Переклад Українською™</p>
+          <p>© 2022 Biblica, Inc.</p>
+          <p/>
+          <p>New Testament and Psalms, Biblica® Open New Ukrainian Translation™</p>
+          <p>Copyright © 2022 by Biblica, Inc. </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Новий Завіт і Книга Псалмів, Бібліка ® Відкрита Новий Переклад Українською™</p>
+        <p>© 2022 Biblica, Inc.</p>
+        <p/>
+        <p>New Testament and Psalms, Biblica® Open New Ukrainian Translation™</p>
+        <p>Copyright © 2022 by Biblica, Inc.</p>
+        <p/>
+        <p>«Biblica» (Бібліка) є товарним знаком, зареєстрованим у бюро патентів та торгових марок США компанією «Biblica, Inc.» Використовується з дозволу.</p>
+        <p/>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p/>
+        <h3>Creative Commons License</h3>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4‪.0">https://creativecommons.org/licenses/by-sa/4‪.0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p/>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="https://www.biblica.com">www.biblica.com</a> and <a href="https://open.bible">open.bible</a>.”</p>
+        <p>‪</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p/>
+        <p>Новий Завіт і Книга Псалмів, Бібліка ® Відкрита Новий Переклад Українською™</p>
+        <p>© 2022 Biblica, Inc.</p>
+        <p/>
+        <p>New Testament and Psalms, Biblica® Open New Ukrainian Translation™</p>
+        <p>Copyright © 2022 by Biblica, Inc.</p>
+        <p/>
+        <p>«Biblica» (Бібліка) є товарною знакою зареєстрованою в бюро патентів та торгових марок США компанією «Biblica, Inc.» Використовуються з дозволу.</p>
+        <p/>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p/>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p/>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/contact-us">https://open.bible/contact-us</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-08-17T21:26:55.248006</dateArchived>
+      <dateUpdated>2024-05-02T16:46:31.835815</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

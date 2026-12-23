@@ -166,7 +166,9 @@ export const dictionaryIndex = (dictId) => getJSON(url('dict', dictId, '_index.j
 export async function getDictionary(word, dictId) {
   const d = dictOf(dictId);
   if (!d) return null;
-  for (const f of forms(word)) {
+  // A work whose headings have numbers ("666", "AD 70") keys them with the digits kept.
+  const exact = d.features?.digits ? [String(word).toLowerCase().replace(/[^a-z0-9]/g, '')] : [];
+  for (const f of new Set([...exact, ...forms(word)])) {
     try {
       const s = await getJSON(url('dict', d.id, `${dictKey(d, f)}.json`));
       if (s[f]) return { word: f, text: s[f], source: d.name };

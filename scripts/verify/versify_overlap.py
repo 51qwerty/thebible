@@ -49,6 +49,8 @@ def scores(tid):
     after = to_english(books, meta["versification"], overrides_for(tid, books))[0]
     out = []
     for b, c in chapters(tid):
+        if b not in kjv:  # deuterocanon: the KJV file here has none, so there is nothing to compare with
+            continue
         row = []
         for conv in (before, after):
             ch, ref = conv.get(b, [])[c - 1:c], kjv[b][c - 1]

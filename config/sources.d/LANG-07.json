@@ -1,0 +1,51 @@
+{
+ "items": [
+  {
+   "id": "geneva1599",
+   "repo": "scrollmapper",
+   "path": "sources/en/Geneva1599/Geneva1599.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/en/Geneva1599/Geneva1599.json",
+    "/sources/en/Geneva1599/README.md"
+   ],
+   "name": "Geneva Bible 1599",
+   "short": "GNV",
+   "lang": "en",
+   "year": 1599,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Geneva Bible, 1599. Public domain, as stated in CrossWire's geneva1599.conf and in scrollmapper's README for the file.",
+   "description": "The Geneva Bible of 1599, 66 books, in its old spelling.",
+   "type": "translation",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. The file has 31,104 verse slots; 40 are empty in the source and are left out (31,064 stored). Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "94258cf6fd486759b4b7ad2af7186b49eff2e85b595bdce89fd5e0e6c226cf0d",
+   "versification": "vul"
+  },
+  {
+   "id": "wycliffe",
+   "repo": "scrollmapper",
+   "path": "sources/enm/Wycliffe/Wycliffe.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/enm/Wycliffe/Wycliffe.json",
+    "/sources/enm/Wycliffe/README.md"
+   ],
+   "name": "Wycliffe Bible (about 1395)",
+   "short": "WYC",
+   "lang": "enm",
+   "year": 1395,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "The Bible translated by John Wycliffe and his followers, about 1395. CC BY-SA 4.0, as stated in scrollmapper's README for the file and in CrossWire's wycliffe.conf. Verses are renumbered to match the other Bibles here; no wording is changed.",
+   "description": "The Middle English Bible of John Wycliffe and his followers, with the books of the Latin Bible.",
+   "type": "translation",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. The book names that have no verse text in the file (II Esdras and the additional psalm) are not stored. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "61a5deb8ce52cb08d86f6823f40a370bd1e1428019dfd59fefadf440aedb6a3c",
+   "versification": "vul"
+  }
+ ]
+}

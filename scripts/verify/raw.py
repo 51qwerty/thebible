@@ -367,15 +367,26 @@ CRAMPON_ORDER = ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 
                  "Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev").split()
 
 
+# Files whose books are in an order of their own, by file name (two of them have 78 books), written out here too
+_NT = BOOKS[39:]
+FILE_ORDERS = {
+    "CSlElizabeth": (BOOKS[:14] + ["PrMan", "Ezra", "Neh", "1Esd", "Tob", "Jdt"] + BOOKS[16:22] + ["Wis", "Sir", "Isa", "Jer", "Lam", "EpJer", "Bar"]
+                     + BOOKS[25:39] + ["1Macc", "2Macc", "3Macc", "2Esd"] + _NT[:5] + _NT[19:26] + _NT[5:19] + _NT[26:]),
+    "FinBiblia": (BOOKS[:39] + "Tob Jdt EsthGr Wis Sir Bar PrAzar Sus Bel 1Macc 2Macc 1Esd PrMan Ps151 3Macc 2Esd 4Macc".split() + _NT),
+    "Wycliffe": (BOOKS[:16] + ["Tob", "Jdt"] + BOOKS[16:22] + ["Wis", "Sir"] + BOOKS[22:25] + ["Bar"] + BOOKS[25:39] + ["1Macc", "2Macc"]
+                 + _NT + ["PrMan", "1Esd", "2Esd", "Ps151", "EpLao"]),
+}
+
+
 def read_scrollmapper(path):
     """scrollmapper/bible_databases: {"books": [{"name", "chapters": [{"chapter", "verses": [{"verse", "text"}]}]}]}.
     Books are taken by their place in the file, not by name (this reader is meant to catch a wrong name reading), and the
     file must have either the 66 books of the Protestant canon in order or the 73 of CRAMPON_ORDER. Brackets stay in the text."""
     t = Text()
     books = json.loads(path.read_text(encoding="utf-8"))["books"]
-    order = {66: BOOKS, 73: CRAMPON_ORDER}.get(len(books))
-    if not order:
-        t.faults.append(f"{len(books)} books in the file, not 66 or 73")
+    order = FILE_ORDERS.get(path.stem) or {66: BOOKS, 73: CRAMPON_ORDER}.get(len(books))
+    if not order or len(order) != len(books):
+        t.faults.append(f"{len(books)} books in the file, which is not the number expected")
         return t
     for n, b in enumerate(books):
         for ch in b["chapters"]:

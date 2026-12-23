@@ -965,7 +965,10 @@ ROMAN_PREFIX = re.compile(r"^(I{1,3})\s+(?=\S)")
 # Deuterocanonical books by the names scrollmapper uses (after "I Maccabees" becomes "1 Maccabees"). Esther and Daniel carry
 # their additions inside their own chapters in these files, so they need no entry here.
 SCROLLMAPPER_DEUTERO = {"tobit": "Tob", "judith": "Jdt", "wisdom": "Wis", "sirach": "Sir", "baruch": "Bar",
-                        "1maccabees": "1Macc", "2maccabees": "2Macc"}
+                        "1maccabees": "1Macc", "2maccabees": "2Macc",
+                        "3maccabees": "3Macc", "iiimaccabees": "3Macc", "ivmaccabees": "4Macc", "1esdras": "1Esd", "2esdras": "2Esd",
+                        "prayerofmanasses": "PrMan", "epistleofjeremiah": "EpJer", "prayerofazariah": "PrAzar", "susanna": "Sus",
+                        "belandthedragon": "Bel", "additionalpsalm": "Ps151", "esthergreek": "EsthGr", "laodiceans": "EpLao"}
 
 
 def scrollmapper_book(name):
@@ -988,7 +991,7 @@ def scrollmapper_to_tagged(path):
     """scrollmapper/bible_databases `sources/<lang>/<name>/<name>.json`: {"books": [{"name", "chapters": [{"chapter",
     "verses": [{"verse", "text"}]}]}]}. The verse text is kept exactly as the file has it, with its brackets: in this
     family of files they mark both words the translators supplied and passages the editors doubt, and one mark cannot
-    stand for both. A verse whose text is empty is left out. Books are found by name, and a name that is not one of the
+    stand for both. A verse with no letter or digit is left out. Books are found by name, and a name that is not one of the
     66 or the seven deuterocanonical books of Crampon's canon is an error rather than a guess."""
     import json
     from pathlib import Path
@@ -1011,7 +1014,7 @@ def scrollmapper_to_tagged(path):
                 if k in books[osis][n]:
                     raise ValueError(f"{path}: {b['name']} {n}:{k} appears twice")
                 text = (v.get("text") or "").strip()
-                if text:
+                if any(c.isalnum() for c in text):  # "[]" and "[-]" mark a verse the edition leaves out
                     books[osis][n][k] = [[text, "", "", "", ""]]
     books = {b: {c: vs for c, vs in chs.items() if vs} for b, chs in books.items()}
     books = {b: chs for b, chs in books.items() if chs}

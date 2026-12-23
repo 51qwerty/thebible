@@ -9,7 +9,8 @@ This page replaces no other. The reasons and evidence stay in [BIBLES.md](BIBLES
 Merged into `word_lookup` by 2026-12-22:
 
 - Wave 1, all of it: INFRA-01, INFRA-02, DUP-01, IMP-01, IMP-02, LANG-01, LOOK-01, QA-01, QA-02.
-- Wave 2, in part: LIB-01, LANG-02, LANG-03, LANG-04, LANG-05, LANG-06, OB-01, CCEL-01. Still to do: HOST-01, HOST-02, LANG-07 to LANG-09, OB-02, OB-03, QA-03.
+- Wave 2, in part: LIB-01, LANG-02 to LANG-09, OB-01, OB-02, OB-03, CCEL-01. Still to do: HOST-01, HOST-02, QA-03.
+- LANG-11, the eBible long tail (2026-12-23).
 - Wave 3, in part: CCEL-02 to CCEL-05, and CCEL-06 without Schaff's Creeds of Christendom (the 1931 text; public domain in the US from 2027-01-01).
 - Wave 4, in part: CCEL-07. See [CCEL.md](CCEL.md#what-was-imported-ccel-03-to-ccel-07).
 - Wave 2 and 3, open.bible (2026-12-23): OB-02, OB-03, OB-06, and OB-07 except the entries listed in [OPEN_BIBLE.md](OPEN_BIBLE.md#imported-ob-02-ob-03-ob-06-ob-07-2026-12-23).

@@ -63,7 +63,18 @@
   "bkr, swedish and karoli Acts 19:40, danish Prov 30:32 (2026-12-22)": "The text has one verse where the KJV has two at the end of a chapter; nothing after it has to move, and the split point inside the verse is not marked in the text, so nothing was changed. KJV 19:41 (Acts) and 30:33 (Prov) stay empty in these texts.",
   "danish1871 chapter ends (2026-12-22)": "Where an override above says a verse 'also holds' the next KJV verse(s) (Num 30:16, 1 Sam 24:22, Job 39:30 and 40:24, Dan 6:28, Hos 12:14 and 14:9, Jonah 2:10, Nah 2:13, Zech 2:13), the own verse is placed at the first KJV verse of the pair and the later KJV verses stay empty, for the same reason.",
   "danish, danish1871, bkr, swedish and karoli, Job (2026-12-22)": "Placed by reading the chapter beginnings, the answers of God and Job, and the animals of Job 39-41 (see the entries above). A speaker's check of the changed chapters is owner check C9."
- },
+ } ,
+ "norsmb": [
+  {"book": "Joel", "own": "3:6-3:21", "kjv": "3:1", "as": "seq", "evidence": "The file's Joel 3 holds the edition's Hebrew chapter 3 (verses 1-5, KJV 2:28-32) and then chapter 4: 3:6 'For sjaa, i dei dagarne' = KJV 3:1 'For, behold, in those days'. 3:21 holds the rest of the chapter and is shown at KJV 3:16."}
+ ],
+ "cslelizabeth": [
+  {"book": "Ps", "own": "55:11-55:14", "kjv": "56:10", "as": "seq", "evidence": "Slavonic 55:11 'О Бозе похвалю глагол' = KJV 56:10 'In God will I praise his word'; 55:14 'яко избавил еси душу мою от смерти' = KJV 56:13 'For thou hast delivered my soul from death'."},
+  {"book": "Wis", "own": "19:20-19:21", "kjv": "19:21", "as": "seq", "evidence": "19:20 'Пламень вопреки' = KJV 19:21 'the flames wasted not the flesh'; 19:21 'По всему бо, Господи' = KJV 19:22 'For in all things, O Lord'."},
+  {"book": "Ps", "own": "43:22-43:27", "kjv": "44:21", "as": "seq", "evidence": "Slavonic Psalm 43 has 27 verses, one more than the Vulgate table expects: 43:22 'не Бог ли взыщет сих' = KJV 44:21 'Shall not God search this out', 43:23 = KJV 44:22 'for thy sake are we killed', 43:27 = KJV 44:26 'Arise for our help'."}
+ ],
+ "finbiblia1776": [
+  {"book": "Wis", "own": "19:20-19:21", "kjv": "19:21", "as": "seq", "evidence": "19:20 'Sitä vastaan tulen liekki' = KJV 19:21 'the flames wasted not the flesh'; 19:21 'Herra, sinä olet kaikissa' = KJV 19:22 'For in all things, O Lord'."}
+  ],
  "ob-ukr-onpu": [
   {"book": "Ps", "own": "10:2-10:7", "kjv": "11:2", "as": "seq", "evidence": "Ukrainian 10:1 holds the title and KJV 11:1 together; 10:2 'Бо ось нечестиві натягують луки' = KJV 11:2 'the wicked bend their bow'; 7 verses in both."},
   {"book": "Ps", "own": "43:22-43:27", "kjv": "44:21", "as": "seq", "evidence": "Ukrainian 43:22 'хіба Бог не виявив би цього' = KJV 44:21 'Shall not God search this out'; 43:27 'Повстань, будь нам допомогою' = KJV 44:26."},

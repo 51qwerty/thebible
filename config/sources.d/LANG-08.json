@@ -1,0 +1,96 @@
+{
+ "items": [
+  {
+   "id": "karlxii",
+   "repo": "scrollmapper",
+   "path": "sources/sv/SweKarlXII1873/SweKarlXII1873.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/sv/SweKarlXII1873/SweKarlXII1873.json",
+    "/sources/sv/SweKarlXII1873/README.md"
+   ],
+   "name": "Swedish Bible of Charles XII (1873 printing)",
+   "short": "KXII",
+   "lang": "sv",
+   "year": 1873,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Charles XII's Swedish Bible, 1873 printing. Public domain, as stated in CrossWire's swekarlxii1873.conf and in scrollmapper's README for the file.",
+   "description": "The Swedish church Bible of Charles XII, as printed in 1873, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "442dc02f54b8a34c6e027e57813580cfb7fa85aa3445c0f18c1d9577bb826071",
+   "versification": "vul"
+  },
+  {
+   "id": "norsmb",
+   "repo": "scrollmapper",
+   "path": "sources/nn/NorSMB/NorSMB.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/nn/NorSMB/NorSMB.json",
+    "/sources/nn/NorSMB/README.md"
+   ],
+   "name": "Norwegian Nynorsk Bible 1921 (Studentmållaget)",
+   "short": "SMB 1921",
+   "lang": "nn",
+   "year": 1921,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Studentmållaget's Nynorsk Bible, 1921. Public domain, as stated in CrossWire's norsmb.conf and in scrollmapper's README for the file.",
+   "description": "A human Nynorsk translation published in 1921, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. Brackets are kept as the source prints them. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "cdc2a3b8ec1d8ca155d9dd9fce367cdd8c32868d0bc5ac57e22f9498c8ca7e95",
+   "versification": "org"
+  },
+  {
+   "id": "finbiblia1776",
+   "repo": "scrollmapper",
+   "path": "sources/fi/FinBiblia/FinBiblia.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/fi/FinBiblia/FinBiblia.json",
+    "/sources/fi/FinBiblia/README.md"
+   ],
+   "name": "Finnish Biblia 1776",
+   "short": "FIN 1776",
+   "lang": "fi",
+   "year": 1776,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Finnish Biblia of 1776. Public domain, as stated in CrossWire's finbiblia.conf and in scrollmapper's README for the file.",
+   "description": "The Finnish church Bible of 1776, with the Apocrypha.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. This is the 1776 text, not the 1933/38 text. Brackets are kept as the source prints them. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "8e74099d9bfb5aecbf23c38f90bb016b176228d7529f5ccdb41739d26a1f7450",
+   "versification": "org+vul"
+  },
+  {
+   "id": "cslelizabeth",
+   "repo": "scrollmapper",
+   "path": "sources/cu/CSlElizabeth/CSlElizabeth.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/cu/CSlElizabeth/CSlElizabeth.json",
+    "/sources/cu/CSlElizabeth/README.md"
+   ],
+   "name": "Church Slavonic Elizabeth Bible (1757)",
+   "short": "CSL",
+   "lang": "cu",
+   "year": 1757,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Elizabeth Bible of 1757 in Church Slavonic, in modernised spelling. Public domain, as stated in CrossWire's cslelizabeth.conf and in scrollmapper's README for the file.",
+   "description": "The Church Slavonic Elizabeth Bible, with the books of the Greek Old Testament.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. CrossWire names rusbible.ru as the text source.",
+   "sha256": "5c5d2a4256b76a68f0aee18abf6b735ca22ded24e9db384ccb1d10ce5b3df07a",
+   "versification": "vul"
+  }
+ ]
+}

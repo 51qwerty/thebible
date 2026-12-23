@@ -91,6 +91,7 @@ export const ABOUT = {
   Ps151: 'An extra psalm about David’s youth, found in the Greek Psalms.',
   EsthGr: 'Chapters that the Greek version adds to Esther.',
   DanGr: 'Daniel as the Greek version has it, with its additions.',
+  EpLao: 'A short letter in Paul’s name, found in some Latin and Middle English Bibles.',
 };
 
 export const APOCRYPHA_NOTE = 'Books that some churches include in the Bible and others do not. Only a few of the texts here have them.';

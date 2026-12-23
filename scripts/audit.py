@@ -15,6 +15,7 @@ It needs no knowledge of a source's layout, so a new source needs only its files
 import argparse
 import bisect
 import collections
+import copy
 import csv
 import gzip
 import html
@@ -23,6 +24,8 @@ import json
 import re
 import struct
 import sys
+import tempfile
+import unicodedata
 import zipfile
 import zlib
 from html.parser import HTMLParser
@@ -35,10 +38,16 @@ import raw  # noqa: E402  the independent verse readers; nothing here comes from
 
 PARA, SEP = "\x02", "\x03"  # a paragraph break; the end of a file or entry, which no match may cross
 GRAM, STEP = 16, 8
+KEY = 48  # characters of each word start that the index of a large source is sorted by
+LARGE, SCANS = 3_000_000, 3000  # a source this long is indexed, and then read from end to end only this many times
 LIST_HYPHEN = re.compile(r"^\s*-\s+|^\s*-(?=\w)")
+# Characters that differ in looks, not in words: kinds of quotation mark and dash, the old long s, and the Windows-1252
+# bytes some files hold in place of punctuation. One for one, so that places in the text stay where they are.
+FORMATTING = {**{c: "'" for c in "`\u00b4\u2018\u2019\u201a\u2032\x91\x92"}, **{c: '"' for c in "\u201c\u201d\u201e\u00ab\u00bb\x93\x94"},
+              **{c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\x96\x97"}, "\u017f": "s", "{": "(", "}": ")"}
 DECORATION = str.maketrans("", "", "*∗•")  # the site's *italics* and bullets; removed from both sides
 NOTE_TAGS = {"note", "footnote", "f", "x", "fn", "rdg"}
-HIDDEN_TAGS = {"script", "style", "head", "teiheader", "header", "status"}
+HIDDEN_TAGS = {"script", "style", "teiheader", "header", "status"}  # not "head": in TEI that is a heading
 BLOCK_TAGS = set("p div l lg lb br li item list table tr row cell td th h1 h2 h3 h4 h5 h6 title sense entry entryfree "
                  "blockquote sp speaker ab cit section chapter book verse note def glossary dt dd".split())
 
@@ -74,13 +83,43 @@ class Stream:
         self.counted = n if counted is None else counted
         self.spaces, self.breaks = spaces, sorted(breaks)
         self.covered = []
-        self.grams = None
+        self.grams = self.starts = None
+        self.scans = SCANS if len(self.text) > LARGE else float("inf")
+
+    def alike(self, table):
+        """The same text with characters that only look different made one."""
+        twin = copy.copy(self)  # the same places, spaces, paragraphs and list of what has been shown
+        twin.text, twin.grams, twin.starts = self.text.translate(table), None, None
+        return twin
 
     def find(self, s, cursor):
         at = self.text.find(s, cursor, cursor + 200_000 + len(s))
-        if at >= 0 or not self.maybe(s):
-            return at if at >= 0 else -1
+        if at >= 0:
+            return at
+        if len(self.text) > LARGE:
+            at = self.at_word_start(s)
+            if at >= 0:
+                return at
+        if self.scans <= 0 or not self.maybe(s):
+            return -1
+        self.scans -= 1  # it may begin in the middle of a word of the source, which the index does not hold
         return self.text.find(s)
+
+    def near(self, s):
+        """The place in the index of word starts (sorted by what follows) where `s` would stand."""
+        if self.starts is None:
+            text = self.text
+            self.starts = sorted((self.spaces | set(self.breaks)) - {len(text)}, key=lambda p: text[p:p + KEY])
+        return bisect.bisect_left(self.starts, s[:KEY], key=lambda p: self.text[p:p + KEY])
+
+    def at_word_start(self, s):
+        i, head = self.near(s), s[:KEY]
+        for p in self.starts[i:i + 2000]:
+            if not self.text.startswith(head, p):
+                break
+            if self.text.startswith(s, p):
+                return p
+        return -1
 
     def maybe(self, s):
         """False if `s` is certainly nowhere in the text, without reading the whole of it (which is slow, over and over,
@@ -92,6 +131,15 @@ class Stream:
         return any(hash(s[i:i + GRAM]) in self.grams for i in range(STEP))
 
     def longest_prefix(self, s):
+        if len(self.text) > LARGE:  # the closest match that begins a word
+            i = self.near(s)
+            best = (0, 0)
+            for p in self.starts[max(0, i - 3):i + 3]:
+                n = 0
+                while n < len(s) and self.text[p + n:p + n + 1] == s[n]:
+                    n += 1
+                best = max(best, (n, p))
+            return best
         low, high, at = 0, len(s), 0
         while low < high:
             mid = (low + high + 1) // 2
@@ -133,14 +181,33 @@ class Out:
         return ["".join(self.main)] + (["".join(self.notes)] if self.notes else []) + extra
 
 
-def read_xml(data, numbered=None):
+BETA = dict(zip("abgdezhqiklmncoprstufxyw", "αβγδεζηθικλμνξοπρστυφχψω"))
+BETA["v"] = "ϝ"
+MARKS = {")": "\u0313", "(": "\u0314", "/": "\u0301", "\\": "\u0300", "=": "\u0342", "|": "\u0345", "+": "\u0308", "_": "\u0304", "^": "\u0306"}
+
+
+def greek(text):
+    """Beta code, as the Perseus files write Greek, to Unicode. Written apart from scripts/lsj.py, which it checks."""
+    def letter(m):
+        capital, before, c, variant, after = m.groups()
+        out = BETA[c.lower()]
+        if c.lower() == "s":
+            out = {"1": "σ", "2": "ς", "3": "ϲ"}.get(variant) or ("σ" if re.match(r"[a-zA-Z*]|'", m.string[m.end():]) else "ς")
+            variant = ""
+        return unicodedata.normalize("NFC", (out.upper() if capital else out) + "".join(MARKS[x] for x in before + after)) + (variant or "")
+    return re.sub(r"(\*?)([()/\\=|+_^]*)([a-zA-Z])([123]?)([()/\\=|+_^]*)", lambda m: letter(m) if m[3].lower() in BETA else m[0], text)
+
+
+def read_xml(data, numbered=None, betacode=False):
     """`numbered` {tag: [attribute, format]}: a number the file holds in an attribute and the site prints as text."""
     out, stack, numbered = Out(), [], numbered or {}
+    greekness = []  # for each open element, whether it says its words are Greek
 
     def start(name, a):
         tag = name.split(":")[-1].lower()
-        kind = "hidden" if tag in HIDDEN_TAGS else "note" if tag in NOTE_TAGS else "block" if tag in BLOCK_TAGS else ""
+        kind = "hidden" if tag in HIDDEN_TAGS or a.get("ref") == "char:EOLhyphen" else "note" if tag in NOTE_TAGS else "block" if tag in BLOCK_TAGS else ""
         stack.append(kind)
+        greekness.append(a.get("lang") == "greek" if "lang" in a else bool(greekness and greekness[-1]))
         out.attributes.extend(v for v in a.values() if v)
         if kind == "note":
             out.depth += 1
@@ -152,6 +219,7 @@ def read_xml(data, numbered=None):
 
     def end(name):
         kind = stack.pop()
+        greekness.pop()
         if kind == "note":
             out.add(PARA)
             out.depth -= 1
@@ -160,6 +228,8 @@ def read_xml(data, numbered=None):
 
     def chars(s):
         if "hidden" not in stack:
+            if betacode and any(greekness):
+                s = greek(s)
             out.add(s.replace("\n", " "))
 
     p = expat.ParserCreate()
@@ -181,15 +251,26 @@ def read_xml(data, numbered=None):
 class _Html(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.hidden = Out(), 0
+        self.out, self.hidden, self.open = Out(), 0, []
 
     def handle_starttag(self, tag, attrs):
+        if tag in ("sup", "i"):
+            note = tag == "sup" or "footnote" in (dict(attrs).get("class") or "").split()
+            self.open.append((tag, note))
+            self.out.depth += note
+            if note:
+                self.out.add(PARA)
         if tag in ("script", "style", "head"):
             self.hidden += 1
         elif tag in BLOCK_TAGS:
             self.out.add(PARA)
 
     def handle_endtag(self, tag):
+        if self.open and self.open[-1][0] == tag:
+            note = self.open.pop()[1]
+            if note:
+                self.out.add(PARA)
+                self.out.depth -= 1
         if tag in ("script", "style", "head"):
             self.hidden -= 1
         elif tag in BLOCK_TAGS:
@@ -313,18 +394,18 @@ def read_sword(z):
     return out
 
 
-def read_bytes(name, data, numbered=None):
+def read_bytes(name, data, numbered=None, betacode=False):
     low = name.lower()
     if low.endswith(".gz"):
-        return read_bytes(low[:-3], gzip.decompress(data), numbered)
+        return read_bytes(low[:-3], gzip.decompress(data), numbered, betacode)
     if low.endswith(".zip"):
         with zipfile.ZipFile(io.BytesIO(data)) as z:
             if any(n.endswith(".conf") and "mods.d" in n for n in z.namelist()):
                 return read_sword(z)
-            return [s for n in sorted(z.namelist()) if not n.endswith("/") and "__MACOSX" not in n for s in read_bytes(n, z.read(n), numbered)]
+            return [s for n in sorted(z.namelist()) if not n.endswith("/") and "__MACOSX" not in n for s in read_bytes(n, z.read(n), numbered, betacode)]
     suffix = low.rsplit(".", 1)[-1]
     if suffix in ("xml", "usx", "tei", "osis", "thml"):
-        return read_xml(data, numbered)
+        return read_xml(data, numbered, betacode)
     if suffix in ("htm", "html", "xhtml"):
         return read_html(data)
     if suffix in ("md", "markdown"):
@@ -341,7 +422,7 @@ def read_bytes(name, data, numbered=None):
     return read_text(data)
 
 
-def read_sources(patterns, numbered=None):
+def read_sources(patterns, numbered=None, betacode=False):
     files = []
     for pattern in patterns:
         found = sorted(ROOT.glob(pattern)) if any(c in pattern for c in "*?[") else [ROOT / pattern]
@@ -350,7 +431,7 @@ def read_sources(patterns, numbered=None):
     files = [f for f in files if f.exists() and not re.match(r"(?i)(license|readme|sha256sums|source\.txt|commit$)", f.name)]
     if not files:
         raise FileNotFoundError(f"no source files at {', '.join(patterns)}")
-    return [s for f in files for s in read_bytes(f.name, f.read_bytes(), numbered)]
+    return [s for f in files for s in read_bytes(f.name, f.read_bytes(), numbered, betacode)]
 
 
 def bible_sources(item):
@@ -407,30 +488,31 @@ def verse_text(v):
     return "".join(t[0] + (t[1] if len(t) > 1 else "") + ("" if len(t) > 1 and t[1].endswith(raw.MAQAF) else " ") for t in v)
 
 
-def inline(node):
-    """The words of a background text's node tree. Headings and paragraphs come out as their own pieces; notes apart."""
-    if isinstance(node, str):
-        yield "text", node
-    elif node and node[0] == "note":
-        yield "note", " ".join(s for k, s in inline_all(node[2:]) if k == "text")
-    elif node and node[0] == "br":
-        yield "text", " "
-    elif node and node[0] == "m":
-        return
-    elif node and node[0] in ("p", "h", "l"):
-        yield "break", ""
-        yield from inline_all(node[1:])
-        yield "break", ""
-    else:
-        yield from inline_all(node[1:] if node and isinstance(node[0], str) and len(node) > 1 and not node[0].startswith(" ") else node)
+ELEMENTS = {"s", "p", "q", "h", "i", "b", "l", "lg", "m", "br", "note", "del", "gap", "list", "item", "block"}
 
 
-def inline_all(nodes):
-    for n in nodes:
-        if isinstance(n, list):
-            yield from inline(n)
-        elif isinstance(n, str) and (n.strip() == "" or len(n) > 12 or " " in n):  # not an attribute such as "section"
-            yield "text", n
+def pieces(nodes):
+    """The words of a background text's node tree, as ("text" | "note" | "break", words). An element is a list that starts
+    with its name; its words are in the list at its end. Headings and paragraphs come out as their own pieces."""
+    for node in nodes:
+        if isinstance(node, str):
+            yield "text", node
+            continue
+        name = node[0] if node and isinstance(node[0], str) else None
+        element = name in ELEMENTS and (len(node) == 1 or name in ("m", "gap") or isinstance(node[-1], list))
+        if not element:
+            yield from pieces(node)
+        elif name == "br":
+            yield "text", " "
+        elif name == "note":
+            yield "note", "".join(s for k, s in pieces(node[-1]) if k == "text")
+        elif name not in ("m", "gap") and len(node) > 1:
+            edge = name in ("p", "h", "l", "item")
+            if edge:
+                yield "break", ""
+            yield from pieces(node[-1])
+            if edge:
+                yield "break", ""
 
 
 def blocks_text(ref, blocks):
@@ -504,17 +586,17 @@ def displayed(site, kind, item):
             d = load(f)
             if "c" in d and "front" in d:
                 for n in d["front"] + [n for chapter in d["c"].values() for n in chapter]:
-                    yield from paragraphs(f"{f.name.split('.')[0]} {n.get('ref', n.get('id'))}", n.get("t", ""))
+                    yield from paragraphs(f"{f.name.split('.')[0]} {n.get('ref', n.get('id'))}", unmarkdown(n.get("t", "")))
             else:
                 for key, a in d.items():
-                    yield from paragraphs(key, a["text"])
+                    yield from paragraphs(key, unmarkdown(a["text"]))
     elif kind == "background":
         for f in files(site / kind / item):
             if f.name.startswith("index"):
                 continue
             d = load(f)
             piece, notes, n = [], [], 0
-            for k, s in list(inline_all(d["front"] + d["nodes"])) + [("break", "")]:
+            for k, s in list(pieces(d["front"] + d["nodes"])) + [("break", "")]:
                 if k == "text":
                     piece.append(s)
                 elif k == "note":
@@ -541,16 +623,100 @@ def around(stream, at, width=60):
     return stream.text[max(0, at - width // 2):at + width].replace(SEP, " | ")
 
 
-def audit(units, stream, allowed=(), paragraph_check=True, detail=100):
+def psalm_titles(paths, fmt):
+    """The Psalm titles ("A Psalm of David") that the source marks as titles, outside Psalm 119's letter names. None if the
+    format does not mark them, so they cannot be checked."""
+    titles = []
+    if fmt in ("usfm", "sfm"):
+        for path in paths:
+            for name, data in raw.files_of(path, (".usfm", ".sfm", ".ptx")):
+                text = re.sub(r"\\(f|fe|x)\b.*?\\\1\*", "", decode(data), flags=re.S)
+                if re.search(r"(?m)^\\id PSA", text):
+                    chapter = 0
+                    for marker, rest in re.findall(r"(?m)^\\(c|d)\b[ \t]*(.*)", text):
+                        if marker == "c":
+                            chapter = rest.strip()
+                        elif chapter != "119":
+                            titles.append(re.sub(r"\\v\s+\S+|\|[^\\]*|\\\+?\w+\*?", "", rest))
+        return titles
+    if fmt not in ("usfx", "osis", "usx"):
+        return None
+    for path in paths:
+        stack, piece, state = [], [], {"psalms": False, "chapter": ""}
+
+        def start(name, a):
+            kind = ""
+            if fmt == "usfx" and name == "book":
+                state["psalms"] = a.get("id") == "PSA"
+            elif fmt == "usx" and name == "book":
+                state["psalms"] = a.get("code") == "PSA"
+            elif fmt == "osis" and a.get("osisID"):
+                state["psalms"] = a["osisID"].split(".")[0] == "Ps"
+            if name == "c":
+                state["chapter"] = a.get("id", "")
+            elif name == "chapter":
+                state["chapter"] = a.get("number") or (a.get("osisID") or "").partition(".")[2] or state["chapter"]
+            if name in NOTE_TAGS:
+                kind = "note"
+            elif ((fmt == "usfx" and name == "d") or (fmt == "usx" and name == "para" and a.get("style") == "d")
+                  or (fmt == "osis" and name == "title" and (a.get("type") == "psalm" or a.get("canonical") == "true"
+                                                             or not a and stack[-1:] == ["chapter"]))):
+                kind = "title"
+            stack.append(kind or name)
+
+        def end(name):
+            if stack.pop() == "title" and state["psalms"] and state["chapter"] != "119":
+                titles.append("".join(piece))
+                piece.clear()
+
+        def chars(t):
+            if "title" in stack and "note" not in stack:
+                piece.append(t)
+
+        for _, data in raw.files_of(path, (".xml", ".usx")):
+            parser = expat.ParserCreate()
+            parser.buffer_text = True
+            parser.StartElementHandler, parser.EndElementHandler, parser.CharacterDataHandler = start, end, chars
+            parser.Parse(data, True)
+            piece.clear()
+    return titles
+
+
+def missing_titles(titles, psalms, repairs=None):
+    """[(title, times the source has it, times the site shows it)] for titles shown fewer times than the source has them.
+    Counted over the whole book, so it holds however the psalms are numbered."""
+    table = str.maketrans({**FORMATTING, **(repairs or {})})
+    squeeze = lambda t: "".join(t.translate(DECORATION).translate(table).split())  # noqa: E731
+    have = [squeeze(t) for t in titles]
+    shown, out = squeeze(psalms), []
+    for t, n in collections.Counter(x for x in have if x).items():
+        need = sum(h.count(t) for h in have)
+        if shown.count(t) < need:
+            out.append((t, n, max(0, n - (need - shown.count(t)))))
+    return out
+
+
+def audit(units, stream, allowed=(), paragraph_check=True, detail=100, order_check=False, prefixes=(), repairs=None):
     """Matches every unit against the stream. Returns counts and the findings [(sort, reference, shown, source)]."""
     n, found, cursor = collections.Counter(), [], 0
+    anchor = (None, 0)  # chapter and place of the last long verse, for order_check
+    table = str.maketrans({**FORMATTING, **(repairs or {})})
+    twin = None
     for ref, shown in units:
+        for p in prefixes:  # a label the site writes in front of the source's words
+            shown = re.sub(p, "", shown)
         words = LIST_HYPHEN.sub("", shown.translate(DECORATION)).split()  # as the source's paragraphs are read
         s = "".join(words)
         if not s:
             continue
         n["units"] += 1
         at = stream.find(s, cursor)
+        if at < 0:
+            twin = twin or stream.alike(table)
+            at = twin.find(s.translate(table), cursor)
+            if at >= 0:
+                n["formatting only"] += 1
+                found.append(("formatting only", ref, shown[:200], around(stream, at)))
         if at < 0:
             if any(re.search(p, shown) for p in allowed):
                 n["added by the site"] += 1
@@ -566,6 +732,12 @@ def audit(units, stream, allowed=(), paragraph_check=True, detail=100):
         cursor = end
         stream.covered.append((at, end))
         n["same words"] += 1
+        if order_check and len(s) >= 40:  # short verses recur, so their place says nothing
+            book = ref.rsplit(".", 1)[0]  # within a chapter: renumbering moves whole chapters
+            if anchor[0] == book and at < anchor[1]:
+                n["out of order"] += 1
+                found.append(("out of order", ref, shown[:200], around(stream, at)))
+            anchor = (book, at)
         offsets, total = [], 0
         for w in words[:-1]:
             total += len(w)
@@ -607,6 +779,27 @@ def registry():
     return {i["id"]: i for i in reg if i["type"] in ("bible", "translation", "original")}
 
 
+def titles_of(item, entry):
+    if item and "sources" not in entry:
+        fmt, paths = item["format"].replace("-lxx", ""), [ROOT / "sources" / item["repo"] / ("" if item["path"] == "." else item["path"])]
+    else:
+        paths = [ROOT / p for p in entry.get("sources", [])]
+        fmt = entry.get("reader") or ("osis" if paths and "osis-bibles" in str(paths[0]) else "")
+    if paths and str(paths[0]).endswith(".gz"):
+        return psalm_titles_gz(paths, fmt)
+    return psalm_titles(paths, fmt)
+
+
+def psalm_titles_gz(paths, fmt):
+    with tempfile.TemporaryDirectory() as tmp:
+        plain_files = []
+        for p in paths:
+            out = Path(tmp) / p.name[:-3]
+            out.write_bytes(gzip.decompress(p.read_bytes()))
+            plain_files.append(out)
+        return psalm_titles(plain_files, fmt)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ids", nargs="*", help="works to audit (default: all)")
@@ -626,14 +819,14 @@ def main(argv=None):
     if unknown:
         ap.error(f"not in the built site: {', '.join(sorted(unknown))}")
     report.mkdir(parents=True, exist_ok=True)
-    rows, bad = [], 0
+    rows = []
     columns = ("units", "same words", "DIFFERENT", "spacing", "paragraphs joined", "paragraph split", "added by the site",
-               "source characters", "source characters not shown")
+               "source characters", "source characters not shown", "out of order", "psalm titles", "titles missing", "formatting only")
     print(f"{'work':34} {'result':11} {'units':>7} {'differ':>7} {'spacing':>7} {'para':>7} {'source not shown':>17}")
     for kind, item in todo:
         name = f"{kind}/{item}"
         entry = config["works"].get(name, {})
-        stream, why = None, ""
+        stream, why, titles = None, "", None
         if kind not in PROSE_KINDS:
             why = config["not_prose"].get(kind, "no reader for this kind of page")
         else:
@@ -645,15 +838,19 @@ def main(argv=None):
                 elif entry.get("reader") == "usfm":
                     segments = [PARA.join(raw.read_usfm(ROOT / entry["sources"][0]).done().values())]
                 elif "sources" in entry:
-                    segments = read_sources(entry["sources"], entry.get("numbered"))
+                    segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))
                 else:
                     segments = bible_sources(bibles[item]) if kind == "text" and item in bibles else None
                     if segments is None and kind == "text" and item in bibles:
                         it = bibles[item]
                         segments = read_sources([f"sources/{it['repo']}/{'' if it['path'] == '.' else it['path']}"])
                 if segments is not None:
+                    if entry.get("markdown"):
+                        segments = [type(x)(unmarkdown(x)) for x in segments]
                     for pattern, repl in entry.get("source_replace", []):
                         segments = [type(x)(re.sub(pattern, repl, x)) for x in segments]
+                if kind == "text" and not a.source:
+                    titles = titles_of(bibles.get(item), entry)
                 if segments is None:
                     why = entry.get("no_source", "no source named in config/audit.json")
                 else:
@@ -665,15 +862,27 @@ def main(argv=None):
             rows.append([name, "NOT AUDITED"] + [""] * len(columns) + [why])
             print(f"{name:34} NOT AUDITED  {why}")
             continue
-        n, found = audit(displayed(site, kind, item), stream, config.get("site_text", []) + entry.get("site_text", []),
-                         paragraph_check=kind != "text")
+        units = displayed(site, kind, item)
+        psalms = []
+        if titles:
+            units = list(units)
+            psalms = [t for ref, t in units if ref.startswith("Ps.")]
+        n, found = audit(units, stream, config.get("site_text", []) + entry.get("site_text", []),
+                         paragraph_check=kind != "text", order_check=kind == "text",
+                         prefixes=entry.get("site_prefix", []), repairs=entry.get("repairs"))
+        if titles and psalms:  # a work with no Psalms has no titles to miss
+            n["psalm titles"] = len(titles)
+            for title, has, shows in missing_titles(titles, " ".join(psalms), entry.get("repairs")):
+                n["titles missing"] += has - shows
+                found.insert(0, ("psalm title missing", f"source has it {has} times, site {shows}", "", title))
         if not n["units"]:
             result = "NOT AUDITED"
-        elif n["DIFFERENT"] or n["spacing"] or n["paragraphs joined"] or n["paragraph split"]:
+        elif n["out of order"] or n["titles missing"] or n["DIFFERENT"] or n["paragraphs joined"] or n["paragraph split"]:
             result = "REVIEW"
+        elif n["spacing"] or n["formatting only"]:
+            result = "formatting"
         else:
             result = "same"
-        bad += result != "same"
         rows.append([name, result] + [n[c] for c in columns] + ["" if n["units"] else "no displayed text read"])
         with open(report / f"{kind}-{item}.tsv", "w", encoding="utf-8", newline="") as f:
             w = csv.writer(f, delimiter="\t")
@@ -686,10 +895,10 @@ def main(argv=None):
         w = csv.writer(f, delimiter="\t")
         w.writerow(["work", "result", *columns, "why not audited"])
         w.writerows(rows)
-    skipped = sum(r[1] == "NOT AUDITED" for r in rows)
-    print(f"{len(rows)} works: {len(rows) - skipped - sum(r[1] == 'REVIEW' for r in rows)} the same, "
-          f"{sum(r[1] == 'REVIEW' for r in rows)} to review, {skipped} not audited. Reports: {report}")
-    return 1 if any(r[1] != "same" for r in rows) else 0
+    by = collections.Counter(r[1] for r in rows)
+    print(f"{len(rows)} works: {by['same']} the same, {by['formatting']} differ in formatting only, {by['REVIEW']} to review, "
+          f"{by['NOT AUDITED']} not audited. Reports: {report}")
+    return 1 if by["REVIEW"] or by["NOT AUDITED"] else 0
 
 
 if __name__ == "__main__":

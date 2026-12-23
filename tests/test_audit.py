@@ -48,6 +48,36 @@ class AuditTest(unittest.TestCase):
         segments = audit.read_table(b'"a"\t"b"\n"the ""word"""\t"x"\n', "csv")
         self.assertEqual(run('the "word"', segments=segments)["DIFFERENT"], 0)
 
+    def test_beta_code(self):
+        self.assertEqual(audit.greek("lo/gos *a)ba/s"), "λόγος Ἀβάς")
+
+    def test_large_source_is_searched_by_its_word_starts(self):
+        old, audit.LARGE = audit.LARGE, 10
+        try:
+            stream = audit.Stream(["alpha beta gamma. delta epsilon (zeta) eta"])
+            stream.scans = 1
+            self.assertEqual(stream.find("deltaepsilon", 10_000_000), stream.text.index("delta"))
+            self.assertEqual(stream.find("zeta)", 10_000_000), stream.text.index("zeta"))  # starts mid-word
+            self.assertEqual(stream.longest_prefix("gammaXX")[0], 5)
+        finally:
+            audit.LARGE = old
+
+    def test_verses_out_of_order(self):
+        a, b = "a" * 40, "b" * 40
+        stream = audit.Stream([f"{a} {b}"])
+        n = audit.audit([("Gen.1.1", b), ("Gen.1.2", a)], stream, paragraph_check=False, order_check=True)[0]
+        self.assertEqual(n["out of order"], 1)
+
+    def test_psalm_titles_are_counted_over_the_book(self):
+        titles = ["A Psalm of David.", "A Psalm of David."]
+        self.assertEqual(audit.missing_titles(titles, "A Psalm of David. The Lord"), [("APsalmofDavid.", 2, 1)])
+        self.assertEqual(audit.missing_titles(titles, "A Psalm of David. x A Psalm of David."), [])
+
+    def test_formatting_is_told_apart_from_words(self):
+        stream = audit.Stream(["He said `go' to them"])
+        n = audit.audit([("1", "He said \u2018go\u2019 to them"), ("2", "He said run to them")], stream)[0]
+        self.assertEqual((n["formatting only"], n["DIFFERENT"]), (1, 1))
+
 
 if __name__ == "__main__":
     unittest.main()

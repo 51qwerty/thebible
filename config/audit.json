@@ -1,5 +1,5 @@
 {
- "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing.",
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source.",
  "not_prose": {
   "conc": "an index built from the texts",
   "xrefs": "references only, no text",
@@ -13,6 +13,12 @@
   "commentary/calvin": {
    "sources": [
     "sources/tcp-calvin/*.xml"
+   ],
+   "site_text": [
+    "^Before the commentary: "
+   ],
+   "site_prefix": [
+    "^In the margin: "
    ]
   },
   "commentary/clarke": {
@@ -29,16 +35,38 @@
   "commentary/keil-delitzsch": {
    "sources": [
     "sources/sword/KD.zip"
+   ],
+   "site_prefix": [
+    "^Note\\. "
    ]
   },
   "commentary/mhenry": {
    "sources": [
     "sources/mhenry/volume-*"
+   ],
+   "site_text": [
+    "^Overview$",
+    "^Verses? \\d[\\d, -]*(: [a-z ]+)?$",
+    "^Introduction to [1-3]? ?[A-Z][A-Za-z ]+$",
+    "^Matthew Henry's preface to volume \\d$"
+   ],
+   "source_replace": [
+    [
+     "\\\\",
+     ""
+    ]
    ]
   },
   "commentary/rashi": {
    "sources": [
     "sources/sefaria-rashi/*.json"
+   ],
+   "site_text": [
+    "^Hebrew \\d+:\\d+$"
+   ],
+   "site_prefix": [
+    "^Note \\d+\\. ",
+    "\\[\\d+\\]"
    ]
   },
   "commentary/sblgnt-apparatus": {
@@ -52,6 +80,11 @@
   "commentary/treasury-of-david": {
    "sources": [
     "sources/sword/TDavid.zip"
+   ],
+   "site_text": [
+    "^Overview$",
+    "^Verses? \\d[\\d, -]*(: [a-z ]+)?$",
+    "^Introduction to [1-3]? ?[A-Z][A-Za-z ]+$"
    ]
   },
   "sermon/spurgeon": {
@@ -66,9 +99,12 @@
    "numbered": {
     "sense": [
      "n",
-     "{}."
+     "{}"
     ]
-   }
+   },
+   "site_text": [
+    "^Times in the New Testament: \\d+\\.$"
+   ]
   },
   "lexica/bdb": {
    "sources": [
@@ -111,16 +147,25 @@
   "dict/easton": {
    "sources": [
     "sources/ccel/easton--ebd2.xml.gz"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
    ]
   },
   "dict/hitchcock": {
    "sources": [
     "sources/ccel/hitchcock--bible_names.xml.gz"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
    ]
   },
   "dict/schaff": {
    "sources": [
     "sources/ccel/schaff--dictionarybible.xml.gz"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
    ]
   },
   "dict/webster1828": {
@@ -131,7 +176,14 @@
   "dict/lsj": {
    "sources": [
     "sources/lsj/*.xml.gz"
-   ]
+   ],
+   "betacode": true,
+   "numbered": {
+    "sense": [
+     "n",
+     "{}."
+    ]
+   }
   },
   "dict/radak": {
    "sources": [
@@ -144,16 +196,46 @@
    ],
    "site_text": [
     "^English words that this word translates:$"
+   ],
+   "source_replace": [
+    [
+     "-\\r?\\n[ \\t]*",
+     ""
+    ],
+    [
+     "_",
+     ""
+    ]
    ]
   },
   "dict/figueiredo": {
    "sources": [
     "sources/dictionaries/figueiredo.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "-\\r?\\n[ \\t]*",
+     ""
+    ],
+    [
+     "_",
+     ""
+    ]
    ]
   },
   "dict/rae1914": {
    "sources": [
     "sources/dictionaries/rae1914.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "-\\r?\\n[ \\t]*",
+     ""
+    ],
+    [
+     "_",
+     ""
+    ]
    ]
   },
   "dict/swe1917": {
@@ -169,71 +251,172 @@
   "guide/book-tidwell-period-by-period": {
    "sources": [
     "sources/books/tidwell-period-by-period.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-grant-people-palestine": {
    "sources": [
     "sources/books/grant-people-palestine.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
    ]
   },
   "guide/book-davidson-canon": {
    "sources": [
     "sources/books/davidson-canon.html.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-barton-archaeology": {
    "sources": [
     "sources/books/barton-archaeology.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
    ]
   },
   "guide/book-barrows-companion": {
    "sources": [
     "sources/books/barrows-companion.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-wood-bible-animals": {
    "sources": [
     "sources/books/wood-bible-animals.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-sayce-monuments": {
    "sources": [
     "sources/books/sayce-monuments.html.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-gray-master-english-bible": {
    "sources": [
     "sources/books/gray-master-english-bible.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
    ]
   },
   "guide/book-mcfadyen-old-testament": {
    "sources": [
     "sources/books/mcfadyen-old-testament.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
    ]
   },
   "guide/book-kent-geography": {
    "sources": [
     "sources/books/kent-geography.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-tidwell-book-by-book": {
    "sources": [
     "sources/books/tidwell-book-by-book.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/book-pullan-new-testament": {
    "sources": [
     "sources/books/pullan-new-testament.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
    ]
   },
   "guide/book-mcafee-english-classic": {
    "sources": [
     "sources/books/mcafee-english-classic.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ]
    ]
   },
   "guide/creeds": {
    "sources": [
     "sources/creeds/*.gz"
+   ],
+   "site_prefix": [
+    "^\\d+\\. "
    ]
   },
   "guide/daily-light": {
@@ -244,7 +427,15 @@
     [
      "[\\[\\]]",
      ""
+    ],
+    [
+     "--",
+     "—"
     ]
+   ],
+   "site_text": [
+    "^[1-3]?[A-Za-z]+\\.\\d+(\\.\\d+)?(-[1-3]?[A-Za-z]+\\.\\d+(\\.\\d+)?)?$",
+    "^(Morning|Evening)$"
    ]
   },
   "background/josephus": {
@@ -260,7 +451,8 @@
   "notes/uw-notes": {
    "sources": [
     "sources/unfoldingword-tn"
-   ]
+   ],
+   "markdown": true
   },
   "notes/uw-academy": {
    "sources": [
@@ -422,6 +614,30 @@
    "sources": [
     "sources/osis-bibles/en/ylt.xml.gz"
    ]
+  },
+  "text/riveduta": {
+   "source_replace": [
+    [
+     "\\}",
+     ""
+    ]
+   ]
+  },
+  "text/swedish": {
+   "source_replace": [
+    [
+     "</?[bi]>",
+     ""
+    ]
+   ]
+  },
+  "text/karoli": {
+   "repairs": {
+    "õ": "ő",
+    "û": "ű",
+    "Õ": "Ő",
+    "Û": "Ű"
+   }
   }
  }
 }

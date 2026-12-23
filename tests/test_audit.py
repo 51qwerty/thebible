@@ -1,0 +1,53 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import audit  # noqa: E402
+
+XML = b"<doc><head>skip me</head><p>In the beginning<note>a footnote</note> God created.</p><p>The <term>earth</term> was void.</p></doc>"
+
+
+def run(*shown, paragraph_check=True, segments=None, allowed=()):
+    stream = audit.Stream(segments or audit.read_xml(XML))
+    units = [(str(i), s) for i, s in enumerate(shown)]
+    return audit.audit(units, stream, allowed, paragraph_check)[0]
+
+
+class AuditTest(unittest.TestCase):
+    def test_same_text_with_a_note_left_out(self):
+        n = run("In the beginning God created.", "The *earth* was void.")
+        self.assertEqual((n["same words"], n["DIFFERENT"], n["spacing"], n["paragraphs joined"], n["paragraph split"]), (2, 0, 0, 0, 0))
+
+    def test_a_changed_word_is_reported(self):
+        self.assertEqual(run("In the beginning God made.")["DIFFERENT"], 1)
+
+    def test_spacing_paragraphs_joined_and_split(self):
+        self.assertEqual(run("In thebeginning God created.")["spacing"], 1)
+        self.assertEqual(run("In the beginning God created. The earth was void.")["paragraphs joined"], 1)
+        self.assertEqual(run("In the beginning", "God created.")["paragraph split"], 2)
+        self.assertEqual(run("In the beginning", "God created.", paragraph_check=False)["paragraph split"], 0)
+
+    def test_text_not_shown_is_counted(self):
+        self.assertGreater(run("The earth was void.")["source characters not shown"], 0)
+
+    def test_words_the_site_adds_need_a_pattern(self):
+        self.assertEqual(run("Variant readings")["DIFFERENT"], 1)
+        self.assertEqual(run("Variant readings", allowed=["^Variant readings$"])["added by the site"], 1)
+
+    def test_quick_absence_test_never_denies_a_present_string(self):
+        stream = audit.Stream(["abcdefghij" * 3 + "klmnopqrstuvwxyz0123456789ABCDEFGHIJ"])
+        for a in range(len(stream.text) - 30):
+            self.assertTrue(stream.maybe(stream.text[a:a + 30]))
+
+    def test_numbers_held_in_attributes(self):
+        segments = audit.read_xml(b'<e><sense n="1">father</sense></e>', {"sense": ["n", "{}."]})
+        self.assertEqual(run("1. father", segments=segments)["DIFFERENT"], 0)
+
+    def test_csv_with_tabs_and_quotes(self):
+        segments = audit.read_table(b'"a"\t"b"\n"the ""word"""\t"x"\n', "csv")
+        self.assertEqual(run('the "word"', segments=segments)["DIFFERENT"], 0)
+
+
+if __name__ == "__main__":
+    unittest.main()

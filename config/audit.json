@@ -1,0 +1,366 @@
+{
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints.",
+ "not_prose": {
+  "conc": "an index built from the texts",
+  "xrefs": "references only, no text",
+  "parallels": "references only, no text",
+  "map": "place data",
+  "manuscript": "image records",
+  "words": "Wiktionary word lists; the raw files are only on the owner's computer"
+ },
+ "site_text": [],
+ "works": {
+  "commentary/calvin": {
+   "sources": [
+    "sources/tcp-calvin/*.xml"
+   ]
+  },
+  "commentary/clarke": {
+   "sources": [
+    "sources/sword/Clarke.zip"
+   ]
+  },
+  "commentary/keil-delitzsch": {
+   "sources": [
+    "sources/sword/KD.zip"
+   ]
+  },
+  "commentary/mhenry": {
+   "sources": [
+    "sources/mhenry/volume-*"
+   ]
+  },
+  "commentary/rashi": {
+   "sources": [
+    "sources/sefaria-rashi/*.json"
+   ]
+  },
+  "commentary/sblgnt-apparatus": {
+   "sources": [
+    "sources/sblgnt-apparatus"
+   ],
+   "site_text": [
+    "^Variant readings$"
+   ]
+  },
+  "commentary/treasury-of-david": {
+   "sources": [
+    "sources/sword/TDavid.zip"
+   ]
+  },
+  "sermon/spurgeon": {
+   "sources": [
+    "sources/spurgeon/volume-*"
+   ]
+  },
+  "lexica/abbott-smith": {
+   "sources": [
+    "sources/lexica/abbott-smith.tei.xml.gz"
+   ]
+  },
+  "lexica/bdb": {
+   "sources": [
+    "sources/lexica/BrownDriverBriggs.xml.gz"
+   ],
+   "numbered": {
+    "sense": [
+     "n",
+     "{}."
+    ]
+   }
+  },
+  "lexica/dodson": {
+   "sources": [
+    "sources/lexica/dodson.csv.gz"
+   ]
+  },
+  "lex/strongs": {
+   "sources": [
+    "sources/strongs/HebrewStrong.xml.gz",
+    "sources/strongs/strongsgreek.xml.gz"
+   ]
+  },
+  "dict/smith": {
+   "sources": [
+    "sources/sword/Smith.zip"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/torrey": {
+   "sources": [
+    "sources/sword/Torrey.zip"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/easton": {
+   "sources": [
+    "sources/ccel/easton--ebd2.xml.gz"
+   ]
+  },
+  "dict/hitchcock": {
+   "sources": [
+    "sources/ccel/hitchcock--bible_names.xml.gz"
+   ]
+  },
+  "dict/schaff": {
+   "sources": [
+    "sources/ccel/schaff--dictionarybible.xml.gz"
+   ]
+  },
+  "dict/webster1828": {
+   "sources": [
+    "sources/webster"
+   ]
+  },
+  "dict/lsj": {
+   "sources": [
+    "sources/lsj/*.xml.gz"
+   ]
+  },
+  "dict/radak": {
+   "sources": [
+    "sources/dictionaries/radak.jsonl.gz"
+   ]
+  },
+  "dict/calderon": {
+   "sources": [
+    "sources/dictionaries/calderon.txt.gz"
+   ],
+   "site_text": [
+    "^English words that this word translates:$"
+   ]
+  },
+  "dict/figueiredo": {
+   "sources": [
+    "sources/dictionaries/figueiredo.txt.gz"
+   ]
+  },
+  "dict/rae1914": {
+   "sources": [
+    "sources/dictionaries/rae1914.txt.gz"
+   ]
+  },
+  "dict/swe1917": {
+   "sources": [
+    "sources/dictionaries/Swe1917Of.zip.gz"
+   ]
+  },
+  "articles/isbe": {
+   "sources": [
+    "sources/isbe/ISBE.zip"
+   ]
+  },
+  "guide/book-tidwell-period-by-period": {
+   "sources": [
+    "sources/books/tidwell-period-by-period.htm.gz"
+   ]
+  },
+  "guide/book-grant-people-palestine": {
+   "sources": [
+    "sources/books/grant-people-palestine.htm.gz"
+   ]
+  },
+  "guide/book-davidson-canon": {
+   "sources": [
+    "sources/books/davidson-canon.html.gz"
+   ]
+  },
+  "guide/book-barton-archaeology": {
+   "sources": [
+    "sources/books/barton-archaeology.htm.gz"
+   ]
+  },
+  "guide/book-barrows-companion": {
+   "sources": [
+    "sources/books/barrows-companion.htm.gz"
+   ]
+  },
+  "guide/book-wood-bible-animals": {
+   "sources": [
+    "sources/books/wood-bible-animals.htm.gz"
+   ]
+  },
+  "guide/book-sayce-monuments": {
+   "sources": [
+    "sources/books/sayce-monuments.html.gz"
+   ]
+  },
+  "guide/book-gray-master-english-bible": {
+   "sources": [
+    "sources/books/gray-master-english-bible.txt.gz"
+   ]
+  },
+  "guide/book-mcfadyen-old-testament": {
+   "sources": [
+    "sources/books/mcfadyen-old-testament.txt.gz"
+   ]
+  },
+  "guide/book-kent-geography": {
+   "sources": [
+    "sources/books/kent-geography.htm.gz"
+   ]
+  },
+  "guide/book-tidwell-book-by-book": {
+   "sources": [
+    "sources/books/tidwell-book-by-book.htm.gz"
+   ]
+  },
+  "guide/book-pullan-new-testament": {
+   "sources": [
+    "sources/books/pullan-new-testament.txt.gz"
+   ]
+  },
+  "guide/book-mcafee-english-classic": {
+   "sources": [
+    "sources/books/mcafee-english-classic.txt.gz"
+   ]
+  },
+  "guide/creeds": {
+   "sources": [
+    "sources/creeds/*.gz"
+   ]
+  },
+  "guide/daily-light": {
+   "sources": [
+    "sources/sword/Daily.zip"
+   ]
+  },
+  "background/josephus": {
+   "sources": [
+    "sources/background/canonical-greekLit/data/tlg0526"
+   ]
+  },
+  "background/apostolic-fathers": {
+   "sources": [
+    "sources/background/*/data"
+   ]
+  },
+  "notes/uw-notes": {
+   "sources": [
+    "sources/unfoldingword-tn"
+   ]
+  },
+  "notes/uw-academy": {
+   "sources": [
+    "sources/unfoldingword-ta"
+   ]
+  },
+  "notes/tyndale-notes": {
+   "sources": [
+    "sources/tyndale-notes/ingredients"
+   ]
+  },
+  "guide/find-help": {
+   "no_source": "written for the site (scripts/guides.py), not copied from a source"
+  },
+  "articles/ubs-fauna-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FAUNA_1.1_zh-Hant.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-en": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-en.XML.gz"
+   ]
+  },
+  "articles/ubs-hebrew-pt": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-pt.XML.gz"
+   ]
+  },
+  "articles/ubs-greek-es": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-es.XML.gz"
+   ]
+  },
+  "articles/ubs-flora-en": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FLORA_1.1_en.xml.gz"
+   ]
+  },
+  "articles/ubs-fauna-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FAUNA_1.1_zh-Hans.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-es": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-es.XML.gz"
+   ]
+  },
+  "articles/ubs-flora-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FLORA_1.1_zh-Hans.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-fr": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-fr.XML.gz"
+   ]
+  },
+  "articles/ubs-realia-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/REALIA_1.1_zh-Hant.xml.gz"
+   ]
+  },
+  "articles/ubs-fauna-en": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FAUNA_1.1_en.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-zh-hans.XML.gz"
+   ]
+  },
+  "articles/ubs-realia-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/REALIA_1.1_zh-Hans.xml.gz"
+   ]
+  },
+  "articles/ubs-greek-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-zh-hans.XML.gz"
+   ]
+  },
+  "articles/ubs-greek-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-zh-hant.XML.gz"
+   ]
+  },
+  "articles/ubs-greek-fr": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-fr.XML.gz"
+   ]
+  },
+  "articles/ubs-flora-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FLORA_1.1_zh-Hant.xml.gz"
+   ]
+  },
+  "articles/ubs-greek-en": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-en.XML.gz"
+   ]
+  },
+  "articles/ubs-realia-en": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/REALIA_1.1_en.xml.gz"
+   ]
+  },
+  "articles/ubs-greek-pt": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-pt.XML.gz"
+   ]
+  },
+  "articles/ubs-hebrew-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-zh-hant.XML.gz"
+   ]
+  }
+ }
+}

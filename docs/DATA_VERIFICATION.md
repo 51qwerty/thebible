@@ -45,7 +45,6 @@ After a change that is meant to move or remove verses: `python3 scripts/build.py
 - `structure.json` records the current differences; they were not each reviewed. `nestle1904` has a Mark 16:99.
 - F10 in tagged verses: the site joins tokens with one space, so a space can still appear where the source joins a tagged word to a dash or another word (1,411 places). Needs a change to the client's token join.
 - F18: single-letter headwords (Webster 25, Smith 1) are dropped by `forms()` in `site/js/core/data.js`.
-- `bpm` also prints Psalm 119 stanza names inside verses (BETE, GUÍMEL…), as its source does.
 - Susanna and Bel are in Daniel 13-14 for `dra`, `clementine` and `synodal`, but in books `Sus` and `Bel` for `web-ob`, so the two do not stand side by side. The Song of the Three is in `PrAzar` for all.
 - `site/js/ui/books.js` still has unused `DAG` entries in `NAMES` and `CHAPTERS`.
 

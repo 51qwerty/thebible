@@ -747,6 +747,22 @@ USFM_CHARS = {"w", "wj", "add", "qs", "qac", "nd", "k", "bk", "tl", "sig", "sls"
               "xo", "xk", "xq", "xt", "xta", "xop", "xot", "xnt", "xdc", "ior", "iqt", "ndx", "cat", "sup", "w"}
 
 
+def _default_publication(path):
+    """The members a Digital Bible Library zip lists for its default publication, or None. Such a zip can hold the same
+    books twice (the whole Bible and the New Testament on its own)."""
+    p = Path(path)
+    if p.suffix.lower() != ".zip" or not p.is_file():
+        return None
+    with zipfile.ZipFile(p) as z:
+        if "metadata.xml" not in z.namelist():
+            return None
+        root = ET.fromstring(z.read("metadata.xml"))
+    for pub in root.iter("publication"):
+        if pub.get("default") == "true":
+            return {c.get("src") for c in pub.iter("content") if c.get("src")} or None
+    return None
+
+
 def usx_to_collector(path):
     """A USX file (version 2 or 3), a folder of them, or the zip of them."""
     C = Collector()
@@ -799,6 +815,8 @@ def usx_to_collector(path):
                 walk(c)
             elif t in ("note", "figure", "ms", "periph", "sidebar", "optbreak"):
                 pass
+            elif t == "char" and style == "xt":  # outside a note, a reference is part of the sentence ("see ...")
+                walk(c)
             elif t == "char":
                 M.open(style, dict(c.attrib))
                 walk(c)
@@ -807,7 +825,10 @@ def usx_to_collector(path):
                 walk(c)
             M.text(c.tail)
 
+    listed = _default_publication(path)
     for name, raw in _text_members(path, (".usx",)):
+        if listed and name not in listed:
+            continue
         found += 1
         text = _decode(raw)
         _check_chars(C, text, name)

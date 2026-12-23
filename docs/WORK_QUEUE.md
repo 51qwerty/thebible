@@ -11,6 +11,7 @@ Merged into `word_lookup` by 2026-12-22:
 - Wave 1, all of it: INFRA-01, INFRA-02, DUP-01, IMP-01, IMP-02, LANG-01, LOOK-01, QA-01, QA-02.
 - Wave 2, in part: LIB-01, LANG-02, LANG-03, LANG-04, LANG-05, LANG-06, OB-01, CCEL-01. Still to do: HOST-01, HOST-02, LANG-07 to LANG-09, OB-02, OB-03, QA-03.
 - Wave 3, in part: CCEL-02.
+- Wave 2 and 3, open.bible (2026-12-23): OB-02, OB-03, OB-06, and OB-07 except the entries listed in [OPEN_BIBLE.md](OPEN_BIBLE.md#imported-ob-02-ob-03-ob-06-ob-07-2026-12-23).
 
 ## How to read a task
 

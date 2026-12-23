@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="a8a97eebae3c98e4" revision="4">
+  <identification>
+    <systemId type="paratext">
+      <id>a8a97eebae3c98e40cfd19338a41168e735f88c5</id>
+      <csetId>156313bc2eac1add3e6bc35e9328c0c76c646021</csetId>
+      <name>heOHD09</name>
+      <fullName>Biblica® Open Hebrew Living New Testament 2009</fullName>
+    </systemId>
+    <systemId type="ptreg">
+      <id>MLrzAxqkPtqCGgN5J</id>
+    </systemId>
+    <name>Biblica® Open Hebrew Living New Testament 2009</name>
+    <nameLocal>Biblica®‎ ‫הברית החדשה/הדרך זכויות פתוחות</nameLocal>
+    <abbreviation>OHD</abbreviation>
+    <abbreviationLocal>HDZP</abbreviationLocal>
+    <description>Hebrew, Modern: Biblica®‎ ‫הברית החדשה/הדרך זכויות פתוחות (New Testament)</description>
+    <scope>New Testament</scope>
+    <dateCompleted>2009-06-01</dateCompleted>
+    <bundleProducer>nathanael/0.61.1</bundleProducer>
+  </identification>
+  <relationships>
+    <relation id="963fbbc15c8cd2cd" revision="10" type="text" relationType="source"/>
+  </relationships>
+  <agencies>
+    <rightsHolder>
+      <abbr>Biblica</abbr>
+      <url>http://www.Biblica.com</url>
+      <nameLocal>Biblica, Inc.</nameLocal>
+      <uid>545d2cb00fd5dca263562474</uid>
+      <name>Biblica, Inc.</name>
+    </rightsHolder>
+    <rightsAdmin>
+      <url>http://www.Biblica.com</url>
+      <uid>545d2cb00fd5dca263562474</uid>
+      <name>Biblica, Inc.</name>
+    </rightsAdmin>
+    <contributor>
+      <content>true</content>
+      <publication>true</publication>
+      <management>true</management>
+      <finance>true</finance>
+      <qa>true</qa>
+      <uid>545d2cb00fd5dca263562474</uid>
+      <name>Biblica, Inc.</name>
+    </contributor>
+  </agencies>
+  <language>
+    <iso>heb</iso>
+    <name>Hebrew, Modern</name>
+    <nameLocal>עברית</nameLocal>
+    <script>Hebrew</script>
+    <scriptCode>Hebr</scriptCode>
+    <scriptDirection>RTL</scriptDirection>
+    <ldml>he</ldml>
+    <numerals>Hebrew</numerals>
+  </language>
+  <countries>
+    <country>
+      <iso>IL</iso>
+      <name>Israel</name>
+    </country>
+  </countries>
+  <type>
+    <medium>text</medium>
+    <isConfidential>false</isConfidential>
+    <hasCharacters>true</hasCharacters>
+    <isTranslation>true</isTranslation>
+    <isExpression>true</isExpression>
+    <translationType>Revision</translationType>
+    <audience>Basic</audience>
+    <projectType>Standard</projectType>
+  </type>
+  <format>
+    <usxVersion>3.0</usxVersion>
+    <versedParagraphs>false</versedParagraphs>
+  </format>
+  <manifest>
+    <resource checksum="60f78eb4e146ad6f2d5cd48fb0748465" mimeType="application/xml" size="120073" uri="release/USX_1/1CO.usx"/>
+    <resource checksum="d61cf19d1222e89e1fef0d0b1b80ad65" mimeType="application/xml" size="29487" uri="release/USX_1/1JN.usx"/>
+    <resource checksum="3bd04501fcdf4ffb54ec517d18bfcfee" mimeType="application/xml" size="30663" uri="release/USX_1/1PE.usx"/>
+    <resource checksum="372f85d985f0518401929e056fbb250f" mimeType="application/xml" size="21760" uri="release/USX_1/1TH.usx"/>
+    <resource checksum="2383e3f525e5147179da4088957c3136" mimeType="application/xml" size="29904" uri="release/USX_1/1TI.usx"/>
+    <resource checksum="65f178fe872234448490710d8257ed31" mimeType="application/xml" size="69194" uri="release/USX_1/2CO.usx"/>
+    <resource checksum="30def99234cb59ffa0bb4f47bf2dea7c" mimeType="application/xml" size="3838" uri="release/USX_1/2JN.usx"/>
+    <resource checksum="4ec0cf6d6ea17193030813ec8a13b561" mimeType="application/xml" size="17488" uri="release/USX_1/2PE.usx"/>
+    <resource checksum="eb014b4397e67be9120998b13b218525" mimeType="application/xml" size="12043" uri="release/USX_1/2TH.usx"/>
+    <resource checksum="2616436c58fa8893a06ad0982510ff3d" mimeType="application/xml" size="22743" uri="release/USX_1/2TI.usx"/>
+    <resource checksum="71717b933180a3d88ef8a1bfe3602c3b" mimeType="application/xml" size="4825" uri="release/USX_1/3JN.usx"/>
+    <resource checksum="9bc215b09452f6bde5a18325cd97f69d" mimeType="application/xml" size="265997" uri="release/USX_1/ACT.usx"/>
+    <resource checksum="c0b1946fe6d21f3f4454afdfe92a09cc" mimeType="application/xml" size="25342" uri="release/USX_1/COL.usx"/>
+    <resource checksum="1bb162058dd8c15a3f76e001450233de" mimeType="application/xml" size="37821" uri="release/USX_1/EPH.usx"/>
+    <resource checksum="78eaba03dea7dc02eb48104c8b0adc0a" mimeType="application/xml" size="44325" uri="release/USX_1/GAL.usx"/>
+    <resource checksum="447e8bd509e29cee66a70806ed9be743" mimeType="application/xml" size="88524" uri="release/USX_1/HEB.usx"/>
+    <resource checksum="153d3872367669ee36a22563359cfe21" mimeType="application/xml" size="28725" uri="release/USX_1/JAS.usx"/>
+    <resource checksum="e71b4e3576bc1b74a5915d7a5ff5ed19" mimeType="application/xml" size="201184" uri="release/USX_1/JHN.usx"/>
+    <resource checksum="097123af2da3124e5f715578866ba52c" mimeType="application/xml" size="8715" uri="release/USX_1/JUD.usx"/>
+    <resource checksum="d5a9e9d9e4e626cedc479152520b7d0b" mimeType="application/xml" size="282327" uri="release/USX_1/LUK.usx"/>
+    <resource checksum="118730693f9091d658725a99c0a2f0fc" mimeType="application/xml" size="254958" uri="release/USX_1/MAT.usx"/>
+    <resource checksum="5ed4d01a3a5dd109e0157b7c8c522730" mimeType="application/xml" size="161216" uri="release/USX_1/MRK.usx"/>
+    <resource checksum="7d98ba6d0e6bbf4dc57ae98f4943f5cd" mimeType="application/xml" size="6407" uri="release/USX_1/PHM.usx"/>
+    <resource checksum="8257ad04e86d456e08c67d21bb5eba40" mimeType="application/xml" size="27686" uri="release/USX_1/PHP.usx"/>
+    <resource checksum="1c33789d6e1586a5a979aa9e89f74f7e" mimeType="application/xml" size="113629" uri="release/USX_1/REV.usx"/>
+    <resource checksum="7a23dd6149eec64ddee069b31c93d0bc" mimeType="application/xml" size="122136" uri="release/USX_1/ROM.usx"/>
+    <resource checksum="414619581535840f740809c96a39ac82" mimeType="application/xml" size="13386" uri="release/USX_1/TIT.usx"/>
+    <resource checksum="a5445cfee8d1149a325c176be902ea94" mimeType="application/xml" size="3311" uri="release/heb_he.ldml"/>
+    <resource checksum="13d75cd4cf325b8a5bc245df779e13c4" mimeType="application/xml" size="92954" uri="release/styles.xml"/>
+    <resource checksum="0ac8364b82d3df3f0863b598ebbed8bb" mimeType="text/plain" size="15380" uri="release/versification.vrs"/>
+    <resource checksum="8a771ade53f548c6304f8c17f8767f85" mimeType="application/zip" size="428062" uri="source/source.zip"/>
+  </manifest>
+  <names>
+    <name id="book-mat">
+      <abbr>מתי</abbr>
+      <short>הבשורה על-פי מתי</short>
+      <long>הבשורה על-פי מתי</long>
+    </name>
+    <name id="book-mrk">
+      <abbr>מרקוס</abbr>
+      <short>הבשורה על-פי מרקוס</short>
+      <long>הבשורה על-פי מרקוס</long>
+    </name>
+    <name id="book-luk">
+      <abbr>לוקס</abbr>
+      <short>הבשורה על-פי לוקס</short>
+      <long>הבשורה על-פי לוקס</long>
+    </name>
+    <name id="book-jhn">
+      <abbr>יוחנן</abbr>
+      <short>הבשורה על-פי יוחנן</short>
+      <long>הבשורה על-פי יוחנן</long>
+    </name>
+    <name id="book-act">
+      <abbr>מעשי השליחים</abbr>
+      <short>מעשי השליחים</short>
+      <long>מעשי השליחים</long>
+    </name>
+    <name id="book-rom">
+      <abbr>אל הרומיים</abbr>
+      <short>אגרת פולוס השליח אל-הרומיים</short>
+      <long>אגרת פולוס השליח אל-הרומיים</long>
+    </name>
+    <name id="book-1co">
+      <abbr>הראשונה אל הקורנתים</abbr>
+      <short>אגרת פולוס הראשונה אל-הקורנתים</short>
+      <long>אגרת פולוס הראשונה אל-הקורנתים</long>
+    </name>
+    <name id="book-2co">
+      <abbr>השנייה אל הקורנתים</abbr>
+      <short>אגרת פולוס השנייה אל-הקורנתים</short>
+      <long>אגרת פולוס השנייה אל-הקורנתים</long>
+    </name>
+    <name id="book-gal">
+      <abbr>אל הגלטים</abbr>
+      <short>אגרת פולוס השליח אל-הגלטים</short>
+      <long>אגרת פולוס השליח אל-הגלטים</long>
+    </name>
+    <name id="book-eph">
+      <abbr>השליח אל האפסיים</abbr>
+      <short>אגרת פולוס השליח אל האפסיים</short>
+      <long>אגרת פולוס השליח אל האפסיים</long>
+    </name>
+    <name id="book-php">
+      <abbr>אל הפיליפיים</abbr>
+      <short>אגרת פולוס השליח אל-הפיליפיים</short>
+      <long>אגרת פולוס השליח אל-הפיליפיים</long>
+    </name>
+    <name id="book-col">
+      <abbr>אל הקולוסים</abbr>
+      <short>אגרת פולוס השליח אל-הקולוסים</short>
+      <long>אגרת פולוס השליח אל-הקולוסים</long>
+    </name>
+    <name id="book-1th">
+      <abbr>הראשונה אל התסלוניקים</abbr>
+      <short>אגרת פולוס הראשונה אל-התסלוניקים</short>
+      <long>אגרת פולוס הראשונה אל-התסלוניקים</long>
+    </name>
+    <name id="book-2th">
+      <abbr>השנייה אל-התסלוניקים</abbr>
+      <short>אגרת פולוס השנייה אל-התסלוניקים</short>
+      <long>אגרת פולוס השנייה אל-התסלוניקים</long>
+    </name>
+    <name id="book-1ti">
+      <abbr>הראשונה אל טימותיוס</abbr>
+      <short>אגרת פולוס הראשונה אל-טימותיוס</short>
+      <long>אגרת פולוס הראשונה אל-טימותיוס</long>
+    </name>
+    <name id="book-2ti">
+      <abbr>השנייה אל טימותיוס</abbr>
+      <short>אגרת פולוס השנייה אל-טימותיוס</short>
+      <long>אגרת פולוס השנייה אל-טימותיוס</long>
+    </name>
+    <name id="book-tit">
+      <abbr>אל טיטוס</abbr>
+      <short>אגרת פולוס אל-טיטוס</short>
+      <long>אגרת פולוס אל-טיטוס</long>
+    </name>
+    <name id="book-phm">
+      <abbr>אל פילימון</abbr>
+      <short>אגרת פולוס אל-פילימון</short>
+      <long>אגרת פולוס אל-פילימון</long>
+    </name>
+    <name id="book-heb">
+      <abbr>אל העברים</abbr>
+      <short>האיגרת אל-העברים</short>
+      <long>האיגרת אל-העברים</long>
+    </name>
+    <name id="book-jas">
+      <abbr>יעקב</abbr>
+      <short>אגרת יעקב</short>
+      <long>אגרת יעקב</long>
+    </name>
+    <name id="book-1pe">
+      <abbr>הראשונה פטרוס</abbr>
+      <short>אגרתו הראשונה של פטרוס השליח</short>
+      <long>אגרתו הראשונה של פטרוס השליח</long>
+    </name>
+    <name id="book-2pe">
+      <abbr>השנייה פטרוס</abbr>
+      <short>אגרתו השנייה של פטרוס השליח</short>
+      <long>אגרתו השנייה של פטרוס השליח</long>
+    </name>
+    <name id="book-1jn">
+      <abbr>הראשונה יוחנן</abbr>
+      <short>אגרתו הראשונה של יוחנן השליח</short>
+      <long>אגרתו הראשונה של יוחנן השליח</long>
+    </name>
+    <name id="book-2jn">
+      <abbr>השנייה יוחנן</abbr>
+      <short>אגרתו השנייה של יוחנן השליח</short>
+      <long>אגרתו השנייה של יוחנן השליח</long>
+    </name>
+    <name id="book-3jn">
+      <abbr>השלישית יוחנן</abbr>
+      <short>אגרתו השלישית של יוחנן השליח</short>
+      <long>אגרתו השלישית של יוחנן השליח</long>
+    </name>
+    <name id="book-jud">
+      <abbr>יהודה</abbr>
+      <short>אגרת יהודה</short>
+      <long>אגרת יהודה</long>
+    </name>
+    <name id="book-rev">
+      <abbr>התגלות</abbr>
+      <short>התגלות</short>
+      <long>התגלות</long>
+    </name>
+  </names>
+  <source>
+    <canonicalContent>
+      <book code="1CO"/>
+      <book code="1JN"/>
+      <book code="1PE"/>
+      <book code="1TH"/>
+      <book code="1TI"/>
+      <book code="2CO"/>
+      <book code="2JN"/>
+      <book code="2PE"/>
+      <book code="2TH"/>
+      <book code="2TI"/>
+      <book code="3JN"/>
+      <book code="ACT"/>
+      <book code="COL"/>
+      <book code="EPH"/>
+      <book code="GAL"/>
+      <book code="HEB"/>
+      <book code="JAS"/>
+      <book code="JHN"/>
+      <book code="JUD"/>
+      <book code="LUK"/>
+      <book code="MAT"/>
+      <book code="MRK"/>
+      <book code="PHM"/>
+      <book code="PHP"/>
+      <book code="REV"/>
+      <book code="ROM"/>
+      <book code="TIT"/>
+    </canonicalContent>
+    <structure>
+      <content src="source/source.zip" role="sourceZip"/>
+    </structure>
+  </source>
+  <publications>
+    <publication id="p1" default="true">
+      <name>Biblica® Open Hebrew Living New Testament 2009</name>
+      <nameLocal>Biblica® Habrit Hakhadasha/Haderekh Zekuyot Patuchot 2009</nameLocal>
+      <description>New Testament</description>
+      <descriptionLocal>New Testament</descriptionLocal>
+      <abbreviation>OHD</abbreviation>
+      <abbreviationLocal>HDZP</abbreviationLocal>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+        <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+        <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+        <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+        <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+        <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+        <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+        <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+        <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+        <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+        <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+        <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+        <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+        <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+        <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+        <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+        <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+        <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+        <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+        <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+        <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+        <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+        <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+        <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+        <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+        <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+        <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+      </structure>
+    </publication>
+  </publications>
+  <archiveStatus>
+    <dateArchived>2022-01-07T19:53:34.392150</dateArchived>
+    <dateUpdated>2022-10-24T17:16:09.107898</dateUpdated>
+    <bundleCreatorName>Kent Spielmann</bundleCreatorName>
+    <archivistName>Kent Spielmann</archivistName>
+    <comments>Metadata update</comments>
+  </archiveStatus>
+  <copyright>
+    <fullStatement>
+      <statementContent type="xhtml">
+        <p>‫Biblica®‎ ‫הברית החדשה/הדרך זכויות פתוחות™‎</p>
+        <p>‫זכויות יוצרים © 1979, 2009 על ידי ‫Biblica, Inc‎.‎</p>
+        <p>Biblica® Open Hebrew Living New Testament™‎</p>
+        <p>Copyright © 1979, 2009 by Biblica, Inc‎.‎®‎</p>
+        <p>‏ ״ביבליקה״ הינו סמל מסחרי הרשום במשרד הפטנטים והסמלים המסחריים של ארה"ב מטעם ביבליקה בע"מ. השימוש ברשות.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.‎</p>
+      </statementContent>
+    </fullStatement>
+  </copyright>
+  <promotion>
+    <promoVersionInfo contentType="xhtml">
+      <p>עבודה זאת זמינה תחת רישיון בין לאומי של</p>
+      <p>Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA).</p>
+      <p>‫על מנת לראות העתק של רישיון ניתן לבקר זה באתר:</p>
+      <p>http://creativecommons.org/licenses/by-sa/4‪.0</p>
+      <p>‫או לשלוח מכתב לכתובת:</p>
+      <p>Creative Commons, PO Box 1866, Mountain View, CA 94042, USA</p>
+      <p>‫Biblica® הינו סמל מסחרי רשום מטעם ביבליקה ,בע״מ. על מנת להשתמש בסמל המסחרי הרשום Biblica®, יש צורך באישור בכתב מטעם ביבליקה, בע״מ. במסגרת תנאי הרישיון שלCC BY-SA , ניתן להעתיק ולהפיץ מחדש את עבודה זאת כל עוד אתה שומר על הסמל המסחרי הרשום Biblica® בשלומותו. במידה ואתה עורך העתק או מתרגם את עבודה זאת, ובזאת אתה יוצר עבודה מועתקת, עליך להסיר את הסמל המסחרי הרשום Biblica®. בעבודה המועתקת, עליך לציין את השינויים אשר ביצעת ולשייך את העבודה כדלקמן: ״העבודה המקורית מטעם ביבליקה, בע״מ זמינה בחינם באתר www.biblica.com www.open.bible</p>
+      <p>הודעה על זכויות יוצרים חייבת להופיע בכותרת או בדף זכויות היוצרים‫ של העבודה כדלקמן:</p>
+      <p>‫Biblica®‎ ‫הברית החדשה/הדרך זכויות פתוחות™‎</p>
+      <p>‫זכויות יוצרים © 1979, 2009 על ידי ‫Biblica, Inc‎.‎</p>
+      <p>Biblica® Open Hebrew Living New Testament™‎</p>
+      <p>Copyright © 1979, 2009 by Biblica, Inc‎.‎®‎</p>
+      <p>‏ ״ביבליקה״ הינו סמל מסחרי הרשום במשרד הפטנטים והסמלים המסחריים של ארה"ב מטעם ביבליקה בע"מ. השימוש ברשות.</p>
+      <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.‎</p>
+      <p>חובה עליך גם להפוך את עבודתך המועתקת לזמינה תחת אותו‫ הרישיון (CC BY-SA).</p>
+      <p>‫העבודה הזאת, במידה ואתה רוצה ליידע את ביבליקה בע"מ בנוגע לתרגום של עבודה זאת אשר ביצעת, נא ליצור אתנו קשר ב https://open.bible/contact-us.</p>
+      <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4‪.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+      <p>‪Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+      <p>‪Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+      <p>‫Biblica®‎ ‫הברית החדשה/הדרך זכויות פתוחות™‎</p>
+      <p>‫זכויות יוצרים © 1979, 2009 על ידי ‫Biblica, Inc‎.‎</p>
+      <p>Biblica® Open Hebrew Living New Testament™‎</p>
+      <p>Copyright © 1979, 2009 by Biblica, Inc‎.‎®‎</p>
+      <p>‏ ״ביבליקה״ הינו סמל מסחרי הרשום במשרד הפטנטים והסמלים המסחריים של ארה"ב מטעם ביבליקה בע"מ. השימוש ברשות.</p>
+      <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.‎</p>
+      <p>‪You must also make your derivative work available under the same license (CC BY-SA).</p>
+      <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us. </p>
+    </promoVersionInfo>
+  </promotion>
+</DBLMetadata>

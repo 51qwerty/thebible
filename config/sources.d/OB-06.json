@@ -1,0 +1,1342 @@
+{
+ "repos": {
+  "open.bible/ob-ben-obcv": {
+   "url": "https://api.open.bible/artifactContent/a42708ba-21d4-409a-a969-e1d2c9d80efe",
+   "download": "efd8a351a07d4264-rev7-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "9b52ef5d537d0b767c7b73838bac04dd2c7309c42f7b2ad3ae02218f9433cc61",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). সর্বস্বত্ব © 2007, 2017, 2019 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ceb-occb": {
+   "url": "https://api.open.bible/artifactContent/f17aeaaa-1250-4807-90be-964b068ba6c5",
+   "download": "967dd4c018fe7970-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "d4f8f8d600555b2428f1307c555cf03eabb8a4b88abe6cb400074ab16a5bb1f1",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Katungod sa pagmantala © 2009, 2010, 2014, 2024 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-nya-occl": {
+   "url": "https://api.open.bible/artifactContent/90e88b7d-0420-4c29-acea-978dea3c0451",
+   "download": "43247c35dbe56e1c-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "ba55353283451c177b43d19a308e58cbbe2f1cf358ddb77ac15b1f9b8fd72604",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Mwini © 2002, 2016 ndi Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-cmn-occb": {
+   "url": "https://api.open.bible/artifactContent/dbd8f4b3-5d00-4af7-88c1-7e32995bbe1b",
+   "download": "7ea794434e9ea7ee-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "7c11d671b031d061d9cf73a6589e978555ff710c10800cf6d52b1732acb52e3a",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). 版权所有©1979, 2005, 2007, 2011, 2022 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-cmn-occb-2": {
+   "url": "https://api.open.bible/artifactContent/e08e6e45-31b6-4ca6-bcd8-aabe718bef0f",
+   "download": "a6e06d2c5b90ad89-rev5-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "459a503ee004f1b775870dd4cbcc2b273278effcaca261f09a23f55654b744af",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-hrv-okok": {
+   "url": "https://api.open.bible/artifactContent/24aa4b83-f0d9-45f2-bbf9-ef944ed65ca7",
+   "download": "b00de703b3d02a5a-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "da2b82cae3c1d3d15322652016878c10e19e681be51de58a0400156385e6fbb2",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1982, 1992, 2000 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ces-osnc": {
+   "url": "https://api.open.bible/artifactContent/9630ae7b-a924-4368-a5da-783fa098e432",
+   "download": "c0209b58481727a2-rev6-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "d70b3d1ade786a17e575328203032b2ed59d98894121dacf1c2ad608594e8724",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1988, 2000, 2012 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-luo-onlt": {
+   "url": "https://api.open.bible/artifactContent/f17c431e-1dc2-4aa8-94dc-f57b07343199",
+   "download": "4d4df8722134c5ee-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "9a25c4923092bed842cff377daaa20f2fff5bf5d8d698f6c666821fba5429485",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Weg Loko © 1980, 2002, 2003, 2020 otim gi Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ekk-oecv": {
+   "url": "https://api.open.bible/artifactContent/b9aa0e7f-f4fb-492b-aab3-598b3da46c04",
+   "download": "c1c43b459a6be524-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "1b1689b1da5f0b036a0d218aee5e805dd8c6d165432229437dca20acfcf85a9a",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © 2022 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-fin-oflnt": {
+   "url": "https://api.open.bible/artifactContent/0846a82e-54f2-4b7e-b2e6-f728744dc2c9",
+   "download": "c739534f6a23acb2-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "38f86d0f4be893b764450566ea1868e63271efd92246a57a976b0de1477f886b",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © 1976 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-lug-olcb": {
+   "url": "https://api.open.bible/artifactContent/2e1224b2-a350-4488-9937-f90088bf1bc3",
+   "download": "f276be3571f516cb-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "1c7d7f7e3998dd882859e1cc7f2d6b308cc761e794fa3d270adae89c39f73f31",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Obwannannyini© 1984, 1986, 1993, 2014 bwa Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-hau-ohcb": {
+   "url": "https://api.open.bible/artifactContent/aa6e1c6d-bc90-45f4-a317-9fa371889be7",
+   "download": "0ab0c764d56a715d-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "701d580831acc9ba78a6322924b0075fdeedd4537e389cbb88e483bc43c5dcd9",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Neman RubutaccenIzini © 2009, 2020 ta hannun Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-heb-ohd": {
+   "url": "https://api.open.bible/artifactContent/96ef1ef1-8b91-4466-82af-aad61fd28056",
+   "download": "a8a97eebae3c98e4-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "58949ab2c4eea928a3aea3742e8a6cb3bc1c37e8e1636effa4824c91b41d3270",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). זכויות יוצרים © 1979, 2009 על ידי Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-hil-ohcb": {
+   "url": "https://api.open.bible/artifactContent/fd4cf46e-e0fe-4592-8e4c-c436a9cbc58c",
+   "download": "091988fde60272d7-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "8038f12d1980130ca806d90d4b0cca6dbab1d7e623cb7a2ceaf0383c4680338e",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1996, 2006, 2011, 2022 sang Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-hin-ohcv": {
+   "url": "https://api.open.bible/artifactContent/dd9766b6-7c4a-4684-a4b9-bc79081fa336",
+   "download": "2133003bb8b5e62b-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "c76ebfa43210626fb24f57c73ba403f74f2c3d6f075d489a3d83faaf08832877",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). सर्वाधिकार © 1978, 2009, 2016, 2019 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-hun-oeiv": {
+   "url": "https://api.open.bible/artifactContent/2c3ac11e-946d-49f6-b9ba-58ec7d657550",
+   "download": "fcfc25677b0a53c9-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "0f7f4e7a09b6d7612257805b896e8c8287db479d0a837a6a46e73ab929740eba",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 2003 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-isl-olo": {
+   "url": "https://api.open.bible/artifactContent/6907a5af-0179-48c7-a440-018a181a3b98",
+   "download": "e4581313051f2861-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "a9fc715b0d822315b60a2e3fb4eb78915e8e3f7e840bf1b9d6a3f0442c1df94a",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Höfundarréttarvarið © 1979, 1995 af Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ibo-oicb": {
+   "url": "https://api.open.bible/artifactContent/a48a3d8a-b010-40fa-9fd9-93c9f3753666",
+   "download": "a36fc06b086699f1-rev1-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "efc85ed8d324f46f04fd1e1d42429b72a50bd0f2b3c317c040f6b8cf9422bde8",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1980, 1988, 2019, 2020 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-kan-okcv": {
+   "url": "https://api.open.bible/artifactContent/800d0a5a-cd7d-4cba-b2b8-f4f29e399df9",
+   "download": "08389f036844c2de-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "3824a69a4a65ccde639e5352720aa88c86b004cf219a8773198d1ac0c302843e",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). ಕೃತಿಸ್ವಾಮ್ಯ © 1999, 2020, 2022 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-kik-okgn": {
+   "url": "https://api.open.bible/artifactContent/adba6797-6cb1-4105-952b-d38e521045f2",
+   "download": "be8dc4ba39edf911-rev5-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "a4345747079a6585bcf4084bd3d0cda0df64a692583657e98dce47a018dcf54a",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Kĩmenyithia kĩa Mwene-wĩra © 2013 nĩ Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-lin-olcb": {
+   "url": "https://api.open.bible/artifactContent/264f491a-543b-4ec2-abdc-1bb10bddc10d",
+   "download": "ac6b6b7cd1e93057-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "aeba47de5064d30320d4b13ae875bfdd50db1f134c9f9fce349499b197aee85c",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Makomi na se ya bokonzi © 2002, 2020 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-lit-ojjp": {
+   "url": "https://api.open.bible/artifactContent/b394c119-0c20-445b-af87-eb9eee444acf",
+   "download": "c6f92d2fda34d59d-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "d0b41f56b8fd782debff3e650a5746a6de89cd1223b0e3bbfbc24b425a8870fc",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Autorių teisės © 1995 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-mal-omcv": {
+   "url": "https://api.open.bible/artifactContent/0cd94be9-3fa3-43bb-9783-d0c74a8f3efe",
+   "download": "de295e9ba65f6d0f-rev5-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "9651022912de101c7f04082f8f70f18f2fea1fd5e9f32ae0fd9ab0e4ba68f6cd",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). പകർപ്പവകാശം © 1997, 2005, 2017, 2020 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-mar-omrcv": {
+   "url": "https://api.open.bible/artifactContent/c3cf969e-1e0d-43e5-9f02-7d571219bbf4",
+   "download": "1c825c8591183bb0-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "54cf1b7658ff94f1ab1cf03cf32ce6f91ea9a4d78325c9ed68421f613c0e554e",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). ग्रंथाची मालकी © 1978, 1982, 2008, 2022, 2024 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-nde-oncb": {
+   "url": "https://api.open.bible/artifactContent/e3167770-0116-4ff0-86e6-95cf19117554",
+   "download": "0de391111a4cac1e-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "ab125de40dd8225607b8fbbf1cff1f06fd44b1b02a540a76986a9aab74e68694",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Imininingwane Yokukopa © 2003, 2006, 2022 yenziwe yiBiblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-npi-oncv": {
+   "url": "https://api.open.bible/artifactContent/748e509d-7399-46a5-b279-9b73f6522a07",
+   "download": "800110289c624268-rev6-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "9f71d3fd6d6e9522cd475b444ae282bbfdccf01eb68602052a4b2f2142465019",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). प्रतिलिपि अधिकार © 1998, 2006, 2021, 2024 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-nob-onlnt": {
+   "url": "https://api.open.bible/artifactContent/4b6ac359-28ad-40c7-86ed-81c49fbc3239",
+   "download": "246ad95eade0d0a1-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "3acc9ae6b7800c71cb48cdd074cfd34eba24e43120f69fed3005795c24ab0714",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1978, 1988, 2005 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-pes-opcb": {
+   "url": "https://api.open.bible/artifactContent/3e1dcc1a-bab3-4ba3-b08a-62118db66745",
+   "download": "7cd100148df29c08-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "1c361b80266270340538387690b3d881f0e513aa83c46964ef93f189265bb061",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © ۱۹۹۵، ۲۰۰۵، ۲۰۱۸، ۲۰۲۲ توسط Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-pol-oplnt": {
+   "url": "https://api.open.bible/artifactContent/0da4cb0e-2a01-4029-abb6-f5e60901b280",
+   "download": "fbb8b0e1943b417c-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "546c9b97a563b8899d1cf40e70189d5806a1bfcc3abdc4c4fd9385704b17240b",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1991, 2005, 2016 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-srp-onsp": {
+   "url": "https://api.open.bible/artifactContent/db5821b8-2071-42e9-9d89-5bf19020ad6b",
+   "download": "b83db44e6dc39993-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "5c85d78e9b98972cf14130fa9c76416a8e3e55f94c31562e9f19aa36cb2b0c43",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Ауторска права © 2005, 2017 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-srp-onst": {
+   "url": "https://api.open.bible/artifactContent/56e8b694-8787-4d93-bde0-33d0aaef8fa2",
+   "download": "c1096b0470327a28-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "1f7bd70e7b50fe3fdfcef93bea2c46d045998ac526234557d9ec668ba9c92ee9",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Autorska prava © 2005, 2017 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-sna-oscb": {
+   "url": "https://api.open.bible/artifactContent/1833fccf-61a9-4501-84e1-2e3a9a8bb1cf",
+   "download": "e8d99085dcb83ab5-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "024e75afe142b8594225be9ba274499517829ddfa0c34504c70e23f90c6b8f83",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Kopakodzero © 2005, 2018 ne Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-slk-onpk": {
+   "url": "https://api.open.bible/artifactContent/cf8bc3b5-5c3f-486d-8534-9822e7b1babf",
+   "download": "7d49326ef827c7d1-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "1272057219c8309f6ac6348eee4d482accd7d017ed885ace821a71ef447d0635",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1993, 2023 od Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-spa-onbv": {
+   "url": "https://api.open.bible/artifactContent/9e333870-c560-4d98-9a00-89cb8cde05ca",
+   "download": "6b7f504f1b6050c1-rev1-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "d6cad95a333e75b469137cea573483f21986070fb0028aa251000461d7590339",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 2006, 2008 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-swh-onmm": {
+   "url": "https://api.open.bible/artifactContent/b5927d1e-734d-437c-acf2-d4f41104c1e0",
+   "download": "0cd52ddc726e2ee6-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "b1e16d069d17d4e5050c3026fbf5d59648652f4b95713753152e660e10b68245",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Hakimiliki © 2018, 2024 na Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-swh-onen": {
+   "url": "https://api.open.bible/artifactContent/9f62eae1-7924-42ee-ba92-6a5e24219109",
+   "download": "611f8eb23aec8f13-rev7-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "4e5e89727963414fa062f6ee46869172b7d14ffde2949d4de7f8f1c389d1f679",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Hakimiliki © 1984, 1989, 2009, 2015 na Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-tel-otsa": {
+   "url": "https://api.open.bible/artifactContent/8f86868f-4e7a-42fd-bef1-8338214a14d7",
+   "download": "81d6933d39d343f8-rev2-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "4c7b959dc6eeeb8ef91d3d7eaa23d262db8fbc29c9edfd24776cdb7ae88c475b",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). ప్రచురణ హక్కులు © 1976, 1990, 2022, 2024 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-tsn-olef": {
+   "url": "https://api.open.bible/artifactContent/6396734a-3c77-49d3-95d5-2ecc64981d59",
+   "download": "69e6826f010ee12a-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "3eb1b15b6d9377112dbd0154c0690467f8a81fc17a13c6599ade49831e40a32d",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1993 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-twi-oakcb": {
+   "url": "https://api.open.bible/artifactContent/c62ab0fb-a605-42e2-9c76-d98df3c42c34",
+   "download": "b6aee081108c0bc6-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "e31a813ac2fe644141271ac123cf32f174dfc502e8d4358b0b2162d8915b2202",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Owurayɛ Tumi © 1996, 2020. Biblica, Inc. na wɔde ma. CC BY-SA 4.0."
+  },
+  "open.bible/ob-twi-oascb": {
+   "url": "https://api.open.bible/artifactContent/8936ee38-a54f-4d12-8729-b19698a156e8",
+   "download": "18f6cf27f7b43297-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "3033a45c9b5ec7320fb7017708a33fa13c4d8eff0795ab3a8f1b8eb4e90644c9",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Owurayɛ Tumi © 1996, 2020. Biblica, Inc. na wɔde ma. CC BY-SA 4.0."
+  },
+  "open.bible/ob-ukr-onpu": {
+   "url": "https://api.open.bible/artifactContent/bb7641f9-5339-4c21-83a0-8364ebf51f0d",
+   "download": "6c696cd1d82e2723-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "54f42c6d76b92599960d2df80f79db8a2ba8c443a25208b440011d78487101b5",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). © 2022 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-urd-oucv": {
+   "url": "https://api.open.bible/artifactContent/fa97f09c-31f2-47c0-80c3-976fb1aa4d66",
+   "download": "eecbca904435fce9-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "b6ac79b54d9e9f337ae602d8bd642918ac4227ed5d0385dcffbe429b344a62a8",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). حق اِشاعت © 1999، 2005، 2022، 2024 Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-vie-ovcb": {
+   "url": "https://api.open.bible/artifactContent/de509d76-7d29-493d-a0fd-2b05b69a5228",
+   "download": "5cc7093967a0a392-rev3-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "b348aa49adb95b31a2e27da74f95cef95a893b165b7cb2efdd524cec0d63e04c",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc. CC BY-SA 4.0."
+  },
+  "open.bible/ob-yor-oycb": {
+   "url": "https://api.open.bible/artifactContent/b0949fc6-9643-4891-8819-7abbfc13a0ad",
+   "download": "b8d1feac6e94bd74-rev4-release.zip",
+   "extract": [
+    "metadata.xml"
+   ],
+   "ref": "3bd65c5158a7730480eb2ad6e703d26c1ac70948b9c38e9f0a980c431abd0715",
+   "license_note": "One file from open.bible, pinned by its SHA-256 as downloaded (ref). Ẹ̀tọ́ àdàkọ © 2009, 2017 Biblica, Inc. CC BY-SA 4.0."
+  }
+ },
+ "items": [
+  {
+   "id": "ob-ben-obcv",
+   "repo": "open.bible/ob-ben-obcv",
+   "path": "efd8a351a07d4264-rev7-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Bengali Contemporary Version 2019",
+   "short": "OBCV",
+   "lang": "bn",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Bengali Contemporary Version 2019. সর্বস্বত্ব © 2007, 2017, 2019 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Bengali Contemporary Version 2019, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-bengali-contemporary-version-2019",
+   "sha256": "9b52ef5d537d0b767c7b73838bac04dd2c7309c42f7b2ad3ae02218f9433cc61",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Beng"
+  },
+  {
+   "id": "ob-ceb-occb",
+   "repo": "open.bible/ob-ceb-occb",
+   "path": "967dd4c018fe7970-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Cebuano Contemporary Bible 2024",
+   "short": "OCCB",
+   "lang": "ceb",
+   "year": 2024,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Cebuano Contemporary Bible 2024. Katungod sa pagmantala © 2009, 2010, 2014, 2024 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Cebuano Contemporary Bible 2024, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-cebuano-contemporary-bible-2024",
+   "sha256": "d4f8f8d600555b2428f1307c555cf03eabb8a4b88abe6cb400074ab16a5bb1f1",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-nya-occl",
+   "repo": "open.bible/ob-nya-occl",
+   "path": "43247c35dbe56e1c-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Godʼs Word in Contemporary Chichewa",
+   "short": "OCCL",
+   "lang": "ny",
+   "year": 2016,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Godʼs Word in Contemporary Chichewa. Mwini © 2002, 2016 ndi Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Godʼs Word in Contemporary Chichewa, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-god%CA%BCs-word-in-contemporary-chichewa",
+   "sha256": "ba55353283451c177b43d19a308e58cbbe2f1cf358ddb77ac15b1f9b8fd72604",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-cmn-occb",
+   "repo": "open.bible/ob-cmn-occb",
+   "path": "7ea794434e9ea7ee-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Chinese Contemporary Bible 2022 (Simplified)",
+   "short": "OCCB",
+   "lang": "zh",
+   "year": 2023,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Chinese Contemporary Bible 2022 (Simplified). 版权所有©1979, 2005, 2007, 2011, 2022 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Chinese Contemporary Bible 2022 (Simplified), from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-chinese-contemporary-bible-2022-simplified",
+   "sha256": "7c11d671b031d061d9cf73a6589e978555ff710c10800cf6d52b1732acb52e3a",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Hans"
+  },
+  {
+   "id": "ob-cmn-occb-2",
+   "repo": "open.bible/ob-cmn-occb-2",
+   "path": "a6e06d2c5b90ad89-rev5-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Chinese Contemporary Bible 2023 (Traditional)",
+   "short": "OCCB",
+   "lang": "zh",
+   "year": 2023,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Chinese Contemporary Bible 2023 (Traditional). 版權所有©1979, 2005, 2007, 2012, 2023 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Chinese Contemporary Bible 2023 (Traditional), from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-chinese-contemporary-bible-2023-traditional",
+   "sha256": "459a503ee004f1b775870dd4cbcc2b273278effcaca261f09a23f55654b744af",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Hant"
+  },
+  {
+   "id": "ob-hrv-okok",
+   "repo": "open.bible/ob-hrv-okok",
+   "path": "b00de703b3d02a5a-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Croatian New Testament",
+   "short": "OKOK",
+   "lang": "hr",
+   "year": 2000,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Croatian New Testament. Copyright © 1982, 1992, 2000 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Croatian New Testament, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-croatian-new-testament",
+   "sha256": "da2b82cae3c1d3d15322652016878c10e19e681be51de58a0400156385e6fbb2",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-ces-osnc",
+   "repo": "open.bible/ob-ces-osnc",
+   "path": "c0209b58481727a2-rev6-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Slovo na cestu (Czech Living New Testament)",
+   "short": "OSNC",
+   "lang": "cs",
+   "year": 2012,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Slovo na cestu (Czech Living New Testament). Copyright © 1988, 2000, 2012 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Slovo na cestu (Czech Living New Testament), from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-slovo-na-cestu-czech-living-new-testament",
+   "sha256": "d70b3d1ade786a17e575328203032b2ed59d98894121dacf1c2ad608594e8724",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-luo-onlt",
+   "repo": "open.bible/ob-luo-onlt",
+   "path": "4d4df8722134c5ee-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open New Luo Translation 2020",
+   "short": "ONLT",
+   "lang": "luo",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Luo Translation 2020. Weg Loko © 1980, 2002, 2003, 2020 otim gi Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open New Luo Translation 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-new-luo-translation-2020",
+   "sha256": "9a25c4923092bed842cff377daaa20f2fff5bf5d8d698f6c666821fba5429485",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-ekk-oecv",
+   "repo": "open.bible/ob-ekk-oecv",
+   "path": "c1c43b459a6be524-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Estonian Contemporary New Testament 2022",
+   "short": "OECV",
+   "lang": "et",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Estonian Contemporary New Testament 2022. © 2022 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Estonian Contemporary New Testament 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-estonian-contemporary-new-testament-2022",
+   "sha256": "1b1689b1da5f0b036a0d218aee5e805dd8c6d165432229437dca20acfcf85a9a",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-fin-oflnt",
+   "repo": "open.bible/ob-fin-oflnt",
+   "path": "c739534f6a23acb2-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Finnish Living News New Testament 1976",
+   "short": "OFLNT",
+   "lang": "fi",
+   "year": 1976,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Finnish Living News New Testament 1976. © 1976 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Finnish Living News New Testament 1976, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-finnish-living-news-new-testament-1976",
+   "sha256": "38f86d0f4be893b764450566ea1868e63271efd92246a57a976b0de1477f886b",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-lug-olcb",
+   "repo": "open.bible/ob-lug-olcb",
+   "path": "f276be3571f516cb-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Luganda Contemporary Bible 2014",
+   "short": "OLCB",
+   "lang": "lg",
+   "year": 2017,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Luganda Contemporary Bible 2014. Obwannannyini© 1984, 1986, 1993, 2014 bwa Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Luganda Contemporary Bible 2014, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-luganda-contemporary-bible-2014",
+   "sha256": "1c7d7f7e3998dd882859e1cc7f2d6b308cc761e794fa3d270adae89c39f73f31",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-hau-ohcb",
+   "repo": "open.bible/ob-hau-ohcb",
+   "path": "0ab0c764d56a715d-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Hausa Contemporary Bible 2020",
+   "short": "OHCB",
+   "lang": "ha",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Hausa Contemporary Bible 2020. Neman RubutaccenIzini © 2009, 2020 ta hannun Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Hausa Contemporary Bible 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-hausa-contemporary-bible-2020",
+   "sha256": "701d580831acc9ba78a6322924b0075fdeedd4537e389cbb88e483bc43c5dcd9",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-heb-ohd",
+   "repo": "open.bible/ob-heb-ohd",
+   "path": "a8a97eebae3c98e4-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Hebrew Living New Testament 2009",
+   "short": "OHD",
+   "lang": "he",
+   "year": 2009,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Hebrew Living New Testament 2009. זכויות יוצרים © 1979, 2009 על ידי Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Hebrew Living New Testament 2009, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-hebrew-living-new-testament-2009",
+   "sha256": "58949ab2c4eea928a3aea3742e8a6cb3bc1c37e8e1636effa4824c91b41d3270",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Hebr"
+  },
+  {
+   "id": "ob-hil-ohcb",
+   "repo": "open.bible/ob-hil-ohcb",
+   "path": "091988fde60272d7-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Hiligaynon Contemporary Bible 2022",
+   "short": "OHCB",
+   "lang": "hil",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Hiligaynon Contemporary Bible 2022. Copyright © 1996, 2006, 2011, 2022 sang Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Hiligaynon Contemporary Bible 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-hiligaynon-contemporary-bible-2022",
+   "sha256": "8038f12d1980130ca806d90d4b0cca6dbab1d7e623cb7a2ceaf0383c4680338e",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-hin-ohcv",
+   "repo": "open.bible/ob-hin-ohcv",
+   "path": "2133003bb8b5e62b-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Hindi Contemporary Version 2019",
+   "short": "OHCV",
+   "lang": "hi",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Hindi Contemporary Version 2019. सर्वाधिकार © 1978, 2009, 2016, 2019 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Hindi Contemporary Version 2019, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-hindi-contemporary-version-2019",
+   "sha256": "c76ebfa43210626fb24f57c73ba403f74f2c3d6f075d489a3d83faaf08832877",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Deva"
+  },
+  {
+   "id": "ob-hun-oeiv",
+   "repo": "open.bible/ob-hun-oeiv",
+   "path": "fcfc25677b0a53c9-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Hungarian New Testament: Life, Truth and Light 2003",
+   "short": "OEIV",
+   "lang": "hu",
+   "year": 2015,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Hungarian New Testament: Life, Truth and Light 2003. Copyright © 2003 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Hungarian New Testament: Life, Truth and Light 2003, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-hungarian-new-testament-life-truth-and-light-2003",
+   "sha256": "0f7f4e7a09b6d7612257805b896e8c8287db479d0a837a6a46e73ab929740eba",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-isl-olo",
+   "repo": "open.bible/ob-isl-olo",
+   "path": "e4581313051f2861-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Icelandic Living New Testament and Psalms",
+   "short": "OLO",
+   "lang": "is",
+   "year": 1995,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Icelandic Living New Testament and Psalms. Höfundarréttarvarið © 1979, 1995 af Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Icelandic Living New Testament and Psalms, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-icelandic-living-new-testament-and-psalms",
+   "sha256": "a9fc715b0d822315b60a2e3fb4eb78915e8e3f7e840bf1b9d6a3f0442c1df94a",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "versification": "org"
+  },
+  {
+   "id": "ob-ibo-oicb",
+   "repo": "open.bible/ob-ibo-oicb",
+   "path": "a36fc06b086699f1-rev1-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Igbo Contemporary Bible 2020",
+   "short": "OICB",
+   "lang": "ig",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Igbo Contemporary Bible 2020. Copyright © 1980, 1988, 2019, 2020 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Igbo Contemporary Bible 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-igbo-contemporary-bible-2020",
+   "sha256": "efc85ed8d324f46f04fd1e1d42429b72a50bd0f2b3c317c040f6b8cf9422bde8",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-kan-okcv",
+   "repo": "open.bible/ob-kan-okcv",
+   "path": "08389f036844c2de-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Kannada Contemporary Version 2022",
+   "short": "OKCV",
+   "lang": "kn",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Kannada Contemporary Version 2022. ಕೃತಿಸ್ವಾಮ್ಯ © 1999, 2020, 2022 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Kannada Contemporary Version 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-kannada-contemporary-version-2022",
+   "sha256": "3824a69a4a65ccde639e5352720aa88c86b004cf219a8773198d1ac0c302843e",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Knda"
+  },
+  {
+   "id": "ob-kik-okgn",
+   "repo": "open.bible/ob-kik-okgn",
+   "path": "be8dc4ba39edf911-rev5-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Kikuyu Holy Word of God 2013",
+   "short": "OKGN",
+   "lang": "ki",
+   "year": 2013,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Kikuyu Holy Word of God 2013. Kĩmenyithia kĩa Mwene-wĩra © 2013 nĩ Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Kikuyu Holy Word of God 2013, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-kikuyu-holy-word-of-god-2013",
+   "sha256": "a4345747079a6585bcf4084bd3d0cda0df64a692583657e98dce47a018dcf54a",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-lin-olcb",
+   "repo": "open.bible/ob-lin-olcb",
+   "path": "ac6b6b7cd1e93057-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Lingala Contemporary Bible 2020",
+   "short": "OLCB",
+   "lang": "ln",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Lingala Contemporary Bible 2020. Makomi na se ya bokonzi © 2002, 2020 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Lingala Contemporary Bible 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-lingala-contemporary-bible-2020",
+   "sha256": "aeba47de5064d30320d4b13ae875bfdd50db1f134c9f9fce349499b197aee85c",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "versification": "org"
+  },
+  {
+   "id": "ob-lit-ojjp",
+   "repo": "open.bible/ob-lit-ojjp",
+   "path": "c6f92d2fda34d59d-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Lithuanian Luke-Acts",
+   "short": "OJJP",
+   "lang": "lt",
+   "year": 1995,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Lithuanian Luke-Acts. Autorių teisės © 1995 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Lithuanian Luke-Acts, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-lithuanian-luke-acts",
+   "sha256": "d0b41f56b8fd782debff3e650a5746a6de89cd1223b0e3bbfbc24b425a8870fc",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-mal-omcv",
+   "repo": "open.bible/ob-mal-omcv",
+   "path": "de295e9ba65f6d0f-rev5-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Malayalam Contemporary Version 2020",
+   "short": "OMCV",
+   "lang": "ml",
+   "year": 2021,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Malayalam Contemporary Version 2020. പകർപ്പവകാശം © 1997, 2005, 2017, 2020 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Malayalam Contemporary Version 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-malayalam-contemporary-version-2020",
+   "sha256": "9651022912de101c7f04082f8f70f18f2fea1fd5e9f32ae0fd9ab0e4ba68f6cd",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Mlym"
+  },
+  {
+   "id": "ob-mar-omrcv",
+   "repo": "open.bible/ob-mar-omrcv",
+   "path": "1c825c8591183bb0-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Marathi Contemporary Version",
+   "short": "OMRCV",
+   "lang": "mr",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Marathi Contemporary Version. ग्रंथाची मालकी © 1978, 1982, 2008, 2022, 2024 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Marathi Contemporary Version, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-marathi-contemporary-version",
+   "sha256": "54cf1b7658ff94f1ab1cf03cf32ce6f91ea9a4d78325c9ed68421f613c0e554e",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Deva"
+  },
+  {
+   "id": "ob-nde-oncb",
+   "repo": "open.bible/ob-nde-oncb",
+   "path": "0de391111a4cac1e-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Ndebele Contemporary Bible 2022",
+   "short": "ONCB",
+   "lang": "nd",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Ndebele Contemporary Bible 2022. Imininingwane Yokukopa © 2003, 2006, 2022 yenziwe yiBiblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Ndebele Contemporary Bible 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-ndebele-contemporary-bible-2022",
+   "sha256": "ab125de40dd8225607b8fbbf1cff1f06fd44b1b02a540a76986a9aab74e68694",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-npi-oncv",
+   "repo": "open.bible/ob-npi-oncv",
+   "path": "800110289c624268-rev6-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Nepali Contemporary Version",
+   "short": "ONCV",
+   "lang": "ne",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Nepali Contemporary Version. प्रतिलिपि अधिकार © 1998, 2006, 2021, 2024 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Nepali Contemporary Version, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-nepali-contemporary-version",
+   "sha256": "9f71d3fd6d6e9522cd475b444ae282bbfdccf01eb68602052a4b2f2142465019",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Deva"
+  },
+  {
+   "id": "ob-nob-onlnt",
+   "repo": "open.bible/ob-nob-onlnt",
+   "path": "246ad95eade0d0a1-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Norwegian Living New Testament 2005",
+   "short": "ONLNT",
+   "lang": "nb",
+   "year": 2005,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Norwegian Living New Testament 2005. Copyright © 1978, 1988, 2005 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Norwegian Living New Testament 2005, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-norwegian-living-new-testament-2005-nob",
+   "sha256": "3acc9ae6b7800c71cb48cdd074cfd34eba24e43120f69fed3005795c24ab0714",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-pes-opcb",
+   "repo": "open.bible/ob-pes-opcb",
+   "path": "7cd100148df29c08-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Persian Contemporary Bible 2022",
+   "short": "OPCB",
+   "lang": "fa",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Persian Contemporary Bible 2022. © ۱۹۹۵، ۲۰۰۵، ۲۰۱۸، ۲۰۲۲ توسط Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Persian Contemporary Bible 2022, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-persian-contemporary-bible-2022",
+   "sha256": "1c361b80266270340538387690b3d881f0e513aa83c46964ef93f189265bb061",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Arab"
+  },
+  {
+   "id": "ob-pol-oplnt",
+   "repo": "open.bible/ob-pol-oplnt",
+   "path": "fbb8b0e1943b417c-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Polish Living New Testament 2016",
+   "short": "OPLNT",
+   "lang": "pl",
+   "year": 2016,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Polish Living New Testament 2016. Copyright © 1991, 2005, 2016 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Polish Living New Testament 2016, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-polish-living-new-testament-2016",
+   "sha256": "546c9b97a563b8899d1cf40e70189d5806a1bfcc3abdc4c4fd9385704b17240b",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-srp-onsp",
+   "repo": "open.bible/ob-srp-onsp",
+   "path": "b83db44e6dc39993-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open New Serbian Translation Cyrillic 2017",
+   "short": "ONSP",
+   "lang": "sr",
+   "year": 2017,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Serbian Translation Cyrillic 2017. Ауторска права © 2005, 2017 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open New Serbian Translation Cyrillic 2017, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-new-serbian-translation-cyrillic-2017",
+   "sha256": "5c85d78e9b98972cf14130fa9c76416a8e3e55f94c31562e9f19aa36cb2b0c43",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Cyrl"
+  },
+  {
+   "id": "ob-srp-onst",
+   "repo": "open.bible/ob-srp-onst",
+   "path": "c1096b0470327a28-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open New Serbian Translation Latin 2017",
+   "short": "ONST",
+   "lang": "sr",
+   "year": 2017,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Serbian Translation Latin 2017. Autorska prava © 2005, 2017 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open New Serbian Translation Latin 2017, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-new-serbian-translation-latin-2017",
+   "sha256": "1f7bd70e7b50fe3fdfcef93bea2c46d045998ac526234557d9ec668ba9c92ee9",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Latn"
+  },
+  {
+   "id": "ob-sna-oscb",
+   "repo": "open.bible/ob-sna-oscb",
+   "path": "e8d99085dcb83ab5-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Shona Contemporary Bible 2017",
+   "short": "OSCB",
+   "lang": "sn",
+   "year": 2017,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Shona Contemporary Bible 2017. Kopakodzero © 2005, 2018 ne Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Shona Contemporary Bible 2017, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-shona-contemporary-bible-2017",
+   "sha256": "024e75afe142b8594225be9ba274499517829ddfa0c34504c70e23f90c6b8f83",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-slk-onpk",
+   "repo": "open.bible/ob-slk-onpk",
+   "path": "7d49326ef827c7d1-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Slovak Hope for All New Testament 2023",
+   "short": "ONPK",
+   "lang": "sk",
+   "year": 2023,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Slovak Hope for All New Testament 2023. Copyright © 1993, 2023 od Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Slovak Hope for All New Testament 2023, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-slovak-hope-for-all-new-testament-2023",
+   "sha256": "1272057219c8309f6ac6348eee4d482accd7d017ed885ace821a71ef447d0635",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-spa-onbv",
+   "repo": "open.bible/ob-spa-onbv",
+   "path": "6b7f504f1b6050c1-rev1-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Nueva Biblia Viva",
+   "short": "ONBV",
+   "lang": "es",
+   "year": 2008,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Nueva Biblia Viva. Copyright © 2006, 2008 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Nueva Biblia Viva, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-nueva-biblia-viva",
+   "sha256": "d6cad95a333e75b469137cea573483f21986070fb0028aa251000461d7590339",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-swh-onmm",
+   "repo": "open.bible/ob-swh-onmm",
+   "path": "0cd52ddc726e2ee6-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Kiswahili Contemporary Scriptures™ 2024",
+   "short": "ONMM",
+   "lang": "sw",
+   "year": 2024,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Kiswahili Contemporary Scriptures™ 2024. Hakimiliki © 2018, 2024 na Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Kiswahili Contemporary Scriptures™ 2024, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-kiswahili-contemporary-scriptures-2024",
+   "sha256": "b1e16d069d17d4e5050c3026fbf5d59648652f4b95713753152e660e10b68245",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-swh-onen",
+   "repo": "open.bible/ob-swh-onen",
+   "path": "611f8eb23aec8f13-rev7-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Kiswahili Contemporary Version (Neno) 2015",
+   "short": "ONEN",
+   "lang": "sw",
+   "year": 2018,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Kiswahili Contemporary Version (Neno) 2015. Hakimiliki © 1984, 1989, 2009, 2015 na Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Kiswahili Contemporary Version (Neno) 2015, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-kiswahili-contemporary-version-neno-2015",
+   "sha256": "4e5e89727963414fa062f6ee46869172b7d14ffde2949d4de7f8f1c389d1f679",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-tel-otsa",
+   "repo": "open.bible/ob-tel-otsa",
+   "path": "81d6933d39d343f8-rev2-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Telugu Contemporary Version",
+   "short": "OTSA",
+   "lang": "te",
+   "year": 2024,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Telugu Contemporary Version. ప్రచురణ హక్కులు © 1976, 1990, 2022, 2024 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Telugu Contemporary Version, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-telugu-contemporary-version",
+   "sha256": "4c7b959dc6eeeb8ef91d3d7eaa23d262db8fbc29c9edfd24776cdb7ae88c475b",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Telu"
+  },
+  {
+   "id": "ob-tsn-olef",
+   "repo": "open.bible/ob-tsn-olef",
+   "path": "69e6826f010ee12a-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Tswana Living New Testament",
+   "short": "OLEF",
+   "lang": "tn",
+   "year": 1993,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Tswana Living New Testament. Copyright © 1993 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Tswana Living New Testament, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-tswana-living-new-testament",
+   "sha256": "3eb1b15b6d9377112dbd0154c0690467f8a81fc17a13c6599ade49831e40a32d",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-twi-oakcb",
+   "repo": "open.bible/ob-twi-oakcb",
+   "path": "b6aee081108c0bc6-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Akuapem Twi Contemporary Bible 2020",
+   "short": "OAKCB",
+   "lang": "tw",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Akuapem Twi Contemporary Bible 2020. Owurayɛ Tumi © 1996, 2020. Biblica, Inc. na wɔde ma. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Akuapem Twi Contemporary Bible 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-akuapem-twi-contemporary-bible-2020",
+   "sha256": "e31a813ac2fe644141271ac123cf32f174dfc502e8d4358b0b2162d8915b2202",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-twi-oascb",
+   "repo": "open.bible/ob-twi-oascb",
+   "path": "18f6cf27f7b43297-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Asante Twi Contemporary Bible 2020",
+   "short": "OASCB",
+   "lang": "tw",
+   "year": 2020,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Asante Twi Contemporary Bible 2020. Owurayɛ Tumi © 1996, 2020. Biblica, Inc. na wɔde ma. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Asante Twi Contemporary Bible 2020, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-asante-twi-contemporary-bible-2020",
+   "sha256": "3033a45c9b5ec7320fb7017708a33fa13c4d8eff0795ab3a8f1b8eb4e90644c9",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  },
+  {
+   "id": "ob-ukr-onpu",
+   "repo": "open.bible/ob-ukr-onpu",
+   "path": "6c696cd1d82e2723-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open New Ukrainian Translation 2022 (New Testament and Psalms)",
+   "short": "ONPU",
+   "lang": "uk",
+   "year": 2022,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open New Ukrainian Translation 2022 (New Testament and Psalms). © 2022 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open New Ukrainian Translation 2022 (New Testament and Psalms), from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-new-ukrainian-translation-2022-new-testament-and-psalms",
+   "sha256": "54f42c6d76b92599960d2df80f79db8a2ba8c443a25208b440011d78487101b5",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Cyrl",
+   "versification": "vul"
+  },
+  {
+   "id": "ob-urd-oucv",
+   "repo": "open.bible/ob-urd-oucv",
+   "path": "eecbca904435fce9-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Urdu Contemporary Version 2024",
+   "short": "OUCV",
+   "lang": "ur",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Urdu Contemporary Version 2024. حق اِشاعت © 1999، 2005، 2022، 2024 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Urdu Contemporary Version 2024, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-urdu-contemporary-version-2024",
+   "sha256": "b6ac79b54d9e9f337ae602d8bd642918ac4227ed5d0385dcffbe429b344a62a8",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Arab"
+  },
+  {
+   "id": "ob-vie-ovcb",
+   "repo": "open.bible/ob-vie-ovcb",
+   "path": "5cc7093967a0a392-rev3-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Vietnamese Contemporary Bible 2015",
+   "short": "OVCB",
+   "lang": "vi",
+   "year": 2015,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Vietnamese Contemporary Bible 2015. Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Vietnamese Contemporary Bible 2015, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-vietnamese-contemporary-bible-2015",
+   "sha256": "b348aa49adb95b31a2e27da74f95cef95a893b165b7cb2efdd524cec0d63e04c",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import).",
+   "script": "Zinh"
+  },
+  {
+   "id": "ob-yor-oycb",
+   "repo": "open.bible/ob-yor-oycb",
+   "path": "b8d1feac6e94bd74-rev4-release.zip",
+   "format": "usx",
+   "name": "Biblica® Open Yoruba Contemporary Bible 2017",
+   "short": "OYCB",
+   "lang": "yo",
+   "year": 2017,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Biblica® Open Yoruba Contemporary Bible 2017. Ẹ̀tọ́ àdàkọ © 2009, 2017 Biblica, Inc. CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. Obtained through open.bible. The original is free at www.biblica.com and open.bible. Converted to this site's format; headings, footnotes and cross-references are not part of the verse text.",
+   "description": "Biblica® Open Yoruba Contemporary Bible 2017, from Biblica, Inc..",
+   "type": "bible",
+   "enabled": true,
+   "via": "open.bible",
+   "via_url": "https://open.bible/bibles/biblica-open-yoruba-contemporary-bible-2017",
+   "sha256": "3bd65c5158a7730480eb2ad6e703d26c1ac70948b9c38e9f0a980c431abd0715",
+   "note": "open.bible lists CC-BY-SA; the zip's metadata.xml names CC BY-SA 4.0 (read at import)."
+  }
+ ]
+}

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="6f32a206da7dffb4" revision="2">
+    <identification>
+      <name>Biblica® Open Kiyombe Contemporary New Testament and Psalms 2002</name>
+      <nameLocal>Biblica® Open Nkanda wu Moyo, Nguizani Yimona ayi Minkunga 2002</nameLocal>
+      <description>Yombe: Biblica® Open Nkanda wu Moyo, Nguizani Yimona ayi Minkunga 2002 (Bible)</description>
+      <abbreviation>ONWM</abbreviation>
+      <abbreviationLocal>ONWM</abbreviationLocal>
+      <scope>Bible</scope>
+      <dateCompleted>2002-12-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>6f32a206da7dffb42113b0cf13f17016ec03704a</id>
+        <csetId>a32c7591c9ea44b23a2202683e0ec635cd05699b</csetId>
+        <name>yomONM02</name>
+        <fullName>Biblica® Open Kiyombe Contemporary New Testament and Psalms 2002</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>HEmh8TumH7yxv3WPZ</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>yom</iso>
+      <name>Yombe</name>
+      <nameLocal>Kiyombi</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>yom</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>CD</iso>
+        <name>Congo, the Democratic Republic of the</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-psa">
+        <abbr>Minkunga</abbr>
+        <short>Minkunga</short>
+        <long>Minkunga</long>
+      </name>
+      <name id="book-mat">
+        <abbr>Matayi</abbr>
+        <short>Matayi</short>
+        <long>Nsamu Wumboti wusonika Matayi</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Malako</abbr>
+        <short>Malako</short>
+        <long>Nsamu Wumboti wusonika Malako</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Luka</abbr>
+        <short>Luka</short>
+        <long>Nsamu Mboti wusonika Luka</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Yowani</abbr>
+        <short>Yowani</short>
+        <long>Nsamu Mboti wusonika Yowani</long>
+      </name>
+      <name id="book-act">
+        <abbr>Mav</abbr>
+        <short>Mavanga</short>
+        <long>Mavanga ma Bamvuala</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Lom</abbr>
+        <short>Loma</short>
+        <long>Nkanda Polo kuidi basi Loma</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1 Kol</abbr>
+        <short>1 Kolinto</short>
+        <long>Nkanda wutheti wu Polo kuidi basi Kolinto</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2 Kol</abbr>
+        <short>2 Kolinto</short>
+        <long>Nkanda wumuadi wu Polo kuidi basi Kolinto</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Ngal</abbr>
+        <short>Ngalatiya</short>
+        <long>Nkanda Polo kuidi basi Ngalatiya</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Efeso</abbr>
+        <short>Efeso</short>
+        <long>Nkanda Polo kuidi basi Efeso</long>
+      </name>
+      <name id="book-php">
+        <abbr>Filipi</abbr>
+        <short>Filipi</short>
+        <long>Nkanda Polo kuidi basi Filipi</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kolosayi</abbr>
+        <short>Kolosayi</short>
+        <long>Nkanda Polo kuidi basi Kolosayi</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1 Tesalonika</abbr>
+        <short>1 Tesalonika</short>
+        <long>Nkanda wutheti wu Polo kuidi basi Tesalonika</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2 Tesalonika</abbr>
+        <short>2 Tesalonika</short>
+        <long>Nkanda wumuadi wu Polo kuidi basi Tesalonika</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1 Timote</abbr>
+        <short>1 Timote</short>
+        <long>Nkanda wutheti wu Polo kuidi Timote</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2 Timote</abbr>
+        <short>2 Timote</short>
+        <long>Nkanda wumuadi wu Polo kuidi Timote</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tite</abbr>
+        <short>Tite</short>
+        <long>Nkanda Polo kuidi Tite</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Filemo</abbr>
+        <short>Filemo</short>
+        <long>Nkanda Polo kuidi Filemo</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Ebelewo</abbr>
+        <short>Ebelewo</short>
+        <long>Nkanda kuidi ba Ebelewo</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Zaki</abbr>
+        <short>Zaki</short>
+        <long>Nkanda wusonika Zaki</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1 Piela</abbr>
+        <short>1 Piela</short>
+        <long>Nkanda wuthete wusonika Piela</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2 Piela</abbr>
+        <short>2 Piela</short>
+        <long>Nkanda wummuadi wusonika Piela</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1 Yowani</abbr>
+        <short>1 Yowani</short>
+        <long>Nkanda wuthete wusonika Yowani</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2 Yowani</abbr>
+        <short>2 Yowani</short>
+        <long>Nkanda wummuadi wusonika Yowani</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3 Yowani</abbr>
+        <short>3 Yowani</short>
+        <long>Nkanda wuntatu wusonika Yowani</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Yuda</abbr>
+        <short>Yuda</short>
+        <long>Nkanda wusonika Yuda</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Tsongolo</abbr>
+        <short>Tsongolo</short>
+        <long>Tsongolo yimona Yowani</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="fd103a20d7ca42763f48ed6057d01d21" mimeType="application/xml" size="101160" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="368e86e44fe28c1868c19a104a5b5efb" mimeType="application/xml" size="24170" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="64c3a66ebbd3ac7dcc7a43de7829107e" mimeType="application/xml" size="28117" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="ab9b9c705c909d5aad7d4c5622fd7f87" mimeType="application/xml" size="20165" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="0e60170cca88dcf4c3dd4242733003d9" mimeType="application/xml" size="27172" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="66d3ce3ccb4385378589722cd669c9b7" mimeType="application/xml" size="62613" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="c3ebfcb66f7682e43e095e23980e87c8" mimeType="application/xml" size="3512" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="b020f6d9a1060fbb8f7989e8bcaae3f4" mimeType="application/xml" size="16249" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="3a3eefb893d817fd2df65dfc17e90ea2" mimeType="application/xml" size="11035" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="b7d2bd6f978af794b16375a03f4bf1e2" mimeType="application/xml" size="19051" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="c744298d4af4391a5a30a3b3eee1b4ea" mimeType="application/xml" size="4065" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="0b35e876d0c7f4fd80ff062dfd269479" mimeType="application/xml" size="247434" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="2e09ed6f884c4dae1cb7ab9ff8445cc2" mimeType="application/xml" size="23493" uri="release/USX_1/COL.usx"/>
+      <resource checksum="24418b181efde85ae8c36d50247c5564" mimeType="application/xml" size="35864" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="92fab952644d906d04d2ccce59ef537c" mimeType="application/xml" size="34066" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="3755f84018765d46908f20369d8c3f88" mimeType="application/xml" size="81887" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="3d720c6e0b86ebaf1400fe818980d395" mimeType="application/xml" size="25620" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="fa64460112e0d7e6f5734d6d2be9519f" mimeType="application/xml" size="214794" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="e1b059f8239b0ab35e3e3d6a5f107e97" mimeType="application/xml" size="7041" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="2bc5cff6ec6923690e1b704a129ff096" mimeType="application/xml" size="297375" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="23f0df943d4ecc57e2c81c6c95d23b95" mimeType="application/xml" size="284689" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="4921d6b421430618c9153149ad3906f1" mimeType="application/xml" size="180974" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="69dcd99925478abaeaf225055be4170b" mimeType="application/xml" size="5785" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="2d686f6c4f740508a93e4355b82bef5b" mimeType="application/xml" size="23986" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="7ea111f2af35cce7c7b30af0cdeb443b" mimeType="application/xml" size="700522" uri="release/USX_1/PSA.usx"/>
+      <resource checksum="70bdfcf19998acb0db9323bc554a6a6e" mimeType="application/xml" size="118723" uri="release/USX_1/REV.usx"/>
+      <resource checksum="a8bedd951311e38e1b0799ecd9d872a6" mimeType="application/xml" size="105063" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="e47f9d8b0ca63be4e61ae5755b1f92d6" mimeType="application/xml" size="11743" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="65ec24dcce926631025a23ca9cbd41be" mimeType="application/xml" size="106777" uri="release/styles.xml"/>
+      <resource checksum="bdf22f544dcda609bbe9ed06f54c94b6" mimeType="text/plain" size="15389" uri="release/versification.vrs"/>
+      <resource checksum="bcfa5c57947921030549ef97775f79dc" mimeType="application/xml" size="4159" uri="release/yom.ldml"/>
+      <resource checksum="25932e9f3054386191ea4b60fc89ef33" mimeType="application/zip" size="486879" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="PSA"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Kiyombe Contemporary New Testament and Psalms</name>
+        <nameLocal>Biblica® Open Nkanda wu Moyo, Nguizani Yimona ayi Minkunga</nameLocal>
+        <description>New Testament and Psalms</description>
+        <descriptionLocal>Nguizani Yimona ayi Minkunga</descriptionLocal>
+        <abbreviation>ONWM</abbreviation>
+        <abbreviationLocal>ONWM</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="PSA"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+          <content name="book-psa" src="release/USX_1/PSA.usx" role="PSA"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Open Nkanda wu Moyo™, Nguizani Yimona ayi Minkunga</p>
+          <p>Copyright © 2002 mu dizina di Biblica, Inc.</p>
+          <p>Biblica® Open Kiyombe Contemporary New Testament and Psalms™</p>
+          <p>Copyright © 2002 by Biblica, Inc.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Open Nkanda wu Moyo™, Nguizani Yimona ayi Minkunga</p>
+        <p>Copyright © 2002 mu dizina di Biblica, Inc.</p>
+        <p>Biblica® Open Kiyombe Contemporary New Testament and Psalms™</p>
+        <p>Copyright © 2002 by Biblica, Inc.</p>
+        <p>“Biblica” diawu dizina leta di Amerika kazebi mu matedi nzo kisala Biblica, Inc. Dizina beni difueti sadulu ku tsi minsua.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <h3>Creative Commons License</h3>
+        <p>Buku yayi yikubuku mu minsua mi Creative Commons Attribution-ShareAlike 4.0 (CCBY-SA mu bukufi) mu nza yi mvimba. Woso mutu tidi mona minsua beni, buna kakota mu nzila nsinga <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> voti kafidisa nkanda kuidi Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® Kidi dimbu ki kisalu ki Biblica, Inc. Woso mutu tidi sadila kiawu buna kafueti sonika nkanda kuidi Biblica, Inc mu diambu di baka nsua. Mu minsua mi CC BY-SA, busi fuana ko bangula, buela voti botula kima mu buku yayi, vayi wulenda kuaku sonikisa, wokisa ayi tembikisa buku beni mu monisa dimbu ki Biblica®. Enati bangudi voti buedidi kima, buna ufueti botula dimbu ki Biblica® mu buku yoyi mesonika, ayi ufueti monisa zimbangudulu ziaku ayi monisa kisalu kiaku mu phila yayi : “Buku yayi yituka mu buku yi Biblica, Inc. yoyi woso kuandi mutu kalenda tala voti baka mu kambu sumba mu nzila nsinga www.biblica.com ayi kota mu open.bible.”</p>
+        <p>Bufueni mu monisa kimbangi ki mi nsua voti copyright va buangu kioki kikubuku mu buku mu phila yayi:</p>
+        <p>Biblica® Open Nkanda wu Moyo™, Nguizani Yimona ayi Minkunga</p>
+        <p>Copyright © 2002 mu dizina di Biblica, Inc.</p>
+        <p>Biblica® Open Kiyombe Contemporary New Testament and Psalms™</p>
+        <p>Copyright © 2002 by Biblica, Inc.</p>
+        <p>“Biblica” diawu dizina leta di Amerika kazebi mu matedi nzo kisala Biblica, Inc. Dizina beni difueti sadulu ku tsi minsua.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Ufueti kubika buku aku mu minsua mi CC BY-SA.</p>
+        <p>Enati tidi lubula Biblica, Inc. mu ma tedi mbangudulu aku yi buku yayi, buna fueti solula yetu mu nzila nsinga <a href="https://open.bible/contact-us">https://open.bible/contact-us</a>.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Open Nkanda wu Moyo, Nguizani Yimona ayi Minkunga™</p>
+        <p>Copyright © 2002 mu dizina di Biblica, Inc.</p>
+        <p>Biblica® Open Kiyombe Contemporary New Testament and Psalms™</p>
+        <p>Copyright © 2002 by Biblica, Inc.</p>
+        <p>“Biblica” diawu dizina leta di Amerika kazebi mu matedi nzo kisala Biblica, Inc. Dizina beni difueti sadulu ku tsi minsua.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/contact-us">https://open.bible/contact-us</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-09-28T01:20:20.410628</dateArchived>
+      <dateUpdated>2024-05-02T16:49:02.563045</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

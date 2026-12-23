@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="69e6826f010ee12a" revision="3">
+    <identification>
+      <name>Biblica® Open Tswana Living New Testament</name>
+      <nameLocal>Biblica® Open Lefoko: La Botshelo Kgolagano e Ntsha</nameLocal>
+      <description>Tswana: Biblica® Open Lefoko: La Botshelo Kgolagano e Ntsha (New Testament)</description>
+      <descriptionLocal>Kgolagano e Ntsha</descriptionLocal>
+      <abbreviation>OLEF</abbreviation>
+      <abbreviationLocal>OLEF</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>1993-12-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>69e6826f010ee12ac477f2a62a43bdeaf19e001d</id>
+        <csetId>de75a32c0b7e759a2ec2ca8898a3fe7eda80919f</csetId>
+        <name>tsOBTN93</name>
+        <fullName>Biblica® Open Tswana Living New Testament</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>vuGhDbwtLvSBrho29</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>tsn</iso>
+      <name>Tswana</name>
+      <nameLocal>Setswana</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>tn</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>BW</iso>
+        <name>Botswana</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Mathaio</abbr>
+        <short>Mathaio</short>
+        <long>Mathaio</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mareko</abbr>
+        <short>Mareko</short>
+        <long>Mareko</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Luke</abbr>
+        <short>Luke</short>
+        <long>Luke</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Johane</abbr>
+        <short>Johane</short>
+        <long>Johane</long>
+      </name>
+      <name id="book-act">
+        <abbr>Ditiro</abbr>
+        <short>Ditiro</short>
+        <long>Ditiro</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Baroma</abbr>
+        <short>Baroma</short>
+        <long>Baroma</long>
+      </name>
+      <name id="book-1co">
+        <abbr>Bakorintha I</abbr>
+        <short>Bakorintha I</short>
+        <long>Bakorintha I</long>
+      </name>
+      <name id="book-2co">
+        <abbr>Bakorintha II</abbr>
+        <short>Bakorintha II</short>
+        <long>Bakorintha II</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Bagalatia</abbr>
+        <short>Bagalatia</short>
+        <long>Bagalatia</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Baefesia</abbr>
+        <short>Baefesia</short>
+        <long>Baefesia</long>
+      </name>
+      <name id="book-php">
+        <abbr>Bafilipi</abbr>
+        <short>Bafilipi</short>
+        <long>Bafilipi</long>
+      </name>
+      <name id="book-col">
+        <abbr>Bakolosa</abbr>
+        <short>Bakolosa</short>
+        <long>Bakolosa</long>
+      </name>
+      <name id="book-1th">
+        <abbr>Bathesalonia I</abbr>
+        <short>Bathesalonia I</short>
+        <long>Bathesalonia I</long>
+      </name>
+      <name id="book-2th">
+        <abbr>Bathesalonia II</abbr>
+        <short>Bathesalonia II</short>
+        <long>Bathesalonia II</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>Timotheo I</abbr>
+        <short>Timotheo I</short>
+        <long>Timotheo I</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>Timotheo II</abbr>
+        <short>Timotheo II</short>
+        <long>Timotheo II</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tito</abbr>
+        <short>Tito</short>
+        <long>Tito</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Filimone</abbr>
+        <short>Filimone</short>
+        <long>Filimone</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Bahebera</abbr>
+        <short>Bahebera</short>
+        <long>Bahebera</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jakobe</abbr>
+        <short>Jakobe</short>
+        <long>Jakobe</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>Petere I</abbr>
+        <short>Petere I</short>
+        <long>Petere I</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>Petere II</abbr>
+        <short>Petere II</short>
+        <long>Petere II</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>Johane I</abbr>
+        <short>Johane I</short>
+        <long>Johane I</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>Johane II</abbr>
+        <short>Johane II</short>
+        <long>Johane II</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>Johane III</abbr>
+        <short>Johane III</short>
+        <long>Johane III</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Juda</abbr>
+        <short>Juda</short>
+        <long>Juda</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Tshenolo</abbr>
+        <short>Tshenolo</short>
+        <long>Tshenolo</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="8d8e517336a6a60c53c88cfa1bad1c41" mimeType="application/xml" size="115507" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="2a960737fb26f1d199bf9ec65c47e5b5" mimeType="application/xml" size="27908" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="51c5934a4075b6bb0ef84867547b3cdc" mimeType="application/xml" size="28765" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="c89778242219207d2f0da740f77927dd" mimeType="application/xml" size="22087" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="eab6cb75163e706265e4bc492bf626b8" mimeType="application/xml" size="29017" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="bcd0eabff9b66e1a083fd2cae6274208" mimeType="application/xml" size="71056" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="c2837c78a1d7be0494fc5c16ad1f9923" mimeType="application/xml" size="3857" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="96ad1f5814f82995d20b3ec54d6d4346" mimeType="application/xml" size="17469" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="2fa6cf97b1f93c74bd731bb03ca4f7f0" mimeType="application/xml" size="12464" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="44cf94d06417b128b174f1d38162e59b" mimeType="application/xml" size="21572" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="25f336febd8498e586ec69e49d7154a7" mimeType="application/xml" size="4147" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="984606815efde2a46cc0c4f6b7494210" mimeType="application/xml" size="234327" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="cfbdac27d4bc5dd98b72eb286d48a024" mimeType="application/xml" size="26045" uri="release/USX_1/COL.usx"/>
+      <resource checksum="66e517cfe7602a8c4b46919c9140cb98" mimeType="application/xml" size="40015" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="ec398877e88b3954c8d8d5945ec0ec1e" mimeType="application/xml" size="41256" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="70e636a9a6eb30f3be3397e3b17cdfe5" mimeType="application/xml" size="86024" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="51c1b26a23ac38ce1382121d59730487" mimeType="application/xml" size="28134" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="fac8e7316d77e876f92ccb9aa3fbb17c" mimeType="application/xml" size="187313" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="aec4825f7cb11c61da78688b5e86f6d2" mimeType="application/xml" size="8275" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="03aa272b7bb4718ddf57cbd1cb2aba93" mimeType="application/xml" size="257851" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="590d5db31966ca8f60608277149b7079" mimeType="application/xml" size="235133" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="ae5388bc71780b87ca3ed1f61486f322" mimeType="application/xml" size="151480" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="2538912fe3a09798ae26266bcf67982f" mimeType="application/xml" size="6023" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="9fee0a9517b8e4465e79bde943ec8adf" mimeType="application/xml" size="26840" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="08729ead30af3c0efa33430ac8e3fe8c" mimeType="application/xml" size="109892" uri="release/USX_1/REV.usx"/>
+      <resource checksum="28c7b336cdc8abe19263b7cb42d741ed" mimeType="application/xml" size="117746" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="348fcdb2c7ac21c0a7c46f3a29991c78" mimeType="application/xml" size="13317" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="54a175d8e513a3189db550edfff3367b" mimeType="application/xml" size="106113" uri="release/styles.xml"/>
+      <resource checksum="6e64fa22589d43d7a76915aaaa933f1f" mimeType="application/xml" size="2520" uri="release/tsn_tn.ldml"/>
+      <resource checksum="ff6d77b3151d278819027a2c8d8775fa" mimeType="text/plain" size="15388" uri="release/versification.vrs"/>
+      <resource checksum="2e85de0d8d9586bcc29c70d5169f2749" mimeType="application/zip" size="454272" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Tswana Living New Testament</name>
+        <nameLocal>Biblica® Open Lefoko: La Botshelo Kgolagano e Ntsha</nameLocal>
+        <description>New Testament</description>
+        <descriptionLocal>Kgolagano e Ntsha</descriptionLocal>
+        <abbreviation>OLEF</abbreviation>
+        <abbreviationLocal>OLEF</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Open Tswana Living New Testament™</p>
+          <p>Biblica® Open Lefoko: La Botshelo Kgolagano e Ntsha™</p>
+          <p>Copyright © 1993 by Biblica, Inc.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Open Tswana Living New Testament™</p>
+        <p>Biblica® Open Lefoko: La Botshelo Kgolagano e Ntsha™</p>
+        <p>Copyright © 1993 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>――――――</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4‪.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+        <p>‪</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Open Tswana Living New Testament™</p>
+        <p>Biblica® Open Lefoko: La Botshelo Kgolagano e Ntsha™</p>
+        <p>Copyright © 1993 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us.</p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-10-27T15:07:39.392524</dateArchived>
+      <dateUpdated>2024-05-02T16:39:41.196209</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

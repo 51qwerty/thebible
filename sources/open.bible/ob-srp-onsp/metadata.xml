@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="b83db44e6dc39993" revision="3">
+    <identification>
+      <name>Biblica® Open New Serbian Translation Cyrillic 2017</name>
+      <nameLocal>Biblica® Нови српски превод, слободна права</nameLocal>
+      <description>Holy Bible</description>
+      <descriptionLocal>Свето писмо</descriptionLocal>
+      <abbreviation>ONSP</abbreviation>
+      <abbreviationLocal>OНСП</abbreviationLocal>
+      <scope>Bible</scope>
+      <dateCompleted>2017-07-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.15</bundleProducer>
+      <systemId type="paratext">
+        <id>b83db44e6dc39993128fb371c25a8af13b990afa</id>
+        <csetId>0612822e4d4dc3b3a13e9964aa2035c0146a1a1a</csetId>
+        <name>srONSP17</name>
+        <fullName>Biblica® Open New Serbian Translation Cyrillic 2017</fullName>
+        <baseId>361230230363baece38418477660be247802a34d</baseId>
+        <baseName>srNSP17</baseName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>drLCdzXqCFtzmX25y</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Daughter</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>srp</iso>
+      <name>Serbian</name>
+      <nameLocal>Српски/ Srpski</nameLocal>
+      <script>Cyrillic</script>
+      <scriptCode>Cyrl</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>sr</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>RS</iso>
+        <name>Serbia</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-gen">
+        <abbr>1. Мој</abbr>
+        <short>1. Мојсијева</short>
+        <long>Постање (Прва књига Мојсијева)</long>
+      </name>
+      <name id="book-exo">
+        <abbr>2. Мој</abbr>
+        <short>2. Мојсијева</short>
+        <long>Излазак (Друга књига Мојсијева)</long>
+      </name>
+      <name id="book-lev">
+        <abbr>3. Мој</abbr>
+        <short>3. Мојсијева</short>
+        <long>Левитска (Трећа књига Мојсијева)</long>
+      </name>
+      <name id="book-num">
+        <abbr>4. Мој</abbr>
+        <short>4. Мојсијева</short>
+        <long>Бројеви (Четврта књига Мојсијева)</long>
+      </name>
+      <name id="book-deu">
+        <abbr>5. Мој</abbr>
+        <short>5. Мојсијева</short>
+        <long>Поновљени Закон (Пета књига Мојсијева)</long>
+      </name>
+      <name id="book-jos">
+        <abbr>Ис Нав</abbr>
+        <short>Књига Исуса Навина</short>
+        <long>Књига Исуса Навина</long>
+      </name>
+      <name id="book-jdg">
+        <abbr>Суд</abbr>
+        <short>Књига о судијама</short>
+        <long>Књига о судијама</long>
+      </name>
+      <name id="book-rut">
+        <abbr>Рут</abbr>
+        <short>Књига о Рути</short>
+        <long>Књига о Рути</long>
+      </name>
+      <name id="book-1sa">
+        <abbr>1. Сам</abbr>
+        <short>1. Књига Самуилова</short>
+        <long>Прва књига Самуилова</long>
+      </name>
+      <name id="book-2sa">
+        <abbr>2. Сам</abbr>
+        <short>2. Књига Самуилова</short>
+        <long>Друга књига Самуилова</long>
+      </name>
+      <name id="book-1ki">
+        <abbr>1. Цар</abbr>
+        <short>1. Књига о царевима</short>
+        <long>Прва књига о царевима</long>
+      </name>
+      <name id="book-2ki">
+        <abbr>2. Цар</abbr>
+        <short>2. Књига о царевима</short>
+        <long>Друга књига о царевима</long>
+      </name>
+      <name id="book-1ch">
+        <abbr>1. Днв</abbr>
+        <short>1. Књига дневника</short>
+        <long>Прва књига дневника</long>
+      </name>
+      <name id="book-2ch">
+        <abbr>2. Днв</abbr>
+        <short>2. Књига дневника</short>
+        <long>Друга књига дневника</long>
+      </name>
+      <name id="book-ezr">
+        <abbr>Језд</abbr>
+        <short>Јездрина</short>
+        <long>Књига Јездрина</long>
+      </name>
+      <name id="book-neh">
+        <abbr>Нем</abbr>
+        <short>Књига Немијина</short>
+        <long>Књига Немијина</long>
+      </name>
+      <name id="book-est">
+        <abbr>Јес</abbr>
+        <short>Књига о Јестири</short>
+        <long>Књига о Јестири</long>
+      </name>
+      <name id="book-psa">
+        <abbr>Пс</abbr>
+        <short>Псалми</short>
+        <long>Псалми</long>
+      </name>
+      <name id="book-isa">
+        <abbr>Иса</abbr>
+        <short>Књига пророка Исаије</short>
+        <long>Књига пророка Исаије</long>
+      </name>
+      <name id="book-jer">
+        <abbr>Јер</abbr>
+        <short>Књига пророка Јеремије</short>
+        <long>Књига пророка Јеремије</long>
+      </name>
+      <name id="book-lam">
+        <abbr>Плач</abbr>
+        <short>Плач Јеремијин</short>
+        <long>Плач Јеремијин</long>
+      </name>
+      <name id="book-ezk">
+        <abbr>Јез</abbr>
+        <short>Књига пророка Језекиља</short>
+        <long>Књига пророка Језекиља</long>
+      </name>
+      <name id="book-dan">
+        <abbr>Дан</abbr>
+        <short>Књига пророка Данила</short>
+        <long>Књига пророка Данила</long>
+      </name>
+      <name id="book-hos">
+        <abbr>Ос</abbr>
+        <short>Књига пророка Осије</short>
+        <long>Књига пророка Осије</long>
+      </name>
+      <name id="book-jon">
+        <abbr>Јон</abbr>
+        <short>Књига пророка Јоне</short>
+        <long>Књига пророка Јоне</long>
+      </name>
+      <name id="book-mat">
+        <abbr>Мт</abbr>
+        <short>Матеј</short>
+        <long>Еванђеље по Матеју</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Мк</abbr>
+        <short>Марко</short>
+        <long>Еванђеље по Марку</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Лк</abbr>
+        <short>Лука</short>
+        <long>Еванђеље по Луки</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Јвн</abbr>
+        <short>Јован</short>
+        <long>Еванђеље по Јовану</long>
+      </name>
+      <name id="book-act">
+        <abbr>Дап</abbr>
+        <short>Дела апостолска</short>
+        <long>Дела апостолска</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Рим</abbr>
+        <short>Римљанима</short>
+        <long>Посланица Римљанима</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1. Кор</abbr>
+        <short>1. Коринћанима</short>
+        <long>Прва посланица Коринћанима</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2. Кор</abbr>
+        <short>2. Коринћанима</short>
+        <long>Друга посланица Коринћанима</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Гал</abbr>
+        <short>Галатима</short>
+        <long>Посланица Галатима</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Еф</abbr>
+        <short>Ефесцима</short>
+        <long>Посланица Ефесцима</long>
+      </name>
+      <name id="book-php">
+        <abbr>Флп</abbr>
+        <short>Филипљанима</short>
+        <long>Посланица Филипљанима</long>
+      </name>
+      <name id="book-col">
+        <abbr>Кол</abbr>
+        <short>Колошанима</short>
+        <long>Посланица Колошанима</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1. Сол</abbr>
+        <short>1. Солуњанима</short>
+        <long>Прва посланица Солуњанима</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2. Сол</abbr>
+        <short>2. Солуњанима</short>
+        <long>Друга посланица Солуњанима</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1. Тим</abbr>
+        <short>1. Тимотеју</short>
+        <long>Прва посланица Тимотеју</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2. Тим</abbr>
+        <short>2. Тимотеју</short>
+        <long>Друга посланица Тимотеју</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Тит</abbr>
+        <short>Титу</short>
+        <long>Посланица Титу</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Флм</abbr>
+        <short>Филимону</short>
+        <long>Посланица Филимону</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Јев</abbr>
+        <short>Јеврејима</short>
+        <long>Посланица Јеврејима</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Јак</abbr>
+        <short>Јаковљева</short>
+        <long>Посланица Јаковљева</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1. Пет</abbr>
+        <short>1. Петрова</short>
+        <long>Прва Петрова посланица</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2. Пет</abbr>
+        <short>2. Петрова</short>
+        <long>Друга Петрова посланица</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1. Јн</abbr>
+        <short>1. Јованова</short>
+        <long>Прва посланица Јованова</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2. Јн</abbr>
+        <short>2. Јованова</short>
+        <long>Друга посланица Јованова</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3. Јн</abbr>
+        <short>3. Јованова</short>
+        <long>Трећа посланица Јованова</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Јуд</abbr>
+        <short>Јудина</short>
+        <long>Посланица Јудина</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Отк</abbr>
+        <short>Откривење</short>
+        <long>Откривење Јованово</long>
+      </name>
+      <name id="book-job">
+        <abbr>Јов</abbr>
+        <short>Књига о Јову</short>
+        <long>Књига о Јову</long>
+      </name>
+      <name id="book-pro">
+        <abbr>При</abbr>
+        <short>Приче Соломонове</short>
+        <long>Приче Соломонове</long>
+      </name>
+      <name id="book-ecc">
+        <abbr>Про</abbr>
+        <short>Књига проповедникова</short>
+        <long>Књига проповедникова</long>
+      </name>
+      <name id="book-sng">
+        <abbr>Пес</abbr>
+        <short>Песма над песмама</short>
+        <long>Песма над песмама</long>
+      </name>
+      <name id="book-jol">
+        <abbr>Јл</abbr>
+        <short>Књига пророка Јоила</short>
+        <long>Књига пророка Јоила</long>
+      </name>
+      <name id="book-amo">
+        <abbr>Ам</abbr>
+        <short>Књига пророка Амоса</short>
+        <long>Књига пророка Амоса</long>
+      </name>
+      <name id="book-oba">
+        <abbr>Авд</abbr>
+        <short>Књига пророка Авдије</short>
+        <long>Књига пророка Авдије</long>
+      </name>
+      <name id="book-mic">
+        <abbr>Мих</abbr>
+        <short>Књига пророка Михеја</short>
+        <long>Књига пророка Михеја</long>
+      </name>
+      <name id="book-nam">
+        <abbr>Нм</abbr>
+        <short>Књига пророка Наума</short>
+        <long>Књига пророка Наума</long>
+      </name>
+      <name id="book-hab">
+        <abbr>Ав</abbr>
+        <short>Књига пророка Авакума</short>
+        <long>Књига пророка Авакума</long>
+      </name>
+      <name id="book-zep">
+        <abbr>Соф</abbr>
+        <short>Књига пророка Софоније</short>
+        <long>Књига пророка Софоније</long>
+      </name>
+      <name id="book-hag">
+        <abbr>Аг</abbr>
+        <short>Књига пророка Агеја</short>
+        <long>Књига пророка Агеја</long>
+      </name>
+      <name id="book-zec">
+        <abbr>Зах</abbr>
+        <short>Књига пророка Захарије</short>
+        <long>Књига пророка Захарије</long>
+      </name>
+      <name id="book-mal">
+        <abbr>Мал</abbr>
+        <short>Књига пророка Малахије</short>
+        <long>Књига пророка Малахије</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="9cb5ff08d14a6c2003cc35975dc2a9ff" mimeType="application/xml" size="280481" uri="release/USX_1/1CH.usx"/>
+      <resource checksum="aadf5e8bba29769dea252794ef33a00e" mimeType="application/xml" size="117948" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="5d668c1652536ff969424c23b16999c4" mimeType="application/xml" size="29868" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="b99667d9140f24bb13ca8ab5feef147d" mimeType="application/xml" size="273510" uri="release/USX_1/1KI.usx"/>
+      <resource checksum="88cda0ec00f91a0b074d141a5c6ff02b" mimeType="application/xml" size="33185" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="a8c7417c7f7fd8e12dabd94a64aa9685" mimeType="application/xml" size="274346" uri="release/USX_1/1SA.usx"/>
+      <resource checksum="d526780790b69f42420eab1cc6744433" mimeType="application/xml" size="24925" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="03ab20011e8ab70e0eae05fa98d43508" mimeType="application/xml" size="32308" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="73765ba24d669226d612f85437e31b53" mimeType="application/xml" size="285159" uri="release/USX_1/2CH.usx"/>
+      <resource checksum="eb24357eda62fd4ccc74800fedbda84c" mimeType="application/xml" size="75202" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="467f21774fb8c1ce312d8fe9e7613df2" mimeType="application/xml" size="4288" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="22af9ae6027c3b34eec192e88b1e8eeb" mimeType="application/xml" size="254413" uri="release/USX_1/2KI.usx"/>
+      <resource checksum="41414c0b2f00899bf1ff246944681523" mimeType="application/xml" size="19542" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="d207abd2ab1db023140cbe497fa3cb30" mimeType="application/xml" size="238733" uri="release/USX_1/2SA.usx"/>
+      <resource checksum="54244652b4c04ffa7cdc7526439be0ad" mimeType="application/xml" size="14020" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="43d00916cc68c8b4fa43e1ed29317434" mimeType="application/xml" size="22907" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="5dc84199d2049cd16deaabf7c73da3dc" mimeType="application/xml" size="4912" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="45c8330402842a2aa82064451e7d9c87" mimeType="application/xml" size="301586" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="96efb0aa0d66c174628259f8ce07229c" mimeType="application/xml" size="65012" uri="release/USX_1/AMO.usx"/>
+      <resource checksum="abfab9007e060a8e63745432a81a5301" mimeType="application/xml" size="27637" uri="release/USX_1/COL.usx"/>
+      <resource checksum="3f59bead490773b76d56eee14248160c" mimeType="application/xml" size="127182" uri="release/USX_1/DAN.usx"/>
+      <resource checksum="b26396b66074d16d31b707eee0f79650" mimeType="application/xml" size="307463" uri="release/USX_1/DEU.usx"/>
+      <resource checksum="6395b8fd1ddb3a002b2a4ff92d22a3bf" mimeType="application/xml" size="77441" uri="release/USX_1/ECC.usx"/>
+      <resource checksum="fd7e011f6d74fe5551e0ddb9bb1c5972" mimeType="application/xml" size="39649" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="524f692eca44e96edc1ff37535019582" mimeType="application/xml" size="63124" uri="release/USX_1/EST.usx"/>
+      <resource checksum="55585ca876d46c401a785cefe6726265" mimeType="application/xml" size="371218" uri="release/USX_1/EXO.usx"/>
+      <resource checksum="2bf9d106f82c55fda8e9e6956a041bd1" mimeType="application/xml" size="436116" uri="release/USX_1/EZK.usx"/>
+      <resource checksum="dd220de767d701150bdc078c94aa802b" mimeType="application/xml" size="91745" uri="release/USX_1/EZR.usx"/>
+      <resource checksum="9950d64d0b7ad71fc3d9de67ac36a456" mimeType="application/xml" size="41515" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="b4198ca25c3943a2aacc68f0d417f18c" mimeType="application/xml" size="485609" uri="release/USX_1/GEN.usx"/>
+      <resource checksum="61acc78582c1f95068b580e1253f09d3" mimeType="application/xml" size="24702" uri="release/USX_1/HAB.usx"/>
+      <resource checksum="e2fdf103ada75ea91971ff9840c8b33f" mimeType="application/xml" size="13043" uri="release/USX_1/HAG.usx"/>
+      <resource checksum="2ddaf3b18e4c668391508c26eff4c437" mimeType="application/xml" size="94775" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="9269ffed75d00c35932416dff874f896" mimeType="application/xml" size="87806" uri="release/USX_1/HOS.usx"/>
+      <resource checksum="cddce842bdbaec76629ad86edbb118a6" mimeType="application/xml" size="576205" uri="release/USX_1/ISA.usx"/>
+      <resource checksum="ecf35bec55b7c9bc6c179e4cb405e13e" mimeType="application/xml" size="29379" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="4d242f5d81ff610606696fab68cef48d" mimeType="application/xml" size="206923" uri="release/USX_1/JDG.usx"/>
+      <resource checksum="2444bc4051d623e71bd69fead673a89d" mimeType="application/xml" size="547753" uri="release/USX_1/JER.usx"/>
+      <resource checksum="0c38c6b65d766e8f5a4022bdc1d8c563" mimeType="application/xml" size="242587" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="cad28a8313ea4718c6f3a12bae293afa" mimeType="application/xml" size="305934" uri="release/USX_1/JOB.usx"/>
+      <resource checksum="f2b41be303d41c07c5e5afc3d1d5cbb2" mimeType="application/xml" size="31954" uri="release/USX_1/JOL.usx"/>
+      <resource checksum="63ba2c826e943431501652980b9af23e" mimeType="application/xml" size="15965" uri="release/USX_1/JON.usx"/>
+      <resource checksum="162cd89c0c7fb45eef9295701b7d36be" mimeType="application/xml" size="210023" uri="release/USX_1/JOS.usx"/>
+      <resource checksum="7386865a8d59fe98e419f51237beb3f8" mimeType="application/xml" size="8901" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="84b4d6e006688d7ca0d7c7e1cf16083a" mimeType="application/xml" size="63042" uri="release/USX_1/LAM.usx"/>
+      <resource checksum="61cc34863ce3d683461e8b9ca909e63e" mimeType="application/xml" size="259777" uri="release/USX_1/LEV.usx"/>
+      <resource checksum="1250144726a4a483b2f2c37db6997453" mimeType="application/xml" size="322865" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="7e06b4c8a9852beb09bd5587e785ef43" mimeType="application/xml" size="20435" uri="release/USX_1/MAL.usx"/>
+      <resource checksum="cdd8b907b1ccbfd5f652ba6dffa9b6f4" mimeType="application/xml" size="299875" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="71d81e4280bfb97cf2aa7ac1e6559828" mimeType="application/xml" size="48546" uri="release/USX_1/MIC.usx"/>
+      <resource checksum="c482b4fa3077eb3f62bd944dd9b74c89" mimeType="application/xml" size="195105" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="18ca0bf9f2abd562bc9cc6cba3cdcffa" mimeType="application/xml" size="21356" uri="release/USX_1/NAM.usx"/>
+      <resource checksum="682f263064477173abed75c4656ada98" mimeType="application/xml" size="127645" uri="release/USX_1/NEH.usx"/>
+      <resource checksum="ae7b29311587f7645f1e894a10528cdf" mimeType="application/xml" size="384144" uri="release/USX_1/NUM.usx"/>
+      <resource checksum="82f3b6e2702090df21de1ede37033e8e" mimeType="application/xml" size="10298" uri="release/USX_1/OBA.usx"/>
+      <resource checksum="941fb71ce822821ecb658e7203768c38" mimeType="application/xml" size="7093" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="4c4cb5a7dce30067f3073ebd948aa149" mimeType="application/xml" size="28676" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="c3b5201fd4dd95099251797e11af6dda" mimeType="application/xml" size="269079" uri="release/USX_1/PRO.usx"/>
+      <resource checksum="0a2bc3dfe1c4aeaffc35f801d75c7a29" mimeType="application/xml" size="777088" uri="release/USX_1/PSA.usx"/>
+      <resource checksum="487d1d40371fb1edd89c8087f8735e92" mimeType="application/xml" size="138154" uri="release/USX_1/REV.usx"/>
+      <resource checksum="cc6d8b17399507bd694ec45811712689" mimeType="application/xml" size="125893" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="419848f2c8f2e4226adaf17f51ca7cca" mimeType="application/xml" size="28893" uri="release/USX_1/RUT.usx"/>
+      <resource checksum="5ff23f55056a94d57ed455dd79e76de4" mimeType="application/xml" size="48360" uri="release/USX_1/SNG.usx"/>
+      <resource checksum="cb4eb0886e65dd49d308bc26a51e96cb" mimeType="application/xml" size="13425" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="f3efabe960e6496df288ffbf9e20427e" mimeType="application/xml" size="77017" uri="release/USX_1/ZEC.usx"/>
+      <resource checksum="633945d6cac12da798a305d75c44085f" mimeType="application/xml" size="26798" uri="release/USX_1/ZEP.usx"/>
+      <resource checksum="ac02e907fc7d24b02373fcf72ecca148" mimeType="application/x-font-ttf" size="1491392" uri="release/CharisSIL-Serbian-BI.ttf"/>
+      <resource checksum="72a672762713c6ed78a5557466398f84" mimeType="application/x-font-ttf" size="636600" uri="release/CharisSILSerbian-Bold.ttf"/>
+      <resource checksum="9b6a1a83433e16f9bbb5992b85d51682" mimeType="application/x-font-ttf" size="1496564" uri="release/CharisSIL-Serbian-I.ttf"/>
+      <resource checksum="8c73e4f5f56335fca5e26c2219c18347" mimeType="application/x-font-ttf" size="1494712" uri="release/CharisSIL-Serbian-R.ttf"/>
+      <resource checksum="175eee382d886945c7532619b8fd9597" mimeType="application/xml" size="5005" uri="release/srp_sr.ldml"/>
+      <resource checksum="2d7037d4ae055046fa2d32b8ed7f1a77" mimeType="application/xml" size="108749" uri="release/styles.xml"/>
+      <resource checksum="957514b8134c2da8367b14458a88346b" mimeType="text/plain" size="15506" uri="release/versification.vrs"/>
+      <resource checksum="961204be385f4382a62586e6c288a89d" mimeType="application/zip" size="3760787" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CH"/>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1KI"/>
+        <book code="1PE"/>
+        <book code="1SA"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CH"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2KI"/>
+        <book code="2PE"/>
+        <book code="2SA"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="AMO"/>
+        <book code="COL"/>
+        <book code="DAN"/>
+        <book code="DEU"/>
+        <book code="ECC"/>
+        <book code="EPH"/>
+        <book code="EST"/>
+        <book code="EXO"/>
+        <book code="EZK"/>
+        <book code="EZR"/>
+        <book code="GAL"/>
+        <book code="GEN"/>
+        <book code="HAB"/>
+        <book code="HAG"/>
+        <book code="HEB"/>
+        <book code="HOS"/>
+        <book code="ISA"/>
+        <book code="JAS"/>
+        <book code="JDG"/>
+        <book code="JER"/>
+        <book code="JHN"/>
+        <book code="JOB"/>
+        <book code="JOL"/>
+        <book code="JON"/>
+        <book code="JOS"/>
+        <book code="JUD"/>
+        <book code="LAM"/>
+        <book code="LEV"/>
+        <book code="LUK"/>
+        <book code="MAL"/>
+        <book code="MAT"/>
+        <book code="MIC"/>
+        <book code="MRK"/>
+        <book code="NAM"/>
+        <book code="NEH"/>
+        <book code="NUM"/>
+        <book code="OBA"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="PRO"/>
+        <book code="PSA"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="RUT"/>
+        <book code="SNG"/>
+        <book code="TIT"/>
+        <book code="ZEC"/>
+        <book code="ZEP"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open New Serbian Translation Cyrillic 2017</name>
+        <nameLocal>Biblica® Нови српски превод, слободна права</nameLocal>
+        <description>Holy Bible</description>
+        <descriptionLocal>Свето писмо</descriptionLocal>
+        <abbreviation>ONSP</abbreviation>
+        <abbreviationLocal>OНСП</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CH"/>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1KI"/>
+          <book code="1PE"/>
+          <book code="1SA"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CH"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2KI"/>
+          <book code="2PE"/>
+          <book code="2SA"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="AMO"/>
+          <book code="COL"/>
+          <book code="DAN"/>
+          <book code="DEU"/>
+          <book code="ECC"/>
+          <book code="EPH"/>
+          <book code="EST"/>
+          <book code="EXO"/>
+          <book code="EZK"/>
+          <book code="EZR"/>
+          <book code="GAL"/>
+          <book code="GEN"/>
+          <book code="HAB"/>
+          <book code="HAG"/>
+          <book code="HEB"/>
+          <book code="HOS"/>
+          <book code="ISA"/>
+          <book code="JAS"/>
+          <book code="JDG"/>
+          <book code="JER"/>
+          <book code="JHN"/>
+          <book code="JOB"/>
+          <book code="JOL"/>
+          <book code="JON"/>
+          <book code="JOS"/>
+          <book code="JUD"/>
+          <book code="LAM"/>
+          <book code="LEV"/>
+          <book code="LUK"/>
+          <book code="MAL"/>
+          <book code="MAT"/>
+          <book code="MIC"/>
+          <book code="MRK"/>
+          <book code="NAM"/>
+          <book code="NEH"/>
+          <book code="NUM"/>
+          <book code="OBA"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="PRO"/>
+          <book code="PSA"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="RUT"/>
+          <book code="SNG"/>
+          <book code="TIT"/>
+          <book code="ZEC"/>
+          <book code="ZEP"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-gen" src="release/USX_1/GEN.usx" role="GEN"/>
+          <content name="book-exo" src="release/USX_1/EXO.usx" role="EXO"/>
+          <content name="book-lev" src="release/USX_1/LEV.usx" role="LEV"/>
+          <content name="book-num" src="release/USX_1/NUM.usx" role="NUM"/>
+          <content name="book-deu" src="release/USX_1/DEU.usx" role="DEU"/>
+          <content name="book-jos" src="release/USX_1/JOS.usx" role="JOS"/>
+          <content name="book-jdg" src="release/USX_1/JDG.usx" role="JDG"/>
+          <content name="book-rut" src="release/USX_1/RUT.usx" role="RUT"/>
+          <content name="book-1sa" src="release/USX_1/1SA.usx" role="1SA"/>
+          <content name="book-2sa" src="release/USX_1/2SA.usx" role="2SA"/>
+          <content name="book-1ki" src="release/USX_1/1KI.usx" role="1KI"/>
+          <content name="book-2ki" src="release/USX_1/2KI.usx" role="2KI"/>
+          <content name="book-1ch" src="release/USX_1/1CH.usx" role="1CH"/>
+          <content name="book-2ch" src="release/USX_1/2CH.usx" role="2CH"/>
+          <content name="book-ezr" src="release/USX_1/EZR.usx" role="EZR"/>
+          <content name="book-neh" src="release/USX_1/NEH.usx" role="NEH"/>
+          <content name="book-est" src="release/USX_1/EST.usx" role="EST"/>
+          <content name="book-job" src="release/USX_1/JOB.usx" role="JOB"/>
+          <content name="book-psa" src="release/USX_1/PSA.usx" role="PSA"/>
+          <content name="book-pro" src="release/USX_1/PRO.usx" role="PRO"/>
+          <content name="book-ecc" src="release/USX_1/ECC.usx" role="ECC"/>
+          <content name="book-sng" src="release/USX_1/SNG.usx" role="SNG"/>
+          <content name="book-isa" src="release/USX_1/ISA.usx" role="ISA"/>
+          <content name="book-jer" src="release/USX_1/JER.usx" role="JER"/>
+          <content name="book-lam" src="release/USX_1/LAM.usx" role="LAM"/>
+          <content name="book-ezk" src="release/USX_1/EZK.usx" role="EZK"/>
+          <content name="book-dan" src="release/USX_1/DAN.usx" role="DAN"/>
+          <content name="book-hos" src="release/USX_1/HOS.usx" role="HOS"/>
+          <content name="book-jol" src="release/USX_1/JOL.usx" role="JOL"/>
+          <content name="book-amo" src="release/USX_1/AMO.usx" role="AMO"/>
+          <content name="book-oba" src="release/USX_1/OBA.usx" role="OBA"/>
+          <content name="book-jon" src="release/USX_1/JON.usx" role="JON"/>
+          <content name="book-mic" src="release/USX_1/MIC.usx" role="MIC"/>
+          <content name="book-nam" src="release/USX_1/NAM.usx" role="NAM"/>
+          <content name="book-hab" src="release/USX_1/HAB.usx" role="HAB"/>
+          <content name="book-zep" src="release/USX_1/ZEP.usx" role="ZEP"/>
+          <content name="book-hag" src="release/USX_1/HAG.usx" role="HAG"/>
+          <content name="book-zec" src="release/USX_1/ZEC.usx" role="ZEC"/>
+          <content name="book-mal" src="release/USX_1/MAL.usx" role="MAL"/>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Нови српски превод, слободна права™</p>
+          <p>Ауторска права © 2005, 2017 Biblica, Inc.</p>
+          <p>Biblica® Open New Serbian Translation™</p>
+          <p>Copyright © 2005, 2017 by Biblica, Inc.</p>
+          <p>“Biblica” је заштићени знак регистрован од стране Biblica, Inc у Заводу за патенте и жигове Сједињених Америчких Држава. Користи се са дозволом.</p>
+          <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Нови српски превод, слободна права™</p>
+        <p>Ауторска права © 2005, 2017 Biblica, Inc.</p>
+        <p>Biblica® Open New Serbian Translation™</p>
+        <p>Copyright © 2005, 2017 by Biblica, Inc.</p>
+        <p>“Biblica” је заштићени знак регистрован од стране Biblica, Inc у Заводу за патенте и жигове Сједињених Америчких Држава. Користи се са дозволом.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>――――――</p>
+        <h3>Creative Commons License</h3>
+        <p>Ово Свети писмо или „Дело“ је доступна под међународном лиценцом Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). Да бисте видели ову лиценцу, посетите <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> или пошаљите писмо на адресу: Creative Commons, PO Box 1866, Mountain Viev, CA 94042, USA.</p>
+        <p>“Biblica” је заштићени знак регистрован од стране Biblica, Inc. Сваки пут када користите жиг Biblica® морате да имате писану дозволу од Biblica, Inc. Имате дозволу да копирате и дистрибуирате ово дело, све док га не мењате и задржавате наслов какав јесте, који укључује заштићени знак “Biblica®”. Измене или превођење овог дела ће створити изведено дело, које ће захтевати да уклоните заштићени знак Biblica®. Када објавите ово изведено дело, морате да наведете које сте промене направили тамо где људи могу да их виде, на пример на интернет страници. Такође, морате да покажете одакле је оригинално дело: „Оригинално дело Biblica, Inc. је бесплатно доступно на <a href="www.biblica.com">www.biblica.com</a> и <a href="https://open.bible">open.bible</a>.“</p>
+        <p>Без обзира да ли користите ово дело без промена или направите изведено дело, изјава о ауторским правима мора да буде наведена на насловној страни или страни о ауторским правима дела/произвeдног дела на следећи начин:</p>
+        <p>Biblica® Нови српски превод, слободна права™</p>
+        <p>Ауторска права © 2005, 2017 Biblica, Inc.</p>
+        <p>Biblica® Open New Serbian Translation™</p>
+        <p>Copyright © 2005, 2017 by Biblica, Inc.</p>
+        <p>“Biblica” је заштићени знак регистрован од стране Biblica, Inc у Заводу за патенте и жигове Сједињених Америчких Држава. Користи се са дозволом.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Такође, морате да понудите свој изведени рад користећи исту лиценцу (CC BY-SA) и правила.</p>
+        <p>Уколико желите да обавестите Biblica, Inc. у вези са вашим преводом овог дела, молимо вас да нас контактирате на <a href="https://open.bible/#feedback">https://open.bible/#feedback</a>.</p>
+        <p>――――――</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="https://biblica.com">www.biblica.com</a> and <a href="https://open.bible/">open.bible</a>.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Нови српски превод, слободна права™</p>
+        <p>Ауторска права © 2005, 2017 Biblica, Inc.</p>
+        <p>Biblica® Open New Serbian Translation™</p>
+        <p>Copyright © 2005, 2017 by Biblica, Inc.</p>
+        <p>“Biblica” је заштићени знак регистрован од стране Biblica, Inc у Заводу за патенте и жигове Сједињених Америчких Држава. Користи се са дозволом.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/#feedback">https://open.bible/#feedback</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>Samuel Gutiérrez</archivistName>
+      <dateArchived>2024-05-02T16:09:52.828048</dateArchived>
+      <dateUpdated>2024-08-09T18:06:12.806762</dateUpdated>
+      <comments>Minor Updates</comments>
+    </archiveStatus>
+  </DBLMetadata>

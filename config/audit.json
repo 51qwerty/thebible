@@ -1,5 +1,5 @@
 {
- "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source.",
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_remove' patterns are words the site adds inside the source's own; they are taken out before comparing. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source.",
  "not_prose": {
   "conc": "an index built from the texts",
   "xrefs": "references only, no text",
@@ -221,6 +221,9 @@
    ]
   },
   "dict/smith": {
+   "site_remove": [
+    " \\[corrected: [^\\]]*\\]"
+   ],
    "sources": [
     "sources/sword/Smith.zip"
    ],

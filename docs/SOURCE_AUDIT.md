@@ -53,15 +53,15 @@ A finding is something to look at, not proof of a fault. A source file laid out 
 274 works: 133 the same, 20 differ in formatting only, 75 to review, 46 not audited.
 
 - Psalm titles: none missing in any Bible whose titles the script can read (92 of the 148 audited). The other 56 with Psalms mark no titles it can read.
-- Verse order: one place each in `brenton` and `grcbrent` (Jer 49:34-35), where the Septuagint's Elam oracle stands under English numbering. Expected.
+- Verse order: nothing out of order in `brenton` or `grcbrent` since Jeremiah 49 took the Greek order (Elam first).
 - Formatting only: 25,887 spacing and 82,036 other findings.
 
 Word differences:
 
-- `webster1828`: the transcriber's "Defn:" label is left out (8,955 of 8,957).
-- `smith`: 69 pieces; those sampled are Bible references changed by `config/smith-errata.json`.
-- `keil-delitzsch`: at Exod 17 a footnote is printed in the middle of a sentence. The other 5 findings include a title the site writes.
-- `calvin-cts`: 6 pieces; references CCEL added in brackets are left out (`added` in `scripts/ccel.py`), and a closing quotation mark is missing in places.
+- `webster1828`: no word differences. About a quarter of the source's characters are not shown: `scripts/originals.py` starts each entry at its first definition, leaving out pronunciation and etymology.
+- `smith`: the same. The "[corrected: ...]" notes of `config/smith-errata.json` are taken out before comparing (`site_remove`); the printed reference is compared.
+- `keil-delitzsch`: 5 findings, among them a title the site writes.
+- `calvin-cts`: 1 piece, a reference CCEL added in brackets (its own additions are left out; what its scan had lost is kept, `restored` in `scripts/ccel.py`).
 - Bibles: `asv` 1Sam 17:20 is a declared erratum. `brenton` Lam 1:1, `swahili` and `osen` (notes removed) have the source's words.
 
 Not sorted:

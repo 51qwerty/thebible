@@ -37,12 +37,20 @@ def source_of(item_id):
     return None
 
 
+def left_out(item_id):
+    """The elements a text's registry item leaves out of verses (`books.drop`, see convert._book_options)."""
+    reg = ROOT / "config" / "sources.json"
+    items = json.loads(reg.read_text(encoding="utf-8"))["items"] if reg.exists() else []
+    return next((set((it.get("books") or {}).get("drop") or []) for it in items if it["id"] == item_id), set())
+
+
 def tidy(s):
     return re.sub(r"\s+", " ", s or "").strip()
 
 
 class Gather:
-    def __init__(self):
+    def __init__(self, drop=()):
+        self.drop, self.mute = set(drop), 0
         self.book = None
         self.chapter = 0
         self.verse = 0  # 0: between verses
@@ -75,7 +83,7 @@ class Gather:
             self.waiting.append((kind, text))
 
     def text(self, s):
-        if s and self.verse and self.book:
+        if s and self.verse and self.book and not self.mute:
             self.at()["segments"].append((s, self.added))
 
 
@@ -115,6 +123,12 @@ def usfx(path, g):
                 g.note("h" if t == "s" else "t", words(c))
                 for f in c.iter("f"):
                     g.note("f", footnote(f))
+            elif g.verse and (t in g.drop or f"{t}:{c.get('sfm') or c.get('style')}" in g.drop):
+                g.text(" ")  # as the converter does, so the words either side stay two words
+                g.mute += 1  # not part of the verse text, so not part of the words that italics count
+                walk(c)
+                g.mute -= 1
+                g.text(" ")
             elif t == "add":
                 was, g.added = g.added, True
                 walk(c)
@@ -224,7 +238,7 @@ def collect(item_id, books, places=None):
     if not found:
         return None
     path, fmt, name = found
-    g = Gather()
+    g = Gather(left_out(donor or item_id))
     (usfx if fmt == "usfx" else osis)(path, g)
     out = {}
     for (b, c, v), x in g.found.items():

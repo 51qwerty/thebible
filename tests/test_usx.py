@@ -10,6 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import convert  # noqa: E402
+import textnotes  # noqa: E402
+sys.path.insert(0, str(ROOT / "scripts" / "verify"))
+import raw  # noqa: E402
 
 USFM = """\\id JHN - A made-up edition
 \\h John
@@ -186,6 +189,16 @@ class UsfxTest(unittest.TestCase):
         get = lambda opt: list(verses(convert.convert_bible(self.f, "usfx", opt)[0]).values())  # noqa: E731
         self.assertEqual(get({"drop": ["bdit", "s", "k", "p:sp", "p:r"]}), ["One two.", "Three four."])
         self.assertIn("Heading", get(None)[0])  # only a text that asks for it is changed
+
+    def test_checkers_leave_dropped_elements_out_of_italics_and_strongs(self):
+        self.f.write_text('<usfx><book id="SNG"><c id="1" /><q><v id="1" />One <add>more</add></q>'
+                          '<s><w s="H1">Heading</w><f>A note.</f></s><q><w s="H2">two</w><ve /></q></book></usfx>', encoding="utf-8")
+        g = textnotes.Gather({"s"})
+        textnotes.usfx(self.f, g)
+        found = g.found[("Song", 1, 1)]
+        self.assertEqual(textnotes.added_ranges("One more two", found["segments"]), [[1, 2]])
+        self.assertEqual(found["f"], ["A note."])  # a footnote on a left-out heading is still shown
+        self.assertEqual(raw.read_xml(self.f, "usfx", ["s"]).ids[("Song", 1, 1)], ["H2"])
 
     def test_usfx_zip_as_downloaded_is_read(self):
         z = self.f.parent / "x_usfx.zip"

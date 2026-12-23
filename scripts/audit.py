@@ -35,6 +35,7 @@ import raw  # noqa: E402  the independent verse readers; nothing here comes from
 
 PARA, SEP = "\x02", "\x03"  # a paragraph break; the end of a file or entry, which no match may cross
 GRAM, STEP = 16, 8
+LIST_HYPHEN = re.compile(r"^\s*-\s+|^\s*-(?=\w)")
 DECORATION = str.maketrans("", "", "*∗•")  # the site's *italics* and bullets; removed from both sides
 NOTE_TAGS = {"note", "footnote", "f", "x", "fn", "rdg"}
 HIDDEN_TAGS = {"script", "style", "head", "teiheader", "header", "status"}
@@ -43,16 +44,23 @@ BLOCK_TAGS = set("p div l lg lb br li item list table tr row cell td th h1 h2 h3
 
 
 # ---- the source, as one long string -----------------------------------------------------------------------------
+class Extra(str):
+    """Text a source holds aside (attribute values): it may be shown, but is not missed if it is not."""
+
+
 class Stream:
     """The source's characters without white space, and where it had spaces and paragraph breaks."""
 
     def __init__(self, segments):
         out, spaces, breaks, n = [], set(), {0}, 0
-        for seg in segments:
+        counted = None
+        for seg in sorted(segments, key=lambda x: isinstance(x, Extra)):
+            if isinstance(seg, Extra) and counted is None:
+                counted = n
             for i, para in enumerate(seg.split(PARA)):
                 if i:
                     breaks.add(n)
-                for j, word in enumerate(re.sub(r"^\s*-\s+|^\s*-(?=\w)", "", para.translate(DECORATION)).split()):
+                for j, word in enumerate(LIST_HYPHEN.sub("", para.translate(DECORATION)).split()):
                     if j:
                         spaces.add(n)
                     out.append(word)
@@ -63,6 +71,7 @@ class Stream:
             breaks.add(n - 1)
             breaks.add(n)
         self.text = "".join(out)
+        self.counted = n if counted is None else counted
         self.spaces, self.breaks = spaces, sorted(breaks)
         self.covered = []
         self.grams = None
@@ -107,20 +116,21 @@ class Stream:
             if a > at:
                 yield at, a
             at = max(at, z)
-        if at < len(self.text):
-            yield at, len(self.text)
+        if at < self.counted:
+            yield at, self.counted
 
 
 # ---- readers, by kind of file -----------------------------------------------------------------------------------
 class Out:
     def __init__(self):
-        self.main, self.notes, self.depth = [], [], 0  # notes are kept apart, so that they never split a sentence
+        self.main, self.notes, self.depth, self.attributes = [], [], 0, []  # notes are kept apart, so that they never split a sentence
 
     def add(self, s):
         (self.notes if self.depth else self.main).append(s)
 
     def segments(self):
-        return ["".join(self.main)] + (["".join(self.notes)] if self.notes else [])
+        extra = [Extra(PARA.join(self.attributes))] if self.attributes else []
+        return ["".join(self.main)] + (["".join(self.notes)] if self.notes else []) + extra
 
 
 def read_xml(data, numbered=None):
@@ -131,6 +141,7 @@ def read_xml(data, numbered=None):
         tag = name.split(":")[-1].lower()
         kind = "hidden" if tag in HIDDEN_TAGS else "note" if tag in NOTE_TAGS else "block" if tag in BLOCK_TAGS else ""
         stack.append(kind)
+        out.attributes.extend(v for v in a.values() if v)
         if kind == "note":
             out.depth += 1
             out.add(PARA)
@@ -209,10 +220,11 @@ def read_text(data):
 
 
 def unmarkdown(s):
+    s = re.sub(r"<br\s*/?>", PARA, s)
     s = re.sub(r"<[^>]+>", "", s)
     s = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", s)
-    s = re.sub(r"(?m)^[ \t]*(#{1,6}|>+|[-+]|\d+\\?\.(?=\s))[ \t]*", "", s)
-    s = re.sub(r"(?<!\w)_|_(?!\w)", "", s)
+    s = re.sub(r"(?m)^[ \t]*(#{1,6}|>+|[-+](?=\s))[ \t]*", "", s)
+    s = re.sub(r"(?<![\w_])_(?=[^_\s])(.+?)(?<=[^_\s])_(?![\w_])", r"\1", s)
     return html.unescape(re.sub(r"\\([\\`*_{}\[\]()#+\-.!>])", r"\1", s))
 
 
@@ -288,6 +300,8 @@ def read_sword(z):
             key, _, tail = dat[o:o + n].partition(b"\r\n")
             if len(tail) >= 8:
                 b, e = struct.unpack("<II", tail[:8])
+                if b >= len(blocks) or 4 + 8 * e + 8 > len(blocks[b]):
+                    continue  # a link to another entry, which has no text of its own
                 start, size = struct.unpack_from("<II", blocks[b], 4 + 8 * e)
                 entries.append(blocks[b][start:start + size].rstrip(b"\0"))
     else:
@@ -490,7 +504,7 @@ def displayed(site, kind, item):
             d = load(f)
             if "c" in d and "front" in d:
                 for n in d["front"] + [n for chapter in d["c"].values() for n in chapter]:
-                    yield from paragraphs(f"{f.name.split('.')[0]} {n.get('ref', n.get('id'))}", n["t"])
+                    yield from paragraphs(f"{f.name.split('.')[0]} {n.get('ref', n.get('id'))}", n.get("t", ""))
             else:
                 for key, a in d.items():
                     yield from paragraphs(key, a["text"])
@@ -531,7 +545,7 @@ def audit(units, stream, allowed=(), paragraph_check=True, detail=100):
     """Matches every unit against the stream. Returns counts and the findings [(sort, reference, shown, source)]."""
     n, found, cursor = collections.Counter(), [], 0
     for ref, shown in units:
-        words = shown.translate(DECORATION).split()
+        words = LIST_HYPHEN.sub("", shown.translate(DECORATION)).split()  # as the source's paragraphs are read
         s = "".join(words)
         if not s:
             continue
@@ -571,8 +585,9 @@ def audit(units, stream, allowed=(), paragraph_check=True, detail=100):
             if not (stream.break_at(at) and stream.break_at(end)):
                 n["paragraph split"] += 1
                 found.append(("paragraph split", ref, shown[:200], around(stream, at if not stream.break_at(at) else end)))
-    gaps = [(a, z) for a, z in stream.unshown() if stream.text[a:z].strip(SEP)]
-    total = len(stream.text) - stream.text.count(SEP)
+    gaps = [(a, min(z, stream.counted)) for a, z in stream.unshown() if a < stream.counted]
+    gaps = [(a, z) for a, z in gaps if stream.text[a:z].strip(SEP)]
+    total = stream.counted - stream.text.count(SEP, 0, stream.counted)
     missed = sum(z - a - stream.text.count(SEP, a, z) for a, z in gaps)
     n["source characters"], n["source characters not shown"] = total, missed
     for a, z in sorted(gaps, key=lambda g: g[0] - g[1])[:200]:
@@ -625,6 +640,10 @@ def main(argv=None):
             try:
                 if a.source:
                     segments = read_sources(a.source)
+                elif entry.get("reader") == "nestle":
+                    segments = [PARA.join(raw.read_nestle(ROOT / entry["sources"][0]).done().values())]
+                elif entry.get("reader") == "usfm":
+                    segments = [PARA.join(raw.read_usfm(ROOT / entry["sources"][0]).done().values())]
                 elif "sources" in entry:
                     segments = read_sources(entry["sources"], entry.get("numbered"))
                 else:
@@ -632,6 +651,9 @@ def main(argv=None):
                     if segments is None and kind == "text" and item in bibles:
                         it = bibles[item]
                         segments = read_sources([f"sources/{it['repo']}/{'' if it['path'] == '.' else it['path']}"])
+                if segments is not None:
+                    for pattern, repl in entry.get("source_replace", []):
+                        segments = [type(x)(re.sub(pattern, repl, x)) for x in segments]
                 if segments is None:
                     why = entry.get("no_source", "no source named in config/audit.json")
                 else:

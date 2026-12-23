@@ -1,5 +1,5 @@
 {
- "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints.",
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing.",
  "not_prose": {
   "conc": "an index built from the texts",
   "xrefs": "references only, no text",
@@ -18,6 +18,12 @@
   "commentary/clarke": {
    "sources": [
     "sources/sword/Clarke.zip"
+   ],
+   "source_replace": [
+    [
+     "(^|\u0002)\\s*Verses? \\d[\\d, \\-]*(?= )",
+     "\u0002"
+    ]
    ]
   },
   "commentary/keil-delitzsch": {
@@ -56,7 +62,13 @@
   "lexica/abbott-smith": {
    "sources": [
     "sources/lexica/abbott-smith.tei.xml.gz"
-   ]
+   ],
+   "numbered": {
+    "sense": [
+     "n",
+     "{}."
+    ]
+   }
   },
   "lexica/bdb": {
    "sources": [
@@ -227,6 +239,12 @@
   "guide/daily-light": {
    "sources": [
     "sources/sword/Daily.zip"
+   ],
+   "source_replace": [
+    [
+     "[\\[\\]]",
+     ""
+    ]
    ]
   },
   "background/josephus": {
@@ -361,6 +379,39 @@
    "sources": [
     "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-zh-hant.XML.gz"
    ]
+  },
+  "text/kjv": {
+   "sources": [
+    "sources/osis-bibles/en/kjv.xml.gz"
+   ]
+  },
+  "text/asv": {
+   "sources": [
+    "sources/osis-bibles/en/asv.xml.gz"
+   ]
+  },
+  "text/darby": {
+   "sources": [
+    "sources/osis-bibles/en/darby.xml.gz"
+   ]
+  },
+  "text/brenton": {
+   "sources": [
+    "sources/brenton"
+   ],
+   "reader": "usfm"
+  },
+  "text/nestle1904": {
+   "sources": [
+    "sources/nestle1904/Nestle1904.csv"
+   ],
+   "reader": "nestle"
+  },
+  "text/byz": {
+   "no_source": "the source is a word-by-word file with codes; scripts/verify/byz.py compares it"
+  },
+  "text/tr": {
+   "no_source": "the source is a word-by-word file with codes; scripts/verify/tr.py compares it"
   }
  }
 }

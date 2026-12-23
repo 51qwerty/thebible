@@ -10,11 +10,100 @@
  },
  "site_text": [],
  "works": {
+  "guide/book-web-glossary": {
+   "sources": [
+    "sources/open-bibles/eng-web.usfx.xml"
+   ]
+  },
+  "commentary/barnes": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/barnes--ntnotes.xml.gz"
+   ]
+  },
+  "commentary/calvin-cts": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/calvin--calcom*.xml.gz"
+   ]
+  },
+  "commentary/jfb": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/jamieson--jfb.xml.gz"
+   ]
+  },
+  "commentary/pnt": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/johnson_bw--pnt.xml.gz"
+   ]
+  },
+  "commentary/wesley": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/wesley--notes.xml.gz"
+   ]
+  },
+  "background/ccel-anf": {
+   "sources": [
+    "sources/ccel/schaff--anf*.xml.gz"
+   ]
+  },
+  "background/ccel-npnf1": {
+   "sources": [
+    "sources/ccel/schaff--npnf1*.xml.gz"
+   ]
+  },
+  "background/ccel-npnf2": {
+   "sources": [
+    "sources/ccel/schaff--npnf2*.xml.gz"
+   ]
+  },
+  "guide/ccel-dort": {
+   "sources": [
+    "sources/ccel/anonymous--canonsofdort.xml.gz"
+   ]
+  },
+  "guide/ccel-heidelberg": {
+   "sources": [
+    "sources/ccel/anonymous--heidelberg.xml.gz"
+   ]
+  },
+  "guide/ccel-larger": {
+   "sources": [
+    "sources/ccel/anonymous--westminster2.xml.gz"
+   ]
+  },
+  "notes/biblica-notes": {
+   "sources": [
+    "sources/biblica-notes/eng", "sources/biblica-intros/eng"
+   ]
+  },
+  "dict/biblica-terms": {
+   "sources": [
+    "sources/biblica-terms/eng"
+   ]
+  },
   "commentary/calvin": {
    "sources": [
     "sources/tcp-calvin/*.xml"
    ],
    "site_text": [
+    "^Introduction$",
+    "^The harmony's text: ",
+    "^\\*?(Matt|Mark|Luke|John) \\d[\\d:,; -]*\\*?$",
+    "^Harmony of (Matt|Mark|Luke|John) [\\d:,; -]+((Matt|Mark|Luke|John) [\\d:,; -]+)*$",
     "^Calvin's argument$",
     "^Verses? [\\d-]+ as this volume prints (it|them)$",
     "^Before the commentary: "
@@ -164,6 +253,9 @@
    ]
   },
   "dict/schaff": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
    "sources": [
     "sources/ccel/schaff--dictionarybible.xml.gz"
    ],

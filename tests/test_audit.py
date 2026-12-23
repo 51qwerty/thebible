@@ -75,6 +75,19 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(audit.missing_titles(titles, "A Psalm of David. The Lord"), [("APsalmofDavid.", 2, 1)])
         self.assertEqual(audit.missing_titles(titles, "A Psalm of David. x A Psalm of David."), [])
 
+    def test_a_title_that_is_not_counted_does_not_run_into_the_next(self):
+        usfx = ('<usfx><book id="PSA"><c id="119"/><d>ALEPH.</d><c id="120"/><d>A Song.</d></book></usfx>')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "x.xml"
+            path.write_text(usfx)
+            self.assertEqual(audit.psalm_titles([path], "usfx"), ["A Song."])
+            self.assertEqual(audit.psalm_titles([path], "usfx-lxx"), ["ALEPH.", "A Song."])
+
+    def test_a_title_the_site_braces_is_formatting(self):
+        stream = audit.Stream(["Blessed are they. A Psalm of David.", "Lord, how many are my foes."])
+        n = audit.audit([("Ps.3.1", "{A Psalm of David.} Lord, how many are my foes.")], stream, order_check=True)[0]
+        self.assertEqual((n["formatting only"], n["DIFFERENT"]), (1, 0))
+
     def test_formatting_is_told_apart_from_words(self):
         stream = audit.Stream(["He said `go' to them"])
         n = audit.audit([("1", "He said \u2018go\u2019 to them"), ("2", "He said run to them")], stream)[0]

@@ -48,23 +48,26 @@ A finding is something to look at, not proof of a fault. A source file laid out 
 - Words the site writes itself are reported unless `site_text` in `config/audit.json` names them. Each pattern there can hide a difference, so keep them narrow.
 - Concordances, cross references, parallels, maps, manuscripts and the Wiktionary word lists.
 
-## First results (2026-12-23)
+## Results (2026-12-23, after PRs 11, 12, 14 and 15)
 
-Word faults:
+274 works: 133 the same, 20 differ in formatting only, 75 to review, 46 not audited.
 
-- `brenton` and `grcbrent`: 50 verses held text from two chapters of the source and 7 places were out of order (since fixed on another branch; not re-audited).
-- `kjv`: Psalm titles come from another edition and differ from the KJV source in Psalms 35, 36, 60, 69, 80, 81 and 141 (since changed on another branch; not re-audited).
-- `smith`: 69 pieces, the ones sampled showing Bible references changed by `config/smith-errata.json`.
-- `webster1828`: the transcriber's "Defn:" label is left out.
+- Psalm titles: none missing in any Bible whose titles the script can read (92 of the 148 audited). The other 56 with Psalms mark no titles it can read.
+- Verse order: one place each in `brenton` and `grcbrent` (Jer 49:34-35), where the Septuagint's Elam oracle stands under English numbering. Expected.
+- Formatting only: 25,887 spacing and 82,036 other findings.
 
-Bibles, otherwise: Psalm 119 letter headings inside verses (`asv`, `web`, `martin1744`, `crampon1923`, `swhulb`) and one declared erratum in `asv`. Formatting only (not faults): extra spaces in tagged Bibles (`lsg1910` 21,123 verses), quotation marks, repaired letters.
+Word differences:
 
-Same words as the source: `torrey`, `treasury-of-david`, `mhenry`, `daily-light`, the books under `guide/book-*` that are audited, `josephus`, `apostolic-fathers`, `dodson`, `hitchcock`, `easton`, `tyndale-notes`.
+- `webster1828`: the transcriber's "Defn:" label is left out (8,955 of 8,957).
+- `smith`: 69 pieces; those sampled are Bible references changed by `config/smith-errata.json`.
+- `keil-delitzsch`: at Exod 17 a footnote is printed in the middle of a sentence. The other 5 findings include a title the site writes.
+- `calvin-cts`: 6 pieces; references CCEL added in brackets are left out (`added` in `scripts/ccel.py`), and a closing quotation mark is missing in places.
+- Bibles: `asv` 1Sam 17:20 is a declared erratum. `brenton` Lam 1:1, `swahili` and `osen` (notes removed) have the source's words.
 
 Not sorted:
 
-- Paragraph breaks that differ, which matter for everything but Bibles: many in `spurgeon`, `clarke`, `keil-delitzsch`, the books, `webster1828` and the lexicons. Some are probably the readers' limits.
-- Word findings in `calvin`, `lsj`, `strongs`, `calderon`, `rae1914`, `figueiredo`, the UBS dictionaries and `ubs` articles. Several of these are composed or converted by the site, so the generic readers can't follow them.
-- Small groups not traced: `rashi`, `keil-delitzsch`, `bdb`, `creeds`, `swe1917`, `uw-academy`, `schaff`, `clarke`, `spurgeon`, `isbe`.
+- `lsj`, `strongs`, `rae1914`, `calderon` and the `ubs-*` article sets: the site composes headwords, labels and references, so this script cannot follow them. They hold nearly all the `different` findings.
+- Small groups not traced to the end: `bdb`, `creeds`, `barnes`, `swe1917`, `uw-academy`, `figueiredo`, `clarke`, `spurgeon`, `isbe`, `abbott-smith`, `uw-notes`.
+- Paragraph breaks in works other than Bibles: 223,871 joined and 1,064,655 split. Some are the readers' limits.
 
-Psalm titles are checked only for USFX, OSIS, USX and USFM sources.
+Not audited: `tr` and `byz` (word-by-word files; `scripts/verify/tr.py` and `byz.py` compare them), `find-help` (written for the site), the Wiktionary word lists, manuscripts, maps, concordances and cross references.

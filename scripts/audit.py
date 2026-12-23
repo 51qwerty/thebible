@@ -459,6 +459,8 @@ def bible_sources(item):
     for ref, fixed in item.get("errata", {}).items():
         b, c, v = ref.split(".")
         verses[(b, int(c), int(v))] = fixed
+    if fmt == "freebible-json":  # one file per chapter, which read in the order 1, 10, 11 ... 2: put them by number
+        verses = dict(sorted(verses.items(), key=lambda x: (x[0][0], x[0][1], x[0][2])))
     # one segment for the whole text, so that verses the build splits or joins are still found
     return [PARA.join(v for v in verses.values() if any(c.isalnum() for c in v))]
 
@@ -494,7 +496,7 @@ def verse_text(v):
     return "".join(t[0] + (t[1] if len(t) > 1 else "") + ("" if len(t) > 1 and t[1].endswith(raw.MAQAF) else " ") for t in v)
 
 
-ELEMENTS = {"s", "p", "q", "h", "i", "b", "l", "lg", "m", "br", "note", "del", "gap", "list", "item", "block"}
+ELEMENTS = {"s", "p", "q", "h", "i", "b", "l", "lg", "m", "br", "note", "del", "gap", "list", "item", "block", "table", "tr", "td"}
 
 
 def pieces(nodes):
@@ -505,6 +507,8 @@ def pieces(nodes):
             yield "text", node
             continue
         name = node[0] if node and isinstance(node[0], str) else None
+        if name == "t" and len(node) == 2 and isinstance(node[1], str):
+            continue  # a division of the printed work, to jump to: it prints nothing
         element = name in ELEMENTS and (len(node) == 1 or name in ("m", "gap") or isinstance(node[-1], list))
         if not element:
             yield from pieces(node)
@@ -513,7 +517,7 @@ def pieces(nodes):
         elif name == "note":
             yield "note", "".join(s for k, s in pieces(node[-1]) if k == "text")
         elif name not in ("m", "gap") and len(node) > 1:
-            edge = name in ("p", "h", "l", "item")
+            edge = name in ("p", "h", "l", "item", "tr", "td")
             if edge:
                 yield "break", ""
             yield from pieces(node[-1])
@@ -641,6 +645,8 @@ def shown_titles(site, item):
 def psalm_titles(paths, fmt):
     """The Psalm titles ("A Psalm of David") that the source marks as titles, outside Psalm 119's letter names. None if the
     format does not mark them, so they cannot be checked."""
+    alphabet = "118" if fmt.endswith("-lxx") else "119"  # the chapter whose titles are letter names
+    fmt = fmt.removesuffix("-lxx")
     titles = []
     if fmt in ("usfm", "sfm"):
         for path in paths:
@@ -651,7 +657,7 @@ def psalm_titles(paths, fmt):
                     for marker, rest in re.findall(r"(?m)^\\(c|d)\b[ \t]*(.*)", text):
                         if marker == "c":
                             chapter = rest.strip()
-                        elif chapter != "119":
+                        elif chapter != alphabet:
                             titles.append(re.sub(r"\\v\s+\S+|\|[^\\]*|\\\+?\w+\*?", "", rest))
         return titles
     if fmt not in ("usfx", "osis", "usx"):
@@ -680,9 +686,10 @@ def psalm_titles(paths, fmt):
             stack.append(kind or name)
 
         def end(name):
-            if stack.pop() == "psalm-title" and state["psalms"] and state["chapter"] != "119":
-                titles.append("".join(piece))
-                piece.clear()
+            if stack.pop() == "psalm-title":
+                if state["psalms"] and state["chapter"] != alphabet:
+                    titles.append("".join(piece))
+                piece.clear()  # also when not counted, or it would run into the next title
 
         def chars(t):
             if "psalm-title" in stack and "note" not in stack:
@@ -718,6 +725,7 @@ def audit(units, stream, allowed=(), paragraph_check=True, detail=100, order_che
     table = str.maketrans({**FORMATTING, **(repairs or {})})
     twin = None
     for ref, shown in units:
+        whole = shown
         for p in prefixes:  # a label the site writes in front of the source's words
             shown = re.sub(p, "", shown)
         words = LIST_HYPHEN.sub("", shown.translate(DECORATION)).split()  # as the source's paragraphs are read
@@ -726,12 +734,32 @@ def audit(units, stream, allowed=(), paragraph_check=True, detail=100, order_che
             continue
         n["units"] += 1
         at = stream.find(s, cursor)
+        if at < 0 and whole != shown:  # what looked like the site's label may be the source's own
+            full = "".join(LIST_HYPHEN.sub("", whole.translate(DECORATION)).split())
+            found_at = stream.find(full, cursor)
+            if found_at >= 0:
+                shown, s, at = whole, full, found_at
+                words = LIST_HYPHEN.sub("", shown.translate(DECORATION)).split()
         if at < 0:
             twin = twin or stream.alike(table)
             at = twin.find(s.translate(table), cursor)
             if at >= 0:
                 n["formatting only"] += 1
                 found.append(("formatting only", ref, shown[:200], around(stream, at)))
+        if at < 0 and order_check:
+            # a Psalm's title or stanza letter that the site sets in braces at the head of a verse: the words may stand
+            # apart in the source (at the end of the verse before, or as a heading)
+            braced = re.match(r"\s*\{([^{}|]+)\}(.*)", shown, re.S)
+            if braced:
+                parts = ["".join(x.translate(DECORATION).split()).translate(table) for x in braced.groups()]
+                twin = twin or stream.alike(table)
+                places = [(twin.find(x, cursor), x) for x in parts if x]
+                if places and all(a >= 0 for a, _ in places):
+                    stream.covered += [(a, a + len(x)) for a, x in places]
+                    cursor = places[-1][0] + len(places[-1][1])
+                    n["formatting only"] += 1
+                    found.append(("formatting only", ref, shown[:200], around(stream, places[0][0])))
+                    continue
         if at < 0:
             if any(re.search(p, shown) for p in allowed):
                 n["added by the site"] += 1
@@ -796,7 +824,7 @@ def registry():
 
 def titles_of(item, entry):
     if item and "sources" not in entry:
-        fmt, paths = item["format"].replace("-lxx", ""), [ROOT / "sources" / item["repo"] / ("" if item["path"] == "." else item["path"])]
+        fmt, paths = item["format"], [ROOT / "sources" / item["repo"] / ("" if item["path"] == "." else item["path"])]
     else:
         paths = [ROOT / p for p in entry.get("sources", [])]
         fmt = entry.get("reader") or ("osis" if paths and "osis-bibles" in str(paths[0]) else "")

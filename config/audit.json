@@ -15,6 +15,8 @@
     "sources/tcp-calvin/*.xml"
    ],
    "site_text": [
+    "^Calvin's argument$",
+    "^Verses? [\\d-]+ as this volume prints (it|them)$",
     "^Before the commentary: "
    ],
    "site_prefix": [
@@ -62,7 +64,8 @@
     "sources/sefaria-rashi/*.json"
    ],
    "site_text": [
-    "^Hebrew \\d+:\\d+$"
+    "^Hebrew \\d+:\\d+$",
+    "^Note \\d+\\.$"
    ],
    "site_prefix": [
     "^Note \\d+\\. ",
@@ -195,7 +198,8 @@
     "sources/dictionaries/calderon.txt.gz"
    ],
    "site_text": [
-    "^English words that this word translates:$"
+    "^English words that this word translates:$",
+    "^English words whose translation uses this word among others:$"
    ],
    "source_replace": [
     [
@@ -254,9 +258,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-grant-people-palestine": {
@@ -265,13 +276,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
      ""
     ],
     [
      "\\[Pg ?\\w+\\]|\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-davidson-canon": {
@@ -280,9 +294,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-barton-archaeology": {
@@ -291,13 +312,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
      ""
     ],
     [
      "\\[Pg ?\\w+\\]|\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-barrows-companion": {
@@ -306,9 +330,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-wood-bible-animals": {
@@ -317,9 +348,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-sayce-monuments": {
@@ -328,9 +366,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-gray-master-english-bible": {
@@ -339,13 +384,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
      ""
     ],
     [
      "\\[Pg ?\\w+\\]|\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-mcfadyen-old-testament": {
@@ -354,13 +402,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
      ""
     ],
     [
      "\\[Pg ?\\w+\\]|\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-kent-geography": {
@@ -369,9 +420,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-tidwell-book-by-book": {
@@ -380,9 +438,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-pullan-new-testament": {
@@ -391,13 +456,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
      ""
     ],
     [
      "\\[Pg ?\\w+\\]|\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/book-mcafee-english-classic": {
@@ -406,9 +474,16 @@
    ],
    "source_replace": [
     [
-     "\\{\\d+\\}|\\[[0-9ivxl]+\\]|_",
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
      ""
     ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
    ]
   },
   "guide/creeds": {

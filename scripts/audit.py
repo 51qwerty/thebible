@@ -42,7 +42,7 @@ ALPHABET = re.compile(r"(?i)^(ALEPH|ÁLEFE|アレフ|आलेफ)")
 GRAM, STEP = 16, 8
 KEY = 48  # characters of each word start that the index of a large source is sorted by
 LARGE, SCANS = 3_000_000, 3000  # a source this long is indexed, and then read from end to end only this many times
-LIST_HYPHEN = re.compile(r"^\s*-\s+|^\s*-(?=\w)")
+LIST_HYPHEN = re.compile(r"^\s*-\s+")
 # Characters that differ in looks, not in words: kinds of quotation mark and dash, the old long s, and the Windows-1252
 # bytes some files hold in place of punctuation. One for one, so that places in the text stay where they are.
 FORMATTING = {**{c: "'" for c in "`\u00b4\u2018\u2019\u201a\u2032\x91\x92"}, **{c: '"' for c in "\u201c\u201d\u201e\u00ab\u00bb\x93\x94"},
@@ -256,8 +256,10 @@ class _Html(HTMLParser):
         self.out, self.hidden, self.open = Out(), 0, []
 
     def handle_starttag(self, tag, attrs):
-        if tag in ("sup", "i"):
-            note = tag == "sup" or "footnote" in (dict(attrs).get("class") or "").split()
+        self.out.attributes.extend(v for _, v in attrs if v)
+        if tag in ("sup", "i") or tag in NOTE_TAGS:
+            # <sup> alone may be a fraction or a figure letter; only a footnote's class makes it a note
+            note = tag in NOTE_TAGS or "footnote" in (dict(attrs).get("class") or "")
             self.open.append((tag, note))
             self.out.depth += note
             if note:
@@ -313,6 +315,7 @@ def unmarkdown(s):
 
 def read_markdown(data):
     text = re.sub(r"\A---\n.*?\n---\n", "", decode(data), flags=re.S)
+    text = re.sub(r"(  |\\)\r?\n", "\n" + PARA, text)  # a line that ends with two spaces or a backslash is broken there
     blocks = re.split(r"\n[ \t\r]*(?:>[ \t]*)*\n|\n(?=#)|(?<=\n)(?=[ \t]*(?:[-*+]|\d+\.) )", text)
     return [PARA.join(unmarkdown(b) for b in blocks)]
 
@@ -392,7 +395,8 @@ def read_sword(z):
     out = []
     for e in entries:
         markup = decode(e)
-        out += read_xml(f"<x>{markup}</x>".encode("utf-8"))
+        # CrossWire writes a list item as a line that opens with a hyphen, which the site shows as a bullet
+        out += [type(seg)(re.sub(r"(^|\x02)(\s*)-(?=\w)", r"\1\2", seg)) for seg in read_xml(f"<module>{markup}</module>".encode("utf-8"))]
     return out
 
 

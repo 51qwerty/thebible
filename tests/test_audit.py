@@ -87,6 +87,18 @@ class AuditTest(unittest.TestCase):
             (folder / "Ps.extra.json").write_text(json.dumps({"t": {"3": "A Psalm of David."}, "h": {"119.9": ["BETH"]}}))
             self.assertEqual(list(audit.shown_titles(Path(tmp), "x")), ["A Psalm of David.", "BETH"])
 
+    def test_sword_entries_are_not_read_as_notes(self):
+        import io, struct, zipfile
+        data = b"KEY\r\n<p>alpha<note>aside</note> beta</p>"
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("mods.d/x.conf", "ModDrv=RawLD\n")
+            z.writestr("m/x.dat", data)
+            z.writestr("m/x.idx", struct.pack("<IH", 0, len(data)))
+        with zipfile.ZipFile(buf) as z:
+            segments = audit.read_sword(z)
+        self.assertEqual(run("alpha beta", segments=segments)["DIFFERENT"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

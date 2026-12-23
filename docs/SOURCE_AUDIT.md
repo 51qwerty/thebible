@@ -50,13 +50,21 @@ A finding is something to look at, not proof of a fault. A source file laid out 
 
 ## First results (2026-12-23)
 
-Real faults:
+Word faults:
 
-- Psalm titles the source marks are not shown in 25 Bibles (22 lack about 100 or more, among them `kjv`, `kjv-ob`, `bsb`, `web-ob` and nine `irv-*`). Only USFX, OSIS, USX and USFM sources are checked.
-- `brenton` and `grcbrent`: 50 verses (Exodus 20, 1 Kings 29, 1 Samuel 1) hold text from two chapters of the source, because renumbering to English numbers puts two passages in one place. Both also have verses out of order in 7 places.
+- `brenton` and `grcbrent`: 50 verses held text from two chapters of the source and 7 places were out of order (since fixed on another branch; not re-audited).
+- `kjv`: Psalm titles come from another edition and differ from the KJV source in Psalms 35, 36, 60, 69, 80, 81 and 141 (since changed on another branch; not re-audited).
+- `smith`: 69 pieces, the ones sampled showing Bible references changed by `config/smith-errata.json`.
+- `webster1828`: the transcriber's "Defn:" label is left out.
 
-Bibles, other word findings looked at: Psalm 119 letter headings inside verses (`asv`, `web`, `martin1744`, `crampon1923`, `swhulb`), and one declared erratum in `asv`. Not examined: `osen` (2), `swahili` (1) and the one order finding in `osen`, `oses`, `osnb`, `osnn`.
+Bibles, otherwise: Psalm 119 letter headings inside verses (`asv`, `web`, `martin1744`, `crampon1923`, `swhulb`) and one declared erratum in `asv`. Formatting only (not faults): extra spaces in tagged Bibles (`lsg1910` 21,123 verses), quotation marks, repaired letters.
 
-Formatting only (not faults): extra spaces in tagged Bibles (`lsg1910` 21,123 verses), quotation marks, repaired letters.
+Same words as the source: `torrey`, `treasury-of-david`, `mhenry`, `daily-light`, the books under `guide/book-*` that are audited, `josephus`, `apostolic-fathers`, `dodson`, `hitchcock`, `easton`, `tyndale-notes`.
 
-Elsewhere: `webster1828` leaves out the transcriber's "Defn:" label; `smith` applies the reference corrections in `config/smith-errata.json`. The rest of the dictionary, commentary, guide and note findings still mix real differences with limits of the source readers. The UBS dictionaries are composed by the site from structured data, so this audit says little about them.
+Not sorted:
+
+- Paragraph breaks that differ, which matter for everything but Bibles: many in `spurgeon`, `clarke`, `keil-delitzsch`, the books, `webster1828` and the lexicons. Some are probably the readers' limits.
+- Word findings in `calvin`, `lsj`, `strongs`, `calderon`, `rae1914`, `figueiredo`, the UBS dictionaries and `ubs` articles. Several of these are composed or converted by the site, so the generic readers can't follow them.
+- Small groups not traced: `rashi`, `keil-delitzsch`, `bdb`, `creeds`, `swe1917`, `uw-academy`, `schaff`, `clarke`, `spurgeon`, `isbe`.
+
+Psalm titles are checked only for USFX, OSIS, USX and USFM sources.

@@ -100,9 +100,6 @@
    "type": "bible",
    "enabled": true,
    "order": 12,
-   "errata": {
-    "1Sam.17.20": "And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle."
-   },
    "note": "1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there."
   },
   {
@@ -295,9 +292,6 @@
    "type": "bible",
    "enabled": true,
    "order": 21,
-   "errata": {
-    "1Sam.17.20": "And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle."
-   },
    "note": "1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there."
   },
   {

@@ -20,6 +20,9 @@ import zlib
 from pathlib import Path
 from xml.parsers import expat
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import errata as corrections  # noqa: E402  only the list of corrections, which it holds content/ to
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 RULES = json.loads((ROOT / "config" / "verify" / "rules.json").read_text(encoding="utf-8"))
 BOOKS = ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam "
@@ -566,7 +569,7 @@ def bibles(ids, tally):
         else:
             raw = {"morphgnt": read_morphgnt, "morphhb": read_morphhb}[fmt](path)
         content = content_verses(ROOT / "content" / it["type"] / it["id"] / "text.generated.json")
-        yield it["id"], len(content), compare(raw, content, it.get("errata", {}), tally)
+        yield it["id"], len(content), compare(raw, content, corrections.verses("text/" + it["id"]), tally)
     path = ROOT / "content" / "original" / "nestle1904" / "text.json"
     source = ROOT / "sources" / "nestle1904" / "Nestle1904.csv"
     if source.exists() and (not ids or "nestle1904" in ids):
@@ -688,13 +691,13 @@ def commentary(tally):
     yield "treasury-of-david", len(data), faults
 
 
-# the codes Smith's scripRef passages use for the books named in config/smith-errata.json
+# the codes Smith's scripRef passages use for the books named in config/errata.tsv
 SMITH_BOOKS = dict(zip("Gen Exod Num Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Isa Jer Amos Zech Matt Mark Luke Acts Rom".split(),
                        "ge ex nu jos jud ru 1sa 2sa 1ki 2ki 1ch 2ch ezr isa jer am zec mt mr lu ac ro".split()))
 
 
 def smith_errata(word, body, rows, used):
-    """The corrections listed in config/smith-errata.json, made to the source's own reference labels. A reference that
+    """The corrections listed in config/errata.tsv, made to the source's own reference labels. A reference that
     should not have changed makes content/ differ, so it fails the comparison."""
     for n, (heading, book, wrong, right) in enumerate(rows):
         if heading.upper() != word.upper():
@@ -716,7 +719,7 @@ def smith_errata(word, body, rows, used):
 
 
 def dictionaries(tally):
-    errata = json.loads((ROOT / "config" / "smith-errata.json").read_text(encoding="utf-8"))["errata"]
+    errata = corrections.references()
     for item, module in (("torrey", "Torrey"), ("smith", "Smith")):
         idx, dat, faults = member(module, ".idx"), member(module, ".dat"), []
         want, used = [], set()
@@ -731,7 +734,7 @@ def dictionaries(tally):
                 want.append((decode(key), s))
         # entries filed under the same letters are one entry on the site, in source order, each under an added heading
         if item == "smith":
-            faults += [f"config/smith-errata.json: {e[0]} {e[1]} {e[2]} is not in the source"
+            faults += [f"config/errata.tsv: {e[0]} {e[1]} {e[2]} is not in the source"
                        for n, e in enumerate(errata) if n not in used]
         groups = {}
         for key, s in want:

@@ -1,0 +1,83 @@
+work	place	source	published	reason	evidence
+text/asv-ob	1Sam.17.20	dummy verses inserted by amos	And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle.	The source file holds a placeholder instead of the verse	The same file gives the words in a REMARK after 1 Samuel 16:23
+text/asv-fr	1Sam.17.20	dummy verses inserted by amos	And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle.	The source file holds a placeholder instead of the verse	sources/open-bibles/eng-asv.zefania.xml gives the words in a REMARK after 1 Samuel 16:23
+text/arb-vd	Neh.7.73	وَأَقَامَ ٱلْكَهَنَةُ وَاللَّاوِيُّونَ وَٱلْبَوَّابُونَ وَٱلْمُغَنُّونَ وَبَعْضُ ٱلشَّعْبِ وَٱلنَّثِينِيمُ وَكُلُّ إِسْرَائِيلَ فِي مُدُنِهِمْ.	وَأَقَامَ ٱلْكَهَنَةُ وَاللَّاوِيُّونَ وَٱلْبَوَّابُونَ وَٱلْمُغَنُّونَ وَبَعْضُ ٱلشَّعْبِ وَٱلنَّثِينِيمُ وَكُلُّ إِسْرَائِيلَ فِي مُدُنِهِمْ. وَلَمَّا ٱسْتُهِلَّ ٱلشَّهْرُ ٱلسَّابِعُ وَبَنُو إِسْرَائِيلَ فِي مُدُنِهِمِ،	The source sets the last clause of the verse under the next chapter's heading with no verse number	American Press (Beirut) editions of 1899 and 1901 on archive.org print it there and label it 7:73 (read 2026-12-22)
+text/arb-vd	Jer.38.28	فَأَقَامَ إِرْمِيَا فِي دَارِ ٱلسِّجْنِ إِلَى ٱلْيَوْمِ ٱلَّذِي أُخِذَتْ فِيهِ أُورُشَلِيمَ.	فَأَقَامَ إِرْمِيَا فِي دَارِ ٱلسِّجْنِ إِلَى ٱلْيَوْمِ ٱلَّذِي أُخِذَتْ فِيهِ أُورُشَلِيمَ. وَلَمَّا أُخِذَتْ أُورُشَلِيمُ،	The source sets the last clause of the verse under the next chapter's heading with no verse number	American Press (Beirut) editions of 1899 and 1901 on archive.org print it there and label it 38:28 (read 2026-12-22)
+text/irv-mr	Zech.8.3	सेनाधीश परमेश्वर म्हणतो, “मी सियोनेत परत आलो आहे आणि यरूशलेमेत राहीन. यरूशलेम ‘सत्य नगरी’ म्हणून ओळखली जाईल. सेनाधीश परमेश्वराचा पर्वत हा ‘पवित्र पर्वत’ म्हणून ओळखला जाईल.”	सेनाधीश परमेश्वर म्हणतो, “मी सियोनेत परत आलो आहे आणि यरूशलेमेत राहीन. यरूशलेम ‘सत्य नगरी’ म्हणून ओळखली जाईल. सेनाधीश परमेश्वराचा पर्वत हा ‘पवित्र पर्वत’ म्हणून ओळखला जाईल.”	A stray control character (U+0090) in the verse is removed	The words are unchanged; the character prints nothing
+text/judson	Josh.10.1	ငြိမ်၀ပ်စွာ ရပ်နေသောနေ ယောရှုသည် ယေရိခေါ မြို့နှင့် မင်းကြီး ကို ပြု သကဲ့သို့ ၊ အာဣ မြို့နှင့် မင်းကြီး ကို တိုက် ယူ၍ ရှင်းရှင်းဖျက်ဆီး ကြောင်းကို ၎င်း၊ ဂိဗောင် မြို့သားတို့သည် ဣသရေလ အမျိုးသားတို့နှင့် မိဿဟာယ ဖွဲ့၍ အတူနေ ကြောင်းကို၎င်း၊ ယေရုရှလင် မင်းကြီး အဒေါနိဇေဒက် သည် ကြား သောအခါ၊	ယောရှုသည် ယေရိခေါ မြို့နှင့် မင်းကြီး ကို ပြု သကဲ့သို့ ၊ အာဣ မြို့နှင့် မင်းကြီး ကို တိုက် ယူ၍ ရှင်းရှင်းဖျက်ဆီး ကြောင်းကို ၎င်း၊ ဂိဗောင် မြို့သားတို့သည် ဣသရေလ အမျိုးသားတို့နှင့် မိဿဟာယ ဖွဲ့၍ အတူနေ ကြောင်းကို၎င်း၊ ယေရုရှလင် မင်းကြီး အဒေါနိဇေဒက် သည် ကြား သောအခါ၊	The source marks the verse's first word as a heading and sets a real heading inside the verse	The published verse is the file's own words read without that heading
+text/swhulb	Ps.28.1	Yahwe, ninalia; mwamba wangu, usinipuuze. Ikiwa haunijibu, nitaungana na wale waendao chini kaburini.	Kwako, Yahwe, ninalia; mwamba wangu, usinipuuze. Ikiwa haunijibu, nitaungana na wale waendao chini kaburini.	The source sets the first word of the verse at the end of the psalm title	sources/ebible-swhulb/swhulb_usfx.xml: 'Kwako,' ends the title before Psalm 28:1
+text/asv	1Sam.17.20	dummy verses inserted by amos	And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle.	The source file holds a placeholder instead of the verse	sources/open-bibles/eng-asv.zefania.xml gives the words in a REMARK after 1 Samuel 16:23
+dict/smith	Arabia, Jer	26:24	26:24 [corrected: 25:24]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Azariah, 1Chr	8:12	8:12 [corrected: 3:12]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Azariah, Jer	13:2	13:2 [corrected: 43:2]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Azmaveth, 1Chr	10:3	10:3 [corrected: 12:3]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Baruch, Jer	26:4-32	26:4-32 [corrected: 36:4-32]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Cainan, Gen	6:9-14	6:9-14 [corrected: 5:9-14]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Camel, 1Kgs	19:2	19:2 [corrected: 10:2]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Desert, Exod	6:3	6:3 [corrected: 5:3]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	East, Isa	42:2,25	42:2,25 [corrected: 41:2,25]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Gamaliel, Num	20:20	20:20 [corrected: 2:20]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Gate, Isa	46:1,2	46:1,2 [corrected: 45:1,2]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Hananiah, Jer	27:1	27:1 [corrected: 28:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Hebrew, Gen	4:13	4:13 [corrected: 14:13]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Heli, Luke	13:23	13:23 [corrected: 3:23]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Husks, Luke	16:16	16:16 [corrected: 15:16]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Igdaliah, Jer	36:4	36:4 [corrected: 35:4]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Imla, 1Kgs	12:8,9	12:8,9 [corrected: 22:8,9]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Iron, Jer	16:12	16:12 [corrected: 15:12]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Jehozabad, 2Kgs	2:21	2:21 [corrected: 12:21]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	John, Acts	6:6	6:6 [corrected: 4:6]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Levi, Gen	47:11	47:11 [corrected: 46:11]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Lydia, Acts	18:14,15	18:14,15 [corrected: 16:14,15]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Mahalaleel, Gen	6:12,13,15-17	6:12,13,15-17 [corrected: 5:12,13,15-17]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Massa, Gen	26:14	26:14 [corrected: 25:14]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Massah, Exod	16:7	16:7 [corrected: 17:7]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Melita, Acts	27:1	27:1 [corrected: 28:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Mephibosheth, 2Sam	13:24-30	13:24-30 [corrected: 19:24-30]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Moab, 2Chr	22:1	22:1 [corrected: 20:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Nail, Isa	11:7	11:7 [corrected: 41:7]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Nebo, Jer	45:1	45:1 [corrected: 48:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Nebo, Isa	46:11	46:11 [corrected: 46:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Nephish, 1Chr	1:19	1:19 [corrected: 5:19]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Netophah, 1Chr	17:13,15	17:13,15 [corrected: 27:13,15]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Nodab, 1Chr	6:19	6:19 [corrected: 5:19]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Oath, Matt	6:33	6:33 [corrected: 5:33]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Orpah, Ruth	2:4,14	2:4,14 [corrected: 1:4,14]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Parmenas, Acts	8:5	8:5 [corrected: 6:5]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Pavilion, Jer	49:10	49:10 [corrected: 43:10]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Phaltiel, 2Sam	5:15	5:15 [corrected: 3:15]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Pharaoh, Jer	27:5-8	27:5-8 [corrected: 37:5-8]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Philip, Mark	5:18	5:18 [corrected: 3:18]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Pillar, Gen	36:20	36:20 [corrected: 35:20]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Pottery, Jer	15:3	15:3 [corrected: 18:3]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Prison, Jer	35:6-11	35:6-11 [corrected: 38:6-11]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Puteoli, Acts	27:13	27:13 [corrected: 28:13]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Rabbith, Josh	18:20	18:20 [corrected: 19:20]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Remmon, Josh	10:7	10:7 [corrected: 19:7]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Satan, Zech	2:1	2:1 [corrected: 3:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Segub, 1Kgs	18:34	18:34 [corrected: 16:34]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Seth, Gen	6:3	6:3 [corrected: 5:3]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shahazimah, Josh	10:22	10:22 [corrected: 19:22]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shaul, Gen	48:10	48:10 [corrected: 46:10]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shemaiah, Ezra	5:13	5:13 [corrected: 8:13]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shepherd, Amos	5:12	5:12 [corrected: 3:12]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shiloh, Josh	17:1	17:1 [corrected: 18:1]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shunem, Josh	13:18	13:18 [corrected: 19:18]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Shunem, 1Sam	23:4	23:4 [corrected: 28:4]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Sodom, Mark	8:11	8:11 [corrected: 6:11]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Sodoma, Rom	2:29	2:29 [corrected: 9:29]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Solomon, 2Sam	11:24,25	11:24,25 [corrected: 12:24,25]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Stephen, Acts	23:20	23:20 [corrected: 22:20]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Stork, Zech	6:9	6:9 [corrected: 5:9]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Succoth, Gen	35:17	35:17 [corrected: 33:17]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Succoth, Judg	5:5-17	5:5-17 [corrected: 8:5-17]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Telaim, 1Sam	16:4	16:4 [corrected: 15:4]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Tower, Matt	22:33	22:33 [corrected: 21:33]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Tyre, 2Sam	6:11	6:11 [corrected: 5:11]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Ummah, Josh	10:30	10:30 [corrected: 19:30]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Vine, Isa	6:2,4	6:2,4 [corrected: 5:2,4]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Vine, Judg	8:27	8:27 [corrected: 9:27]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Wine, Gen	40:11	40:11 [corrected: 49:11]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Wine, Gen	40:12	40:12 [corrected: 49:12]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Zichri, 2Chr	11:16	11:16 [corrected: 17:16]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses
+dict/smith	Ziddim, Josh	10:35	10:35 [corrected: 19:35]	Wrong reference printed in CrossWire's Smith module	Checked against the text of both verses

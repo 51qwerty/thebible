@@ -110,6 +110,11 @@
    "repo": "open-bibles",
    "path": "eng-web.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "World English Bible (open-bibles)",
    "short": "WEB",
    "lang": "en",
@@ -127,6 +132,11 @@
    "repo": "open-bibles",
    "path": "eng-gb-webbe.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "World English Bible, British Edition",
    "short": "WEBBE",
    "lang": "en",
@@ -145,6 +155,11 @@
    "repo": "open-bibles",
    "path": "eng-bsb.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "Berean Standard Bible",
    "short": "BSB",
    "lang": "en",
@@ -681,6 +696,12 @@
    "repo": "open-bibles",
    "path": "por-bpm.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp",
+     "d"
+    ]
+   },
    "name": "Bíblia Portuguesa Mundial",
    "short": "BPM",
    "lang": "pt",
@@ -697,6 +718,11 @@
    "repo": "open-bibles",
    "path": "por-onbv.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "Biblica® Open Nova Bíblia Viva 2007",
    "short": "ONBV",
    "lang": "pt",
@@ -714,6 +740,11 @@
    "repo": "open-bibles",
    "path": "por-tftp.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "A Bíblia Sagrada, Tradução para Tradutores (NT)",
    "short": "TfTP",
    "lang": "pt",
@@ -764,6 +795,11 @@
    "repo": "open-bibles",
    "path": "spa-bes.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "La Biblia en Español Sencillo",
    "short": "BES",
    "lang": "es",
@@ -780,6 +816,11 @@
    "repo": "open-bibles",
    "path": "spa-pddpt.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "Palabra de Dios para ti / God's Word for You",
    "short": "PDDPT",
    "lang": "es",
@@ -834,6 +875,11 @@
    "repo": "open-bibles",
    "path": "spa-vbl.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "Versión Biblia Libre / Spanish Free Bible Version",
    "short": "VBL",
    "lang": "es",
@@ -1074,6 +1120,12 @@
    "repo": "ebible-fraLSG",
    "path": "fraLSG_usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s",
+     "p:r"
+    ]
+   },
    "name": "Louis Segond 1910",
    "short": "LSG",
    "lang": "fr",

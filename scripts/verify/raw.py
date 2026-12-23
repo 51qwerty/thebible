@@ -153,7 +153,7 @@ def read_xml(path, fmt, drop=()):
         if name in block:
             t.add(" ")
         ids = []
-        if t.cur:
+        if t.cur and not (drop and any(n in drop or f"{n}:{style(x)}" in drop for n, x in [(name, a), *((n, x) for n, x, _ in stack)])):
             if name == "w" and fmt == "usfx":
                 ids = strongs(a.get("s") or a.get("strong") or a.get("lemma"))
             elif name == "w" and fmt == "osis" and "strong" in (a.get("lemma") or "").lower():

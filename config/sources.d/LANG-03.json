@@ -31,6 +31,11 @@
    "repo": "ebible-arb-vd",
    "path": "arb-vd_usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "Smith and Van Dyck Arabic Bible 1865",
    "short": "AVD",
    "lang": "ar",
@@ -55,6 +60,11 @@
    "repo": "ebible-arbnav",
    "path": "arbnav_usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "Ketab El Hayat (Biblica Open New Arabic Version 2012)",
    "short": "KEHM",
    "lang": "ar",
@@ -62,7 +72,7 @@
    "license": "CC BY-SA 4.0",
    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
    "share_alike": true,
-   "attribution": "Biblica® Open New Arabic Version (Ketab El Hayat Majani). Copyright © 1988, 1997, 2012 by Biblica, Inc.® Used with permission. CC BY-SA 4.0. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Biblica owns the rights to the original work, which is available for free download at www.biblica.com and open.bible. Text from eBible.org, unchanged.",
+   "attribution": "Biblica® Open New Arabic Version (Ketab El Hayat Majani). Copyright © 1988, 1997, 2012 by Biblica, Inc.® Used with permission. CC BY-SA 4.0. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Biblica owns the rights to the original work, which is available for free download at www.biblica.com and open.bible. Text from eBible.org. The wording is unchanged; section headings are not part of the verse text.",
    "description": "The Biblica Open New Arabic Version 2012 (Ketab El Hayat Majani), 66 books. Right to left.",
    "type": "bible",
    "enabled": true,

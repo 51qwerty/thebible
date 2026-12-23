@@ -694,8 +694,8 @@ SMITH_BOOKS = dict(zip("Gen Exod Num Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Ch
 
 
 def smith_errata(word, body, rows, used):
-    """The corrections listed in config/smith-errata.json, made to the source's own reference labels. A reference that
-    should not have changed makes content/ differ, so it fails the comparison."""
+    """The source's reference labels stay as printed; each one listed in config/smith-errata.json is followed by the
+    declared addition "[corrected: ...]". Anything else added or changed in content/ fails the comparison."""
     for n, (heading, book, wrong, right) in enumerate(rows):
         if heading.upper() != word.upper():
             continue
@@ -709,7 +709,11 @@ def smith_errata(word, body, rows, used):
             label = re.sub(rf"(?<!\d){chapter}:", f"{to}:", m[4])
             if corrected != verses:
                 label = re.sub(rf"(?<=:){verses}(?!\d)", corrected, label)
-            return m[1] + label
+            if label == m[4]:  # a label without its chapter
+                label = f"{to}:{corrected}"
+            elif f"{to}:" in label:
+                label = label[label.index(f"{to}:"):]
+            return f"{m[1]}{m[4]} [corrected: {label}]"
 
         body = re.sub(r'(<scripRef passage="%s (\d+):(\d+)[^"]*">)([^<]*)' % SMITH_BOOKS[book], fix, body)
     return body

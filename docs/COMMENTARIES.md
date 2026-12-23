@@ -2,6 +2,8 @@
 
 Research only, done 2026-12-14. Nothing was added to the site. The site has one commentary today: Matthew Henry (complete), from `lyteword/mhenry-complete` (CC0 edition, about 35 MB built).
 
+**Since then:** JFB, Wesley, Barnes (New Testament), the People's New Testament and Calvin (Calvin Translation Society) were imported from CCEL with its permission; see [CCEL.md](CCEL.md#what-was-imported-ccel-03-to-ccel-07). The research below is as it stood.
+
 ## Summary
 
 - **Best source: CrossWire SWORD modules**, taken from `https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/<Name>.zip`. They are keyed to KJV verses and can be read with the Python standard library. TDavid, JFB, Wesley and Keil & Delitzsch are all there.

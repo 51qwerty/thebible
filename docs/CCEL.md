@@ -263,3 +263,37 @@ Update these pages, which now say otherwise: [Books](BOOKS.md) ("CCEL copies are
 - Philo, Lightfoot's *Apostolic Fathers* of CCEL, and the Expositor's Bible volumes not in the probe were not fetched.
 - Copyright outside the US was not checked.
 - Built sizes and file counts are estimates from ratios; no build was run.
+
+## What was imported (CCEL-03 to CCEL-07)
+
+Only tier A works (the file says "Public Domain"). Raw files are in `sources/ccel/`, pinned in `config/ccel/`. `python3 scripts/ccel.py import <id>` converts them and `python3 scripts/verify/ccel.py` compares every paragraph and footnote with the raw file (the build itself re-checks only the dictionaries and catechisms; run the script after re-importing anything larger); on the day of the import nothing was missing and nothing was added.
+
+| Id | Where on the site | Contents | Raw paragraphs / footnotes checked |
+|---|---|---|---|
+| `jfb` | Commentary | 66 books, 1,189 chapters | 45,339 / 0 |
+| `wesley` | Commentary | 66 books, 1,188 chapters. CCEL's file has no notes on 2 Samuel 24 | 22,255 / 0 |
+| `barnes` | Commentary | New Testament | 54,806 / 0 |
+| `pnt` | Commentary | New Testament | 7,195 / 5 |
+| `calvin-cts` | Commentary | 45 volumes, 48 books | 89,079 / 17,278 |
+| `ccel-heidelberg`, `ccel-larger`, `ccel-dort` | Creeds and Reading | Heidelberg Catechism, Larger Catechism, Canons of Dort | 865 / 0 |
+| `ccel-anf`, `ccel-npnf1`, `ccel-npnf2` | Background | 37 volumes | 133,045 / 128,621 |
+
+**Left out, on purpose:** CCEL's own title pages, acknowledgements, "About the Electronic Edition" page (JFB) and generated indexes; printed page numbers; the file headers that the Fathers' volumes keep inside their text. A volume's own indexes are kept.
+
+**Changed in form, not in words:** a footnote follows the paragraph that holds it, as `[n] text`; a table row in a commentary is one paragraph; scripture references are links where the site's verse table has the verse; italics inside italics are one level; a literal asterisk is written `∗`; runs of white space are one space.
+
+**Placing comments on verses** (`scripts/ccel_commentary.py`):
+
+- Wesley marks chapters only, so comments are cut at paragraphs that open with a verse number. Proverbs 11 to 30 and a few other chapters have no mark at all and are found by their Roman numeral.
+- Barnes leaves some verse 1 comments under the chapter.
+- Calvin's harmonies mark each comment with one book. Each section is also shown at its parallel passages in the other books.
+- Calvin's volume 34 and a few others write Hebrew or Greek in an old symbol font (`whwkyx lgwyM`); the letters are as in the file.
+
+**Held back:**
+
+- **Schaff, *Creeds of Christendom*:** CCEL's text mentions events of 1928 and 1929, so it is the 1931 revision, which enters the US public domain on 2027-01-01. Add it after that date.
+- **Edersheim and the other study books (CCEL-08):** waiting for the owner to confirm editions.
+- **Nave, Catena Aurea, Expositor's Bible, MacLaren (CCEL-09 to CCEL-11):** tier B, waiting for CCEL's written confirmation.
+- The credit wording is still the proposal above (CCEL-00).
+
+**Also fixed:** the importer lost the space at the edge of an italic word. It had joined two words in one Easton entry.

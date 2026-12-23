@@ -89,7 +89,7 @@ export default {
       // A book's words are printed as they are: an asterisk or a brace in them is not a mark of ours.
       const marked = (text) => (item.book ? [text] : rich(ctx, text));
       if (kind === 'pre') return el('pre', {}, value);
-      if (kind === 'table') return el('div', { class: 'scrollx' }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, c)))))));
+      if (kind === 'table') return el('div', { class: 'scrollx' }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, ...marked(c))))))));
       if (kind === 'h') return el('h3', {}, value);
       if (kind === 'q') return el('blockquote', {}, ...marked(value));
       if (kind === 'refs') return refList(value, { layer: () => layer, onOpen: (r) => ctx.goto(r), page: 50 });

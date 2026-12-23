@@ -304,10 +304,25 @@ class Ctx:
     """Where inline text goes: footnotes found, references counted, and how a reference becomes a link."""
 
     def __init__(self, link=None):
-        self.link, self.notes, self.refs = link, [], 0
+        self.link, self.notes, self.refs, self.depth = link, [], 0, 0
 
 
-def inline(el, ctx):
+def emphasis(el, ctx):
+    """*text* for an italic element. The white space at its edges stays outside the marks ("<i>are </i>the" must not
+    become "arethe"), and italics inside italics add no marks of their own."""
+    ctx.depth += 1
+    try:
+        raw = inline(el, ctx, strip=False)
+    finally:
+        ctx.depth -= 1
+    core = raw.strip()
+    if not core:
+        return raw
+    lead, tail = raw[:len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
+    return lead + (core if ctx.depth else f"*{core}*") + tail
+
+
+def inline(el, ctx, strip=True):
     """The text of an element as the site writes it: *emphasis*, {Book.ch.v|label} for a scripRef the link function accepts,
     footnotes collected in ctx.notes, white space collapsed. Returns one string."""
     out = []
@@ -317,13 +332,14 @@ def inline(el, ctx):
         out.append(text(e.text))
         for c in e:
             if c.tag == "scripRef":
-                label = " ".join("".join(c.itertext()).split())
+                raw = text("".join(c.itertext()))
+                label = raw.strip()
                 ctx.refs += 1
                 linked = ctx.link(c.attrib.get("osisRef", ""), label) if ctx.link else None
-                out.append(linked or label)
+                # the space at either edge of the reference stays outside the link ("; </scripRef><scripRef" is two words)
+                out.append((" " if raw[:1] == " " else "") + (linked or label) + (" " if raw[-1:] == " " else ""))
             elif c.tag in ("i", "em"):
-                inner = inline(c, ctx).strip()
-                out.append(f"*{inner}*" if inner else "")
+                out.append(emphasis(c, ctx))
             elif c.tag == "note":
                 ctx.notes.append(inline(c, ctx))
             elif c.tag == "br":
@@ -335,6 +351,8 @@ def inline(el, ctx):
             out.append(text(c.tail))
 
     walk(el)
+    if not strip:
+        return "".join(out)
     return "\n".join(" ".join(x.split()) for x in "".join(out).split("\n")).strip()
 
 
@@ -553,6 +571,18 @@ def convert(work, data):
 
 
 def import_work(work):
+    import ccel_commentary
+    if work in ccel_commentary.WORKS:  # CCEL-03 to CCEL-05: verse-keyed commentaries, named by the site's id
+        ccel_commentary.import_commentary(work)
+        return
+    import ccel_guides
+    if work in ccel_guides.WORKS:  # CCEL-06: creeds and catechisms
+        ccel_guides.import_guide(work)
+        return
+    import ccel_background
+    if work in ccel_background.SERIES:  # CCEL-07: the Fathers
+        ccel_background.import_series(work)
+        return
     spec = WORKS.get(work)
     if not spec:
         raise CcelError(f"{work}: no importer yet (scripts/ccel.py WORKS)")
@@ -597,7 +627,7 @@ def main():
                 import_work(w)
         elif a.cmd == "verify":
             import verify.ccel as v
-            sys.exit(v.main(a.works or list(WORKS)))
+            sys.exit(v.main(a.works))
         else:
             status()
     except CcelError as e:
@@ -605,4 +635,5 @@ def main():
 
 
 if __name__ == "__main__":
+    sys.modules["ccel"] = sys.modules[__name__]
     main()

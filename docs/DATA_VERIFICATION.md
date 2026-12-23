@@ -51,7 +51,7 @@ After a change that is meant to move or remove verses: `python3 scripts/build.py
 
 ### For the owner to decide
 
-- Psalm superscriptions outside verse 1 (F7). `bes` also leaves them out; F7 did not list it.
+- Psalm superscriptions outside verse 1 (F7). **Decided 2026-12-23: keep them.** `scripts/textnotes.py` reads them from the source and the Bible viewer shows them above the psalm; the verse text is unchanged. This covers the F7 texts, `bes`, `swhulb`, `irv-bn`, `ulb-ilo`, the fragment texts and the title of Psalm 151 in `cslelizabeth`.
 - How to show omitted verses (F11: `bbe`, `bdl`, `pddpt`).
 - Calderón's 12-line cap, and publishing Strong's notes.
 - `kjv-ob` (OSIS) and others place the prologue of Sirach outside any verse, so it is not shown.

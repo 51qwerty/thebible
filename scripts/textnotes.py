@@ -19,21 +19,36 @@ DONORS = {"kjv": "kjv-ob"}
 # Texts whose translators' notes are not shown: the owner chose to keep vbl's verses (docs/reviews/adventist.md), and its
 # notes, which the site has never shown, are commentary by the same translator that nobody has reviewed.
 NO_NOTES = {"vbl"}
+# Sources that set psalm titles as plain paragraphs between the chapter mark and the first verse.
+PLAIN_TITLES = {"bes", "swhulb", "ulb-ilo", "irv-bn"}
+# Sources whose titles are only in scrollmapper's OSIS-tagged twin of the file the text is converted from.
+TWIN_TITLES = {"cslelizabeth": "sources/scrollmapper/sources/cu/CSlElizabeth/CSlElizabeth-osis.json"}
 WORD = re.compile(r"(?:[^\W\d_]|[̀-ͯ])(?:[^\W\d_]|[̀-ͯ’'-])*")
 # footnote and cross-reference material, and file housekeeping
 USFX_SKIP = {"fe", "x", "ef", "ex", "rem", "fig", "periph", "va", "vp", "ca", "cp", "cl", "sts", "ide", "toc", "h", "id"}
 
 
 def source_of(item_id):
-    """(path, format, name) of the vendored file behind a text, or None."""
+    """(path, format, name, titles only) of the vendored file behind a text, or None. An item of an import task's
+    fragment (config/sources.d/LANG-*.json) gives psalm titles only: its headings and notes have not been reviewed."""
     reg = ROOT / "config" / "sources.json"
     if not reg.exists():
         return None
-    data = json.loads(reg.read_text(encoding="utf-8"))
-    for it in data["items"]:
-        if it["id"] == item_id and it.get("format") in ("usfx", "osis"):
-            path = ROOT / "sources" / it["repo"] / it["path"]
-            return (path, it["format"], f"{data['repos'][it['repo']]['url'].split('github.com/')[-1]} · {it['path']}") if path.is_file() else None
+    main = json.loads(reg.read_text(encoding="utf-8"))
+    parts = [(main, False)]
+    parts += [(json.loads(f.read_text(encoding="utf-8")), True) for f in sorted((ROOT / "config" / "sources.d").glob("LANG-*.json"))]
+    repos = {k: r for data, _ in parts for k, r in data.get("repos", {}).items()}
+    for data, titles_only in parts:
+        for it in data.get("items", []):
+            if it["id"] != item_id:
+                continue
+            fmt = "twin" if item_id in TWIN_TITLES else it.get("format")
+            if fmt not in ("usfx", "osis", "twin"):
+                return None
+            rel = TWIN_TITLES.get(item_id) or f"sources/{it['repo']}/{it['path']}"
+            path = ROOT / rel
+            name = f"{repos[it['repo']]['url'].split('github.com/')[-1]} · {it['path']}"
+            return (path, fmt, name, titles_only) if path.is_file() else None
     return None
 
 
@@ -79,7 +94,20 @@ class Gather:
             self.at()["segments"].append((s, self.added))
 
 
-def usfx(path, g):
+def twin(path, g):
+    """Psalm titles of a scrollmapper "-osis.json" file. A title stands inside the verse before the psalm it heads
+    (Psalm 151's at the end of 150:6) or at the start of the psalm's own first verse."""
+    g.start_book("Ps")
+    psalms = next(b for b in json.loads(path.read_text(encoding="utf-8"))["books"] if b["name"] == "Psalms")
+    for ch in psalms["chapters"]:
+        for v in ch["verses"]:
+            for m in re.finditer(r'<title type="psalm"[^>]*>(.*?)</title>', v["text"], re.S):
+                before = re.sub(r"<[^>]+>", "", v["text"][:m.start()]).strip()
+                g.found.setdefault(("Ps", int(ch["chapter"]) + bool(before), 1), {"h": [], "f": [], "segments": [], "t": ""})["t"] = tidy(
+                    re.sub(r"<[^>]+>", "", m.group(1)))
+
+
+def usfx(path, g, plain_titles=False):
     def footnote(e):  # the note's words, without the reference it repeats
         out = [e.text or ""]
         for c in e:
@@ -96,6 +124,18 @@ def usfx(path, g):
             out.append(c.tail or "")
         return "".join(out)
 
+    def opening(e):  # a paragraph's words up to its first verse mark
+        out = [e.text or ""]
+        for c in e:
+            if c.tag == "v":
+                break
+            if c.tag not in USFX_SKIP and c.tag != "f":
+                out.append(words(c))
+            out.append(c.tail or "")
+        return "".join(out)
+
+    seen = {"verse": 0}  # the last chapter that has had a verse mark
+
     def walk(e):
         g.text(e.text)
         for c in e:
@@ -109,9 +149,13 @@ def usfx(path, g):
                 m = re.match(r"\d+", c.get("id", ""))
                 if m:
                     g.start_verse(g.chapter, int(m.group()))
+                    seen["verse"] = g.chapter
             elif t == "ve":
                 g.verse = 0
-            elif t in ("s", "d") and not g.verse:  # inside a verse they are part of its text already
+            elif plain_titles and t in ("p", "q") and (c.get("sfm") or c.get("style")) in (None, "p", "q", "q1") and not g.verse and g.book == "Ps" and g.chapter and seen["verse"] != g.chapter:
+                g.note("t", opening(c))
+                walk(c)  # the first verse may start in the same paragraph
+            elif t in ("s", "d") and not g.verse and c.find(".//v") is None:  # inside a verse they are part of its text already
                 g.note("h" if t == "s" else "t", words(c))
                 for f in c.iter("f"):
                     g.note("f", footnote(f))
@@ -127,6 +171,7 @@ def usfx(path, g):
         osis = USFM_TO_OSIS.get(book.get("id", "").upper())
         if osis:
             g.start_book(osis)
+            seen["verse"] = 0
             walk(book)
 
 
@@ -223,9 +268,12 @@ def collect(item_id, books, places=None):
     found = source_of(donor or item_id)
     if not found:
         return None
-    path, fmt, name = found
+    path, fmt, name, titles_only = found
     g = Gather()
-    (usfx if fmt == "usfx" else osis)(path, g)
+    if fmt == "usfx":
+        usfx(path, g, (donor or item_id) in PLAIN_TITLES)
+    else:
+        (twin if fmt == "twin" else osis)(path, g)
     out = {}
     for (b, c, v), x in g.found.items():
         new = (places or {}).get(f"{b}.{c}.{v}", (f"{b}.{c}.{v}",))[0]
@@ -239,14 +287,17 @@ def collect(item_id, books, places=None):
             continue
         key, dest = f"{c}.{v}", out.setdefault(b, {"t": {}, "h": {}, "f": {}, "a": {}})
         # a text of another source gives only what the wording itself shows to fit
-        ranges = added_ranges(verse, x["segments"])
+        ranges = [] if titles_only else added_ranges(verse, x["segments"])
         if ranges:
             dest["a"][key] = ranges
         if x["t"]:
             start = verse if isinstance(verse, str) else " ".join(t[0] for t in verse)
             if not _key(start).startswith(_key(x["t"])[:20]):  # not already printed as part of the verse
-                dest["t"][str(c)] = x["t"]
-        if not donor:
+                if str(c) not in dest["t"]:
+                    dest["t"][str(c)] = x["t"]
+                else:  # a later one in the same psalm (Psalm 119's letters) stands over its own verse, not over the psalm
+                    dest["h"].setdefault(key, []).append(x["t"])
+        if not donor and not titles_only:
             for kind in ("h" if item_id in NO_NOTES else "hf"):
                 if x[kind]:
                     dest[kind].setdefault(key, []).extend(x[kind])

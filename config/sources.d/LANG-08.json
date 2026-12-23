@@ -76,6 +76,7 @@
    "format": "scrollmapper",
    "sparse": [
     "/sources/cu/CSlElizabeth/CSlElizabeth.json",
+    "/sources/cu/CSlElizabeth/CSlElizabeth-osis.json",
     "/sources/cu/CSlElizabeth/README.md"
    ],
    "name": "Church Slavonic Elizabeth Bible (1757)",

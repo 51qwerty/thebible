@@ -1,0 +1,27 @@
+{
+ "items": [
+  {
+   "id": "peshitta",
+   "repo": "scrollmapper",
+   "path": "sources/syr/Peshitta/Peshitta.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/syr/Peshitta/Peshitta.json",
+    "/sources/syr/Peshitta/README.md"
+   ],
+   "name": "Syriac Peshitta New Testament (BFBS 1905)",
+   "short": "PESH",
+   "lang": "syr",
+   "year": 1905,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Syriac Peshitta New Testament as printed by the British and Foreign Bible Society, 1905. Public domain, as stated in CrossWire's peshitta.conf and in scrollmapper's README for the file.",
+   "description": "The Syriac New Testament, right to left.",
+   "type": "translation",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. The content review of 2026-12-16 lists the Peshitta under non-commercial licenses; that entry concerns ETCBC's Old Testament (CC BY-NC), and it says the terms of the New Testament were not established. Under the owner's rule of 2026-12-22 the more open label is used.",
+   "sha256": "37c9cb852041264cefcb41cf7840246111748713dc32f2ddd2c9b10d7de3761b",
+   "versification": "vul"
+  }
+ ]
+}

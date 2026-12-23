@@ -339,7 +339,8 @@ def build_text(m, conc):
         raw = read_text(f)
         cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
         cleanup.psalm_titles(books)
-        fix_quotes(books)
+        if m["id"] != "wycliffe":  # its source sets a ` before single words, with no closing mark: kept as it is
+            fix_quotes(books)
         # counted before Strong's numbers are linked: how many verses the clean-up changed
         cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
         if m["type"] == "original":

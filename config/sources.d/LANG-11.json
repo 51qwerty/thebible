@@ -1,0 +1,346 @@
+{
+ "repos": {
+  "ebible-ces1613": {
+   "url": "https://ebible.org/Scriptures/ces1613_usfx.zip",
+   "download": "ces1613_usfx.zip",
+   "extract": [
+    "ces1613_usfx.xml",
+    "copr.htm",
+    "ces1613metadata.xml"
+   ],
+   "ref": "ea756f55e4ef92150843b1f369221002557ecd1951fde1e6ba8e0666694a6ea8",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-deuelo": {
+   "url": "https://ebible.org/Scriptures/deuelo_usfx.zip",
+   "download": "deuelo_usfx.zip",
+   "extract": [
+    "deuelo_usfx.xml",
+    "copr.htm",
+    "deuelometadata.xml"
+   ],
+   "ref": "6ef7f839a49793a3058232efdba5b98f713e4b8541030b8661da233e33ac0545",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-epo": {
+   "url": "https://ebible.org/Scriptures/epo_usfx.zip",
+   "download": "epo_usfx.zip",
+   "extract": [
+    "epo_usfx.xml",
+    "copr.htm",
+    "epometadata.xml"
+   ],
+   "ref": "e377b241ba233d44538aa8d80adb8d9f8c4077aea9f4448e506423742ee09181",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-hat": {
+   "url": "https://ebible.org/Scriptures/hat_usfx.zip",
+   "download": "hat_usfx.zip",
+   "extract": [
+    "hat_usfx.xml",
+    "copr.htm",
+    "hatmetadata.xml"
+   ],
+   "ref": "20d674f46c49a8450d2d30bf13b91e5841a0a4c04b6e51476efe4824e0289ee2",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-ton": {
+   "url": "https://ebible.org/Scriptures/ton_usfx.zip",
+   "download": "ton_usfx.zip",
+   "extract": [
+    "ton_usfx.xml",
+    "copr.htm",
+    "tonmetadata.xml"
+   ],
+   "ref": "ddb1872a7444e13027a656f25ee359a7d248ddfa15466c072f4d605d469d6482",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-haw1868": {
+   "url": "https://ebible.org/Scriptures/haw1868_usfx.zip",
+   "download": "haw1868_usfx.zip",
+   "extract": [
+    "haw1868_usfx.xml",
+    "copr.htm",
+    "haw1868metadata.xml"
+   ],
+   "ref": "72c0c2fb8d6c03dc920e57627782947c58f5991cb77b08415a66a4e35fc550be",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-mal2015": {
+   "url": "https://ebible.org/Scriptures/mal2015_usfx.zip",
+   "download": "mal2015_usfx.zip",
+   "extract": [
+    "mal2015_usfx.xml",
+    "copr.htm",
+    "mal2015metadata.xml"
+   ],
+   "ref": "c181ab8e1495e3ec307df50a3b3d72f5d4250d7f1548ab573bfbc7610394f549",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-mal": {
+   "url": "https://ebible.org/Scriptures/mal_usfx.zip",
+   "download": "mal_usfx.zip",
+   "extract": [
+    "mal_usfx.xml",
+    "copr.htm",
+    "malmetadata.xml"
+   ],
+   "ref": "b40aae303ad51b7d30566b567f7ce382966e5ccbfda79199074343a3a8ce9d23",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-npiulb": {
+   "url": "https://ebible.org/Scriptures/npiulb_usfx.zip",
+   "download": "npiulb_usfx.zip",
+   "extract": [
+    "npiulb_usfx.xml",
+    "copr.htm",
+    "npiulbmetadata.xml"
+   ],
+   "ref": "47e4d2836593fb24561ba2df6936afddc7fe172f9557e2f3fa32f87f189f2c04",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-cebulb": {
+   "url": "https://ebible.org/Scriptures/cebulb_usfx.zip",
+   "download": "cebulb_usfx.zip",
+   "extract": [
+    "cebulb_usfx.xml",
+    "copr.htm",
+    "cebulbmetadata.xml"
+   ],
+   "ref": "dc385d58e54c1ccf292063c8a9385afcd6b6e7f8b41af69a54319b2d68f29e46",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says Creative Commons Attribution Share-Alike license 4.0."
+  },
+  "ebible-iloulb": {
+   "url": "https://ebible.org/Scriptures/iloulb_usfx.zip",
+   "download": "iloulb_usfx.zip",
+   "extract": [
+    "iloulb_usfx.xml",
+    "copr.htm",
+    "iloulbmetadata.xml"
+   ],
+   "ref": "98845abc6101385b5e3bf3629450673184a730a9ae6feeaf1dcdacf273ac9894",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says Creative Commons Attribution Share-Alike license 4.0."
+  }
+ },
+ "items": [
+  {
+   "id": "kralice",
+   "repo": "ebible-ces1613",
+   "path": "ces1613_usfx.xml",
+   "format": "usfx",
+   "name": "Czech Kralice Bible 1613",
+   "short": "BKR 1613",
+   "lang": "cs",
+   "year": 1613,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Bible Kralická, the last Kralice edition of 1613. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The Czech Kralice Bible in its 1613 edition, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "80e24175a59af3256e0f7a4a8f9c5e92f142b495c5bd1319516f1a7b1fdc9674",
+   "versification": "vul"
+  },
+  {
+   "id": "elberfelder1905",
+   "repo": "ebible-deuelo",
+   "path": "deuelo_usfx.xml",
+   "format": "usfx",
+   "name": "German Unrevised Elberfelder Bible 1905",
+   "short": "ELB 1905",
+   "lang": "de",
+   "year": 1905,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Unrevised Elberfelder Bible (1905), translated by Julius Anton von Poseck, Carl Brockhaus and John Nelson Darby. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The unrevised German Elberfelder Bible, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "a834af36f5a523a97c2ec64b089ce52a348e4f61e9f29b23e696b7b00fed15a9"
+  },
+  {
+   "id": "londona",
+   "repo": "ebible-epo",
+   "path": "epo_usfx.xml",
+   "format": "usfx",
+   "name": "Esperanto London Bible",
+   "short": "LB",
+   "lang": "eo",
+   "year": 1910,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The London Bible in Esperanto (1910). Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The Esperanto Bible published in London, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "d745fe721b9378597c6bb357b2ec1875cd8c2a23da72b33423724f8b6bd2539d"
+  },
+  {
+   "id": "haitian1985",
+   "repo": "ebible-hat",
+   "path": "hat_usfx.xml",
+   "format": "usfx",
+   "name": "Haitian Creole Bible 1985",
+   "short": "HAT",
+   "lang": "ht",
+   "year": 1985,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Haitian Creole Bible, 1985. eBible.org's copyright page says it is in the public domain because it was published without a copyright notice in 1985 and not registered within five years. Text from eBible.org.",
+   "description": "A Haitian Creole Bible of 1985, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "7ff65f1b4df8a5ba474fa6e02e87eedae0fc2a0d438936a999f3f50a24700628"
+  },
+  {
+   "id": "tongan-west",
+   "repo": "ebible-ton",
+   "path": "ton_usfx.xml",
+   "format": "usfx",
+   "name": "Tongan Revised West Version",
+   "short": "RWV",
+   "lang": "to",
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Revised West Version in Tongan, translated by James Baxley. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The Tongan Revised West Version, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "c94729797919e1e59201fd18b3fd9919fdbb63288e059f469076d36fd25a1110"
+  },
+  {
+   "id": "hawaiian1868",
+   "repo": "ebible-haw1868",
+   "path": "haw1868_usfx.xml",
+   "format": "usfx",
+   "name": "Hawaiian Bible 1868",
+   "short": "HWB",
+   "lang": "haw",
+   "year": 1868,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Baibala Hemolele, the 1868 revision of the Hawaiian Bible. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The Hawaiian Bible in its 1868 revision, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "4d26ab65542e17dd3213171543caa7b14d8ef4deb283323e18d0d0a31c2ad6eb"
+  },
+  {
+   "id": "malayalam1910",
+   "repo": "ebible-mal2015",
+   "path": "mal2015_usfx.xml",
+   "format": "usfx",
+   "name": "Malayalam Bible 1910 (contemporary spelling)",
+   "short": "MAL 1910",
+   "lang": "ml",
+   "year": 1910,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Malayalam Bible of 1910 (British and Foreign Bible Society), revised into contemporary orthography. Copyright © 2015 The Free Bible Foundation. CC BY-SA 4.0. Text from eBible.org.",
+   "description": "The 1910 Malayalam Bible in today's script, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "cbeeb061ba7e51857b20f3f352c1807e97894ca474b7cc57e91fbda82d4305ba",
+   "versification": "org"
+  },
+  {
+   "id": "irv-ml",
+   "repo": "ebible-mal",
+   "path": "mal_usfx.xml",
+   "format": "usfx",
+   "name": "Indian Revised Version (Malayalam)",
+   "short": "IRV ML",
+   "lang": "ml",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Indian Revised Version in Malayalam. Copyright © 2017, 2019 Bridge Communication Systems. CC BY-SA 4.0. Text from eBible.org.",
+   "description": "The Indian Revised Version in Malayalam, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "7ad1ca5c3d41bf8be25c89e796f624766b030d3e56111027097f4937ea4e74bc",
+   "versification": "org"
+  },
+  {
+   "id": "ulb-ne",
+   "repo": "ebible-npiulb",
+   "path": "npiulb_usfx.xml",
+   "format": "usfx",
+   "name": "Nepali Unlocked Literal Bible",
+   "short": "ULB NE",
+   "lang": "ne",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Unlocked Literal Bible in Nepali. Copyright © 2019 Door43 World Missions Community. CC BY-SA 4.0. Text from eBible.org.",
+   "description": "The Unlocked Literal Bible in Nepali, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "8439708ae474b327675422699e63725dd57de8a904fbdd112ddd08b14aa32a67",
+   "versification": "org"
+  },
+  {
+   "id": "ulb-ceb",
+   "repo": "ebible-cebulb",
+   "path": "cebulb_usfx.xml",
+   "format": "usfx",
+   "name": "Cebuano Unlocked Literal Bible",
+   "short": "ULB CEB",
+   "lang": "ceb",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Unlocked Literal Bible in Cebuano. Copyright © 2019 Door43 World Missions Community. CC BY-SA 4.0. Text from eBible.org. Letter headings in Psalm 119 are moved to the stanza they introduce, and backticks are shown as apostrophes or quotation marks; no other wording is changed.",
+   "description": "The Unlocked Literal Bible in Cebuano, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "648eccbc3aba7e093b95d892fd31a16c30ca525d27174d198094a9af76dc4fce",
+   "versification": "org"
+  },
+  {
+   "id": "ulb-ilo",
+   "repo": "ebible-iloulb",
+   "path": "iloulb_usfx.xml",
+   "format": "usfx",
+   "name": "Ilocano Unlocked Literal Bible",
+   "short": "ULB ILO",
+   "lang": "ilo",
+   "year": 2019,
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Unlocked Literal Bible in Ilocano. Copyright © 2019 Door43 World Missions Community. CC BY-SA 4.0. Text from eBible.org. Letter headings in Psalm 119 are moved to the stanza they introduce, and backticks are shown as apostrophes or quotation marks; no other wording is changed.",
+   "description": "The Unlocked Literal Bible in Ilocano, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "a2ed98a545ad47b317780b4eee718660bff07a25ade64c8c2e29c7ab08284703",
+   "versification": "org"
+  }
+ ]
+}

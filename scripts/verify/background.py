@@ -81,6 +81,8 @@ def main():
         errors.append("sources/background differs from its SHA256SUMS")
     used, checked = set(), 0
     for meta in sorted(OUT.glob("*/meta.json")):
+        if json.loads(meta.read_text(encoding="utf-8")).get("managed") == "ccel":  # scripts/verify/ccel.py checks these
+            continue
         for w in json.loads(meta.read_text(encoding="utf-8"))["works"]:
             for lang in w["langs"]:
                 data = json.loads((meta.parent / f"{w['id']}.{lang}.json").read_text(encoding="utf-8"))

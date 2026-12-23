@@ -143,7 +143,7 @@ Matthew Henry (built, needs a browser check)
 
 Later
 
-- [x] Spurgeon's *Treasury of David* and Keil & Delitzsch (Old Testament) are built; JFB is **blocked**: its CCEL terms need the owner's permission to republish (see COMMENTARIES.md)
+- [x] Spurgeon's *Treasury of David* and Keil & Delitzsch (Old Testament) are built; JFB is added from CCEL, with CCEL's permission (see CCEL.md)
 - [x] Search across a whole commentary (chapter-level word index, built; not tried in a browser)
 - [x] Make the Bible references inside comments clickable (Henry linked at build time, about 75,000; about 480 Henry and 900 Clarke citations stay as text because the source lost the book number)
 

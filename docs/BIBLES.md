@@ -101,7 +101,14 @@ Researched on 2026-12-16. Imported since: Danish OT 1871, NT 1907; French Louis 
    - **Wycliffe's backtick.** The file sets a `` ` `` before single words in 4,960 verses, with no closing mark. It is shown as it is; the build's quote-mark repair is off for this text.
    - **Geneva.** The subscriptions after the epistles ("Written to the Romans from Corinthus, ...") are inside the last verse in the source and are shown so.
    - **Books new to the site.** The Letter to the Laodiceans (`EpLao`, Wycliffe).
-   - **Not checked:** a reading by a speaker of any of these languages; the Syriac sample against the CrossWire module.
+   - **Not checked:** a reading by a speaker of any of these languages; the Syriac sample against the CrossWire module.19. **Fifteen eBible.org texts (LANG-08 in part and LANG-11 in part, imported 2026-12-23):** `diodati`, `karadzic`, `persian-opv`, `judson`, `kralice`, `elberfelder1905`, `londona`, `haitian1985`, `tongan-west`, `hawaiian1868`, `malayalam1910`, `irv-ml`, `ulb-ne`, `ulb-ceb`, `ulb-ilo`. SHA-256 values and rights are in `config/sources.d/LANG-08.json` and `LANG-11.json`; each zip keeps its `copr.htm`.
+   - **Checks.** `raw.py` clean; `duplicates.py` finds none of them to repeat a loaded text or each other; verse words in the built files equal `content/`, apart from the two changes below.
+   - **Outside the verses, so not imported:** headings, psalm titles (where the file sets them apart, about 115 per full text), chapter summaries (Tongan), notes and cross-references.
+   - **Changes shown.** `ulb-ceb` and `ulb-ilo`: Psalm 119 letters moved to the stanza they introduce, backticks shown as quotation marks.
+   - **Source faults.** `judson` Joshua 10:1: the file marks the verse's first word as a heading, beside a real heading; the item's `errata` gives the verse without the heading, so that verse has no Strong's numbers. `diodati`: the titles before Isaiah 17:1 and 22:1 ("Il carico di Damasco", "Il carico della Valle") stand outside the verses and are left out, while others like them stand inside the verse before; some verses hold the start of the next (for example Exodus 32:29).
+   - **Not added.** `srp1868` (the Serbian text again, in Cyrillic), Spanish Reina-Valera 1865 (not in eBible's catalog), Albanian (none in the catalog), Biblica editions (the open.bible work).
+   - **Not checked:** a reading by a speaker of any of these languages, or any text against a printed edition.
+
 ## Other options not checked in detail
 
 - **German:** Elberfelder 1905 and Luther 1545 (scrollmapper `GerElb1905`, `GerBoLut`). CrossWire's Elberfelder note also mentions a R. Brockhaus copyright.

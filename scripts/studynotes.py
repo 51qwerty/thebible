@@ -21,6 +21,7 @@ import json
 import re
 import sys
 import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -270,6 +271,177 @@ def academy(folder):
     return out
 
 
+# ---- Biblica Study Notes, Book Introductions and Key Terms (OB-02, OB-03), from Bible Aquifer's JSON ---------------
+BIBLICA_TERMS = "BiblicaStudyNotesKeyTerms"
+
+
+def aquifer_items(key):
+    """Every item of the English JSON files of one Aquifer repository, in the publisher's order."""
+    return [x for f in sorted((RAW / key / "eng" / "json").glob("*.content.json")) for x in json.loads(f.read_text(encoding="utf-8"))]
+
+
+def term_key(word):
+    """The key scripts/build.py files a heading under when the dictionary keeps digits."""
+    return re.sub(r"[^a-z0-9]", "", word.lower())
+
+
+def passage(start, end):
+    """"01002004", "01003024" -> ("Gen.2.4-3.24" style parts): (book, chapter, verse, end chapter, end verse)."""
+    book, end_book = ORDER[int(start[:2]) - 1], ORDER[int(end[:2]) - 1]
+    if book != end_book:
+        raise ValueError(f"passage {start}-{end} is in two books")
+    c, v = english(book, int(start[2:5]), int(start[5:]))
+    ec, ev = english(book, int(end[2:5]), int(end[5:]))
+    return book, c, v, ec, ev
+
+
+class Markup(HTMLParser):
+    """The HTML of an Aquifer item as plain paragraphs and list items. `link(attributes, label)` rewrites a <data> link."""
+
+    def __init__(self, link):
+        super().__init__(convert_charrefs=True)
+        self.link, self.blocks, self.text, self.item, self.data = link, [], [], False, []
+
+    def flush(self):
+        line = "".join(self.text).strip()
+        self.text = []
+        if line:
+            self.blocks.append(("li" if self.item else "p", line))
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("p", "ul"):
+            self.flush()
+        elif tag == "li":
+            self.flush()
+            self.item = True
+        elif tag == "strong":
+            self.text.append("**")
+        elif tag == "data":
+            self.data.append((dict(attrs), len(self.text)))
+        elif tag != "span":
+            raise ValueError(f"unexpected tag <{tag}>")
+
+    def handle_endtag(self, tag):
+        if tag == "p":
+            self.flush()
+        elif tag == "li":
+            self.flush()
+            self.item = False
+        elif tag == "strong":
+            self.text.append("**")
+        elif tag == "data":
+            attrs, start = self.data.pop()
+            label = "".join(self.text[start:])
+            self.text[start:] = [self.link(attrs, label)]
+
+    def handle_data(self, data):
+        self.text.append(data)
+
+
+def markup(html, link):
+    """[("p" or "li", line)]"""
+    parser = Markup(link)
+    parser.feed(html)
+    parser.close()
+    parser.flush()
+    return parser.blocks
+
+
+def markdown(blocks_):
+    """The site's note markup: paragraphs apart, list items on lines of their own."""
+    out = ""
+    for i, (kind, line) in enumerate(blocks_):
+        if i:
+            out += "\n" if kind == "li" and blocks_[i - 1][0] == "li" else "\n\n"
+        out += f"* {line}" if kind == "li" else line
+    return out
+
+
+def verse_target(attrs):
+    """"Book.c.v[-c.v]" for a bible-ref, the form scripts/build.py's readers of notes links use."""
+    book, c, v, ec, ev = passage(attrs["data-start-ref"], attrs["data-end-ref"])
+    return f"{book}.{c}.{v}" + (f"-{ec}.{ev}" if (ec, ev) != (c, v) else "")
+
+
+def biblica_keys():
+    """{content_id: (heading, key)} of the Key Terms."""
+    out = {x["content_id"]: (x["title"], term_key(x["title"])) for x in aquifer_items("biblica-terms")}
+    keys = [k for _, k in out.values()]
+    if len(set(keys)) != len(keys) or "" in keys:
+        raise ValueError("Biblica Key Terms: two headings would share a key")
+    return out
+
+
+def note_link(terms):
+    def link(attrs, label):
+        if attrs.get("class") == "bible-ref":
+            return f"[{label}](bible:{verse_target(attrs)})"
+        if attrs.get("data-resource-code") == BIBLICA_TERMS and attrs.get("data-content-id") in terms:
+            return f"[{label}](dict:biblica-terms/{terms[attrs['data-content-id']][1]})"
+        return label
+    return link
+
+
+def biblica_notes():
+    """{book: {"front": [introduction], "c": {chapter: [note]}}}"""
+    link = note_link(biblica_keys())
+    books = {}
+    for x in aquifer_items("biblica-intros"):
+        book = ORDER[int(x["index_reference"][:2]) - 1]
+        books[book] = {"front": [{"id": x["content_id"], "ref": x["title"], "t": markdown(markup(x["content"], link))}], "c": {}}
+    for x in aquifer_items("biblica-notes"):
+        start, _, end = x["index_reference"].partition("-")
+        book, c, v, ec, ev = passage(start, end or start)
+        where = {"v": v}
+        if (ec, ev) != (c, v):
+            where["ve"] = ev
+            if ec != c:
+                where["ec"] = ec
+        add(books.setdefault(book, {"front": [], "c": {}}), c,
+            entry_of(x["content_id"], x["title"], where, {"t": markdown(markup(x["content"], link))}))
+    return books
+
+
+def biblica_terms():
+    """[{"word", "definition"}] for build.py's dictionaries. A passage is {Book.c.v[-v]|label}; a term it names stays as words."""
+    def link(attrs, label):
+        if attrs.get("class") != "bible-ref":
+            return label
+        book, c, v, ec, ev = passage(attrs["data-start-ref"], attrs["data-end-ref"])
+        return "{%s.%d.%d%s|%s}" % (book, c, v, f"-{ev}" if ec == c and ev != v else "", label)
+    return [{"word": x["title"], "definition": "\n".join(line for _, line in markup(x["content"], link))}
+            for x in aquifer_items("biblica-terms")]
+
+
+BIBLICA_CREDIT = ("© 2023 Biblica, Inc., CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Published by Biblica "
+                  "(https://www.biblica.com/) and listed on open.bible; files from Bible Aquifer. Reformatted for this site; "
+                  "wording unchanged.")
+
+
+def biblica_meta(key, **own):
+    repo = json.loads(PINS.read_text(encoding="utf-8"))["repos"][key]
+    return {"license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "share_alike": True,
+            "lang": "en", **own, "via": "open.bible", "via_url": "https://open.bible/resources",
+            "source_url": f"{repo['url']}/tree/{repo['ref']}", "commit": repo["ref"]}
+
+
+def biblica_metas():
+    return {
+        ("notes", "biblica-notes"): biblica_meta(
+            "biblica-notes", id="biblica-notes", type="notes", kind="verses", name="Biblica Study Notes", short="Biblica notes",
+            order=3, description="Short notes on passages, with an introduction to each book, from Biblica.",
+            attribution="Biblica Study Notes and Book Introductions, " + BIBLICA_CREDIT,
+            caveat="One publisher’s notes, written for the Berean Standard Bible.",
+            source="BibleAquifer/BiblicaStudyNotes and BiblicaStudyNotesBookIntros, version 1.1.2"),
+        ("lexicon", "biblica-terms"): biblica_meta(
+            "biblica-terms", id="biblica-terms", type="lexicon", kind="dictionary", name="Biblica Bible Dictionary",
+            short="Biblica terms", order=9, index=True, digits=True, managed="studynotes",
+            description="Short explanations of 551 key terms of the Bible, from Biblica.",
+            attribution="Biblica Bible Dictionary (Study Notes Key Terms), " + BIBLICA_CREDIT,
+            source="BibleAquifer/BiblicaStudyNotesKeyTerms, version 1.1.2"),
+    }
+
+
 def converted():
     """{item id: {file name: object}} from the files in sources/."""
     by_book = lambda books: {f"{b}.json.gz": books[b] for b in ORDER if b in books}  # noqa: E731
@@ -279,6 +451,7 @@ def converted():
                                                RAW / "tyndale-notes-xml" / "Tyndale Open Study Notes" / "StudyNotes.xml",
                                                RAW / "tyndale-notes-xml" / "adaptation_log.tsv")),
         "uw-academy": {"articles.json.gz": academy(RAW / "unfoldingword-ta")},
+        "biblica-notes": by_book(biblica_notes()),
     }
 
 
@@ -293,6 +466,14 @@ def build():
             (folder / name).write_bytes(gzip.compress(data, 9, mtime=0))
         count = sum(len(x["front"]) + sum(map(len, x["c"].values())) if "front" in x else len(x) for x in files.values())
         print(f"  {item_id}: {len(files)} files, {count:,} entries")
+    terms = biblica_terms()
+    folder = ROOT / "content" / "lexicon" / "biblica-terms"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "dictionary.json").write_text(json.dumps(terms, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"  biblica-terms: {len(terms)} headwords")
+    for (kind, item_id), meta in biblica_metas().items():
+        (ROOT / "content" / kind / item_id / "meta.json").write_text(
+            json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

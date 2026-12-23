@@ -23,6 +23,9 @@ eq('chapter intro', target('../12/intro.md', from), { ref: { b: 'Gen', c: 12 } }
 eq('book intro', target('../front/intro.md', from), { ref: { b: 'Gen', c: 1 } });
 eq('academy', target('rc://*/ta/man/translate/figs-metaphor', from), { article: 'translate/figs-metaphor' });
 eq('other work', target('rc://*/tw/dict/bible/kt/sin', from), null);
+eq('verse', target('bible:Dan.2.1-2.49', from), { ref: { b: 'Dan', c: 2, v: 1, ve: 49 } });
+eq('verses in two chapters', target('bible:Gen.1.1-2.3', from), { ref: { b: 'Gen', c: 1, v: 1 } });
+eq('term', target('dict:biblica-terms/ad70', from), { dict: 'biblica-terms', word: 'ad70' });
 eq('script', target('javascript:alert(1)', from), null);
 eq('article to article', target('../figs-idiom/01.md', { article: 'translate/figs-metaphor' }), { article: 'translate/figs-idiom' });
 eq('article across parts', target('../../checking/headings/01.md', { article: 'translate/figs-metaphor' }), { article: 'checking/headings' });
@@ -71,6 +74,26 @@ for (const id of ['uw-notes', 'tyndale-notes']) {
 }
 console.log(`translation notes: ${links} links, ${lost} lead nowhere (shown as plain words); study notes: ${marked} references, ${unmarkedLinks} not found in italics`);
 if (lost > links * 0.05 || unmarkedLinks > marked * 0.05) { bad++; console.log('FAIL too many links lost'); }
+
+// ---- Biblica's texts, as the reader renders them, are the source's paragraphs word for word
+const aquifer = (key) => readdirSync(new URL(`../sources/${key}/eng/json/`, import.meta.url)).filter((f) => f.endsWith('.content.json')).sort()
+  .flatMap((f) => JSON.parse(readFileSync(new URL(`../sources/${key}/eng/json/${f}`, import.meta.url))));
+const squash = (s) => s.replace(/\s+/g, ' ').trim();
+const entity = { amp: '&', apos: "'", shy: '\u00ad', lt: '<', gt: '>', quot: '"', nbsp: '\u00a0' };
+const paragraphs = (html) => html.split(/<\/?(?:p|ul|li)\b[^>]*>/).map((x) => squash(x.replace(/<[^>]*>/g, '').replace(/&(\w+);/g, (m, n) => entity[n] ?? m))).filter(Boolean);
+const flat = (n) => (typeof n === 'string' ? n : (n[0] === 'a' ? n[2] : n[1]).map(flat).join(''));
+const rendered = (text) => blocks(text).flatMap((b) => (b[0] === 'list' ? b[2].map((it) => it.kids) : [b[1]])).map((kids) => squash(kids.map(flat).join('')));
+const stored = new Map();
+for (const file of readdirSync(new URL('../content/notes/biblica-notes/', import.meta.url)).filter((f) => f.endsWith('.json.gz'))) {
+  const book = read(`biblica-notes/${file}`);
+  for (const e of [...book.front, ...Object.values(book.c).flat()]) stored.set(e.id, e.t);
+}
+let compared = 0;
+for (const x of [...aquifer('biblica-notes'), ...aquifer('biblica-intros')]) {
+  compared++;
+  eq(`text of ${x.title}`, rendered(stored.get(x.content_id) || ''), paragraphs(x.content));
+}
+eq('Biblica items compared', compared, 817);
 
 console.log(bad ? `${bad} failed` : 'notes tests passed');
 process.exit(bad ? 1 : 0);

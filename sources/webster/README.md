@@ -8,5 +8,6 @@ It is Project Gutenberg EBook #29765, released 2009-08-22, a transcription of th
 edition, whatever the content folder is called). Gutenberg's notice is at the top of the file; it says the copy has
 known errors and has been superseded there. This copy lacks the closing licence text of Gutenberg's own.
 
-The conversion follows `main.swift` of that repository (not copied here). It keeps definitions and drops
-pronunciations, parts of speech and etymologies.
+The conversion began as a copy of the rules of `main.swift` of that repository (not copied here), which kept only the
+definitions. Since 2026-12-23 it keeps everything under each heading: pronunciation, part of speech, etymology,
+definitions, quotations, notes and synonyms, paragraph by paragraph.

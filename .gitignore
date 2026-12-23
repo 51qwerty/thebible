@@ -32,3 +32,4 @@ site/build-info.json
 
 # Too large for git; staged in Filebase (config/stage.lock.json). Do not run `stage.py lock` without it.
 /sources/wiktionary/
+audit-report/

@@ -5,6 +5,7 @@ Standard library only. Verse text is not touched.
 collect() returns {book: {"t": {chapter: title}, "h": {"c.v": [heading]}, "f": {"c.v": [note]}, "a": {"c.v": [[from, to]]}}}.
 "a" ranges count words as site/js/viewers/bible.js does: tokens of a tagged verse, letter runs of a plain one.
 """
+import gzip
 import json
 import re
 import unicodedata
@@ -19,6 +20,9 @@ DONORS = {"kjv": "kjv-ob"}
 # Texts whose translators' notes are not shown: the owner chose to keep vbl's verses (docs/reviews/adventist.md), and its
 # notes, which the site has never shown, are commentary by the same translator that nobody has reviewed.
 NO_NOTES = {"vbl"}
+# Texts whose psalm titles come from their own source and not from the donor, whose wording differs in places: a plain
+# <title> under the chapter, before its first verse.
+OWN_TITLES = {"kjv": "sources/osis-bibles/en/kjv.xml.gz"}
 # Sources that set psalm titles as plain paragraphs between the chapter mark and the first verse.
 PLAIN_TITLES = {"bes", "swhulb", "ulb-ilo", "irv-bn"}
 # Sources whose titles are only in scrollmapper's OSIS-tagged twin of the file the text is converted from.
@@ -105,6 +109,22 @@ def twin(path, g):
                 before = re.sub(r"<[^>]+>", "", v["text"][:m.start()]).strip()
                 g.found.setdefault(("Ps", int(ch["chapter"]) + bool(before), 1), {"h": [], "f": [], "segments": [], "t": ""})["t"] = tidy(
                     re.sub(r"<[^>]+>", "", m.group(1)))
+
+
+def own_titles(path, g):
+    """Replaces the psalm titles gathered so far with those of the OSIS file at `path` (gzipped)."""
+    for x in g.found.values():
+        x["t"] = ""
+    for ch in ET.fromstring(gzip.decompress(path.read_bytes())).iter():
+        book, _, n = ch.get("osisID", "").partition(".")
+        if ch.tag.split("}")[-1] != "chapter" or book != "Ps":
+            continue
+        for c in ch:
+            tag = c.tag.split("}")[-1]
+            if tag == "verse":
+                break
+            if tag == "title":
+                g.found.setdefault(("Ps", int(n), 1), {"h": [], "f": [], "segments": [], "t": ""})["t"] = tidy("".join(c.itertext()))
 
 
 def usfx(path, g, plain_titles=False):
@@ -274,6 +294,8 @@ def collect(item_id, books, places=None):
         usfx(path, g, (donor or item_id) in PLAIN_TITLES)
     else:
         (twin if fmt == "twin" else osis)(path, g)
+    if item_id in OWN_TITLES:
+        own_titles(ROOT / OWN_TITLES[item_id], g)
     out = {}
     for (b, c, v), x in g.found.items():
         new = (places or {}).get(f"{b}.{c}.{v}", (f"{b}.{c}.{v}",))[0]

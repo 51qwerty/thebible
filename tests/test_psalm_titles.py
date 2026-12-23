@@ -38,6 +38,12 @@ class PsalmTitles(unittest.TestCase):
         self.assertEqual((found[1], found[3]), ("usfx", True))
         self.assertFalse(textnotes.source_of("web-ob")[3])
 
+    def test_kjv_titles_come_from_its_own_source(self):
+        g = textnotes.Gather()
+        g.found[("Ps", 35, 1)] = {"h": [], "f": [], "segments": [], "t": "A Psalm of David."}  # the donor's wording
+        textnotes.own_titles(textnotes.ROOT / textnotes.OWN_TITLES["kjv"], g)
+        self.assertEqual(g.found[("Ps", 35, 1)]["t"], "Psalm of David.")
+
 
 if __name__ == "__main__":
     unittest.main()

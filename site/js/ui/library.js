@@ -5,6 +5,7 @@ import { BUILTIN } from '../viewers/index.js';
 import { langName, languageGroups, badge, readerLang, baseLang, mineFirst, parseTag } from '../core/lang.js';
 import { FIRST, LEVEL, LEAD, REPEATS, defaultText } from './versions.js';
 import { tr, msg, msgs } from '../core/i18n.js';
+import { bookOf } from '../core/refs.js';
 
 // Order follows the original sketch; groups added since come after it.
 const ofType = (t) => (i) => i.type === t;
@@ -16,6 +17,29 @@ const wordStudy = (i) => (i.type === 'lexicon' || i.type === 'lexica') && !topic
 const CHURCH = new Set(['apostolic-fathers', 'ccel-anf', 'ccel-npnf1', 'ccel-npnf2', 'ccel-demonstration',
   'ccel-schaff-history', 'ccel-robertson', 'ccel-bede', 'ccel-miller', 'ccel-bacon', 'ccel-baird', 'ccel-wace']);
 const church = (i) => CHURCH.has(i.id);
+// Apocryphal and other books outside some or all canons, in groups by who receives them. A group holds books that stand
+// inside some Bibles (opened there; no Bible's text changes) or works of their own. The note says who counts it as Scripture.
+const APOCRYPHA = [
+  { id: 'deutero', title: msg('Deuterocanon (Apocrypha)'),
+    note: msg('Scripture in the Roman Catholic and Orthodox churches. Protestants generally call these books the Apocrypha and do not count them as Scripture.'),
+    books: ['Tob', 'Jdt', 'AddEsth', 'EsthGr', 'Wis', 'Sir', 'Bar', 'EpJer', 'PrAzar', 'Sus', 'Bel', 'DanGr', '1Macc', '2Macc'] },
+  { id: 'orthodox', title: msg('Also in Orthodox Bibles'),
+    note: msg('In Greek and Russian Orthodox Bibles, not in the Roman Catholic canon.'),
+    books: ['1Esd', 'PrMan', 'Ps151', '3Macc'] },
+  { id: 'appendix', title: msg('Books printed in appendices'),
+    note: msg('2 Esdras is in the Slavonic Bible and in an appendix to the Latin Vulgate. 4 Maccabees is in an appendix to the Greek Bible.'),
+    books: ['2Esd', '4Macc'] },
+  { id: 'otp', title: msg('Old Testament pseudepigrapha'),
+    note: msg('1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches, and Jude 14-15 quotes it. The Testaments of the Twelve Patriarchs, handed down by Christians, are in the Armenian Bible printed in 1666. Most churches and Jewish communities do not receive these books.'),
+    items: ['enoch'],
+    // A work printed inside a larger book on the site: opened at its own division there.
+    parts: [{ item: 'ccel-anf', work: 'anf08', label: 'The Testaments of the Twelve Patriarchs.', title: msg('Testaments of the Twelve Patriarchs') }] },
+  { id: 'nta', title: msg('New Testament apocrypha'),
+    note: msg('Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.'),
+    books: ['EpLao'] },
+];
+const APART = new Set(APOCRYPHA.flatMap((g) => g.items || []));
+const apart = (i) => APART.has(i.id);
 const GROUPS = [
   ['bible', msg('Bible Versions'), ofType('bible'), true],
   ['word', msg('Word Study'), wordStudy, true],
@@ -25,13 +49,15 @@ const GROUPS = [
   ['orig', msg('Hebrew and Greek'), ofType('original')],
   ['trans', msg('Older Translations'), ofType('translation')],
   ['geo', msg('Maps'), ofType('map')],
+  ['who', msg('People and Family Trees'), ofType('people')],
   ['ms', msg('Manuscripts'), ofType('manuscript')],
   ['xref', msg('Cross References'), ofType('crossrefs')],
   ['comm', msg('Commentary'), ofType('commentary')],
   ['notes', msg('Study and Translation Notes'), ofType('notes')],
   ['serm', msg('Sermons'), ofType('sermon')],
+  ['apoc', msg('Apocrypha and Non-Canonical Books'), apart],
   ['church', msg('Church Fathers and History (not Scripture)'), church],
-  ['bg', msg('Background (not Scripture)'), (i) => i.type === 'background' && !church(i)],
+  ['bg', msg('Background (not Scripture)'), (i) => i.type === 'background' && !church(i) && !apart(i)],
   ['mine', msg('My Study'), ofType('builtin')],
   ['about', msg('Sources and Licenses'), ofType('about')],
 ];
@@ -133,11 +159,41 @@ export function buildLibrary(root, app) {
     return [...out.slice(0, top), [...any.map(row)], ...out.slice(top)].flat();
   }
 
+  // The apocrypha section: each group's books (in whichever Bible has them) and works. Returns null when nothing is left.
+  function apocrypha(title, all) {
+    const held = new Set(all.filter(isText).flatMap((i) => i.books || []));
+    const hit = (...words) => !filter || words.join(' ').toLowerCase().includes(filter);
+    let count = 0;
+    const parts = APOCRYPHA.flatMap((g) => {
+      const whole = hit(tr(title), tr(g.title));
+      const books = (g.books || []).filter((b) => held.has(b) && (whole || hit(bookOf(b)?.name || b)));
+      const works = all.filter((i) => g.items?.includes(i.id) && (whole || hit(i.name, i.short, i.description || '')));
+      const inner = (g.parts || []).filter((p) => all.some((i) => i.id === p.item) && (whole || hit(tr(p.title))));
+      if (!books.length && !works.length && !inner.length) return [];
+      count += books.length + works.length + inner.length;
+      return [
+        el('li', { class: 'lang kind' }, el('strong', {}, tr(g.title)), el('p', {}, tr(g.note))),
+        ...books.map((b) => el('li', {}, el('button', { class: 'it', type: 'button', dataset: { k: `book:${b}` }, onclick: () => app.readBook(b) },
+          el('span', { class: 'nm' }, bookOf(b)?.name || b)))),
+        ...works.map(row),
+        ...inner.map((p) => el('li', {}, el('button', { class: 'it', type: 'button', dataset: { k: `part:${p.label}` }, onclick: () => app.readPart(p.item, p.work, p.label) },
+          el('span', { class: 'nm' }, tr(p.title), el('span', { class: 'lv' }, all.find((i) => i.id === p.item).name))))),
+      ];
+    });
+    if (!count) return null;
+    const closed = !filter && (app.S.settings.collapsed.apoc ?? true); // a long list: closed until asked for
+    return el('section', { class: 'group' },
+      el('button', { class: 'gh', type: 'button', dataset: { k: 'apoc' }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed.apoc = !closed; app.save(); } },
+        el('span', {}, tr(title)), el('span', { class: 'count' }, count)),
+      closed ? null : el('ul', {}, ...parts));
+  }
+
   function draw() {
     const all = [...manifest().items, ...Object.values(BUILTIN)];
     // The list is rebuilt, so note which entry has the focus and give it back afterwards.
     const held = list.contains(document.activeElement) ? document.activeElement.dataset.k : null;
     const groups = GROUPS.map(([key, title, member, grouped]) => {
+      if (key === 'apoc') return apocrypha(title, all);
       const its = all.filter((i) => member(i) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
       if (!its.length) return null; // an empty group tells the reader nothing
       const closed = app.S.settings.collapsed[key] && !filter;

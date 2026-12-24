@@ -14,6 +14,7 @@ import lexicon from './lexicon.js';
 import background from './background.js';
 import studynotes from './studynotes.js';
 import articles from './articles.js';
+import people from './people.js';
 import { tr, msgs } from '../core/i18n.js';
 
 // Built-in tools that need no content files.
@@ -34,5 +35,5 @@ export function viewerFor(it) {
   if (['bible', 'translation', 'original'].includes(it.type)) return bible;
   if (it.type === 'builtin') return { notes, places: notes, plans, handout }[it.id];
   if (it.type === 'lexicon' && it.kind === 'articles') return articles;
-  return { lexica: lexicon, lexicon: wordstudy, crossrefs, commentary, sermon: sermons, map: maps, manuscript: manuscripts, guide: reader, background, about: sources, notes: studynotes }[it.type];
+  return { lexica: lexicon, lexicon: wordstudy, crossrefs, commentary, sermon: sermons, map: maps, manuscript: manuscripts, guide: reader, background, about: sources, notes: studynotes, people }[it.type];
 }

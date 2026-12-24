@@ -10,7 +10,7 @@ const PARTICLES_MAX = 4; // characters a Korean word may carry after its stem
 export function candidates(word, lang, next = []) {
   if (lang === 'vi') return [...[2, 1].filter((n) => next.length >= n).map((n) => [word, ...next.slice(0, n)].join(' ')), word];
   if (lang === 'ko') return Array.from({ length: Math.min(PARTICLES_MAX, word.length - 1) + 1 }, (_, i) => word.slice(0, word.length - i));
-  if (lang === 'ja') return [...[2, 1].filter((n) => next.length >= n).map((n) => [word, ...next.slice(0, n)].join('')), word];
+  if (lang === 'ja' || lang === 'zh' || lang === 'my') return [...[2, 1].filter((n) => next.length >= n).map((n) => [word, ...next.slice(0, n)].join('')), word];
   const parts = [word];
   const plain = word.replace(/[’']s$/i, ''); // "Lord's"
   if (plain !== word) parts.push(plain);

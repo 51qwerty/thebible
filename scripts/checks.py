@@ -412,7 +412,7 @@ def source_audits():
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek"):
+    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek", "tyndale", "ccel_daily"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

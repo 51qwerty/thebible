@@ -271,6 +271,459 @@
    "notice": "The Lutheran confession presented at Augsburg in 1530, in English, as transcribed. The digital copy does not name the translator.",
    "warning": "These are historic statements, to be tested by Scripture. Christians disagree with them on several points, and they use the sharp language of their century about other churches.",
    "heading": "PREFACE TO THE EMPEROR.*|Article [IVXL]+: .*|ARTICLES IN WHICH .*|CONCLUSION\\."
+  },
+  {
+   "id": "herodotus",
+   "title": "The History of Herodotus",
+   "short": "Herodotus",
+   "author": "Herodotus",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. Fifth century BC. Includes accounts of violence and sexual customs.",
+   "format": "html",
+   "volumes": [
+    {
+     "repo": "The-History-of-Herodotus---Volume-1_2707",
+     "commit": "1b4b3ba07fdcb11037524dbb148705a4eceb9598",
+     "file": "2707-h/2707-h.htm",
+     "sha256": "c1d53bc5fe7c85d09bf69930321ec2a424dc9695f263ca6d121184553f0d308a",
+     "label": "Volume 1",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "The-History-of-Herodotus---Volume-2_2456",
+     "commit": "fc8110d8d4de3ce097524112f5df3eb2a2f58ee5",
+     "file": "2456-h/2456-h.htm",
+     "sha256": "7984c0ed8af3b1a2bf546fef8cc46bc2d5e74a823714efed5fc421f4bf0b39e7",
+     "label": "Volume 2",
+     "format": "html",
+     "cell_lines": true
+    }
+   ],
+   "origin": "Translated by G. C. Macaulay. Digital copy: GITenberg, 2 volumes (config/books.json names each repository and commit).",
+   "source_url": "https://github.com/GITenberg/The-History-of-Herodotus---Volume-1_2707/tree/1b4b3ba07fdcb11037524dbb148705a4eceb9598"
+  },
+  {
+   "id": "tacitus-histories",
+   "title": "Tacitus: The Histories",
+   "short": "Histories",
+   "author": "Tacitus",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. Book 5 gives a Roman account of the Jews that is hostile and often mistaken.",
+   "repo": "Tacitus--The-Histories-Volumes-I-and-II_16927",
+   "commit": "e1e03299a52035a7d30a45c4f070b02aaa9e81e4",
+   "file": "16927-h/16927-h.htm",
+   "sha256": "34c61a6fadcef065a677fff5e56ab6a4c3c67a56e18c0f4eab6a3b623f633091",
+   "format": "html",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "cell_lines": true,
+   "origin": "Translated by W. Hamilton Fyfe. Digital copy: GITenberg, Tacitus--The-Histories-Volumes-I-and-II_16927, at commit e1e03299a520."
+  },
+  {
+   "id": "tacitus-annals",
+   "title": "Tacitus: The Annals",
+   "short": "Annals",
+   "author": "Tacitus",
+   "category": "Ancient history",
+   "format": "wikitext",
+   "notice": "Books 1 to 6 and 11 to 16. Books 7 to 10 are lost, as are parts of books 5, 6, 11 and 16. The text is the Wikisource transcription.",
+   "warning": "Background text. Not part of the Bible. Book 15, section 44, tells of Christ's death under Pontius Pilate and Nero's persecution of Christians. Includes accounts of violence and sexual conduct.",
+   "origin": "Translation based on Alfred John Church and William Jackson Brodribb (1876). Digital copy: Wikisource.",
+   "source_url": "https://en.wikisource.org/wiki/The_Annals_(Tacitus)",
+   "volumes": [
+    {
+     "format": "wikitext",
+     "file": "Book_1.wiki",
+     "label": "Book 1",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_1&action=raw",
+     "path": "books/tacitus-annals-1.wiki.gz",
+     "sha256": "7eacd91a6f6a31ff842995077a78f1a0c8c1dea0fd1eb7de67e10d8e1e0fd250"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_2.wiki",
+     "label": "Book 2",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_2&action=raw",
+     "path": "books/tacitus-annals-2.wiki.gz",
+     "sha256": "5a57e703fc92b6dd97bd591b23da6481deca41a4d2082bec3f274ab898d17699"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_3.wiki",
+     "label": "Book 3",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_3&action=raw",
+     "path": "books/tacitus-annals-3.wiki.gz",
+     "sha256": "4562d50420f774e1192416d66c6f92583e254da9b136aec5ec78ccba509eeb38"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_4.wiki",
+     "label": "Book 4",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_4&action=raw",
+     "path": "books/tacitus-annals-4.wiki.gz",
+     "sha256": "6138fc811a31951b4419c967e5a546159d772c768ba897996452e6ec998466c7"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_5.wiki",
+     "label": "Book 5",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_5&action=raw",
+     "path": "books/tacitus-annals-5.wiki.gz",
+     "sha256": "5126cc6c94ad87a67dc92ca4783ec44c8a0eb5be6ddbba5bbdacbc887e290610"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_6.wiki",
+     "label": "Book 6",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_6&action=raw",
+     "path": "books/tacitus-annals-6.wiki.gz",
+     "sha256": "2be5782d48152a8c3b851a145b0d146795519868aaf98eaaedf9e72e843822e7"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_11.wiki",
+     "label": "Book 11",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_11&action=raw",
+     "path": "books/tacitus-annals-11.wiki.gz",
+     "sha256": "dd3d6b05cc167bfca8bd30a008cc2185c27a5f2a0a8586347123f2a95fd64e53"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_12.wiki",
+     "label": "Book 12",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_12&action=raw",
+     "path": "books/tacitus-annals-12.wiki.gz",
+     "sha256": "9e1213af0935dbb55d2e627eac3643a854666cad186184c6c3b2df89c6ce44da"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_13.wiki",
+     "label": "Book 13",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_13&action=raw",
+     "path": "books/tacitus-annals-13.wiki.gz",
+     "sha256": "b4a42884b49e29e180d85c16ce25ee7b440a6df972a9a76943c1990e3ac330b8"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_14.wiki",
+     "label": "Book 14",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_14&action=raw",
+     "path": "books/tacitus-annals-14.wiki.gz",
+     "sha256": "cdefff7d4faa12f46b325915f4e3a9fbb6957fb17ef239387471ba34c58c5aed"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_15.wiki",
+     "label": "Book 15",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_15&action=raw",
+     "path": "books/tacitus-annals-15.wiki.gz",
+     "sha256": "ed6534499e4533db805e002942df37727029004b7700ebe6477bc0e954e6b6bb"
+    },
+    {
+     "format": "wikitext",
+     "file": "Book_16.wiki",
+     "label": "Book 16",
+     "url": "https://en.wikisource.org/w/index.php?title=The_Annals_(Tacitus)/Book_16&action=raw",
+     "path": "books/tacitus-annals-16.wiki.gz",
+     "sha256": "851b71850d1889af89dd135603e7008342a0ef7d10f7900d4e76bd64bd8f8b0a"
+    }
+   ]
+  },
+  {
+   "id": "suetonius",
+   "title": "The Lives of the Twelve Caesars",
+   "short": "Suetonius",
+   "author": "Suetonius",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. Content warning: contains explicit descriptions of sexual acts, including the abuse of the young, and of torture and killing, especially in the lives of Tiberius, Caligula and Nero.",
+   "repo": "The-Lives-of-the-Twelve-Caesars-Complete_6400",
+   "commit": "bb5afc956095e248b2287cce2a4d3ebe394e5d31",
+   "file": "6400-h/6400-h.htm",
+   "sha256": "90e69a88cf16c2fff72674fc9c86afaf86fa02cbc9a330c4239b31e42dc8c586",
+   "format": "html",
+   "cell_lines": true,
+   "origin": "Translated by Alexander Thomson, revised by T. Forester. Digital copy: GITenberg, The-Lives-of-the-Twelve-Caesars-Complete_6400, at commit bb5afc956095."
+  },
+  {
+   "id": "pliny-letters",
+   "title": "Letters of Pliny",
+   "short": "Pliny",
+   "author": "Pliny the Younger",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. The letters on the Christians are in the correspondence with Trajan.",
+   "repo": "Letters-of-Pliny_2811",
+   "commit": "959ded9fab0f9d54768d2dbfad860b79c864c4c8",
+   "file": "2811-h/2811-h.htm",
+   "sha256": "835d43ade6b1d7a5a9f09a6a92c92019c82f2d07593f218d176bcc6969bb2aaf",
+   "format": "html",
+   "cell_lines": true,
+   "origin": "Translated by William Melmoth, revised by F. C. T. Bosanquet. Digital copy: GITenberg, Letters-of-Pliny_2811, at commit 959ded9fab0f."
+  },
+  {
+   "id": "cassius-dio",
+   "title": "Dio's Rome",
+   "short": "Cassius Dio",
+   "author": "Cassius Dio",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. A Roman history written in the early third century.",
+   "format": "html",
+   "volumes": [
+    {
+     "repo": "Dio-s-Rome-Volume-1--of-6-An-Historical-Narrative-Originally-Composed-in-Greek-during-the-Rei__18047",
+     "commit": "e404491ce25444dd5d4903b5ca9fa1cf3336c87d",
+     "file": "18047-h/18047-h.htm",
+     "sha256": "f17b0c65099cf16cbfbe91453de294d54880dd9fb73fff463056c6a87ebe68fc",
+     "label": "Volume 1",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "Dio-s-Rome-Volume-2--13-Form.-Second-Volume-Extant-Books-36-44--B.C.-69-44-._11607",
+     "commit": "55fb8975ed841131ad06d285b5557a5f809ea2c6",
+     "file": "11607.txt",
+     "sha256": "5a5a4886c6ecd10d09445abcede3e69eab3de8dc962c795337f9f76fe1e2701a",
+     "label": "Volume 2",
+     "format": "txt",
+     "running_head": "DIO'S ROMAN HISTORY",
+     "heading": "DIO'S ROMAN HISTORY|\\d\\d"
+    },
+    {
+     "repo": "Dio-s-Rome-Volume-3--13-An-Historical-Narrative-Originally-Composed-in-Greek-During-The-Reign__10162",
+     "commit": "06d7e6a6f7fd5f45fbaacc3ade5397085290113b",
+     "file": "10162.txt",
+     "sha256": "b0ce5d998a6eb78162fc6658b24b9efd0fd0aa23ce6a9bbe9fd10b584fdf4e83",
+     "label": "Volume 3",
+     "format": "txt",
+     "running_head": "DIO'S ROMAN HISTORY",
+     "heading": "DIO'S ROMAN HISTORY|\\d\\d"
+    },
+    {
+     "repo": "Dio-s-Rome-Volume-4--13-Elagabalus-and-Alexander-Severus--and-Now-Presented-in-English-Form_10883",
+     "commit": "a67afdd9fe7ab5c5c821db71c82ca2e766672f74",
+     "file": "10883.txt",
+     "sha256": "c2ba0117cd0b495928a23a126f6ec6a57db5226aad7c54c84902d6f1cbdeac49",
+     "label": "Volume 4",
+     "format": "txt",
+     "running_head": "DIO'S ROMAN HISTORY",
+     "heading": "DIO'S ROMAN HISTORY|\\d\\d"
+    },
+    {
+     "repo": "Dio-s-Rome-Volume-5-Books-61-76--A.D.-54-211---13-Form-By-Herbert-Baldwin-Foster_10890",
+     "commit": "17bf9ad553c12dfab97170d638401ab813d9067f",
+     "file": "10890-h/10890-h.htm",
+     "sha256": "6cd58ddc27a47c364cf98de15e1021be55a9c2ab4e62d3f62ef47062c497284d",
+     "label": "Volume 5",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "Dio-s-Rome-Volume-6--13-And-Alexander-Severus_12061",
+     "commit": "8154462d5f4e5c3d8e7bebf5fbf7c17d6e305068",
+     "file": "12061.txt",
+     "sha256": "5f7b44f1581d5291b138ae8b60547fd971386242606d27df1486610b7251d459",
+     "label": "Volume 6",
+     "format": "txt",
+     "running_head": "DIO'S ROMAN HISTORY",
+     "heading": "DIO'S ROMAN HISTORY|\\d\\d"
+    }
+   ],
+   "origin": "Translated by Herbert Baldwin Foster. Digital copy: GITenberg, 6 volumes (config/books.json names each repository and commit).",
+   "source_url": "https://github.com/GITenberg/Dio-s-Rome-Volume-1--of-6-An-Historical-Narrative-Originally-Composed-in-Greek-during-the-Rei__18047/tree/e404491ce25444dd5d4903b5ca9fa1cf3336c87d"
+  },
+  {
+   "id": "plutarch-lives",
+   "title": "Plutarch's Lives",
+   "short": "Plutarch",
+   "author": "Plutarch",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. Biographies of Greeks and Romans, among them Alexander, Pompey, Caesar and Antony.",
+   "format": "html",
+   "volumes": [
+    {
+     "repo": "Plutarch-s-Lives-Volume-I_14033",
+     "commit": "c5ea16920aa8780ceaadb9ee547098f6a37e767b",
+     "file": "14033-h/14033-h.htm",
+     "sha256": "6096cb3b1dae22e9e745fe67e7b4adea2c564c53204f41fe9e06d5bc6a79b446",
+     "label": "Volume 1",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "Plutarch-s-Lives-Volume-II_14114",
+     "commit": "8cdf8fcfd78c729ddaf717fc0c06dbfcde4bf6d4",
+     "file": "14114-h/14114-h.htm",
+     "sha256": "2281a137beddf9a1e0899f2a9819f51bf1461ab02754b8fe98abe45bf3931e79",
+     "label": "Volume 2",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "Plutarch-s-Lives-Volume-III._14140",
+     "commit": "d7117a6fea814268e0e4cfce1e3dd4e07625702a",
+     "file": "14140-h/14140-h.htm",
+     "sha256": "a77db963b24f2ae7c5af885a8e96f81ea792810ca0bcf17279381124a42335d6",
+     "label": "Volume 3",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "Plutarch-s-Lives-Volume-IVTranslated-from-the-Greek.-With-Notes-and-a-Life-of-Plutarch_44315",
+     "commit": "b83b14e7179bcdd549a243daad560c447829ac83",
+     "file": "44315-h/44315-h.htm",
+     "sha256": "e4261b8779d8180c929d97d835dfe8af2d3c480433edbb90cb00f3e193ae7834",
+     "label": "Volume 4",
+     "format": "html",
+     "cell_lines": true
+    }
+   ],
+   "origin": "Translated by Aubrey Stewart and George Long. Digital copy: GITenberg, 4 volumes (config/books.json names each repository and commit).",
+   "source_url": "https://github.com/GITenberg/Plutarch-s-Lives-Volume-I_14033/tree/c5ea16920aa8780ceaadb9ee547098f6a37e767b"
+  },
+  {
+   "id": "cyropaedia",
+   "title": "Cyropaedia: The Education of Cyrus",
+   "short": "Cyropaedia",
+   "author": "Xenophon",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. An idealised life of Cyrus the Great, not a strict history.",
+   "repo": "Cyropaedia--The-Education-of-Cyrus_2085",
+   "commit": "936715ef9dea8d9d9bd7e8483db71646c2bee02e",
+   "file": "2085-h/2085-h.htm",
+   "sha256": "0f3976524f4bfdd2404e4e16bd185d43cafbe9bee265ce2e0e59a3b66a1b9d58",
+   "format": "html",
+   "cell_lines": true,
+   "origin": "Translated by H. G. Dakyns. Digital copy: GITenberg, Cyropaedia--The-Education-of-Cyrus_2085, at commit 936715ef9dea."
+  },
+  {
+   "id": "arrian-alexander",
+   "title": "The Anabasis of Alexander",
+   "short": "Arrian",
+   "author": "Arrian",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. A history of Alexander the Great's campaigns.",
+   "repo": "The-Anabasis-of-Alexander-or-The-History-of-the-Wars-and-Conquests-of-Alexander-the-Great_46976",
+   "commit": "50ba3febbff1f4a6ed3391fae9b0c1fadfeb5018",
+   "file": "46976-h/46976-h.htm",
+   "sha256": "9be295dd66f75b629d9e50e3c7237d168116e3a94b11c68449530d672f4917b9",
+   "format": "html",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "cell_lines": true,
+   "origin": "Translated by E. J. Chinnock. Digital copy: GITenberg, The-Anabasis-of-Alexander-or-The-History-of-the-Wars-and-Conquests-of-Alexander-the-Great_46976, at commit 50ba3febbff1."
+  },
+  {
+   "id": "polybius",
+   "title": "The Histories of Polybius",
+   "short": "Polybius",
+   "author": "Polybius",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. Rome and the Greek world, 264 to 146 BC.",
+   "format": "html",
+   "volumes": [
+    {
+     "repo": "The-Histories-of-Polybius-Vol.-I--of-2-_44125",
+     "commit": "4dba8ce8e8986f935df9cd5047590225885e2122",
+     "file": "44125-h/44125-h.htm",
+     "sha256": "763a34f506e944edf7ece293d7e7c5f425c0431f2035284a18518bfc9dcf0290",
+     "label": "Volume 1",
+     "format": "html",
+     "cell_lines": true
+    },
+    {
+     "repo": "The-Histories-of-Polybius-Vol.-II--of-2-_44126",
+     "commit": "cbbcbcd590b4a7a659fbd3d7518edc04d94d2d7e",
+     "file": "44126-h/44126-h.htm",
+     "sha256": "de8cf44cbf575a2d8717c9352ad77acce07fb07770cc43fa7c415cac320981d2",
+     "label": "Volume 2",
+     "format": "html",
+     "cell_lines": true
+    }
+   ],
+   "origin": "Translated by Evelyn S. Shuckburgh. Digital copy: GITenberg, 2 volumes (config/books.json names each repository and commit).",
+   "source_url": "https://github.com/GITenberg/The-Histories-of-Polybius-Vol.-I--of-2-_44125/tree/4dba8ce8e8986f935df9cd5047590225885e2122"
+  },
+  {
+   "id": "strabo",
+   "title": "The Geography of Strabo",
+   "short": "Strabo",
+   "author": "Strabo",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. A description of the known world, written about the time of Jesus.",
+   "format": "html",
+   "volumes": [
+    {
+     "repo": "The-Geography-of-Strabo-Volume-I--of-3-Literally-Translated-with-Notes_44884",
+     "commit": "3510df6b969cfe4d2ed9428f785e4653a14c36e8",
+     "file": "44884-h/44884-h.htm",
+     "sha256": "82bd98615d3ca63b51ea2da2252582c6a037fadf3512f5f2aab4315a717a84e1",
+     "label": "Volume 1",
+     "format": "html",
+     "split": [
+      "h2",
+      "h3"
+     ],
+     "cell_lines": true
+    },
+    {
+     "repo": "The-Geography-of-Strabo-Volume-II--of-3-Literally-Translated-with-Notes_44885",
+     "commit": "e0018842167b92fda22856142770a6fd74d13ead",
+     "file": "44885-h/44885-h.htm",
+     "sha256": "29e8da1b2f25ee44520e18fcdd0b56c1af8336a122502326e45c2f2bec499fca",
+     "label": "Volume 2",
+     "format": "html",
+     "split": [
+      "h2",
+      "h3"
+     ],
+     "cell_lines": true
+    },
+    {
+     "repo": "The-Geography-of-Strabo-Volume-III--of-3-Literally-Translated-with-Notes_44886",
+     "commit": "09141fc13e082168f8f4837d83da72943d19408b",
+     "file": "44886-h/44886-h.htm",
+     "sha256": "999477b453e3b515436d4020f54bdd28386e1b5ae0a637e62cf2fe581d2c0124",
+     "label": "Volume 3",
+     "format": "html",
+     "split": [
+      "h2",
+      "h3"
+     ],
+     "cell_lines": true
+    }
+   ],
+   "origin": "Translated by H. C. Hamilton and W. Falconer. Digital copy: GITenberg, 3 volumes (config/books.json names each repository and commit).",
+   "source_url": "https://github.com/GITenberg/The-Geography-of-Strabo-Volume-I--of-3-Literally-Translated-with-Notes_44884/tree/3510df6b969cfe4d2ed9428f785e4653a14c36e8"
+  },
+  {
+   "id": "hammurabi",
+   "title": "The Oldest Code of Laws in the World",
+   "short": "Hammurabi",
+   "author": "Hammurabi, king of Babylon",
+   "category": "Ancient history",
+   "notice": "The whole text of the printed translation as transcribed, with its notes. Illustrations are not included.",
+   "warning": "Background text. Not part of the Bible. A Babylonian law code, often set beside the law of Moses.",
+   "repo": "The-Oldest-Code-of-Laws-in-the-WorldB.C.-2285-2242_17150",
+   "commit": "45573ebb7bd3858e7c69b8bc0cad5b4f48401ce0",
+   "file": "17150-h/17150-h.htm",
+   "sha256": "4ec5226ad41717b4ba06b53917805dba5a8fa16a440ca7284bdf673c4866dbb8",
+   "format": "html",
+   "cell_lines": true,
+   "origin": "Translated by C. H. W. Johns. Digital copy: GITenberg, The-Oldest-Code-of-Laws-in-the-WorldB.C.-2285-2242_17150, at commit 45573ebb7bd3."
   }
  ]
 }

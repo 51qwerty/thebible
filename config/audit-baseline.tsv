@@ -42,6 +42,7 @@ background/ccel-wace	source not shown	84572	-
 background/josephus	paragraph split	1	65e9b08f7dc6e2cf
 background/josephus	paragraphs joined	27	ce5faa4a2f195aa1
 background/josephus	source not shown	5	-
+background/philo	paragraphs joined	4	f91214cc5595df6c
 commentary/barnes	different	23	a33734a30d772869
 commentary/barnes	paragraph split	697	1bbff93012828839
 commentary/barnes	paragraphs joined	20	d02b256e54a29da1
@@ -104,22 +105,33 @@ guide/book-barrows-companion	source not shown	16181	-
 guide/book-barton-archaeology	paragraph split	1	8fa7adbd6bbd633f
 guide/book-barton-archaeology	paragraphs joined	197	0c653835db435acf
 guide/book-barton-archaeology	source not shown	16197	-
+guide/book-cassius-dio	different	1	b2998eadea13d974
+guide/book-cassius-dio	paragraph split	316	105823ace6f42c5c
+guide/book-cassius-dio	source not shown	3571	-
+guide/book-cyropaedia	paragraph split	29	63bfcedf38e007ce
+guide/book-cyropaedia	paragraphs joined	2	fc004ec867be9c2a
 guide/book-davidson-canon	source not shown	16386	-
 guide/book-grant-people-palestine	paragraphs joined	16	b2d4466b35f1b89b
 guide/book-grant-people-palestine	source not shown	16761	-
 guide/book-gray-master-english-bible	paragraph split	64	3eabed513469c207
 guide/book-gray-master-english-bible	source not shown	16372	-
+guide/book-herodotus	paragraph split	155	831d95ad190aa59b
 guide/book-kent-geography	paragraphs joined	29	4edfd1fb36e17934
 guide/book-kent-geography	source not shown	16151	-
 guide/book-mcafee-english-classic	source not shown	8741	-
 guide/book-mcfadyen-old-testament	paragraph split	57	46299280cae7be36
 guide/book-mcfadyen-old-testament	source not shown	12056	-
+guide/book-pliny-letters	paragraph split	55	d3121d346706748c
+guide/book-plutarch-lives	source not shown	130	-
 guide/book-pullan-new-testament	paragraph split	528	b17c40491398b1e5
 guide/book-pullan-new-testament	source not shown	17371	-
 guide/book-robertson-harmony	paragraph split	3	0e728cfe99aa0e4a
 guide/book-robertson-harmony	source not shown	16049	-
 guide/book-sayce-monuments	paragraph split	1	c219fc85c1f4d115
 guide/book-sayce-monuments	source not shown	16542	-
+guide/book-suetonius	paragraph split	1279	9ace510d986f90f3
+guide/book-tacitus-annals	paragraph split	2	52f67f6ce2aac100
+guide/book-tacitus-annals	source not shown	4	-
 guide/book-tidwell-book-by-book	paragraphs joined	4	cdda75d48bf4b2b2
 guide/book-tidwell-book-by-book	source not shown	16063	-
 guide/book-tidwell-period-by-period	paragraph split	2	499abe104ddd386d

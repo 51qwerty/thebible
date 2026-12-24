@@ -91,3 +91,11 @@ For the books in this table the year of a Project Gutenberg title is the date of
 - **A Harmony of the Gospels** (A. T. Robertson, 1922): Project Gutenberg eBook 36264. The parallel columns keep the printed line breaks (`cell_lines`), and footnote marks are superscript (`sup`). The map and pictures are left out. `scripts/verify/books.py` matches 565,450 letters and digits.
 - **The Augsburg Confession** (1530): Project Gutenberg eBook 275, listed under Creeds and Reading (`"book": false`). The digital copy does not name the translator. 66,417 letters and digits match.
 
+## Added 2026-12-24: ancient histories
+
+Category `Ancient history`, listed under Background (not Scripture); each shows a warning above its pages. Digital copies: GITenberg at the commits in `config/books.json`, except Tacitus's Annals, from Wikisource (not checked against a printed scan). Books with more than one volume list them under `volumes`.
+
+Herodotus (Macaulay), Tacitus Histories (Fyfe) and Annals (Church and Brodribb; books 7 to 10 are lost), Suetonius (Thomson and Forester), Pliny's Letters (Melmoth and Bosanquet), Cassius Dio (Foster), Plutarch's Lives (Stewart and Long), Xenophon's Cyropaedia (Dakyns), Arrian (Chinnock), Polybius (Shuckburgh), Strabo (Hamilton and Falconer), the Code of Hammurabi (Johns). Philo's Embassy to Gaius (Yonge) is a background item, `scripts/import_background.py`.
+
+`scripts/verify/books.py` matches every letter and digit. The paragraph audit's known differences (mainly verse lines and title pages) are in `config/audit-baseline.tsv`.
+

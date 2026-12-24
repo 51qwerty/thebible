@@ -41,6 +41,14 @@ def url(b):
     return f"https://raw.githubusercontent.com/GITenberg/{b['repo']}/{b['commit']}/{b['file']}"
 
 
+def volumes(b):
+    """The raw files of a book: itself, or one for each volume listed under "volumes"."""
+    if not b.get("volumes"):
+        return [b]
+    base = {k: v for k, v in b.items() if k not in ("volumes", "origin", "source_url")}
+    return [{**base, **v, "id": f"{b['id']}-{n}"} for n, v in enumerate(b["volumes"], 1)]
+
+
 def read(b):
     """The book's raw file, checked against its pin, as text."""
     f = raw_path(b)
@@ -64,7 +72,7 @@ def decode(data):
 
 
 def fetch():
-    for b in books():
+    for b in (v for book in books() for v in volumes(book)):
         f = raw_path(b)
         if f.exists():
             continue
@@ -144,7 +152,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         classes = (dict(attrs).get("class") or "").split()
-        if self.skip or tag in ("script", "style") or "pagenum" in classes:
+        if self.skip or tag in ("script", "style") or any(re.fullmatch(r"pagenum\d*", c) for c in classes):
             if tag not in ("br", "img", "hr", "meta", "link", "input"):
                 self.skip.append(tag)
             return
@@ -255,6 +263,30 @@ def text_blocks(text, b):
     return out
 
 
+# ---- Wikisource wikitext --------------------------------------------------------------------------------------------
+def wikitext_blocks(text, b):
+    """A Wikisource page of running text: "=== 1 ===" headings and paragraphs. Left out: the navigation header and the
+    table of section links at the top, the links to the Latin text, and the license notice. Markup it does not know
+    stops it."""
+    start = re.search(r"(?m)^=+ *\d", text)
+    body_ = text[start.start():]
+    body_ = re.sub(r"(?s)\{\{(?:PD|Pd|translation license|Translation license).*?\}\}\s*(\}\})?", "", body_)
+    body_ = re.sub(r"''\(?\[\[:la:[^\]]*\]\]\)?''\)?", "", body_)  # the link to the Latin, after a section
+    body_ = re.sub(r"(?m)^\[\[(?:Category|[a-z]{2}):[^\]]*\]\][ \t]*$", "", body_)  # the same page in other languages
+    body_ = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", body_).replace("'''", "").replace("''", "")
+    out = []
+    for para in re.split(r"(?m)\n[ \t]*\n|^(=+[^=\n]+=+)[ \t]*$", body_):
+        para = " ".join((para or "").split())
+        head = re.fullmatch(r"=+ *(.*?) *=+", para)
+        if head:
+            out.append(["h4", head[1]])
+        elif para:
+            if re.search(r"\{\{|\}\}|\[\[|<|\{\|", para):
+                raise ValueError(f"{b['id']}: unknown markup: {para[:200]!r}")
+            out.append(["p", para])
+    return [["h2", b["label"]], *out]
+
+
 # ---- the glossary of the World English Bible -------------------------------------------------------------------------
 def glossary(text, b):
     """[(term, [paragraphs])] from the GLO book of a USFX file, and the paragraphs before the first term."""
@@ -324,10 +356,13 @@ def pages_of(blocks, b):
             if kind not in HEADINGS:
                 break
             heads.append(value)
-        title = next((h for h in heads), "Title page")
+        skip = b.get("running_head")  # a heading that every chapter repeats says nothing in the contents list
+        title = next((h for h in heads if h != skip), "Title page")
+        if skip and title.isdigit():
+            title = f"Book {title}"
         if NUMBER_ONLY.fullmatch(title) and len(chunk) > 1:  # "CHAPTER I." and its subject on the next line
             subject = heads[1] if len(heads) > 1 else chunk[len(heads)][1]
-            if isinstance(subject, str) and len(subject) < 90:
+            if isinstance(subject, str) and len(subject) < 90 and not subject.isdigit():
                 title = f"{title.rstrip('.')}. {subject.lstrip('>')}"
         title = titled(title.rstrip(" .:"))
         out.append({"title": title[:120], "words": [],
@@ -336,11 +371,18 @@ def pages_of(blocks, b):
 
 
 def convert(b):
-    """The book as pages: [{"title", "words", "blocks"}]."""
+    """The book as pages: [{"title", "words", "blocks"}]. Each volume starts its own pages."""
+    if b.get("volumes"):
+        out = []
+        for v in volumes(b):
+            label = f"{v['label']}: " if v.get("label") else ""
+            out += [{**p, "title": p["title"] if p["title"] == v.get("label") else f"{label}{p['title']}"[:120]}
+                    for p in convert(v)]
+        return out
     text = read(b)
     if b["format"] == "glossary":
         return glossary_pages(text, b)
-    blocks = text_blocks(text, b) if b["format"] == "txt" else html_blocks(text, b)
+    blocks = {"txt": text_blocks, "wikitext": wikitext_blocks}.get(b["format"], html_blocks)(text, b)
     # the transcribers' own credit lines and notes added to the book are not part of it
     blocks = [x for x in blocks if not (x[0] != "table" and re.match(r"(E-text prepared|Produced by|Transcribed by|This eBook was produced)\b", x[1]))]
     for first, stop in b.get("leave_out", []):

@@ -5,6 +5,7 @@
   "xrefs": "references only, no text",
   "parallels": "references only, no text",
   "map": "place data",
+  "people": "names, family links and verse references; scripts/verify/people.py compares them with the source",
   "manuscript": "image records",
   "words": "Wiktionary word lists; the raw files are only on the owner's computer"
  },

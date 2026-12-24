@@ -225,9 +225,9 @@ export function createSearch(ctx) {
       const own = ownNumbers(tn, h.b, h.c, h.v);
       return el('li', {},
         el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b: h.b, c: h.c, v: h.v }) }, numbered(native, h)),
-        ' ', marked(plain(h.verse), tokenRanges(h.verse, ((set) => (t) => set.has(t))(new Set(h.at.map((i) => h.verse[i])))), { class: 'rt orig-line', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' }),
-        el('span', { class: 'hit' }, el('span', { class: 'tag' }, trans ? `${trans.short}${own ? ` ${own}` : ''}` : ''), s ? marked(s, spans, { class: 'rt', lang: htmlLang(trans) }) : el('span', { class: 'muted' }, '(not in this text)')),
-        el('span', { class: 'hit muted' }, h.at.map((i) => `${h.verse[i][0].replace(/^[^\p{L}]+|[^\p{L}\p{M}’]+$/gu, '')}: ${describe(h.verse[i][3], it.lang)}`).join('; ')));
+        ' ', marked(plain(h.verse), tokenRanges(h.verse, ((set) => (t) => set.has(t))(new Set(h.at.map((i) => h.verse[i])))), { class: 'rt orig-line', translate: 'no', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' }),
+        el('span', { class: 'hit' }, el('span', { class: 'tag' }, trans ? `${trans.short}${own ? ` ${own}` : ''}` : ''), s ? marked(s, spans, { class: 'rt', translate: 'no', lang: htmlLang(trans) }) : el('span', { class: 'muted' }, '(not in this text)')),
+        el('span', { class: 'hit muted' }, ...h.at.flatMap((i, k) => [k ? '; ' : '', el('span', { translate: 'no' }, h.verse[i][0].replace(/^[^\p{L}]+|[^\p{L}\p{M}’]+$/gu, '')), `: ${describe(h.verse[i][3], it.lang)}`])));
     }
     async function page() {
       const all = chosen();

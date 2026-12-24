@@ -224,7 +224,7 @@ export default {
         const r = refOf(key);
         const note = typeof notes[key] === 'string' ? notes[key] : '';
         const hidden = !!note && store.isPrivate(key) && !revealed.has(key);
-        const quote = el('span', { class: 'rt', lang: textLang });
+        const quote = el('span', { class: 'rt', lang: textLang, translate: 'no' });
         const kinds = [marks[key] ? 'bookmark' : null, note ? 'note' : null, hl[key] ? 'highlight' : null].filter(Boolean);
         const named = kinds.map((k) => (k === 'note' && !r.v ? 'chapter note' : k)).join(', ');
         const li = el('li', {},

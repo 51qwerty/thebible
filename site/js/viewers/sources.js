@@ -11,7 +11,7 @@ const CLASSES = [
   ['sa', 'Creative Commons: share-alike (changes must stay under the same license)', (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
   ['other', 'Other terms (see each entry)', () => true],
 ];
-const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map', background: 'Background text (not Scripture)', notes: 'Study and translation notes', wordlist: 'Word definitions (secondary)' };
+const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map', background: 'Background text (not Scripture)', notes: 'Study and translation notes', wordlist: 'Word definitions (secondary)', sermon: 'Sermon collection' };
 
 const link = (href, text) => (href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text) : text);
 
@@ -40,7 +40,7 @@ function entry(i) {
 export default {
   mount(ctx) {
     const { host, bar } = ctx;
-    const all = manifest().items.filter((i) => KIND[i.type]);
+    const all = manifest().items.filter((i) => KIND[i.type] && i.type !== 'sermon');
     const input = el('input', { type: 'search', placeholder: 'Filter by name, language or license', 'aria-label': 'Filter sources', oninput: () => filter(input.value) });
     bar.append(el('div', { class: 'searchbar' }, input));
     const body = el('div', { class: 'srcs' });
@@ -52,6 +52,8 @@ export default {
       if (!its.length) continue;
       sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${title} (${its.length})`), ...its.map(entry)));
     }
+    const sermons = manifest().items.filter((i) => i.type === 'sermon');
+    if (sermons.length) sections.push(el('section', { class: 'srcgroup g-sermons' }, el('h2', {}, `Sermons (${sermons.length})`), ...sermons.map(entry)));
     const helps = manifest().items.filter((i) => !KIND[i.type]);
     if (helps.length) sections.push(el('section', { class: 'srcgroup g-helps' }, el('h2', {}, `Study helps (${helps.length})`), ...helps.map(entry)));
     body.append(

@@ -32,7 +32,7 @@ const GROUPS = [
 // A line under the name where the name alone does not say what the thing is.
 const HINT = { strongs: 'The Hebrew or Greek word behind the English.' };
 // Other languages start collapsed so a long list stays short.
-export const OPEN_LANGS = { bible: ['en'], word: ['en', 'he', 'grc'], topic: ['en'] };
+export const OPEN_LANGS = { bible: ['en'], word: ['en', 'he', 'grc'], topic: ['en'], serm: ['en'] };
 
 export function buildLibrary(root, app) {
   let filter = '';
@@ -127,7 +127,7 @@ export function buildLibrary(root, app) {
       return el('section', { class: 'group' },
         el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
           el('span', {}, title), el('span', { class: 'count' }, its.length)),
-        closed ? null : el('ul', {}, ...(grouped ? byLanguage(key, its) : its.map(row))));
+        closed ? null : el('ul', {}, ...(grouped || OPEN_LANGS[key] ? byLanguage(key, its) : its.map(row))));
     }).filter(Boolean);
     drawJump(all.filter(ofType('bible')));
     list.replaceChildren(...(groups.length ? groups : [el('p', { class: 'empty' }, 'Nothing matches that.')]));

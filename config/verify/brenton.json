@@ -1,5 +1,6 @@
 {
  "unresolved": {
+  "Jer 49": "Chapter 49 holds the five oracles in the Greek order (see 'overrides'), so its verse numbers are not the English ones: Elam 25:14-20 is verses 1-7 and chapter 30:1-33 is verses 8-40.",
   "Exod 38": "The Septuagint orders the tabernacle account (Exodus 36-39) differently from the Hebrew. Brenton Exodus 36-39 stay under their Greek numbers: the table would move 36:9-38 to English 39:2-30, on top of Brenton's own chapter 39 (see 'overrides')."
  },
  "overrides": {
@@ -11,8 +12,7 @@
   "Dan (all)": "The importer looked up Greek Daniel under 'DAG' but the tables call it 'DanGr', so no Daniel verse was moved and the committed text was stale (Dan 3 had 93 verses). Now Dan 3:91-97 = English 3:24-30, 3:24-90 = PrAzar (table), 5:1-30 as is, 6:1 = Dan 5:31, 6:2-29 = Dan 6:1-28.",
   "Exod 36:9-38": "The table moves them to 39:2-30, where Brenton's own Exodus 39 stands, so 20 verses held two passages. They keep their numbers.",
   "1 Kings 20-21": "The Greek has Naboth (20) before the war with Syria (21). The table moved only 21 to 20, so 29 verses held two passages. 20 now goes to English 21 and 21 to English 20.",
-  "Jer 25:20": "The table put the closing note on Elam on top of 25:14 in Jer 49:34. It is 49:40, after 25:19 (49:39).",
-  "Jer 30 (English 49)": "The table orders the four oracles as the English Bible does (Ammon, Edom, Damascus, Kedar). They keep the Greek order and verse numbers in chapter 49: Edom 1-16, Ammon 17-22, Kedar 23-28, Damascus 29-33.",
+  "Jer 25:14-20 and 30 (English 49)": "The table orders the five oracles as the English Bible does (Ammon, Edom, Damascus, Kedar, Elam). The source has Elam (25:14-20) before Edom, Ammon, Kedar and Damascus (chapter 30), so chapter 49 keeps that order: Elam is verses 1-7, chapter 30:1-33 is verses 8-40. The page shows the Greek verse numbers.",
   "Exod 20:13-15, 21:16-17": "The table's numbers reorder the commandments and laws. The Greek numbers and order are kept.",
   "Prayer of Azariah 32-33, 36-37": "The table swaps each pair. They are numbered in the Greek order (Dan 3:54-55, 58-59)."
  },
@@ -22,6 +22,7 @@
   "Lam 1:1": "Text before verse 1 ('And it came to pass, after Israel was taken captive ...') is put in front of verse 1, as in the Greek verse 1."
  },
  "reordered": {
+  "Jer 49": "Chapter 49 holds the five oracles in the Greek order (see 'overrides'), so its verse numbers are not the English ones: Elam 25:14-20 is verses 1-7 and chapter 30:1-33 is verses 8-40.",
   "Exod 38": "The numbers are Brenton's own: the source file is byte-identical to the publisher's (ebible.org englxxup_usfm.zip, 2026-12-22), so the importer keeps them. Verse 21 holds the text of KJV 38:20 (the Greek tabernacle account is ordered differently; see 'unresolved').",
   "Lev 8": "The numbers are Brenton's own: the source file is byte-identical to the publisher's (ebible.org englxxup_usfm.zip, 2026-12-22), so the importer keeps them. Verses 21 to 29 hold the text of KJV 22 to 30; both chapters have 36 verses.",
   "Num 1": "The numbers are Brenton's own: the source file is byte-identical to the publisher's (ebible.org englxxup_usfm.zip, 2026-12-22), so the importer keeps them. The Greek lists the tribes in another order (Reuben, Simeon, Judah, Issachar, Zebulun, then Ephraim, Manasseh, Benjamin, Gad, Dan, Asher, Naphtali), so the tribe verses 27 to 35 hold the text of KJV verses two places on. Verses 44 to 54 equal KJV 44 to 54 and the chapter has 54 verses in both.",

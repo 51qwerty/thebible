@@ -81,10 +81,7 @@ OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2),
              # The Greek puts the blessing of the throne after that of the depths, and the heavens before the angels; the table
              # gives the English numbers, which would swap the two verses on the page. Numbered in the source's order.
              ("DanGr", 3, 54): ("PrAzar", 1, 32), ("DanGr", 3, 55): ("PrAzar", 1, 33),
-             ("DanGr", 3, 58): ("PrAzar", 1, 36), ("DanGr", 3, 59): ("PrAzar", 1, 37),
-             # The closing note on Elam. The table sends it to Jeremiah 49:34, on top of the opening note (Greek 25:14);
-             # it follows Greek 25:19 (= 49:39), so it is 49:40.
-             ("Jer", 25, 20): ("Jer", 49, 40)}
+             ("DanGr", 3, 58): ("PrAzar", 1, 36), ("DanGr", 3, 59): ("PrAzar", 1, 37)}
 
 
 # No verse may hold two passages of the source that are not one English verse, and verses of a chapter stay in the source's
@@ -95,8 +92,10 @@ OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2),
 #   1 Kings 20 and 21: the Greek has Naboth before the war with Syria. The table moves only 21 to 20; 20 goes to 21.
 #   Exodus 20:13-15 and 21:16-17: the Greek orders these commandments and laws differently; the table's numbers would
 #       reorder the text.
-#   Jeremiah 30 (Greek): Edom, Ammon, Kedar, Damascus, which the English Bible has in chapter 49 in the order Ammon, Edom,
-#       Damascus, Kedar. They go to chapter 49 with their own verse numbers, so the four oracles stay in the Greek order.
+#   Jeremiah 25:14-20 and 30 (Greek): the oracle on Elam, then (after other chapters) those on Edom, Ammon, Kedar and
+#       Damascus. The English Bible has all five in chapter 49, in the order Ammon, Edom, Damascus, Kedar, Elam. Chapter 49
+#       holds them in the Greek order: Elam is verses 1-7 and Greek 30:1-33 is verses 8-40 (RENUMBER). The page shows each
+#       verse's Greek number.
 # Chapters where the table of sources/versification/lxx.json (made for Rahlfs' numbering) does not describe Brenton's own
 # numbers. Each is placed under another chapter (or the same one) with its verse numbers unchanged. The evidence for each is
 # a verse-by-verse comparison with the KJV, run by scripts/verify/brenton.py (check "placement") and written in
@@ -109,9 +108,12 @@ OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2),
 #       of its own and moves every verse down, so two verses fell into one.
 #   Ezra 17 (English Nehemiah 7): the table covers verses 1-72 and moves them one down at the end, leaving verse 73 in a
 #       chapter "Ezra 17"; Brenton's 17:69-73 are the KJV's Nehemiah 7:69-73 verse for verse.
-CHAPTER_IDENTITY = {("Exod", 36): ("Exod", 36), ("1Kgs", 20): ("1Kgs", 21), ("Jer", 30): ("Jer", 49), ("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13), ("Ezra", 17): ("Neh", 7)}
+CHAPTER_IDENTITY = {("Exod", 36): ("Exod", 36), ("1Kgs", 20): ("1Kgs", 21), ("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13), ("Ezra", 17): ("Neh", 7)}
 VERSE_IDENTITY = {("Deut", 5, 17), ("Deut", 5, 18), ("Exod", 20, 13), ("Exod", 20, 14), ("Exod", 20, 15),
                   ("Exod", 21, 16), ("Exod", 21, 17)}
+
+# (book, chapter, first verse, last verse): (book, chapter, what is added to the verse number)
+RENUMBER = {("Jer", 25, 14, 20): ("Jer", 49, -13), ("Jer", 30, 1, 33): ("Jer", 49, 7)}
 
 
 # The Prologue of Sirach. The USFM prints the foreword as verses 1, 1a ... 1g of chapter 1 and the first verse of the poem as 1h
@@ -141,6 +143,9 @@ def place(moves, usfm, book, c, v, zero=None):
         return book, 0, zero
     if (book, c) in CHAPTER_IDENTITY and usfm != "DAG":
         return (*CHAPTER_IDENTITY[(book, c)], v)
+    for (b, chapter, first, last), (b2, c2, shift) in RENUMBER.items():
+        if (book, c) == (b, chapter) and first <= v <= last:
+            return b2, c2, v + shift
     if (book, c, v) in VERSE_IDENTITY:
         return book, c, v
     if book == "Ps" and c == 151:

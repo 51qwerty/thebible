@@ -40,6 +40,8 @@ ITEMS = {
     "smith": ("Smith", "lexicon", {
         "kind": "dictionary", "name": "Smith's Bible Dictionary", "short": "Smith", "order": 4,
         "description": "William Smith's dictionary of Bible people, places and things (1884 edition).",
+        "caveat": "Some Bible references in this digital copy point to the wrong verse. They are left as printed, and the "
+                  "right reference follows in brackets, for example [corrected: 16:14,15].",
         "attribution": "Dr. William Smith. Digital text: CrossWire's Smith module."}),
     "clarke": ("Clarke", "commentary", {
         "name": "Adam Clarke: Commentary and Critical Notes", "short": "Clarke", "order": 2,
@@ -242,7 +244,8 @@ def _ref(passage, label, counts, tally):
 
 
 def errata(entries, rows):
-    """Correct the references listed in config/smith-errata.json; each must be found, or the list is out of date."""
+    """The references listed in config/smith-errata.json stay as the module prints them, no longer linked, and the right
+    reference follows as "[corrected: 16:14,15]" with the link. Each must be found, or the list is out of date."""
     for word, book, wrong, right in rows:
         (chapter, verses), (to, corrected) = wrong.split(":"), right.split(":")
         old = re.compile(r"\{%s\.%s(\.(?:%s)(?![0-9])[^|]*)\|([^{}]*)\}" % (book, chapter, "|".join(
@@ -251,7 +254,11 @@ def errata(entries, rows):
             ref, label = m[1], re.sub(rf"(?<!\d){chapter}:", f"{to}:", m[2])
             if corrected != verses:  # the verse itself was wrong
                 ref, label = f".{corrected}", re.sub(rf"(?<=:){verses}(?!\d)", corrected, label)
-            return "{%s.%s%s|%s}" % (book, to, ref, label)
+            if label == m[2]:  # a label without its chapter
+                label = f"{to}:{corrected}"
+            elif f"{to}:" in label:  # the printed reference just before it names the book
+                label = label[label.index(f"{to}:"):]
+            return "%s [corrected: {%s.%s%s|%s}]" % (m[2], book, to, ref, label)
 
         done = 0
         for e in entries:
@@ -328,8 +335,10 @@ def commentary(module):
     for (b, c, v), markup in Module(module).verses(spans=with_notes):
         chapter = out.setdefault(b, {}).setdefault(str(max(c, 1)), [])
         if not c or not v:
+            markup, notes = footnotes(markup) if with_notes else (markup, [])
             text = plain(markup)
             if text:
+                text += "".join(f"\n\nNote. {n}" for n in notes)
                 chapter.append({"kind": "intro", "title": "Introduction to this " + ("chapter" if c else "book"), "text": text})
             continue
         notes = []

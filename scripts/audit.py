@@ -718,6 +718,12 @@ def missing_titles(titles, psalms, repairs=None):
     return out
 
 
+def without(text, patterns):
+    for p in patterns:
+        text = re.sub(p, "", text)
+    return text
+
+
 def audit(units, stream, allowed=(), paragraph_check=True, detail=100, order_check=False, prefixes=(), repairs=None):
     """Matches every unit against the stream. Returns counts and the findings [(sort, reference, shown, source)]."""
     n, found, cursor = collections.Counter(), [], 0
@@ -906,6 +912,8 @@ def main(argv=None):
             print(f"{name:34} NOT AUDITED  {why}")
             continue
         units = displayed(site, kind, item)
+        if entry.get("site_remove"):  # words the site writes inside the source's own: taken out, the rest still compared
+            units = [(ref, without(t, entry["site_remove"])) for ref, t in units]
         psalms = []
         if titles:
             units = list(units)

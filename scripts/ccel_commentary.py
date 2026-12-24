@@ -230,16 +230,16 @@ class Walk:
             m = self.verse_numbers and re.match(r"(?:Introduction to|Commentary on) Chapter ([IVXLC]+)$", title, re.I)
             if m and not self.group:  # Leviticus 1 has no mark: its division says which chapter it is
                 self.chapter_heading(m.group(1))
-        if e.tag in ccel.SKIP:
+        if e.tag in ccel.SKIP and not (e.tag == "added" and ccel.restored(e)):
             return
         inside = list(e.iter("scripCom"))
-        nested = any(c.tag in ccel.BLOCKS or DIV.fullmatch(c.tag) for c in e)
+        nested = any(ccel.is_block(c) or DIV.fullmatch(c.tag) for c in e)
         if DIV.fullmatch(e.tag) or e.tag == "ThML.body" or (nested and e.tag not in ("table", "ol", "ul")):
             # text and inline elements that sit between blocks make one paragraph together, not one each
             run = ET.Element("x")
             run.text = e.text
             for c in e:
-                if c.tag in ccel.BLOCKS or DIV.fullmatch(c.tag) or c.tag == "scripCom":
+                if ccel.is_block(c) or DIV.fullmatch(c.tag) or c.tag == "scripCom":
                     self.loose(run)
                     level = self.level
                     self.walk(c)

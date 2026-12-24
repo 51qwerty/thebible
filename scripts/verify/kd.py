@@ -43,7 +43,7 @@ def raw_side():
             body = MARK.sub("", body)
         text = html.unescape(re.sub(r"<[^>]*>", "", body.replace("*", "")))
         rec[0] += bool(text.strip()) and bool(c and v)
-        rec[1] += sum(bool(re.sub(r"<[^>]*>", "", n).strip()) for n in notes) if c and v else 0  # a note in an introduction stays in its text
+        rec[1] += sum(bool(re.sub(r"<[^>]*>", "", n).strip()) for n in notes) if c and v else 0  # notes are counted in verse entries only
         rec[2] += letters(text)
         for n in notes:
             rec[2] += letters(html.unescape(re.sub(r"<[^>]*>", "", n)))

@@ -62,7 +62,7 @@ scripts/build.py                               ← validates and writes site/dat
 site/                                          ← plain HTML, CSS and ES modules; no framework, no build step for JS
 ```
 
-- **Library** groups: Bible Versions, Word Study (dictionaries and lexicons), Topical Study, Creeds and Reading, Original Languages, Translations, Maps, Manuscripts, Cross References, Commentary, Sermons, My Study, and Sources. Bible Versions, Word Study, and Topical Study are subdivided by language.
+- **Library** groups: Bible Versions, Word Study (dictionaries and lexicons), Topical Study, Creeds and Reading, Church Fathers and History (the Apostolic, Ante-Nicene and Nicene Fathers), Original Languages, Translations, Maps, Manuscripts, Cross References, Commentary, Sermons, My Study, and Sources. Bible Versions, Word Study, and Topical Study are subdivided by language.
 - **Panes** are free-form: drag a pane by its header, resize it from its corner, fit it to the full width, collapse it, or use Settings > Arrange panes to tidy them. Sizes and positions are remembered. On narrow screens panes stack.
 - **Viewers** are modules registered by content type. Each viewer has a toolbar with its own search and navigation and responds to a shared passage. A pane can be unlinked from the shared passage to browse separately.
 - **Loading:** `manifest.json` lists the library. A chapter is one file per book. A Strong's entry is one of ~100-entry shards. Webster's is sharded by first two letters (three for very common prefixes). The concordance is sharded by number. Files carry a content hash in the query string, so browsers and the service worker cache them for good.

@@ -1,0 +1,12 @@
+{
+ "id": "bezae-facsimile",
+ "type": "manuscript",
+ "name": "Codex Bezae, Gospels and Acts (facsimile, 1899)",
+ "short": "Bezae 1899",
+ "lang": "grc",
+ "order": 2.1,
+ "description": "Black and white photographs of the Greek and Latin codex, Greek and Latin on facing pages. Matthew, John, Luke, Mark, Acts.",
+ "license": "Public domain",
+ "attribution": "Codex Bezae Cantabrigiensis, photographic facsimile (Cambridge University Press, 1899). Scan: Internet Archive.",
+ "source_url": "https://archive.org/details/codexbezaecantab01univ"
+}

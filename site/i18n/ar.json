@@ -1329,7 +1329,20 @@
   "No entry for “{0}”.": "لا يوجد مدخل لـ «{0}».",
   "Define": "تعريف",
   "Search the headings above.": "ابحث في العناوين أعلاه.",
-  "Type a word, or click a word in the text.": "اكتب كلمة، أو اختر كلمة من النص."
+  "Type a word, or click a word in the text.": "اكتب كلمة، أو اختر كلمة من النص.",
+  "Original word: {0}": "الكلمة الأصلية: {0}",
+  "The apparatus itself, which says what each edition reads, is not included here. It is published at {0}.": "الجهاز النقدي نفسه، الذي يبيّن قراءة كل طبعة، غير متضمَّن هنا. وهو منشور على {0}.",
+  "within {0} words": "ضمن {0} من الكلمات",
+  "Verse": "الآية",
+  "Morphology code": "الرمز الصرفي",
+  "English rendering (estimated, KJV)": "المقابل الإنجليزي (تقديري، KJV)",
+  "Original verse": "الآية في الأصل",
+  "Translation numbering": "ترقيم الترجمة",
+  "Original edition": "الطبعة الأصلية",
+  "License": "الترخيص",
+  "Data version": "إصدار البيانات",
+  "Other readings for the SBLGNT text: {0}.": "قراءات أخرى لنص SBLGNT: {0}.",
+  "Open in {0} · {1} (opens another site)": "افتح في {0} · {1} (يفتح موقعًا آخر)"
  },
  "books": {
   "Gen": "التكوين",

@@ -1168,7 +1168,20 @@
   "No entry for “{0}”.": "Aucune entrée pour « {0} ».",
   "Define": "Définir",
   "Search the headings above.": "Cherchez ci-dessus dans les titres.",
-  "Type a word, or click a word in the text.": "Tapez un mot, ou sélectionnez un mot dans le texte."
+  "Type a word, or click a word in the text.": "Tapez un mot, ou sélectionnez un mot dans le texte.",
+  "Original word: {0}": "Mot original : {0}",
+  "The apparatus itself, which says what each edition reads, is not included here. It is published at {0}.": "L’apparat critique, qui indique le texte de chaque édition, n’est pas inclus ici. Il est publié sur {0}.",
+  "within {0} words": "à moins de {0} mots",
+  "Verse": "Verset",
+  "Morphology code": "Code morphologique",
+  "English rendering (estimated, KJV)": "Traduction anglaise (estimée, KJV)",
+  "Original verse": "Verset dans l’original",
+  "Translation numbering": "Numérotation de la traduction",
+  "Original edition": "Édition originale",
+  "License": "Licence",
+  "Data version": "Version des données",
+  "Other readings for the SBLGNT text: {0}.": "Autres leçons pour le texte SBLGNT : {0}.",
+  "Open in {0} · {1} (opens another site)": "Ouvrir dans {0} · {1} (ouvre un autre site)"
  },
  "books": {
   "Gen": "Genèse",

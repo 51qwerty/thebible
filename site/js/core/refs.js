@@ -6,7 +6,7 @@ export const bookOf = (id) => BOOKS.find((b) => b.id === id);
 // Book names in the reader's language (site/i18n): what a person may type besides the English. Empty on an English page.
 let OWN = [];
 export function setBookNames(names, abbreviations = {}) {
-  OWN = BOOKS.filter((b) => names[b.id]).map((b) => ({ id: b.id, name: ownKey(names[b.id]), abbr: (abbreviations[b.id] || []).map(ownKey) }));
+  OWN = BOOKS.filter((b) => names[b.id]).map((b) => ({ id: b.id, name: ownKey(names[b.id]), abbr: (abbreviations[b.id] || []).map(ownKey), exact: [names[b.id], ...(abbreviations[b.id] || [])] }));
   for (const b of BOOKS) { b.en = b.name; b.name = names[b.id] || b.name; }
 }
 // Without accents, vowel points, spaces and full stops: "Génesis", "genesis" and "GENESIS" are the same.
@@ -22,7 +22,8 @@ const ORDINAL = { '1st': 1, '2nd': 2, '3rd': 3, first: 1, second: 2, third: 3, i
 function findOwn(s) {
   const k = ownKey(s);
   if (!k || !OWN.length) return null;
-  const hit = OWN.find((x) => x.name === k || x.abbr.includes(k)) ?? (/^[1-4]?$/.test(k) ? null : OWN.find((x) => x.name.startsWith(k)));
+  // The exact spelling first: without its mark the Arabic for Revelation (رؤ) would be the one for Romans (رو).
+  const hit = OWN.find((x) => x.exact.includes(s.trim().normalize('NFC'))) ?? OWN.find((x) => x.name === k || x.abbr.includes(k)) ?? (/^[1-4]?$/.test(k) ? null : OWN.find((x) => x.name.startsWith(k)));
   return hit ? bookOf(hit.id) : null;
 }
 export function findBook(s) {

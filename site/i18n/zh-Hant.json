@@ -1128,7 +1128,20 @@
   "No entry for “{0}”.": "沒有「{0}」的條目。",
   "Define": "釋義",
   "Search the headings above.": "請在上方搜尋標題。",
-  "Type a word, or click a word in the text.": "請輸入一個詞，或點選文本中的詞。"
+  "Type a word, or click a word in the text.": "請輸入一個詞，或點選文本中的詞。",
+  "Original word: {0}": "原文詞：{0}",
+  "The apparatus itself, which says what each edition reads, is not included here. It is published at {0}.": "校勘記本身（說明各版本的讀法）未收錄於此，發布於 {0}。",
+  "within {0} words": "相隔 {0} 個詞以內",
+  "Verse": "經節",
+  "Morphology code": "詞形代碼",
+  "English rendering (estimated, KJV)": "英文譯法（估計，KJV）",
+  "Original verse": "原文經節",
+  "Translation numbering": "譯本的章節編號",
+  "Original edition": "原文版本",
+  "License": "許可",
+  "Data version": "資料版本",
+  "Other readings for the SBLGNT text: {0}.": "SBLGNT 經文的其他讀法：{0}。",
+  "Open in {0} · {1} (opens another site)": "在 {0} 中開啟 · {1}（開啟其他網站）"
  },
  "books": {
   "Gen": "創世記",

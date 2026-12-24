@@ -23,7 +23,9 @@ export const uiLang = () => lang;
 export const uiRtl = () => RTL.has(lang);
 
 const NOTE = /##[\s\S]*$/;
-const fill = (s, args) => (args.length ? s.replace(/\{(\d)\}/g, (_, i) => String(args[i])) : s);
+// On a right-to-left page a Latin name is isolated, so that its brackets and full stops stay on their own side.
+const isolated = (x) => (RTL.has(lang) && typeof x === 'string' && /[A-Za-z]/.test(x) ? `\u2068${x}\u2069` : x);
+const fill = (s, args) => (args.length ? s.replace(/\{(\d)\}/g, (_, i) => String(isolated(args[i]))) : s);
 // Spaces around a text belong to the layout, not to the key.
 function find(s, form) {
   const [, before, key, after] = /^(\s*)([\s\S]*?)(\s*)$/.exec(s);
@@ -38,7 +40,7 @@ export const tr = (s, ...args) => (s == null || s === '' ? s : fill(find(String(
 export function trn(n, one, many, ...args) {
   return fill((rules && find(many, rules.select(n))) ?? english(n === 1 ? one : many), args);
 }
-export const trx = (s, ...args) => joined((find(s) ?? english(s)).split(/\{(\d)\}/).map((x, i) => (i % 2 ? args[+x] : x)));
+export const trx = (s, ...args) => joined((find(s) ?? english(s)).split(/\{(\d)\}/).map((x, i) => (i % 2 ? isolated(args[+x]) : x)));
 // Neighbouring texts become one: split texts are spaced very slightly differently.
 export const joined = (parts) => parts.flat().filter((x) => x !== '' && x != null).reduce((out, x) => {
   if (typeof x === 'string' && typeof out.at(-1) === 'string') out[out.length - 1] += x; else out.push(x);

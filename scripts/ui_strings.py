@@ -21,7 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 LIST = ROOT / "config" / "ui-strings.json"
-CALL = re.compile(r"(?<![\w.$'])(trn|trx|tr|msgs|msg)\(")
+# Not a method such as x.tr(), but a spread ...trx() counts.
+CALL = re.compile(r"(?<![\w$'])(?<!(?<!\.\.)\.)(trn|trx|tr|msgs|msg)\(")
 PLACE = re.compile(r"\{\d\}")
 ESCAPES = {"n": "\n", "t": "\t", "\n": ""}
 # Fields of a table in msgs() that are not wording.

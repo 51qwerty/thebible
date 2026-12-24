@@ -1128,7 +1128,20 @@
   "No entry for “{0}”.": "没有“{0}”的条目。",
   "Define": "释义",
   "Search the headings above.": "请在上方搜索标题。",
-  "Type a word, or click a word in the text.": "请输入一个词，或点选文本中的词。"
+  "Type a word, or click a word in the text.": "请输入一个词，或点选文本中的词。",
+  "Original word: {0}": "原文词：{0}",
+  "The apparatus itself, which says what each edition reads, is not included here. It is published at {0}.": "校勘记本身（说明各版本的读法）未收录于此，发布于 {0}。",
+  "within {0} words": "相隔 {0} 个词以内",
+  "Verse": "经节",
+  "Morphology code": "词形代码",
+  "English rendering (estimated, KJV)": "英文译法（估计，KJV）",
+  "Original verse": "原文经节",
+  "Translation numbering": "译本的章节编号",
+  "Original edition": "原文版本",
+  "License": "许可",
+  "Data version": "数据版本",
+  "Other readings for the SBLGNT text: {0}.": "SBLGNT 经文的其他读法：{0}。",
+  "Open in {0} · {1} (opens another site)": "在 {0} 中打开 · {1}（打开其他网站）"
  },
  "books": {
   "Gen": "创世记",

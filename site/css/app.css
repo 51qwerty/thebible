@@ -405,6 +405,7 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 
 /* A right-to-left page (html dir=rtl, set by core/i18n.js). The rest of this file uses the logical properties, which are
    the same as left and right on every other page; this is what they cannot say. */
+[dir=rtl] .skip { left: auto; right: -999px; } [dir=rtl] .skip:focus { right: .5rem; }
 [dir=rtl] .phead { padding: .35rem .85rem .35rem .5rem; }
 [dir=rtl] .tag { margin-right: 0; margin-inline-end: .5rem; }
 [dir=rtl] .gh[aria-expanded=false]::before, [dir=rtl] .lh2[aria-expanded=false]::before { content: "◂"; }

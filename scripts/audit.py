@@ -6,7 +6,17 @@
     python3 scripts/audit.py kjv smith spurgeon            # some of them
     python3 scripts/audit.py new-id --source sources/new   # a new work, before it is listed in config/audit.json
 
-It changes nothing. Every run writes one file per work, plus summary.tsv, to --report.
+    python3 scripts/audit.py --jobs 4                      # several works at once
+    python3 scripts/audit.py --changed origin/word_lookup  # only what the commits since there can have changed
+    python3 scripts/audit.py --update-baseline             # after reading the findings: record what is known
+
+It changes nothing but, with --update-baseline, config/audit-baseline.tsv. Every run writes one file per work, plus
+summary.tsv, to --report.
+
+A work passes if what is shown is the source, or the source with a correction listed in config/errata.tsv. A listed
+correction that no longer matches is a fault. Differences already known but not yet traced are held, exactly, in
+config/audit-baseline.tsv; any change to them is a fault. Works the script cannot compare are named in config/audit.json
+("not_checked") and reported as NOT CHECKED, never as passing.
 
 The question asked of each piece of displayed text (a verse, or a paragraph of anything else) is: do these characters
 stand, unbroken, somewhere in the source files? And the other way round: which stretches of the source are shown nowhere?
@@ -15,14 +25,18 @@ It needs no knowledge of a source's layout, so a new source needs only its files
 import argparse
 import bisect
 import collections
+import contextlib
 import copy
 import csv
 import gzip
+import hashlib
 import html
 import io
 import json
+import multiprocessing
 import re
 import struct
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -35,6 +49,8 @@ from xml.parsers import expat
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts" / "verify"))
 import raw  # noqa: E402  the independent verse readers; nothing here comes from an importer or the build
+sys.path.insert(0, str(ROOT / "scripts"))
+import errata as corrections  # noqa: E402  the listed corrections, which are data, not an importer
 
 PARA, SEP = "\x02", "\x03"  # a paragraph break; the end of a file or entry, which no match may cross
 # a list of the Hebrew letters that heads Psalm 119's stanzas in some files: a heading, not a Psalm's title
@@ -440,7 +456,7 @@ def read_sources(patterns, numbered=None, betacode=False):
     return [s for f in files for s in read_bytes(f.name, f.read_bytes(), numbered, betacode)]
 
 
-def bible_sources(item):
+def bible_sources(item, verses_out=None):
     """The verses of a Bible listed in config/sources.json, through the readers of scripts/verify/raw.py. None if it has
     no reader there (the generic readers above are used instead)."""
     path = ROOT / "sources" / item["repo"] / ("" if item["path"] == "." else item["path"])
@@ -456,9 +472,8 @@ def bible_sources(item):
     else:
         return None
     verses = dict(text.done())
-    for ref, fixed in item.get("errata", {}).items():
-        b, c, v = ref.split(".")
-        verses[(b, int(c), int(v))] = fixed
+    if verses_out is not None:
+        verses_out.update({f"{b}.{c}.{v}": text for (b, c, v), text in verses.items()})
     if fmt == "freebible-json":  # one file per chapter, which read in the order 1, 10, 11 ... 2: put them by number
         verses = dict(sorted(verses.items(), key=lambda x: (x[0][0], x[0][1], x[0][2])))
     # one segment for the whole text, so that verses the build splits or joins are still found
@@ -724,6 +739,101 @@ def without(text, patterns):
     return text
 
 
+def squeeze(text):
+    return "".join(text.translate(DECORATION).split())
+
+
+def letters(word):
+    return re.sub(r"[^a-z]", "", word.lower())
+
+
+def apply_listed(units, rows, stream, verses=None):
+    """Takes the listed corrections out of what is compared, after checking that each still matches: the site shows the
+    listed words, and the source still holds what the row says it holds. Returns (units, rows used, findings)."""
+    used, found = [], []
+    if not rows:
+        return units, used, found
+    units, by_place, notes = list(units), {}, []
+    for r in rows:
+        note = corrections.NOTE.match(r["published"])
+        (notes.append((r, note)) if note else by_place.setdefault(r["place"], r))
+    out, seen = [], set()
+    for ref, shown in units:
+        r = by_place.get(ref)
+        if r is not None:
+            seen.add(ref)
+            # where the source's verses are read one by one, the verse at this place; elsewhere, anywhere in the source
+            held = squeeze(verses.get(ref, "")) == squeeze(r["source"]) if verses else stream.find(squeeze(r["source"]), 0) >= 0
+            if squeeze(shown) == squeeze(r["published"]) and held and squeeze(r["source"]) != squeeze(r["published"]):
+                used.append(r)
+                for text in (r["source"], r["published"]):
+                    at = stream.find(squeeze(text), 0)
+                    if at >= 0:
+                        stream.covered.append((at, at + len(squeeze(text))))
+                continue
+        for row, note in notes:  # a reference left as printed, the right one after it in brackets
+            head = letters(row["place"].rsplit(", ", 1)[0])  # the site files entries under their letters
+            if letters(ref.split(" ¶")[0]) == head and row["published"] in shown:
+                shown = shown.replace(row["published"], row["source"])
+                used.append(row)
+        out.append((ref, shown))
+    for r in rows:
+        if r not in used:
+            why = "the source no longer has this" if r["place"] in seen else "not on the site, or no longer as listed"
+            found.append(("listed correction does not match", r["place"], r["published"][:200], f"{why}: {r['source'][:200]}"))
+    return out, used, found
+
+
+FAILING = ("different", "paragraphs joined", "paragraph split", "out of order", "psalm title missing")
+
+
+def fingerprint(n, found):
+    """{finding: (count, digest)} of what keeps a work from passing: the same findings give the same digest."""
+    out = {}
+    for sort in FAILING:
+        rows = sorted(f"{ref}\t{shown}" if sort != "psalm title missing" else f"{ref}\t{source}"
+                      for s, ref, shown, source in found if s == sort)
+        if rows:
+            out[sort] = (len(rows), hashlib.sha256("\n".join(rows).encode("utf-8")).hexdigest()[:16])
+    if n["source characters not shown"]:
+        out["source not shown"] = (n["source characters not shown"], "-")
+    return out
+
+
+def read_baseline(path):
+    out = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines()[1:]:
+            work, sort, count, digest = line.split("\t")
+            out.setdefault(work, {})[sort] = (int(count), digest)
+    return out
+
+
+def write_baseline(path, baseline):
+    lines = ["work\tfinding\tcount\tfingerprint"]
+    lines += [f"{work}\t{sort}\t{count}\t{digest}" for work in sorted(baseline)
+              for sort, (count, digest) in sorted(baseline[work].items())]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def changed_ids(base, ids):
+    """The works the commits since `base` can have changed. None for all of them."""
+    paths = subprocess.run(["git", "diff", "--name-only", f"{base}...HEAD"], cwd=ROOT, check=True,
+                           capture_output=True, text=True).stdout.splitlines()
+    every = ("sources/", "scripts/audit.py", "scripts/build.py", "scripts/errata.py", "scripts/verify/raw.py",
+             "config/audit", "config/errata.tsv")
+    out = set()
+    for p in paths:
+        if p.startswith(every):
+            return None
+        if p.startswith("content/") and p.count("/") >= 3:
+            item = p.split("/")[2]
+            if item not in ids:
+                return None
+            out.add(item)
+    return out
+
+
 def audit(units, stream, allowed=(), paragraph_check=True, detail=100, order_check=False, prefixes=(), repairs=None):
     """Matches every unit against the stream. Returns counts and the findings [(sort, reference, shown, source)]."""
     n, found, cursor = collections.Counter(), [], 0
@@ -849,107 +959,164 @@ def psalm_titles_gz(paths, fmt):
         return psalm_titles(plain_files, fmt)
 
 
+COLUMNS = ("units", "same words", "DIFFERENT", "spacing", "paragraphs joined", "paragraph split", "added by the site",
+           "source characters", "source characters not shown", "out of order", "psalm titles", "titles missing", "formatting only",
+           "listed corrections")
+
+
+def audit_work(job):
+    """(row of summary.tsv, what keeps it from passing) for one work. Writes the work's findings to the report."""
+    kind, item, site, report, sources, baseline = job
+    config = json.loads((ROOT / "config" / "audit.json").read_text(encoding="utf-8"))
+    name = f"{kind}/{item}"
+    entry = config["works"].get(name, {})
+    rows = [r for r in corrections.rows() if r["work"] == name]
+
+    def unread(result, why):
+        return [name, result] + [""] * len(COLUMNS) + [why], {}
+
+    why = config["not_checked"].get(name) or entry.get("no_source")
+    if why or kind not in PROSE_KINDS:
+        if rows:
+            return unread("FAIL", "has listed corrections but is not checked")
+        why = why or config["not_prose"].get(kind)
+        return unread("NOT CHECKED", why) if why else unread("FAIL", "no reader for this kind of page")
+    bibles, verses, titles = registry(), {}, None
+    try:
+        if sources:
+            segments = read_sources(sources)
+        elif entry.get("reader") == "nestle":
+            segments = [PARA.join(raw.read_nestle(ROOT / entry["sources"][0]).done().values())]
+        elif entry.get("reader") == "usfm":
+            segments = [PARA.join(raw.read_usfm(ROOT / entry["sources"][0]).done().values())]
+        elif "sources" in entry:
+            segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))
+        else:
+            segments = bible_sources(bibles[item], verses) if kind == "text" and item in bibles else None
+            if segments is None and kind == "text" and item in bibles:
+                it = bibles[item]
+                segments = read_sources([f"sources/{it['repo']}/{'' if it['path'] == '.' else it['path']}"])
+        if segments is None:
+            return unread("FAIL", "no source named in config/audit.json")
+        if entry.get("markdown"):
+            segments = [type(x)(unmarkdown(x)) for x in segments]
+        for pattern, repl in entry.get("source_replace", []):
+            segments = [type(x)(re.sub(pattern, repl, x)) for x in segments]
+        if kind == "text" and not sources:
+            titles = titles_of(bibles.get(item), entry)
+        stream = Stream(segments)
+        del segments
+    except (OSError, ValueError, KeyError, StopIteration, zipfile.BadZipFile, zlib.error) as e:
+        return unread("FAIL", f"source could not be read: {e}")
+    units = displayed(site, kind, item)
+    if entry.get("site_remove"):  # words the site writes inside the source's own: taken out, the rest still compared
+        units = [(ref, without(t, entry["site_remove"])) for ref, t in units]
+    psalms = []
+    if titles:
+        units = list(units)
+        psalms = [t for ref, t in units if ref.startswith(("Ps.", "Ps151."))] + list(shown_titles(site, item))
+    units, used, stale = apply_listed(units, rows, stream, verses)
+    n, found = audit(units, stream, config.get("site_text", []) + entry.get("site_text", []),
+                     paragraph_check=kind != "text", order_check=kind == "text",
+                     prefixes=entry.get("site_prefix", []), repairs=entry.get("repairs"))
+    n["listed corrections"] = len({(r["place"], r["source"]) for r in used})
+    found = stale + [("listed correction", r["place"], r["published"][:200], r["source"][:200])
+                     for r in rows if r in used] + found
+    if titles and psalms:  # a work with no Psalms has no titles to miss
+        n["psalm titles"] = len(titles)
+        for title, has, shows in missing_titles(titles, " ".join(psalms), entry.get("repairs")):
+            n["titles missing"] += has - shows
+            found.insert(0, ("psalm title missing", f"source has it {has} times, site {shows}", "", title))
+    with open(report / f"{kind}-{item}.tsv", "w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, delimiter="\t")
+        w.writerow(["finding", "where", "site shows", "source has"])
+        w.writerows(found)
+    now = fingerprint(n, found)
+    known = baseline.get(name, {})
+    faults = [f"{len(stale)} listed corrections do not match"] if stale else []
+    for sort in sorted(set(now) | set(known)):
+        if now.get(sort) != known.get(sort):
+            faults.append(f"{sort}: {now.get(sort, (0,))[0]}, known {known.get(sort, (0,))[0]}")
+    if not n["units"] and not used:
+        faults.append("no displayed text read")
+    result = ("FAIL" if faults else "known" if now else "listed" if used
+              else "formatting" if n["spacing"] or n["formatting only"] else "same")
+    return [name, result] + [n[c] for c in COLUMNS] + ["; ".join(faults)], now
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("ids", nargs="*", help="works to audit (default: all)")
     ap.add_argument("--site", default=str(ROOT / "site" / "data"), help="the built site (default: site/data)")
     ap.add_argument("--source", action="append", help="source file, folder or glob, for one work given by id")
     ap.add_argument("--report", default=str(ROOT / "audit-report"), help="folder for the reports (default: audit-report)")
+    ap.add_argument("--jobs", type=int, default=1, help="works audited at once (each may need a few GB)")
+    ap.add_argument("--changed", metavar="REF", help="audit only what the commits since REF can have changed")
+    ap.add_argument("--update-baseline", action="store_true", help="record the findings of this run as known")
     a = ap.parse_args(argv)
     site, report = Path(a.site), Path(a.report)
     if not (site / "manifest.json").exists() or not (site / "text").is_dir():
         ap.error(f"{site} is not a built site: run python3 scripts/build.py --strict first")
     if a.source and len(a.ids) != 1:
         ap.error("--source goes with exactly one work id")
-    config = json.loads((ROOT / "config" / "audit.json").read_text(encoding="utf-8"))
-    bibles = registry()
-    todo = [(k, i) for k, i in works(site) if not a.ids or i in a.ids]
-    unknown = set(a.ids) - {i for _, i in todo}
+    everything = works(site)
+    ids = set(a.ids)
+    if a.changed:
+        only = changed_ids(a.changed, {i for _, i in everything})
+        if only is not None:
+            if not only:
+                print("Nothing to audit: no text, source or audit rule changed.")
+                return 0
+            ids = only
+    unknown = ids - {i for _, i in everything}
     if unknown:
         ap.error(f"not in the built site: {', '.join(sorted(unknown))}")
+    todo = [(k, i) for k, i in everything if not ids or i in ids]
     report.mkdir(parents=True, exist_ok=True)
-    rows = []
-    columns = ("units", "same words", "DIFFERENT", "spacing", "paragraphs joined", "paragraph split", "added by the site",
-               "source characters", "source characters not shown", "out of order", "psalm titles", "titles missing", "formatting only")
-    print(f"{'work':34} {'result':11} {'units':>7} {'differ':>7} {'spacing':>7} {'para':>7} {'source not shown':>17}")
-    for kind, item in todo:
-        name = f"{kind}/{item}"
-        entry = config["works"].get(name, {})
-        stream, why, titles = None, "", None
-        if kind not in PROSE_KINDS:
-            why = config["not_prose"].get(kind, "no reader for this kind of page")
-        else:
-            try:
-                if a.source:
-                    segments = read_sources(a.source)
-                elif entry.get("reader") == "nestle":
-                    segments = [PARA.join(raw.read_nestle(ROOT / entry["sources"][0]).done().values())]
-                elif entry.get("reader") == "usfm":
-                    segments = [PARA.join(raw.read_usfm(ROOT / entry["sources"][0]).done().values())]
-                elif "sources" in entry:
-                    segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))
-                else:
-                    segments = bible_sources(bibles[item]) if kind == "text" and item in bibles else None
-                    if segments is None and kind == "text" and item in bibles:
-                        it = bibles[item]
-                        segments = read_sources([f"sources/{it['repo']}/{'' if it['path'] == '.' else it['path']}"])
-                if segments is not None:
-                    if entry.get("markdown"):
-                        segments = [type(x)(unmarkdown(x)) for x in segments]
-                    for pattern, repl in entry.get("source_replace", []):
-                        segments = [type(x)(re.sub(pattern, repl, x)) for x in segments]
-                if kind == "text" and not a.source:
-                    titles = titles_of(bibles.get(item), entry)
-                if segments is None:
-                    why = entry.get("no_source", "no source named in config/audit.json")
-                else:
-                    stream = Stream(segments)
-                    del segments
-            except (OSError, ValueError, KeyError, StopIteration, zipfile.BadZipFile, zlib.error) as e:
-                why = f"source could not be read: {e}"
-        if stream is None:
-            rows.append([name, "NOT AUDITED"] + [""] * len(columns) + [why])
-            print(f"{name:34} NOT AUDITED  {why}")
-            continue
-        units = displayed(site, kind, item)
-        if entry.get("site_remove"):  # words the site writes inside the source's own: taken out, the rest still compared
-            units = [(ref, without(t, entry["site_remove"])) for ref, t in units]
-        psalms = []
-        if titles:
-            units = list(units)
-            psalms = [t for ref, t in units if ref.startswith(("Ps.", "Ps151."))] + list(shown_titles(site, item))
-        n, found = audit(units, stream, config.get("site_text", []) + entry.get("site_text", []),
-                         paragraph_check=kind != "text", order_check=kind == "text",
-                         prefixes=entry.get("site_prefix", []), repairs=entry.get("repairs"))
-        if titles and psalms:  # a work with no Psalms has no titles to miss
-            n["psalm titles"] = len(titles)
-            for title, has, shows in missing_titles(titles, " ".join(psalms), entry.get("repairs")):
-                n["titles missing"] += has - shows
-                found.insert(0, ("psalm title missing", f"source has it {has} times, site {shows}", "", title))
-        if not n["units"]:
-            result = "NOT AUDITED"
-        elif n["out of order"] or n["titles missing"] or n["DIFFERENT"] or n["paragraphs joined"] or n["paragraph split"]:
-            result = "REVIEW"
-        elif n["spacing"] or n["formatting only"]:
-            result = "formatting"
-        else:
-            result = "same"
-        rows.append([name, result] + [n[c] for c in columns] + ["" if n["units"] else "no displayed text read"])
-        with open(report / f"{kind}-{item}.tsv", "w", encoding="utf-8", newline="") as f:
-            w = csv.writer(f, delimiter="\t")
-            w.writerow(["finding", "where", "site shows", "source has"])
-            w.writerows(found)
-        share = 100 * n["source characters not shown"] / max(1, n["source characters"])
-        print(f"{name:34} {result:11} {n['units']:7} {n['DIFFERENT']:7} {n['spacing']:7} "
-              f"{n['paragraphs joined'] + n['paragraph split']:7} {share:16.1f}%", flush=True)
+    path = ROOT / "config" / "audit-baseline.tsv"
+    baseline = read_baseline(path)
+    jobs = [(k, i, site, report, a.source, baseline) for k, i in todo]
+    print(f"{'work':34} {'result':11} {'units':>7} {'differ':>7} {'listed':>7} {'para':>7}")
+    rows, found = [], {}
+    with multiprocessing.Pool(a.jobs) if a.jobs > 1 else contextlib.nullcontext() as pool:
+        for row, now in (pool.imap(audit_work, jobs) if pool else map(audit_work, jobs)):
+            rows.append(row)
+            found[row[0]] = now
+            c = dict(zip(COLUMNS, row[2:]))
+            print(f"{row[0]:34} {row[1]:11} {c['units']:>7} {c['DIFFERENT']:>7} {c['listed corrections']:>7} "
+                  f"{(c['paragraphs joined'] or 0) + (c['paragraph split'] or 0) if c['units'] != '' else '':>7}", flush=True)
+    failed = [r for r in rows if r[1] == "FAIL"]
+    if not ids:  # over the whole site: a row or a known finding for a work that is not there matches nothing
+        here = {f"{k}/{i}" for k, i in everything}
+        for work in sorted({r["work"] for r in corrections.rows()} | set(baseline)):
+            if work not in here:
+                failed.append([work, "FAIL"] + [""] * len(COLUMNS) + ["listed, but not in the built site"])
+                rows.append(failed[-1])
     with open(report / "summary.tsv", "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t")
-        w.writerow(["work", "result", *columns, "why not audited"])
+        w.writerow(["work", "result", *COLUMNS, "why"])
         w.writerows(rows)
+    if a.update_baseline:
+        for work, now in found.items():
+            baseline.pop(work, None)
+            if now:
+                baseline[work] = now
+        if not ids:
+            baseline = {w: v for w, v in baseline.items() if w in found}
+        write_baseline(path, baseline)
+        print(f"Recorded what is known in {path.relative_to(ROOT)}.")
     by = collections.Counter(r[1] for r in rows)
-    print(f"{len(rows)} works: {by['same']} the same, {by['formatting']} differ in formatting only, {by['REVIEW']} to review, "
-          f"{by['NOT AUDITED']} not audited. Reports: {report}")
-    return 1 if by["REVIEW"] or by["NOT AUDITED"] else 0
+    print(f"{len(rows)} works: {by['same']} the same, {by['formatting']} differ in formatting only, {by['listed']} differ only "
+          f"as listed, {by['known']} have known differences, {by['NOT CHECKED']} not checked, {by['FAIL']} FAIL. Reports: {report}")
+    for r in failed:
+        print(f"FAIL {r[0]}: {r[-1]}")
+        sheet = report / f"{r[0].replace('/', '-')}.tsv"
+        if sheet.exists():
+            with open(sheet, encoding="utf-8") as f:
+                shown = [x for x in f.read().splitlines()[1:] if not x.startswith(("formatting only", "spacing", "listed correction\t"))]
+            for line in shown[:5]:
+                print("    " + line[:240])
+    return 1 if failed and not a.update_baseline else 0
 
 
 if __name__ == "__main__":

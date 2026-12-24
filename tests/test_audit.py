@@ -88,6 +88,44 @@ class AuditTest(unittest.TestCase):
         n = audit.audit([("Ps.3.1", "{A Psalm of David.} Lord, how many are my foes.")], stream, order_check=True)[0]
         self.assertEqual((n["formatting only"], n["DIFFERENT"]), (1, 0))
 
+    def test_a_listed_correction_must_still_match(self):
+        row = {"work": "text/x", "place": "Ps.1.1", "source": "Blessed is man", "published": "Blessed is the man"}
+        units = [("Ps.1.1", "Blessed is the man")]
+        stream = audit.Stream(["Blessed is man"])
+        left, used, stale = audit.apply_listed(units, [row], stream, {"Ps.1.1": "Blessed is man"})
+        self.assertEqual((left, used, stale), ([], [row], []))
+        # the source was put right: the row is out of date, and says so
+        stale = audit.apply_listed(units, [row], stream, {"Ps.1.1": "Blessed is the man"})[2]
+        self.assertEqual([s[0] for s in stale], ["listed correction does not match"])
+        # the site no longer shows the listed words
+        stale = audit.apply_listed([("Ps.1.1", "Blessed is man")], [row], stream, {"Ps.1.1": "Blessed is man"})[2]
+        self.assertEqual(len(stale), 1)
+
+    def test_a_corrected_note_is_taken_out_only_where_it_is_listed(self):
+        row = {"work": "dict/x", "place": "En-gedi, Jer", "source": "26:24", "published": "26:24 [corrected: 25:24]"}
+        stream = audit.Stream(["see Jeremiah 26:24."])
+        units = [("engedi ¶1", "see Jeremiah 26:24 [corrected: 25:24]."), ("lydia ¶1", "26:24 [corrected: 25:24]")]
+        left, used, stale = audit.apply_listed(units, [row], stream)
+        self.assertEqual(left[0][1], "see Jeremiah 26:24.")
+        self.assertEqual(left[1][1], "26:24 [corrected: 25:24]")
+        self.assertEqual((len(used), stale), (1, []))
+
+    def test_known_findings_are_held_exactly(self):
+        n = {"source characters not shown": 3}
+        one = audit.fingerprint(n, [("different", "a", "x", "")])
+        self.assertNotEqual(one["different"], audit.fingerprint(n, [("different", "a", "y", "")])["different"])
+        self.assertEqual(one["source not shown"], (3, "-"))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "b.tsv"
+            audit.write_baseline(path, {"dict/x": one})
+            self.assertEqual(audit.read_baseline(path), {"dict/x": one})
+
+    def test_the_errata_list_is_well_formed(self):
+        rows = audit.corrections.rows()
+        self.assertTrue(audit.corrections.references())
+        self.assertIn("Neh.7.73", audit.corrections.verses("text/arb-vd"))
+        self.assertTrue(all(r["source"] != r["published"] for r in rows))
+
     def test_formatting_is_told_apart_from_words(self):
         stream = audit.Stream(["He said `go' to them"])
         n = audit.audit([("1", "He said \u2018go\u2019 to them"), ("2", "He said run to them")], stream)[0]

@@ -177,9 +177,6 @@
    "enabled": true,
    "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out. The file marks the first word of Joshua 10:1 ('Joshua') as a heading and sets a heading inside the verse; the errata puts the verse as the file's words read without that heading.",
    "sha256": "69eb1fd763645fb132242c5b4ee598b31a507314b2503068bb76b1d824079550",
-   "errata": {
-    "Josh.10.1": "ယောရှုသည် ယေရိခေါ မြို့နှင့် မင်းကြီး ကို ပြု သကဲ့သို့ ၊ အာဣ မြို့နှင့် မင်းကြီး ကို တိုက် ယူ၍ ရှင်းရှင်းဖျက်ဆီး ကြောင်းကို ၎င်း၊ ဂိဗောင် မြို့သားတို့သည် ဣသရေလ အမျိုးသားတို့နှင့် မိဿဟာယ ဖွဲ့၍ အတူနေ ကြောင်းကို၎င်း၊ ယေရုရှလင် မင်းကြီး အဒေါနိဇေဒက် သည် ကြား သောအခါ၊"
-   },
    "tagging": "source"
   }
  ],

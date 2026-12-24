@@ -31,7 +31,7 @@ Share of the first 400 words of John 3 (Luke 3 for Lithuanian) that lead to an e
 | 85% or more | French, Esperanto, Hindi, Croatian, Ukrainian, Finnish, Serbian, Icelandic, Haitian Creole, Estonian, Chinese, Yoruba, Punjabi, Arabic, Persian, Burmese, Bengali |
 | 60% to 84% | Middle English, Greek, Hawaiian, Lithuanian, Slovak, Lingala, Urdu, Cebuano, Twi, Gujarati |
 
-The raw lines are in `sources/wiktionary/` (359 MB for these 27, of which Finnish is 205 MB, mostly inflection tables). The app side (letters kept in `fold.js`, Chinese and Burmese word joining) goes into `word_lookup`.
+The raw lines are in `sources/wiktionary/` (359 MB for these 27, of which Finnish is 205 MB, mostly inflection tables). Their SHA-256 sums are in `config/wiktionary-raw.sha256` (check with `sha256sum -c`). They aren't in git, so they must be on the machine that runs `stage.py lock`. The app side (letters kept in `fold.js`, Chinese and Burmese word joining) goes into `word_lookup`.
 
 ## Phase 2, Greek: built 2026-12-22 (LOOK-01)
 

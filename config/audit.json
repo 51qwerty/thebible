@@ -1,5 +1,5 @@
 {
- "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_remove' patterns are words the site adds inside the source's own; they are taken out before comparing. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source. 'not_checked' names works the script cannot compare; they are reported as not checked, never as passing.",
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). 'html_remove' patterns are taken out of a web page before it is read (page numbers, a site's header). Bibles listed in config/sources.json need no line here. 'site_remove' patterns are words the site adds inside the source's own; they are taken out before comparing. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source. 'not_checked' names works the script cannot compare; they are reported as not checked, never as passing.",
  "not_prose": {
   "conc": "an index built from the texts",
   "xrefs": "references only, no text",
@@ -702,6 +702,20 @@
    "site_text": [
     "^[1-3]?[A-Za-z]+\\.\\d+(\\.\\d+)?(-[1-3]?[A-Za-z]+\\.\\d+(\\.\\d+)?)?$",
     "^(Morning|Evening)$"
+   ]
+  },
+  "background/enoch": {
+   "sources": [
+    "sources/enoch/pg77935-images.html"
+   ],
+   "html_remove": [
+       "\\A.*?(?=<p class=\"c006\">)",
+       "<span class=\"pageno\"[^>]*>[^<]*</span>",
+       "<a [^>]*href=\"#f\\d+\"[^>]*>.*?</a>",
+       "<span class=\"label\">.*?</span>",
+       "<p class=\"c005\"><span class=\"sc\">Printed in Great Britain.*?(?=<div class=\"footnote\")",
+       "<div class=\"tnotes\">.*\\Z",
+       "<br>"
    ]
   },
   "background/josephus": {

@@ -511,7 +511,7 @@ def verse_text(v):
     return "".join(t[0] + (t[1] if len(t) > 1 else "") + ("" if len(t) > 1 and t[1].endswith(raw.MAQAF) else " ") for t in v)
 
 
-ELEMENTS = {"s", "p", "q", "h", "i", "b", "l", "lg", "m", "br", "note", "del", "gap", "list", "item", "block", "table", "tr", "td"}
+ELEMENTS = {"s", "p", "q", "h", "i", "b", "l", "lg", "m", "br", "note", "del", "gap", "list", "item", "block", "table", "tr", "td", "sup"}
 
 
 def pieces(nodes):
@@ -989,6 +989,13 @@ def audit_work(job):
             segments = [PARA.join(raw.read_nestle(ROOT / entry["sources"][0]).done().values())]
         elif entry.get("reader") == "usfm":
             segments = [PARA.join(raw.read_usfm(ROOT / entry["sources"][0]).done().values())]
+        elif "html_remove" in entry:  # a web page: what is not the book's (page numbers, the site's own header) comes out first
+            segments = []
+            for path in entry["sources"]:
+                page = (ROOT / path).read_text(encoding="utf-8")
+                for pattern in entry["html_remove"]:
+                    page = re.sub(pattern, "", page, flags=re.S)
+                segments += read_html(page.encode("utf-8"))
         elif "sources" in entry:
             segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))
         else:

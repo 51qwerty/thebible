@@ -18,6 +18,9 @@ export function candidates(word, lang, next = []) {
   return parts;
 }
 
+// A Webster entry opens with pronunciation and etymology; the short popup starts at the first definition.
+export const fromFirstSense = (text) => text.slice(Math.max(0, text.search(/^(Defn: |1\. |\(a\) )/m)));
+
 async function primary(words, lang) {
   for (const word of words) {
     const found = [];
@@ -27,7 +30,7 @@ async function primary(words, lang) {
     if (!found.length && lang === 'en') {
       for (const d of itemsOf('lexicon').filter((i) => i.kind === 'dictionary' && !i.features?.words && baseLang(i.lang) === 'en')) {
         const e = await getDictionary(word, d.id);
-        if (e) { found.push({ head: e.word, text: e.text, source: d.name }); break; }
+        if (e) { found.push({ head: e.word, text: d.id === 'webster1828' ? fromFirstSense(e.text) : e.text, source: d.name }); break; }
       }
     }
     if (found.length) return found;

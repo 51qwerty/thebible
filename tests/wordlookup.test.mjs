@@ -1,5 +1,5 @@
 // Run: node tests/wordlookup.test.mjs
-import { candidates, wordsIn } from '../site/js/core/wordlookup.js';
+import { candidates, wordsIn, fromFirstSense } from '../site/js/core/wordlookup.js';
 import { fold } from '../site/js/core/fold.js';
 
 let bad = 0;
@@ -26,5 +26,7 @@ eq('arabic alef with hamza', fold('\u0623\u064e\u0628\u0652', 'ar'), '\u0627\u06
 eq('arabic tatweel', fold('\u0627\u0644\u0644\u0640\u0647', 'ar'), '\u0627\u0644\u0644\u0647');
 eq('hindi keeps its vowels', fold('दिन', 'hi'), 'दिन'); // scripts/lang_rules.py does the same (tests/test_wiktionary.py)
 eq('tamil keeps its vowels', fold('ரோம', 'ta'), 'ரோம');
+eq('webster popup starts at the definition', fromFirstSense('Ab, n.\nEtym: [L.]\nDefn: A month.'), 'Defn: A month.');
+eq('an entry without one is shown from the top', fromFirstSense('Ab, n.'), 'Ab, n.');
 console.log(bad ? `${bad} failed` : 'word lookup: all passed');
 process.exit(bad ? 1 : 0);

@@ -158,47 +158,45 @@ MARKED_LINE = re.compile(r"[A-Z\-;.,' ]*[A-Z][A-Z\-;.,' ]*")
 
 
 def webster():
-    """{headword: definitions}, by the rules of the tool that made the file the site had (main.swift of
-    matthewreagan/WebstersEnglishDictionary), with its two faults mended: a heading holding an apostrophe, full stop,
-    or comma was not seen, so its entry ran into the one before; and the last line was read twice."""
+    """{headword: entry}. An entry is everything the transcription prints between its heading and the next: the
+    pronunciation and part of speech, the etymology, the definitions, quotations, notes and synonyms. A line of the
+    result is a paragraph of the file (lines with no blank line between them). Asterisks, which the file uses as stress
+    marks, are written as the operator sign, so that the page does not read a pair of them as italics."""
     lines = read("webster/WebstersEnglishDictionary.txt.gz").decode("utf-8-sig").split("\r\n")
-    out, head, definition = {}, None, None
+    start = next((i + 1 for i, x in enumerate(lines) if x.startswith("*** START OF")), 0)
+    out, head, body = {}, None, []
 
     def finish():
-        if head is None or definition is None:
+        if head is None or not body:
             return
-        value = definition.strip()
+        value = "\n".join(body).replace("*", "\u2217")
         for name in head.split(";"):
             name = name.strip().lower()
             if name:
                 out[name] = f"{out[name]}\n\n{value}" if name in out else value
 
-    blank, wrapped = True, ""
-    for i, line in enumerate(lines):
-        line = line.lstrip()
+    blank = True
+    for i in range(start, len(lines)):
+        line = lines[i].strip()
         if not line:
             blank = True
             continue
         marked = blank and MARKED_LINE.fullmatch(line) and "  " not in line and i + 1 < len(lines) and lines[i + 1].strip()
+        # a rule of dashes between paragraphs ("------") is text, not a heading
+        if (marked or WORD_LINE.fullmatch(line)) and any(c.isalpha() for c in line):
+            if head == line and not body and not blank:
+                body.append(line)  # "A-" under the heading "A-" is the entry's first line
+            elif head is not None and not body and not blank:
+                head += " " + line  # a heading too long for one line
+            else:
+                finish()
+                head, body = line, []
+        elif head is not None:
+            if body and not blank:
+                body[-1] += " " + line
+            else:
+                body.append(line)
         blank = False
-        if marked and not WORD_LINE.fullmatch(line) and WORD_LINE.fullmatch(lines[i + 1]):
-            wrapped = line + " "  # a heading too long for one line
-        elif marked or WORD_LINE.fullmatch(line):
-            finish()
-            head, definition, wrapped = wrapped + line, None, ""
-        else:
-            if line.startswith("Defn: "):
-                piece = line  # the label is the transcription's own, so it stays
-            elif definition is not None or line.startswith(("1.", "(a)")):
-                piece = line
-            elif "]1. " in line:  # JEW'S-HARP: its first sense follows the etymology on the same line
-                piece = line[line.index("]1. ") + 1:]
-            else:
-                continue
-            if definition is None:
-                definition = piece
-            else:
-                definition += ("" if definition.endswith(" ") else " ") + piece
     finish()
     # The build files "can't" with "cant": headings of letters only go first, so the plain word's meaning leads
     ordered = sorted(out, key=lambda name: not name.isalpha())

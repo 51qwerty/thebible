@@ -292,6 +292,7 @@
    ]
   },
   "dict/webster1828": {
+   "source_replace": [["(^|[\\x02\\n])([A-Z\\-;.,' ]*[A-Z][A-Z\\-;.,' ]*)\\r?\\n", "\\1\\2\u0002"]],
    "sources": [
     "sources/webster"
    ]

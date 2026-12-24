@@ -4,6 +4,7 @@
 import { el } from '../core/dom.js';
 import { itemsOf, item, dataUrl } from '../core/data.js';
 import { suffix } from '../core/env.js';
+import { realUrls } from '../core/bundles.js';
 
 const KEY = `thebible:offline:v1${suffix}`;
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -36,9 +37,14 @@ export function offlineSection() {
 
   go.addEventListener('click', async () => {
     const id = sel.value;
-    const files = filesOf(id);
-    if (!files.length) return;
-    cancelled = false; go.disabled = true; stop.hidden = false; bar.hidden = false; bar.max = files.length; bar.value = 0;
+    const wanted = filesOf(id);
+    if (!wanted.length) return;
+    cancelled = false; go.disabled = true; stop.hidden = false;
+    let files;
+    try { files = [...new Set((await Promise.all(wanted.map(realUrls))).flat())]; } catch {
+      go.disabled = false; stop.hidden = true; status.textContent = 'Could not start. Check your connection and try again.'; return;
+    }
+    bar.hidden = false; bar.max = files.length; bar.value = 0;
     let done = 0; let failed = 0; let next = 0;
     const worker = async () => {
       while (!cancelled && next < files.length) {

@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="fbb8b0e1943b417c" revision="4">
+    <identification>
+      <name>Biblica® Open Polish Living New Testament 2016</name>
+      <nameLocal>Biblica® Słowo Życia, otwarty dostęp</nameLocal>
+      <description>Polish: Biblica® Słowo Życia, otwarty dostęp (New Testament)</description>
+      <abbreviation>OPLNT</abbreviation>
+      <abbreviationLocal>OPSZ</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>2016-12-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>fbb8b0e1943b417cc51e70b4137adbb7040b0682</id>
+        <csetId>6cd87b724826d0e698cc1f2a15b6314103c855b6</csetId>
+        <name>poOPSZ16</name>
+        <fullName>Biblica® Open Polish Living New Testament 2016</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>Dt5kwx3wvXiorqvnD</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>pol</iso>
+      <name>Polish</name>
+      <nameLocal>Polski</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>pl</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>PL</iso>
+        <name>Poland</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Mt</abbr>
+        <short>Mateusza</short>
+        <long>Mateusza</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mk</abbr>
+        <short>Marka</short>
+        <long>Marka</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Łk</abbr>
+        <short>Łukasza</short>
+        <long>Łukasza</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Jn</abbr>
+        <short>Jana</short>
+        <long>Jana</long>
+      </name>
+      <name id="book-act">
+        <abbr>Dz</abbr>
+        <short>Dzieje</short>
+        <long>Dzieje Apostolskie</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Rz</abbr>
+        <short>Rzymian</short>
+        <long>Rzymian</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1Kor</abbr>
+        <short>1 Koryntian</short>
+        <long>1 Koryntian</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2Kor</abbr>
+        <short>2 Koryntian</short>
+        <long>2 Koryntian</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Ga</abbr>
+        <short>Galacjan</short>
+        <long>Galacjan</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Ef</abbr>
+        <short>Efezjan</short>
+        <long>Efezjan</long>
+      </name>
+      <name id="book-php">
+        <abbr>Flp</abbr>
+        <short>Filipian</short>
+        <long>Filipian</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kol</abbr>
+        <short>Kolosan</short>
+        <long>Kolosan</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1Tes</abbr>
+        <short>1 Tesaloniczan</short>
+        <long>1 Tesaloniczan</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2Tes</abbr>
+        <short>2 Tesaloniczan</short>
+        <long>2 Tesaloniczan</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1Tm</abbr>
+        <short>1 Tymoteusza</short>
+        <long>1 Tymoteusza</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2Tm</abbr>
+        <short>2 Tymoteusza</short>
+        <long>2 Tymoteusza</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tt</abbr>
+        <short>Tytusa</short>
+        <long>Tytusa</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Flm</abbr>
+        <short>Filemona</short>
+        <long>Filemona</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Hbr</abbr>
+        <short>Hebrajczyków</short>
+        <long>Hebrajczyków</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jk</abbr>
+        <short>Jakuba</short>
+        <long>Jakuba</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1P</abbr>
+        <short>1 Piotra</short>
+        <long>1 Piotra</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2P</abbr>
+        <short>2 Piotra</short>
+        <long>2 Piotra</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1Jn</abbr>
+        <short>1 Jana</short>
+        <long>1 Jana</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2Jn</abbr>
+        <short>2 Jana</short>
+        <long>2 Jana</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3Jn</abbr>
+        <short>3 Jana</short>
+        <long>3 Jana</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Jud</abbr>
+        <short>Judy</short>
+        <long>Judy</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Ap</abbr>
+        <short>Apokalipsa</short>
+        <long>Apokalipsa</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="e11b11ece84d825b2a1c620f244072b5" mimeType="application/xml" size="91830" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="b788a04fd4a921df97159ca28ca54ec8" mimeType="application/xml" size="24501" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="640430a56cd0cf9c3186453f7c96e6d3" mimeType="application/xml" size="26256" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="5a6776a26ec880609c4e2f9977af1785" mimeType="application/xml" size="19486" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="f0a0c418c7b6e0b5a4ad1db117b1dfa5" mimeType="application/xml" size="26541" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="af4c6f4b1be6c59198b8674692bb801b" mimeType="application/xml" size="60078" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="1b4c2ff72a34a2ab01b1087763bcdc3d" mimeType="application/xml" size="3706" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="32206c2026b9a2e88fa30a143accc43f" mimeType="application/xml" size="15075" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="71901cb16f2c0f91373b6415592e0765" mimeType="application/xml" size="11139" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="a9a3d439361c37be7b3ce14694fef53f" mimeType="application/xml" size="19343" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="e724387dec28a7ce64f1d544b9ceef6f" mimeType="application/xml" size="4129" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="7b7949a4df254c4a33b1e91cd4d472db" mimeType="application/xml" size="225316" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="a1868d6c03e8dba6c494a1f93242bfd7" mimeType="application/xml" size="20921" uri="release/USX_1/COL.usx"/>
+      <resource checksum="37dd7369fac28511417d94dcc54d424f" mimeType="application/xml" size="31601" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="392f3279170f606558df9a0801beddb1" mimeType="application/xml" size="34606" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="1964fb74c1df1cec853f06a8d2ae37a4" mimeType="application/xml" size="74813" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="b0c580a7c99164ad7045c8fb4653945d" mimeType="application/xml" size="24389" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="7f6c116409ae56c7c50b8e764e868d5c" mimeType="application/xml" size="186718" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="3a49cae65c67917c39332f2e11f5b022" mimeType="application/xml" size="7322" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="e6cc614c94499d945a4840d4318d1f8e" mimeType="application/xml" size="254642" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="639978c83a701f4c7092b25ef75005b2" mimeType="application/xml" size="231447" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="f47f76ddbdd5dfd3af2182ef0e2f0c50" mimeType="application/xml" size="151237" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="f31290211115dac4724f0040ed77f408" mimeType="application/xml" size="5625" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="a09699c545ae61078bb16bd20dbf2cb6" mimeType="application/xml" size="23290" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="8a8f9efbb7c73cf6c3d923dc5ddb406c" mimeType="application/xml" size="107431" uri="release/USX_1/REV.usx"/>
+      <resource checksum="2b2dc2d8e4b3cd14b3d27869f9a74648" mimeType="application/xml" size="96283" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="c9798c3ce7262c5d84998481af00a9e7" mimeType="application/xml" size="11233" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="6e8f8d04aadefa123a30bd6377175127" mimeType="application/xml" size="3369" uri="release/pol_pl.ldml"/>
+      <resource checksum="7af79c2f8744a4d6310a9e39869c2591" mimeType="application/xml" size="108205" uri="release/styles.xml"/>
+      <resource checksum="9fe1cbb0075ba92e87122c281b7a350d" mimeType="text/plain" size="15380" uri="release/versification.vrs"/>
+      <resource checksum="b765bf825fdf614ae1d6bd18465f76bb" mimeType="application/zip" size="438274" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Polish Living New Testament 2016</name>
+        <nameLocal>Biblica® Słowo Życia, otwarty dostęp 2016</nameLocal>
+        <description>The New Testament in easy to understand Polish</description>
+        <descriptionLocal>Nowy Testament w łatwo zrozumiałym języku polskim</descriptionLocal>
+        <abbreviation>OPLNT</abbreviation>
+        <abbreviationLocal>OPSZ</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Słowo Życia, otwarty dostęp™</p>
+          <p>Copyright © 1991, 2005, 2016 by Biblica, Inc.</p>
+          <p>Biblica® Open Polish Living New Testament™</p>
+          <p>Copyright © 1991, 2005, 2016 by Biblica, Inc.</p>
+          <p>„Biblica” jest znakiem towarowym zarejestrowanym w Amerykańskim Urzędzie ds. Patentów i Znaków Towarowych przez Biblica, Inc. Wykorzystano za zgodą.</p>
+          <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Dzieło udostępniane na licencji Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). Aby wyświetlić treść tej licencji, odwiedź stronę http://creativecommons.org/licenses/by-sa/4.0 lub napisz na adres: Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® jest znakiem towarowym zarejestrowanym przez Biblica, Inc. i używanie go wymaga pisemnej zgody Biblica, Inc. Zgodnie z warunkami licencji CC BY-SA możesz kopiować i rozpowszechniać to dzieło w niezmienionej formie pod warunkiem zachowania oryginalnego znaku towarowego Biblica®. Jeśli zmodyfikujesz dzieło lub przetłumaczysz je, tworząc w ten sposób utwór zależny, musisz usunąć znak towarowy Biblica®. W przypadku utworu zależnego należy wskazać, jakie zmiany zostały wprowadzone i opisać pracę w następujący sposób: „Oryginalne dzieło należące do Biblica, Inc. jest dostępne bezpłatnie na stronie www.biblica.com oraz open.bible”.</p>
+        <p>Następująca informacja o prawach autorskich musi zostać umieszczona na stronie tytułowej lub redakcyjnej:</p>
+        <p>Biblica® Słowo Życia, otwarty dostęp™</p>
+        <p>Copyright © 1991, 2005, 2016 by Biblica, Inc.</p>
+        <p>Biblica® Open Polish Living New Testament™</p>
+        <p>Copyright © 1991, 2005, 2016 by Biblica, Inc.</p>
+        <p>„Biblica” jest znakiem towarowym zarejestrowanym w Amerykańskim Urzędzie ds. Patentów i Znaków Towarowych przez Biblica, Inc. Wykorzystano za zgodą.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <p>Twoje dzieło pochodne również musi zostać udostępnione na tej samej licencji (CC BY-SA).</p>
+        <p>Jeśli chcesz powiadomić Biblica, Inc. o swoim tłumaczeniu tego dzieła, skontaktuj się z nami przez formularz kontaktowy dostępny pod adresem: https://open.bible/contact-us.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4‪.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Słowo Życia, otwarty dostęp™</p>
+        <p>Copyright © 1991, 2005, 2016 by Biblica, Inc.</p>
+        <p>Biblica® Open Polish Living New Testament™</p>
+        <p>Copyright © 1991, 2005, 2016 by Biblica, Inc.</p>
+        <p>„Biblica” jest znakiem towarowym zarejestrowanym w Amerykańskim Urzędzie ds. Patentów i Znaków Towarowych przez Biblica, Inc. Wykorzystano za zgodą.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-01-12T07:29:14.463493</dateArchived>
+      <dateUpdated>2024-05-02T15:32:24.386783</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

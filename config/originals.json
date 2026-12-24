@@ -11,12 +11,6 @@
   "strongs/strongs-greek-dictionary.js.gz": "3cff9824b373b3fb2f48355e23d4119b666014baed79069e9ec0787b343759e2",
   "webster/WebstersEnglishDictionary.txt.gz": "bc9275cdebef71c5c26bbc65201ae93e005276a9b86ab1770c25e8200df390dd"
  },
- "errata_note": "Verses the OSIS source holds wrong. ASV 1 Samuel 17:20 is a placeholder there; the wording here is that of the open-bibles ASV (sources/open-bibles/eng-asv.zefania.xml).",
- "errata": {
-  "asv": {
-   "1Sam.17.20": "And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle."
-  }
- },
  "hebrew_older_note": "hebrew.json was converted from an earlier revision of HebrewStrong.xml. These are its values where the vendored XML now differs; delete one to take the newer value.",
  "hebrew_older": {
   "H269": {

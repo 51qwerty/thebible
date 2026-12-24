@@ -6,7 +6,9 @@ import { store, download, today } from '../core/store.js';
 import { canEncrypt, encrypt, decrypt, isEncrypted } from './crypt.js';
 import { load } from '../core/state.js';
 import { plain } from '../core/text.js';
+import { htmlLang } from '../core/lang.js';
 import { defaultText } from '../ui/versions.js';
+import { asText, asDocx } from '../core/notesexport.js';
 
 const chapterOf = (r) => `${r.b}.${r.c}`;
 const refOf = (key) => {
@@ -31,7 +33,7 @@ function textsOnScreen() {
   return ids.length || !first ? ids : [first.id];
 }
 
-const WARNING = 'Notes are stored unencrypted in this browser: anyone using it can read them. Do not record names or anything else that identifies a person.';
+const WARNING = 'Notes are saved only in this browser. Clearing its history, cookies or site data (or closing a private window) deletes them, and they cannot be recovered: export a copy to keep. They are not encrypted, so anyone using this browser can read them; do not record names or anything else that identifies a person.';
 const PASSCODE_MIN = 8;
 
 export default {
@@ -216,12 +218,13 @@ export default {
       const marks = store.bookmarks();
       const keys = [...new Set([...Object.keys(marks), ...Object.keys(notes), ...Object.keys(hl)])].sort(byPlace);
       const id = chosenText(textsOnScreen());
+      const textLang = id && htmlLang(item(id)); // of the verses quoted below
       const status = el('p', { class: 'muted', role: 'status' });
       const rows = keys.map((key) => {
         const r = refOf(key);
         const note = typeof notes[key] === 'string' ? notes[key] : '';
         const hidden = !!note && store.isPrivate(key) && !revealed.has(key);
-        const quote = el('span', { class: 'rt' });
+        const quote = el('span', { class: 'rt', lang: textLang });
         const kinds = [marks[key] ? 'bookmark' : null, note ? 'note' : null, hl[key] ? 'highlight' : null].filter(Boolean);
         const named = kinds.map((k) => (k === 'note' && !r.v ? 'chapter note' : k)).join(', ');
         const li = el('li', {},
@@ -249,15 +252,7 @@ export default {
       const tagList = [...new Set(keys.filter((k) => typeof notes[k] === 'string' && !store.isPrivate(k)).flatMap((k) => tagsOf(notes[k])))].sort();
       let tagShown = '';
       rows.forEach((row, i) => { row.tags = store.isPrivate(keys[i]) ? [] : tagsOf(notes[keys[i]] || ''); });
-      // The notes as they may leave this browser: private ones are never included. Word opens the HTML as a .doc.
-      const shareable = () => keys.filter((k, i) => typeof notes[k] === 'string' && notes[k] && !store.isPrivate(k) && !rows[i].li.hidden);
-      const exportList = (kind) => {
-        const ks = shareable();
-        const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-        if (kind === 'md') download(`thebible-notes-list-${today()}.md`, `# Notes\n\n${ks.map((k) => `## ${label(k)}\n\n${notes[k]}\n`).join('\n')}`, 'text/markdown');
-        else download(`thebible-notes-list-${today()}.doc`, `<html><head><meta charset="utf-8"><title>Notes</title></head><body><h1>Notes</h1>${ks.map((k) => `<h2>${esc(label(k))}</h2>${notes[k].split(/\n{2,}/).map((x) => `<p>${esc(x).replace(/\n/g, '<br>')}</p>`).join('')}`).join('')}</body></html>`, 'application/msword');
-        toast(`${ks.length} note${ks.length === 1 ? '' : 's'} exported, private notes left out`);
-      };
+      shownKeys = () => keys.filter((k, i) => !rows[i].li.hidden);
       function sift() {
         const terms = norm(query).split(/\s+/).filter(Boolean);
         let n = 0;
@@ -277,13 +272,43 @@ export default {
           ...[['any', 'Everything'], ['bookmark', 'Bookmarks'], ['note', 'Notes'], ['highlight', 'Highlights']].map(([v, l]) => el('option', { value: v, selected: kindShown === v }, l))),
         tagList.length ? el('select', { 'aria-label': 'Show notes with a tag', onchange: (e) => { tagShown = e.target.value; sift(); } },
           el('option', { value: '' }, 'All tags'), ...tagList.map((x) => el('option', { value: x }, `#${x}`))) : null,
-        el('div', { class: 'row' },
-          el('button', { class: 'btn', type: 'button', onclick: () => exportList('md') }, 'Export shown notes (Markdown)'),
-          el('button', { class: 'btn', type: 'button', onclick: () => exportList('doc') }, 'Export shown notes (Word)')),
         status,
         el('ul', { class: 'mynotes' }, ...rows.map((row) => row.li)),
       ];
     }
+
+    // ---- notes as a document ------------------------------------------------------------------------------------
+    // Private notes are never included. In "My places" the search and filters narrow what is written.
+    let shownKeys = () => [];
+    function exportNotes(kind) {
+      flush();
+      const notes = store.notes();
+      const keys = view === 'all' ? shownKeys() : Object.keys(notes).sort(byPlace);
+      const list = keys.filter((k) => notes[k] && !store.isPrivate(k)).map((k) => ({ ref: label(k), text: notes[k] }));
+      if (!list.length) { toast('There are no notes to export. Private notes are left out.'); return; }
+      const date = today();
+      const name = `thebible-notes-${date}`;
+      if (kind === 'txt') download(`${name}.txt`, asText(list, date), 'text/plain;charset=utf-8');
+      else if (kind === 'docx') download(`${name}.docx`, asDocx(list, date), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      else if (kind === 'md') download(`${name}.md`, `# Notes\n\n${list.map((n) => `## ${n.ref}\n\n${n.text}\n`).join('\n')}`, 'text/markdown');
+      else printNotes(list, date);
+      if (kind !== 'pdf') toast(`${list.length} note${list.length === 1 ? '' : 's'} exported, private notes left out`);
+    }
+    // The browser's print window makes the PDF ("Save as PDF"): it has the fonts for Hebrew and Greek.
+    function printNotes(list, date) {
+      const page = el('div', { class: 'notes-print' }, el('h1', {}, `My notes (${date})`),
+        ...list.flatMap((n) => [el('h2', {}, n.ref), el('p', { dir: 'auto' }, n.text)]));
+      const clean = () => { page.remove(); document.body.classList.remove('printing-notes'); };
+      document.querySelector('.notes-print')?.remove();
+      document.body.append(page);
+      document.body.classList.add('printing-notes');
+      window.print();
+      // Not on "afterprint", which some phones fire while the preview is still being made.
+      setTimeout(() => ['pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, clean, { once: true, capture: true })), 0);
+    }
+    const exportRow = () => el('div', { class: 'row' }, el('span', {}, view === 'all' ? 'Export the notes shown:' : 'Export all notes:'),
+      ...[['txt', 'Text'], ['docx', 'Word'], ['pdf', 'PDF (print)'], ['md', 'Markdown']].map(([k, l]) =>
+        el('button', { class: 'btn', type: 'button', onclick: () => exportNotes(k) }, l)));
 
     // ---- export, import, erase ----------------------------------------------------------------------------------
     const n = (x, one) => `${x} ${one}${x === 1 ? '' : 's'}`;
@@ -378,14 +403,15 @@ export default {
       out.replaceChildren(
         el('div', { class: 'row ntabs' }, tab('chapter', 'This chapter'), tab('all', 'My places')),
         ...(view === 'all' ? listView() : chapterView()),
+        exportRow(),
         el('div', { class: 'row' },
-          el('button', { class: 'btn', type: 'button', onclick: exportAll }, 'Export all'),
+          el('button', { class: 'btn', type: 'button', onclick: exportAll }, 'Save a backup file'),
           canEncrypt() ? el('button', { class: 'btn', type: 'button', onclick: () => { ask = 'backup'; message = null; draw(); out.querySelector('input[type="password"]')?.focus(); } }, 'Back up with private notes') : null,
           el('button', { class: 'btn', type: 'button', onclick: () => picker.click() }, 'Import'),
           el('button', { class: 'btn danger', type: 'button', onclick: eraseAll }, 'Erase my notes')),
         ask ? passcodeForm() : '',
         message ? el('p', { class: 'note', role: 'status' }, message) : '',
-        el('p', { class: 'muted' }, `Notes and highlights are stored only in this browser. Export them to keep a copy or use them on another device. ${last ? `Last export: ${today(new Date(last))}.` : 'Not yet exported.'}`),
+        el('p', { class: 'muted' }, `Notes and highlights are stored only in this browser, and clearing its data deletes them. A backup file keeps notes, highlights and bookmarks, and “Import” restores it here or on another device. ${last ? `Last backup: ${today(new Date(last))}.` : 'Not yet backed up.'}`),
       );
       host.scrollTop = top;
     }

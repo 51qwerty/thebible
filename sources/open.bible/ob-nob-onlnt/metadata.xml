@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="246ad95eade0d0a1" revision="2">
+    <identification>
+      <name>Biblica® Open Norwegian Living New Testament 2005</name>
+      <nameLocal>Biblica® Open En Levende Bok: Det Nye Testamentet</nameLocal>
+      <description>Norwegian Bokmål: Biblica® Open En Levende Bok: Det Nye Testamentet (New Testament)</description>
+      <descriptionLocal>`Det Nye Testamentet</descriptionLocal>
+      <abbreviation>ONLNT</abbreviation>
+      <abbreviationLocal>OELB</abbreviationLocal>
+      <scope>New Testament</scope>
+      <dateCompleted>2005-07-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>246ad95eade0d0a113b745848874c09127e8897a</id>
+        <csetId>9742ec42ee59a8416a715dc356fc984b5be310bc</csetId>
+        <name>noONLB05</name>
+        <fullName>Biblica® Open Norwegian Living New Testament 2005</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>uQSWRS2KKxrfDxWKA</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com/permissions</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>nob</iso>
+      <name>Norwegian Bokmål</name>
+      <nameLocal>Norsk: Bokmål</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>nb</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>NO</iso>
+        <name>Norway</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <abbr>Matt</abbr>
+        <short>Matteus</short>
+        <long>Evangeliet etter Matteus</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mark</abbr>
+        <short>Markus</short>
+        <long>Evangeliet etter Markus</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Luk</abbr>
+        <short>Lukas</short>
+        <long>Evangeliet etter Lukas</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Joh</abbr>
+        <short>Johannes</short>
+        <long>Evangeliet etter Johannes</long>
+      </name>
+      <name id="book-act">
+        <abbr>Apg</abbr>
+        <short>Apostlenes gjerninger</short>
+        <long>Apostlenes gjerninger</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Rom</abbr>
+        <short>Romerne</short>
+        <long>Paulusʼ brev til romerne</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1 Kor</abbr>
+        <short>1. Korinter</short>
+        <long>Paulusʼ første brev til korinterne</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2 Kor</abbr>
+        <short>2. Korinter</short>
+        <long>Paulusʼ andre brev til korinterne</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Gal</abbr>
+        <short>Galaterne</short>
+        <long>Paulusʼ brev til galaterne</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Ef</abbr>
+        <short>Efeserne</short>
+        <long>Paulusʼ brev til efeserne</long>
+      </name>
+      <name id="book-php">
+        <abbr>Fil</abbr>
+        <short>Filipperne</short>
+        <long>Paulusʼ brev til filipperne</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kol</abbr>
+        <short>Kolosserne</short>
+        <long>Paulusʼ brev til kolosserne</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1 Tess</abbr>
+        <short>1. Tessaloniker</short>
+        <long>Paulusʼ første brev til tessalonikerne</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2 Tess</abbr>
+        <short>2. Tessaloniker</short>
+        <long>Paulusʼ andre brev til tessalonikerne</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1 Tim</abbr>
+        <short>1. Timoteus</short>
+        <long>Paulusʼ første brev til Timoteus</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2 Tim</abbr>
+        <short>2. Timoteus</short>
+        <long>Paulusʼ andre brev til Timoteus</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tit</abbr>
+        <short>Titus</short>
+        <long>Paulusʼ brev til Titus</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Filem</abbr>
+        <short>Filemon</short>
+        <long>Paulusʼ brev til Filemon</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Hebr</abbr>
+        <short>Hebreerne</short>
+        <long>Brevet til hebreerne</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Jak</abbr>
+        <short>Jakob</short>
+        <long>Jakobs brev</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1 Pet</abbr>
+        <short>1. Peter</short>
+        <long>Peters første brev</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2 Pet</abbr>
+        <short>2. Peter</short>
+        <long>Peters andre brev</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1 Joh</abbr>
+        <short>1. Johannes</short>
+        <long>Johannesʼ første brev</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2 Joh</abbr>
+        <short>2. Johannes</short>
+        <long>Johannesʼ andre brev</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3 Joh</abbr>
+        <short>3. Johannes</short>
+        <long>Johannesʼ tredje brev</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Jud</abbr>
+        <short>Judas</short>
+        <long>Judasʼ brev</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Åp</abbr>
+        <short>Johannesʼ åpenbaring</short>
+        <long>Johannesʼ åpenbaring</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="bfc7d8a900df6453a1d1833c48497951" mimeType="application/xml" size="120252" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="1b14a08eb541c0de379190d52cedd0dd" mimeType="application/xml" size="28252" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="4f84728177e37ac390bf29153947c189" mimeType="application/xml" size="36187" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="3cc700acb84402890e26bcbd5bea8384" mimeType="application/xml" size="22152" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="5468f1607ebd82cfe26cf0bbdaefd93b" mimeType="application/xml" size="32838" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="e84770a17b0f40ac488d8dbe9422745a" mimeType="application/xml" size="74497" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="b043a425ddb1cfd1f463896c14a6ec30" mimeType="application/xml" size="5197" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="8e7731e18772620d910b16adda019460" mimeType="application/xml" size="22186" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="1a39ce1ae96fdcfecb70a949634320e9" mimeType="application/xml" size="13014" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="e8e74f04cddfbd79daee2d9d9f8d096f" mimeType="application/xml" size="23042" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="0f635dc2671ac0464d6f6ea80139e620" mimeType="application/xml" size="4319" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="0949a2b542af7293513bfdd7bde8190d" mimeType="application/xml" size="284800" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="e174fbcb86b62ce56b14c551d2aeff50" mimeType="application/xml" size="31747" uri="release/USX_1/COL.usx"/>
+      <resource checksum="e2969aace4d96a8e40e818b16ebd48fe" mimeType="application/xml" size="43630" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="6e77166a76260fcfca138c5ac27d1817" mimeType="application/xml" size="45398" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="f9d0338129557c4167d5c5cd7ffafc77" mimeType="application/xml" size="104307" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="78d3081c82b9d493c9e053612e74f95d" mimeType="application/xml" size="32618" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="df8d70e84348574a807b8b5b946eafd3" mimeType="application/xml" size="231819" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="5d51ebc52f05cb3caaaf2b27f22c9a6d" mimeType="application/xml" size="11288" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="f1d780aaf225064ff85f43b593c6fd0e" mimeType="application/xml" size="323208" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="b18836d0d31cd50fc6b303077edb57ba" mimeType="application/xml" size="322026" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="6d1b0466209c0f4fd1e23fb4236f4bb8" mimeType="application/xml" size="203893" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="ec5ac8473baba0c40bbd3477c593a22a" mimeType="application/xml" size="6866" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="b6cd53a4900bab3c8f75a839ca700bd6" mimeType="application/xml" size="28060" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="87b508596e7dc71b7e62a8857c32f5ea" mimeType="application/xml" size="137040" uri="release/USX_1/REV.usx"/>
+      <resource checksum="68891383ab80a7b72e562b0a3cec519f" mimeType="application/xml" size="134708" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="23d0d99c4a5a60ae7becc56d7f32eb6c" mimeType="application/xml" size="13516" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="2fdab675e97a065c0024d06ef7c5cd92" mimeType="application/xml" size="3002" uri="release/nob_nb.ldml"/>
+      <resource checksum="89046f812bc005266cf817d15db17f4d" mimeType="application/xml" size="104231" uri="release/styles.xml"/>
+      <resource checksum="f3be6f2d00b3a3c8913b16bcc35cb02a" mimeType="text/plain" size="15621" uri="release/versification.vrs"/>
+      <resource checksum="8395b85371a5772d2350e1999cccd9a0" mimeType="application/zip" size="509066" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1PE"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2PE"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="COL"/>
+        <book code="EPH"/>
+        <book code="GAL"/>
+        <book code="HEB"/>
+        <book code="JAS"/>
+        <book code="JHN"/>
+        <book code="JUD"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="TIT"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Norwegian Living New Testament</name>
+        <nameLocal>En Levende Bok</nameLocal>
+        <description>New Testament</description>
+        <descriptionLocal>Det Nye Testamentet</descriptionLocal>
+        <abbreviation>ONLNT</abbreviation>
+        <abbreviationLocal>OELB</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1PE"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2PE"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="COL"/>
+          <book code="EPH"/>
+          <book code="GAL"/>
+          <book code="HEB"/>
+          <book code="JAS"/>
+          <book code="JHN"/>
+          <book code="JUD"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="TIT"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Open En Levende Bok: Det Nye Testamentet™</p>
+          <p>Biblica® Open Norwegian Living New Testament™</p>
+          <p>Copyright © 1978, 1988, 2005 by Biblica, Inc.</p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Open En Levende Bok: Det Nye Testamentet™</p>
+        <p>Biblica® Open Norwegian Living New Testament™</p>
+        <p>Copyright © 1978, 1988, 2005 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA). To view a copy of this license, visit <a href="https://creativecommons.org/licenses/by-sa/4.0">https://creativecommons.org/licenses/by-sa/4.</a><a href="http://creativecommons.org/licenses/by-sa/4.0">0</a> or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at <a href="www.biblica.com">www.biblica.com</a> and <a href="open.bible">open.bible</a>.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Open En Levende Bok: Det Nye Testamentet™</p>
+        <p>Biblica® Open Norwegian Living New Testament™</p>
+        <p>Copyright © 1978, 1988, 2005 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at <a href="https://open.bible/contact-us">https://open.bible/contact-us</a>. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2022-09-29T17:35:30.905825</dateArchived>
+      <dateUpdated>2024-05-01T16:51:05.657754</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

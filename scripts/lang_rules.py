@@ -8,6 +8,7 @@ import re
 import unicodedata
 
 KEEP = {"pt": "̧", "es": "̃", "tl": "̃", "sv": "̊̈"}  # combining marks that make another letter
+VOWEL_MARKS = re.compile("[\u0900-\u109f\u1780-\u17ff]")  # Indian and South-East Asian scripts write vowels as marks: kept
 HEBREW_MARKS = re.compile("[֑-ֽֿ-ׇ]")  # points and accents; the maqaf (05be) stays
 APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
 
@@ -19,9 +20,13 @@ def fold(word, lang):
     w = w.lower()
     keep = KEEP.get(lang, "")
     w = unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", w)
-                                             if not unicodedata.combining(c) or c in keep))
+                                             if not unicodedata.combining(c) or c in keep or VOWEL_MARKS.match(c)))
+    if lang == "ar":
+        w = w.replace("\u0671", "\u0627").replace("\u0640", "")  # alef wasla is written as a plain alef; no tatweel (the vowel marks went above)
     if lang == "tl":
         w = w.replace("-", "")  # pag-ibig and pagibig are one word
+    if lang == "grc":
+        w = w.replace("ς", "σ").replace("ϲ", "σ")  # final and lunate sigma are one letter (lower() itself makes a final ς)
     return w.strip(" .,;:!?\"'()[]")
 
 

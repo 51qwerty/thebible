@@ -1,0 +1,233 @@
+{
+ "items": [
+  {
+   "id": "karlxii",
+   "repo": "scrollmapper",
+   "path": "sources/sv/SweKarlXII1873/SweKarlXII1873.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/sv/SweKarlXII1873/SweKarlXII1873.json",
+    "/sources/sv/SweKarlXII1873/README.md"
+   ],
+   "name": "Swedish Bible of Charles XII (1873 printing)",
+   "short": "KXII",
+   "lang": "sv",
+   "year": 1873,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Charles XII's Swedish Bible, 1873 printing. Public domain, as stated in CrossWire's swekarlxii1873.conf and in scrollmapper's README for the file.",
+   "description": "The Swedish church Bible of Charles XII, as printed in 1873, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "442dc02f54b8a34c6e027e57813580cfb7fa85aa3445c0f18c1d9577bb826071",
+   "versification": "vul"
+  },
+  {
+   "id": "norsmb",
+   "repo": "scrollmapper",
+   "path": "sources/nn/NorSMB/NorSMB.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/nn/NorSMB/NorSMB.json",
+    "/sources/nn/NorSMB/README.md"
+   ],
+   "name": "Norwegian Nynorsk Bible 1921 (Studentmållaget)",
+   "short": "SMB 1921",
+   "lang": "nn",
+   "year": 1921,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Studentmållaget's Nynorsk Bible, 1921. Public domain, as stated in CrossWire's norsmb.conf and in scrollmapper's README for the file.",
+   "description": "A human Nynorsk translation published in 1921, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. Brackets are kept as the source prints them. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "cdc2a3b8ec1d8ca155d9dd9fce367cdd8c32868d0bc5ac57e22f9498c8ca7e95",
+   "versification": "org"
+  },
+  {
+   "id": "finbiblia1776",
+   "repo": "scrollmapper",
+   "path": "sources/fi/FinBiblia/FinBiblia.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/fi/FinBiblia/FinBiblia.json",
+    "/sources/fi/FinBiblia/README.md"
+   ],
+   "name": "Finnish Biblia 1776",
+   "short": "FIN 1776",
+   "lang": "fi",
+   "year": 1776,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Finnish Biblia of 1776. Public domain, as stated in CrossWire's finbiblia.conf and in scrollmapper's README for the file.",
+   "description": "The Finnish church Bible of 1776, with the Apocrypha.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. This is the 1776 text, not the 1933/38 text. Brackets are kept as the source prints them. Where a chapter of this edition is longer than the King James chapter, scrollmapper's file has the extra verses joined to the chapter's last verse; they are shown that way, with no wording changed.",
+   "sha256": "8e74099d9bfb5aecbf23c38f90bb016b176228d7529f5ccdb41739d26a1f7450",
+   "versification": "org+vul"
+  },
+  {
+   "id": "cslelizabeth",
+   "repo": "scrollmapper",
+   "path": "sources/cu/CSlElizabeth/CSlElizabeth.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/cu/CSlElizabeth/CSlElizabeth.json",
+    "/sources/cu/CSlElizabeth/CSlElizabeth-osis.json",
+    "/sources/cu/CSlElizabeth/README.md"
+   ],
+   "name": "Church Slavonic Elizabeth Bible (1757)",
+   "short": "CSL",
+   "lang": "cu",
+   "year": 1757,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Elizabeth Bible of 1757 in Church Slavonic, in modernised spelling. Public domain, as stated in CrossWire's cslelizabeth.conf and in scrollmapper's README for the file.",
+   "description": "The Church Slavonic Elizabeth Bible, with the books of the Greek Old Testament.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README for the file was read on 2026-12-23; the CrossWire statement is the one docs/BIBLES.md records (2026-12-16), not re-read. CrossWire names rusbible.ru as the text source.",
+   "sha256": "5c5d2a4256b76a68f0aee18abf6b735ca22ded24e9db384ccb1d10ce5b3df07a",
+   "versification": "vul"
+  },
+  {
+   "id": "diodati",
+   "repo": "ebible-ita1885",
+   "path": "ita1885_usfx.xml",
+   "format": "usfx",
+   "name": "Italian Diodati Bible (1821 revision)",
+   "short": "DIO",
+   "lang": "it",
+   "year": 1821,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Giovanni Diodati's Italian Bible of 1641, revised in 1821. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "Diodati's Italian Bible in the revision of 1821, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out. The file sets 'Il carico di Damasco' and 'Il carico della Valle' (Isaiah 17 and 22) before verse 1, so they are left out; other such titles ('Il carico di Egitto') stand inside the verse before, as the file has them.",
+   "sha256": "bc2ad9260fb17362cd3ca185cfa6a054af72c4a8f325768436cf1d2cbb6c9df2",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
+   "versification": "org+vul"
+  },
+  {
+   "id": "karadzic",
+   "repo": "ebible-srp1865",
+   "path": "srp1865_usfx.xml",
+   "format": "usfx",
+   "name": "Serbian Bible (Karadžić and Daničić, Latin script)",
+   "short": "DK",
+   "lang": "sr",
+   "year": 1868,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Translated into Serbian by Vuk Karadžić and Đura Daničić. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The Serbian Bible of Karadžić and Daničić in the Latin alphabet, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "27d6308b0295ba084d6219cac63313bb6ff74f67df13dcb72150970f0ab79360",
+   "script": "Latn",
+   "versification": "org+vul"
+  },
+  {
+   "id": "persian-opv",
+   "repo": "ebible-pesOPV",
+   "path": "pesOPV_usfx.xml",
+   "format": "usfx",
+   "name": "Persian Old Version",
+   "short": "OPV",
+   "lang": "fa",
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "The Old Persian Version of the Bible. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "The Old Persian Version, 66 books, right to left.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out.",
+   "sha256": "c0a3408002704c846f592f0c11d57a2dfa578263bc97c63b865f92b4a34ac5f3",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
+   "versification": "org"
+  },
+  {
+   "id": "judson",
+   "repo": "ebible-myajvb",
+   "path": "myajvb_usfx.xml",
+   "format": "usfx",
+   "name": "Burmese Judson Bible",
+   "short": "JVB",
+   "lang": "my",
+   "year": 1840,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Adoniram Judson's Burmese Bible, version of 1840. Public domain, as stated on eBible.org's copyright page. Text from eBible.org.",
+   "description": "Judson's Burmese Bible, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip, read 2026-12-23). Headings, psalm titles and notes that stand outside the verses in the file are left out. The file marks the first word of Joshua 10:1 ('Joshua') as a heading and sets a heading inside the verse; the errata puts the verse as the file's words read without that heading.",
+   "sha256": "69eb1fd763645fb132242c5b4ee598b31a507314b2503068bb76b1d824079550",
+   "tagging": "source"
+  }
+ ],
+ "repos": {
+  "ebible-ita1885": {
+   "url": "https://ebible.org/Scriptures/ita1885_usfx.zip",
+   "download": "ita1885_usfx.zip",
+   "extract": [
+    "ita1885_usfx.xml",
+    "copr.htm",
+    "ita1885metadata.xml"
+   ],
+   "ref": "458594e820a6a3f09b90839b4af4a509cde11e99ada3a7c7e01f54eb70a6a0a9",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-srp1865": {
+   "url": "https://ebible.org/Scriptures/srp1865_usfx.zip",
+   "download": "srp1865_usfx.zip",
+   "extract": [
+    "srp1865_usfx.xml",
+    "copr.htm",
+    "srp1865metadata.xml"
+   ],
+   "ref": "880592e49a3ba00dd0244c374135b92494941961030d71f56db67b5ffff2f5ad",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-pesOPV": {
+   "url": "https://ebible.org/Scriptures/pesOPV_usfx.zip",
+   "download": "pesOPV_usfx.zip",
+   "extract": [
+    "pesOPV_usfx.xml",
+    "copr.htm",
+    "pesOPVmetadata.xml"
+   ],
+   "ref": "5612b219357d7f9f26b7ce2ee4b0be56398411c674cfbb9e8c881674d36fd4bc",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  },
+  "ebible-myajvb": {
+   "url": "https://ebible.org/Scriptures/myajvb_usfx.zip",
+   "download": "myajvb_usfx.zip",
+   "extract": [
+    "myajvb_usfx.xml",
+    "copr.htm",
+    "myajvbmetadata.xml"
+   ],
+   "ref": "f515423b9f13e7ff02f723ab031bff296a81fb4cb1aece8557c5cb754b8d3e54",
+   "commit_date": "2026-12-23",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-23 (ref). The copyright page inside the zip (copr.htm) is kept beside it and says public domain."
+  }
+ }
+}

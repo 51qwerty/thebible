@@ -1,0 +1,129 @@
+{
+  "cs": {
+    "bytes": 39633204,
+    "last_modified": "Fri, 30 Oct 2026 20:51:19 GMT",
+    "lines": {
+      "cs": 74241
+    },
+    "sha256": "bb7bde6f575d081ae8d3d19e68e8975c541b9102822c7651af401f0b04f98bb8",
+    "url": "https://kaikki.org/dictionary/downloads/cs/cs-extract.jsonl.gz"
+  },
+  "de": {
+    "bytes": 310139416,
+    "last_modified": "Fri, 30 Oct 2026 20:52:43 GMT",
+    "lines": {
+      "de": 1016948
+    },
+    "sha256": "39ea559834e4cbcd2f1cc686037fc6ddc4590f29af94fd143292146ad9bf24c5",
+    "url": "https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz"
+  },
+  "english": {
+    "bytes": 3082476978,
+    "last_modified": "Fri, 30 Oct 2026 20:48:24 GMT",
+    "lines": {
+      "chr": 2150,
+      "da": 58686,
+      "en": 1499161,
+      "he": 18182,
+      "hu": 78895,
+      "la": 893463,
+      "nb": 83102,
+      "nn": 64860,
+      "sv": 313822,
+      "sw": 21723,
+      "tl": 40946
+    },
+    "sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+    "url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz"
+  },
+  "es": {
+    "bytes": 103226090,
+    "last_modified": "Fri, 30 Oct 2026 20:48:52 GMT",
+    "lines": {
+      "es": 855637
+    },
+    "sha256": "0a7a02456ecf34dd3419e0d5adf4f18da5531487dde31829d126afe86eade861",
+    "url": "https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz"
+  },
+  "grc": {
+    "bytes": 409139720,
+    "last_modified": "Fri, 30 Oct 2026 23:03:13 GMT",
+    "lines": {
+      "grc": 69171
+    },
+    "sha256": "35266c9e5b785153c875c16184b8b3b66e1a29787bbfad5a8d9a71a24dc220be",
+    "url": "https://kaikki.org/dictionary/Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl"
+  },
+  "it": {
+    "bytes": 43849715,
+    "last_modified": "Fri, 30 Oct 2026 20:52:48 GMT",
+    "lines": {
+      "it": 560691
+    },
+    "sha256": "9f35d5ac30f2fbab4774eb3e81ec6394806bd2723f802b405e7e9901185d5229",
+    "url": "https://kaikki.org/dictionary/downloads/it/it-extract.jsonl.gz"
+  },
+  "ja": {
+    "bytes": 64975000,
+    "last_modified": "Fri, 30 Oct 2026 20:48:41 GMT",
+    "lines": {
+      "ja": 150505
+    },
+    "sha256": "cf8d3f8e35b87d9c94fe61baa0dd9bf5abbe84a2bc4b656c9465a15538c3394d",
+    "url": "https://kaikki.org/dictionary/downloads/ja/ja-extract.jsonl.gz"
+  },
+  "ko": {
+    "bytes": 26869664,
+    "last_modified": "Fri, 30 Oct 2026 20:51:01 GMT",
+    "lines": {
+      "ko": 109000
+    },
+    "sha256": "7ce75eec9ac9d198a510eb9db57e1831810bba941099d3580ae59a7b026aaec1",
+    "url": "https://kaikki.org/dictionary/downloads/ko/ko-extract.jsonl.gz"
+  },
+  "nl": {
+    "bytes": 134749667,
+    "last_modified": "Fri, 30 Oct 2026 20:49:09 GMT",
+    "lines": {
+      "nl": 669494
+    },
+    "sha256": "6eee5015514661292f5915c6c2fcc7da7ebff32714dd704217ea28ae37650801",
+    "url": "https://kaikki.org/dictionary/downloads/nl/nl-extract.jsonl.gz"
+  },
+  "pl": {
+    "bytes": 137850838,
+    "last_modified": "Fri, 30 Oct 2026 20:49:49 GMT",
+    "lines": {
+      "pl": 126183
+    },
+    "sha256": "c76fa8c844231ab2d27b79a88eb105b19ed6e873b2fdbc54826713fd8353db2c",
+    "url": "https://kaikki.org/dictionary/downloads/pl/pl-extract.jsonl.gz"
+  },
+  "pt": {
+    "bytes": 37273123,
+    "last_modified": "Fri, 30 Oct 2026 20:48:56 GMT",
+    "lines": {
+      "pt": 401677
+    },
+    "sha256": "26b244e5b25629e9a88cf926813e6987289fa61e8b8a2faa68aef78ed6efaaa6",
+    "url": "https://kaikki.org/dictionary/downloads/pt/pt-extract.jsonl.gz"
+  },
+  "ru": {
+    "bytes": 308932274,
+    "last_modified": "Fri, 30 Oct 2026 20:52:14 GMT",
+    "lines": {
+      "ru": 489522
+    },
+    "sha256": "fdcb978c76b660e0e43977bbf7487c812e6d42e965b0a73e3f5b4ba6981174c4",
+    "url": "https://kaikki.org/dictionary/downloads/ru/ru-extract.jsonl.gz"
+  },
+  "vi": {
+    "bytes": 34424532,
+    "last_modified": "Fri, 30 Oct 2026 20:51:15 GMT",
+    "lines": {
+      "vi": 44871
+    },
+    "sha256": "f2139c262f45cbe32dbc8e7478369fbc936ff6640deec0d2b6e7ad647d58f273",
+    "url": "https://kaikki.org/dictionary/downloads/vi/vi-extract.jsonl.gz"
+  }
+}

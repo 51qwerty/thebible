@@ -10,7 +10,9 @@ from github.com/curran-gehring/modern-brenton-septuagint (data/source/usfm), whi
 
 The Septuagint numbers some books differently from English Bibles (Psalms, Jeremiah, Daniel, Esther, Ezra-Nehemiah, ...).
 The LXX table in sources/versification/lxx.json (Copenhagen Alliance, CC BY-SA 4.0) moves each verse to the English
-number so that it lines up with the other texts. Verses with letters (4a, 4b) are joined into verse 4.
+number so that it lines up with the other texts. Verses with letters (4a, 4b) are joined into verse 4, with one exception:
+the Prologue of Sirach (the translator's foreword, raw verses 1 to 1g of chapter 1) is chapter 0 of Sirach, its verses numbered
+0:1, 0:2 ... in the source's own order (owner decision, 2026-12-22); the poem begins at 1h = Sirach 1:1.
 """
 import json
 import re
@@ -75,9 +77,25 @@ def parse(path):
 
 # Greek Daniel is "DanGr" in the tables. These Brenton verses are numbered as in the KJV and the Hebrew table's own entry
 # ("DAG 4:1-2 -> DAN 4:4-5") would move them: the text of Brenton Daniel 4:1-2 is the king's greeting, KJV Daniel 4:1-2.
-OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2)}
+OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2),
+             # The Greek puts the blessing of the throne after that of the depths, and the heavens before the angels; the table
+             # gives the English numbers, which would swap the two verses on the page. Numbered in the source's order.
+             ("DanGr", 3, 54): ("PrAzar", 1, 32), ("DanGr", 3, 55): ("PrAzar", 1, 33),
+             ("DanGr", 3, 58): ("PrAzar", 1, 36), ("DanGr", 3, 59): ("PrAzar", 1, 37)}
 
 
+# No verse may hold two passages of the source that are not one English verse, and verses of a chapter stay in the source's
+# order (owner decisions, 2026-12-23). Where the table cannot keep both, the Greek number is kept or the number follows the
+# source:
+#   Exodus 36:9-38: the table moves them to 39:2-30, where Brenton's own Exodus 39 already stands. They keep their numbers,
+#       as Exodus 37-39 do.
+#   1 Kings 20 and 21: the Greek has Naboth before the war with Syria. The table moves only 21 to 20; 20 goes to 21.
+#   Exodus 20:13-15 and 21:16-17: the Greek orders these commandments and laws differently; the table's numbers would
+#       reorder the text.
+#   Jeremiah 25:14-20 and 30 (Greek): the oracle on Elam, then (after other chapters) those on Edom, Ammon, Kedar and
+#       Damascus. The English Bible has all five in chapter 49, in the order Ammon, Edom, Damascus, Kedar, Elam. Chapter 49
+#       holds them in the Greek order: Elam is verses 1-7 and Greek 30:1-33 is verses 8-40 (RENUMBER). The page shows each
+#       verse's Greek number.
 # Chapters where the table of sources/versification/lxx.json (made for Rahlfs' numbering) does not describe Brenton's own
 # numbers. Each is placed under another chapter (or the same one) with its verse numbers unchanged. The evidence for each is
 # a verse-by-verse comparison with the KJV, run by scripts/verify/brenton.py (check "placement") and written in
@@ -90,14 +108,44 @@ OVERRIDES = {("DanGr", 4, 1): ("Dan", 4, 1), ("DanGr", 4, 2): ("Dan", 4, 2)}
 #       of its own and moves every verse down, so two verses fell into one.
 #   Ezra 17 (English Nehemiah 7): the table covers verses 1-72 and moves them one down at the end, leaving verse 73 in a
 #       chapter "Ezra 17"; Brenton's 17:69-73 are the KJV's Nehemiah 7:69-73 verse for verse.
-CHAPTER_IDENTITY = {("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13), ("Ezra", 17): ("Neh", 7)}
-VERSE_IDENTITY = {("Deut", 5, 17), ("Deut", 5, 18)}
+CHAPTER_IDENTITY = {("Exod", 36): ("Exod", 36), ("1Kgs", 20): ("1Kgs", 21), ("Deut", 29): ("Deut", 29), ("Ps", 12): ("Ps", 13), ("Ezra", 17): ("Neh", 7)}
+VERSE_IDENTITY = {("Deut", 5, 17), ("Deut", 5, 18), ("Exod", 20, 13), ("Exod", 20, 14), ("Exod", 20, 15),
+                  ("Exod", 21, 16), ("Exod", 21, 17)}
+
+# (book, chapter, first verse, last verse): (book, chapter, what is added to the verse number)
+RENUMBER = {("Jer", 25, 14, 20): ("Jer", 49, -13), ("Jer", 30, 1, 33): ("Jer", 49, 7)}
 
 
-def place(moves, usfm, book, c, v):
-    """English (book, chapter, verse) of a Brenton verse."""
+# The Prologue of Sirach. The USFM prints the foreword as verses 1, 1a ... 1g of chapter 1 and the first verse of the poem as 1h
+# (sources/brenton/SIRenglxxup.usfm). The verses of the chapter up to and including `last` become chapter 0 of the book,
+# numbered 1, 2 ... in file order; the label (labels.json) keeps the source's number ("1:1a").
+PROLOGUE = {"SIR": {"chapter": 1, "last": "1g"}}
+
+
+def prologue(usfm, verses):
+    """{(chapter, label): number in chapter 0} for the raw verses [(chapter, label), ...] of one file, in file order."""
+    rule = PROLOGUE.get(usfm)
+    if not rule:
+        return {}
+    out = {}
+    for c, lab in verses:
+        if c != rule["chapter"]:
+            continue
+        out[(c, lab)] = len(out) + 1
+        if lab == rule["last"]:
+            return out
+    raise ValueError(f"{usfm}: no verse {rule['last']} in chapter {rule['chapter']}")
+
+
+def place(moves, usfm, book, c, v, zero=None):
+    """English (book, chapter, verse) of a Brenton verse. `zero` is its number in chapter 0 if it is part of a prologue."""
+    if zero:
+        return book, 0, zero
     if (book, c) in CHAPTER_IDENTITY and usfm != "DAG":
         return (*CHAPTER_IDENTITY[(book, c)], v)
+    for (b, chapter, first, last), (b2, c2, shift) in RENUMBER.items():
+        if (book, c) == (b, chapter) and first <= v <= last:
+            return b2, c2, v + shift
     if (book, c, v) in VERSE_IDENTITY:
         return book, c, v
     if book == "Ps" and c == 151:
@@ -109,26 +157,29 @@ def place(moves, usfm, book, c, v):
     return ("Dan" if b2 == "DanGr" else b2), c2, max(v2, 1)
 
 
-def convert():
+def assemble(parsed):
+    """(books in tagged-1 form, labels) for [(usfm id, [(chapter, label, text)]), ...] in file order, each verse placed by `place`.
+    Shared with scripts/lxx_greek.py, which places Brenton's Greek text the same way."""
     moves = versify.table("lxx")
     new, own = {}, {}
-    for f in sorted(RAW.glob("*.usfm")):
-        usfm, verses = parse(f)
+    for usfm, verses in parsed:
         if usfm == "INT":
             continue
         book = USFM_TO_OSIS.get(usfm)
         if not book:
             print("skipped", usfm)
             continue
+        pro = prologue(usfm, [(c, lab) for c, lab, _ in verses])
         for c, lab, text in verses:
-            b2, c2, v2 = place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]))
+            b2, c2, v2 = place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]), pro.get((c, lab)))
             slot = new.setdefault(b2, {}).setdefault(c2, {})
             slot[v2] = (slot.get(v2, "") + " " + text).strip() if v2 in slot else text
             own.setdefault((b2, c2, v2), []).append((c, lab))
     labels = {}  # the Greek verse number, where it is not the English one: "Ps.51.1": "50:1-2"
     for (b, c, v), refs in own.items():
         nums = [(rc, int(re.match(r"\d+", rl)[0])) for rc, rl in refs]
-        if set(nums) != {(c, v)}:
+        # also where lettered verses (1b, 1c ...) were joined to the numbered verse (Esther's Additions), and the Prologue of Sirach
+        if set(nums) != {(c, v)} or any(rl != str(v) for _, rl in refs):
             f, z = refs[0], refs[-1]
             lab = f"{f[0]}:{f[1]}"
             if z != f:
@@ -138,6 +189,11 @@ def convert():
     for b, chs in new.items():
         books.append({"osisID": b, "chapters": [
             {"n": c, "verses": [{"n": v, "t": t} for v, t in sorted(vs.items())]} for c, vs in sorted(chs.items())]})
+    return books, labels
+
+
+def convert():
+    books, labels = assemble(parse(f) for f in sorted(RAW.glob("*.usfm")))
     commit = (RAW / "COMMIT").read_text().strip()
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "text.json").write_text(json.dumps({"format": "tagged-1", "books": books}, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

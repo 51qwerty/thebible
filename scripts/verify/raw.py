@@ -20,6 +20,9 @@ import zlib
 from pathlib import Path
 from xml.parsers import expat
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import errata as corrections  # noqa: E402  only the list of corrections, which it holds content/ to
+
 ROOT = Path(__file__).resolve().parent.parent.parent
 RULES = json.loads((ROOT / "config" / "verify" / "rules.json").read_text(encoding="utf-8"))
 BOOKS = ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam "
@@ -66,15 +69,31 @@ class Text:
         return {k: nsp("".join(v)) for k, v in self.verses.items()}
 
 
+def files_of(path, tails):
+    """(name, bytes) of the files with one of these endings in a file, a folder or a zip, in name order."""
+    if path.is_dir():
+        return [(f.name, f.read_bytes()) for f in sorted(path.rglob("*")) if f.is_file() and f.suffix.lower() in tails]
+    if path.suffix.lower() == ".zip":
+        with zipfile.ZipFile(path) as z:
+            return [(n, z.read(n)) for n in sorted(z.namelist()) if n.lower().endswith(tails) and "__MACOSX" not in n
+                    and not re.search(r"metadata|vernacular|booknames", n, re.I)]
+    return [(path.name, path.read_bytes())]
+
+
 def parse(path, start, end, data):
     p = expat.ParserCreate()
     p.buffer_text = True
     p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, data
+    if path.suffix.lower() == ".zip":
+        (_, raw), = files_of(path, (".xml",))
+        p.Parse(raw, True)
+        return
     with open(path, "rb") as f:
         p.ParseFile(f)
 
 
-def read_xml(path, fmt):
+def read_xml(path, fmt, drop=()):
+    """`drop` (USFX): the item's books.drop, elements such as "s" or paragraphs such as "p:sp" whose words are not verse text."""
     rules, t = RULES[fmt], Text()
     skip, block, headings = set(rules["skip"]), set(rules["block"]), set(rules["heading_elements"])
     stack = []  # (name, attributes, what it did)
@@ -137,7 +156,7 @@ def read_xml(path, fmt):
         if name in block:
             t.add(" ")
         ids = []
-        if t.cur:
+        if t.cur and not (drop and any(n in drop or f"{n}:{style(x)}" in drop for n, x in [(name, a), *((n, x) for n, x, _ in stack)])):
             if name == "w" and fmt == "usfx":
                 ids = strongs(a.get("s") or a.get("strong") or a.get("lemma"))
             elif name == "w" and fmt == "osis" and "strong" in (a.get("lemma") or "").lower():
@@ -165,6 +184,9 @@ def read_xml(path, fmt):
     def data(s):
         if state["skip"]:
             return
+        if drop and any(n in drop or f"{n}:{style(a)}" in drop for n, a, _ in stack):
+            t.add(" ")
+            return
         if t.cur:
             # inside a verse an OSIS heading is kept only if it is part of the text ("canonical")
             if fmt == "osis" and any(n == "title" and a.get("canonical") != "true" for n, a, _ in stack):
@@ -188,10 +210,128 @@ def read_xml(path, fmt):
         if state["book"] is None and fmt == "usfx":
             t.excluded["front matter"] += len(s.split())
             return
+        if fmt == "usfx" and not t.last and not state["chapter"]:   # a book's introduction, before its first chapter
+            t.excluded["book introduction"] += len(s.split())
+            return
         t.faults.append(f"text outside any verse after {t.last or (state['book'], state['chapter'])}: {s.strip()[:50]!r} "
                         f"in {'/'.join(n for n, _, _ in stack[-3:])}")
 
     parse(path, start, end, data)
+    return t
+
+
+# ---- USX and USFM (written from the format descriptions, not from convert.py) -----------------------------------
+HEADINGS = set("id ide usfm sts rem h h1 h2 h3 toc1 toc2 toc3 toca1 toca2 toca3 mt mt1 mt2 mt3 mt4 mte mte1 mte2 ms ms1 ms2 ms3 mr "
+               "s s1 s2 s3 s4 s5 sr r sp qa cl cd cp periph lit imt imt1 imt2 is is1 is2 ip ipi im imi ipq imq ipr iq iq1 iq2 "
+               "ili ili1 ili2 iot io io1 io2 io3 ior iex ib ie esb esbe".split())
+NOTE_STYLES = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt", "fm"}  # fm: a footnote caller mark
+
+
+def read_usfm(path):
+    t = Text()
+    for name, raw in files_of(path, (".usfm", ".sfm", ".ptx")):
+        text = raw.decode("utf-8-sig")
+        text = re.sub(r"\\(f|fe|ef|x|ex|fig|va|vp|ca|cp|pro|rq)\b.*?\\\1\*", "", text, flags=re.S)  # notes, number variants
+        text = re.sub(r"\\\+?w\s([^\\|]*)(\|[^\\]*)?\\\+?w\*",                                   # words: the text; its numbers aside
+                      lambda m: m[1] + "\x01" + " ".join(strongs(m[2] or "")) + "\x01", text)
+        text = re.sub(r"\\[A-Za-z0-9-]+\s*(\|[^\\]*)?\\\*", "", text)                           # milestones
+        book, chapter = None, 0
+        for line in text.splitlines():
+            m = re.match(r"\\(\+?[A-Za-z][A-Za-z0-9]*)\s?(.*)", line)
+            if m and m[1] == "id":
+                code = m[2].split()[0].upper() if m[2].split() else ""
+                book = USFM.get(code)
+                t.cur = t.last = None
+                if not book and code not in RULES["usfx"]["not_scripture"]:
+                    t.faults.append(f"{name}: book {code!r} is unknown")
+                chapter = 0
+                continue
+            if m and m[1] in HEADINGS and m[1] != "id":
+                continue
+            if m and m[1] == "c":
+                chapter = int(re.match(r"\s*(\d+)", m[2])[1])
+                t.cur = t.last = None
+                continue
+            # verse markers can stand anywhere in a line
+            for piece in re.split(r"(\\v\s+\S+)", line):
+                v = re.match(r"\\v\s+(\d+)", piece)
+                if v:
+                    t.start(book, chapter, int(v[1]))
+                else:
+                    if t.cur:
+                        t.ids[t.cur] += [n for g in re.findall(r"\x01([^\x01]*)\x01", piece) for n in g.split()]
+                    t.add(" " + re.sub(r"\x01[^\x01]*\x01", "", re.sub(r"\\\+?[A-Za-z][A-Za-z0-9-]*(?:\*| ?)", "", piece)))
+            t.add(" ")
+    return t
+
+
+def default_publication(path):
+    """The book files a Digital Bible Library zip lists for its default publication, or None where it lists none."""
+    if not zipfile.is_zipfile(path):
+        return None
+    with zipfile.ZipFile(path) as z:
+        meta = z.read("metadata.xml").decode("utf-8-sig") if "metadata.xml" in z.namelist() else ""
+    found = [p for p in re.findall(r"<publication\b[^>]*>.*?</publication>", meta, re.S) if 'default="true"' in p.split(">")[0]]
+    return set(re.findall(r'<content\b[^>]*\bsrc="([^"]+)"', found[0])) or None if found else None
+
+
+def read_usx(path):
+    t = Text()
+    listed = default_publication(path)
+    for name, raw in [f for f in files_of(path, (".usx",)) if not listed or f[0] in listed]:
+        state = {"book": None, "chapter": 0, "skip": 0, "heading": 0}
+        stack = []
+
+        def start(tag, a):
+            if state["skip"] or tag in ("note", "figure", "ms", "optbreak") or (tag == "char" and a.get("style") in NOTE_STYLES):
+                state["skip"] += 1
+                stack.append("skip")
+                return
+            if tag == "para" and a.get("style") in HEADINGS:
+                state["skip"] += 1
+                stack.append("skip")
+                return
+            stack.append(tag)
+            if tag == "book":
+                code = a.get("code", "").upper()
+                state.update(book=USFM.get(code), chapter=0)
+                t.cur = t.last = None
+                if not state["book"] and code not in RULES["usfx"]["not_scripture"]:
+                    t.faults.append(f"{name}: book {code!r} is unknown")
+                state["skip"] += 1
+                stack[-1] = "skip"
+            elif tag == "chapter":
+                if a.get("number"):
+                    state["chapter"] = int(re.match(r"\d+", a["number"])[0])
+                t.cur = t.last = None if a.get("number") else t.cur
+            elif tag == "verse":
+                if a.get("eid"):
+                    t.cur = None
+                else:
+                    t.start(state["book"], state["chapter"], int(re.match(r"\d+", a["number"])[0]))
+            elif tag == "char" and a.get("style") == "w" and a.get("strong"):
+                t.ids[t.cur] += strongs(a["strong"]) if t.cur else []
+            elif tag == "para" and a.get("style") in ("lh", "lf") and t.cur is None and t.last:
+                t.cur = t.last
+                t.add(" ")
+            elif tag in ("para", "row", "cell"):
+                t.add(" ")
+
+        def end(tag):
+            what = stack.pop()
+            if what == "skip":
+                state["skip"] -= 1
+            elif what in ("para", "row", "cell"):
+                t.add(" ")
+
+        def data(s):
+            if not state["skip"]:
+                t.add(s)
+
+        p = expat.ParserCreate()
+        p.buffer_text = True
+        p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, data
+        p.Parse(raw.lstrip(b"\xef\xbb\xbf"), True)
     return t
 
 
@@ -220,6 +360,42 @@ def read_json(path, fmt):
                 if v.get("verseId"):
                     t.start(book, int(v["chapterId"]), int(v["verseId"]))
                     t.add(v.get("text") or "")
+    return t
+
+
+# The 73 books of scrollmapper's Crampon file (the Vulgate's order, with the seven deuterocanonical books among the others),
+# written out here and not taken from the importer
+CRAMPON_ORDER = ("Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Tob Jdt Esth 1Macc 2Macc Job Ps Prov Eccl "
+                 "Song Wis Sir Isa Jer Lam Bar Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts "
+                 "Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev").split()
+
+
+# Files whose books are in an order of their own, by file name (two of them have 78 books), written out here too
+_NT = BOOKS[39:]
+FILE_ORDERS = {
+    "CSlElizabeth": (BOOKS[:14] + ["PrMan", "Ezra", "Neh", "1Esd", "Tob", "Jdt"] + BOOKS[16:22] + ["Wis", "Sir", "Isa", "Jer", "Lam", "EpJer", "Bar"]
+                     + BOOKS[25:39] + ["1Macc", "2Macc", "3Macc", "2Esd"] + _NT[:5] + _NT[19:26] + _NT[5:19] + _NT[26:]),
+    "FinBiblia": (BOOKS[:39] + "Tob Jdt EsthGr Wis Sir Bar PrAzar Sus Bel 1Macc 2Macc 1Esd PrMan Ps151 3Macc 2Esd 4Macc".split() + _NT),
+    "Wycliffe": (BOOKS[:16] + ["Tob", "Jdt"] + BOOKS[16:22] + ["Wis", "Sir"] + BOOKS[22:25] + ["Bar"] + BOOKS[25:39] + ["1Macc", "2Macc"]
+                 + _NT + ["PrMan", "1Esd", "2Esd", "Ps151", "EpLao"]),
+}
+
+
+def read_scrollmapper(path):
+    """scrollmapper/bible_databases: {"books": [{"name", "chapters": [{"chapter", "verses": [{"verse", "text"}]}]}]}.
+    Books are taken by their place in the file, not by name (this reader is meant to catch a wrong name reading), and the
+    file must have either the 66 books of the Protestant canon in order or the 73 of CRAMPON_ORDER. Brackets stay in the text."""
+    t = Text()
+    books = json.loads(path.read_text(encoding="utf-8"))["books"]
+    order = FILE_ORDERS.get(path.stem) or {66: BOOKS, 73: CRAMPON_ORDER}.get(len(books))
+    if not order or len(order) != len(books):
+        t.faults.append(f"{len(books)} books in the file, which is not the number expected")
+        return t
+    for n, b in enumerate(books):
+        for ch in b["chapters"]:
+            for v in ch["verses"]:
+                t.start(order[n], int(ch["chapter"]), int(v["verse"]))
+                t.add(v.get("text") or "")
     return t
 
 
@@ -368,19 +544,32 @@ def _where(a, b):
 
 def bibles(ids, tally):
     reg = json.loads((ROOT / "config" / "sources.json").read_text(encoding="utf-8"))
+    for frag in sorted((ROOT / "config" / "sources.d").glob("*.json")):   # the items of each import task (INFRA-02)
+        part = json.loads(frag.read_text(encoding="utf-8"))
+        reg["items"] += part if isinstance(part, list) else part.get("items", [])
     for it in reg["items"]:
         if it["type"] not in ("bible", "translation", "original") or not it.get("enabled", True) or ids and it["id"] not in ids:
             continue
         path = ROOT / "sources" / it["repo"] / ("" if it["path"] == "." else it["path"])
         fmt = it["format"]
+        if it.get("sha256") and path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() != it["sha256"]:
+            yield it["id"], 0, [f"{path.relative_to(ROOT)} is not the file whose SHA-256 is pinned in config/sources.json"]
+            continue
+        if fmt == "usfx-lxx":  # renumbered on import, so labels differ from the file; scripts/verify/lxx_greek.py compares it, in every build
+            print(f"{it['id']:18} {'':6} see scripts/verify/lxx_greek.py")
+            continue
         if fmt in ("usfx", "osis", "zefania"):
-            raw = read_xml(path, fmt)
+            raw = read_xml(path, fmt, (it.get("books") or {}).get("drop") or ())
+        elif fmt in ("usx", "usfm"):
+            raw = {"usx": read_usx, "usfm": read_usfm}[fmt](path)
         elif fmt in ("fordham-json", "freebible-json"):
             raw = read_json(path, fmt)
+        elif fmt == "scrollmapper":
+            raw = read_scrollmapper(path)
         else:
             raw = {"morphgnt": read_morphgnt, "morphhb": read_morphhb}[fmt](path)
         content = content_verses(ROOT / "content" / it["type"] / it["id"] / "text.generated.json")
-        yield it["id"], len(content), compare(raw, content, it.get("errata", {}), tally)
+        yield it["id"], len(content), compare(raw, content, corrections.verses("text/" + it["id"]), tally)
     path = ROOT / "content" / "original" / "nestle1904" / "text.json"
     source = ROOT / "sources" / "nestle1904" / "Nestle1904.csv"
     if source.exists() and (not ids or "nestle1904" in ids):
@@ -502,14 +691,14 @@ def commentary(tally):
     yield "treasury-of-david", len(data), faults
 
 
-# the codes Smith's scripRef passages use for the books named in config/smith-errata.json
+# the codes Smith's scripRef passages use for the books named in config/errata.tsv
 SMITH_BOOKS = dict(zip("Gen Exod Num Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Isa Jer Amos Zech Matt Mark Luke Acts Rom".split(),
                        "ge ex nu jos jud ru 1sa 2sa 1ki 2ki 1ch 2ch ezr isa jer am zec mt mr lu ac ro".split()))
 
 
 def smith_errata(word, body, rows, used):
-    """The corrections listed in config/smith-errata.json, made to the source's own reference labels. A reference that
-    should not have changed makes content/ differ, so it fails the comparison."""
+    """The source's reference labels stay as printed; each one listed in config/errata.tsv is followed by the
+    declared addition "[corrected: ...]". Anything else added or changed in content/ fails the comparison."""
     for n, (heading, book, wrong, right) in enumerate(rows):
         if heading.upper() != word.upper():
             continue
@@ -523,14 +712,18 @@ def smith_errata(word, body, rows, used):
             label = re.sub(rf"(?<!\d){chapter}:", f"{to}:", m[4])
             if corrected != verses:
                 label = re.sub(rf"(?<=:){verses}(?!\d)", corrected, label)
-            return m[1] + label
+            if label == m[4]:  # a label without its chapter
+                label = f"{to}:{corrected}"
+            elif f"{to}:" in label:
+                label = label[label.index(f"{to}:"):]
+            return f"{m[1]}{m[4]} [corrected: {label}]"
 
         body = re.sub(r'(<scripRef passage="%s (\d+):(\d+)[^"]*">)([^<]*)' % SMITH_BOOKS[book], fix, body)
     return body
 
 
 def dictionaries(tally):
-    errata = json.loads((ROOT / "config" / "smith-errata.json").read_text(encoding="utf-8"))["errata"]
+    errata = corrections.references()
     for item, module in (("torrey", "Torrey"), ("smith", "Smith")):
         idx, dat, faults = member(module, ".idx"), member(module, ".dat"), []
         want, used = [], set()
@@ -545,7 +738,7 @@ def dictionaries(tally):
                 want.append((decode(key), s))
         # entries filed under the same letters are one entry on the site, in source order, each under an added heading
         if item == "smith":
-            faults += [f"config/smith-errata.json: {e[0]} {e[1]} {e[2]} is not in the source"
+            faults += [f"config/errata.tsv: {e[0]} {e[1]} {e[2]} is not in the source"
                        for n, e in enumerate(errata) if n not in used]
         groups = {}
         for key, s in want:

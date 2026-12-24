@@ -5,5 +5,20 @@
  {"item": "bpm", "match": "'Oração de Jesus, filho de Sirac\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},
  {"item": "bes", "match": "^text outside any verse after \\('\\w+', \\d+\\): .* in usfx/book/p$", "count": 159, "reason": "Paragraphs before a first verse: the chapter named in words ('Génesis dos.') and psalm superscriptions."},
  {"item": "tftp", "match": "'Deus e vence o mal da sociedade humana\\.'", "reason": "The end of a chapter heading that the source closes too early (before 1 John 5:1)."},
- {"item": "tftp", "match": "'da maneira como você se comporta\\.'", "reason": "The end of a book heading that the source closes too early (before 3 John 1)."}
+ {"item": "tftp", "match": "'da maneira como você se comporta\\.'", "reason": "The end of a book heading that the source closes too early (before 3 John 1)."},
+ {"item": "arb-vd", "match": "^text outside any verse after \\('Neh', 7\\): '\\(إلى عدد73\\)'", "reason": "Part of the printed chapter heading ('chapter seven, to verse 73'), not Scripture. Left out."},
+ {"item": "arb-vd", "match": "^text outside any verse after \\('Neh', 8\\): ", "reason": "The last clause of Nehemiah 7:73, printed under the heading of chapter 8. The item's errata puts it back in 7:73."},
+ {"item": "arb-vd", "match": "^text outside any verse after \\('Jer', 39\\): ", "reason": "The last clause of Jeremiah 38:28, printed under the heading of chapter 39. The item's errata puts it back in 38:28."},
+ {"item": "swhulb", "match": "^text outside any verse after \\('Ps', 28\\): 'Zaburi ya Daudi\\. Kwako,'", "reason": "The psalm title with the first word of verse 1 (Kwako, 'to you') at its end. The word is put back in Psalm 28:1 by the item's errata; the title is left out."},
+ {"item": "swhulb", "match": "^text outside any verse after \\('Ps', \\d+\\): ", "count": 108, "reason": "Psalm titles, and the letter heading before Psalm 119:1. All read on 2026-12-22: no verse text among them except in Psalm 28 (above)."},
+ {"item": "swhulb", "match": "^text outside any verse after \\('1Sam', [359]\\): ", "count": 3, "reason": "Stray labels in the file: '4', '1 Sammweli 5: 1-3', 'Samweli 9: 1-2'."},
+ {"item": "irv-bn", "match": "^text outside any verse after \\('Ps', (22|30|39)\\): ", "count": 3, "reason": "The second line of three psalm titles, set as a poetry line. Psalm titles are left out, as in the other texts."},
+ {"item": "irv-bn", "match": "^text outside any verse after \\('Prov', 9\\): ", "reason": "The second line of the heading of Proverbs 9 ('and the invitation of folly')."},
+ {"item": "irv-bn", "match": "^text outside any verse after \\('Song', 5\\): ", "reason": "A speaker label ('friends')."},
+ {"item": "diodati", "match": "'Il carico di Damasco'", "reason": "A title the file sets before Isaiah 17:1, outside any verse. Left out."},
+ {"item": "diodati", "match": "'Il carico della Valle'", "reason": "A title the file sets before Isaiah 22:1, outside any verse. Left out."},
+ {"item": "diodati", "match": "'della visione\\.'", "reason": "The end of the same title, after its cross-reference."},
+ {"item": "ulb-ilo", "match": "'Para iti panguloen ti musiko; naisimpa iti estilo ", "reason": "The title of Psalm 9, set as a plain paragraph."},
+ {"item": "ulb-ilo", "match": "'Maikapat a Libro\\. Kararag ni Moises", "reason": "The book division and title of Psalm 90, set as a plain paragraph."},
+ {"item": "ulb-ilo", "match": "'Matthew 20: 1", "reason": "A reference line typed before Matthew 20:1; not Scripture."}
 ]

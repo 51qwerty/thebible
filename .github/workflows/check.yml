@@ -28,4 +28,6 @@ jobs:
           python scripts/sources.py import --force
           python scripts/sword.py import
           python scripts/dictionaries.py import
+          python scripts/calvin.py import
+          python scripts/rashi.py import
           python scripts/verify/unchanged.py

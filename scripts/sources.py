@@ -12,7 +12,7 @@ The upstream files are kept in this repository under sources/<repo>/, so convert
 the upstream still existing. The network is only needed to add a text or to move to a newer pinned commit: `git`
 fetches it into .cache/ and the files are copied into sources/. The license and source links written into each
 content/<type>/<id>/meta.json point at the pinned commit. To fetch from your own fork, set its URL under "forks" in
-config/sources.json (see docs/SOURCES.md).
+config/sources.json and config/sources.d/*.json (see docs/SOURCES.md).
 """
 import argparse
 import datetime
@@ -27,12 +27,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commentary  # noqa: E402
 import convert  # noqa: E402
+import errata as corrections  # noqa: E402
 import parallels  # noqa: E402
 import versify  # noqa: E402
 from canon import NAMES, OT, ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REG = ROOT / "config" / "sources.json"
+FRAG = ROOT / "config" / "sources.d"  # one JSON file per import task; merged by load()
+_PARTS = {}   # fragment file name -> its other keys
+_OWNER = {}   # "item:<id>" / "repo:<key>" -> fragment file name, for entries that did not come from sources.json
 CACHE = ROOT / ".cache" / "sources"  # scratch git clones, only used while downloading
 RAW = ROOT / "sources"  # committed copies of the upstream files
 CONTENT = ROOT / "content"
@@ -48,12 +52,56 @@ def generated(item):
 
 
 # ---- registry ----------------------------------------------------------------------------------------------------
+def fragment_files():
+    return sorted(FRAG.glob("*.json")) if FRAG.is_dir() else []
+
+
 def load():
-    return json.loads(REG.read_text(encoding="utf-8"))
+    """The registry: config/sources.json plus the items (and repos) of config/sources.d/*.json in file-name order.
+
+    A fragment is {"items": [...], "repos": {...}} (both optional) or a bare list of items. Fragment items go after the
+    main items. A repeated item id, or a repeated repo key, stops the run. `save` writes each part back to its own file.
+    """
+    reg = json.loads(REG.read_text(encoding="utf-8"))
+    owner = {i["id"]: REG.name for i in reg["items"]}
+    repo_owner = {k: REG.name for k in reg.get("repos", {})}
+    _PARTS.clear()
+    for f in fragment_files():
+        frag = json.loads(f.read_text(encoding="utf-8"))
+        if isinstance(frag, list):
+            frag = {"items": frag}
+        _PARTS[f.name] = {k: v for k, v in frag.items() if k not in ("items", "repos")}
+        for it in frag.get("items", []):
+            if it["id"] in owner:
+                sys.exit(f"Duplicate item id {it['id']!r}: in {owner[it['id']]} and {f.name}.")
+            owner[it["id"]] = f.name
+            reg["items"].append(it)
+        for k, r in (frag.get("repos") or {}).items():
+            if k in repo_owner:
+                sys.exit(f"Duplicate repo key {k!r}: in {repo_owner[k]} and {f.name}.")
+            repo_owner[k] = f.name
+            reg.setdefault("repos", {})[k] = r
+    _OWNER.clear()
+    _OWNER.update({"item:" + i: n for i, n in owner.items() if n != REG.name})
+    _OWNER.update({"repo:" + k: n for k, n in repo_owner.items() if n != REG.name})
+    return reg
 
 
 def save(reg):
-    REG.write_text(json.dumps(reg, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    """Write the main file without fragment items or repos; write each fragment back with its own entries."""
+    main = dict(reg)
+    main["items"] = [i for i in reg["items"] if "item:" + i["id"] not in _OWNER]
+    main["repos"] = {k: r for k, r in reg.get("repos", {}).items() if "repo:" + k not in _OWNER}
+    REG.write_text(json.dumps(main, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    for f in fragment_files():
+        frag = dict(_PARTS.get(f.name, {}))
+        frag["items"] = [i for i in reg["items"] if _OWNER.get("item:" + i["id"]) == f.name]
+        repos = {k: r for k, r in reg.get("repos", {}).items() if _OWNER.get("repo:" + k) == f.name}
+        if repos:
+            frag["repos"] = repos
+        text = json.dumps(frag, ensure_ascii=False, indent=1) + "\n"
+        if f.read_text(encoding="utf-8") != text and (frag["items"] or repos):
+            f.write_text(text, encoding="utf-8")
 
 
 def repo_url(reg, key):
@@ -93,7 +141,29 @@ def source_path(item):
 
 
 # ---- fetch -------------------------------------------------------------------------------------------------------
+def fetch_download(reg, key):
+    """A "repo" that is one file on a web site (eBible's USFX zips): `download` is the file name, `url` where it is, `ref`
+    its SHA-256 as downloaded, and `extract` the members to unpack beside it. The zip is kept as downloaded."""
+    import urllib.request
+    import zipfile
+    r = reg["repos"][key]
+    data = urllib.request.urlopen(urllib.request.Request(r["url"], headers={"User-Agent": "bible-study-catalogue-script"}), timeout=120).read()
+    if hashlib.sha256(data).hexdigest() != r["ref"]:
+        sys.exit(f"{key}: {r['url']} has SHA-256 {hashlib.sha256(data).hexdigest()}, but config/sources.json pins {r['ref']}")
+    shutil.rmtree(RAW / key, ignore_errors=True)
+    (RAW / key).mkdir(parents=True)
+    (RAW / key / r["download"]).write_bytes(data)
+    with zipfile.ZipFile(RAW / key / r["download"]) as z:
+        for name in r["extract"]:
+            if "/" in name or "\\" in name or name.startswith("."):
+                sys.exit(f"{key}: refusing to unpack {name!r}")
+            (RAW / key / name).write_bytes(z.read(name))
+    (RAW / key / "COMMIT").write_text(r["ref"] + "\n", encoding="utf-8")
+
+
 def fetch_repo(reg, key, items):
+    if reg["repos"][key].get("download"):
+        return fetch_download(reg, key)
     sha = reg["repos"][key]["ref"]
     url = repo_url(reg, key)
     d = CACHE / key
@@ -178,6 +248,8 @@ def coverage(tagged):
 
 
 def blob_url(reg, it):
+    if reg["repos"][it["repo"]].get("download"):
+        return reg["repos"][it["repo"]]["url"]
     base = repo_url(reg, it["repo"])   # the fork when one is configured: that is where the pinned commit lives
     sha = reg["repos"][it["repo"]]["ref"]
     kind = "tree" if it["path"] == "." or it["format"] in ("fordham-json", "freebible-json", "morphgnt", "morphhb") else "blob"
@@ -186,16 +258,19 @@ def blob_url(reg, it):
 
 def build_key(reg, it):
     h = hashlib.sha1()
-    h.update(json.dumps(it, sort_keys=True).encode())
+    fixed = corrections.verses("text/" + it["id"])  # config/errata.tsv: a changed row imports the text again
+    h.update(json.dumps({**it, "errata": fixed} if fixed else it, sort_keys=True).encode())
     h.update(reg["repos"][it["repo"]]["ref"].encode())
     code = {"commentary": ("commentary.py",), "parallels": ("parallels.py", "versify.py")}.get(it["type"], ("convert.py",))
+    if it["format"] == "usfx-lxx":
+        code += ("lxx_greek.py", "import_brenton.py", "versify.py")
     for f in (*code, "canon.py"):
         h.update((Path(__file__).resolve().parent / f).read_bytes())
     return h.hexdigest()[:12]
 
 
 def apply_errata(tagged, errata):
-    """Replace verses the source file has wrong: {"1Sam.17.20": "text"} in config/sources.json."""
+    """Replace verses the source file has wrong: {"1Sam.17.20": "text"}, from config/errata.tsv."""
     left = dict(errata)
     for b in tagged["books"]:
         for ch in b["chapters"]:
@@ -296,17 +371,22 @@ def import_item(reg, it, force=False, adopt=False):
         print(f"  {it['id']}: {len(data['groups']):,} groups, {len(data['unmapped'])} unmapped, {(d / GENPAR).stat().st_size / 1e6:.1f} MB")
         return True
 
-    red, extra = {}, {}
-    if fmt in ("usfx", "zefania", "osis"):
-        tagged, red, info = convert.convert_bible(src, fmt)
+    red, extra, extra_files = {}, {}, {}
+    if fmt in ("usfx", "zefania", "osis", "usx", "usfm"):
+        tagged, red, info = convert.convert_bible(src, fmt, it.get("books"))
         for w in info["warnings"][:3]:
             print(f"    note: {w}")
+    elif fmt == "usfx-lxx":  # LANG-02: Brenton's Greek text, placed as the English Brenton is (scripts/lxx_greek.py)
+        import lxx_greek
+        tagged, extra_files["labels.json"] = lxx_greek.to_tagged(src)
     elif fmt == "fordham-json":
         tagged = convert.fordham_to_tagged(src)
     elif fmt == "morphhb":
         tagged = convert.morphhb_to_tagged(src)
     elif fmt == "freebible-json":
         tagged = convert.freebible_to_tagged(src)
+    elif fmt == "scrollmapper":
+        tagged = convert.scrollmapper_to_tagged(src)
     elif fmt == "morphgnt":
         bridge = {}
         bf = CONTENT / it["bridge_from"] / "text.json" if it.get("bridge_from") else None
@@ -322,10 +402,12 @@ def import_item(reg, it, force=False, adopt=False):
     else:
         sys.exit(f"{it['id']}: unknown format {fmt}")
 
-    apply_errata(tagged, it.get("errata", {}))
+    apply_errata(tagged, corrections.verses("text/" + it["id"]))
     cov, partial = coverage(tagged)
     d.mkdir(parents=True, exist_ok=True)
     write_json(d / GEN, tagged)
+    for name, data in extra_files.items():
+        write_json(d / name, data)
     for stale in (d / GENRED,):
         stale.unlink(missing_ok=True)
     if red:
@@ -345,6 +427,7 @@ def write_meta(reg, it, mf, key, file, **extra):
     r = reg["repos"][it["repo"]]
     meta = {k: it[k] for k in ("id", "type", "name", "short", "lang", "region", "script", "year", "license", "license_url", "license_url_2",
                               "attribution", "description", "tagging", "share_alike", "machine_translation", "order", "versification", "rights") if k in it}
+    meta.update({k: it[k] for k in ("via", "via_url", "publisher", "publisher_url") if it.get(k)})
     meta.update(
         source=f"{r['url'].split('github.com/')[-1]} · {it['path']}" if it["path"] != "." else r["url"].split("github.com/")[-1],
         source_url=blob_url(reg, it), repo_url=r["url"], commit=r["ref"], path=it["path"],
@@ -387,7 +470,7 @@ def cmd_status(a):
 def cmd_pin(a):
     reg = load()
     for key, r in reg["repos"].items():
-        if a.repo and key != a.repo:
+        if a.repo and key != a.repo or r.get("download"):   # a downloaded file has no upstream HEAD: its SHA-256 is the pin
             continue
         ref = a.ref or "HEAD"
         url = repo_url(reg, key)   # follows the fork when one is configured
@@ -404,6 +487,13 @@ def cmd_pin(a):
     reg["checked"] = datetime.date.today().isoformat()
     save(reg)
     print("Registry updated. Re-run `sync`, check the texts, then commit config/sources.json.")
+
+
+def via_note(it):
+    """INFRA-01: ' Obtained through <via>.' (linked) for an item that came through another site; empty for any other item."""
+    if not it.get("via"):
+        return ""
+    return f" Obtained through [{it['via']}]({it['via_url']})." if it.get("via_url") else f" Obtained through {it['via']}."
 
 
 def cmd_notices(a):
@@ -424,7 +514,11 @@ def cmd_notices(a):
     out += ["", "## Texts", "", "| Text | Language | License | Source (pinned) |", "|---|---|---|---|"]
     for it in sorted(its, key=lambda i: (i["lang"], i["name"])):
         lic = f"[{it['license']}]({it['license_url']})" if it.get("license_url") else it["license"]
-        out.append(f"| {it['name']} (`{it['id']}`) | {it['lang']} | {lic} | [{it['path'] if it['path'] != '.' else it['repo']}]({blob_url(reg, it)}) |")
+        out.append(f"| {it['name']} (`{it['id']}`) | {it['lang']} | {lic} | [{it['path'] if it['path'] != '.' else it['repo']}]({blob_url(reg, it)}){via_note(it)} |")
+    noted = [i for i in its if i.get("note")]
+    if noted:
+        out += ["", "## Notes on particular texts", "", "The Sources pane shows the same notes under each text.", ""]
+        out += [f"- **{i['name']}.** {i['note']}" for i in sorted(noted, key=lambda i: i["name"])]
     sa = [i for i in its if i.get("share_alike")]
     if sa:
         out += ["", "## Share-alike texts", "",
@@ -441,27 +535,51 @@ def cmd_notices(a):
     sword = [m for m in sword if str(m.get("source", "")).startswith("CrossWire")]
     out += ["", "## From CrossWire SWORD modules", "", "Module files are kept in `sources/sword/` (`scripts/sword.py`). Public domain is CrossWire's statement.", ""]
     out += [f"- **{m['name']}.** {m.get('attribution', '')}" for m in sword]
+    other = [json.loads((CONTENT / "commentary" / i / "meta.json").read_text(encoding="utf-8")) for i in ("calvin", "rashi")]
+    out += ["", "## Calvin and Rashi", "",
+            "Files are kept in `sources/tcp-calvin/` (`scripts/calvin.py`) and `sources/sefaria-rashi/` (`scripts/rashi.py`), "
+            "pinned by SHA-256 in `config/`.", ""]
+    out += [f"- **{m['name']}.** {m['license']}. {m.get('attribution', '')} Source: {m['source_url']}" for m in other]
     words = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("lexicon/*/meta.json"))]
-    extra = [json.loads(p.read_text(encoding="utf-8")) for kind in ("lexica", "map", "guide")
+    extra = [json.loads(p.read_text(encoding="utf-8")) for kind in ("lexica", "map", "guide", "notes", "wordlist")
              for p in sorted(CONTENT.glob(f"{kind}/*/meta.json"))]
-    out += ["", "## Lexicons, places and reading guides", "",
+    out += ["", "## Lexicons, places, reading guides and notes", "",
             "Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, "
             "with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are "
-            "converted and reformatted here; the places data is also shortened.", ""]
+            "converted and reformatted here; the places data is also shortened. The translators' and study notes are kept in "
+            "`sources/unfoldingword-*` and `sources/tyndale-notes*`, pinned by commit in `config/notes.json` (`scripts/studynotes.py`). Books are "
+            "kept in `sources/books/`, pinned in `config/books.json` (`scripts/books.py`).", ""]
+    extra += [m for m in words if m.get("managed") == "studynotes"]  # Biblica's dictionary (OB-03)
     for m in extra:
         lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
         src = f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "") if m.get("source_url") else ""
         out.append(f"- **{m['name']}.** {lic}. {m.get('attribution', '')}{src}")
+    out += ["", "## Background texts (not Scripture)", "",
+            "Raw TEI files are kept in `sources/background/` (`scripts/import_background.py`).", ""]
+    for p in sorted(CONTENT.glob("background/*/meta.json")):
+        m = json.loads(p.read_text(encoding="utf-8"))
+        if m.get("managed") == "ccel":  # listed in the CCEL section below
+            continue
+        out.append(f"- **{m['name']}.** [{m['license']}]({m['license_url']}). {m['attribution']} Source: {m['source_url']} at `{m['commit'][:12]}` "
+                   "(also OpenGreekAndLatin/First1KGreek).")
     out += ["", "## Dictionaries for other languages", "", "Originals are kept in `sources/dictionaries/` (`scripts/dictionaries.py`).", ""]
     out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}" for m in words if m.get("managed") == "dictionaries"]
+    out += ["", "## Encyclopedia, lexicons and handbooks", "",
+            "Originals are kept in `sources/isbe/` and `sources/ubs-dictionaries/`, pinned by SHA-256 in `config/articles.json` "
+            "(`scripts/articles.py`). They are converted and reformatted here. The CC BY-SA ones may be copied, changed and "
+            "redistributed if you credit the source, say what you changed and use the same license.", ""]
+    out += [f"- **{m['name']}.** {m.get('license', '')}. {m.get('attribution', '')}"
+            + (f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "")) for m in words if m.get("managed") == "articles"]
     out += ["", "## Verse numbering tables", "",
             "Used by `scripts/build.py` to show every text under English (KJV) verse numbers: "
             "[Copenhagen Alliance versification-specification](https://github.com/Copenhagen-Alliance/versification-specification) "
             "(data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0)."]
+    import ccel
+    out += ccel.notice_lines()  # CCEL-01: works from the Christian Classics Ethereal Library, from config/ccel/
     out += ["", "## Credit lines", ""]
     for it in sorted(its, key=lambda i: i["name"]):
         if it.get("attribution"):
-            out += [f"**{it['name']}.** {it['attribution']}", ""]
+            out += [f"**{it['name']}.** {it['attribution']}{via_note(it)}", ""]
     (ROOT / "NOTICE.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("Wrote NOTICE.md")
 

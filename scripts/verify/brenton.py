@@ -9,6 +9,12 @@
    verses placed in it, joined by one space. Nothing may be left over on either side.
 2. every raw word outside titles and the INT file is in the built text (word count per book).
 3. labels: labels.json names the Greek number of every verse whose number changed (and verses of merged letters).
+   Sirach's Prologue (raw verses 1 to 1g of chapter 1) must be chapter 0, verses 1 to 8, labelled 1:1 ... 1:1g, and Sirach 1:1 the raw 1h.
+5. verse by verse (needs content/bible/kjv): a verse whose text shares clearly more words with the KJV verse 1 to 3 places away
+   than with the KJV verse of its own number is flagged. Every chapter with a flag must be explained under "reordered" in
+   config/verify/brenton.json (the Greek orders or divides those verses differently; the numbers are the source's own).
+   --table prints, for Psalms, Jeremiah, Daniel, Esther, Ezra, Nehemiah, the overlap with the KJV per chapter at the
+   verse's own number and shifted by -2..+2, and for Exodus 36-39 the best KJV match of every verse.
 4. placement (needs content/bible/kjv): per chapter moved by the importer, the mean word overlap with the KJV verse at
    the placed number must not be beaten by the overlap at the verse's own number or its neighbours by a clear margin.
 """
@@ -64,7 +70,44 @@ def overlap(a, b):
     return len(x & y) / len(x | y) if x and y else None
 
 
-def main(report=False):
+LISTED = ("Ps", "Jer", "Dan", "PrAzar", "Esth", "Ezra", "Neh")
+
+
+def verse_flags(built, kjv):
+    """{(book, chapter): [(verse, KJV verse it matches, own score, score there)]} for verses that look misplaced or reordered."""
+    out = {}
+    for (b, c, v), t in sorted(built.items()):
+        own = overlap(t, kjv.get((b, c, v))) or 0
+        best = max(((overlap(t, kjv.get((b, c, v + d))) or 0, v + d) for d in (-3, -2, -1, 1, 2, 3)))
+        if best[0] >= 0.4 and best[0] > own + 0.25:
+            out.setdefault((b, c), []).append((v, best[1], round(own, 2), round(best[0], 2)))
+    return out
+
+
+def table(built, kjv):
+    chapters = {}
+    for (b, c, v), t in built.items():
+        chapters.setdefault((b, c), []).append((v, t))
+    print("chapter  verses  KJV  mean overlap with the KJV at own number / shifted -2 -1 +1 +2")
+    for (b, c), vs in sorted(chapters.items(), key=lambda x: (LISTED.index(x[0][0]) if x[0][0] in LISTED else 99, x[0][1])):
+        if b not in LISTED:
+            continue
+        def m(sh):
+            ss = [s for v, t in vs if (s := overlap(t, kjv.get((b, c, v + sh)))) is not None]
+            return sum(ss) / len(ss) if ss else float("nan")
+        kn = sum(1 for k in kjv if k[:2] == (b, c))
+        have = {v for v, _ in vs}
+        gaps = [n for n in range(1, kn + 1) if n not in have]
+        print(f"{b} {c:<4} {len(vs):>5} {kn:>4}   {m(0):.2f} / " + " ".join(f"{m(sh):.2f}" for sh in (-2, -1, 1, 2))
+              + (f"   KJV verses with no verse of that number here: {gaps}" if gaps else ""))
+    print("Exodus 36-39: best KJV verse (Exodus 35-40) for each verse")
+    for (b, c, v), t in sorted(built.items()):
+        if b == "Exod" and 36 <= c <= 39:
+            sc = sorted(((overlap(t, kt) or 0, k[1], k[2]) for k, kt in kjv.items() if k[0] == "Exod" and 35 <= k[1] <= 40), reverse=True)
+            print(f"  {c}:{v} -> KJV {sc[0][1]}:{sc[0][2]} ({sc[0][0]:.2f}), next {sc[1][1]}:{sc[1][2]} ({sc[1][0]:.2f})")
+
+
+def main(report=False, show_table=False):
     bad = []
     built = {}
     data = json.loads((ROOT / "content/bible/brenton/text.json").read_text(encoding="utf-8"))
@@ -85,8 +128,23 @@ def main(report=False):
             lead = re.sub(r"\s+", " ", re.sub(r"\\[a-z0-9]+\*?", "", rest)).strip()
             verses[i] = (ch, verses[i][1], lead + " " + verses[i][2])
         book = USFM_TO_OSIS[usfm]
+        # the Prologue of Sirach (chapter 1, from the first verse up to the verse before "1h") is chapter 0: own reading of the rule
+        pro = {}
+        if usfm == "SIR":
+            first_poem = next(i for i, (c, lab, _) in enumerate(verses) if c == 1 and lab == "1h")
+            pro = {(c, lab): n for n, (c, lab, _) in enumerate(verses[:first_poem], 1)}
+            prologue_raw = [t for _, _, t in verses[:first_poem]]
+            if [lab for _, lab, _ in verses[:first_poem]] != ["1"] + [f"1{x}" for x in "abcdefg"]:
+                bad.append("Sirach prologue: the raw verses before 1h are not 1, 1a ... 1g")
+            if [built.get(("Sir", 0, n)) for n in range(1, len(prologue_raw) + 1)] != prologue_raw or ("Sir", 0, len(prologue_raw) + 1) in built:
+                bad.append("Sirach prologue: chapter 0 is not the raw verses 1 to 1g, one verse each, in the source's order")
+            if built.get(("Sir", 1, 1)) != next(t for c, lab, t in verses if lab == "1h"):
+                bad.append("Sirach 1:1 is not the raw verse 1h alone")
+            for n, (_, lab, _) in enumerate(verses[:first_poem], 1):
+                if labels.get(f"Sir.0.{n}") != f"1:{lab}":
+                    bad.append(f"Sirach 0:{n}: label should be 1:{lab}")
         for c, lab, t in verses:
-            key = ib.place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]))
+            key = ib.place(moves, usfm, book, c, int(re.match(r"\d+", lab)[0]), pro.get((c, lab)))
             expect.setdefault(key, []).append(t)
             own.setdefault(key, []).append((c, lab))
             rawwords += len(t.split())
@@ -100,7 +158,7 @@ def main(report=False):
     if got != rawwords:
         bad.append(f"word count: raw {rawwords}, built {got}")
     for (b, c, v), refs in own.items():
-        moved = {(rc, int(re.match(r"\d+", rl)[0])) for rc, rl in refs} != {(c, v)}
+        moved = {(rc, int(re.match(r"\d+", rl)[0])) for rc, rl in refs} != {(c, v)} or any(rl != str(v) for _, rl in refs)
         if moved != (f"{b}.{c}.{v}" in labels):
             bad.append(f"label for {b}.{c}.{v}: {'missing' if moved else 'not needed'}")
     kjv_path = ROOT / "content/bible/kjv/text.json"
@@ -125,6 +183,19 @@ def main(report=False):
             sh = max(best, key=best.get)
             if f"{b} {c}" not in allowed and best[sh] > m0 * 1.3 + 0.01 and len(vs) >= 5:
                 flagged.append(f"{b} {c}: overlap with KJV {m0:.2f} at own numbers, {best[sh]:.2f} shifted by {sh:+d}")
+    if kjv_path.exists():
+        known = json.loads((ROOT / "config/verify/brenton.json").read_text(encoding="utf-8"))["reordered"]
+        vflags = verse_flags(built, kjv)
+        for (b, c), fl in vflags.items():
+            if f"{b} {c}" not in known:
+                bad.append(f"verse placement {b} {c}: verses {[f[0] for f in fl]} match another KJV verse and the chapter is not in 'reordered'")
+        for key in known:
+            b, c = key.split()
+            if (b, int(c)) not in vflags:
+                bad.append(f"'reordered' lists {key}, which no longer has a flagged verse")
+        print(f"verse by verse: {sum(len(f) for f in vflags.values())} flagged verses in {len(vflags)} chapters, all explained in config/verify/brenton.json")
+        if show_table:
+            table(built, kjv)
     for f in flagged:
         (print if report else (lambda *_: None))("placement:", f)
     bad += [f"placement {f}" for f in flagged]
@@ -136,4 +207,4 @@ def main(report=False):
 
 
 if __name__ == "__main__":
-    sys.exit(main("--report" in sys.argv))
+    sys.exit(main("--report" in sys.argv, "--table" in sys.argv))

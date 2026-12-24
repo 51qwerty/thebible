@@ -1,0 +1,734 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="5cc7093967a0a392" revision="3">
+    <identification>
+      <name>Biblica® Open Vietnamese Contemporary Bible 2015</name>
+      <nameLocal>Biblica® Thiên Ban Kinh Thánh Hiện Đại™</nameLocal>
+      <description>Vietnamese: Biblica® Thiên Ban Kinh Thánh Hiện Đại™ (Bible)</description>
+      <abbreviation>OVCB</abbreviation>
+      <abbreviationLocal>OVCB</abbreviationLocal>
+      <scope>Bible</scope>
+      <dateCompleted>2015-12-01</dateCompleted>
+      <bundleProducer>Paratext/9.1.104.59</bundleProducer>
+      <systemId type="paratext">
+        <id>5cc7093967a0a392266ffcd51205927ed2bea5c5</id>
+        <csetId>cdad3d9c23c1f4ad0fe6f8079e2f1ab1b143d8c0</csetId>
+        <name>viOVCB15</name>
+        <fullName>Biblica® Open Vietnamese Contemporary Bible 2015</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>KsegpKotZueXsX8qr</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>vie</iso>
+      <name>Vietnamese</name>
+      <nameLocal>Tiếng Việt</nameLocal>
+      <script>Code for inherited script</script>
+      <scriptCode>Zinh</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>vi</ldml>
+    </language>
+    <countries>
+      <country>
+        <iso>VN</iso>
+        <name>Viet Nam</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-gen">
+        <abbr>Sáng</abbr>
+        <short>Sáng Thế Ký</short>
+        <long>Sáng Thế Ký</long>
+      </name>
+      <name id="book-exo">
+        <abbr>Xuất</abbr>
+        <short>Xuất Ai Cập</short>
+        <long>Xuất Ai Cập</long>
+      </name>
+      <name id="book-lev">
+        <abbr>Lê</abbr>
+        <short>Lê-vi Ký</short>
+        <long>Lê-vi Ký</long>
+      </name>
+      <name id="book-num">
+        <abbr>Dân</abbr>
+        <short>Dân Số Ký</short>
+        <long>Dân Số Ký</long>
+      </name>
+      <name id="book-deu">
+        <abbr>Phục</abbr>
+        <short>Phục Truyền Luật Lệ Ký</short>
+        <long>Phục Truyền Luật Lệ Ký</long>
+      </name>
+      <name id="book-jos">
+        <abbr>Giôs</abbr>
+        <short>Giô-suê</short>
+        <long>Giô-suê</long>
+      </name>
+      <name id="book-jdg">
+        <abbr>Thẩm</abbr>
+        <short>Thẩm Phán</short>
+        <long>Thẩm Phán</long>
+      </name>
+      <name id="book-rut">
+        <abbr>Ru</abbr>
+        <short>Ru-tơ</short>
+        <long>Ru-tơ</long>
+      </name>
+      <name id="book-1sa">
+        <abbr>1 Sa</abbr>
+        <short>1 Sa-mu-ên</short>
+        <long>1 Sa-mu-ên</long>
+      </name>
+      <name id="book-2sa">
+        <abbr>2 Sa</abbr>
+        <short>2 Sa-mu-ên</short>
+        <long>2 Sa-mu-ên</long>
+      </name>
+      <name id="book-1ki">
+        <abbr>1 Vua</abbr>
+        <short>1 Các Vua</short>
+        <long>1 Các Vua</long>
+      </name>
+      <name id="book-2ki">
+        <abbr>2 Vua</abbr>
+        <short>2 Các Vua</short>
+        <long>2 Các Vua</long>
+      </name>
+      <name id="book-1ch">
+        <abbr>1 Sử</abbr>
+        <short>1 Sử Ký</short>
+        <long>1 Sử Ký</long>
+      </name>
+      <name id="book-2ch">
+        <abbr>2 Sử</abbr>
+        <short>2 Sử Ký</short>
+        <long>2 Sử Ký</long>
+      </name>
+      <name id="book-ezr">
+        <abbr>Era</abbr>
+        <short>E-xơ-ra</short>
+        <long>E-xơ-ra</long>
+      </name>
+      <name id="book-neh">
+        <abbr>Nê</abbr>
+        <short>Nê-hê-mi</short>
+        <long>Nê-hê-mi</long>
+      </name>
+      <name id="book-est">
+        <abbr>Êtê</abbr>
+        <short>Ê-xơ-tê</short>
+        <long>Ê-xơ-tê</long>
+      </name>
+      <name id="book-job">
+        <abbr>Gióp</abbr>
+        <short>Gióp</short>
+        <long>Gióp</long>
+      </name>
+      <name id="book-psa">
+        <abbr>Thi</abbr>
+        <short>Thi Thiên</short>
+        <long>Thi Thiên</long>
+      </name>
+      <name id="book-pro">
+        <abbr>Châm</abbr>
+        <short>Châm Ngôn</short>
+        <long>Châm Ngôn</long>
+      </name>
+      <name id="book-ecc">
+        <abbr>Truyền</abbr>
+        <short>Truyền Đạo</short>
+        <long>Truyền Đạo</long>
+      </name>
+      <name id="book-sng">
+        <abbr>Nhã</abbr>
+        <short>Nhã Ca</short>
+        <long>Nhã Ca</long>
+      </name>
+      <name id="book-isa">
+        <abbr>Ysai</abbr>
+        <short>Y-sai</short>
+        <long>Y-sai</long>
+      </name>
+      <name id="book-jer">
+        <abbr>Giê</abbr>
+        <short>Giê-rê-mi</short>
+        <long>Giê-rê-mi</long>
+      </name>
+      <name id="book-lam">
+        <abbr>Ai Ca</abbr>
+        <short>Ai Ca</short>
+        <long>Ai Ca</long>
+      </name>
+      <name id="book-ezk">
+        <abbr>Êxê</abbr>
+        <short>Ê-xê-chi-ên</short>
+        <long>Ê-xê-chi-ên</long>
+      </name>
+      <name id="book-dan">
+        <abbr>Đa</abbr>
+        <short>Đa-ni-ên</short>
+        <long>Đa-ni-ên</long>
+      </name>
+      <name id="book-hos">
+        <abbr>Ôsê</abbr>
+        <short>Ô-sê</short>
+        <long>Ô-sê</long>
+      </name>
+      <name id="book-jol">
+        <abbr>Giôên</abbr>
+        <short>Giô-ên</short>
+        <long>Giô-ên</long>
+      </name>
+      <name id="book-amo">
+        <abbr>Amốt</abbr>
+        <short>A-mốt</short>
+        <long>A-mốt</long>
+      </name>
+      <name id="book-oba">
+        <abbr>Ápđia</abbr>
+        <short>Áp-đia</short>
+        <long>Áp-đia</long>
+      </name>
+      <name id="book-jon">
+        <abbr>Giôna</abbr>
+        <short>Giô-na</short>
+        <long>Giô-na</long>
+      </name>
+      <name id="book-mic">
+        <abbr>Mi</abbr>
+        <short>Mi-ca</short>
+        <long>Mi-ca</long>
+      </name>
+      <name id="book-nam">
+        <abbr>Na</abbr>
+        <short>Na-hum</short>
+        <long>Na-hum</long>
+      </name>
+      <name id="book-hab">
+        <abbr>Ha</abbr>
+        <short>Ha-ba-cúc</short>
+        <long>Ha-ba-cúc</long>
+      </name>
+      <name id="book-zep">
+        <abbr>Sô</abbr>
+        <short>Sô-phô-ni</short>
+        <long>Sô-phô-ni</long>
+      </name>
+      <name id="book-hag">
+        <abbr>Aghê</abbr>
+        <short>A-gai</short>
+        <long>A-ghê</long>
+      </name>
+      <name id="book-zec">
+        <abbr>Xa</abbr>
+        <short>Xa-cha-ri</short>
+        <long>Xa-cha-ri</long>
+      </name>
+      <name id="book-mal">
+        <abbr>Mal</abbr>
+        <short>Ma-la-chi</short>
+        <long>Ma-la-chi</long>
+      </name>
+      <name id="book-mat">
+        <abbr>Mat</abbr>
+        <short>Ma-thi-ơ</short>
+        <long>Phúc Âm theo Ma-thi-ơ</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mác</abbr>
+        <short>Mác</short>
+        <long>Phúc Âm theo Mác</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Lu</abbr>
+        <short>Lu-ca</short>
+        <long>Phúc Âm theo Lu-ca</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Gi</abbr>
+        <short>Giăng</short>
+        <long>Phúc Âm theo Giăng</long>
+      </name>
+      <name id="book-act">
+        <abbr>Công</abbr>
+        <short>Công Vụ Các Sứ Đồ</short>
+        <long>Công Vụ Các Sứ Đồ</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Rô</abbr>
+        <short>Rô-ma</short>
+        <long>Thư của Phao-lô Gửi cho Các Tín Hữu tại Rô-ma</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1 Cô</abbr>
+        <short>1 Cô-rinh-tô</short>
+        <long>Thư Thứ Nhất của Phao-lô Gửi cho Các Tín Hữu tại Cô-rinh-tô</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2 Cô</abbr>
+        <short>2 Cô-rinh-tô</short>
+        <long>Thư Thứ Hai của Phao-lô Gửi cho Các Tín Hữu tại Cô-rinh-tô</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Ga</abbr>
+        <short>Ga-la-ti</short>
+        <long>Thư của Phao-lô Gửi cho Các Tín Hữu tại Ga-la-ti</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Êph</abbr>
+        <short>Ê-phê-sô</short>
+        <long>Thư của Phao-lô Gửi cho Các Tín Hữu tại Ê-phê-sô</long>
+      </name>
+      <name id="book-php">
+        <abbr>Phil</abbr>
+        <short>Phi-líp</short>
+        <long>Thư của Phao-lô Gửi cho Các Tín Hữu tại Phi-líp</long>
+      </name>
+      <name id="book-col">
+        <abbr>Côl</abbr>
+        <short>Cô-lô-se</short>
+        <long>Thư của Phao-lô Gửi cho Các Tín Hữu tại Cô-lô-se</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1 Tê</abbr>
+        <short>1 Tê-sa-lô-ni-ca</short>
+        <long>Thư Thứ Nhất của Phao-lô Gửi cho Các Tín Hữu tại Tê-sa-lô-ni-ca</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2 Tê</abbr>
+        <short>2 Tê-sa-lô-ni-ca</short>
+        <long>Thư Thứ Hai của Phao-lô Gửi cho Các Tín Hữu tại Tê-sa-lô-ni-ca</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1 Ti</abbr>
+        <short>1 Ti-mô-thê</short>
+        <long>Thư Thứ Nhất của Phao-lô Gửi cho Ti-mô-thê</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2 Ti</abbr>
+        <short>2 Ti-mô-thê</short>
+        <long>Thư Thứ Hai của Phao-lô Gửi cho Ti-mô-thê</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tít</abbr>
+        <short>Tích</short>
+        <long>Thư của Phao-lô Gửi cho Tích</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Phlm</abbr>
+        <short>Phi-lê-môn</short>
+        <long>Thư của Phao-lô Gửi cho Phi-lê-môn</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Hê</abbr>
+        <short>Hê-bơ-rơ</short>
+        <long>Thư Gửi Người Hê-bơ-rơ</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Gia</abbr>
+        <short>Gia-cơ</short>
+        <long>Thư của Gia-cơ</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1 Phi</abbr>
+        <short>1 Phi-e-rơ</short>
+        <long>Thư Thứ Nhất của Phi-e-rơ</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2 Phi</abbr>
+        <short>2 Phi-e-rơ</short>
+        <long>Thư Thứ Hai của Phi-e-rơ</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1 Gi</abbr>
+        <short>1 Giăng</short>
+        <long>Thư Thứ Nhất của Giăng</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2 Gi</abbr>
+        <short>2 Giăng</short>
+        <long>Thư Thứ Hai của Giăng</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3 Gi</abbr>
+        <short>3 Giăng</short>
+        <long>Thư Thứ Ba của Giăng</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Giu</abbr>
+        <short>Giu-đe</short>
+        <long>Thư của Giu-đe</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Khải</abbr>
+        <short>Khải Huyền</short>
+        <long>Sách Khải Huyền của Giăng</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="7560cdbf3ee8918320773d0b5bacf195" mimeType="application/xml" size="230574" uri="release/USX_1/1CH.usx"/>
+      <resource checksum="f816a21ccd04cd2d18f81c8dfc11c927" mimeType="application/xml" size="110137" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="21041b4562756d3bd88db38a3a6b4f93" mimeType="application/xml" size="29909" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="8cfda9444318060ca7513ebb5d000944" mimeType="application/xml" size="214446" uri="release/USX_1/1KI.usx"/>
+      <resource checksum="686c73d136cd61252f73435fc038df44" mimeType="application/xml" size="35272" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="13582994500d149b43ce6b17d6da9def" mimeType="application/xml" size="218644" uri="release/USX_1/1SA.usx"/>
+      <resource checksum="71313c18864490ad5df75cc484c9c97a" mimeType="application/xml" size="22450" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="dae931e9904d5b0e5c6e804058110fbd" mimeType="application/xml" size="27847" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="4d940bde24fa0b18cf53bbb213e89618" mimeType="application/xml" size="248521" uri="release/USX_1/2CH.usx"/>
+      <resource checksum="fba96d1ec02d6943ccae7d5987fbca33" mimeType="application/xml" size="70366" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="9c40881062fd2b15195b52c8451c501c" mimeType="application/xml" size="4259" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="614e9ace7d21e32f98d5c8beaccd1511" mimeType="application/xml" size="204645" uri="release/USX_1/2KI.usx"/>
+      <resource checksum="cca6d16f62375d1546aad38440987204" mimeType="application/xml" size="19148" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="8da14994ffb0d35cc17c6809275e685a" mimeType="application/xml" size="185053" uri="release/USX_1/2SA.usx"/>
+      <resource checksum="0dfc24a31e3eb406988d87cbdaf47dd6" mimeType="application/xml" size="12727" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="c939b9f371a7b561d4359cba9019bdd3" mimeType="application/xml" size="20229" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="487218697014abeefa12a767586e21b4" mimeType="application/xml" size="4630" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="47be59aa52047f92fd97197eff007c9b" mimeType="application/xml" size="250727" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="418f28e0fec39f09543ca69e3cda5e47" mimeType="application/xml" size="62900" uri="release/USX_1/AMO.usx"/>
+      <resource checksum="0b33b6094bcc97526ef80ae7eec456e9" mimeType="application/xml" size="26177" uri="release/USX_1/COL.usx"/>
+      <resource checksum="653ca52958274b61d6c0c260641156fd" mimeType="application/xml" size="117553" uri="release/USX_1/DAN.usx"/>
+      <resource checksum="62679de9763143334cbec63cb85fb960" mimeType="application/xml" size="256423" uri="release/USX_1/DEU.usx"/>
+      <resource checksum="9baad8fb0304d54df791ad7c8258d96e" mimeType="application/xml" size="60572" uri="release/USX_1/ECC.usx"/>
+      <resource checksum="61750b3761de1e35a5534347bdc7bd31" mimeType="application/xml" size="38686" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="7024a2e73afd76b9e51c6be02dc8e364" mimeType="application/xml" size="45914" uri="release/USX_1/EST.usx"/>
+      <resource checksum="c6c0783102ee05aa012a12d70e300df1" mimeType="application/xml" size="303108" uri="release/USX_1/EXO.usx"/>
+      <resource checksum="69acf0a687e062a9734ae3054c1e94ce" mimeType="application/xml" size="377360" uri="release/USX_1/EZK.usx"/>
+      <resource checksum="93ae0f8028cb3469cf26f6e6675508d2" mimeType="application/xml" size="73643" uri="release/USX_1/EZR.usx"/>
+      <resource checksum="8d21171a308e890d10a7518ce1460344" mimeType="application/xml" size="42286" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="0aff83741feda212e443d69110148b34" mimeType="application/xml" size="370023" uri="release/USX_1/GEN.usx"/>
+      <resource checksum="a32487f98ac6cd9e234870ed2ab2020c" mimeType="application/xml" size="25568" uri="release/USX_1/HAB.usx"/>
+      <resource checksum="5cee0a82906669d92c77694f935de26e" mimeType="application/xml" size="11134" uri="release/USX_1/HAG.usx"/>
+      <resource checksum="ce3d440162dbe9165fb22c6f6c0b3d23" mimeType="application/xml" size="89335" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="26a1c2bab55a642f2c8ac6732dab8fc0" mimeType="application/xml" size="84206" uri="release/USX_1/HOS.usx"/>
+      <resource checksum="8672029a845c0a7ed97d4f52374a3146" mimeType="application/xml" size="534629" uri="release/USX_1/ISA.usx"/>
+      <resource checksum="d1967143ad20792e6681539a1100e7e0" mimeType="application/xml" size="28872" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="9bc830d2ed6344fae65dd7ae15cfc478" mimeType="application/xml" size="171720" uri="release/USX_1/JDG.usx"/>
+      <resource checksum="e26b9b26518e9f9fdfd3288f652e88c9" mimeType="application/xml" size="506203" uri="release/USX_1/JER.usx"/>
+      <resource checksum="27430050a63f5127f5fd2f9dee8d57a1" mimeType="application/xml" size="211839" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="9cbaace8f95c291efb1f25c628540eb4" mimeType="application/xml" size="288069" uri="release/USX_1/JOB.usx"/>
+      <resource checksum="01ba7ba00500ff5677cc1f10c1afeae6" mimeType="application/xml" size="31710" uri="release/USX_1/JOL.usx"/>
+      <resource checksum="344078faaf79230131e0dfe1d41cc822" mimeType="application/xml" size="15248" uri="release/USX_1/JON.usx"/>
+      <resource checksum="a6424123d6b3807f20de21db4d619a3d" mimeType="application/xml" size="165223" uri="release/USX_1/JOS.usx"/>
+      <resource checksum="ba087f95efb9eaf923f00cf569bab762" mimeType="application/xml" size="8691" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="4327baa01336b6e999ff71ca0b664f4f" mimeType="application/xml" size="57867" uri="release/USX_1/LAM.usx"/>
+      <resource checksum="3ee8bdf7076e07dc7dd2ee69af841741" mimeType="application/xml" size="210003" uri="release/USX_1/LEV.usx"/>
+      <resource checksum="b65e4ab5675809eb9ef8e7e9247f3118" mimeType="application/xml" size="280210" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="2af32f1b14288f3a09b79a6cf12df511" mimeType="application/xml" size="20474" uri="release/USX_1/MAL.usx"/>
+      <resource checksum="15efff1adc05bbb80cce942ff652706c" mimeType="application/xml" size="265218" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="f1c4b3a3ce88983ff72e892751005dae" mimeType="application/xml" size="48534" uri="release/USX_1/MIC.usx"/>
+      <resource checksum="5412ca63260ba42eef6f4beea17cd79e" mimeType="application/xml" size="166533" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="681e215521bef63ad041b069e2179705" mimeType="application/xml" size="22585" uri="release/USX_1/NAM.usx"/>
+      <resource checksum="b5c5170d3c17398d382c0408485c4c19" mimeType="application/xml" size="104031" uri="release/USX_1/NEH.usx"/>
+      <resource checksum="2a5b817a3048d3b8ecb4bbc85dc42e38" mimeType="application/xml" size="308629" uri="release/USX_1/NUM.usx"/>
+      <resource checksum="cc47861afbb3fa5f0eb17457c9894b73" mimeType="application/xml" size="11674" uri="release/USX_1/OBA.usx"/>
+      <resource checksum="510eb1e99a02ef1d1c1c3a8b418d023b" mimeType="application/xml" size="6660" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="a25ed968cb8b6943030306805f1b6963" mimeType="application/xml" size="28271" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="617995dea42be1c8aa2d4740160e3e45" mimeType="application/xml" size="233399" uri="release/USX_1/PRO.usx"/>
+      <resource checksum="f66d9c15d0ffd85e8c24df7df9ed12d3" mimeType="application/xml" size="752779" uri="release/USX_1/PSA.usx"/>
+      <resource checksum="8b1023ed1951e73631dfd050660f35ca" mimeType="application/xml" size="118073" uri="release/USX_1/REV.usx"/>
+      <resource checksum="ce00fb5f60f1bc9534da6b904511f5e1" mimeType="application/xml" size="127841" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="778faa3d9a31d1abe345f68526431ae7" mimeType="application/xml" size="24479" uri="release/USX_1/RUT.usx"/>
+      <resource checksum="455aeb10b154229e9251342a61a17de4" mimeType="application/xml" size="44641" uri="release/USX_1/SNG.usx"/>
+      <resource checksum="4d95b2ebf1cb7718b779d69edba3490f" mimeType="application/xml" size="11817" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="bb0435a986588d813675e8a60b71cd2d" mimeType="application/xml" size="65036" uri="release/USX_1/ZEC.usx"/>
+      <resource checksum="6653154f918928419dc27549869b72e1" mimeType="application/xml" size="26476" uri="release/USX_1/ZEP.usx"/>
+      <resource checksum="e04a69f6ad22ce9129fb78393006b06a" mimeType="application/xml" size="94839" uri="release/styles.xml"/>
+      <resource checksum="847a5c3a5b4ba6d91ae5b357c6b81765" mimeType="text/plain" size="15544" uri="release/versification.vrs"/>
+      <resource checksum="a1f407e5d7e261a4233405e791a65989" mimeType="application/xml" size="5236" uri="release/vie_vi.ldml"/>
+      <resource checksum="f91c7e82b73af0a95a24bbf13d227377" mimeType="application/zip" size="1612578" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CH"/>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1KI"/>
+        <book code="1PE"/>
+        <book code="1SA"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CH"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2KI"/>
+        <book code="2PE"/>
+        <book code="2SA"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="AMO"/>
+        <book code="COL"/>
+        <book code="DAN"/>
+        <book code="DEU"/>
+        <book code="ECC"/>
+        <book code="EPH"/>
+        <book code="EST"/>
+        <book code="EXO"/>
+        <book code="EZK"/>
+        <book code="EZR"/>
+        <book code="GAL"/>
+        <book code="GEN"/>
+        <book code="HAB"/>
+        <book code="HAG"/>
+        <book code="HEB"/>
+        <book code="HOS"/>
+        <book code="ISA"/>
+        <book code="JAS"/>
+        <book code="JDG"/>
+        <book code="JER"/>
+        <book code="JHN"/>
+        <book code="JOB"/>
+        <book code="JOL"/>
+        <book code="JON"/>
+        <book code="JOS"/>
+        <book code="JUD"/>
+        <book code="LAM"/>
+        <book code="LEV"/>
+        <book code="LUK"/>
+        <book code="MAL"/>
+        <book code="MAT"/>
+        <book code="MIC"/>
+        <book code="MRK"/>
+        <book code="NAM"/>
+        <book code="NEH"/>
+        <book code="NUM"/>
+        <book code="OBA"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="PRO"/>
+        <book code="PSA"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="RUT"/>
+        <book code="SNG"/>
+        <book code="TIT"/>
+        <book code="ZEC"/>
+        <book code="ZEP"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Vietnamese Contemporary Bible 2015</name>
+        <nameLocal>Biblica® Thiên Ban Kinh Thánh Hiện Đại</nameLocal>
+        <description>Protestant Bible</description>
+        <descriptionLocal>Kinh Thánh</descriptionLocal>
+        <abbreviation>OVCB</abbreviation>
+        <canonicalContent>
+          <book code="1CH"/>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1KI"/>
+          <book code="1PE"/>
+          <book code="1SA"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CH"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2KI"/>
+          <book code="2PE"/>
+          <book code="2SA"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="AMO"/>
+          <book code="COL"/>
+          <book code="DAN"/>
+          <book code="DEU"/>
+          <book code="ECC"/>
+          <book code="EPH"/>
+          <book code="EST"/>
+          <book code="EXO"/>
+          <book code="EZK"/>
+          <book code="EZR"/>
+          <book code="GAL"/>
+          <book code="GEN"/>
+          <book code="HAB"/>
+          <book code="HAG"/>
+          <book code="HEB"/>
+          <book code="HOS"/>
+          <book code="ISA"/>
+          <book code="JAS"/>
+          <book code="JDG"/>
+          <book code="JER"/>
+          <book code="JHN"/>
+          <book code="JOB"/>
+          <book code="JOL"/>
+          <book code="JON"/>
+          <book code="JOS"/>
+          <book code="JUD"/>
+          <book code="LAM"/>
+          <book code="LEV"/>
+          <book code="LUK"/>
+          <book code="MAL"/>
+          <book code="MAT"/>
+          <book code="MIC"/>
+          <book code="MRK"/>
+          <book code="NAM"/>
+          <book code="NEH"/>
+          <book code="NUM"/>
+          <book code="OBA"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="PRO"/>
+          <book code="PSA"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="RUT"/>
+          <book code="SNG"/>
+          <book code="TIT"/>
+          <book code="ZEC"/>
+          <book code="ZEP"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-gen" src="release/USX_1/GEN.usx" role="GEN"/>
+          <content name="book-exo" src="release/USX_1/EXO.usx" role="EXO"/>
+          <content name="book-lev" src="release/USX_1/LEV.usx" role="LEV"/>
+          <content name="book-num" src="release/USX_1/NUM.usx" role="NUM"/>
+          <content name="book-deu" src="release/USX_1/DEU.usx" role="DEU"/>
+          <content name="book-jos" src="release/USX_1/JOS.usx" role="JOS"/>
+          <content name="book-jdg" src="release/USX_1/JDG.usx" role="JDG"/>
+          <content name="book-rut" src="release/USX_1/RUT.usx" role="RUT"/>
+          <content name="book-1sa" src="release/USX_1/1SA.usx" role="1SA"/>
+          <content name="book-2sa" src="release/USX_1/2SA.usx" role="2SA"/>
+          <content name="book-1ki" src="release/USX_1/1KI.usx" role="1KI"/>
+          <content name="book-2ki" src="release/USX_1/2KI.usx" role="2KI"/>
+          <content name="book-1ch" src="release/USX_1/1CH.usx" role="1CH"/>
+          <content name="book-2ch" src="release/USX_1/2CH.usx" role="2CH"/>
+          <content name="book-ezr" src="release/USX_1/EZR.usx" role="EZR"/>
+          <content name="book-neh" src="release/USX_1/NEH.usx" role="NEH"/>
+          <content name="book-est" src="release/USX_1/EST.usx" role="EST"/>
+          <content name="book-job" src="release/USX_1/JOB.usx" role="JOB"/>
+          <content name="book-psa" src="release/USX_1/PSA.usx" role="PSA"/>
+          <content name="book-pro" src="release/USX_1/PRO.usx" role="PRO"/>
+          <content name="book-ecc" src="release/USX_1/ECC.usx" role="ECC"/>
+          <content name="book-sng" src="release/USX_1/SNG.usx" role="SNG"/>
+          <content name="book-isa" src="release/USX_1/ISA.usx" role="ISA"/>
+          <content name="book-jer" src="release/USX_1/JER.usx" role="JER"/>
+          <content name="book-lam" src="release/USX_1/LAM.usx" role="LAM"/>
+          <content name="book-ezk" src="release/USX_1/EZK.usx" role="EZK"/>
+          <content name="book-dan" src="release/USX_1/DAN.usx" role="DAN"/>
+          <content name="book-hos" src="release/USX_1/HOS.usx" role="HOS"/>
+          <content name="book-jol" src="release/USX_1/JOL.usx" role="JOL"/>
+          <content name="book-amo" src="release/USX_1/AMO.usx" role="AMO"/>
+          <content name="book-oba" src="release/USX_1/OBA.usx" role="OBA"/>
+          <content name="book-jon" src="release/USX_1/JON.usx" role="JON"/>
+          <content name="book-mic" src="release/USX_1/MIC.usx" role="MIC"/>
+          <content name="book-nam" src="release/USX_1/NAM.usx" role="NAM"/>
+          <content name="book-hab" src="release/USX_1/HAB.usx" role="HAB"/>
+          <content name="book-zep" src="release/USX_1/ZEP.usx" role="ZEP"/>
+          <content name="book-hag" src="release/USX_1/HAG.usx" role="HAG"/>
+          <content name="book-zec" src="release/USX_1/ZEC.usx" role="ZEC"/>
+          <content name="book-mal" src="release/USX_1/MAL.usx" role="MAL"/>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Thiên Ban Kinh Thánh Hiện Đại™</p>
+          <p>Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.</p>
+          <p>Biblica® Open Vietnamese Contemporary Bible™</p>
+          <p>Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.</p>
+          <p> “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        </statementContent>
+        <statementContent type="plain">Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.®</statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Biblica® Thiên Ban Kinh Thánh Hiện Đại™</p>
+        <p>Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.</p>
+        <p> Biblica® Open Vietnamese Contemporary Bible™</p>
+        <p>Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4‪.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>‪Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+        <p>‪Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Thiên Ban Kinh Thánh Hiện Đại™</p>
+        <p>Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.</p>
+        <p>Biblica® Open Vietnamese Contemporary Bible™</p>
+        <p>Copyright © 1982, 1987, 1994, 2005, 2015 by Biblica, Inc.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>‪You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2021-02-03T21:44:05.062463</dateArchived>
+      <dateUpdated>2021-04-30T21:02:05.794349</dateUpdated>
+      <comments>Metadata update</comments>
+    </archiveStatus>
+  </DBLMetadata>

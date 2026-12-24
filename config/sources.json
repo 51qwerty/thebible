@@ -51,6 +51,18 @@
    "ref": "b5ec693622d2a116eb3b0442e37b7e078275e16d",
    "commit_date": "2026-12-02",
    "license_note": "Used only for the Parallel Passage Database (parallel passages/). Its LICENSE.md and README.md are CC BY-SA 4.0: \"UBS Parallel Passage Database, © 2023 United Bible Societies.\""
+  },
+  "ebible-fraLSG": {
+   "url": "https://ebible.org/Scriptures/fraLSG_usfx.zip",
+   "download": "fraLSG_usfx.zip",
+   "extract": [
+    "fraLSG_usfx.xml",
+    "copr.htm",
+    "fraLSGmetadata.xml"
+   ],
+   "ref": "4ae77dc26b7ab448888a298cb4b8243e26a6458b358a4605c08ad90592014370",
+   "commit_date": "2026-12-22",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-22 (ref). The copyright page inside the zip (copr.htm) and the file's metadata are kept beside it. eBible's copyright page and the file's own metadata both say: \"Public Domain. Cette Bible est dans le domaine public. Il n'est pas protégé par copyright.\""
   }
  },
  "items": [
@@ -88,9 +100,6 @@
    "type": "bible",
    "enabled": true,
    "order": 12,
-   "errata": {
-    "1Sam.17.20": "And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle."
-   },
    "note": "1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there."
   },
   {
@@ -98,6 +107,11 @@
    "repo": "open-bibles",
    "path": "eng-web.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "World English Bible (open-bibles)",
    "short": "WEB",
    "lang": "en",
@@ -115,6 +129,11 @@
    "repo": "open-bibles",
    "path": "eng-gb-webbe.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "World English Bible, British Edition",
    "short": "WEBBE",
    "lang": "en",
@@ -133,6 +152,11 @@
    "repo": "open-bibles",
    "path": "eng-bsb.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "Berean Standard Bible",
    "short": "BSB",
    "lang": "en",
@@ -268,9 +292,6 @@
    "type": "bible",
    "enabled": true,
    "order": 21,
-   "errata": {
-    "1Sam.17.20": "And David rose up early in the morning, and left the sheep with a keeper, and took, and went, as Jesse had commanded him; and he came to the place of the wagons, as the host which was going forth to the fight shouted for the battle."
-   },
    "note": "1 Samuel 17:20 is restored from CrossWire's ASV module: the source file has placeholder text there."
   },
   {
@@ -323,7 +344,16 @@
    "license_url": "http://www.tanach.us/License.html",
    "attribution": "Hebrew Leningrad Codex, tanach.us. \"All biblical Hebrew text, in any format, may be viewed or copied without restriction. Citation...is appreciated. Please include the version number, 26.0, as a reference.\"",
    "description": "Plain text only. The source file has no spaces between words and no Strong's numbers, so it cannot be used word by word. The Westminster Leningrad Codex already in this site remains the interlinear Hebrew.",
-   "note": "Words run together in the source file; morpheme breaks are marked with a slash.", "rights": {"read": true, "copy": true, "share": true, "print": true, "redistribute": true, "conditions": "cite version 26.0", "line": "The publisher says this text may be viewed or copied without restriction; please cite it as Hebrew Leningrad Codex, version 26.0 (tanach.us)."},
+   "note": "Words run together in the source file; morpheme breaks are marked with a slash.",
+   "rights": {
+    "read": true,
+    "copy": true,
+    "share": true,
+    "print": true,
+    "redistribute": true,
+    "conditions": "cite version 26.0",
+    "line": "The publisher says this text may be viewed or copied without restriction; please cite it as Hebrew Leningrad Codex, version 26.0 (tanach.us)."
+   },
    "type": "bible",
    "enabled": true,
    "versification": "org"
@@ -417,15 +447,48 @@
    "path": "dan-danish.osis.xml",
    "format": "osis",
    "name": "Danish Bible (OT 1931, NT 1907)",
-   "short": "DA",
+   "short": "DA 1931",
    "lang": "da",
-   "license": "Public Domain",
+   "license": "OT © Det Danske Bibelselskab (1931); NT public domain (1907)",
    "license_url": null,
-   "attribution": "",
-   "description": "",
+   "attribution": "Old Testament (1931): © Det Danske Bibelselskab, as credited on eBible.org's copyright page for this text (dan-dan1931). New Testament (1907): public domain.",
+   "description": "Danish Old Testament of 1931 with the New Testament of 1907, original spelling.",
    "type": "bible",
    "enabled": true,
-   "versification": "org+vul"
+   "versification": "org+vul",
+   "note": "Rights: eBible.org's copyright page for this text credits the 1931 Old Testament to Det Danske Bibelselskab and calls only the New Testament public domain. The Old Testament enters the US public domain on 2027-01-01. The site owner approved its use here on 2026-12-22. The Danish term was not checked, so check your own country's law before you copy it elsewhere.",
+   "rights": {
+    "read": true,
+    "copy": true,
+    "share": true,
+    "print": true,
+    "redistribute": false,
+    "conditions": "credit Det Danske Bibelselskab for the Old Testament",
+    "line": "The 1907 New Testament is public domain. The 1931 Old Testament is © Det Danske Bibelselskab and enters the US public domain on 2027-01-01; it is shown here with the site owner's approval (2026-12-22). You may read, copy, share and print it with credit, but do not republish the Old Testament as your own edition before then."
+   }
+  },
+  {
+   "id": "danish1871",
+   "repo": "scrollmapper",
+   "path": "sources/da/DaOT1871NT1907/DaOT1871NT1907.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/da/DaOT1871NT1907/DaOT1871NT1907.json",
+    "/sources/da/DaOT1871NT1907/README.md"
+   ],
+   "name": "Danish Bible (OT 1871, NT 1907)",
+   "short": "DA 1871",
+   "lang": "da",
+   "year": 1871,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Danish Old Testament authorized in 1871 and New Testament authorized in 1907, original spelling. OCR-scanning, proof-reading and post-processing by Dr. Ulrik Sandborg-Petersen, Scripture Systems ApS, Denmark (CrossWire module DaOT1871NT1907, which states \"Public Domain. Copy freely.\"; scrollmapper's README for the file states \"License: Public Domain\").",
+   "description": "Danish Old Testament of 1871 with the New Testament of 1907, original spelling. Square brackets are the source's own: words supplied by the translators, or passages that the editors doubt.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Square brackets are kept as the source prints them. They mark words the translators supplied and, in the New Testament, passages the editors doubt (for example Mark 16:9-20 and John 7:53-8:11). 41 verses are empty in the source and are left out.",
+   "sha256": "f2321426df4d6a82cd90947fcde3651e31a9cdb47828df1b6444609290e79de8"
   },
   {
    "id": "statenvertaling",
@@ -627,6 +690,12 @@
    "repo": "open-bibles",
    "path": "por-bpm.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp",
+     "d"
+    ]
+   },
    "name": "Bíblia Portuguesa Mundial",
    "short": "BPM",
    "lang": "pt",
@@ -643,6 +712,11 @@
    "repo": "open-bibles",
    "path": "por-onbv.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "Biblica® Open Nova Bíblia Viva 2007",
    "short": "ONBV",
    "lang": "pt",
@@ -660,6 +734,11 @@
    "repo": "open-bibles",
    "path": "por-tftp.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "A Bíblia Sagrada, Tradução para Tradutores (NT)",
    "short": "TfTP",
    "lang": "pt",
@@ -710,6 +789,11 @@
    "repo": "open-bibles",
    "path": "spa-bes.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "La Biblia en Español Sencillo",
    "short": "BES",
    "lang": "es",
@@ -726,6 +810,11 @@
    "repo": "open-bibles",
    "path": "spa-pddpt.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "s"
+    ]
+   },
    "name": "Palabra de Dios para ti / God's Word for You",
    "short": "PDDPT",
    "lang": "es",
@@ -780,6 +869,11 @@
    "repo": "open-bibles",
    "path": "spa-vbl.usfx.xml",
    "format": "usfx",
+   "books": {
+    "drop": [
+     "p:sp"
+    ]
+   },
    "name": "Versión Biblia Libre / Spanish Free Bible Version",
    "short": "VBL",
    "lang": "es",
@@ -1014,6 +1108,100 @@
    ],
    "enabled": true,
    "order": 2
+  },
+  {
+   "id": "lsg1910",
+   "repo": "ebible-fraLSG",
+   "path": "fraLSG_usfx.xml",
+   "format": "usfx",
+   "books": {
+    "drop": [
+     "s",
+     "p:r"
+    ]
+   },
+   "name": "Louis Segond 1910",
+   "short": "LSG",
+   "lang": "fr",
+   "year": 1910,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Louis Segond Bible, first published in 1910. Public domain, as stated on eBible.org's copyright page for fraLSG (\"Cette Bible est dans le domaine public\"). Text from eBible.org.",
+   "description": "The French Louis Segond Bible of 1910, 66 books.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Rights: eBible.org's copyright page (copr.htm in the downloaded zip) and the file's metadata both say public domain; no other source for this file was found that says otherwise. CrossWire's Segond module (FreSegond1910, with Strong's numbers) is permission-only and was not used. The BibleNLP corpus file for this text loses Joel 4, Numbers 17:14 onward and Malachi 3:19 onward; this import is from the full USFX file.",
+   "sha256": "90a53c3a61f0c07a329d8fc19c593b8c353f2b3e5a6830dbf4c53d2b08fd2141",
+   "tagging": "source"
+  },
+  {
+   "id": "crampon1923",
+   "repo": "scrollmapper",
+   "path": "sources/fr/FreCrampon/FreCrampon.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/fr/FreCrampon/FreCrampon.json",
+    "/sources/fr/FreCrampon/README.md"
+   ],
+   "name": "Bible Crampon 1923",
+   "short": "CRA",
+   "lang": "fr",
+   "year": 1923,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "La Bible Augustin Crampon, 1923 edition (Catholic, with the deuterocanonical books). Public domain: scrollmapper's README for the file says \"License: Public Domain\" and CrossWire's frecrampon.conf says \"DistributionLicense=Public Domain\". Digitisation (OCR) by Jean-Marie Weber; the text source is fr.wikisource.org (Bible Crampon 1923).",
+   "description": "The French Catholic Bible of Augustin Crampon (1923 edition): 73 books including the deuterocanon.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Rights: scrollmapper's README and CrossWire's frecrampon.conf both say public domain; Augustin Crampon died in 1894 and this is the 1923 edition. Not the néo-Crampon (CC BY-SA, modernised). The file has 73 books; the deuterocanonical books are Tobit, Judith, Wisdom, Sirach, Baruch (6 chapters, the sixth being the Letter of Jeremiah), 1 and 2 Maccabees, and the additions to Esther and Daniel stand inside Esther (16 chapters) and Daniel (14 chapters). Square brackets are kept as the source prints them. Verses empty in the source are left out.",
+   "sha256": "38d366ec4f99fb576694a11412f1ac746032482e3477f5acd863f516eb7c2118"
+  },
+  {
+   "id": "martin1744",
+   "repo": "scrollmapper",
+   "path": "sources/fr/FreBDM1744/FreBDM1744.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/fr/FreBDM1744/FreBDM1744.json",
+    "/sources/fr/FreBDM1744/README.md"
+   ],
+   "name": "Bible David Martin 1744",
+   "short": "MAR",
+   "lang": "fr",
+   "year": 1744,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "La Sainte Bible, version David Martin, 1744 edition. Public domain: scrollmapper's README for the file says \"License: Public Domain\" and CrossWire's frebdm1744.conf says \"DistributionLicense=Public Domain\". Text source named by CrossWire: earnestlycontending.com/BibleMartin.",
+   "description": "The French Bible of David Martin in its 1744 edition, 66 books, based on the Textus Receptus.",
+   "type": "bible",
+   "enabled": true,
+   "versification": "org+vul",
+   "note": "Rights: scrollmapper's README and CrossWire's frebdm1744.conf both say public domain; the translation was printed in 1744. Other editions of Martin's Bible (for example 1855, 1880) are different texts and were not imported. Square brackets are kept as the source prints them. Verses empty in the source are left out.",
+   "sha256": "f86c5a7902b579d159629474a6f451c28cf361728d718e59b5be94b9e6f8a49c"
+  },
+  {
+   "id": "synodale1921",
+   "repo": "scrollmapper",
+   "path": "sources/fr/FreSynodale1921/FreSynodale1921.json",
+   "format": "scrollmapper",
+   "sparse": [
+    "/sources/fr/FreSynodale1921/FreSynodale1921.json",
+    "/sources/fr/FreSynodale1921/README.md"
+   ],
+   "name": "Version Synodale 1921 (New Testament and Psalms)",
+   "short": "SYN",
+   "lang": "fr",
+   "year": 1921,
+   "license": "Public Domain",
+   "license_url": null,
+   "attribution": "Le Nouveau Testament, version Synodale 1921, et le livre des Psaumes (Société biblique de France, Paris). Public domain: scrollmapper's README for the file says \"License: Public Domain\" and CrossWire's fresynodale1921.conf says \"DistributionLicense=Public Domain\". OCR by Yves Petrakian (2011); text source named by CrossWire: 456-bible.123-bible.com.",
+   "description": "The French Synodale of 1921: the New Testament and the Psalms only (28 books).",
+   "type": "bible",
+   "enabled": true,
+   "note": "Rights: scrollmapper's README and CrossWire's fresynodale1921.conf both say public domain; printed in Paris in 1921. Only the New Testament and Psalms are in the file; the other 38 Old Testament books are empty in it. CrossWire notes that the source text was adjusted to the KJV's verse numbering and that the print's paragraphs and poetry were not kept. Verses empty in the source are left out.",
+   "sha256": "14e222695d216d2bccd121dd31b7bb9480e34043e8948cac142f577f856ab593"
   }
  ]
 }

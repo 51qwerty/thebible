@@ -28,12 +28,13 @@ from convert import LIMIT
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from searchindex import build as search_index
 import xrefs_index
+from bundle import bundle
 from versify import kjv_counts, overrides_for, to_english
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -116,6 +117,18 @@ def rights_for(m):
     return None
 
 
+CREDIT_KEYS = ("via", "via_url", "publisher", "publisher_url")  # INFRA-01: who it was obtained through, and the original publisher
+
+
+def check_credit(m, where):
+    """A `via` or `publisher` must come with a web address, so the viewers can always show the link back (site/js/core/credit.js)."""
+    for name, url in (("via", "via_url"), ("publisher", "publisher_url")):
+        if m.get(name) and not re.match(r"https?://", m.get(url) or ""):
+            ERR.append(f"{where}: \"{name}\" needs \"{url}\", a web address that the credit line links to")
+        if m.get(url) and not m.get(name):
+            ERR.append(f"{where}: \"{url}\" needs \"{name}\" (the text of the link)")
+
+
 def check_rights(m, where):
     """Build check: every item must record its rights and provenance."""
     if not m.get("license"):
@@ -128,14 +141,16 @@ def check_rights(m, where):
         ERR.append(f"{where}: a CC BY license needs an \"attribution\" credit line")
     if not m.get("source_url"):
         WARN.append(f"{where}: no source_url recorded")
+    check_credit(m, where)
 
 
 def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
             "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
-            "help", "daily", "extra_source")
+            "help", "daily", "extra_source", "works", "book", "category")
     d = {k: m[k] for k in keys if k in m}
+    d.update({k: m[k] for k in CREDIT_KEYS if m.get(k)})
     r = rights_for(m)
     if r:
         d["rights"] = r
@@ -190,6 +205,9 @@ def read_text(path):
                 for v in ch["verses"]:
                     verses.extend([None] * (v["n"] - len(verses)))
                     verses[v["n"] - 1] = v["w"] if "w" in v else v["t"]
+            if n == 0:  # a chapter 0 (Sirach's Prologue in Brenton): kept as a one-chapter book of its own, see checks.ZERO
+                out[checks.ZERO + b["osisID"]] = [verses]
+                continue
             chapters.extend([[]] * (n - len(chapters)))
             chapters[n - 1] = verses
         out[b["osisID"]] = chapters
@@ -321,7 +339,8 @@ def build_text(m, conc):
         raw = read_text(f)
         cleanup.markup(books, m["id"], (m.get("lang") or "").split("-")[0])
         cleanup.psalm_titles(books)
-        fix_quotes(books)
+        if m["id"] != "wycliffe":  # its source sets a ` before single words, with no closing mark: kept as it is
+            fix_quotes(books)
         # counted before Strong's numbers are linked: how many verses the clean-up changed
         cleaned = sum(a != z for b in raw for x, y in zip(raw[b], books[b]) for a, z in zip(x, y))
         if m["type"] == "original":
@@ -331,7 +350,13 @@ def build_text(m, conc):
     except Exception as e:  # noqa: BLE001
         ERR.append(f"{m['type']}/{m['id']}: cannot read {f.name}: {e}")
         return None
-    source = books  # in the content file's own numbering, for checks.py
+    # Chapter 0 of a book is held beside the book (a one-chapter "book" named checks.ZERO + id) and stored in its shard as "c0";
+    # the numbering conversion and the book list know only chapters 1 and up.
+    zero = {k: books.pop(k) for k in [k for k in books if k.startswith(checks.ZERO)]}
+    for k in zero:
+        if k[len(checks.ZERO):] not in books:
+            ERR.append(f"{m['type']}/{m['id']}: chapter 0 of {k[len(checks.ZERO):]}, which has no other chapter")
+    source = {**books, **zero}  # in the content file's own numbering, for checks.py
     labels, places = {}, {}
     if (f.parent / "labels.json").exists():  # numbers the importer converted itself (Brenton): the source's own verse numbers
         labels = json.loads((f.parent / "labels.json").read_text(encoding="utf-8"))
@@ -346,11 +371,12 @@ def build_text(m, conc):
     else:
         check_source_tags(m, books)
     order = [b for b in ORDER if b in books] + [b for b in books if b not in ORDER]
-    holes = [f"{b}.{ci}.{vi}" for b in order for ci, ch in enumerate(books[b], 1) for vi, v in enumerate(ch, 1)
+    with_zero = {**books, **zero}
+    holes = [f"{b}.{ci}.{vi}" for b in with_zero for ci, ch in enumerate(with_zero[b], 1) for vi, v in enumerate(ch, 1)
              if isinstance(v, str) and PLACEHOLDER in v.lower()]
     if holes:
         ERR.append(f"{m['type']}/{m['id']}: placeholder text in place of {', '.join(holes[:5])}")
-    broken = cleanup.damaged(books)
+    broken = cleanup.damaged(with_zero)
     if broken:
         ERR.append(f"{m['type']}/{m['id']}: markup or control characters in {len(broken)} verses, e.g. {', '.join(broken[:5])}")
     odd = sum(1 for b in order for ci, ch in enumerate(books[b], 1) if (b, ci) in kjv_counts() and len(ch) != kjv_counts()[(b, ci)])
@@ -358,7 +384,7 @@ def build_text(m, conc):
         WARN.append(f"{m['type']}/{m['id']}: {odd} chapters have other verse counts than the KJV; set \"versification\" in meta.json")
     h, tagged = hashlib.sha1(), False
     for b in order:
-        dump_packed(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b]}, h)
+        dump_packed(OUT / "text" / m["id"] / f"{b}.json", {"b": b, "c": books[b], **({"c0": zero[checks.ZERO + b][0]} if checks.ZERO + b in zero else {})}, h)
         for ci, ch in enumerate(books[b], 1):
             for vi, v in enumerate(ch, 1):
                 if isinstance(v, list):
@@ -374,7 +400,8 @@ def build_text(m, conc):
                   for t in v if len(t) > 2 for sid in t[2].split() if not 0 < int(sid[1:]) <= LIMIT[sid[0]]})
     if bad:
         ERR.append(f"{m['type']}/{m['id']}: {len(bad)} Strong's numbers outside the lexicon, e.g. {', '.join(bad[:5])}")
-    feats = {"tagged": tagged, **({"packed": True} if PACK else {})}
+    feats = {"tagged": tagged, **({"packed": True} if PACK else {}),
+             **({"zero": [b for b in order if checks.ZERO + b in zero]} if zero else {})}  # books with a chapter 0 in this text
     red = m["_dir"] / m.get("redfile", "redletter.json")
     if red.exists():
         try:
@@ -407,8 +434,9 @@ def build_text(m, conc):
     ERR.extend(checks.books_known(name, order))
     ERR.extend(checks.golden(m["id"], site))
     checks.found[m["id"]] = checks.structure(site, cleaned)
-    collect(m, books)
+    collect(m, with_zero)
     m["_chapters"] = {b: len(books[b]) for b in order}
+    m["features_zero"] = feats.get("zero", [])
     return public(m, h=h.hexdigest()[:8], books=order, features=feats)
 
 
@@ -453,7 +481,8 @@ def build_commentary(m):
     if not f.exists():
         WARN.append(f"commentary/{m['id']}: {f.name} not found, item skipped")
         return None
-    data, h = json.loads(f.read_text(encoding="utf-8")), hashlib.sha1()
+    raw = f.read_bytes()  # the large ones (CCEL) are kept gzipped in content/
+    data, h = json.loads(gzip.decompress(raw) if f.suffix == ".gz" else raw), hashlib.sha1()
     for b, chapters in data.items():  # one file per chapter: a full commentary runs to many megabytes per book
         for c, entries in chapters.items():
             dump_packed(OUT / "commentary" / m["id"] / b / f"{c}.json", entries, h)
@@ -520,6 +549,34 @@ def build_sermon(m):
     return public(m, h=h.hexdigest()[:8], features={"count": len(rows), "per_shard": SERMONS_PER_SHARD, "by": sorted(by)})
 
 
+def build_background(m):
+    """Texts that are not Scripture (scripts/import_background.py): one gzipped file per book and language, and a list
+    of the works, books and chapters. Read with getPacked (site/js/viewers/background.js)."""
+    h, base, works = hashlib.sha1(), OUT / "background" / m["id"], []
+
+    def pack(path, obj):
+        raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(raw)
+        ALL.update(raw)
+        h.update(raw)
+
+    for w in m["works"]:
+        entry = {k: w[k] for k in ("id", "title", "warning") if k in w}
+        entry["langs"] = {}
+        for lang in w["langs"]:
+            d = checks.background_doc(m, w, lang)
+            books = []
+            for i, b in enumerate(d["books"]):
+                pack(base / f"{w['id']}.{lang}.{i}.json.gz", {"front": d["front"] if i == 0 else [], "nodes": b["nodes"]})
+                books.append([b["n"], b["label"]])
+            entry["langs"][lang] = {"url": d["source_url"], "books": books}
+        works.append(entry)
+    pack(base / "index.json.gz", {"works": works})
+    print(f"  background {m['id']}: {len(works)} works")
+    return public({k: v for k, v in m.items() if k != "works"}, h=h.hexdigest()[:8])
+
+
 def build_lexica(m):
     """A fuller lexicon, {"H430": text}, split like Strong's into files of 100 numbers (scripts/extras.py)."""
     h, shards = hashlib.sha1(), collections.defaultdict(dict)
@@ -546,6 +603,26 @@ def build_guide(m):
     for part, data in parts.items():
         dump(OUT / "guide" / m["id"] / f"{part}.json", data, h)
     return public(m, h=h.hexdigest()[:8])
+
+
+def build_notes(m):
+    """Translators' notes and study notes (scripts/studynotes.py): one gzipped file per book (or one of articles), copied
+    byte for byte from content/ and read with getPacked."""
+    h, books = hashlib.sha1(), []
+    files = sorted(m["_dir"].glob("*.json.gz"))
+    if not files:
+        WARN.append(f"notes/{m['id']}: no *.json.gz files, item skipped")
+        return None
+    folder = OUT / "notes" / m["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in files:
+        data = f.read_bytes()
+        (folder / f.name).write_bytes(data)
+        ALL.update(data)
+        h.update(data)
+        if m.get("kind") == "verses":
+            books.append(f.name[: -len(".json.gz")])
+    return public(m, h=h.hexdigest()[:8], **({"books": [b for b in ORDER if b in books]} if books else {}))
 
 
 def build_map(m):
@@ -732,7 +809,7 @@ def build_dictionary(m):
         pick = lambda r, ks: next((r[k] for k in ks if k in r), "")  # noqa: E731
         pairs = ((pick(r, ("word", "term", "name")), pick(r, ("definition", "def", "meaning", "text"))) for r in raw)
     for word, d in pairs:
-        w = re.sub(r"[^a-z]", "", str(word).lower())
+        w = re.sub(r"[^a-z0-9]" if m.get("digits") else r"[^a-z]", "", str(word).lower())
         if w:
             d = d if isinstance(d, str) else json.dumps(d, ensure_ascii=False)
             s = shards.setdefault((w + "__")[:2], {})
@@ -752,11 +829,12 @@ def build_dictionary(m):
     if m.get("index"):  # headings as printed, with the key each one is filed under
         titles = {}
         for word, _ in (raw.items() if isinstance(raw, dict) else ((r.get("word"), r) for r in raw)):
-            key = re.sub(r"[^a-z]", "", str(word).lower())
+            key = re.sub(r"[^a-z0-9]" if m.get("digits") else r"[^a-z]", "", str(word).lower())
             if key:
                 titles.setdefault(key, str(word))
         dump(OUT / "dict" / m["id"] / "_index.json", sorted(([t, k] for k, t in titles.items())), h)
-    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {})})
+    return public(m, h=h.hexdigest()[:8], features={"split": sorted(split), **({"index": True} if m.get("index") else {}),
+                                  **({"digits": True} if m.get("digits") else {})})
 
 
 # ---- word dictionaries for other languages -------------------------------------------------------------------
@@ -883,6 +961,54 @@ def build_word_dictionary(m):
     return public(m, h=h.hexdigest()[:8], features={"words": True})
 
 
+def build_wordlist(m):
+    """words/<id>/: a secondary dictionary for tapped words (scripts/wiktionary.py), in pieces keyed by the first letters:
+    e/<piece>.json.gz {key: [[headword, part of speech, [definitions]]]}, f/<piece>.json.gz {form: [keys]}."""
+    f = m["_dir"] / m["file"]
+    if not f.exists():
+        WARN.append(f"wordlist/{m['id']}: {f.name} not found, item skipped")
+        return None
+    data = json.loads(gzip.decompress(f.read_bytes()))
+    h, folder = hashlib.sha1(), OUT / "words" / m["id"]
+    index = {part: dump_shards(folder / part, data[part], h) if data[part] else [] for part in ("e", "f")}
+    dump(folder / "shards.json", index, h)
+    print(f"  wordlist {m['id']}: {len(data['e'])} headwords")
+    return public(m, h=h.hexdigest()[:8])
+
+
+# ---- works made of whole articles (encyclopedias, lexicons; scripts/articles.py) -------------------------------
+ARTICLE_SHARD = 900_000  # bytes of text in one file, before compression
+
+
+def build_articles(m):
+    """articles/<id>/index.json.gz: [[headword, file, Strong's numbers, gloss]] in the order of the source, and
+    articles/<id>/NNN.json.gz: {position in that list: text}, consecutive articles, about 1 MB of text to a file."""
+    f = m["_dir"] / m["file"]
+    if not f.exists():
+        WARN.append(f"lexicon/{m['id']}: {f.name} not found, item skipped")
+        return None
+    h, folder, rows, part, size, n = hashlib.sha1(), OUT / "articles" / m["id"], [], {}, 0, 0
+
+    def pack(name, obj):
+        raw = gzip.compress(json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / name).write_bytes(raw)
+        ALL.update(raw)
+        h.update(raw)
+
+    for i, (head, numbers, gloss, text) in enumerate(json.loads(gzip.decompress(f.read_bytes()))):
+        if part and size + len(text.encode("utf-8")) > ARTICLE_SHARD:
+            pack(f"{n:03d}.json.gz", part)
+            part, size, n = {}, 0, n + 1
+        part[str(i)] = text
+        size += len(text.encode("utf-8"))
+        rows.append([head, n, " ".join(numbers), gloss])
+    pack(f"{n:03d}.json.gz", part)
+    pack("index.json.gz", rows)
+    print(f"  articles {m['id']}: {len(rows)} articles in {n + 1} files")
+    return public(m, h=h.hexdigest()[:8], features={"articles": len(rows)})
+
+
 # ---- main ----------------------------------------------------------------------------------------------------
 def discover():
     items = []
@@ -936,6 +1062,7 @@ def main(argv=None):
     ap.add_argument("--out", default=str(OUT))
     ap.add_argument("--pack", action="store_true", help="store the large text shards gzipped (.json.gz); the content is identical")
     ap.add_argument("--site-limit-mb", type=int, default=SITE_LIMIT_MB, help="fail when the built site is larger (the deploy uses the default)")
+    ap.add_argument("--bundle", action="store_true", help="join small data files (scripts/bundle.py), as the deploy does")
     args = ap.parse_args(argv)
     OUT = Path(args.out)
     PACK = args.pack
@@ -948,7 +1075,7 @@ def main(argv=None):
         ERR.append(f"duplicate id {dup!r}: every item id must be unique across all types")
     print(f"Building {len(items)} content items")
     ERR.extend(originals.drift())
-    words = lambda m: str(m.get("file", "")).endswith(".json.gz")  # noqa: E731
+    words = lambda m: m["type"] == "lexicon" and str(m.get("file", "")).endswith(".json.gz") and m.get("kind") != "articles"  # noqa: E731
     VOCABULARY.clear()
     HEBREW_TOKENS.clear()
     ORIGINAL_IDS.clear()
@@ -977,6 +1104,14 @@ def main(argv=None):
             r = build_guide(m)
         elif t == "sermon":
             r = build_sermon(m)
+        elif t == "background":
+            r = build_background(m)
+        elif t == "notes":
+            r = build_notes(m)
+        elif t == "wordlist":
+            r = build_wordlist(m)
+        elif m.get("kind") == "articles":
+            r = build_articles(m)
         elif words(m):
             r = build_word_dictionary(m)
         elif m.get("kind") == "strongs":
@@ -1022,13 +1157,17 @@ def main(argv=None):
         known = [b for b in ORDER if b in chapters] + [b for b in APOCRYPHA if b in chapters]
         known += sorted(b for b in chapters if b not in known)
         books = [{"id": b, "name": names.get(b, b), "ch": chapters[b], "t": "OT" if b in OT else ("NT" if b in NAMES else "AP"),
-                  **({"plan": usual[b]} if chapters[b] > usual[b] else {})}  # reading plans keep to the usual chapters
+                  **({"plan": usual[b]} if chapters[b] > usual[b] else {}),  # reading plans keep to the usual chapters
+                  # the texts that have a chapter 0 of this book (Sirach: Brenton). Only these make "Sir 0" a chapter.
+                  **({"zero": z} if (z := [m["id"] for m in texts if b in m["features_zero"]]) else {})}
                  for b in known]
     else:
         ERR.append("No Bible text found: the content/ folders have their meta.json but no data files. Run: bash scripts/migrate_from_old_repo.sh (copies from the old repo), or add a text with python3 scripts/admin.py add bible ...")
     base = args.data_base.strip()
     if base and not re.match(r"^https://[^/\s]+/(\S*/)?$", base):
         sys.exit(f"--data-base must be an https address ending with /, got {base!r}")
+    if args.bundle and not ERR:  # after the checks, which read the files one by one
+        bundle(OUT, [r for _, r in built])
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
     write_shell()
 

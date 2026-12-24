@@ -30,6 +30,10 @@ USFM = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB
 # Verses read by a person once: the guard against a renumbering that is consistently off (stage S6)
 GOLDEN = ROOT / "config" / "verify" / "golden.json"
 
+# Chapter 0 (the Prologue of Sirach in Brenton). In memory it is a one-chapter "book" named ZERO + id; in a shard it is the
+# book's "c0" (chapters 1 and up stay in "c", at index chapter - 1). Only texts that have one say so (features.zero).
+ZERO = "0:"
+
 found = {}  # text id -> what differs from the King James in the text just built
 
 
@@ -49,12 +53,25 @@ def chars(verse):
     return "".join(verse.split())
 
 
-def _verses(books):
+def _chapters(books):
+    """(book, chapter number, verses) in reading order: a ZERO book is chapter 0 of the book it names, read before chapter 1."""
     for b, chapters in books.items():
+        if b.startswith(ZERO):
+            continue
+        if ZERO + b in books:
+            yield b, 0, books[ZERO + b][0]
         for c, chapter in enumerate(chapters, 1):
-            for v, verse in enumerate(chapter, 1):
-                if verse is not None:
-                    yield b, c, v, chars(verse)
+            yield b, c, chapter
+    for b, chapters in books.items():  # chapter 0 of a book that has no other chapter
+        if b.startswith(ZERO) and b[len(ZERO):] not in books:
+            yield b[len(ZERO):], 0, chapters[0]
+
+
+def _verses(books):
+    for b, c, chapter in _chapters(books):
+        for v, verse in enumerate(chapter, 1):
+            if verse is not None:
+                yield b, c, v, chars(verse)
 
 
 def read_json(path):
@@ -66,7 +83,13 @@ def read_json(path):
 
 
 def read_shards(folder, books):
-    return {b: read_json(folder / f"{b}.json")["c"] for b in books}
+    out = {}
+    for b in books:
+        data = read_json(folder / f"{b}.json")
+        out[b] = data["c"]
+        if "c0" in data:
+            out[ZERO + b] = [data["c0"]]
+    return out
 
 
 def text(item, source, site, places):
@@ -122,7 +145,8 @@ def golden(item, site):
         if text_id == item:
             book, c, v = ref.rsplit(".", 2)
             try:
-                verse = site[book][int(c) - 1][int(v) - 1]
+                chapter = site[book][int(c) - 1] if int(c) else site[ZERO + book][0]  # chapter 0 is held beside its book
+                verse = chapter[int(v) - 1]
             except (KeyError, IndexError):
                 verse = None
             if not chars(verse).startswith("".join(start.split())):
@@ -133,7 +157,11 @@ def golden(item, site):
 def structure(site, cleaned):
     """What differs from the King James: verses missing or added per chapter, the other books' verse counts, and how
     many verses the clean-up changed."""
+    zero = {b[len(ZERO):]: sum(1 for v in ch[0] if v) for b, ch in site.items() if b.startswith(ZERO)}
+    site = {b: ch for b, ch in site.items() if not b.startswith(ZERO)}
     counts, out = kjv_counts(), {"books": " ".join(site), "cleaned": cleaned, "differs": {}, "other": {}}
+    if zero:  # only a text with a chapter 0 has this key, so no other text can gain one unnoticed
+        out["zero"] = zero
     for b, chapters in site.items():
         if b not in NAMES:
             out["other"][b] = [sum(1 for v in ch if v) for ch in chapters]
@@ -182,11 +210,12 @@ def compare_baseline(update):
         for part in ("books", "cleaned"):
             if was[part] != now[part]:
                 errors.append(f"{item}: {part} changed from {str(was[part])[:80]!r} to {str(now[part])[:80]!r}")
-        for part in ("differs", "other"):
-            keys = sorted(k for k in set(was[part]) | set(now[part]) if was[part].get(k) != now[part].get(k))
+        for part in ("differs", "other", "zero"):
+            was.setdefault(part, {})
+            keys = sorted(k for k in set(was[part]) | set(now.get(part, {})) if was[part].get(k) != now.get(part, {}).get(k))
             if keys:
                 errors.append(f"{item}: verse numbers changed in {len(keys)} places, e.g. "
-                              + ", ".join(f"{k} ({was[part].get(k)} -> {now[part].get(k)})" for k in keys[:4]))
+                              + ", ".join(f"{k} ({was[part].get(k)} -> {now.get(part, {}).get(k)})" for k in keys[:4]))
     return errors, warnings
 
 
@@ -263,6 +292,28 @@ def sermons(folder, m, r, name):
     return errors
 
 
+def background_doc(m, w, lang):
+    """One work of a background item in one language, from content/ (the large ones are gzipped there)."""
+    f = m["_dir"] / f"{w['id']}.{lang}.{w.get('ext', 'json')}"
+    return json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_bytes())
+
+
+def background(folder, m, name):
+    """The packed books must hold exactly what content/ holds, book for book."""
+    errors, want = [], {"index.json.gz"}
+    for w in m["works"]:
+        for lang in w["langs"]:
+            d = background_doc(m, w, lang)
+            for i, b in enumerate(d["books"]):
+                f = f"{w['id']}.{lang}.{i}.json.gz"
+                want.add(f)
+                if not (folder / f).exists() or _gz(folder / f) != {"front": d["front"] if i == 0 else [], "nodes": b["nodes"]}:
+                    errors.append(f"{name}: {f} differs from content/")
+    if _files(folder) != want:
+        errors.append(f"{name}: files differ from the list of works: {sorted(_files(folder) ^ want)[:5]}")
+    return errors
+
+
 def shards(out, items):
     """Errors in the written files: each must be expected, and together they must hold what content/ holds.
     `items` is [(meta with _dir, manifest entry)]."""
@@ -278,14 +329,14 @@ def shards(out, items):
             if _files(out / "text" / i) != expected:
                 errors.append(f"{name}: files differ from the book list: {sorted(_files(out / 'text' / i) ^ expected)[:5]}")
             if m["type"] == "original":
-                for b, chapters in read_shards(out / "text" / i, r["books"]).items():
-                    for c, chapter in enumerate(chapters, 1):
-                        for v, verse in enumerate(chapter, 1):
-                            for t in verse if isinstance(verse, list) else []:
-                                for sid in (t[2].split() if len(t) > 2 else []):
-                                    conc[(i, sid[0])].setdefault(sid, set()).add(f"{b}.{c}.{v}")
+                for b, c, chapter in _chapters(read_shards(out / "text" / i, r["books"])):
+                    for v, verse in enumerate(chapter, 1):
+                        for t in verse if isinstance(verse, list) else []:
+                            for sid in (t[2].split() if len(t) > 2 else []):
+                                conc[(i, sid[0])].setdefault(sid, set()).add(f"{b}.{c}.{v}")
         elif m["type"] == "commentary":
-            data = json.loads((m["_dir"] / m.get("file", "commentary.json")).read_text(encoding="utf-8"))
+            f = m["_dir"] / m.get("file", "commentary.json")
+            data = json.loads(gzip.decompress(f.read_bytes()) if f.suffix == ".gz" else f.read_bytes())
             gz = ".gz" if r["features"].get("packed") else ""
             want = {f"{b}/{c}.json{gz}": e for b, chapters in data.items() for c, e in chapters.items()}
             folder = out / "commentary" / i
@@ -294,8 +345,15 @@ def shards(out, items):
                 errors.append(f"{name}: chapter files differ from content/: {sorted(have ^ set(want))[:5]}")
             elif any(read_json(folder / f.removesuffix(".gz")) != e for f, e in want.items()):
                 errors.append(f"{name}: a chapter file differs from content/")
+        elif m["type"] == "notes":
+            want = {f.name: f.read_bytes() for f in m["_dir"].glob("*.json.gz")}
+            have = {f: (out / "notes" / i / f).read_bytes() for f in _files(out / "notes" / i)}
+            if have != want:
+                errors.append(f"{name}: the files differ from content/: {sorted(set(want) ^ set(have))[:5]}")
         elif m["type"] == "sermon":
             errors += sermons(out / "sermon" / i, m, r, name)
+        elif m["type"] == "background":
+            errors += background(out / "background" / i, m, name)
         elif m["type"] == "parallels":
             data = json.loads((m["_dir"] / m.get("file", "parallels.json")).read_text(encoding="utf-8"))
             if json.loads((out / "parallels" / i / "groups.json").read_text(encoding="utf-8")) != data["groups"]:
@@ -309,6 +367,22 @@ def shards(out, items):
                 got.update(part)
             if got != data:
                 errors.append(f"{name}: the files do not add up to content/ ({len(data)} entries, {len(got)} written)")
+        elif r.get("features", {}).get("articles"):
+            want = json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes()))
+            folder = out / "articles" / i
+            rows = json.loads(gzip.decompress((folder / "index.json.gz").read_bytes()))
+            got = {}
+            for f in sorted({row[1] for row in rows}):
+                got.update(json.loads(gzip.decompress((folder / f"{f:03d}.json.gz").read_bytes())))
+            if ([[x[0], " ".join(x[1]), x[2]] for x in want] != [[x[0], x[2], x[3]] for x in rows]
+                    or got != {str(n): x[3] for n, x in enumerate(want)}):
+                errors.append(f"{name}: the files do not add up to content/")
+        elif m["type"] == "wordlist":
+            data = json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes()))
+            for part in ("e", "f"):
+                got = _packed(out / "words" / i / part)[0] if data[part] else {}
+                if got != data[part]:
+                    errors.append(f"{name}: the {part} pieces do not add up to content/")
         elif r.get("features", {}).get("words"):
             want = collections.Counter((h, t) for h, t, _ in json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes())))
             got, keys = _packed(out / "dict" / i / "e")
@@ -332,12 +406,13 @@ def shards(out, items):
 
 # ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
 def source_audits():
-    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus and the SBLGNT apparatus against content/."""
+    """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus, the SBLGNT apparatus, Calvin
+    and Rashi, the background texts and the study notes against content/."""
     import contextlib
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus"):
+    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

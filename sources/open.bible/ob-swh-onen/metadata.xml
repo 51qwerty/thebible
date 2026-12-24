@@ -1,0 +1,747 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="611f8eb23aec8f13" revision="7">
+    <identification>
+      <name>Biblica® Open Kiswahili Contemporary Version (Neno) 2015</name>
+      <nameLocal>Biblica® Toleo Wazi la Neno: Biblia Takatifu™</nameLocal>
+      <description>Swahili: Biblica® Toleo Wazi la Neno: Biblia Takatifu™ (Bible)</description>
+      <abbreviation>ONEN</abbreviation>
+      <abbreviationLocal>ONEN</abbreviationLocal>
+      <scope>Bible</scope>
+      <dateCompleted>2018-11-01</dateCompleted>
+      <bundleProducer>Paratext/9.4.101.7</bundleProducer>
+      <systemId type="paratext">
+        <id>611f8eb23aec8f136492c09c22b028a7ef02e8b4</id>
+        <csetId>7195734e2854b1877e7c8e62b98b2e530eb04813</csetId>
+        <name>swONEN14</name>
+        <fullName>Biblica® Open Kiswahili Contemporary Version (Neno) 2015</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>Jodj5dWMWfZu5k3qd</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>Revision</translationType>
+      <audience>Basic</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>Biblica</abbr>
+        <url>http://www.Biblica.com</url>
+        <nameLocal>Biblica, Inc.</nameLocal>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>http://www.Biblica.com/permissions</url>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>545d2cb00fd5dca263562474</uid>
+        <name>Biblica, Inc.</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>swh</iso>
+      <name>Swahili</name>
+      <nameLocal>Kiswahili</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>swh</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>KE</iso>
+        <name>Kenya</name>
+      </country>
+      <country>
+        <iso>TZ</iso>
+        <name>Tanzania, United Republic of</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-gen">
+        <abbr>Mwa</abbr>
+        <short>Mwanzo</short>
+        <long>Mwanzo</long>
+      </name>
+      <name id="book-exo">
+        <abbr>Kut</abbr>
+        <short>Kutoka</short>
+        <long>Kutoka</long>
+      </name>
+      <name id="book-lev">
+        <abbr>Law</abbr>
+        <short>Walawi</short>
+        <long>Mambo ya Walawi</long>
+      </name>
+      <name id="book-num">
+        <abbr>Hes</abbr>
+        <short>Hesabu</short>
+        <long>Hesabu</long>
+      </name>
+      <name id="book-deu">
+        <abbr>Kum</abbr>
+        <short>Kumbukumbu</short>
+        <long>Kumbukumbu la Torati</long>
+      </name>
+      <name id="book-jos">
+        <abbr>Yos</abbr>
+        <short>Yoshua</short>
+        <long>Yoshua</long>
+      </name>
+      <name id="book-jdg">
+        <abbr>Amu</abbr>
+        <short>Waamuzi</short>
+        <long>Waamuzi</long>
+      </name>
+      <name id="book-rut">
+        <abbr>Rut</abbr>
+        <short>Ruthu</short>
+        <long>Ruthu</long>
+      </name>
+      <name id="book-1sa">
+        <abbr>1Sam</abbr>
+        <short>1 Samweli</short>
+        <long>1 Samweli</long>
+      </name>
+      <name id="book-2sa">
+        <abbr>2Sam</abbr>
+        <short>2 Samweli</short>
+        <long>2 Samweli</long>
+      </name>
+      <name id="book-1ki">
+        <abbr>1Fal</abbr>
+        <short>1 Wafalme</short>
+        <long>1 Wafalme</long>
+      </name>
+      <name id="book-2ki">
+        <abbr>2Fal</abbr>
+        <short>2 Wafalme</short>
+        <long>2 Wafalme</long>
+      </name>
+      <name id="book-1ch">
+        <abbr>1Nya</abbr>
+        <short>1 Nyakati</short>
+        <long>1 Mambo Ya Nyakati</long>
+      </name>
+      <name id="book-2ch">
+        <abbr>2Nya</abbr>
+        <short>2 Nyakati</short>
+        <long>2 Mambo Ya Nyakati</long>
+      </name>
+      <name id="book-ezr">
+        <abbr>Ezr</abbr>
+        <short>Ezra</short>
+        <long>Ezra</long>
+      </name>
+      <name id="book-neh">
+        <abbr>Neh</abbr>
+        <short>Nehemia</short>
+        <long>Nehemia</long>
+      </name>
+      <name id="book-est">
+        <abbr>Es</abbr>
+        <short>Esta</short>
+        <long>Esta</long>
+      </name>
+      <name id="book-job">
+        <abbr>Ay</abbr>
+        <short>Ayubu</short>
+        <long>Ayubu</long>
+      </name>
+      <name id="book-psa">
+        <abbr>Za</abbr>
+        <short>Zaburi</short>
+        <long>Zaburi</long>
+      </name>
+      <name id="book-pro">
+        <abbr>Mit</abbr>
+        <short>Mithali</short>
+        <long>Mithali</long>
+      </name>
+      <name id="book-ecc">
+        <abbr>Mhu</abbr>
+        <short>Mhubiri</short>
+        <long>Mhubiri</long>
+      </name>
+      <name id="book-sng">
+        <abbr>Wim</abbr>
+        <short>Wimbo</short>
+        <long>Wimbo Ulio Bora</long>
+      </name>
+      <name id="book-isa">
+        <abbr>Isa</abbr>
+        <short>Isaya</short>
+        <long>Isaya</long>
+      </name>
+      <name id="book-jer">
+        <abbr>Yer</abbr>
+        <short>Yeremia</short>
+        <long>Yeremia</long>
+      </name>
+      <name id="book-lam">
+        <abbr>Mao</abbr>
+        <short>Maombolezo</short>
+        <long>Maombolezo</long>
+      </name>
+      <name id="book-ezk">
+        <abbr>Eze</abbr>
+        <short>Ezekieli</short>
+        <long>Ezekieli</long>
+      </name>
+      <name id="book-dan">
+        <abbr>Dan</abbr>
+        <short>Danieli</short>
+        <long>Danieli</long>
+      </name>
+      <name id="book-hos">
+        <abbr>Hos</abbr>
+        <short>Hosea</short>
+        <long>Hosea</long>
+      </name>
+      <name id="book-jol">
+        <abbr>Yoe</abbr>
+        <short>Yoeli</short>
+        <long>Yoeli</long>
+      </name>
+      <name id="book-amo">
+        <abbr>Amo</abbr>
+        <short>Amosi</short>
+        <long>Amosi</long>
+      </name>
+      <name id="book-oba">
+        <abbr>Oba</abbr>
+        <short>Obadia</short>
+        <long>Obadia</long>
+      </name>
+      <name id="book-jon">
+        <abbr>Yon</abbr>
+        <short>Yona</short>
+        <long>Yona</long>
+      </name>
+      <name id="book-mic">
+        <abbr>Mik</abbr>
+        <short>Mika</short>
+        <long>Mika</long>
+      </name>
+      <name id="book-nam">
+        <abbr>Nah</abbr>
+        <short>Nahumu</short>
+        <long>Nahumu</long>
+      </name>
+      <name id="book-hab">
+        <abbr>Hab</abbr>
+        <short>Habakuki</short>
+        <long>Habakuki</long>
+      </name>
+      <name id="book-zep">
+        <abbr>Sef</abbr>
+        <short>Sefania</short>
+        <long>Sefania</long>
+      </name>
+      <name id="book-hag">
+        <abbr>Hag</abbr>
+        <short>Hagai</short>
+        <long>Hagai</long>
+      </name>
+      <name id="book-zec">
+        <abbr>Zek</abbr>
+        <short>Zekaria</short>
+        <long>Zekaria</long>
+      </name>
+      <name id="book-mal">
+        <abbr>Mal</abbr>
+        <short>Malaki</short>
+        <long>Malaki</long>
+      </name>
+      <name id="book-mat">
+        <abbr>Mt</abbr>
+        <short>Mathayo</short>
+        <long>Mathayo</long>
+      </name>
+      <name id="book-mrk">
+        <abbr>Mk</abbr>
+        <short>Marko</short>
+        <long>Marko</long>
+      </name>
+      <name id="book-luk">
+        <abbr>Lk</abbr>
+        <short>Luka</short>
+        <long>Luka</long>
+      </name>
+      <name id="book-jhn">
+        <abbr>Yn</abbr>
+        <short>Yohana</short>
+        <long>Yohana</long>
+      </name>
+      <name id="book-act">
+        <abbr>Mdo</abbr>
+        <short>Matendo</short>
+        <long>Matendo ya Mitume</long>
+      </name>
+      <name id="book-rom">
+        <abbr>Rum</abbr>
+        <short>Warumi</short>
+        <long>Warumi</long>
+      </name>
+      <name id="book-1co">
+        <abbr>1Kor</abbr>
+        <short>1 Wakorintho</short>
+        <long>1 Wakorintho</long>
+      </name>
+      <name id="book-2co">
+        <abbr>2Kor</abbr>
+        <short>2 Wakorintho</short>
+        <long>2 Wakorintho</long>
+      </name>
+      <name id="book-gal">
+        <abbr>Gal</abbr>
+        <short>Wagalatia</short>
+        <long>Wagalatia</long>
+      </name>
+      <name id="book-eph">
+        <abbr>Efe</abbr>
+        <short>Waefeso</short>
+        <long>Waefeso</long>
+      </name>
+      <name id="book-php">
+        <abbr>Flp</abbr>
+        <short>Wafilipi</short>
+        <long>Wafilipi</long>
+      </name>
+      <name id="book-col">
+        <abbr>Kol</abbr>
+        <short>Wakolosai</short>
+        <long>Wakolosai</long>
+      </name>
+      <name id="book-1th">
+        <abbr>1The</abbr>
+        <short>1 Wathesalonike</short>
+        <long>1 Wathesalonike</long>
+      </name>
+      <name id="book-2th">
+        <abbr>2The</abbr>
+        <short>2 Wathesalonike</short>
+        <long>2 Wathesalonike</long>
+      </name>
+      <name id="book-1ti">
+        <abbr>1Tim</abbr>
+        <short>1 Timotheo</short>
+        <long>1 Timotheo</long>
+      </name>
+      <name id="book-2ti">
+        <abbr>2Tim</abbr>
+        <short>2 Timotheo</short>
+        <long>2 Timotheo</long>
+      </name>
+      <name id="book-tit">
+        <abbr>Tit</abbr>
+        <short>Tito</short>
+        <long>Tito</long>
+      </name>
+      <name id="book-phm">
+        <abbr>Flm</abbr>
+        <short>Filemoni</short>
+        <long>Filemoni</long>
+      </name>
+      <name id="book-heb">
+        <abbr>Ebr</abbr>
+        <short>Waebrania</short>
+        <long>Waebrania</long>
+      </name>
+      <name id="book-jas">
+        <abbr>Yak</abbr>
+        <short>Yakobo</short>
+        <long>Yakobo</long>
+      </name>
+      <name id="book-1pe">
+        <abbr>1Pet</abbr>
+        <short>1 Petro</short>
+        <long>1 Petro</long>
+      </name>
+      <name id="book-2pe">
+        <abbr>2Pet</abbr>
+        <short>2 Petro</short>
+        <long>2 Petro</long>
+      </name>
+      <name id="book-1jn">
+        <abbr>1Yn</abbr>
+        <short>1 Yohana</short>
+        <long>1 Yohana</long>
+      </name>
+      <name id="book-2jn">
+        <abbr>2Yn</abbr>
+        <short>2 Yohana</short>
+        <long>2 Yohana</long>
+      </name>
+      <name id="book-3jn">
+        <abbr>3Yn</abbr>
+        <short>3 Yohana</short>
+        <long>3 Yohana</long>
+      </name>
+      <name id="book-jud">
+        <abbr>Yud</abbr>
+        <short>Yuda</short>
+        <long>Yuda</long>
+      </name>
+      <name id="book-rev">
+        <abbr>Ufu</abbr>
+        <short>Ufunuo</short>
+        <long>Ufunuo</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="7fc9c10f66f895aecf4529cfea2deafc" mimeType="application/xml" size="234714" uri="release/USX_1/1CH.usx"/>
+      <resource checksum="e6151d6b196264ed500f71d6f0120829" mimeType="application/xml" size="89861" uri="release/USX_1/1CO.usx"/>
+      <resource checksum="1c55aad40cfa1836b8d17fe882a0f768" mimeType="application/xml" size="23156" uri="release/USX_1/1JN.usx"/>
+      <resource checksum="95a6fbc1adb21a4095e424f277327ea8" mimeType="application/xml" size="216430" uri="release/USX_1/1KI.usx"/>
+      <resource checksum="425850ffbcec601fc7fb5ee9e365d15f" mimeType="application/xml" size="25103" uri="release/USX_1/1PE.usx"/>
+      <resource checksum="700ffe50d8ec1a27e6e01dfdefca9cd9" mimeType="application/xml" size="212544" uri="release/USX_1/1SA.usx"/>
+      <resource checksum="6fb552f758cae71cf8b66ec662424799" mimeType="application/xml" size="18636" uri="release/USX_1/1TH.usx"/>
+      <resource checksum="5295aa7729c2549acfa5bd8c3bb5adec" mimeType="application/xml" size="24534" uri="release/USX_1/1TI.usx"/>
+      <resource checksum="0f535ff44fbf688de83b0fe548403048" mimeType="application/xml" size="233273" uri="release/USX_1/2CH.usx"/>
+      <resource checksum="2680f1c814ac3637f00b909621fd656a" mimeType="application/xml" size="57295" uri="release/USX_1/2CO.usx"/>
+      <resource checksum="5d7d8b451c96d1dfa738fad7cd5afdb2" mimeType="application/xml" size="3201" uri="release/USX_1/2JN.usx"/>
+      <resource checksum="efe8649f785d57335fc3ae825d5baaa1" mimeType="application/xml" size="203532" uri="release/USX_1/2KI.usx"/>
+      <resource checksum="b2940c3f614e922cc8099fa9e977e4c4" mimeType="application/xml" size="14757" uri="release/USX_1/2PE.usx"/>
+      <resource checksum="ce5a44f6d0da67b30aae608dfa6b3bf7" mimeType="application/xml" size="189306" uri="release/USX_1/2SA.usx"/>
+      <resource checksum="e68cbd23045a467c15816e3555dd2621" mimeType="application/xml" size="10415" uri="release/USX_1/2TH.usx"/>
+      <resource checksum="164db1161c63dcf3d1f1f31459337d7a" mimeType="application/xml" size="17664" uri="release/USX_1/2TI.usx"/>
+      <resource checksum="b4eca6d6d6877cb4b7e55f9a07f09918" mimeType="application/xml" size="3756" uri="release/USX_1/3JN.usx"/>
+      <resource checksum="e44adee84ee217751b592ff48b32ac7c" mimeType="application/xml" size="231445" uri="release/USX_1/ACT.usx"/>
+      <resource checksum="4d014d62fbcc57964cf0b486ac1427e4" mimeType="application/xml" size="56179" uri="release/USX_1/AMO.usx"/>
+      <resource checksum="bd8ea80bd5f515373c4c517086448ad9" mimeType="application/xml" size="20239" uri="release/USX_1/COL.usx"/>
+      <resource checksum="7dc14441e50fca1bf98dafa38360409a" mimeType="application/xml" size="95247" uri="release/USX_1/DAN.usx"/>
+      <resource checksum="056dda934c1d9656c986f1503318ef61" mimeType="application/xml" size="240483" uri="release/USX_1/DEU.usx"/>
+      <resource checksum="47795c7142e5edcdf709d36be5cf96a2" mimeType="application/xml" size="65586" uri="release/USX_1/ECC.usx"/>
+      <resource checksum="e1665aa2e5129d944bd378881bbd59cf" mimeType="application/xml" size="30644" uri="release/USX_1/EPH.usx"/>
+      <resource checksum="704139ac3e0905006c5016cf14a8438c" mimeType="application/xml" size="45416" uri="release/USX_1/EST.usx"/>
+      <resource checksum="8ec6ee909ad8d84f98c454bcd1b62567" mimeType="application/xml" size="291347" uri="release/USX_1/EXO.usx"/>
+      <resource checksum="8b1d79024a6a894d00973af430ed46c8" mimeType="application/xml" size="352684" uri="release/USX_1/EZK.usx"/>
+      <resource checksum="45132adc7deca0557ad82d8f12e718a1" mimeType="application/xml" size="74749" uri="release/USX_1/EZR.usx"/>
+      <resource checksum="2e0cceb1aea8837235ba68967007152d" mimeType="application/xml" size="31434" uri="release/USX_1/GAL.usx"/>
+      <resource checksum="d2de5418b7a92abab47def70f50c464e" mimeType="application/xml" size="357416" uri="release/USX_1/GEN.usx"/>
+      <resource checksum="317ea9cb2bc9e28f9093240cece1ba07" mimeType="application/xml" size="20673" uri="release/USX_1/HAB.usx"/>
+      <resource checksum="064c4f87a943e35033e9b2770e705ce7" mimeType="application/xml" size="10901" uri="release/USX_1/HAG.usx"/>
+      <resource checksum="29dce4941b7a191a9f038e00c0b0b163" mimeType="application/xml" size="71720" uri="release/USX_1/HEB.usx"/>
+      <resource checksum="22629f816c42f7910d483f4dde86805e" mimeType="application/xml" size="76771" uri="release/USX_1/HOS.usx"/>
+      <resource checksum="236c232a7fdb8f3163bed6fcdd49dcae" mimeType="application/xml" size="495448" uri="release/USX_1/ISA.usx"/>
+      <resource checksum="41916c677ffca99cc1110b3a78c93849" mimeType="application/xml" size="22952" uri="release/USX_1/JAS.usx"/>
+      <resource checksum="77cd4959bfc3978d8555e2ac8a7443fe" mimeType="application/xml" size="162331" uri="release/USX_1/JDG.usx"/>
+      <resource checksum="88ff52967fcaf2534bbe0550b6b03bb1" mimeType="application/xml" size="456377" uri="release/USX_1/JER.usx"/>
+      <resource checksum="1ee0bf54676a4bf8a22367a92a2a9e5b" mimeType="application/xml" size="203841" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="154dcca87f80d3a9857bb08eab946a61" mimeType="application/xml" size="268148" uri="release/USX_1/JOB.usx"/>
+      <resource checksum="8b9c66fd65f5bd43977caa0c2c622689" mimeType="application/xml" size="29962" uri="release/USX_1/JOL.usx"/>
+      <resource checksum="b6569a0757a0df9db15f12f5104309f8" mimeType="application/xml" size="13685" uri="release/USX_1/JON.usx"/>
+      <resource checksum="e32fe1f568ede2ac51913b89a56bf4a7" mimeType="application/xml" size="163398" uri="release/USX_1/JOS.usx"/>
+      <resource checksum="36918b744444708c1551269d20af6c35" mimeType="application/xml" size="6519" uri="release/USX_1/JUD.usx"/>
+      <resource checksum="22c391ff0aa1e1dd6bd887d550673371" mimeType="application/xml" size="53933" uri="release/USX_1/LAM.usx"/>
+      <resource checksum="fa96bcc1fd157dd939318b1a6abe284b" mimeType="application/xml" size="205943" uri="release/USX_1/LEV.usx"/>
+      <resource checksum="286f1b5a5f8cda2632d83a27b9047e06" mimeType="application/xml" size="283058" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="1d6b4c20acf4914509e2f3602ad01482" mimeType="application/xml" size="16888" uri="release/USX_1/MAL.usx"/>
+      <resource checksum="5b09b88df08bb4ed2268cdc8aa457901" mimeType="application/xml" size="270204" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="6b98c9a67d0e1156d0aad3e3169c8eec" mimeType="application/xml" size="43895" uri="release/USX_1/MIC.usx"/>
+      <resource checksum="0b15b4c192bdce9c03374fca375a0a37" mimeType="application/xml" size="168361" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="cf2e7cb6167dfc2ac434dec265251518" mimeType="application/xml" size="19066" uri="release/USX_1/NAM.usx"/>
+      <resource checksum="d18239d6432a9e802c8e77403e378f97" mimeType="application/xml" size="101871" uri="release/USX_1/NEH.usx"/>
+      <resource checksum="6f3a56929fb99ca3ff0ca5f5e0a07614" mimeType="application/xml" size="302545" uri="release/USX_1/NUM.usx"/>
+      <resource checksum="cb92cc7d5ab2b2248ec31636f80ef729" mimeType="application/xml" size="8999" uri="release/USX_1/OBA.usx"/>
+      <resource checksum="ee56c96bff5e1ffc69f3cccdd471d47f" mimeType="application/xml" size="5279" uri="release/USX_1/PHM.usx"/>
+      <resource checksum="979171d58269468eac0670d2de33413b" mimeType="application/xml" size="22802" uri="release/USX_1/PHP.usx"/>
+      <resource checksum="309ca01be7edd873aa44a500fb373a1d" mimeType="application/xml" size="238523" uri="release/USX_1/PRO.usx"/>
+      <resource checksum="81dfaaf98c7a33e6defbb0dba755f27b" mimeType="application/xml" size="700744" uri="release/USX_1/PSA.usx"/>
+      <resource checksum="315a1dc483019b16f4eb7187e030b15e" mimeType="application/xml" size="115367" uri="release/USX_1/REV.usx"/>
+      <resource checksum="48b99df33f95808b3ee2041c721b6ac9" mimeType="application/xml" size="97116" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="c8088423ad7c7317bbb3cb26059eb956" mimeType="application/xml" size="22498" uri="release/USX_1/RUT.usx"/>
+      <resource checksum="bad2a11675e91eb001b9a905fdb6d5b7" mimeType="application/xml" size="42906" uri="release/USX_1/SNG.usx"/>
+      <resource checksum="319e73c8002c7511d3b58c3d56f4cf9f" mimeType="application/xml" size="10199" uri="release/USX_1/TIT.usx"/>
+      <resource checksum="f80cff6c5940c4079d56ab7816ed0faa" mimeType="application/xml" size="62124" uri="release/USX_1/ZEC.usx"/>
+      <resource checksum="a1f05e07d58ccccdd7711af4da87df8f" mimeType="application/xml" size="23399" uri="release/USX_1/ZEP.usx"/>
+      <resource checksum="c22079b417c2e52fe36ce1a1db53b8f8" mimeType="application/xml" size="107296" uri="release/styles.xml"/>
+      <resource checksum="026ca67f3b74ce8e0eddb11f1f0e9e9d" mimeType="application/xml" size="2921" uri="release/swh.ldml"/>
+      <resource checksum="86c9915fc96cd2e7dd55ef5d500f1706" mimeType="text/plain" size="15409" uri="release/versification.vrs"/>
+      <resource checksum="575f33448cc0f0b52326fd549dd82430" mimeType="application/zip" size="1513591" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="1CH"/>
+        <book code="1CO"/>
+        <book code="1JN"/>
+        <book code="1KI"/>
+        <book code="1PE"/>
+        <book code="1SA"/>
+        <book code="1TH"/>
+        <book code="1TI"/>
+        <book code="2CH"/>
+        <book code="2CO"/>
+        <book code="2JN"/>
+        <book code="2KI"/>
+        <book code="2PE"/>
+        <book code="2SA"/>
+        <book code="2TH"/>
+        <book code="2TI"/>
+        <book code="3JN"/>
+        <book code="ACT"/>
+        <book code="AMO"/>
+        <book code="COL"/>
+        <book code="DAN"/>
+        <book code="DEU"/>
+        <book code="ECC"/>
+        <book code="EPH"/>
+        <book code="EST"/>
+        <book code="EXO"/>
+        <book code="EZK"/>
+        <book code="EZR"/>
+        <book code="GAL"/>
+        <book code="GEN"/>
+        <book code="HAB"/>
+        <book code="HAG"/>
+        <book code="HEB"/>
+        <book code="HOS"/>
+        <book code="ISA"/>
+        <book code="JAS"/>
+        <book code="JDG"/>
+        <book code="JER"/>
+        <book code="JHN"/>
+        <book code="JOB"/>
+        <book code="JOL"/>
+        <book code="JON"/>
+        <book code="JOS"/>
+        <book code="JUD"/>
+        <book code="LAM"/>
+        <book code="LEV"/>
+        <book code="LUK"/>
+        <book code="MAL"/>
+        <book code="MAT"/>
+        <book code="MIC"/>
+        <book code="MRK"/>
+        <book code="NAM"/>
+        <book code="NEH"/>
+        <book code="NUM"/>
+        <book code="OBA"/>
+        <book code="PHM"/>
+        <book code="PHP"/>
+        <book code="PRO"/>
+        <book code="PSA"/>
+        <book code="REV"/>
+        <book code="ROM"/>
+        <book code="RUT"/>
+        <book code="SNG"/>
+        <book code="TIT"/>
+        <book code="ZEC"/>
+        <book code="ZEP"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <name>Biblica® Open Kiswahili Contemporary Version (Neno) 2015</name>
+        <nameLocal>Biblica® Toleo Wazi la Neno: Biblia Takatifu</nameLocal>
+        <description>Protestant Bible</description>
+        <descriptionLocal>Protestant Bible</descriptionLocal>
+        <abbreviation>ONEN</abbreviation>
+        <abbreviationLocal>ONEN</abbreviationLocal>
+        <canonicalContent>
+          <book code="1CH"/>
+          <book code="1CO"/>
+          <book code="1JN"/>
+          <book code="1KI"/>
+          <book code="1PE"/>
+          <book code="1SA"/>
+          <book code="1TH"/>
+          <book code="1TI"/>
+          <book code="2CH"/>
+          <book code="2CO"/>
+          <book code="2JN"/>
+          <book code="2KI"/>
+          <book code="2PE"/>
+          <book code="2SA"/>
+          <book code="2TH"/>
+          <book code="2TI"/>
+          <book code="3JN"/>
+          <book code="ACT"/>
+          <book code="AMO"/>
+          <book code="COL"/>
+          <book code="DAN"/>
+          <book code="DEU"/>
+          <book code="ECC"/>
+          <book code="EPH"/>
+          <book code="EST"/>
+          <book code="EXO"/>
+          <book code="EZK"/>
+          <book code="EZR"/>
+          <book code="GAL"/>
+          <book code="GEN"/>
+          <book code="HAB"/>
+          <book code="HAG"/>
+          <book code="HEB"/>
+          <book code="HOS"/>
+          <book code="ISA"/>
+          <book code="JAS"/>
+          <book code="JDG"/>
+          <book code="JER"/>
+          <book code="JHN"/>
+          <book code="JOB"/>
+          <book code="JOL"/>
+          <book code="JON"/>
+          <book code="JOS"/>
+          <book code="JUD"/>
+          <book code="LAM"/>
+          <book code="LEV"/>
+          <book code="LUK"/>
+          <book code="MAL"/>
+          <book code="MAT"/>
+          <book code="MIC"/>
+          <book code="MRK"/>
+          <book code="NAM"/>
+          <book code="NEH"/>
+          <book code="NUM"/>
+          <book code="OBA"/>
+          <book code="PHM"/>
+          <book code="PHP"/>
+          <book code="PRO"/>
+          <book code="PSA"/>
+          <book code="REV"/>
+          <book code="ROM"/>
+          <book code="RUT"/>
+          <book code="SNG"/>
+          <book code="TIT"/>
+          <book code="ZEC"/>
+          <book code="ZEP"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-gen" src="release/USX_1/GEN.usx" role="GEN"/>
+          <content name="book-exo" src="release/USX_1/EXO.usx" role="EXO"/>
+          <content name="book-lev" src="release/USX_1/LEV.usx" role="LEV"/>
+          <content name="book-num" src="release/USX_1/NUM.usx" role="NUM"/>
+          <content name="book-deu" src="release/USX_1/DEU.usx" role="DEU"/>
+          <content name="book-jos" src="release/USX_1/JOS.usx" role="JOS"/>
+          <content name="book-jdg" src="release/USX_1/JDG.usx" role="JDG"/>
+          <content name="book-rut" src="release/USX_1/RUT.usx" role="RUT"/>
+          <content name="book-1sa" src="release/USX_1/1SA.usx" role="1SA"/>
+          <content name="book-2sa" src="release/USX_1/2SA.usx" role="2SA"/>
+          <content name="book-1ki" src="release/USX_1/1KI.usx" role="1KI"/>
+          <content name="book-2ki" src="release/USX_1/2KI.usx" role="2KI"/>
+          <content name="book-1ch" src="release/USX_1/1CH.usx" role="1CH"/>
+          <content name="book-2ch" src="release/USX_1/2CH.usx" role="2CH"/>
+          <content name="book-ezr" src="release/USX_1/EZR.usx" role="EZR"/>
+          <content name="book-neh" src="release/USX_1/NEH.usx" role="NEH"/>
+          <content name="book-est" src="release/USX_1/EST.usx" role="EST"/>
+          <content name="book-job" src="release/USX_1/JOB.usx" role="JOB"/>
+          <content name="book-psa" src="release/USX_1/PSA.usx" role="PSA"/>
+          <content name="book-pro" src="release/USX_1/PRO.usx" role="PRO"/>
+          <content name="book-ecc" src="release/USX_1/ECC.usx" role="ECC"/>
+          <content name="book-sng" src="release/USX_1/SNG.usx" role="SNG"/>
+          <content name="book-isa" src="release/USX_1/ISA.usx" role="ISA"/>
+          <content name="book-jer" src="release/USX_1/JER.usx" role="JER"/>
+          <content name="book-lam" src="release/USX_1/LAM.usx" role="LAM"/>
+          <content name="book-ezk" src="release/USX_1/EZK.usx" role="EZK"/>
+          <content name="book-dan" src="release/USX_1/DAN.usx" role="DAN"/>
+          <content name="book-hos" src="release/USX_1/HOS.usx" role="HOS"/>
+          <content name="book-jol" src="release/USX_1/JOL.usx" role="JOL"/>
+          <content name="book-amo" src="release/USX_1/AMO.usx" role="AMO"/>
+          <content name="book-oba" src="release/USX_1/OBA.usx" role="OBA"/>
+          <content name="book-jon" src="release/USX_1/JON.usx" role="JON"/>
+          <content name="book-mic" src="release/USX_1/MIC.usx" role="MIC"/>
+          <content name="book-nam" src="release/USX_1/NAM.usx" role="NAM"/>
+          <content name="book-hab" src="release/USX_1/HAB.usx" role="HAB"/>
+          <content name="book-zep" src="release/USX_1/ZEP.usx" role="ZEP"/>
+          <content name="book-hag" src="release/USX_1/HAG.usx" role="HAG"/>
+          <content name="book-zec" src="release/USX_1/ZEC.usx" role="ZEC"/>
+          <content name="book-mal" src="release/USX_1/MAL.usx" role="MAL"/>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-act" src="release/USX_1/ACT.usx" role="ACT"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+          <content name="book-1co" src="release/USX_1/1CO.usx" role="1CO"/>
+          <content name="book-2co" src="release/USX_1/2CO.usx" role="2CO"/>
+          <content name="book-gal" src="release/USX_1/GAL.usx" role="GAL"/>
+          <content name="book-eph" src="release/USX_1/EPH.usx" role="EPH"/>
+          <content name="book-php" src="release/USX_1/PHP.usx" role="PHP"/>
+          <content name="book-col" src="release/USX_1/COL.usx" role="COL"/>
+          <content name="book-1th" src="release/USX_1/1TH.usx" role="1TH"/>
+          <content name="book-2th" src="release/USX_1/2TH.usx" role="2TH"/>
+          <content name="book-1ti" src="release/USX_1/1TI.usx" role="1TI"/>
+          <content name="book-2ti" src="release/USX_1/2TI.usx" role="2TI"/>
+          <content name="book-tit" src="release/USX_1/TIT.usx" role="TIT"/>
+          <content name="book-phm" src="release/USX_1/PHM.usx" role="PHM"/>
+          <content name="book-heb" src="release/USX_1/HEB.usx" role="HEB"/>
+          <content name="book-jas" src="release/USX_1/JAS.usx" role="JAS"/>
+          <content name="book-1pe" src="release/USX_1/1PE.usx" role="1PE"/>
+          <content name="book-2pe" src="release/USX_1/2PE.usx" role="2PE"/>
+          <content name="book-1jn" src="release/USX_1/1JN.usx" role="1JN"/>
+          <content name="book-2jn" src="release/USX_1/2JN.usx" role="2JN"/>
+          <content name="book-3jn" src="release/USX_1/3JN.usx" role="3JN"/>
+          <content name="book-jud" src="release/USX_1/JUD.usx" role="JUD"/>
+          <content name="book-rev" src="release/USX_1/REV.usx" role="REV"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>Biblica® Toleo Wazi la Neno: Biblia Takatifu™</p>
+          <p>Hakimiliki © 1984, 1989, 2009, 2015 na Biblica, Inc.</p>
+          <p>Biblica® Open Kiswahili Contemporary Version™</p>
+          <p>Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc.</p>
+          <p>“Biblica” ni alama ya biashara iliyosajiliwa katika Ofisi ya Hataza na Alama za Biashara Marekani (United States Patent and Trademark Office) na shirika la Biblica, Inc. Imetumiwa na ruhusa.</p>
+          <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Kazi hii imewezeshwa kupitia idhini ya kundi la the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). Ili kuona nakala ya idhini hii, angalia kwenye anwani tovuti ya http://creativecommons.org/licenses/by-sa/4‪.0 au uandike barua kwa Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® ni alama ya biashara iliyosajilishwa na shirika la Biblica, Inc; unahitaji ruhusa ya kimaandiko kutoka kwa Biblica, Inc. ili kutumia alama ya biashara ya Biblica®. Kulingana na makubaliano ya leseni ya CC BY-SA, unaweza kutoa nakala na kusambaza kazi hii bila kuibadilisha kamwe, mradi tu udumishe alama ya biashara ya Biblica®. Ukibadilisha au kufasiri kazi hii, na hivyo ukanyambua kazi tofauti, sharti uondoe alama ya biashara ya Biblica®. Katika kazi uliyonyambua, sharti uarifu mabadiliko yako, na kutambua kazi yako hivi: “Kazi ya asili ya Biblica, Inc. inapatikana bila bei katika tovuti za www.biblica.com na open.bible.”</p>
+        <p>Ilani ya hakimiliki sharti iwe katika ukurasa wa kichwa au wa hakilimiliki kama ifuatavyo:</p>
+        <p>Biblica® Toleo Wazi la Neno: Biblia Takatifu™</p>
+        <p>Hakimiliki © 1984, 1989, 2009, 2015 na Biblica, Inc.</p>
+        <p>Biblica® Open Kiswahili Contemporary Version™</p>
+        <p>Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc.</p>
+        <p>“Biblica” ni alama ya biashara iliyosajiliwa katika Ofisi ya Hataza na Alama za Biashara Marekani (United States Patent and Trademark Office) na shirika la Biblica, Inc. Imetumiwa na ruhusa.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>Sharti pia uwasilishe kazi uliyonyambua kupitia kwa liseni hiyo hiyo ya CC BY-SA.</p>
+        <p>Ikiwa ungependa kujulisha Biblica, Inc. kuhusu tafsiri yako ya kazi hii, tafadhali wasiliana nasi katika tovuti https://open.bible/contact-us.</p>
+        <p>This work is made available under the Creative Commons Attribution-ShareAlike 4‪.0 International License (CC BY-SA). To view a copy of this license, visit http://creativecommons.org/licenses/by-sa/4‪.0 or send a letter to Creative Commons, PO Box 1866, Mountain View, CA 94042, USA.</p>
+        <p>Biblica® is a trademark registered by Biblica, Inc., and use of the Biblica® trademark requires the written permission of Biblica, Inc. Under the terms of the CC BY-SA license, you may copy and redistribute this unmodified work as long as you keep the Biblica® trademark intact. If you modify a copy or translate this work, thereby creating a derivative work, you must remove the Biblica® trademark. On the derivative work, you must indicate what changes you have made and attribute the work as follows: “The original work by Biblica, Inc. is available for free at www.biblica.com and open.bible.”</p>
+        <p>Notice of copyright must appear on the title or copyright page of the work as follows:</p>
+        <p>Biblica® Toleo Wazi la Neno: Biblia Takatifu™</p>
+        <p>Hakimiliki © 1984, 1989, 2009, 2015 na Biblica, Inc.</p>
+        <p>Biblica® Open Kiswahili Contemporary Version™</p>
+        <p>Copyright © 1984, 1989, 2009, 2015 by Biblica, Inc.</p>
+        <p>“Biblica” ni alama ya biashara iliyosajiliwa katika Ofisi ya Hataza na Alama za Biashara Marekani (United States Patent and Trademark Office) na shirika la Biblica, Inc. Imetumiwa na ruhusa.</p>
+        <p>“Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission.</p>
+        <p>‪You must also make your derivative work available under the same license (CC BY-SA).</p>
+        <p>‪If you would like to notify Biblica, Inc. regarding your translation of this work, please contact us at https://open.bible/contact-us. </p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>John Dunham</archivistName>
+      <dateArchived>2023-04-17T19:10:32.630428</dateArchived>
+      <dateUpdated>2024-05-02T16:35:59.113536</dateUpdated>
+      <comments>Remove checkboxes</comments>
+    </archiveStatus>
+  </DBLMetadata>

@@ -59,6 +59,22 @@ def fact(msg):
     print("FACT: " + msg, flush=True)
 
 
+def data_file(dbase, item, folder, name):
+    """(address, slice of the response) for one data file of an item, following its bundle index (scripts/bundle.py)."""
+    root = f"{dbase}data/{folder}/{item['id']}/"
+    if folder in item.get("bundles", []):
+        st, _, body = fetch(f"{root}_bundles.json?v={item.get('h')}")
+        try:
+            index = json.loads(body)
+            if name in index["f"]:
+                n, start, length = index["f"][name]
+                bundle, h = index["b"][n]
+                return f"{root}_b/{bundle}?v={h}", slice(start, start + length)
+        except (ValueError, KeyError):
+            fail(f"{root}_bundles.json is missing or not valid (HTTP {st})")
+    return f"{root}{name}?v={item.get('h')}", slice(None)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("base", help="public URL of the copy, e.g. https://.../prod/")
@@ -139,8 +155,9 @@ def main(argv=None):
     print("Packed file")
     packed = next((i for i in (man or {}).get("items", []) if i.get("features", {}).get("packed") and i.get("books")), None)
     if packed:
-        gurl = f"{dbase}data/text/{packed['id']}/{packed['books'][0]}.json.gz?v={packed.get('h')}"
+        gurl, part = data_file(dbase, packed, "text", f"{packed['books'][0]}.json.gz")
         st, h, body = fetch(gurl, headers={"Origin": a.origin})
+        body = body[part]
         show("packed shard", gurl, st, h)
         acao = h.get("access-control-allow-origin")
         if dbase != base and st == 200 and acao not in ("*", a.origin):
@@ -155,7 +172,7 @@ def main(argv=None):
         fact("no packed item in the manifest (build without --pack); the .json.gz check was skipped")
         plain = next((i for i in (man or {}).get("items", []) if i.get("books") and i.get("type") in ("bible", "translation", "original")), None)
         if plain and dbase != base:
-            gurl = f"{dbase}data/text/{plain['id']}/{plain['books'][0]}.json?v={plain.get('h')}"
+            gurl, _ = data_file(dbase, plain, "text", f"{plain['books'][0]}.json")
             st, h, body = fetch(gurl, headers={"Origin": a.origin})
             show("text file", gurl, st, h)
             if st != 200:

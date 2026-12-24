@@ -1,6 +1,7 @@
 // A list of references with the verse text loaded on demand (used by concordance, cross references, search).
 import { el } from '../core/dom.js';
-import { getChapter } from '../core/data.js';
+import { getChapter, item } from '../core/data.js';
+import { htmlLang } from '../core/lang.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
 import { plain } from '../core/text.js';
 
@@ -16,6 +17,7 @@ export function refList(refs, { layer, onOpen, page = 20 }) {
     const li = el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => onOpen(r) }, fmtRef(r)), ' ', t);
     li._fill = async () => {
       const id = layer();
+      t.setAttribute('lang', htmlLang(item(id)) || 'en'); // for press-and-hold, and screen readers
       const parts = [];
       for (let c = r.c; c <= (r.ec || r.c); c++) {
         const rows = await getChapter(id, r.b, c);

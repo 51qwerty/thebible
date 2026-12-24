@@ -1,0 +1,839 @@
+{
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). Bibles listed in config/sources.json need no line here. 'site_remove' patterns are words the site adds inside the source's own; they are taken out before comparing. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source. 'not_checked' names works the script cannot compare; they are reported as not checked, never as passing.",
+ "not_prose": {
+  "conc": "an index built from the texts",
+  "xrefs": "references only, no text",
+  "parallels": "references only, no text",
+  "map": "place data",
+  "manuscript": "image records",
+  "words": "Wiktionary word lists; the raw files are only on the owner's computer"
+ },
+ "not_checked": {
+   "dict/lsj": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "lex/strongs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "dict/rae1914": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "dict/calderon": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-fauna-en": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-fauna-zhs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-fauna-zht": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-flora-en": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-flora-zhs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-flora-zht": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-greek-en": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-greek-es": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-greek-fr": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-greek-pt": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-greek-zhs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-greek-zht": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-hebrew-en": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-hebrew-es": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-hebrew-fr": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-hebrew-pt": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-hebrew-zhs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-hebrew-zht": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-realia-en": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-realia-zhs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "articles/ubs-realia-zht": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
+   "guide/find-help": "written for the site (scripts/guides.py), not copied from a source"
+ },
+ "site_text": [],
+ "works": {
+  "guide/book-web-glossary": {
+   "sources": [
+    "sources/open-bibles/eng-web.usfx.xml"
+   ]
+  },
+  "commentary/barnes": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/barnes--ntnotes.xml.gz"
+   ]
+  },
+  "commentary/calvin-cts": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/calvin--calcom*.xml.gz"
+   ]
+  },
+  "commentary/jfb": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/jamieson--jfb.xml.gz"
+   ]
+  },
+  "commentary/pnt": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/johnson_bw--pnt.xml.gz"
+   ]
+  },
+  "commentary/wesley": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/wesley--notes.xml.gz"
+   ]
+  },
+  "background/ccel-anf": {
+   "sources": [
+    "sources/ccel/schaff--anf*.xml.gz"
+   ]
+  },
+  "background/ccel-npnf1": {
+   "sources": [
+    "sources/ccel/schaff--npnf1*.xml.gz"
+   ]
+  },
+  "background/ccel-npnf2": {
+   "sources": [
+    "sources/ccel/schaff--npnf2*.xml.gz"
+   ]
+  },
+  "guide/ccel-dort": {
+   "sources": [
+    "sources/ccel/anonymous--canonsofdort.xml.gz"
+   ]
+  },
+  "guide/ccel-heidelberg": {
+   "sources": [
+    "sources/ccel/anonymous--heidelberg.xml.gz"
+   ]
+  },
+  "guide/ccel-larger": {
+   "sources": [
+    "sources/ccel/anonymous--westminster2.xml.gz"
+   ]
+  },
+  "notes/biblica-notes": {
+   "sources": [
+    "sources/biblica-notes/eng", "sources/biblica-intros/eng"
+   ]
+  },
+  "dict/biblica-terms": {
+   "sources": [
+    "sources/biblica-terms/eng"
+   ]
+  },
+  "commentary/calvin": {
+   "sources": [
+    "sources/tcp-calvin/*.xml"
+   ],
+   "site_text": [
+    "^Introduction$",
+    "^The harmony's text: ",
+    "^\\*?(Matt|Mark|Luke|John) \\d[\\d:,; -]*\\*?$",
+    "^Harmony of (Matt|Mark|Luke|John) [\\d:,; -]+((Matt|Mark|Luke|John) [\\d:,; -]+)*$",
+    "^Calvin's argument$",
+    "^Verses? [\\d-]+ as this volume prints (it|them)$",
+    "^Before the commentary: "
+   ],
+   "site_prefix": [
+    "^In the margin: "
+   ]
+  },
+  "commentary/clarke": {
+   "sources": [
+    "sources/sword/Clarke.zip"
+   ],
+   "source_replace": [
+    [
+     "(^|\u0002)\\s*Verses? \\d[\\d, \\-]*(?= )",
+     "\u0002"
+    ]
+   ]
+  },
+  "commentary/keil-delitzsch": {
+   "sources": [
+    "sources/sword/KD.zip"
+   ],
+   "site_prefix": [
+    "^Note\\. "
+   ]
+  },
+  "commentary/mhenry": {
+   "sources": [
+    "sources/mhenry/volume-*"
+   ],
+   "site_text": [
+    "^Overview$",
+    "^Verses? \\d[\\d, -]*(: [a-z ]+)?$",
+    "^Introduction to [1-3]? ?[A-Z][A-Za-z ]+$",
+    "^Matthew Henry's preface to volume \\d$"
+   ],
+   "source_replace": [
+    [
+     "\\\\",
+     ""
+    ]
+   ]
+  },
+  "commentary/rashi": {
+   "sources": [
+    "sources/sefaria-rashi/*.json"
+   ],
+   "site_text": [
+    "^Hebrew \\d+:\\d+$",
+    "^Note \\d+\\.$"
+   ],
+   "site_prefix": [
+    "^Note \\d+\\. ",
+    "\\[\\d+\\]"
+   ]
+  },
+  "commentary/sblgnt-apparatus": {
+   "sources": [
+    "sources/sblgnt-apparatus"
+   ],
+   "site_text": [
+    "^Variant readings$"
+   ]
+  },
+  "commentary/treasury-of-david": {
+   "sources": [
+    "sources/sword/TDavid.zip"
+   ],
+   "site_text": [
+    "^Overview$",
+    "^Verses? \\d[\\d, -]*(: [a-z ]+)?$",
+    "^Introduction to [1-3]? ?[A-Z][A-Za-z ]+$"
+   ]
+  },
+  "sermon/spurgeon": {
+   "sources": [
+    "sources/spurgeon/volume-*"
+   ]
+  },
+  "lexica/abbott-smith": {
+   "sources": [
+    "sources/lexica/abbott-smith.tei.xml.gz"
+   ],
+   "numbered": {
+    "sense": [
+     "n",
+     "{}"
+    ]
+   },
+   "site_text": [
+    "^Times in the New Testament: \\d+\\.$"
+   ]
+  },
+  "lexica/bdb": {
+   "sources": [
+    "sources/lexica/BrownDriverBriggs.xml.gz"
+   ],
+   "numbered": {
+    "sense": [
+     "n",
+     "{}."
+    ]
+   }
+  },
+  "lexica/dodson": {
+   "sources": [
+    "sources/lexica/dodson.csv.gz"
+   ]
+  },
+  "lex/strongs": {
+   "sources": [
+    "sources/strongs/HebrewStrong.xml.gz",
+    "sources/strongs/strongsgreek.xml.gz"
+   ]
+  },
+  "dict/smith": {
+   "sources": [
+    "sources/sword/Smith.zip"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/torrey": {
+   "sources": [
+    "sources/sword/Torrey.zip"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/easton": {
+   "sources": [
+    "sources/ccel/easton--ebd2.xml.gz"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/hitchcock": {
+   "sources": [
+    "sources/ccel/hitchcock--bible_names.xml.gz"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/schaff": {
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/schaff--dictionarybible.xml.gz"
+   ],
+   "site_text": [
+    "\\(\\d+ of \\d+ entries with this name\\)$"
+   ]
+  },
+  "dict/webster1828": {
+   "source_replace": [["(^|[\\x02\\n])([A-Z\\-;.,' ]*[A-Z][A-Z\\-;.,' ]*)\\r?\\n", "\\1\\2\u0002"]],
+   "sources": [
+    "sources/webster"
+   ]
+  },
+  "dict/lsj": {
+   "sources": [
+    "sources/lsj/*.xml.gz"
+   ],
+   "betacode": true,
+   "numbered": {
+    "sense": [
+     "n",
+     "{}."
+    ]
+   }
+  },
+  "dict/radak": {
+   "sources": [
+    "sources/dictionaries/radak.jsonl.gz"
+   ]
+  },
+  "dict/calderon": {
+   "sources": [
+    "sources/dictionaries/calderon.txt.gz"
+   ],
+   "site_text": [
+    "^English words that this word translates:$",
+    "^English words whose translation uses this word among others:$"
+   ],
+   "source_replace": [
+    [
+     "-\\r?\\n[ \\t]*",
+     ""
+    ],
+    [
+     "_",
+     ""
+    ]
+   ]
+  },
+  "dict/figueiredo": {
+   "sources": [
+    "sources/dictionaries/figueiredo.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "-\\r?\\n[ \\t]*",
+     ""
+    ],
+    [
+     "_",
+     ""
+    ]
+   ]
+  },
+  "dict/rae1914": {
+   "sources": [
+    "sources/dictionaries/rae1914.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "-\\r?\\n[ \\t]*",
+     ""
+    ],
+    [
+     "_",
+     ""
+    ]
+   ]
+  },
+  "dict/swe1917": {
+   "sources": [
+    "sources/dictionaries/Swe1917Of.zip.gz"
+   ]
+  },
+  "articles/isbe": {
+   "sources": [
+    "sources/isbe/ISBE.zip"
+   ]
+  },
+  "guide/book-tidwell-period-by-period": {
+   "sources": [
+    "sources/books/tidwell-period-by-period.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-grant-people-palestine": {
+   "sources": [
+    "sources/books/grant-people-palestine.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-davidson-canon": {
+   "sources": [
+    "sources/books/davidson-canon.html.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-barton-archaeology": {
+   "sources": [
+    "sources/books/barton-archaeology.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-barrows-companion": {
+   "sources": [
+    "sources/books/barrows-companion.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-wood-bible-animals": {
+   "sources": [
+    "sources/books/wood-bible-animals.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-sayce-monuments": {
+   "sources": [
+    "sources/books/sayce-monuments.html.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-gray-master-english-bible": {
+   "sources": [
+    "sources/books/gray-master-english-bible.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-mcfadyen-old-testament": {
+   "sources": [
+    "sources/books/mcfadyen-old-testament.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-kent-geography": {
+   "sources": [
+    "sources/books/kent-geography.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-tidwell-book-by-book": {
+   "sources": [
+    "sources/books/tidwell-book-by-book.htm.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-pullan-new-testament": {
+   "sources": [
+    "sources/books/pullan-new-testament.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[Pg ?\\w+\\]|\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/book-mcafee-english-classic": {
+   "sources": [
+    "sources/books/mcafee-english-classic.txt.gz"
+   ],
+   "source_replace": [
+    [
+     "\\{[0-9ivxl]+\\}|\\[[0-9ivxl]+\\]|_",
+     ""
+    ],
+    [
+     "\\[\\d+\\]",
+     ""
+    ]
+   ],
+   "site_prefix": [
+    "\\[\\d+\\]"
+   ]
+  },
+  "guide/creeds": {
+   "sources": [
+    "sources/creeds/*.gz"
+   ],
+   "site_prefix": [
+    "^\\d+\\. "
+   ]
+  },
+  "guide/daily-light": {
+   "sources": [
+    "sources/sword/Daily.zip"
+   ],
+   "source_replace": [
+    [
+     "[\\[\\]]",
+     ""
+    ],
+    [
+     "--",
+     "—"
+    ]
+   ],
+   "site_text": [
+    "^[1-3]?[A-Za-z]+\\.\\d+(\\.\\d+)?(-[1-3]?[A-Za-z]+\\.\\d+(\\.\\d+)?)?$",
+    "^(Morning|Evening)$"
+   ]
+  },
+  "background/josephus": {
+   "sources": [
+    "sources/background/canonical-greekLit/data/tlg0526"
+   ]
+  },
+  "background/apostolic-fathers": {
+   "sources": [
+    "sources/background/*/data"
+   ]
+  },
+  "notes/uw-notes": {
+   "sources": [
+    "sources/unfoldingword-tn"
+   ],
+   "markdown": true
+  },
+  "notes/uw-academy": {
+   "sources": [
+    "sources/unfoldingword-ta"
+   ]
+  },
+  "notes/tyndale-notes": {
+   "sources": [
+    "sources/tyndale-notes/ingredients"
+   ]
+  },
+  "guide/find-help": {
+   "no_source": "written for the site (scripts/guides.py), not copied from a source"
+  },
+  "articles/ubs-fauna-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FAUNA_1.1_zh-Hant.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-en": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-en.XML.gz"
+   ]
+  },
+  "articles/ubs-hebrew-pt": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-pt.XML.gz"
+   ]
+  },
+  "articles/ubs-greek-es": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-es.XML.gz"
+   ]
+  },
+  "articles/ubs-flora-en": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FLORA_1.1_en.xml.gz"
+   ]
+  },
+  "articles/ubs-fauna-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FAUNA_1.1_zh-Hans.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-es": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-es.XML.gz"
+   ]
+  },
+  "articles/ubs-flora-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FLORA_1.1_zh-Hans.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-fr": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-fr.XML.gz"
+   ]
+  },
+  "articles/ubs-realia-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/REALIA_1.1_zh-Hant.xml.gz"
+   ]
+  },
+  "articles/ubs-fauna-en": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FAUNA_1.1_en.xml.gz"
+   ]
+  },
+  "articles/ubs-hebrew-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-zh-hans.XML.gz"
+   ]
+  },
+  "articles/ubs-realia-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/REALIA_1.1_zh-Hans.xml.gz"
+   ]
+  },
+  "articles/ubs-greek-zhs": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-zh-hans.XML.gz"
+   ]
+  },
+  "articles/ubs-greek-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-zh-hant.XML.gz"
+   ]
+  },
+  "articles/ubs-greek-fr": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-fr.XML.gz"
+   ]
+  },
+  "articles/ubs-flora-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/FLORA_1.1_zh-Hant.xml.gz"
+   ]
+  },
+  "articles/ubs-greek-en": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-en.XML.gz"
+   ]
+  },
+  "articles/ubs-realia-en": {
+   "sources": [
+    "sources/ubs-dictionaries/flora-fauna-realia/XML/REALIA_1.1_en.xml.gz"
+   ]
+  },
+  "articles/ubs-greek-pt": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/greek/XML/UBSGreekNTDic*-v1.1-pt.XML.gz"
+   ]
+  },
+  "articles/ubs-hebrew-zht": {
+   "sources": [
+    "sources/ubs-dictionaries/dictionaries/hebrew/XML/UBSHebrewDic*-v0.9.4-zh-hant.XML.gz"
+   ]
+  },
+  "text/kjv": {
+   "sources": [
+    "sources/osis-bibles/en/kjv.xml.gz"
+   ]
+  },
+  "text/asv": {
+   "sources": [
+    "sources/osis-bibles/en/asv.xml.gz"
+   ]
+  },
+  "text/darby": {
+   "sources": [
+    "sources/osis-bibles/en/darby.xml.gz"
+   ]
+  },
+  "text/brenton": {
+   "sources": [
+    "sources/brenton"
+   ],
+   "reader": "usfm"
+  },
+  "text/nestle1904": {
+   "sources": [
+    "sources/nestle1904/Nestle1904.csv"
+   ],
+   "reader": "nestle"
+  },
+  "text/byz": {
+   "no_source": "the source is a word-by-word file with codes; scripts/verify/byz.py compares it"
+  },
+  "text/tr": {
+   "no_source": "the source is a word-by-word file with codes; scripts/verify/tr.py compares it"
+  },
+  "text/web": {
+   "sources": [
+    "sources/osis-bibles/en/web.xml.gz"
+   ]
+  },
+  "text/ylt": {
+   "sources": [
+    "sources/osis-bibles/en/ylt.xml.gz"
+   ]
+  },
+  "text/riveduta": {
+   "source_replace": [
+    [
+     "\\}",
+     ""
+    ]
+   ]
+  },
+  "text/swedish": {
+   "source_replace": [
+    [
+     "</?[bi]>",
+     ""
+    ]
+   ]
+  },
+  "text/karoli": {
+   "repairs": {
+    "õ": "ő",
+    "û": "ű",
+    "Õ": "Ő",
+    "Û": "Ű"
+   }
+  }
+ }
+}

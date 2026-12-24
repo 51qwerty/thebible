@@ -18,6 +18,7 @@ APOCRYPHA = {
     "1Esd": "1 Esdras", "2Esd": "2 Esdras", "AddEsth": "Additions to Esther", "EpJer": "Letter of Jeremiah",
     "PrAzar": "Prayer of Azariah", "Sus": "Susanna", "Bel": "Bel and the Dragon", "PrMan": "Prayer of Manasseh",
     "Ps151": "Psalm 151", "EsthGr": "Esther (Greek)", "DanGr": "Daniel (Greek)",
+    "EpLao": "Letter to the Laodiceans",
 }
 ORDER = list(NAMES)
 OT = ORDER[:39]

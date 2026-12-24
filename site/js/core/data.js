@@ -2,6 +2,8 @@
 import { fold } from './fold.js';
 import { baseLang } from './lang.js';
 import { books, parseOsis } from './refs.js';
+import { chapterOf } from './text.js';
+import { dataFetch, useItems } from './bundles.js';
 
 const cache = new Map();
 let M;
@@ -15,7 +17,7 @@ export const dataUrl = (rel) => (BASE && rel.startsWith('data/') && !OWN.has(rel
 
 function getJSON(url) {
   if (!cache.has(url)) {
-    cache.set(url, fetch(url).then((r) => {
+    cache.set(url, dataFetch(url).then((r) => {
       if (!r.ok) throw new Error(`${r.status} ${url}`);
       return r.json();
     }).catch((e) => { cache.delete(url); throw e; }));
@@ -25,6 +27,7 @@ function getJSON(url) {
 
 export async function loadManifest() { M = await getJSON('data/manifest.json'); BASE = typeof M.dataBase === 'string' ? M.dataBase : ''; return M; }
 export const manifest = () => M;
+useItems((id) => M?.items.find((i) => i.id === id));
 export const item = (id) => M.items.find((i) => i.id === id);
 export const itemsOf = (...types) => M.items.filter((i) => types.includes(i.type));
 export const lexicon = (kind) => M.items.find((i) => i.type === 'lexicon' && i.kind === kind);
@@ -39,7 +42,9 @@ const getShard = (dir, id, name) => (packed(id) ? getPacked : getJSON)(url(dir, 
 // ---- Bible text -----------------------------------------------------------------------------------------------
 export const hasBook = (id, b) => !!item(id)?.books?.includes(b);
 export const getBook = (id, b) => (hasBook(id, b) ? getShard('text', id, `${b}.json`).catch(() => null) : Promise.resolve(null));
-export async function getChapter(id, b, c) { return (await getBook(id, b))?.c[c - 1] || []; }
+export async function getChapter(id, b, c) { return chapterOf(await getBook(id, b), c) || []; }
+// Whether text `id` has a chapter 0 of book b (only Brenton's Sirach: the Prologue).
+export const hasZero = (id, b) => !!item(id)?.features?.zero?.includes(b);
 export const getRed = (id) => (item(id)?.features?.red ? getJSON(url('text', id, 'red.json')).catch(() => ({})) : Promise.resolve({}));
 // Verses whose number in the text's own edition differs from the English one used by the site: { 'Ps.51.1': '51:1–3' }.
 export const getNative = (id) => (item(id)?.features?.native ? getJSON(url('text', id, 'native.json')).catch(() => ({})) : Promise.resolve({}));
@@ -69,6 +74,10 @@ export const getPlaces = (id) => getJSON(url('map', id, 'places.json')).catch(()
 export const getJourneys = (id) => getJSON(url('map', id, 'journeys.json')).catch(() => ({ events: [], routes: [] })); // events and routes of the map (scripts/places_routes.py)
 export const getRegion = (id, file) => getJSON(url('map', id, `regions/${file}`)).catch(() => null); // OpenBible's own outline for a region
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));
+
+// Translators' and study notes (scripts/studynotes.py): one gzipped file per book, and the articles they point to.
+export const getNotes = (id, b) => getPacked(url('notes', id, `${b}.json.gz`));
+export const getArticles = (id) => getPacked(url('notes', id, 'articles.json.gz'));
 
 // The Hebrew or Greek text that covers a book (OT -> Hebrew, NT -> Greek).
 export const originalFor = (b) => itemsOf('original').find((i) => i.books.includes(b));
@@ -157,7 +166,9 @@ export const dictionaryIndex = (dictId) => getJSON(url('dict', dictId, '_index.j
 export async function getDictionary(word, dictId) {
   const d = dictOf(dictId);
   if (!d) return null;
-  for (const f of forms(word)) {
+  // A work whose headings have numbers ("666", "AD 70") keys them with the digits kept.
+  const exact = d.features?.digits ? [String(word).toLowerCase().replace(/[^a-z0-9]/g, '')] : [];
+  for (const f of new Set([...exact, ...forms(word)])) {
     try {
       const s = await getJSON(url('dict', d.id, `${dictKey(d, f)}.json`));
       if (s[f]) return { word: f, text: s[f], source: d.name };
@@ -178,7 +189,7 @@ export const wordDicts = (lang) => itemsOf('lexicon').filter((i) => i.features?.
 // The files are stored gzipped to save space; a server that unpacks them itself is fine too.
 async function getPacked(u) {
   if (!cache.has(u)) {
-    cache.set(u, fetch(u).then(async (r) => {
+    cache.set(u, dataFetch(u).then(async (r) => {
       if (!r.ok) throw new Error(`${r.status} ${u}`);
       const bytes = new Uint8Array(await r.arrayBuffer());
       if (bytes[0] !== 0x1f || bytes[1] !== 0x8b) return JSON.parse(new TextDecoder().decode(bytes));
@@ -230,6 +241,33 @@ export async function wordPrefix(prefix, dictId) {
   const parts = await Promise.all([piece(d.id, 'e', p), ...narrower.map((x) => getPacked(url('dict', d.id, `e/${hex(x)}.json.gz`)))]);
   const found = Object.assign({}, ...parts);
   return Object.keys(found).filter((k) => k.startsWith(p)).sort().slice(0, 12).map((k) => found[k][0][0]);
+}
+
+// ---- secondary dictionaries (scripts/wiktionary.py; gzipped pieces keyed by the first letters) ------------------
+async function wordPiece(id, part, key) {
+  const prefixes = (await getJSON(url('words', id, 'shards.json')))[part];
+  const chars = [...key];
+  for (let n = chars.length; n > 0; n--) {
+    const p = chars.slice(0, n).join('');
+    if (prefixes.includes(p)) return getPacked(url('words', id, `${part}/${hex(p)}.json.gz`));
+  }
+  return {};
+}
+// -> { entries: [[headword, part of speech, [definitions]]], lemmas: [keys this form leads to] }
+export async function getWordlist(id, key) {
+  if (!key) return { entries: [], lemmas: [] };
+  const [e, f] = await Promise.all([wordPiece(id, 'e', key), wordPiece(id, 'f', key)]);
+  return { entries: own(e, key) || [], lemmas: (own(f, key) || []).filter((l) => l !== key) };
+}
+
+// ---- background texts, not Scripture (gzipped; scripts/build.py build_background) --------------------------------------
+export const getBackground = (id, name) => getPacked(url('background', id, `${name}.json.gz`));
+
+// ---- works made of whole articles (scripts/articles.py) -------------------------------------------------------
+// [[headword, file, Strong's numbers, gloss]]; an article's number is its place in this list.
+export const getArticleIndex = (id) => getPacked(url('articles', id, 'index.json.gz'));
+export async function getArticle(id, file, n) {
+  return (await getPacked(url('articles', id, `${String(file).padStart(3, '0')}.json.gz`)))[n] ?? null;
 }
 
 // ---- reading guides and fuller lexicons -----------------------------------------------------------------------

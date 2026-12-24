@@ -26,3 +26,10 @@ site/build-info.json
 
 # private reference copies of manuscript images (scripts/manuscript_images.py); never committed or published
 /manuscript-images/
+
+# Wiktionary downloads (scripts/wiktionary.py fetch); the lines used are kept in sources/wiktionary/
+/wiktionary-cache/
+
+# Too large for git; staged in Filebase (config/stage.lock.json). Do not run `stage.py lock` without it.
+/sources/wiktionary/
+audit-report/

@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import read_text  # noqa: E402
-from versify import SCHEMES, kjv_counts, to_english  # noqa: E402
+from versify import SCHEMES, kjv_counts, overrides_for, to_english  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -23,7 +23,7 @@ def check(tid, schemes=None):
     books = read_text(d / meta.get("file", "text.json"))
     out = {}
     for scheme in schemes or [meta.get("versification")]:
-        conv = to_english(books, scheme)[0] if scheme else books
+        conv = to_english(books, scheme, overrides_for(tid, books))[0] if scheme else books
         counts = kjv_counts()
         out[scheme] = [(b, c, len(ch), counts[(b, c)]) for b, chs in conv.items()
                        for c, ch in enumerate(chs, 1) if (b, c) in counts and len(ch) != counts[(b, c)]]

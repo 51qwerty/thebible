@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DBLMetadata version="2.2.1" id="e1c5cd49c0757432" revision="1">
+    <identification>
+      <name>Piibel Kõigile</name>
+      <nameLocal>Piibel Kõigile</nameLocal>
+      <description>Estonian, Standard: Piibel Kõigile (Bible)</description>
+      <descriptionLocal>Piibel Kõigile</descriptionLocal>
+      <abbreviation>PKP</abbreviation>
+      <abbreviationLocal>PKP</abbreviationLocal>
+      <scope>Bible</scope>
+      <bundleProducer>Paratext/9.3.103.10</bundleProducer>
+      <systemId type="paratext">
+        <id>e1c5cd49c0757432fad927dec996963b8ed08114</id>
+        <csetId>187c6270b90e96d9b4ae2a5833b86e0d43870bcf</csetId>
+        <name>PKP</name>
+        <fullName>Piibel Kõigile</fullName>
+      </systemId>
+      <systemId type="ptreg">
+        <id>CxKj9DfYSsdvQsCbf</id>
+      </systemId>
+    </identification>
+    <type>
+      <medium>text</medium>
+      <isConfidential>false</isConfidential>
+      <hasCharacters>true</hasCharacters>
+      <isTranslation>true</isTranslation>
+      <isExpression>true</isExpression>
+      <translationType>New</translationType>
+      <audience>Common</audience>
+      <projectType>Standard</projectType>
+    </type>
+    <relationships/>
+    <agencies>
+      <rightsHolder>
+        <abbr>PK</abbr>
+        <url>www.piibelkoigile.ee</url>
+        <nameLocal>Sihtasutus Piibel Kõigile</nameLocal>
+        <uid>e0e592be577dd5227109da12</uid>
+        <name>Sihtasutus Piibel Kõigile</name>
+      </rightsHolder>
+      <rightsAdmin>
+        <url>www.piibelkoigile.ee</url>
+        <uid>e0e592be577dd5227109da12</uid>
+        <name>Sihtasutus Piibel Kõigile</name>
+      </rightsAdmin>
+      <contributor>
+        <content>true</content>
+        <publication>true</publication>
+        <management>true</management>
+        <finance>true</finance>
+        <qa>true</qa>
+        <uid>e0e592be577dd5227109da12</uid>
+        <name>Sihtasutus Piibel Kõigile</name>
+      </contributor>
+    </agencies>
+    <language>
+      <iso>ekk</iso>
+      <name>Estonian, Standard</name>
+      <nameLocal>Eesti</nameLocal>
+      <script>Latin</script>
+      <scriptCode>Latn</scriptCode>
+      <scriptDirection>LTR</scriptDirection>
+      <ldml>ekk</ldml>
+      <numerals>Arabic</numerals>
+    </language>
+    <countries>
+      <country>
+        <iso>EE</iso>
+        <name>Estonia</name>
+      </country>
+    </countries>
+    <format>
+      <usxVersion>3.0</usxVersion>
+      <versedParagraphs>false</versedParagraphs>
+    </format>
+    <names>
+      <name id="book-mat">
+        <short>Matteus</short>
+        <long>Matteus</long>
+      </name>
+      <name id="book-mrk">
+        <short>Markus</short>
+        <long>Markus</long>
+      </name>
+      <name id="book-luk">
+        <short>Luuka</short>
+        <long>Luuka</long>
+      </name>
+      <name id="book-jhn">
+        <short>Johannes</short>
+        <long>Johannes</long>
+      </name>
+      <name id="book-rom">
+        <short>Roomlased</short>
+        <long>Roomlased</long>
+      </name>
+    </names>
+    <manifest>
+      <resource checksum="2e7a39388ba84c2045c1e0af191695ec" mimeType="application/xml" size="196907" uri="release/USX_1/JHN.usx"/>
+      <resource checksum="d8744e7d8fa5fade56dea680da0fb8f3" mimeType="application/xml" size="249297" uri="release/USX_1/LUK.usx"/>
+      <resource checksum="745fd585825af73843e2a82a8efb3ff1" mimeType="application/xml" size="243599" uri="release/USX_1/MAT.usx"/>
+      <resource checksum="1cead908afe93f236ee84627ef6679ce" mimeType="application/xml" size="154222" uri="release/USX_1/MRK.usx"/>
+      <resource checksum="56ec39cd05aec156423f13ef72d53dbe" mimeType="application/xml" size="108031" uri="release/USX_1/ROM.usx"/>
+      <resource checksum="d6b738fdf12468c8a3416276571ba007" mimeType="application/xml" size="55885" uri="release/ekk.ldml"/>
+      <resource checksum="e7c157037b4fd809f6b2459d9d49000f" mimeType="application/xml" size="104241" uri="release/styles.xml"/>
+      <resource checksum="ad829a7d2ac2acbed7a573364ce818df" mimeType="text/plain" size="15359" uri="release/versification.vrs"/>
+      <resource checksum="2970aa13849e4c9421cc6df8ec0bc911" mimeType="application/zip" size="218527" uri="source/source.zip"/>
+    </manifest>
+    <source>
+      <canonicalContent>
+        <book code="JHN"/>
+        <book code="LUK"/>
+        <book code="MAT"/>
+        <book code="MRK"/>
+        <book code="ROM"/>
+      </canonicalContent>
+      <structure>
+        <content src="source/source.zip" role="sourceZip"/>
+      </structure>
+    </source>
+    <publications>
+      <publication id="p1" default="true">
+        <description>Protestant</description>
+        <canonicalContent>
+          <book code="JHN"/>
+          <book code="LUK"/>
+          <book code="MAT"/>
+          <book code="MRK"/>
+          <book code="ROM"/>
+        </canonicalContent>
+        <structure>
+          <content name="book-mat" src="release/USX_1/MAT.usx" role="MAT"/>
+          <content name="book-mrk" src="release/USX_1/MRK.usx" role="MRK"/>
+          <content name="book-luk" src="release/USX_1/LUK.usx" role="LUK"/>
+          <content name="book-jhn" src="release/USX_1/JHN.usx" role="JHN"/>
+          <content name="book-rom" src="release/USX_1/ROM.usx" role="ROM"/>
+        </structure>
+      </publication>
+    </publications>
+    <copyright>
+      <fullStatement>
+        <statementContent type="xhtml">
+          <p>
+            <strong>Sihtasutus Piibel Kõigile. Released under Creative Commons Version 4 BY-SA</strong>
+          </p>
+        </statementContent>
+      </fullStatement>
+    </copyright>
+    <promotion>
+      <promoVersionInfo contentType="xhtml">
+        <p>Ajakohane eestikeelne versioon, mis on Creative Commons BY-SA litsentsi kaudu kõigile vabalt kättesaadav.</p>
+        <p>Up-to-date Estonian language, made available freely to all through a Creative Commons BY-SA licence.</p>
+        <p> </p>
+        <p>See versioon pakub hõlpsasti juurdepääsetavat tõlget, mida ei piira tavalised litsentsitasud ja autoriõigused.</p>
+        <p>This translation provides an easily-accessible translation that is not constrained by the usual issues of royalties and copyright permissions.</p>
+        <p>Paranduste korral palun meilida rebekahgallagherpoldaas@piibelkoigile.ee</p>
+        <p>In case of corrections, please email rebekahgallagherpoldaas@piibelkoigile.ee</p>
+      </promoVersionInfo>
+    </promotion>
+    <archiveStatus>
+      <archivistName>Jonathan Gallagher</archivistName>
+      <dateArchived>2023-04-04T12:59:49.7816803+00:00</dateArchived>
+      <dateUpdated>2023-04-04T13:00:07.834514</dateUpdated>
+      <comments>Initial submission</comments>
+    </archiveStatus>
+  </DBLMetadata>

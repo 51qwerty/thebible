@@ -1,5 +1,7 @@
 # To-do
 
+The master list of outstanding work, split into tasks for sub-agents and grouped into waves, is [WORK_QUEUE.md](WORK_QUEUE.md); the standing rules for those agents are in [AGENT_BRIEF.md](AGENT_BRIEF.md).
+
 Work through steps 1 to 4 in order. Each step is finished when its "Done when" line is true. Background is in [PLAN.md](PLAN.md), and the request and all review findings are in [FEATURE.md](../FEATURE.md).
 
 ## Hosting phases (decided 2026-12-16; design: [HOSTING_DESIGN.md](HOSTING_DESIGN.md))
@@ -21,7 +23,7 @@ Work through steps 1 to 4 in order. Each step is finished when its "Done when" l
 
 **Phase C: growth**
 - [ ] C1. Base address per content item in the manifest
-- [ ] C2. Loaders ask for logical keys; bundle small files
+- [x] C2. Loaders ask for logical keys; bundle small files (`build.py --bundle`; not yet checked in a browser)
 - [ ] C3. Incremental builds per content item
 
 ## Content phases
@@ -38,24 +40,43 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - [x] All place identifications with scores
 - [x] Textus Receptus
 - [ ] Other Greek editions
-- [ ] Greek Septuagint: First1KGreek was rejected (Ecclesiastes missing, scanning faults); find another edition
+- [x] Greek Septuagint: First1KGreek was rejected (Ecclesiastes missing, scanning faults); Brenton's Greek text from eBible is imported as `grcbrent` (LANG-02)
 - [ ] Missing-language Bibles, after checking each license
 
 **3. Find published guides** (public domain; no AI-written content)
-- [ ] Book introductions
-- [ ] Introductions to reading the Bible
+- [x] Book introductions ([BOOKS.md](BOOKS.md))
+- [x] Introductions to reading the Bible
 - [ ] Indexes of well-known stories and passages
 - [ ] Money, measures, time, and feasts
-- [ ] Glossaries of Bible words
+- [x] Glossaries of Bible words
 
 **4. Add large works** (after hosting task C2)
-- [ ] Translators' and study notes
-- [ ] ISBE and Easton
-- [ ] UBS and STEPBible lexicons and names
-- [ ] Commentaries from more traditions
-- [ ] Josephus and the Apostolic Fathers
+- [x] Translators' and study notes ([NOTES.md](NOTES.md)); Tyndale introductions, themes and profiles need the official download
+- [x] ISBE
+- [x] Easton, Hitchcock's Bible Names and Schaff's Dictionary: imported from CCEL (CCEL-01, CCEL-02)
+- [x] UBS dictionaries and handbooks
+- [ ] STEPBible lexicons and names: waits on your decision ([SOURCES.md](SOURCES.md#encyclopedia-lexicons-and-handbooks))
+- [ ] Commentaries from more traditions (Calvin and Rashi added; Ryle has no proofread copy; Catena Aurea waits on the CCEL decision)
+- [x] Josephus and the Apostolic Fathers
 
-**5. Waiting on you**
+**Word lookup** ([WORD_LOOKUP.md](WORD_LOOKUP.md))
+
+- [x] Phase 1: press and hold any word (not yet tried in a browser)
+- [ ] Phase 2: Greek in the background texts
+- [ ] Phase 3: French and other languages, as their Bibles are added
+
+**Bibles** ([BIBLES.md](BIBLES.md))
+
+- [x] Settle the Danish 1931 Old Testament's rights: the owner approved its use on 2026-12-22 (US public domain from 2027-01-01); recorded in the registry, Sources pane and NOTICE.md
+- [x] Import Danish OT 1871 + NT 1907 (`danish1871`) and the reusable `scrollmapper` format
+- [ ] Spot-check the 12 chapters of `danish1871` that still differ from the KJV after conversion (list in BIBLES.md)
+- [ ] Import the other scrollmapper texts in BIBLES.md with the same format
+
+**5. Waiting on others**
+
+- [ ] CCEL permission (Easton, Hitchcock, Catena Aurea, Nave) and STEPBible approval: requested by the owner on 2026-12-16; keep for later
+
+**6. Waiting on you**
 - [ ] Decide on UBS Bible routes, non-commercial licenses, CCEL permission, and archaeology
 
 **Later**
@@ -64,7 +85,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 
 ## Where things stand (2026-12-16)
 
-- Stage is live on Cloudflare. The first prod deploy failed because the token couldn't create the `thebible` Worker.
+- Stage and prod are live on Cloudflare (prod deployed 2026-12-16 from `phasec_hostingandcontent`).
 - Source files are staged in Filebase. The check workflow hasn't run.
 - Bundling (hosting phase C) is on hold.
 - Check the site on a real phone and desktop browser. Offline use and most new viewers haven't been tried.
@@ -102,7 +123,7 @@ Numbers from G5627 to G5772 are tense codes, not Strong's entries. They are on 2
 - [x] Remove the legacy `vulgate`; `clementine` is now labelled "VUL"
 - [ ] On stage: "Psalm 23" in Douay-Rheims and the Vulgate, Ezekiel in Hebrew, Joel 2:28 side by side
 - [ ] Tell users that highlights or notes made on renumbered verses may now sit on a different verse
-- [ ] Later: label the Aramaic passages; spot-check Danish, Czech, Swedish and Hungarian chapters that still differ
+- [ ] Later: label the Aramaic passages; a speaker reads the Danish, Czech, Swedish and Hungarian chapters changed by QA-01 (owner check C9; the list of what is left is in DATA_VERIFICATION.md 15.3)
 
 **Done when:** "Psalm 23" shows the shepherd psalm in every text, Ezekiel has Hebrew under `Ezek`, and Joel 2:28 lines up across Hebrew and English.
 
@@ -122,7 +143,7 @@ Matthew Henry (built, needs a browser check)
 
 Later
 
-- [x] Spurgeon's *Treasury of David* and Keil & Delitzsch (Old Testament) are built; JFB is **blocked**: its CCEL terms need the owner's permission to republish (see COMMENTARIES.md)
+- [x] Spurgeon's *Treasury of David* and Keil & Delitzsch (Old Testament) are built; JFB is added from CCEL, with CCEL's permission (see CCEL.md)
 - [x] Search across a whole commentary (chapter-level word index, built; not tried in a browser)
 - [x] Make the Bible references inside comments clickable (Henry linked at build time, about 75,000; about 480 Henry and 900 Clarke citations stay as text because the source lost the book number)
 
@@ -170,5 +191,5 @@ Geography and archaeology
 
 Original texts and manuscripts
 - [ ] Aramaic passages are labelled; word-level Aramaic tagging is not done; choose the edition per language
-- [ ] Byzantine Majority Text and the Brenton Septuagint (English) are built; Textus Receptus is not. Brenton needs verse-by-verse checks of Psalms, Jeremiah, Daniel, Esther and Ezra-Nehemiah
+- [ ] Byzantine Majority Text and the Brenton Septuagint (English) are built; Textus Receptus is not. Brenton verse-by-verse checks of Psalms, Jeremiah, Daniel, Esther and Ezra-Nehemiah are done (QA-02, DATA_VERIFICATION 15.1); the Sirach prologue is chapter 0 of Sirach in Brenton (owner decision 2026-12-22; real-browser check of Sirach 0, the chapter picker and a cross reference pending); Exodus 36-39 numbering stays open
 - [ ] Manuscript links and Leningrad Codex images, mapped to passages

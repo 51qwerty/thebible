@@ -11,6 +11,9 @@ import plans from './plans.js';
 import handout from './handout.js';
 import sermons from './sermons.js';
 import lexicon from './lexicon.js';
+import background from './background.js';
+import studynotes from './studynotes.js';
+import articles from './articles.js';
 
 // Built-in tools that need no content files.
 export const BUILTIN = {
@@ -25,5 +28,6 @@ export const BUILTIN = {
 export function viewerFor(it) {
   if (['bible', 'translation', 'original'].includes(it.type)) return bible;
   if (it.type === 'builtin') return { notes, places: notes, plans, handout }[it.id];
-  return { lexica: lexicon, lexicon: wordstudy, crossrefs, commentary, sermon: sermons, map: maps, manuscript: manuscripts, guide: reader, about: sources }[it.type];
+  if (it.type === 'lexicon' && it.kind === 'articles') return articles;
+  return { lexica: lexicon, lexicon: wordstudy, crossrefs, commentary, sermon: sermons, map: maps, manuscript: manuscripts, guide: reader, background, about: sources, notes: studynotes }[it.type];
 }

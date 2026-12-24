@@ -1,10 +1,11 @@
 import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
-import { item, itemsOf, isText, hasBook, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
+import { isPhone } from '../core/phone.js';
+import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
-import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote } from '../core/text.js';
+import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { htmlLang, isRtl, baseLang } from '../core/lang.js';
 import { createScroller } from './scroller.js';
@@ -41,10 +42,12 @@ function rove(n) {
 
 // The verse menu that is open, if any (only one at a time, whichever pane it came from).
 let menu = null; // { m, btn, outside }
+const closer = () => closeMenu(); // what the phone's Back button calls
 function closeMenu(refocus) {
   if (!menu) return;
   const { m, btn, outside } = menu;
   menu = null;
+  bus.emit('overlay:done', closer);
   document.removeEventListener('click', outside);
   const had = m.contains(document.activeElement);
   m.remove();
@@ -238,7 +241,7 @@ export default {
       const missing = rows.filter((r) => !r.v.length && r !== tokenRow);
       const out = [heading(p)];
       if (missing.length) {
-        out.push(el('p', { class: 'note' }, `${missing.map((r) => r.it.short).join(', ')} ${missing.length > 1 ? 'do' : 'does'} not include ${bookOf(p.b)?.name || p.b}.`));
+        out.push(el('p', { class: 'note' }, `${missing.map((r) => r.it.short).join(', ')} ${missing.length > 1 ? 'do' : 'does'} not include ${p.c === 0 ? 'a chapter 0 of ' : ''}${bookOf(p.b)?.name || p.b}.`));
       }
       const count = Math.max(0, ...live.map((r) => r.v.length));
       if (!count) out.push(el('p', { class: 'note' }, 'There is nothing to show for this passage in the selected texts.'));
@@ -264,7 +267,7 @@ export default {
           if (r === tokenRow && isTokens(v)) {
             const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
             const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
-            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : 'ltr' },
+            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : 'ltr' },
               ownTag,
               study.aramaicTag(v, r.it.lang),
               ...v.map((t, i) => el('button', { class: `cell${study.aramaicClass(t, r.it.lang)}`, type: 'button', title: study.cellTitle(t, r.it.lang), dataset: { l: r.id, s: t[2] || '', t: t[0], ...study.wordData(t) } },
@@ -272,7 +275,7 @@ export default {
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
-            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
+            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (ownTag) line.append(ownTag);
             const arc = isOrig(r.it) && study.aramaicTag(v, r.it.lang);
@@ -298,7 +301,7 @@ export default {
 
     // ---- scrolling -------------------------------------------------------------------------------------------
     // Books that none of this pane's texts include are passed over while scrolling.
-    const covered = (b) => cfg.layers.some((id) => hasBook(id, b));
+    const covered = (b, c) => cfg.layers.some((id) => hasBook(id, b) && (c !== 0 || hasZero(id, b)));
     const scroller = createScroller({
       host, container: text,
       build: buildChapter,
@@ -329,6 +332,8 @@ export default {
       });
       if (xrefSet()) add('Cross references', () => ctx.open(xrefSet()));
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(`Commentary: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
+      // --- translators' and study notes (viewers/studynotes.js)
+      for (const c of itemsOf('notes')) if (c.books?.includes(p.b)) add(c.short || c.name, () => { ctx.open(c.id); bus.emit('notesAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       // --- sermons (viewers/sermons.js): the sermons on this verse, found from the passage index
       for (const c of itemsOf('sermon')) if (c.features?.by?.includes(p.b)) add(`Sermons on this verse: ${c.short || c.name}`, () => { ctx.open(c.id); bus.emit('sermonsAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       // --- end sermons
@@ -379,6 +384,7 @@ export default {
       const outside = (e) => { if (!m.contains(e.target)) closeMenu(); };
       menu = { m, btn, outside };
       btn.setAttribute('aria-expanded', 'true');
+      if (isPhone()) bus.emit('overlay:open', closer);
       placeMenu(m, btn);
       m.querySelector('button').focus();
       setTimeout(() => { if (menu?.outside === outside) document.addEventListener('click', outside); });
@@ -535,7 +541,7 @@ export default {
       function snippet({ it, v }) {
         const s = plain(v);
         const marks = sid ? (isTokens(v) ? tokenRanges(v, (t) => (t[2] || '').split(' ').includes(sid.id)) : []) : match.ranges(s);
-        const out = el('span', { class: 'rt', lang: htmlLang(it), dir: isRtl(it.lang) ? 'rtl' : 'ltr' });
+        const out = el('span', { class: 'rt', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' });
         let end = 0;
         for (const [a, z] of marks) { out.append(s.slice(end, a), el('mark', {}, s.slice(a, z))); end = z; }
         out.append(s.slice(end));
@@ -641,12 +647,12 @@ export default {
           if (texts.some((t) => !t.book)) failed.add(b);
           const have = texts.filter((t) => t.book);
           const chapters = Math.max(0, ...have.map((t) => t.book.c.length));
-          for (let c = 0; c < chapters; c++) {
-            const verses = Math.max(0, ...have.map((t) => t.book.c[c]?.length || 0));
+          for (let c = have.some((t) => t.book.c0) ? -1 : 0; c < chapters; c++) { // -1 is chapter 0 (Sirach's Prologue)
+            const verses = Math.max(0, ...have.map((t) => chapterOf(t.book, c + 1)?.length || 0));
             for (let v = 0; v < verses; v++) {
               const found = [];
               for (const { it, book } of have) {
-                const verse = book.c[c]?.[v];
+                const verse = chapterOf(book, c + 1)?.[v];
                 if (verse == null) continue;
                 if (sid) {
                   if (isTokens(verse) && verse.some((t) => (t[2] || '').split(' ').includes(sid.id))) found.push({ it, v: verse });

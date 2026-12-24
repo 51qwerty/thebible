@@ -21,6 +21,24 @@ window.addEventListener('scroll', () => {
   if (!r || Math.abs(r.top - opened.top) > 24 || Math.abs(r.left - opened.left) > 24) closeWordPop();
 }, true);
 
+// The same popup with any content: beside `rect`, closing as the other does. Returns the element to fill.
+export function openPop(label, host, rect) {
+  closeWordPop();
+  opened = { word: host, top: host.getBoundingClientRect().top, left: host.getBoundingClientRect().left };
+  const body = el('div', { class: 'wp-body' });
+  const box = el('div', { class: 'wordpop holdpop', role: 'dialog', 'aria-label': `Meaning of ${label}` },
+    el('div', { class: 'wp-head' }, el('strong', {}, label), el('button', { class: 'ib', type: 'button', 'aria-label': 'Close', onclick: closeWordPop }, '×')), body);
+  pop = box;
+  document.body.append(box);
+  // placed once, below the word if there is the room a full popup needs, else above it
+  if (!window.matchMedia('(max-width: 56rem)').matches) {
+    const below = rect.bottom + 8 + 320 < window.innerHeight || rect.top < window.innerHeight / 2;
+    box.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - box.offsetWidth - 8))}px`;
+    if (below) box.style.top = `${rect.bottom + 8}px`; else box.style.bottom = `${window.innerHeight - rect.top + 8}px`;
+  }
+  return body;
+}
+
 export async function showWordPop(w, study) {
   closeWordPop();
   const my = seq;

@@ -13,8 +13,9 @@
   "skip": ["f", "fe", "x", "ef", "ex", "rem", "fig", "periph", "va", "vp", "ca", "cp", "cl", "sts", "ide", "toc", "h", "id"],
   "block": ["p", "q", "b", "s", "d", "table", "tr", "li"],
   "heading_elements": ["s", "d", "toc", "h", "mt"],
-  "heading_paragraphs": ["sp", "qa", "r", "sr", "ms", "mr", "mt", "mte", "s", "is", "ip", "ili", "imt", "iot", "io"],
+  "heading_paragraphs": ["sp", "qa", "r", "sr", "ms", "mr", "mt", "mte", "s", "is", "ip", "ili", "imt", "iot", "io", "ipi", "ie", "ib", "cd"],
   "after_verse_paragraphs": ["lh", "lf"],
+  "book_introduction": "Text after a book's start and before its first chapter mark (introductions, outlines, tables) is not verse text.",
   "not_scripture": ["FRT", "GLO", "TDX", "CNC", "BAK", "OTH", "INT", "XXA", "XXB", "XXC"]
  },
  "osis": {

@@ -4,7 +4,7 @@ import { decode } from './morph.js';
 import { foldText } from './text.js';
 
 // Accents, points, case and surrounding punctuation never prevent a match.
-export const wordKey = (s) => foldText(s).replace(/[^\p{L}]/gu, '');
+export const wordKey = (s) => foldText(s).replace(/[^\p{L}\p{M}]/gu, '');
 
 // A Greek text carries its own dictionary forms; a Hebrew word's is the lexicon's, found by number.
 export const lemmaOf = (t, lang, lemmas) => (lang === 'he' ? lemmas?.[(t[2] || '').split(' ')[0]] || '' : t[4] || '');

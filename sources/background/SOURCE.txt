@@ -1,0 +1,4 @@
+Background texts. Files are byte for byte as in the upstream repositories, at these commits:
+  canonical-greekLit: https://github.com/PerseusDL/canonical-greekLit a0ba24d352ce6fdd1c356ae1e6fdce3bf31221d0
+  First1KGreek: https://github.com/OpenGreekAndLatin/First1KGreek 7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888
+Licence: CC BY-SA 4.0, stated in the header of each XML file and in license.md. SHA256SUMS lists every file.

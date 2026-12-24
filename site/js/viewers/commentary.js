@@ -1,8 +1,10 @@
+import { creditNodes } from '../core/credit.js';
 import { el, norm } from '../core/dom.js';
 import { getCommentary, dataUrl } from '../core/data.js';
 import { bookOf, fmtRef } from '../core/refs.js';
 import * as bus from '../core/bus.js';
 import { rich, unmarked } from './markup.js';
+import { dataFetch } from '../core/bundles.js';
 
 // *words* in a commentary are emphasis (which may hold references); {Gen.1.1|Gen 1:1} is a reference.
 const inline = (ctx, text) => text.split(/\*([^*]+)\*/).flatMap((s, i) => (i % 2 ? [el('em', {}, ...rich(ctx, s))] : rich(ctx, s)));
@@ -35,7 +37,7 @@ export default {
     host.append(hits, out);
     const fetched = new Map();
     const shard = (k) => {
-      if (!fetched.has(k)) fetched.set(k, fetch(dataUrl(`data/commentary/${item.id}/_search/${k}.json?v=${item.h}`)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
+      if (!fetched.has(k)) fetched.set(k, dataFetch(dataUrl(`data/commentary/${item.id}/_search/${k}.json?v=${item.h}`)).then((r) => (r.ok ? r.json() : {})).catch(() => ({})));
       return fetched.get(k);
     };
     const splitKeys = new Set(item.features?.search_split || []);
@@ -44,7 +46,7 @@ export default {
       const words = [...new Set(norm(text).replace(/[^a-z]+/g, ' ').split(' ').filter((w) => w.length >= 3))];
       if (!words.length) { hits.replaceChildren(); return; }
       hits.replaceChildren(el('p', { class: 'muted' }, 'Searching…'));
-      const names = await fetch(dataUrl(`data/commentary/${item.id}/_search/_chapters.json?v=${item.h}`)).then((r) => r.json()).catch(() => null);
+      const names = await dataFetch(dataUrl(`data/commentary/${item.id}/_search/_chapters.json?v=${item.h}`)).then((r) => r.json()).catch(() => null);
       if (!names) { hits.replaceChildren(el('p', { class: 'muted' }, 'The search index could not be loaded.')); return; }
       let found = null;
       const common = [];
@@ -111,7 +113,7 @@ export default {
         caveat(),
         ...(entries.length ? nodes : [el('p', { class: 'muted' }, q ? 'Nothing in this chapter matches.' : 'No commentary for this passage in this work.')]),
         rest ? el('button', { class: 'btn', type: 'button', onclick: () => { shown = ''; drawChapter(all, p); } }, 'Show the whole chapter') : '',
-        el('p', { class: 'muted' }, `${item.name}. ${item.attribution || ''} ${item.license || ''}`, item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, 'source')] : ''),
+        el('p', { class: 'muted' }, ...creditNodes(item, `${item.name}. ${item.attribution || ''} ${item.license || ''}`), item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, 'source')] : ''),
       );
       shown = want;
       host.scrollTop = 0;

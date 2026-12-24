@@ -2,6 +2,8 @@
 
 Research only, done 2026-12-14. Nothing was added to the site. The site has one commentary today: Matthew Henry (complete), from `lyteword/mhenry-complete` (CC0 edition, about 35 MB built).
 
+**Since then:** JFB, Wesley, Barnes (New Testament), the People's New Testament and Calvin (Calvin Translation Society) were imported from CCEL with its permission; see [CCEL.md](CCEL.md#what-was-imported-ccel-03-to-ccel-07). The research below is as it stood.
+
 ## Summary
 
 - **Best source: CrossWire SWORD modules**, taken from `https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/<Name>.zip`. They are keyed to KJV verses and can be read with the Python standard library. TDavid, JFB, Wesley and Keil & Delitzsch are all there.
@@ -262,3 +264,21 @@ Early on, `crosswire.org` did not respond, so I first read the modules from a Gi
 - **bf.org (Torrey):** the site answers over HTTPS. No licence or terms page was found from its front page. Torrey rests on the book's age and CrossWire's "Public Domain" label.
 - **archive.spurgeon.org:** still not read. The site answers automated requests with 403. Open it in a browser before adding the Treasury of David.
 - **Added to the site:** Clarke (commentary), Torrey and Smith, by `scripts/sword.py`.
+
+## Added 2026-12-16
+
+- **Calvin**, from Text Creation Partnership transcriptions (CC0) of the English translations of his time, not the CrossWire module (made from CCEL). Joshua, Isaiah, Jeremiah 1-5, Daniel 1-6 (abridged by its translator), Jonah, the Gospels, Acts, Romans, Galatians, Philippians, Colossians, 1 John, Jude. **Hebrews is left out:** TCP's copy (A17650) lacks about 85 pages. Isaiah lacks about 40 pages and Joshua 2, marked in the text. Calvin's sermons in TCP are not commentaries and were not imported.
+- **Rashi**, the whole Hebrew Bible, from Sefaria (CC-BY versions only).
+
+### Looked for and not added
+
+| Work | Why |
+|---|---|
+| Ryle, Expository Thoughts | Public domain, but no proofread transcription found (CrossWire, Gutenberg, Wikisource, GitHub). archive.org has scans with OCR text only, which has visible errors. |
+| Catena Aurea (`lemtom/catena`) | CC0, but its README says it was compiled partly from "the CCEL rawtext". Needs the owner's decision. Otherwise only OCR scans were found. |
+| Calvin, Calvin Translation Society English | CrossWire's module is from CCEL. Wikisource's copy is incomplete and names no scan. |
+| Ibn Ezra (Strickman and Silver), on Sefaria | CC-BY-NC. |
+| Haydock (Catholic) | No copy with a stated origin and licence. |
+| Chrysostom's homilies, Wesley | Ready copies found earlier come from CCEL. |
+
+Candidates still open: Matthew Poole (TCP, CC0, whole Bible, about 1,200 files), the Geneva 1560 notes, Luther on Genesis 1-9 and on Peter and Jude (Project Gutenberg), and Ramban on the Torah (Sefaria, marked CC-BY).

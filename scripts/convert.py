@@ -6,16 +6,21 @@ Tagged text ("tagged-1") is what the site reads for word-level data:
 A token is [text, post, strongs, morph, lemma]; trailing empty items are dropped. `post` is punctuation attached
 after the word. `strongs` is a space-separated list such as "H430" or "G976".
 
-Supported inputs (all verified against the files in github.com/seven1m/open-bibles):
+Supported inputs (USFX, Zefania and OSIS verified against the files in github.com/seven1m/open-bibles):
     USFX      <v id="1"/> ... <ve/> milestones, optional <w s="H430"> Strong's words, <wj> words of Jesus
     Zefania   <BIBLEBOOK bnumber><CHAPTER cnumber><VERS vnumber>, optional <gr str="H430">
     OSIS      container verses (<verse osisID>...</verse>) and milestone verses (sID/eID), <w lemma="strong:H430">,
               <q who="Jesus"> for red letters
+    USX / USFM  open.bible's and Paratext's downloads (a file, a folder or the zip); words with strong="...", \\wj red letters
 convert_bible() sniffs the format and returns (tagged, red, info).
 """
 import csv
+import io
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
+import zipfile
+from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, ORDER, USFM_TO_OSIS, osis_id
 
@@ -271,28 +276,83 @@ USFX_AFTER = {"lh", "lf"}  # list header and footer: verse text that may stand a
 NOT_SCRIPTURE = {"FRT", "GLO", "TDX", "CNC", "BAK", "OTH", "INT", "XXA", "XXB", "XXC"}
 
 
-def usfx_to_collector(path):
-    root = ET.parse(path).getroot()
+def _zip_member(z, wanted):
+    names = [n for n in z.namelist() if not n.endswith("/") and "__MACOSX" not in n and wanted(n)]
+    if len(names) != 1:
+        raise ValueError(f"expected one matching file in the zip, found {len(names)}")
+    return names[0]
+
+
+def _open_xml(path, tails=(".xml",)):
+    """A path, or a file object for the one XML file inside a zip as downloaded (eBible's `<id>_usfx.zip`)."""
+    if str(path).lower().endswith(".zip"):
+        with zipfile.ZipFile(path) as z:
+            return io.BytesIO(z.read(_zip_member(z, lambda n: n.lower().endswith(tails) and "metadata" not in n.lower()
+                                                 and "vernacular" not in n.lower() and "booknames" not in n.lower())))
+    return path
+
+
+def _book_options(books):
+    """Optional per-text book handling, from the registry item's `books`:
+        {"rename": {"ESG": "Esth"}, "split": {"EZR": ["Neh", 11]}}
+    rename: a book id of the file is stored under another OSIS id. split: chapters from the given one onward of a book
+    that holds two (Brenton's Esdras B holds Ezra 1-10 and Nehemiah 1-13 as chapters 1-23) go to the named book,
+    numbered from 1. drop: elements ("s", "k") or paragraphs by style ("p:sp") whose words are left out even where the file
+    sets them before a verse's end mark (headings, speakers, cross-references). Nothing is changed unless a text asks for it."""
+    books = books or {}
+    for k in books:
+        if k not in ("rename", "split", "drop"):
+            raise ValueError(f"unknown books option {k!r}")
+    rename = {k.upper(): v for k, v in (books.get("rename") or {}).items()}
+    split = {k.upper(): tuple(v) for k, v in (books.get("split") or {}).items()}
+    for target in [*rename.values(), *(v[0] for v in split.values())]:
+        if target not in NAMES and target not in APOCRYPHA:
+            raise ValueError(f"books option names an unknown OSIS id {target!r}")
+    return rename, split
+
+
+def usfx_to_collector(path, books=None):
+    rename, split = _book_options(books)
+    root = ET.parse(_open_xml(path)).getroot()
     C = Collector()
+    now = {"osis": None, "split": None, "mute": 0}
+    drop = set((books or {}).get("drop") or [])
+
+    def text(s):
+        if not now["mute"]:
+            C.text(s)
 
     def walk(e):
-        C.text(e.text)
+        text(e.text)
         for c in e:
             t = _tag(c)
             if t in USFX_SKIP:
                 pass
+            elif drop and not now["mute"] and (t in drop or f"{t}:{c.get('sfm') or c.get('style')}" in drop):
+                C.space()
+                now["mute"] += 1  # its words are left out, but a verse mark inside it still counts
+                walk(c)
+                now["mute"] -= 1
+                C.space()
             elif t == "c":
                 try:
-                    C.start_chapter(int(re.match(r"\d+", c.get("id", "")).group()))
+                    n = int(re.match(r"\d+", c.get("id", "")).group())
                 except (AttributeError, ValueError):
-                    pass
+                    n = None
+                if n is not None:
+                    sp, osis = now["split"], now["osis"]
+                    if sp:
+                        osis, n = (sp[0], n - sp[1] + 1) if n >= sp[1] else (osis, n)
+                    if osis != C.book:
+                        C.start_book(osis)
+                    C.start_chapter(n)
             elif t == "v":
                 m = re.match(r"(\d+)\D*?(?:-|–|,)\s*(\d+)", c.get("id", "")) or re.match(r"(\d+)", c.get("id", ""))
                 if m:
                     C.start_verse(int(m.group(1)), int(m.group(2)) if m.lastindex and m.lastindex > 1 else None)
             elif t == "ve":
                 C.end_verse()
-            elif t == "w" and strongs_ids(c.get("s") or c.get("strong") or c.get("lemma")):
+            elif t == "w" and not now["mute"] and strongs_ids(c.get("s") or c.get("strong") or c.get("lemma")):
                 C.word("".join(c.itertext()), " ".join(strongs_ids(c.get("s") or c.get("strong") or c.get("lemma"))), c.get("morph", ""))
             elif t == "wj":
                 C.red_depth += 1
@@ -311,15 +371,25 @@ def usfx_to_collector(path):
                 C.space()
             else:
                 walk(c)
-            C.text(c.tail)
+            text(c.tail)
 
+    seen = set()
     for book in root.iter("book"):
-        osis = USFM_TO_OSIS.get(book.get("id", "").upper())
+        code = book.get("id", "").upper()
+        osis = rename.get(code) or USFM_TO_OSIS.get(code)
         if osis:
+            if osis in seen:
+                raise ValueError(f"book id {code!r} (OSIS {osis}) appears twice in the file")
+            seen.add(osis)
+            if code in split:
+                if split[code][0] in seen:
+                    raise ValueError(f"split of {code!r} would repeat {split[code][0]}")
+                seen.add(split[code][0])
+            now["osis"], now["split"] = osis, split.get(code)
             C.start_book(osis)
             walk(book)
             C.end_verse()
-        elif book.get("id", "").upper() not in NOT_SCRIPTURE:
+        elif code not in NOT_SCRIPTURE:
             raise ValueError(f"book id {book.get('id')!r} not recognised: add it to canon.USFM_TO_OSIS or NOT_SCRIPTURE")
     return C
 
@@ -446,23 +516,377 @@ def osis_to_collector(path):
     return C
 
 
+# ---- USX and USFM ----------------------------------------------------------------------------------------------------
+# Both are the same markup (Unified Standard Format Markers) in two shapes, so one set of rules serves both. Styles are
+# the USFM marker names. A heading, an introduction, a note or a cross reference is not verse text; everything else is.
+USFM_PARA_SKIP = {
+    "id", "ide", "usfm", "sts", "rem", "h", "h1", "h2", "h3", "toc1", "toc2", "toc3", "toca1", "toca2", "toca3",
+    "mt", "mt1", "mt2", "mt3", "mt4", "mte", "mte1", "mte2", "mt5", "ms", "ms1", "ms2", "ms3", "mr", "s", "s1", "s2", "s3",
+    "s4", "s5", "sr", "r", "sp", "qa", "cl", "cd", "cp", "periph", "lit",
+    "imt", "imt1", "imt2", "imt3", "imt4", "imte", "imte1", "imte2", "is", "is1", "is2", "ip", "ipi", "im", "imi", "ipq",
+    "imq", "ipr", "iq", "iq1", "iq2", "iq3", "ili", "ili1", "ili2", "iot", "io", "io1", "io2", "io3", "io4", "ior", "iex",
+    "ib", "ie", "esb", "esbe",
+}
+USFM_CHAR_SKIP = {"f", "fe", "ef", "x", "ex", "fig", "va", "vp", "ca", "cp", "pro", "rq", "ior", "iqt", "fr", "ft", "fk",
+                  "fq", "fqa", "fl", "fw", "fp", "fv", "fdc", "fm", "xo", "xk", "xq", "xt", "xta", "xop", "xot", "xnt", "xdc"}
+USFM_CELL = re.compile(r"^(th|thr|tc|tcr)\d*(-\d+)?$")
+USFM_NUMBER = re.compile(r"(\d+)\D*?(?:-|–|,)\s*(\d+)|(\d+)")
+USFM_TOKEN = re.compile(r"\\(\*|\+?[A-Za-z][A-Za-z0-9-]*\*?)")
+USFM_ATTR = re.compile(r"""([\w-]+)\s*=\s*"([^"]*)\"""")
+USFM_FILES = (".usfm", ".sfm", ".ptx", ".usx")
+
+
+class _Marks:
+    """The part of a reader that USX and USFM share: what to keep, and how words and red letters are told to the Collector."""
+
+    def __init__(self, C):
+        self.C = C
+        self.stack = []     # open character styles: [name, buffer or None, skips, red]
+        self.skip_para = False
+        self.books = set()
+        self.ignoring = True
+
+    # -- books
+    def book(self, code):
+        code = code.strip().upper()
+        osis = USFM_TO_OSIS.get(code)
+        if osis:
+            if osis in self.books:
+                raise ValueError(f"book id {code!r} (OSIS {osis}) appears twice")
+            self.books.add(osis)
+            self.C.start_book(osis)
+            self.ignoring = False
+        elif code in NOT_SCRIPTURE:
+            self.ignoring = True
+            self.C.start_book(None)
+        else:
+            raise ValueError(f"book id {code!r} not recognised: add it to canon.USFM_TO_OSIS or NOT_SCRIPTURE")
+
+    def chapter(self, n):
+        if not self.ignoring:
+            self.C.start_chapter(n)
+
+    def verse(self, label):
+        m = USFM_NUMBER.match(label or "")
+        if m and not self.ignoring:
+            self.C.start_verse(int(m.group(1) or m.group(3)), int(m.group(2)) if m.group(2) else None)
+
+    # -- paragraphs
+    def para(self, style):
+        """Start a paragraph-level marker. Returns "resume" if verse text after the verse's end follows."""
+        self.close_all()
+        self.skip_para = style in USFM_PARA_SKIP
+        if self.skip_para:
+            return None
+        if style in ("lh", "lf") and self.C.cur is None and self.C.last and not self.ignoring:
+            self.C.resume_verse()
+            return "resume"
+        self.C.space()
+        return None
+
+    # -- characters
+    def open(self, style, attrs=None):
+        skip = style in USFM_CHAR_SKIP
+        entry = [style, [] if style == "w" and not skip else None, skip, style == "wj"]
+        entry.append(attrs or {})
+        self.stack.append(entry)
+        if entry[3]:
+            self.C.red_depth += 1
+
+    def close(self, style):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i][0] == style:
+                while len(self.stack) > i:
+                    self._pop()
+                return
+
+    def close_all(self):
+        while self.stack:
+            self._pop()
+
+    def _pop(self, attrs=None):
+        name, buf, skip, red, own = self.stack.pop()
+        if red:
+            self.C.red_depth -= 1
+        if buf is not None:
+            text, _, tail = "".join(buf).partition("|")
+            a = {**dict(USFM_ATTR.findall(tail)), **own, **(attrs or {})}
+            ids = strongs_ids(a.get("strong") or a.get("x-strong") or "")
+            if ids:
+                self._emit_raw(text, lambda t: self.C.word(t, " ".join(ids)))
+            else:
+                self._emit_raw(text, self.C.text)
+
+    def text(self, s):
+        if not s or self.ignoring or self.skip_para:
+            return
+        for name, buf, skip, red, own in reversed(self.stack):
+            if skip:
+                return
+        self._emit_raw(s, self.C.text)
+
+    def _emit_raw(self, s, fn):
+        # inside an outer buffer (a nested word) the text goes there
+        for entry in reversed(self.stack):
+            if entry[2]:
+                return
+            if entry[1] is not None:
+                entry[1].append(s)
+                return
+        fn(s)
+
+    def cell(self):
+        if not (self.ignoring or self.skip_para):
+            self.C.space()
+
+
+def _check_chars(C, text, where):
+    if "\ufeff" in text:
+        C.warnings.append(f"{where}: a byte-order mark inside the text")
+    if text != unicodedata.normalize("NFC", text):
+        C.warnings.append(f"{where}: text is not in NFC; kept as the source has it")
+
+
+def _decode(raw):
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError as e:
+        raise ValueError(f"not valid UTF-8: {e}")
+
+
+def _text_members(path, tails):
+    """(name, bytes) of every file of a kind in a file, a folder, or a zip as downloaded; sorted by name."""
+    p = Path(path)
+    if p.is_dir():
+        for f in sorted(p.rglob("*")):
+            if f.is_file() and f.suffix.lower() in tails and "__MACOSX" not in f.parts:
+                yield str(f.relative_to(p)), f.read_bytes()
+    elif p.suffix.lower() == ".zip":
+        with zipfile.ZipFile(p) as z:
+            for n in sorted(z.namelist()):
+                if not n.endswith("/") and "__MACOSX" not in n and Path(n).suffix.lower() in tails:
+                    yield n, z.read(n)
+    else:
+        yield p.name, p.read_bytes()
+
+
+def usfm_to_collector(path):
+    """A USFM file, a folder of them, or the zip of them (open.bible's Paratext download)."""
+    C = Collector()
+    M = _Marks(C)
+    found = 0
+    for name, raw in _text_members(path, (".usfm", ".sfm", ".ptx")):
+        found += 1
+        text = _decode(raw)
+        _check_chars(C, text, name)
+        M.close_all()
+        M.ignoring, M.skip_para = True, False
+        toks = list(USFM_TOKEN.finditer(text))
+        closers = {m.group(1)[:-1].lstrip("+") for m in toks if len(m.group(1)) > 1 and m.group(1).endswith("*")}
+        if not toks or text[:toks[0].start()].strip():
+            raise ValueError(f"{name}: does not start with a USFM marker")
+        for i, m in enumerate(toks):
+            mk = m.group(1)
+            body = text[m.end():toks[i + 1].start() if i + 1 < len(toks) else len(text)]
+            if not mk.endswith("*") and body[:1] == " ":  # the one space after a marker is not text; after a closing marker it is
+                body = body[1:]
+            nxt = toks[i + 1].group(1) if i + 1 < len(toks) else ""
+            if mk == "*":  # end of a milestone: what follows is text again
+                M.text(body)
+                continue
+            if nxt == "*" and not mk.endswith("*"):  # milestone: \ts\*, \qt-s |sid="x"\*, \zms |...\*
+                continue
+            if mk.endswith("*"):
+                M.close(mk.rstrip("*").lstrip("+"))
+                M.text(body)
+                continue
+            plus = mk.startswith("+")
+            name_ = mk.lstrip("+")
+            nested_skip = any(e[2] for e in M.stack)
+            if nested_skip and name_ in ("id", "c", "v"):
+                C.warnings.append(f"{name}: a note or reference is not closed before \\{name_}")
+                nested_skip = False
+            if name_ == "id":
+                M.close_all()
+                M.book(body.split()[0] if body.split() else "")
+                M.skip_para = True
+            elif name_ == "c" and not nested_skip:
+                M.close_all()
+                M.skip_para = False
+                m2 = re.match(r"\s*(\d+)", body)
+                if not m2:
+                    raise ValueError(f"{name}: chapter marker without a number: {body[:20]!r}")
+                M.chapter(int(m2.group(1)))
+            elif name_ == "v" and not nested_skip:
+                M.close_all()
+                M.skip_para = False
+                m2 = re.match(r"\s*(\S+)\s?(.*)", body, re.S)
+                if not m2:
+                    raise ValueError(f"{name}: verse marker without a number")
+                M.verse(m2.group(1))
+                M.text(m2.group(2))
+            elif USFM_CELL.match(name_):
+                M.cell()
+                M.text(body)
+            elif plus or name_ in USFM_CHAR_SKIP or name_ in USFM_CHARS or name_ in closers or nested_skip:
+                M.open(name_)
+                M.text(body)
+            else:
+                M.para(name_)
+                M.text(body)
+    M.close_all()
+    C.end_verse()
+    if not found:
+        raise ValueError("no USFM files found")
+    return C
+
+
+USFM_CHARS = {"w", "wj", "add", "qs", "qac", "nd", "k", "bk", "tl", "sig", "sls", "dc", "ord", "pn", "png", "qt", "em", "bd",
+              "it", "bdit", "no", "sc", "sup", "ndx", "wg", "wh", "wa", "rb", "jmp", "lik", "liv", "liv1", "liv2", "litl",
+              "ca", "cp", "pro", "rq", "fig", "efm", "fm", "fr", "ft", "fk", "fq", "fqa", "fl", "fw", "fp", "fv", "fdc",
+              "xo", "xk", "xq", "xt", "xta", "xop", "xot", "xnt", "xdc", "ior", "iqt", "ndx", "cat", "sup", "w"}
+
+
+def _default_publication(path):
+    """The members a Digital Bible Library zip lists for its default publication, or None. Such a zip can hold the same
+    books twice (the whole Bible and the New Testament on its own)."""
+    p = Path(path)
+    if p.suffix.lower() != ".zip" or not p.is_file():
+        return None
+    with zipfile.ZipFile(p) as z:
+        if "metadata.xml" not in z.namelist():
+            return None
+        root = ET.fromstring(z.read("metadata.xml"))
+    for pub in root.iter("publication"):
+        if pub.get("default") == "true":
+            return {c.get("src") for c in pub.iter("content") if c.get("src")} or None
+    return None
+
+
+def usx_to_collector(path):
+    """A USX file (version 2 or 3), a folder of them, or the zip of them."""
+    C = Collector()
+    M = _Marks(C)
+    found = 0
+
+    def walk(e):
+        M.text(e.text)
+        for c in e:
+            t = _tag(c)
+            style = c.get("style", "")
+            if t == "book":
+                M.close_all()
+                M.book(c.get("code", ""))
+                M.skip_para = False
+            elif t == "chapter":
+                M.close_all()
+                M.skip_para = False
+                if c.get("eid") and not c.get("number"):
+                    C.end_verse()
+                else:
+                    try:
+                        M.chapter(int(re.match(r"\d+", c.get("number", "")).group()))
+                    except (AttributeError, ValueError):
+                        raise ValueError(f"chapter without a number: {c.attrib}")
+            elif t == "verse":
+                if c.get("eid") and not c.get("number"):
+                    C.end_verse()
+                else:
+                    M.verse(c.get("number"))
+            elif t == "para":
+                M.close_all()
+                got = M.para(style)
+                if not M.skip_para:
+                    resumed = C.cur
+                    walk(c)
+                    M.close_all()
+                    if got == "resume":
+                        if C.cur == resumed:  # still the verse that was resumed: the text after its end mark is done
+                            C.end_verse()
+                    else:
+                        C.space()
+                M.skip_para = False
+            elif t in ("table", "row"):
+                M.cell()
+                walk(c)
+                M.cell()
+            elif t == "cell":
+                M.cell()
+                walk(c)
+            elif t in ("note", "figure", "ms", "periph", "sidebar", "optbreak"):
+                pass
+            elif t == "char" and style == "xt":  # outside a note, a reference is part of the sentence ("see ...")
+                walk(c)
+            elif t == "char":
+                M.open(style, dict(c.attrib))
+                walk(c)
+                M.close(style)
+            else:
+                walk(c)
+            M.text(c.tail)
+
+    listed = _default_publication(path)
+    for name, raw in _text_members(path, (".usx",)):
+        if listed and name not in listed:
+            continue
+        found += 1
+        text = _decode(raw)
+        _check_chars(C, text, name)
+        root = ET.fromstring(text.encode("utf-8"))
+        if _tag(root) != "usx":
+            raise ValueError(f"{name}: the root element is {_tag(root)!r}, not usx")
+        M.close_all()
+        walk(root)
+        M.close_all()
+        C.end_verse()
+    if not found:
+        raise ValueError("no USX files found")
+    return C
+
+
 # ---- public API ------------------------------------------------------------------------------------------------------
 def sniff(path):
+    """usfx / zefania / osis / usx / usfm. A folder or a zip is read by its first book file."""
+    p = Path(path)
+    if p.is_dir() or p.suffix.lower() == ".zip":
+        if p.suffix.lower() == ".zip":
+            with zipfile.ZipFile(p) as z:
+                names = [n for n in z.namelist() if not n.endswith("/")]
+                low = [n.lower() for n in names]
+                for tails, kind in (((".usx",), "usx"), ((".usfm", ".sfm", ".ptx"), "usfm")):
+                    if any(n.endswith(tails) for n in low):
+                        return kind
+                if any(n.endswith("_usfx.xml") or n.endswith(".usfx.xml") for n in low):
+                    return "usfx"
+        else:
+            for tails, kind in (((".usx",), "usx"), ((".usfm", ".sfm", ".ptx"), "usfm")):
+                if any(f.is_file() and f.suffix.lower() in tails for f in p.rglob("*")):
+                    return kind
+        raise ValueError("Unrecognised folder or zip (expected USX, USFM or an eBible USFX zip).")
     with open(path, "rb") as f:
-        head = f.read(4096).decode("utf-8", "ignore").lower()
+        head = f.read(4096).decode("utf-8", "ignore").lstrip("\ufeff").lower()
     if "<usfx" in head:
         return "usfx"
     if "<xmlbible" in head:
         return "zefania"
     if "<osis" in head:
         return "osis"
-    raise ValueError("Unrecognised XML (expected USFX, Zefania or OSIS).")
+    if "<usx" in head:
+        return "usx"
+    if head.lstrip().startswith("\\id "):
+        return "usfm"
+    raise ValueError("Unrecognised file (expected USFX, Zefania, OSIS, USX or USFM).")
 
 
-def convert_bible(path, fmt=None):
-    """Return (tagged, red_letter, info) for a USFX / Zefania / OSIS file."""
+def convert_bible(path, fmt=None, books=None):
+    """Return (tagged, red_letter, info) for a USFX / Zefania / OSIS / USX / USFM file. `books` (USFX only) is the item's
+    optional book handling; see _book_options."""
     fmt = fmt or sniff(path)
-    C = {"usfx": usfx_to_collector, "zefania": zefania_to_collector, "osis": osis_to_collector}[fmt](path)
+    if books and fmt != "usfx":
+        raise ValueError("the books option is only read for USFX")
+    reader = {"usfx": usfx_to_collector, "zefania": zefania_to_collector, "osis": osis_to_collector,
+              "usx": usx_to_collector, "usfm": usfm_to_collector}[fmt]
+    C = reader(path, books) if books else reader(path)
     return C.tagged(), C.red_letter(), {"format": fmt, "warnings": C.warnings, "ranges": len(C.ranges)}
 
 
@@ -472,6 +896,14 @@ def osis_xml_to_tagged(path):
 
 def usfx_to_tagged(path):
     return convert_bible(path, "usfx")[0]
+
+
+def usx_to_tagged(path):
+    return convert_bible(path, "usx")[0]
+
+
+def usfm_to_tagged(path):
+    return convert_bible(path, "usfm")[0]
 
 
 def zefania_to_tagged(path):
@@ -524,6 +956,70 @@ def freebible_to_tagged(folder):
                 books.setdefault(b, {}).setdefault(int(v["chapterId"]), {})[int(v["verseId"])] = [[text, "", "", "", ""]]
     if not books:
         raise ValueError(f"No chapters found in {folder}")
+    return _pack(books)
+
+
+ROMAN_PREFIX = re.compile(r"^(I{1,3})\s+(?=\S)")
+
+
+# Deuterocanonical books by the names scrollmapper uses (after "I Maccabees" becomes "1 Maccabees"). Esther and Daniel carry
+# their additions inside their own chapters in these files, so they need no entry here.
+SCROLLMAPPER_DEUTERO = {"tobit": "Tob", "judith": "Jdt", "wisdom": "Wis", "sirach": "Sir", "baruch": "Bar",
+                        "1maccabees": "1Macc", "2maccabees": "2Macc",
+                        "3maccabees": "3Macc", "iiimaccabees": "3Macc", "ivmaccabees": "4Macc", "1esdras": "1Esd", "2esdras": "2Esd",
+                        "prayerofmanasses": "PrMan", "epistleofjeremiah": "EpJer", "prayerofazariah": "PrAzar", "susanna": "Sus",
+                        "belandthedragon": "Bel", "additionalpsalm": "Ps151", "esthergreek": "EsthGr", "laodiceans": "EpLao"}
+
+
+def scrollmapper_book(name):
+    """OSIS id of a scrollmapper book name: 'I Samuel', 'III John', 'Revelation of John', 'Tobit', 'II Maccabees'; None when
+    it is not one of the 66 or the seven deuterocanonical books above."""
+    name = ROMAN_PREFIX.sub(lambda m: str(len(m.group(1))) + " ", name.strip())
+    deutero = SCROLLMAPPER_DEUTERO.get(re.sub(r"[^a-z0-9]", "", name.lower()))
+    if deutero:
+        return deutero
+    words = name.split()
+    while words:
+        b = osis_id(" ".join(words))
+        if b in NAMES:
+            return b
+        words.pop()
+    return None
+
+
+def scrollmapper_to_tagged(path):
+    """scrollmapper/bible_databases `sources/<lang>/<name>/<name>.json`: {"books": [{"name", "chapters": [{"chapter",
+    "verses": [{"verse", "text"}]}]}]}. The verse text is kept exactly as the file has it, with its brackets: in this
+    family of files they mark both words the translators supplied and passages the editors doubt, and one mark cannot
+    stand for both. A verse with no letter or digit is left out. Books are found by name, and a name that is not one of the
+    66 or the seven deuterocanonical books of Crampon's canon is an error rather than a guess."""
+    import json
+    from pathlib import Path
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    books = {}
+    for b in data["books"]:
+        osis = scrollmapper_book(b["name"])
+        if not osis:
+            raise ValueError(f"{path}: book name not recognised: {b['name']!r}")
+        if osis in books:
+            raise ValueError(f"{path}: {b['name']!r} appears twice")
+        books[osis] = {}
+        for ch in b["chapters"]:
+            n = int(ch["chapter"])
+            if n in books[osis]:
+                raise ValueError(f"{path}: {b['name']} chapter {n} appears twice")
+            books[osis][n] = {}
+            for v in ch["verses"]:
+                k = int(v["verse"])
+                if k in books[osis][n]:
+                    raise ValueError(f"{path}: {b['name']} {n}:{k} appears twice")
+                text = (v.get("text") or "").strip()
+                if any(c.isalnum() for c in text):  # "[]" and "[-]" mark a verse the edition leaves out
+                    books[osis][n][k] = [[text, "", "", "", ""]]
+    books = {b: {c: vs for c, vs in chs.items() if vs} for b, chs in books.items()}
+    books = {b: chs for b, chs in books.items() if chs}
+    if not books:
+        raise ValueError(f"No books found in {path}")
     return _pack(books)
 
 

@@ -2,6 +2,7 @@
 """After running the importers again, fail unless content/ is what is committed. Standard library and git only.
 
     python3 scripts/sources.py import --force && python3 scripts/sword.py import && python3 scripts/dictionaries.py import
+    python3 scripts/calvin.py import && python3 scripts/rashi.py import
     python3 scripts/verify/unchanged.py
 
 A packed file may differ from the committed one byte for byte (another zlib) as long as it unpacks to the same.

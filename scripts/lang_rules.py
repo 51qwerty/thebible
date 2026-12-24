@@ -9,6 +9,12 @@ import unicodedata
 
 KEEP = {"pt": "̧", "es": "̃", "tl": "̃", "sv": "̊̈"}  # combining marks that make another letter
 VOWEL_MARKS = re.compile("[\u0900-\u109f\u1780-\u17ff]")  # Indian and South-East Asian scripts write vowels as marks: kept
+# Accented letters that are letters of their own. Any other accent (stress, tone, pitch) is dropped.
+LETTERS = {lang: set(unicodedata.normalize("NFC", letters)) for lang, letters in {
+    "eo": "ĉĝĥĵŝŭ", "et": "äöõüšž", "fi": "äöåšž", "hr": "čćšž", "sr": "čćšž", "ht": "èòà", "is": "áéíóúýö",
+    "lt": "ąčęėįšųūž", "sk": "áäčďéíĺľňóôŕšťúýž", "uk": "йї", "ceb": "ñ"}.items()}
+ALL_MARKS = {"yo"}  # tone marks and underdots both tell Yoruba words apart
+JOINERS = {"ar", "fa", "ur", "bn", "hi", "gu", "pa", "my"}  # the zero-width joiners don't change the word
 HEBREW_MARKS = re.compile("[֑-ֽֿ-ׇ]")  # points and accents; the maqaf (05be) stays
 APOSTROPHES = str.maketrans({"’": "'", "‘": "'", "ʼ": "'"})
 
@@ -18,9 +24,16 @@ def fold(word, lang):
     if lang == "he":
         return HEBREW_MARKS.sub("", unicodedata.normalize("NFD", w)).replace("/", "")
     w = w.lower()
-    keep = KEEP.get(lang, "")
-    w = unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", w)
-                                             if not unicodedata.combining(c) or c in keep or VOWEL_MARKS.match(c)))
+    keep, letters = KEEP.get(lang, ""), LETTERS.get(lang, ())
+
+    def bare(text):
+        return "".join(c for c in unicodedata.normalize("NFD", text)
+                       if not unicodedata.combining(c) or c in keep or VOWEL_MARKS.match(c))
+
+    if lang not in ALL_MARKS:
+        w = unicodedata.normalize("NFC", "".join(c if c in letters else bare(c) for c in unicodedata.normalize("NFC", w)))
+    if lang in JOINERS:
+        w = w.replace("\u200c", "").replace("\u200d", "")
     if lang == "ar":
         w = w.replace("\u0671", "\u0627").replace("\u0640", "")  # alef wasla is written as a plain alef; no tatweel (the vowel marks went above)
     if lang == "tl":

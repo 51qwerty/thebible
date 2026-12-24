@@ -168,14 +168,18 @@ function study(ctx) {
       const found = await otherDictionaries(ctx, w, lang);
       if (my !== seq) return;
       const head = () => el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null);
-      const nodes = [head(), ...(found.length ? found : [el('p', { class: 'muted' }, `No public-domain ${langName(lang)} dictionary is installed. Open the Hebrew or Greek text, or search a Strong’s number above.`)])];
-      const verse = isPhone() && w.ref ? await originalVerse(parseOsis(w.ref)) : null;
+      const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
       if (my !== seq) return;
+      const none = `No public-domain ${langName(lang)} dictionary is installed.`;
+      const nodes = [head(), ...(found.length ? found : [el('p', { class: 'muted' }, verse ? none : `${none} Open the Hebrew or Greek text, or search a Strong’s number above.`)])];
       if (!verse) { body.replaceChildren(...nodes); return; }
-      // Phone: no word of this text is linked to the original, so offer the verse's own Hebrew or Greek words.
+      // This word is not linked to the original, so offer the verse's own Hebrew or Greek words. Nothing is matched.
       const words = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
       if (my !== seq) return;
-      present(w, [head(), el('p', { class: 'basis' }, 'This text is not linked word by word to the Hebrew or Greek. Choose from the verse’s own words.'), ...verseWords(ctx, verse, words, search)], null, my);
+      const original = [el('p', { class: 'basis' }, 'This word is not linked to the Hebrew or Greek. Choose from the verse’s own words.'), ...verseWords(ctx, verse, words, search)];
+      // A phone shows the two sides one tap apart, and its other side is the dictionary.
+      if (isPhone()) present(w, [head(), ...original], null, my);
+      else body.replaceChildren(...nodes, ...original);
       return;
     } else {
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;

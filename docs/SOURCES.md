@@ -66,7 +66,7 @@ Kept: verse text, book and chapter structure, Strong's numbers where the source 
 
 Dropped: section headings, psalm superscriptions, footnotes, cross references, and the Greek additions to Daniel that some files store as a separate book (`DAG`). A combined verse range such as `15-16` puts the text at its first verse and leaves the second empty.
 
-The Strong's tags in `bsb`, `webbe`, `dra`, `bes`, `pddpt`, `rv1909` and `vbl` are **as the sources have them**. Several carry noisy or misaligned tags (for example BSB links "earth" to H8064, "heaven", in Genesis 1:1). The app still offers lookups for them, but they are marked `tagging: "source"`. For careful word studies, work from the Hebrew and Greek panes (or a text whose tagging you have checked), not from these English tags. Your existing Strong's-tagged items are untouched.
+The Strong's tags in `bsb`, `webbe`, `dra`, `bes`, `pddpt`, `rv1909` and `vbl` are **as the sources have them**. Several carry noisy or misaligned tags (for example BSB links "earth" to H8064, "heaven", in Genesis 1:1). The app still offers lookups for them, but they are marked `tagging: "source"`. For careful word studies, work from the Hebrew and Greek panes (or a text whose tagging you have checked), not from these English tags. Your existing Strong's-tagged items are untouched. The numbers of `lsg1910` (French) are removed at build time (`UNRELIABLE` in `scripts/tags.py`): most were wrong.
 
 The Hebrew Leningrad Codex file in open-bibles has no word breaks and no Strong's numbers, so it is imported as plain text. Your existing WLC stays the interlinear Hebrew.
 

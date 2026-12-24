@@ -20,6 +20,8 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Buchanan Bible, Syriac, Cambridge | 62 | CC BY-NC 4.0 | Start of each book, from the manifest |
 | Latin: Kk.1.24 (Luke, John), Codex Oxoniensis (Gospels), Selden Supra 30 (Acts) | 7 | CC BY-NC 4.0 | Start of each book, from manifest or catalogue |
 | Mark in Coptic and in Arabic (18th to 19th century), Penn | 2 | Public domain | Catalogue summary; first page only |
+| Walters Art Museum Gospel books and New Testaments, 14 manuscripts (Greek, Latin, Armenian, Arabic, Ethiopic) | 267 | CC0 (museum's current terms); 2011 TEI files say CC BY-NC-SA 3.0 | Passage in the catalogue's page description (OPenn TEI), `scripts/walters.py` |
+| Transcriptions of 130 early Greek New Testament manuscripts (text, not images) | none | CC BY-SA 4.0 | CNTR's verse references, `scripts/cntr.py` |
 | Alexandrinus New Testament, 1909 facsimile | link to the volume | Public domain | Not matched |
 
 The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) must come out if the project ever becomes commercial.
@@ -37,7 +39,6 @@ The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) mus
 **Rejected:**
 - Wikimedia Commons papyrus files: sources are mixed (holder pages, CSNTM, books, blogs) and the holders' own terms could not be read from the build machine.
 - NTVMR images: no use outside the NTVMR without the holder's permission.
-- Walters Art Museum Gospels on OPenn (Ethiopian and others): the repository page says CC0 but the file metadata says CC BY-NC-SA 3.0.
 - Cambridge Genizah fragments looked at (T-S 12.182, A1.1, NS 3.21): "All rights reserved" or written permission to put on the web.
 - Manchester P52: unchanged (zoomable image all rights reserved).
 - Genizah commentaries, midrash and liturgy at Penn; British Library books whose catalogue entry says they are in pieces and gives no verses.
@@ -63,3 +64,9 @@ The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) mus
 - Terms looked at on 2026-12-16: Bodleian (personal study allowed; nothing found on automated download), Chester Beatty (CC BY 4.0; same), Internet Archive (public domain items; its current terms page could not be read as text, older copies say "scholarship and research purposes only").
 - **Held back: Cambridge (Bezae, Nash).** The site terms page answered HTTP 403, and the CC BY-NC grant names images "made available for download", not those on the zoom server. After reading <https://cudl.lib.cam.ac.uk/terms/>: `--accept-terms codex-bezae,nash-papyrus`.
 - A new host or a licence other than public domain, CC0 or CC BY is skipped until reviewed.
+
+## Added 2026-12-24
+
+- **Walters.** Rejected on 2026-12-16 for conflicting labels; the owner chose to include it, taking the more open one (CC0: <https://www.thewalters.org/rights-reproductions.aspx>, <https://manuscripts.thewalters.org/?page=help>; CC BY-NC-SA 3.0 in the TEI files). Pages are listed only where the catalogue gives chapter and verse, or says a Gospel opens there. 36 descriptions were read; 14 manuscripts have such pages. No image was compared with its description.
+- **CNTR.** `python3 scripts/cntr.py fetch` and `import`; check with `python3 scripts/verify/cntr.py` (41,956 readings, all Greek letters and damaged-letter marks match the source). Only CNTR's "class 1" (continuous Greek New Testament manuscripts) is imported, not its quotations from early writers or its modern editions. Signs follow section 1.2.1 of <https://greekcntr.org/resources/technical.pdf>.
+- **NTVMR.** Its robots.txt (read 2026-12-24) disallows `/community/vmr/api/`, which `scripts/manuscripts.py fetch` uses for page indexes. The indexes are already kept in `sources/`; ask INTF before fetching again.

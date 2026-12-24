@@ -41,8 +41,8 @@ def main():
     for p in problems[:10]:
         print(" ", p)
     print(f"{len(problems)} differences")
-    sys.exit(bool(problems))
+    return bool(problems)
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

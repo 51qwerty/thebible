@@ -117,7 +117,7 @@ export default {
           el('button', { class: 'btn', type: 'button', onclick: () => list() }, '← All sermons'),
           el('article', { class: 'entry sermon' },
             el('h2', {}, row[1]),
-            el('p', { class: 'muted' }, `Sermon ${s.n} · ${v.series || ''}, volume ${row[2]}${v.year ? `, ${v.year}` : ''}`),
+            el('p', { class: 'muted' }, `Sermon ${s.n} · ${v.series || ''}${row[2] && v.year ? `, volume ${row[2]}, ${v.year}` : ''}`),
             s.quote != null ? el('blockquote', { style: 'white-space:pre-line' }, s.quote, el('br'), places.length
               ? el('button', { class: 'link', type: 'button', title: 'Go to this passage', onclick: () => ctx.goto(places[0]) }, s.ref)
               : s.ref) : '',

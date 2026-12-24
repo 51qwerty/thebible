@@ -1,0 +1,12 @@
+{
+ "id": "alexandrinus-octateuch",
+ "type": "manuscript",
+ "name": "Codex Alexandrinus, Genesis to Ruth (facsimile)",
+ "short": "Alexandrinus OT",
+ "lang": "grc",
+ "order": 5.1,
+ "description": "Reduced photographs of the first books of a 5th century Greek Bible, each page marked with the verses it holds.",
+ "license": "Public domain",
+ "attribution": "British Museum facsimile of the Codex Alexandrinus, Old Testament. Scan: University of Toronto, Internet Archive.",
+ "source_url": "https://archive.org/details/codexalexandrin02unknuoft"
+}

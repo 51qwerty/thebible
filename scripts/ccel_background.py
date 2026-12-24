@@ -41,8 +41,46 @@ SERIES = {
 }
 
 
+# CCEL-12: church history and one missing Father. One entry per work (Schaff's two volumes are one). "url" is the CCEL
+# page the credit links to, where it is not the work's own.
+def single(work, order, name, short, author, title, years, description):
+    return {"works": [work], "order": order, "name": name, "short": short, "author": author, "title": title, "years": years,
+            "description": description}
+
+
+SERIES.update({
+    "ccel-demonstration": single("irenaeus/demonstr", 6, "Irenaeus: Demonstration of the Apostolic Preaching", "Demonstration",
+                                 "Irenaeus, translated by J. Armitage Robinson", "The Demonstration of the Apostolic Preaching", "1920",
+                                 "Irenaeus's short summary of the apostles' teaching (second century), in J. Armitage Robinson's translation. Not part of the Bible."),
+    "ccel-schaff-history": {
+        "works": ["schaff/hcc1", "schaff/hcc2"], "order": 7, "name": "Schaff: History of the Christian Church", "short": "Schaff History",
+        "author": "Philip Schaff", "title": "History of the Christian Church, volumes 1 and 2", "years": "first published 1882, revised editions",
+        "url": f"{ccel.HOST}/ccel/schaff",
+        "description": "Philip Schaff's history of the apostolic and ante-Nicene church, to the year 325. Not part of the Bible.",
+    },
+    "ccel-robertson": single("robertson/history", 8, "Robertson: Sketches of Church History", "Robertson", "J. C. Robertson",
+                             "Sketches of Church History, from AD 33 to the Reformation", "1904",
+                             "A short history of the church from the apostles to the Reformation, by J. C. Robertson. Not part of the Bible."),
+    "ccel-bede": single("bede/history", 9, "Bede: Ecclesiastical History of England", "Bede", "Bede, revised translation by A. M. Sellar",
+                        "Ecclesiastical History of England", "1907",
+                        "Bede's history of the church in England, finished in 731, in A. M. Sellar's revised translation. Not part of the Bible."),
+    "ccel-miller": single("miller/history", 10, "Miller: Short Papers on Church History", "Miller", "Andrew Miller",
+                          "Short Papers on Church History", "1874", "Andrew Miller's church history in short chapters. Not part of the Bible."),
+    "ccel-bacon": single("bacon_lw/history", 11, "Bacon: A History of American Christianity", "Bacon", "Leonard Woolsey Bacon",
+                         "A History of American Christianity", "1897",
+                         "Leonard Woolsey Bacon's history of Christianity in America to the 1890s. Not part of the Bible."),
+    "ccel-baird": single("baird/huguenots", 12, "Baird: History of the Rise of the Huguenots", "Huguenots", "Henry M. Baird",
+                         "History of the Rise of the Huguenots", "1880",
+                         "Henry M. Baird's history of the French Protestants from 1515 to 1574. Not part of the Bible."),
+    "ccel-wace": single("wace/biodict", 13, "Wace: Dictionary of Christian Biography", "Christian Biography", "Henry Wace and William C. Piercy, editors",
+                        "A Dictionary of Christian Biography and Literature to the End of the Sixth Century A.D.", "1911",
+                        "People, writings and sects of the first six centuries, edited by Henry Wace and William Piercy. Not part of the Bible."),
+})
+
+
 def squeeze(s):
-    return re.sub(r"\s+", " ", s or "")
+    """Runs of white space become one space. An em space stays: Wace sets off the parts of a list with it."""
+    return re.sub(r"[^\S\u2003]+", " ", s or "")
 
 
 def nodes(e, out):
@@ -66,6 +104,9 @@ def nodes(e, out):
             merged.append(k)
     if e.tag == "br":
         out.append(["br"])
+    elif e.tag == "term":  # a dictionary's headword: it can be jumped to and prints as a heading
+        out.append(["t", " ".join("".join(e.itertext()).split())])
+        out.append(["h", merged])
     elif e.tag == "note":
         out.append(["note", "footnote", merged])
     elif e.tag in KIND:
@@ -137,6 +178,13 @@ def convert(data):
     return books, ccel.head(root)
 
 
+def series_url(spec):
+    """The CCEL page an entry's credit links to."""
+    if "url" in spec:
+        return spec["url"]
+    return ccel.work_url(spec["works"][0]) if len(spec["works"]) == 1 else f"{ccel.HOST}/ccel/schaff"
+
+
 def import_series(spec_id):
     spec = SERIES[spec_id]
     pins = [ccel.load_pin(w) for w in spec["works"]]
@@ -154,12 +202,13 @@ def import_series(spec_id):
         body = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         (d / f"{wid}.en.json.gz").write_bytes(gzip.compress(body, 9, mtime=0))
         title = head["title"].split(".", 1)[-1].strip() if head["title"].startswith(("ANF", "NPNF")) else head["title"]
-        works.append({"id": wid, "title": f"Volume {n}: {title}", "langs": ["en"], "ext": "json.gz"})
+        title = re.sub(r"^History of the Christian Church, Volume [IVX]+: ", "", title)
+        works.append({"id": wid, "title": f"Volume {n}: {title}" if len(spec["works"]) > 1 else spec["title"], "langs": ["en"], "ext": "json.gz"})
         total += len(books)
-    url = f"{ccel.HOST}/ccel/schaff"
+    url = series_url(spec)
     meta = {"id": spec_id, "type": "background", "lang": "en", **{k: spec[k] for k in ("name", "short", "order", "description")},
             "caveat": NOT_SCRIPTURE, "license": "Public domain, as stated by CCEL",
-            "attribution": f"{spec['author']}, {spec['title']} ({spec['years']}). Text from the {ccel.VIA}, ccel.org/ccel/schaff. Public domain.",
+            "attribution": f"{spec['author']}, {spec['title']} ({spec['years']}). Text from the {ccel.VIA}, {url.removeprefix('https://')}. Public domain.",
             "via": ccel.VIA, "via_url": url, "source": ccel.VIA, "source_url": url, "managed": "ccel", "works": works}
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  {spec_id}: {len(works)} volumes, {total} books")

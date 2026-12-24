@@ -1,7 +1,7 @@
 import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
-import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
@@ -176,18 +176,13 @@ export default {
       iconButton('share', tr('Share this passage'), (e) => selection.shareChapter(e.currentTarget), 'sharebtn'));
     const go = (r) => r && ctx.goto(r);
 
-    // Plain words are worth clicking only where a dictionary can answer.
-    const clickable = (it) => baseLang(it.lang) === 'en' || wordDicts(it.lang).length > 0;
-
     function words(v, r, red, supplied) {
       const f = document.createDocumentFragment();
       const isRed = (k) => red === 1 || (Array.isArray(red) && red.some(([a, z]) => k >= a && k < z));
       const mk = (t, k, s = '', extra = {}) => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}${supplied?.some(([a, z]) => k >= a && k < z) ? ' supplied' : ''}`, dataset: { l: r.id, s, ...extra } }, t);
       if (isTokens(v)) {
         v.forEach((t, k) => f.append(mk(t[0], k, t[2] || '', isOrig(r.it) ? study.wordData(t) : {}), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
-      } else if (!clickable(r.it) && !(red === 1 || Array.isArray(red))) {
-        f.append(v); // no word data for this language: plain text, not thousands of clickable spans
-      } else {
+      } else { // every word can be tapped: with or without a dictionary, Word Study lists the verse's Hebrew or Greek
         let i = 0;
         v.split(WORD).forEach((s, j) => (j % 2 ? f.append(mk(s, i++)) : f.append(s)));
       }
@@ -276,7 +271,7 @@ export default {
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? tr('How this word is rendered in this verse') : tr('Dictionary meaning (no matching English word found in this verse)') }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
-            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: textDir(isRtl(r.it.lang, r.it.script)), title: !isTokens(v) && !clickable(r.it) && v != null ? tr('There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.') : null });
+            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: textDir(isRtl(r.it.lang, r.it.script)) });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (ownTag) line.append(ownTag);
             const arc = isOrig(r.it) && study.aramaicTag(v, r.it.lang);

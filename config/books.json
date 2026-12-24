@@ -252,6 +252,25 @@
     "h3",
     "h4"
    ]
+  },
+  {
+   "id": "augsburg-confession",
+   "title": "The Augsburg Confession",
+   "short": "Augsburg",
+   "author": "Philip Melanchthon",
+   "year": "1530",
+   "book": false,
+   "order": 7,
+   "category": "",
+   "format": "txt",
+   "url": "https://www.gutenberg.org/cache/epub/275/pg275.txt",
+   "file": "pg275.txt",
+   "sha256": "48d8cbd13722e0217d7522ce9fdd7a7cde6e3efeec7ef1206f8c7b7c90eb555a",
+   "source_url": "https://www.gutenberg.org/ebooks/275",
+   "origin": "Digital copy: Project Gutenberg eBook 275.",
+   "notice": "The Lutheran confession presented at Augsburg in 1530, in English, as transcribed. The digital copy does not name the translator.",
+   "warning": "These are historic statements, to be tested by Scripture. Christians disagree with them on several points, and they use the sharp language of their century about other churches.",
+   "heading": "PREFACE TO THE EMPEROR.*|Article [IVXL]+: .*|ARTICLES IN WHICH .*|CONCLUSION\\."
   }
  ]
 }

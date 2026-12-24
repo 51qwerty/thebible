@@ -361,6 +361,7 @@ def guide_of(b, pages):
     return {"notice": b["notice"], "pages": out}
 
 
+# a confession or other short work listed under Creeds and Reading has "book": false in config/books.json
 def meta(b, order):
     origin = ("The World English Bible, eBible.org; file from seven1m/open-bibles." if b["format"] == "glossary" else
               b["origin"] if b.get("origin") else
@@ -370,7 +371,8 @@ def meta(b, order):
             "year": b.get("year"), "category": b["category"], "license": "Public domain",
             "description": f"{b['author']}, {b['title']}.", "attribution": f"{b['author']}. {origin}",
             "source_url": b.get("source_url") or f"https://github.com/GITenberg/{b['repo']}/tree/{b['commit']}",
-            **({"commit": b["commit"]} if b.get("commit") else {}), **({"caveat": b["warning"]} if b.get("warning") else {})}
+            **({"commit": b["commit"]} if b.get("commit") else {}), **({"caveat": b["warning"]} if b.get("warning") else {}),
+            **({"book": None, "category": None, "order": b.get("order", order)} if b.get("book") is False else {})}
 
 
 def build():

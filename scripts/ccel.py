@@ -598,6 +598,10 @@ def import_work(work):
     if work in ccel_background.SERIES:  # CCEL-07: the Fathers
         ccel_background.import_series(work)
         return
+    import ccel_daily
+    if work in ccel_daily.WORKS:  # daily devotional readings
+        ccel_daily.import_daily(work)
+        return
     import ccel_sermons
     if work in ccel_sermons.WORKS:  # sermon collections
         ccel_sermons.import_sermons(work)

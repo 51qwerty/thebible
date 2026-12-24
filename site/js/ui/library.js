@@ -30,8 +30,10 @@ const APOCRYPHA = [
     note: msg('2 Esdras is in the Slavonic Bible and in an appendix to the Latin Vulgate. 4 Maccabees is in an appendix to the Greek Bible.'),
     books: ['2Esd', '4Macc'] },
   { id: 'otp', title: msg('Old Testament pseudepigrapha'),
-    note: msg('1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches. Most other churches and Jewish communities do not receive it. Jude 14-15 quotes it.'),
-    items: ['enoch'] },
+    note: msg('1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches, and Jude 14-15 quotes it. The Testaments of the Twelve Patriarchs, handed down by Christians, are in the Armenian Bible printed in 1666. Most churches and Jewish communities do not receive these books.'),
+    items: ['enoch'],
+    // A work printed inside a larger book on the site: opened at its own division there.
+    parts: [{ item: 'ccel-anf', work: 'anf08', label: 'The Testaments of the Twelve Patriarchs.', title: msg('Testaments of the Twelve Patriarchs') }] },
   { id: 'nta', title: msg('New Testament apocrypha'),
     note: msg('Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.'),
     books: ['EpLao'] },
@@ -166,13 +168,16 @@ export function buildLibrary(root, app) {
       const whole = hit(tr(title), tr(g.title));
       const books = (g.books || []).filter((b) => held.has(b) && (whole || hit(bookOf(b)?.name || b)));
       const works = all.filter((i) => g.items?.includes(i.id) && (whole || hit(i.name, i.short, i.description || '')));
-      if (!books.length && !works.length) return [];
-      count += books.length + works.length;
+      const inner = (g.parts || []).filter((p) => all.some((i) => i.id === p.item) && (whole || hit(tr(p.title))));
+      if (!books.length && !works.length && !inner.length) return [];
+      count += books.length + works.length + inner.length;
       return [
         el('li', { class: 'lang kind' }, el('strong', {}, tr(g.title)), el('p', {}, tr(g.note))),
         ...books.map((b) => el('li', {}, el('button', { class: 'it', type: 'button', dataset: { k: `book:${b}` }, onclick: () => app.readBook(b) },
           el('span', { class: 'nm' }, bookOf(b)?.name || b)))),
         ...works.map(row),
+        ...inner.map((p) => el('li', {}, el('button', { class: 'it', type: 'button', dataset: { k: `part:${p.label}` }, onclick: () => app.readPart(p.item, p.work, p.label) },
+          el('span', { class: 'nm' }, tr(p.title), el('span', { class: 'lv' }, all.find((i) => i.id === p.item).name))))),
       ];
     });
     if (!count) return null;

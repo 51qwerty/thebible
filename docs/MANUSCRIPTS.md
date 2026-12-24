@@ -22,6 +22,9 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Mark in Coptic and in Arabic (18th to 19th century), Penn | 2 | Public domain | Catalogue summary; first page only |
 | Walters Art Museum Gospel books and New Testaments, 14 manuscripts (Greek, Latin, Armenian, Arabic, Ethiopic) | 267 | CC0 (museum's current terms); 2011 TEI files say CC BY-NC-SA 3.0 | Passage in the catalogue's page description (OPenn TEI), `scripts/walters.py` |
 | Transcriptions of 130 early Greek New Testament manuscripts (text, not images) | none | CC BY-SA 4.0 | CNTR's verse references, `scripts/cntr.py` |
+| Codex Bezae, 1899 facsimile (Greek and Latin): Gospels and Acts | 829 | Public domain | Printed captions, read by eye, `scripts/facsimiles.py` |
+| Freer Minor Prophets and Genesis papyrus, 1927 facsimile | 126 | Public domain | Printed captions |
+| Alexandrinus, Genesis to Ruth, reduced facsimile | 317 | Public domain | Printed captions |
 | Alexandrinus New Testament, 1909 facsimile | link to the volume | Public domain | Not matched |
 
 The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) must come out if the project ever becomes commercial.
@@ -70,3 +73,7 @@ The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) mus
 - **Walters.** Rejected on 2026-12-16 for conflicting labels; the owner chose to include it, taking the more open one (CC0: <https://www.thewalters.org/rights-reproductions.aspx>, <https://manuscripts.thewalters.org/?page=help>; CC BY-NC-SA 3.0 in the TEI files). Pages are listed only where the catalogue gives chapter and verse, or says a Gospel opens there. 36 descriptions were read; 14 manuscripts have such pages. No image was compared with its description.
 - **CNTR.** `python3 scripts/cntr.py fetch` and `import`; check with `python3 scripts/verify/cntr.py` (41,956 readings, all Greek letters and damaged-letter marks match the source). Only CNTR's "class 1" (continuous Greek New Testament manuscripts) is imported, not its quotations from early writers or its modern editions. Signs follow section 1.2.1 of <https://greekcntr.org/resources/technical.pdf>.
 - **NTVMR.** Its robots.txt (read 2026-12-24) disallows `/community/vmr/api/`, which `scripts/manuscripts.py fetch` uses for page indexes. The indexes are already kept in `sources/`; ask INTF before fetching again.
+- **Facsimiles.** `python3 scripts/facsimiles.py fetch` reads the caption strip of each page (needs Tesseract) into `sources/facsimiles/`; `import` uses those and `config/facsimiles.json`, which holds every caption that was read from the page image instead: all of Bezae's, and those recognition missed or misread in the other two. A check that each page starts where the one before ends found the misreadings; the breaks left over are printed that way or are gaps in the manuscript. Captions that recognition read without breaking the order were not all looked at.
+  - Printed slips corrected: Bezae volume 1, scan page 154 (prints XII.38 for XXII.38); volume 2, scan page 121 (prints IX.19 for XI.19). Bezae's 3 John leaf prints no verses and is not listed.
+  - Alexandrinus pages touching Exodus 36 to 39 are captioned in the Greek order, so they are listed under all four chapters and marked "Greek numbering".
+  - Not done: the Sinaiticus Old Testament and Freer Deuteronomy to Joshua facsimiles print no verse captions, so their pages would have to be matched by reading the Greek.

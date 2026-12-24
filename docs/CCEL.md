@@ -297,3 +297,22 @@ Only tier A works (the file says "Public Domain"). Raw files are in `sources/cce
 - The credit wording is still the proposal above (CCEL-00).
 
 **Also fixed:** the importer lost the space at the edge of an italic word. It had joined two words in one Easton entry.
+
+## Church history (CCEL-12)
+
+Chosen by the owner on 2026-12-24. All nine files say "Public Domain" (tier A). They are background texts in the library section "Church Fathers and History (not Scripture)", converted by `scripts/ccel_background.py`.
+
+| Id | Contents | Raw paragraphs / footnotes checked |
+|---|---|---|
+| `ccel-demonstration` | Irenaeus, *Demonstration of the Apostolic Preaching*, tr. J. A. Robinson (1920) | 505 / 302 |
+| `ccel-schaff-history` | Schaff, *History of the Christian Church*, volumes 1 and 2 | 7,328 / 2,862 |
+| `ccel-robertson` | Robertson, *Sketches of Church History* (1904) | 713 / 0 |
+| `ccel-bede` | Bede, *Ecclesiastical History*, Sellar's revised translation (1907). CCEL's file has none of Sellar's footnotes | 824 / 0 |
+| `ccel-miller` | Miller, *Short Papers on Church History* (1874) | 1,770 / 116 |
+| `ccel-bacon` | Bacon, *A History of American Christianity* (1897) | 1,297 / 261 |
+| `ccel-baird` | Baird, *History of the Rise of the Huguenots* (1880) | 3,947 / 1,254 |
+| `ccel-wace` | Wace and Piercy, *A Dictionary of Christian Biography* (1911). Each headword is a heading that can be jumped to | 6,692 / 118 |
+
+`scripts/verify/ccel.py` found nothing missing and nothing added. The findings of `scripts/audit.py` for these works are in `config/audit-baseline.tsv`; they were sampled, not all traced. The samples were CCEL's own indexes and descriptions, which are left out, and line breaks or headings that the audit reads differently from the site.
+
+**Not added:** Schaff's volumes 3 to 8 (the rights field is empty, tier B); Foxe's *Book of Martyrs* (no ThML at CCEL); Knox's *History of the Reformation* (the file is a 1949 edition).

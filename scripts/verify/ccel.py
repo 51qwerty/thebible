@@ -372,7 +372,8 @@ def verify_background(spec_id):
         totals.update(paragraphs=len(raws), footnotes=len(raw_notes), missing=sum(missing.values()), extra=sum(extra.values()), lost=len(lost))
         errs += [f"{work} missing: {p[:100]!r}" for p in list(missing)[:2]] + [f"{work} not in raw: {p[:100]!r}" for p in list(extra)[:2]]
         errs += [f"{work} footnote missing: {p[:100]!r}" for p in lost[:2]]
-    if meta.get("source_url") != "https://ccel.org/ccel/schaff" or "ccel.org/ccel/schaff" not in meta.get("attribution", ""):
+    url = ccel_background.series_url(spec)
+    if meta.get("source_url") != url or url.removeprefix("https://") not in meta.get("attribution", ""):
         errs.append("meta.json lacks the credit and link to CCEL")
     print(f"{spec_id}: raw {totals['paragraphs']} paragraphs, {totals['footnotes']} footnotes; missing {totals['missing']}, "
           f"not in the raw file {totals['extra']}, footnotes missing {totals['lost']}")

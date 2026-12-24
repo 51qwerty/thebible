@@ -98,6 +98,46 @@
     "sources/ccel/schaff--npnf2*.xml.gz"
    ]
   },
+  "background/ccel-demonstration": {
+   "sources": [
+    "sources/ccel/irenaeus--demonstr.xml.gz"
+   ]
+  },
+  "background/ccel-schaff-history": {
+   "sources": [
+    "sources/ccel/schaff--hcc*.xml.gz"
+   ]
+  },
+  "background/ccel-robertson": {
+   "sources": [
+    "sources/ccel/robertson--history.xml.gz"
+   ]
+  },
+  "background/ccel-bede": {
+   "sources": [
+    "sources/ccel/bede--history.xml.gz"
+   ]
+  },
+  "background/ccel-miller": {
+   "sources": [
+    "sources/ccel/miller--history.xml.gz"
+   ]
+  },
+  "background/ccel-bacon": {
+   "sources": [
+    "sources/ccel/bacon_lw--history.xml.gz"
+   ]
+  },
+  "background/ccel-baird": {
+   "sources": [
+    "sources/ccel/baird--huguenots.xml.gz"
+   ]
+  },
+  "background/ccel-wace": {
+   "sources": [
+    "sources/ccel/wace--biodict.xml.gz"
+   ]
+  },
   "guide/ccel-dort": {
    "sources": [
     "sources/ccel/anonymous--canonsofdort.xml.gz"

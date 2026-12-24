@@ -20,6 +20,19 @@ Share of words answered in one Bible chapter per language (up to 250 words):
 
 Hebrew and Greek Bible words are answered by Strong's data. Greek outside the Bible: see Phase 2 below. Not yet tried in a real browser.
 
+## 27 more languages: built 2026-12-24
+
+Wiktionary word lists for 27 more languages. French and modern Greek use their own Wiktionary; the other 25 come from the English Wiktionary (pin `english-more` in `config/wiktionary.json`), so their definitions are in English. Croatian and Serbian are read from the Serbo-Croatian entries. Printed dictionaries weren't added.
+
+Share of the first 400 words of John 3 (Luke 3 for Lithuanian) that lead to an entry. It doesn't check that the sense is right.
+
+| Coverage | Languages |
+|---|---|
+| 85% or more | French, Esperanto, Hindi, Croatian, Ukrainian, Finnish, Serbian, Icelandic, Haitian Creole, Estonian, Chinese, Yoruba, Punjabi, Arabic, Persian, Burmese, Bengali |
+| 60% to 84% | Middle English, Greek, Hawaiian, Lithuanian, Slovak, Lingala, Urdu, Cebuano, Twi, Gujarati |
+
+The raw lines are in `sources/wiktionary/` (359 MB for these 27, of which Finnish is 205 MB, mostly inflection tables). The app side (letters kept in `fold.js`, Chinese and Burmese word joining) goes into `word_lookup`.
+
 ## Phase 2, Greek: built 2026-12-22 (LOOK-01)
 
 Two additions, so that Greek words in Josephus and the Apostolic Fathers have an answer:

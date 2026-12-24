@@ -115,9 +115,10 @@ def strings(node):
             yield from strings(v)
 
 
-def vocabulary():
-    """{lang: set of folded words} of every text on the site; for ja and ko the runs of characters as written."""
-    found = {lang: set() for lang in NATIVE + ENGLISH + MORE + GREEK}
+def vocabulary(only=()):
+    """{lang: set of folded words} of every text on the site (or of the languages in `only`); for ja and ko the runs of
+    characters as written."""
+    found = {lang: set() for lang in only or NATIVE + ENGLISH + MORE + GREEK}
     for kind in TEXTS:
         for meta in sorted((ROOT / "content").glob(f"{kind}/*/meta.json")):
             default = json.loads(meta.read_text(encoding="utf-8")).get("lang") or "en"
@@ -130,11 +131,9 @@ def vocabulary():
                     continue
                 data = f.read_bytes()
                 for s in strings(json.loads(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)):
-                    for w in (MARKED_WORD if lang in MARKED else WORD).findall(unicodedata.normalize("NFC", s)):
-                        key = fold(w, lang)
-                        if key:
-                            found[lang].add(key)
-    return found
+                    found[lang].update((MARKED_WORD if lang in MARKED else WORD).findall(unicodedata.normalize("NFC", s)))
+    # each spelling is folded once: the texts repeat their words millions of times
+    return {lang: {key for key in (fold(w, lang) for w in words) if key} for lang, words in found.items()}
 
 
 def matcher(lang, words):
@@ -203,7 +202,7 @@ def packed(obj):
 
 
 def build(only):
-    words = vocabulary()
+    words = vocabulary(only)
     pins = json.loads(CONFIG.read_text(encoding="utf-8"))
     (ROOT / "sources" / "wiktionary").mkdir(parents=True, exist_ok=True)
     for lang in only or NATIVE + ENGLISH + MORE + GREEK:

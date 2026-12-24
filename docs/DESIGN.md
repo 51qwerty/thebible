@@ -45,7 +45,7 @@ Each reader tried the same five tasks: read a passage, understand a key word, se
 | The first screen must not be a toolbox. | The app opens to one Bible pane. Everything else is in the library, named in plain words. A welcome card appears only when no pane is open. |
 | "Strong's", "OSIS", "lemma" mean nothing. | The first thing shown for a word is its plain meaning. The technical number is secondary. |
 | Does not know what is certain and what is guessed. | Plain-language notes say how a link was found ("matched by looking at the original words in this verse"). |
-| Phones. | On narrow screens the library becomes a drawer, panes stack, and word taps still work. |
+| Phones. | On narrow screens the library becomes a drawer, panes stack, and word taps still work. Touch screens of phone size get their own layout (`site/css/phone.css`): the Bible on top, every other panel a tab of one study area that is minimised, half or full height (side by side when sideways), Back lowers it, and press and hold opens a word's definition with the Hebrew or Greek one tap away. Tablets and desktop windows are not affected. |
 | Needs forgiving navigation. | Prev/next chapter buttons in every Bible pane, and a passage box that accepts common spellings. |
 
 ## What all three share, and where they pull apart

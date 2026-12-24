@@ -1,5 +1,6 @@
 import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
+import { isPhone } from '../core/phone.js';
 import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
@@ -41,10 +42,12 @@ function rove(n) {
 
 // The verse menu that is open, if any (only one at a time, whichever pane it came from).
 let menu = null; // { m, btn, outside }
+const closer = () => closeMenu(); // what the phone's Back button calls
 function closeMenu(refocus) {
   if (!menu) return;
   const { m, btn, outside } = menu;
   menu = null;
+  bus.emit('overlay:done', closer);
   document.removeEventListener('click', outside);
   const had = m.contains(document.activeElement);
   m.remove();
@@ -381,6 +384,7 @@ export default {
       const outside = (e) => { if (!m.contains(e.target)) closeMenu(); };
       menu = { m, btn, outside };
       btn.setAttribute('aria-expanded', 'true');
+      if (isPhone()) bus.emit('overlay:open', closer);
       placeMenu(m, btn);
       m.querySelector('button').focus();
       setTimeout(() => { if (menu?.outside === outside) document.addEventListener('click', outside); });

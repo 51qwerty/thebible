@@ -20,6 +20,8 @@ import { showWordPop } from './ui/wordpop.js';
 import { initHoldLookup } from './ui/holdlookup.js';
 import { offlineSection } from './ui/offline.js';
 import { renumberNotice } from './ui/notice.js';
+import { isPhone } from './core/phone.js';
+import { initPhone, phoneState, restoreLevel, reveal, paintReference } from './ui/phone.js';
 
 const APP_VERSION = '3.0';
 const S = load();
@@ -57,14 +59,15 @@ const address = () => (S.panes.length ? toHash(S) : `${location.pathname}${locat
 const snapshot = () => ({
   tb: 1, n: depth, at: S.passage, top: S.place, visit: !!visit, over: !!history.state?.over,
   loc: Object.fromEntries(S.panes.filter((p) => !p.linked && p.local).map((p) => [p.uid, p.local])),
+  ...(isPhone() ? phoneState() : {}),
 });
 const stamp = () => history.replaceState(snapshot(), '', address());
 function pushEntry() {
   noteTop();
   stamp();
   depth++;
-  if (history.state?.over) history.replaceState({ ...history.state, over: false }, ''); // takes the place of the overlay
-  else history.pushState(history.state, '', address());
+  if (history.state?.over) history.replaceState({ ...history.state, over: false, raised: false }, ''); // takes the place of the overlay
+  else history.pushState({ ...history.state, raised: false }, '', address());
 }
 function openOverlay(close) {
   const old = overlay;
@@ -78,7 +81,21 @@ function closeOverlay() {
   if (!close) return;
   overlay = null;
   close();
-  if (history.state?.over) history.back();
+  if (history.state?.over) { leaving = true; history.back(); }
+}
+const goBack = (fn) => { leaving = true; waiting.push(fn); history.back(); };
+// Back is not immediate: what must follow an overlay's history entry waits for it to be gone.
+let leaving = false;
+const waiting = [];
+const settled = (fn) => (leaving ? waiting.push(fn) : fn());
+// An overlay that closed by itself (a menu item was chosen, a tap outside) gives its history entry back.
+function overlayDone(close) { if (overlay === close) closeOverlay(); }
+function push(extra) {
+  stamp();
+  history.pushState({ ...snapshot(), raised: false, ...extra, over: false }, '', address());
+  depth++;
+  history.replaceState({ ...history.state, n: depth }, '');
+  paintChrome();
 }
 
 function persist() {
@@ -203,6 +220,7 @@ function readTo(r, from) {
     movedOn();
     S.passage = next;
     if (document.activeElement !== $('#ref')) $('#ref').value = fmtRef(next);
+    paintReference(fmtRef(next));
     for (const x of live.values()) if (x.pane.linked && x.pane !== from) (x.inst.follow || x.inst.refresh)?.();
   }
   store();
@@ -248,7 +266,7 @@ function tidy() {
 // pointer capture, which behaves differently across browsers.
 function drag(handle, p, mode) {
   handle.addEventListener('pointerdown', (e) => {
-    if (narrow() || e.button > 0 || e.target.closest('button, select, input, label')) return;
+    if (narrow() || isPhone() || e.button > 0 || e.target.closest('button, select, input, label')) return;
     e.preventDefault();
     const root = live.get(p.uid).root;
     const start = { x: e.clientX, y: e.clientY, r: { ...p.rect } };
@@ -367,7 +385,8 @@ function flash(uidv) {
   x.pane.min = false;
   hideLibrary(); // on a phone the Library covers the panes
   if (covered) focusPane(uidv);
-  if (narrow() && isTool(x.root)) showTool(x.root); // phone: study tools slide up over the reading
+  if (isPhone()) settled(() => reveal(uidv)); // phone: the reading stays on top, the panel is a tab under it
+  else if (narrow() && isTool(x.root)) showTool(x.root); // narrow: study tools slide up over the reading
   else {
     if (narrow()) closeTools();
     x.root.scrollIntoView({ block: narrow() ? 'start' : 'nearest', behavior: 'smooth' });
@@ -438,7 +457,13 @@ function showSheet(title, body) {
 const showHelp = () => showSheet('Help', help());
 function showBooks() {
   noteTop(); // so the list of recent passages is up to date
-  showSheet('Books of the Bible', picker({
+  const typed = el('input', { type: 'text', list: 'booklist', placeholder: 'Go to a passage, e.g. John 3:16', 'aria-label': 'Go to a passage', autocomplete: 'off' });
+  const goTo = isPhone() ? el('form', { class: 'picker-goto', onsubmit: (e) => {
+    e.preventDefault();
+    closeOverlay();
+    settled(() => { $('#ref').value = typed.value; $('#goto').requestSubmit(); });
+  } }, typed, el('button', { class: 'btn', type: 'submit' }, 'Go')) : null;
+  const books_ = picker({
     passage: S.passage,
     recent: S.recent,
     onPick: (r, resume) => {
@@ -450,7 +475,8 @@ function showBooks() {
       focusPane(uidv);
       if (resume && r.v > 1) restoreTop(r);
     },
-  }));
+  });
+  showSheet('Books of the Bible', goTo ? el('div', {}, goTo, books_) : books_);
 }
 
 // ---- chrome ------------------------------------------------------------------------------------------------
@@ -474,6 +500,7 @@ function hideLibrary() {
   paintChrome();
 }
 function paintChrome() {
+  paintReference(fmtRef(S.passage));
   $('#backbtn').hidden = depth <= 0;
   $('#setbtn').setAttribute('aria-expanded', String(!$('#settings-panel').hidden));
   // wide screens always show the Library
@@ -580,6 +607,7 @@ function wire() {
   });
   window.addEventListener('popstate', (e) => {
     const s = e.state;
+    leaving = false;
     if (!s?.tb) return; // an address typed or followed: hashchange sees to it
     const close = overlay;
     overlay = null;
@@ -605,13 +633,17 @@ function wire() {
       bus.emit('passage', S.passage);
     }
     history.replaceState({ ...s, over: false }, '');
+    restoreLevel(s);
     persist();
     if ((moved || panesMoved) && sameChapter(s.top, S.passage)) restoreTop(s.top);
+    for (const fn of waiting.splice(0)) fn();
   });
+  bus.on('overlay:open', (close) => settled(() => openOverlay(close)));
+  bus.on('overlay:done', overlayDone);
   bus.on('word', (w) => {
     const lex = lexicon('strongs');
     // A tap on a word first gives a small plain meaning; "Study the Hebrew or Greek" opens the full view.
-    if (lex && !w.keys && !S.panes.some((q) => q.item === lex.id)) { showWordPop(w, () => open(lex.id)); return; }
+    if (lex && !w.keys && !isPhone() && !S.panes.some((q) => q.item === lex.id)) { showWordPop(w, () => open(lex.id)); return; }
     const p = lex && open(lex.id); // opens it, or brings the open one into view
     if (p && w.keys) focusPane(p.uid, w.from);
   });
@@ -703,6 +735,13 @@ async function showEnvironment() {
   applySettings();
   buildSettings();
   lib = buildLibrary($('#library'), { S, save: persist, open, addToBible, isOpen: (id) => S.panes.some((p) => p.item === id), help: showHelp });
+  initPhone({
+    panes: panesEl, close, push, settled, goBack, openOverlay, closeOverlay, overlayDone, books: showBooks, help: showHelp,
+    tabName: (u) => { const it = itemOf(live.get(u)?.pane.item); return it === lexicon('strongs') ? 'Word' : it?.short || it?.name || 'Panel'; },
+    library: () => $('#libbtn').click(),
+    reference: () => paintReference(fmtRef(S.passage)),
+    relayout: () => { for (const p of S.panes) applyRect(p); fit(); },
+  });
   S.panes = S.panes.filter((p) => mountPane(p));
   if (!S.panes.length) {
     if (linked && arriving) ensureReading(S.passage.b, true, S.passage.c);

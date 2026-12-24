@@ -5,7 +5,7 @@ import { getStrongs } from '../core/data.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
 import { openPop } from './wordpop.js';
-import { tr, textAttrs, uiRtl } from '../core/i18n.js';
+import { tr, trx, textAttrs, uiRtl } from '../core/i18n.js';
 
 const HOLD = 500; // ms
 const SLOP = 10; // px the finger may drift
@@ -20,7 +20,7 @@ export function entryNodes(entries, limit = 600) {
   let source = null;
   for (const e of entries.slice(0, 6)) {
     if (e.source !== source) { source = e.source; out.push(el('p', { class: 'wp-src muted' }, source)); }
-    out.push(el('p', { class: 'wp-def', dir: uiRtl() ? 'auto' : null }, el('strong', {}, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
+    out.push(el('p', { class: 'wp-def', dir: uiRtl() ? 'auto' : null }, el('strong', { translate: 'no' }, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
   }
   return out;
 }
@@ -72,7 +72,7 @@ export async function showDefinition({ word, next = [], lang, host, rect }) {
   if (my !== seq || !body.isConnected) return;
   const parts = [];
   if (original) {
-    parts.push(el('p', { class: 'muted' }, tr('Original word: {0}', [original.lemma, original.xlit && `(${original.xlit})`].filter(Boolean).join(' '))));
+    parts.push(el('p', { class: 'muted' }, ...trx('Original word: {0}', el('span', { translate: 'no' }, [original.lemma, original.xlit && `(${original.xlit})`].filter(Boolean).join(' ')))));
     if (original.def) parts.push(el('p', textAttrs(), clip(original.def, 220)));
   }
   if (!found) parts.push(el('p', { class: 'muted' }, tr('The dictionary could not be loaded. Check your connection and try again.')));

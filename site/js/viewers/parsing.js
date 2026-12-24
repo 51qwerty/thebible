@@ -18,7 +18,7 @@ export async function parsingBlock(w, search) {
   const word = bareWord(w.text);
   const orig = (s) => el('span', { class: 'orig', lang, dir: lang === 'he' ? 'rtl' : 'ltr' }, s);
   const row = (term, ...value) => [el('dt', {}, term), el('dd', {}, ...value)];
-  const latin = (s) => el('span', { class: 'muted' }, ` ${translit(s, lang)}`);
+  const latin = (s) => el('span', { class: 'muted', translate: 'no' }, ` ${translit(s, lang)}`);
 
   const parts = d?.parts.length > 1
     ? el('ol', { class: 'morphs' }, ...d.parts.map((p) => el('li', {}, describePart(p))))
@@ -35,7 +35,7 @@ export async function parsingBlock(w, search) {
       lemma ? row(tr('Lemma'), orig(lemma), latin(lemma), id ? el('span', { class: 'sn' }, ` ${id.id}`) : null) : row(tr('Lemma'), id ? id.id : tr('not recorded for this word')),
       ...row(tr('Parsing'), parts),
       ...row(tr('Language'), `${tr(d?.lang || (lang === 'he' ? 'Hebrew' : 'Greek'))} (${it.short})`),
-      w.qere ? row(tr('Margin##reading in the margin of the Hebrew Bible'), w.qere) : [],
+      w.qere ? row(tr('Margin##reading in the margin of the Hebrew Bible'), el('span', { translate: 'no' }, w.qere)) : [],
       w.morph ? row(tr('Code##grammar code'), el('code', {}, w.morph)) : [],
     ].flat()),
     lang !== 'he' && !id ? el('p', { class: 'muted' }, tr('This word has no Strong’s number in this edition, so no lexicon entry is shown. Its lemma can still be searched.')) : null,

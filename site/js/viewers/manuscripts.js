@@ -120,7 +120,7 @@ function collate(ctx) {
         return el('p', { class: 'line', lang: ed.lang, dir: textDir(ed.lang === 'he') },
           el('span', { class: 'tag' }, ed.short),
           ...(ws.length ? ws.flatMap((w, i) => [d.has(i) ? el('mark', {}, w.w) : w.w, w.post, w.post.endsWith(MAQAF) || w.w.endsWith(MAQAF) ? '' : ' '])
-            : [el('span', { class: 'muted', lang: uiLang(), dir: uiRtl() ? 'rtl' : 'ltr' }, tr('not in this edition'))]));
+            : [el('span', { class: 'muted', lang: uiLang(), dir: uiRtl() ? 'rtl' : 'ltr', translate: 'yes' }, tr('not in this edition'))]));
       };
       if (n === '') verses.push(el('h3', {}, tr('The shorter ending of Mark')));
       verses.push(el('div', { class: 'verse' }, el('span', { class: 'num' }, n), el('div', { class: 'lines' }, line(wa, da, a), line(wb, db, b))));

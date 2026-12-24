@@ -14,7 +14,7 @@ export function refList(refs, { layer, onOpen, page = 20 }) {
 
   function row(s) {
     const r = parseOsis(s);
-    const t = el('span', { class: 'rt' }, '…');
+    const t = el('span', { class: 'rt', translate: 'no' }, '…');
     const li = el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => onOpen(r) }, fmtRef(r)), ' ', t);
     li._fill = async () => {
       const id = layer();

@@ -75,7 +75,7 @@ export function headingsFor(extras, rows, c, n) {
   if (n === 1) {
     for (const r of rows) {
       const title = extras[r.id]?.t?.[c];
-      if (title) out.push(el('p', { class: 'ptitle' }, rows.length > 1 ? el('span', { class: 'tag' }, r.it.short) : null, title));
+      if (title) out.push(el('p', { class: 'ptitle' }, rows.length > 1 ? el('span', { class: 'tag' }, r.it.short) : null, el('span', { translate: 'no' }, title)));
     }
   }
   return out;

@@ -13,9 +13,13 @@ export function el(tag, a, ...kids) {
     else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
     else n.setAttribute(k, v === true ? '' : v);
   }
+  // Hebrew and Greek are never machine-translated by the browser's page translation. Scripture in other languages is
+  // marked where it is shown (translate: 'no'). An explicit translate wins.
+  if (a?.translate == null && ORIGINAL.test(a?.lang || '')) n.setAttribute('translate', 'no');
   n.append(...kids.flat().filter((x) => x != null && x !== false));
   return n;
 }
+const ORIGINAL = /^(he|hbo|grc)(-|$)/;
 
 // Case- and accent-insensitive form (also strips Hebrew points and Greek accents).
 export const norm = (s) => String(s).normalize('NFD').replace(/(?![\u0900-\u109f\u1780-\u17ff])\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase();

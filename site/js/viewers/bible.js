@@ -263,11 +263,11 @@ export default {
           if (r === tokenRow && isTokens(v)) {
             const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
             const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
-            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : 'ltr' },
+            lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), translate: 'yes', dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : 'ltr' },
               ownTag,
               study.aramaicTag(v, r.it.lang),
               ...v.map((t, i) => el('button', { class: `cell${study.aramaicClass(t, r.it.lang)}`, type: 'button', title: study.cellTitle(t, r.it.lang), dataset: { l: r.id, s: t[2] || '', t: t[0], ...study.wordData(t) } },
-                el('span', { class: 'orig' }, t[0]),
+                el('span', { class: 'orig', translate: 'no' }, t[0]),
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? tr('How this word is rendered in this verse') : tr('Dictionary meaning (no matching English word found in this verse)') }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
@@ -277,7 +277,7 @@ export default {
             const arc = isOrig(r.it) && study.aramaicTag(v, r.it.lang);
             if (arc) line.append(arc);
             if (v == null) line.append(el('span', { class: 'muted' }, '—'));
-            else line.append(words(v, r, reds[r.id][ref], study.suppliedWords(extras, r.id, p.c, n)));
+            else line.append(el('span', { translate: 'no' }, words(v, r, reds[r.id][ref], study.suppliedWords(extras, r.id, p.c, n))));
             if (cfg.heads) line.append(...study.footnotes(extras, r.id, p.c, n));
             lines.append(line);
           }
@@ -400,7 +400,7 @@ export default {
       m.classList.add('words');
       m.setAttribute('aria-label', tr('Look up a word'));
       m.replaceChildren(...[...line.querySelectorAll(WORDS)].map((w) => el('button', {
-        type: 'button', role: 'menuitem', lang: line.getAttribute('lang'),
+        type: 'button', role: 'menuitem', lang: line.getAttribute('lang'), translate: 'no',
         onclick: () => { closeMenu(true); select(w, true, btn); },
       }, w.querySelector('.orig') ? `${w.querySelector('.orig').textContent} ${w.querySelector('.gl').textContent}` : w.textContent)));
       placeMenu(m, btn);
@@ -537,7 +537,7 @@ export default {
       function snippet({ it, v }) {
         const s = plain(v);
         const marks = sid ? (isTokens(v) ? tokenRanges(v, (t) => (t[2] || '').split(' ').includes(sid.id)) : []) : match.ranges(s);
-        const out = el('span', { class: 'rt', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' });
+        const out = el('span', { class: 'rt', translate: 'no', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' });
         let end = 0;
         for (const [a, z] of marks) { out.append(s.slice(end, a), el('mark', {}, s.slice(a, z))); end = z; }
         out.append(s.slice(end));

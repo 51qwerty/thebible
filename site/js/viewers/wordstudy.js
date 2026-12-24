@@ -59,7 +59,7 @@ async function entryCard(ctx, sid, search) {
   }
   card.append(...[
     el('h3', {}, el('span', { class: 'orig', lang: p.L === 'H' ? 'he' : 'grc', dir: p.L === 'H' ? 'rtl' : 'ltr' }, e.lemma || ''), ' ',
-      el('span', { class: 'sn' }, sid), e.xlit ? el('span', { class: 'muted' }, ` ${e.xlit}`) : null),
+      el('span', { class: 'sn' }, sid), e.xlit ? el('span', { class: 'muted', translate: 'no' }, ` ${e.xlit}`) : null),
     e.pron || e.pos ? el('p', { class: 'muted' }, [e.pron, e.pos].filter(Boolean).join(' · ')) : null,
     e.def ? el('p', textAttrs(), e.def) : null,
     e.use ? el('p', {}, el('strong', {}, tr('All KJV renderings (alphabetical, not by frequency): ')), el('span', textAttrs(), e.use)) : null,
@@ -122,7 +122,7 @@ function study(ctx) {
       second.replaceChildren(el('p', { class: 'muted' }, tr('Looking up…')));
       define(w.text, lang, w.next).then((found) => {
         if (my !== seq) return;
-        second.replaceChildren(el('header', { class: 'wh' }, el('h2', {}, w.text), el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref))))),
+        second.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref))))),
           ...(found.root ? [el('p', { class: 'muted' }, tr('A form of “{0}”.', found.root))] : []),
           ...(found.entries.length ? entryNodes(found.entries, 2000) : [el('p', { class: 'muted' }, found.covered ? tr('No dictionary entry for this word.') : tr('There is no dictionary for this language yet.'))]));
       }).catch(() => {
@@ -155,7 +155,7 @@ function study(ctx) {
         Promise.all((w.strongs || []).map((id) => entryCard(ctx, id, search))),
         baseLang(w.lang) === 'he' ? otherDictionaries(ctx, w, 'he') : []]);
       if (my !== seq) return;
-      body.replaceChildren(el('header', { class: 'wh' }, el('h2', {}, bareWord(w.text)), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null),
+      body.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, bareWord(w.text)), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null),
         ...[w.gloss ? el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss) : null, block, cards.length ? el('p', { class: 'basis' }, tr(sourceNote[carried(w.layer)])) : null].filter(Boolean),
         ...cards, ...others);
       return;
@@ -168,7 +168,7 @@ function study(ctx) {
     } else if (!['en', 'he', 'grc'].includes(lang)) {
       const found = await otherDictionaries(ctx, w, lang);
       if (my !== seq) return;
-      const head = () => el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null);
+      const head = () => el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null);
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
       if (my !== seq) return;
       const none = tr('No public-domain {0} dictionary is installed.', langName(lang));
@@ -209,7 +209,7 @@ function study(ctx) {
     const others = lang === 'en' ? [] : await otherDictionaries(ctx, w, lang); // Hebrew roots, beside Strong's
     if (my !== seq) return;
 
-    const out = [el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null)];
+    const out = [el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null)];
     if (w.gloss) out.push(el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss));
     if (inVerse) {
       out.push(el('p', { class: 'basis' }, tr(sourceNote.unmatched)), ...verseWords(ctx, inVerse, glosses, search));
@@ -252,7 +252,7 @@ function rich(ctx, text) {
 
 // Entries of a dictionary in another language, written in that language's direction.
 const articles = (ctx, d, found) => found.map((e) => el('article', { class: 'entry' },
-  el('h3', { lang: d.lang, dir: isRtl(d.lang, d.script) ? 'rtl' : 'ltr' }, e.head),
+  el('h3', { translate: 'no', lang: d.lang, dir: isRtl(d.lang, d.script) ? 'rtl' : 'ltr' }, e.head),
   ...e.text.split('\n').map((t) => el('p', { lang: d.gloss_lang || d.lang, dir: (d.gloss_lang ? isRtl(d.gloss_lang) : isRtl(d.lang, d.script)) ? 'rtl' : 'ltr' }, ...rich(ctx, t)))));
 
 async function otherDictionaries(ctx, w, lang) {
@@ -291,7 +291,7 @@ function dictionary(ctx) {
       return;
     }
     const d = await getDictionary(w, item.id);
-    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', {}, heading || d.word), ...d.text.split('\n').map((t) => el('p', textAttrs(), ...rich(ctx, t))), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || d.source)))
+    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', { translate: 'no' }, heading || d.word), ...d.text.split('\n').map((t) => el('p', textAttrs(), ...rich(ctx, t))), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || d.source)))
       : el('p', { class: 'muted' }, tr('No entry for “{0}”.', w)));
     host.scrollTop = 0;
   }

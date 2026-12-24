@@ -51,7 +51,7 @@ export function sheet({ title, blocks, credits }) {
       if (b.k === 'h') return el('h2', {}, b.s);
       if (b.k === 'c') return el('p', { class: 'comment', style: 'white-space: pre-wrap' }, b.s);
       return el('blockquote', {}, el('p', {}, el('strong', {}, `${b.ref} (${b.short})`)),
-        el('p', { lang: b.lang || null, dir: b.dir }, b.failed ? tr('[text not available]') : b.s));
+        el('p', { lang: b.lang || null, dir: b.dir, translate: b.failed ? null : 'no' }, b.failed ? tr('[text not available]') : b.s));
     }),
     credits.length ? el('footer', {}, el('p', {}, el('strong', {}, tr('Bible texts'))), ...credits.map((c) => el('p', {}, c))) : null);
 }
@@ -156,6 +156,7 @@ export default {
       compose(h).then((doc) => doc.blocks.forEach((b, i) => {
         if (b.k !== 'p' || !words[i]) return;
         words[i].setAttribute('lang', b.failed ? uiLang() : b.lang || 'en');
+        if (!b.failed) words[i].setAttribute('translate', 'no');
         if (b.dir && !b.failed) words[i].setAttribute('dir', b.dir);
         words[i].replaceChildren(b.failed ? tr('This text is not available for these verses.') : b.s);
       }));

@@ -120,7 +120,12 @@ class Page(HTMLParser):
         self.text = []
         if self.table is not None:
             return
-        value = raw.strip("\n") if self.kind == "pre" else " ".join(raw.split())
+        if self.kind == "pre":
+            value = raw.strip("\n")
+        elif self.cell_lines:  # the printed lines are kept
+            value = "\n".join(" ".join(x.split()) for x in raw.split("\x00")).strip("\n")
+        else:
+            value = " ".join(raw.split())
         if value.strip():
             self.out.append(["q" if self.quote and self.kind == "p" else self.kind, value])
 
@@ -146,7 +151,7 @@ class Page(HTMLParser):
         if tag == "sup" and self.sup:
             self.raised += 1
         elif tag == "br":
-            self.text.append("\n" if self.pre else "\x00" if self.cell_lines and self.table is not None else " ")
+            self.text.append("\n" if self.pre else "\x00" if self.cell_lines else " ")
         elif self.table is not None:
             if tag == "table":
                 self.depth += 1

@@ -39,6 +39,8 @@ FOLDER = "Tyndale Open Study Notes/"
 SUP = str.maketrans("0123456789abcdehilmnorstuvwxy", "⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᶜᵈᵉʰⁱˡᵐⁿᵒʳˢᵗᵘᵛʷˣʸ")
 SUB = str.maketrans("0123456789", "₀₁₂₃₄₅₆₇₈₉")
 HEADING = re.compile(r"h[1-5]|h2-preview|h2-list|box-h2.*|.*-title|.*-h1")
+# version names and times of day that are printed in small capitals; other small-capital words ("title") stay as they are
+SMALL_CAPS = set("am asv erv jb kjv kph mph nas nasb neb niv njb nkjv nlt nrsv pm reb rsv tev tlb".split())
 EMPHASIS = {"ital", "ital-bold", "sc-ital", "ital-bold-sc", "divine-name-ital", "ital-super"}
 
 
@@ -85,7 +87,7 @@ def inline(e, link):
         elif child.tag == "span":
             if kind == "sup" or kind == "sub":
                 inner = inner.translate(SUP if kind == "sup" else SUB)
-            elif kind == "sc" and re.fullmatch(r"[a-z]{2,6}", inner):
+            elif kind == "sc" and inner in SMALL_CAPS:
                 inner = inner.upper()
             elif kind in EMPHASIS and inner.strip() and not re.search(r"[*{}]", inner):
                 inner = inner.replace(inner.strip(), f"*{inner.strip()}*", 1)

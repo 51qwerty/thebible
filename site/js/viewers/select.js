@@ -1,6 +1,6 @@
 // The Bible pane's extras: choosing a run of verses by tapping, copying and sharing with the reference and the
 // translation, bookmarks in the verse menu, and printing only the chapter being read.
-import { el, copy, toast } from '../core/dom.js';
+import { el, fill, copy, toast } from '../core/dom.js';
 import { fmtRef } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { quote } from '../core/text.js';
@@ -59,7 +59,7 @@ export function createSelection({ host, ctx, layers, viewOf }) {
   function drawBar() {
     const { bar, texts, from, to, p } = active;
     const btn = (label, fn) => el('button', { class: 'btn', type: 'button', onclick: fn }, label);
-    bar.replaceChildren(
+    fill(bar,
       el('strong', { role: 'status' }, reference()),
       el('span', { class: 'muted' }, tr('Tap verses to lengthen or shorten.')),
       texts.length > 1 ? el('select', { 'aria-label': tr('Which translation'), onchange: (e) => { active.all = e.target.value === 'all'; if (!active.all) { const i = +e.target.value; active.texts = [texts[i], ...texts.filter((_, k) => k !== i)]; drawBar(); } } },

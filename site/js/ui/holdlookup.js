@@ -35,13 +35,18 @@ function wordAt(x, y) {
   const host = node.parentElement;
   const lang = host.closest('[lang]')?.getAttribute('lang') || 'en';
   const all = wordsIn(node.textContent, lang);
-  const i = all.findIndex((w) => offset >= w.at && offset <= w.at + w.word.length);
-  if (i < 0) return null;
+  // Where words aren't set apart (Chinese, Japanese), the offset can be the end of one word and the start of the next:
+  // take the one whose box holds the point. The nearest character to a press in a margin is not a press on a word.
   const r = document.createRange();
-  r.setStart(node, all[i].at);
-  r.setEnd(node, all[i].at + all[i].word.length);
-  const rect = r.getBoundingClientRect(); // the nearest character to a press in a margin is not a press on a word
-  if (x < rect.left - 4 || x > rect.right + 4 || y < rect.top - 4 || y > rect.bottom + 4) return null;
+  let rect = null;
+  const i = all.findIndex((w) => {
+    if (offset < w.at || offset > w.at + w.word.length) return false;
+    r.setStart(node, w.at);
+    r.setEnd(node, w.at + w.word.length);
+    rect = r.getBoundingClientRect();
+    return x >= rect.left - 4 && x <= rect.right + 4 && y >= rect.top - 4 && y <= rect.bottom + 4;
+  });
+  if (i < 0) return null;
   return { word: all[i].word, next: all.slice(i + 1, i + 3).map((w) => w.word), lang, host, rect };
 }
 

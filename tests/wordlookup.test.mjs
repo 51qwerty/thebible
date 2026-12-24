@@ -26,6 +26,13 @@ eq('arabic alef with hamza', fold('\u0623\u064e\u0628\u0652', 'ar'), '\u0627\u06
 eq('arabic tatweel', fold('\u0627\u0644\u0644\u0640\u0647', 'ar'), '\u0627\u0644\u0644\u0647');
 eq('hindi keeps its vowels', fold('दिन', 'hi'), 'दिन'); // scripts/lang_rules.py does the same (tests/test_wiktionary.py)
 eq('tamil keeps its vowels', fold('ரோம', 'ta'), 'ரோம');
+// The languages added with their Wiktionary lists; scripts/lang_rules.py does the same (tests/test_wiktionary.py).
+eq('finnish keeps its own letters', fold('Ää', 'fi'), 'ää');
+eq('croatian drops pitch, keeps ć', fold('ȁć', 'hr'), 'ać');
+eq('yoruba keeps its marks', fold('Ọ́rọ̀', 'yo'), 'ọ́rọ̀');
+eq('lithuanian drops stress', fold('ė́', 'lt'), 'ė');
+eq('persian joiner', fold('\u0645\u06cc\u200c\u0634', 'fa'), '\u0645\u06cc\u0634');
+eq('chinese joins the next characters', candidates('耶', 'zh', ['穌']), ['耶穌', '耶']);
 eq('webster popup starts at the definition', fromFirstSense('Ab, n.\nEtym: [L.]\nDefn: A month.'), 'Defn: A month.');
 eq('an entry without one is shown from the top', fromFirstSense('Ab, n.'), 'Ab, n.');
 console.log(bad ? `${bad} failed` : 'word lookup: all passed');

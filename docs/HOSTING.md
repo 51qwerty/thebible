@@ -23,6 +23,8 @@ Addresses: `https://thebible-stage.<subdomain>.workers.dev` and `https://thebibl
 5. No connection between Cloudflare and GitHub is needed. With a custom domain, set the variable `SITE_URL` in the environment.
 
 ## Release and roll back
+Before publishing to production, test stage with one command ([tests/browser/README.md](../tests/browser/README.md)): `scripts/test_site.sh stage`.
+
 ```bash
 scripts/release.sh stage                 # pushes this branch, moves "stage" to HEAD
 scripts/release.sh prod                  # moves "prod" to HEAD (must be on main)

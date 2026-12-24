@@ -33,6 +33,8 @@ python3 -m unittest discover -s tests -p 'test_*.py'
 for t in tests/*.test.mjs; do node "$t" || echo "FAILED $t"; done
 ```
 
+`scripts/test_site.sh` tests a running copy of the site in a browser. Something new that a reader can see gets its own check file in `tests/browser/checks/` ([how](tests/browser/README.md)); don't change existing checks to fit it.
+
 A build peaks at about 1 GB of memory. Run one at a time; on a shared machine, use the `flock` command in the brief.
 
 ## Only on the owner's machine

@@ -330,7 +330,7 @@
    "bridge_from": "original/nestle1904",
    "year": 2010,
    "enabled": true,
-   "versification": "org"
+   "versification": "org", "share_alike": true
   },
   {
    "id": "hlc",

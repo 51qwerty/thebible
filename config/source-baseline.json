@@ -1,0 +1,33 @@
+{
+ "about": "Known findings from scripts/check_sources.py that the owner has seen. A new finding still fails the check. Remove an entry when its problem is fixed; the check reports entries that no longer happen.",
+ "known": [
+  {
+   "id": "LIC-FORBIDDEN:content:manuscript/bodleian-uncials",
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
+  },
+  {
+   "id": "LIC-FORBIDDEN:content:manuscript/codex-bezae",
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
+  },
+  {
+   "id": "LIC-FORBIDDEN:content:manuscript/kennicott-bible",
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
+  },
+  {
+   "id": "LIC-FORBIDDEN:content:manuscript/latin-gospels",
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
+  },
+  {
+   "id": "LIC-FORBIDDEN:content:manuscript/nash-papyrus",
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
+  },
+  {
+   "id": "LIC-FORBIDDEN:content:manuscript/syriac-buchanan",
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
+  },
+  {
+   "id": "LIC-LINK:content:commentary/rashi",
+   "why": "Record says 'CC BY' with no version and no license link. Sefaria's terms page does not state it. Owner to confirm the version and link."
+  }
+ ]
+}

@@ -107,8 +107,12 @@ def build():
     extras.write("map", "starter", {
         "meta.json": {
             "id": "starter", "type": "map", "name": "Places of the Bible", "short": "Places", "order": 1,
-            "license": "CC BY 4.0 (OpenBible places); CC BY-SA 4.0 (Theographic events, routes, added places); base map public domain",
+            # Each part's license is stated: the Theographic LICENSE file (sources/places/theographic/) is CC BY-SA 4.0, and
+            # OpenStreetMap coordinates are ODbL, as the attribution below says. The item carries share-alike parts.
+            "license": "CC BY 4.0 (OpenBible places and region outlines); CC BY-SA 4.0 (Theographic events, routes, added places); "
+                       "ODbL (OpenStreetMap coordinates); base map public domain (Natural Earth)",
             "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "share_alike": True,
             "bounds": [26, 10, 44, 50], "basemap": "basemap.svg",
             "regions_from": "../../../sources/places/geometry", "description": "Every place in the Bible whose position has been proposed, with the verses that name it, on a "
                            "modern coastline. Many positions are uncertain; the map says which.",

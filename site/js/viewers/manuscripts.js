@@ -1,5 +1,5 @@
 import { el } from '../core/dom.js';
-import { item, itemsOf, getChapter, getImages } from '../core/data.js';
+import { item, itemsOf, getChapter, getImages, getReadings } from '../core/data.js';
 import { bookOf } from '../core/refs.js';
 import { MAQAF, isTokens, plain } from '../core/text.js';
 import { tr, trn, trx, msg, textAttrs, textDir, uiRtl, uiLang } from '../core/i18n.js';
@@ -148,6 +148,17 @@ function collate(ctx) {
   return { refresh: draw, destroy() {} };
 }
 
+// The editorial signs of the transcriptions.
+const SIGNS_MS = [
+  [msg('α̣ (dot below)'), msg('a damaged letter')],
+  ['[ ]', msg('letters that are lost and have been supplied')],
+  ['⋯', msg('a gap whose text is unknown')],
+  [msg('θ̅σ̅ (line above)'), msg('a shortened sacred name or a number, written with a line over it')],
+  ['⟨ ⟩', msg('a correction: what each hand wrote')],
+  ['¯', msg('a line at the end of a line of writing, standing for the letter nu')],
+  ['\ufffd', msg('a letter that cannot be made out')],
+];
+
 const bookName = (id) => bookOf(id)?.name || id;
 const external = (href, text) => el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 
@@ -179,11 +190,24 @@ function card(ctx) {
         ...[...cs].sort((x, y) => x - y).map((c) => el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b, c }) }, `${c} `)))));
   }
 
+  // Transcribed manuscripts: under each verse of the chapter, what each one reads.
+  function readings(data, p) {
+    const verses = Object.keys(data).filter((k) => k.startsWith(`${p.c}.`));
+    if (!verses.length) return [el('p', { class: 'muted' }, tr('No manuscript transcribed here has {0} {1}.', bookName(p.b), p.c))];
+    return [
+      el('details', { class: 'entry' }, el('summary', {}, tr('What the signs mean')),
+        el('dl', { class: 'cmp-signs' }, ...SIGNS_MS.flatMap(([sign, meaning]) => [el('dt', {}, tr(sign)), el('dd', {}, tr(meaning))]))),
+      ...verses.map((k) => el('div', { class: 'verse' }, el('span', { class: 'num' }, k.split('.')[1]),
+        el('div', { class: 'lines' }, ...data[k].map(([siglum, text]) => el('p', { class: 'line', lang: 'grc', dir: textDir(false) }, el('span', { class: 'tag' }, siglum), text))))),
+    ];
+  }
+
   async function draw() {
     const my = ++seq;
     const p = ctx.passage();
     const chapter = `${p.b}.${p.c}`;
     const imgs = it.features?.images ? await getImages(it.id) : [];
+    const read = it.features?.readings ? await getReadings(it.id, p.b).catch(() => null) : undefined;
     if (my !== seq || shown === chapter) return;
     shown = chapter;
     const on = (refs) => [].concat(refs || []).some((r) => r === chapter || r.startsWith(`${chapter}.`));
@@ -201,6 +225,8 @@ function card(ctx) {
       near.length ? el('div', { class: 'gallery' }, ...near.map(figure)) : null,
       imgs.length && !here.length && !near.length ? el('p', { class: 'muted' }, tr('No page of this manuscript is pictured for this chapter.')) : null,
       imgs.length ? index(imgs) : null,
+      read === null ? el('p', { class: 'note' }, tr('The transcriptions could not be loaded.')) : null,
+      ...(read ? readings(read, p) : []),
       links.length ? linkList(links) : null,
       it.links && !links.length ? el('p', { class: 'muted' }, tr('Nothing listed here contains {0}.', bookName(p.b))) : null,
       it.links && other.length ? el('details', { class: 'entry' }, el('summary', {}, tr('Other books')), linkList(other)) : null,

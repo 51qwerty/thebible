@@ -1,0 +1,17 @@
+{
+  "id": "wesley-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "John Wesley: Sermons on Several Occasions",
+  "short": "Wesley",
+  "order": 2,
+  "description": "John Wesley's sermons, in the five series of CCEL's edition.",
+  "category": "Methodist",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "John Wesley, Sermons on Several Occasions (1746 onward). Text from the Christian Classics Ethereal Library, ccel.org/ccel/wesley/sermons. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/wesley/sermons",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/wesley/sermons",
+  "managed": "ccel"
+}

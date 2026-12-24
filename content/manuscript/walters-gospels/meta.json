@@ -1,0 +1,13 @@
+{
+ "id": "walters-gospels",
+ "type": "manuscript",
+ "name": "Gospel books and New Testaments at the Walters Art Museum",
+ "short": "Walters",
+ "order": 6.45,
+ "description": "Pages from 14 manuscripts in Greek, Latin, Armenian, Arabic and Ethiopic. Only pages whose passage the museum's catalogue gives are shown, mostly openings and pictures.",
+ "license": "CC0 1.0",
+ "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+ "attribution": "The Walters Art Museum, Baltimore. Images and descriptions published on OPenn.",
+ "source_url": "https://openn.library.upenn.edu/html/0020.html",
+ "note": "Licence: CC0 per https://www.thewalters.org/rights-reproductions.aspx and https://manuscripts.thewalters.org/?page=help; the 2011 TEI files say CC BY-NC-SA 3.0 (http://creativecommons.org/licenses/by-nc-sa/3.0/legalcode). The more open one is used."
+}

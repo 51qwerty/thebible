@@ -1,0 +1,15 @@
+{
+ "id": "cntr-transcriptions",
+ "type": "manuscript",
+ "lang": "grc",
+ "name": "Early Greek manuscripts, verse by verse (CNTR)",
+ "short": "Early mss",
+ "order": -1,
+ "description": "What 130 early Greek New Testament manuscripts read, as transcribed by the Center for New Testament Restoration. P numbers are papyri; numbers beginning with 0 are uncials.",
+ "license": "CC BY-SA 4.0",
+ "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "share_alike": true,
+ "attribution": "Transcriptions © Alan Bunning, Center for New Testament Restoration, CC BY-SA 4.0. Changed here: the transcription codes are shown as editorial signs, the rare ligature for μου is spelled out, and page, column and line breaks are left out.",
+ "source_url": "https://github.com/Center-for-New-Testament-Restoration/transcriptions",
+ "commit": "4e743a41a4b2ca010ece53229cd272aa59b1efe6"
+}

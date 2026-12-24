@@ -120,7 +120,7 @@ export default {
           el('button', { class: 'btn', type: 'button', onclick: () => list() }, tr('← All sermons')),
           el('article', { class: 'entry sermon' },
             el('h2', own, row[1]),
-            el('p', { class: 'muted' }, `${tr('Sermon {0} · {1}, volume {2}', s.n, v.series || '', row[2])}${v.year ? `, ${v.year}` : ''}`),
+            el('p', { class: 'muted' }, row[2] && v.year ? tr('Sermon {0} · {1}, volume {2}, {3}', s.n, v.series || '', row[2], v.year) : tr('Sermon {0} · {1}', s.n, v.series || '')),
             s.quote != null ? el('blockquote', { style: 'white-space:pre-line', ...own }, s.quote, el('br'), places.length
               ? el('button', { class: 'link', type: 'button', title: tr('Go to this passage'), onclick: () => ctx.goto(places[0]) }, s.ref)
               : s.ref) : '',

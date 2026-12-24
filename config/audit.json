@@ -98,6 +98,46 @@
     "sources/ccel/schaff--npnf2*.xml.gz"
    ]
   },
+  "background/ccel-demonstration": {
+   "sources": [
+    "sources/ccel/irenaeus--demonstr.xml.gz"
+   ]
+  },
+  "background/ccel-schaff-history": {
+   "sources": [
+    "sources/ccel/schaff--hcc*.xml.gz"
+   ]
+  },
+  "background/ccel-robertson": {
+   "sources": [
+    "sources/ccel/robertson--history.xml.gz"
+   ]
+  },
+  "background/ccel-bede": {
+   "sources": [
+    "sources/ccel/bede--history.xml.gz"
+   ]
+  },
+  "background/ccel-miller": {
+   "sources": [
+    "sources/ccel/miller--history.xml.gz"
+   ]
+  },
+  "background/ccel-bacon": {
+   "sources": [
+    "sources/ccel/bacon_lw--history.xml.gz"
+   ]
+  },
+  "background/ccel-baird": {
+   "sources": [
+    "sources/ccel/baird--huguenots.xml.gz"
+   ]
+  },
+  "background/ccel-wace": {
+   "sources": [
+    "sources/ccel/wace--biodict.xml.gz"
+   ]
+  },
   "guide/ccel-dort": {
    "sources": [
     "sources/ccel/anonymous--canonsofdort.xml.gz"
@@ -210,6 +250,35 @@
   "sermon/spurgeon": {
    "sources": [
     "sources/spurgeon/volume-*"
+   ]
+  },
+  "sermon/wesley-sermons": {
+   "site_text": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/wesley--sermons.xml.gz"
+   ]
+  },
+  "sermon/whitefield-sermons": {
+   "site_text": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/whitefield--sermons.xml.gz"
+   ]
+  },
+  "sermon/whyte-prayer": {
+   "site_text": [
+    "\\[\\d+\\]"
+   ],
+   "sources": [
+    "sources/ccel/whyte--pray.xml.gz"
+   ]
+  },
+  "sermon/spurgeon-communion": {
+   "sources": [
+    "sources/ccel/spurgeon--till_he_come.xml.gz"
    ]
   },
   "lexica/abbott-smith": {

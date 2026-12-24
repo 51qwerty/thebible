@@ -5,7 +5,7 @@
 import { creditNodes } from '../core/credit.js';
 import { el } from '../core/dom.js';
 import { getBackground } from '../core/data.js';
-import { tr, msgs, textAttrs, textDir } from '../core/i18n.js';
+import { tr, msgs, textAttrs, textPart, textDir } from '../core/i18n.js';
 
 const LANGS = msgs({ en: 'English', grc: 'Greek' });
 const MARKS = [['“', '”'], ['‘', '’']];
@@ -144,7 +144,7 @@ export default {
         next.disabled = !place(1);
         const label = side.books[at.b][1];
         out.replaceChildren(
-          el('p', { class: 'basis', role: 'note' }, el('strong', textAttrs(), it.caveat || ''), w.warning ? el('span', textAttrs(), ` ${w.warning}`) : '',
+          el('p', { class: 'basis', role: 'note' }, el('strong', textAttrs(), it.caveat || ''), w.warning ? textPart(` ${w.warning}`) : '',
             text.querySelector('.bgdel') ? tr(' Words in [square brackets] are marked by the editor as not original.') : ''),
           el('h2', textAttrs(at.l), label ? `${w.title}: ${label}` : w.title),
           text,

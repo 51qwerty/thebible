@@ -190,8 +190,8 @@ def problems(code, data, texts):
                 bad.append(f"{key!r} {form}: empty, or with spaces around it")
                 continue
             have = set(PLACE.findall(text))
-            # "one", "two" and "zero" may say the number in words.
-            if have - want or (want - have - ({"{0}"} if form in ("zero", "one", "two") else set())):
+            # "zero", "one" and "two" may say the number in words instead.
+            if have - want or len(want - have) > (1 if form in ("zero", "one", "two") else 0):
                 bad.append(f"{key!r} {form}: has {sorted(have)}, needs {sorted(want)}")
             if "##" in text:
                 bad.append(f"{key!r} {form}: the note after ## is for translators only")

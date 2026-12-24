@@ -38,7 +38,12 @@ export const tr = (s, ...args) => (s == null || s === '' ? s : fill(find(String(
 export function trn(n, one, many, ...args) {
   return fill((rules && find(many, rules.select(n))) ?? english(n === 1 ? one : many), args);
 }
-export const trx = (s, ...args) => (find(s) ?? english(s)).split(/\{(\d)\}/).map((x, i) => (i % 2 ? args[+x] : x)).flat().filter((x) => x !== '' && x != null);
+export const trx = (s, ...args) => joined((find(s) ?? english(s)).split(/\{(\d)\}/).map((x, i) => (i % 2 ? args[+x] : x)));
+// Neighbouring texts become one: split texts are spaced very slightly differently.
+export const joined = (parts) => parts.flat().filter((x) => x !== '' && x != null).reduce((out, x) => {
+  if (typeof x === 'string' && typeof out.at(-1) === 'string') out[out.length - 1] += x; else out.push(x);
+  return out;
+}, []);
 
 // 12,345 as the reader's language writes it, always with the digits 0-9.
 export const num = (n) => n.toLocaleString(lang === 'en' ? 'en' : `${lang}-u-nu-latn`);
@@ -47,6 +52,15 @@ export const num = (n) => n.toLocaleString(lang === 'en' ? 'en' : `${lang}-u-nu-
 export function textAttrs(code = 'en', rtl = false) {
   if (lang === 'en' && !rtl && (code || 'en') === 'en') return {};
   return { lang: code || 'en', dir: rtl ? 'rtl' : 'ltr' };
+}
+// The same for a piece of text inside a sentence of ours: an element where it needs lang and dir, else the bare text.
+export function textPart(text, code, rtl) {
+  const attrs = textAttrs(code, rtl);
+  if (!attrs.lang) return text;
+  const span = document.createElement('span');
+  for (const [k, v] of Object.entries(attrs)) span.setAttribute(k, v);
+  span.textContent = text;
+  return span;
 }
 // dir alone, for an element that states its own lang: left to right is written out only on a right-to-left page.
 export const textDir = (rtl) => (rtl ? 'rtl' : uiRtl() ? 'ltr' : null);

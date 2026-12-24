@@ -3,7 +3,7 @@ import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { manifest } from '../core/data.js';
 import { langName } from '../core/lang.js';
-import { tr, msg, msgs, textAttrs } from '../core/i18n.js';
+import { tr, msg, msgs, textAttrs, textPart } from '../core/i18n.js';
 
 // Every text in the library with where it came from and under what license it may be reused.
 const CLASSES = [
@@ -23,7 +23,7 @@ function entry(i) {
   if (i.tagging === 'bridge') notes.push(tr('Strong’s numbers are linked by lemma from the Nestle 1904 data, not supplied by the source.'));
   if (i.features?.native) notes.push(tr('Verses are shown under English (KJV) numbers; where this edition numbers one differently, its own number appears beside it. Conversion tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); Hebrew: the Open Scriptures verse map (CC BY 4.0).'));
   if (i.partial) notes.push(tr('Partial edition.'));
-  if (i.note) notes.push(el('span', textAttrs(), i.note));
+  if (i.note) notes.push(textPart(i.note));
   return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}${i.via ? ` ${i.via}` : ''}${i.publisher ? ` ${i.publisher}` : ''}`.toLowerCase() } },
     el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${tr(KIND[i.type] || i.type)} · ${i.short}${i.lang ? ` · ${langName(i.lang)}` : ''}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
     i.coverage ? el('p', { class: 'muted', ...textAttrs() }, i.coverage) : null,

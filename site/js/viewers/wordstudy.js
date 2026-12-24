@@ -12,7 +12,7 @@ import { lexicaFor } from './lexica.js';
 import { createSearch } from './concordance.js';
 import { parsingBlock, isOriginalWord, bareWord } from './parsing.js';
 import { lexiconCitation, STYLES } from '../core/cite.js';
-import { tr, msgs, textAttrs } from '../core/i18n.js';
+import { tr, msgs, textAttrs, textPart, joined } from '../core/i18n.js';
 
 const sourceNote = msgs({
   tagged: 'This word is in the Hebrew or Greek text, which carries its Strong’s number.',
@@ -62,8 +62,8 @@ async function entryCard(ctx, sid, search) {
       el('span', { class: 'sn' }, sid), e.xlit ? el('span', { class: 'muted', translate: 'no' }, ` ${e.xlit}`) : null),
     e.pron || e.pos ? el('p', { class: 'muted' }, [e.pron, e.pos].filter(Boolean).join(' · ')) : null,
     e.def ? el('p', textAttrs(), e.def) : null,
-    e.use ? el('p', {}, el('strong', {}, tr('All KJV renderings (alphabetical, not by frequency): ')), el('span', textAttrs(), e.use)) : null,
-    e.src ? el('p', { class: 'muted' }, `${tr('Origin:')} `, el('span', textAttrs(), e.src)) : null,
+    e.use ? el('p', {}, el('strong', {}, tr('All KJV renderings (alphabetical, not by frequency): ')), textPart(e.use)) : null,
+    e.src ? el('p', { class: 'muted' }, ...joined([`${tr('Origin:')} `, textPart(e.src)])) : null,
   ].filter(Boolean));
   const cite = (style, label) => el('button', { class: 'link', type: 'button', onclick: () => copy(lexiconCitation(style, {
     id: sid, lemma: e.lemma || sid, lexicon: lexicon('strongs'), version: manifest().build, url: `${location.origin}${location.pathname}`,

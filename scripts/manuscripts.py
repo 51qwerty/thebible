@@ -624,9 +624,12 @@ ITEMS = [
     ("genizah-penn", genizah, {
         "name": "Cairo Genizah Bible fragments (University of Pennsylvania)", "short": "Genizah", "lang": "he", "order": 6,
         "description": "Fragments of Bibles, Targums and Arabic translations in Hebrew letters. Passages are the catalogue's titles.",
-        "license": "Public domain, or CC BY or BY-SA where a picture's caption says so",
+        # Each file's own statement applies (sources/manuscripts/openn/*.xml, its availability element): most are in the
+        # public domain under the Public Domain Mark 1.0; 0002-82_313_25, 0002-85_126_13a and 0002-85_126_39 are CC BY 4.0.
+        "license": "Public Domain Mark 1.0 (most pages); CC BY 4.0 (three files, University of Pennsylvania, 2020)",
         "license_url": "https://openn.library.upenn.edu/ReadMe.html",
-        "attribution": "Images and descriptions: University of Pennsylvania Libraries, OPenn. Descriptions CC BY 4.0.",
+        "attribution": "Images and descriptions: University of Pennsylvania Libraries, OPenn. Most pages: free of known copyright restrictions "
+                       "(Public Domain Mark 1.0). Three files, 0002-82_313_25, 0002-85_126_13a and 0002-85_126_39: CC BY 4.0.",
         "source_url": "https://openn.library.upenn.edu/html/genizah_contents.html"}),
     ("british-library-hebrew", british, {
         "name": "Hebrew Bibles and Targums (British Library)", "short": "BL Hebrew", "lang": "he", "order": 6.1,

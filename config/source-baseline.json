@@ -3,79 +3,31 @@
  "known": [
   {
    "id": "LIC-FORBIDDEN:content:manuscript/bodleian-uncials",
-   "why": "CC BY-NC 4.0 on the photographs. Non-commercial terms: the brief rejects NC. Owner to decide: remove or get permission. Shown on the site from the holder's server."
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
    "id": "LIC-FORBIDDEN:content:manuscript/codex-bezae",
-   "why": "CC BY-NC 4.0 on the photographs. Non-commercial terms: the brief rejects NC. Owner to decide: remove or get permission. Shown on the site from the holder's server."
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
    "id": "LIC-FORBIDDEN:content:manuscript/kennicott-bible",
-   "why": "CC BY-NC 4.0 on the photographs. Non-commercial terms: the brief rejects NC. Owner to decide: remove or get permission. Shown on the site from the holder's server."
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
    "id": "LIC-FORBIDDEN:content:manuscript/latin-gospels",
-   "why": "CC BY-NC 4.0 on the photographs. Non-commercial terms: the brief rejects NC. Owner to decide: remove or get permission. Shown on the site from the holder's server."
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
    "id": "LIC-FORBIDDEN:content:manuscript/nash-papyrus",
-   "why": "CC BY-NC 4.0 on the photographs. Non-commercial terms: the brief rejects NC. Owner to decide: remove or get permission. Shown on the site from the holder's server."
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
    "id": "LIC-FORBIDDEN:content:manuscript/syriac-buchanan",
-   "why": "CC BY-NC 4.0 on the photographs. Non-commercial terms: the brief rejects NC. Owner to decide: remove or get permission. Shown on the site from the holder's server."
-  },
-  {
-   "id": "LIC-SHARE:content:manuscript/genizah-penn",
-   "why": "Record says public domain, or CC BY or BY-SA per picture caption. Owner to decide whether share_alike applies to the whole item."
-  },
-  {
-   "id": "LIC-SHARE:content:map/starter",
-   "why": "Mixed: CC BY 4.0 places, CC BY-SA 4.0 events and routes. Its builder script (scripts/places.py) must set share_alike; not changed here."
+   "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
    "id": "LIC-LINK:content:commentary/rashi",
    "why": "Record says 'CC BY' with no version and no license link. Sefaria's terms page does not state it. Owner to confirm the version and link."
-  },
-  {
-   "id": "NOTICE-MISSING:content:bible/brenton",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:bible/web",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:bible/ylt",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:commentary/sblgnt-apparatus",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:lexicon/strongs",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:lexicon/webster1828",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:original/byz",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:original/nestle1904",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:original/tr",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
-  },
-  {
-   "id": "NOTICE-MISSING:content:sermon/spurgeon",
-   "why": "Listed in the 'Other texts' section of NOTICE.md once it is regenerated (python3 scripts/sources.py notices, the integrator's step). Remove this entry then."
   }
  ]
 }

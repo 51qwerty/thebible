@@ -11,8 +11,9 @@ const ofType = (t) => (i) => i.type === t;
 const TOPICAL = new Set(['torrey', 'find-help']);
 const topical = (i) => TOPICAL.has(i.id);
 const wordStudy = (i) => (i.type === 'lexicon' || i.type === 'lexica') && !topical(i);
-// Early Christian writers have their own section; the other background texts (Josephus) stay under Background.
-const CHURCH = new Set(['apostolic-fathers', 'ccel-anf', 'ccel-npnf1', 'ccel-npnf2']);
+// Early Christian writers and church history have their own section; the other background texts (Josephus) stay under Background.
+const CHURCH = new Set(['apostolic-fathers', 'ccel-anf', 'ccel-npnf1', 'ccel-npnf2', 'ccel-demonstration',
+  'ccel-schaff-history', 'ccel-robertson', 'ccel-bede', 'ccel-miller', 'ccel-bacon', 'ccel-baird', 'ccel-wace']);
 const church = (i) => CHURCH.has(i.id);
 const GROUPS = [
   ['bible', 'Bible Versions', ofType('bible'), true],

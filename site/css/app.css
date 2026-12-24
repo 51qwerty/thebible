@@ -417,3 +417,18 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
   [dir=rtl] body[data-side=left] .shell { grid-template-columns: minmax(0, 1fr) 17.5rem; } [dir=rtl] body[data-side=left] #library { order: 0; }
 }
 @media (max-width: 56rem) { [dir=rtl] .phead { padding: .15rem .6rem .15rem .25rem; } }
+
+/* who's who (viewers/people.js): a family tree as generations, one under the other, so it fits any width */
+.peoplebar input[type=search] { flex: 1; min-width: 9rem; }
+.family .gen { text-align: center; border-top: 2px solid var(--rule); margin-top: .75rem; padding-top: .25rem; }
+.family .gen h4 { margin: .25rem 0; font: 600 calc(.8rem * var(--size)) var(--sans); color: var(--muted); text-transform: uppercase; }
+.family .gen > ul { list-style: none; padding: 0; margin: .25rem 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .5rem; }
+.family li { min-width: 0; max-width: 100%; }
+.family .rel { display: block; font-size: calc(.72rem * var(--size)); color: var(--muted); }
+.family .who { display: inline-block; max-width: 100%; border: 1px solid var(--rule); border-radius: .5rem; background: none; color: var(--accent); padding: .35rem .6rem; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.family .who.on { color: inherit; font-weight: 700; border-width: 2px; cursor: default; }
+.family .who .hint { display: block; font-size: calc(.72rem * var(--size)); color: var(--muted); }
+.family summary { cursor: pointer; font: calc(.8rem * var(--size)) var(--sans); margin-top: .2rem; }
+.family ul.tree { list-style: none; margin: .25rem 0; padding-inline-start: .75rem; border-inline-start: 2px solid var(--rule); text-align: start; display: flex; flex-direction: column; gap: .4rem; }
+.family .line ol { list-style: none; padding: 0; text-align: center; } .family .line li { margin: .35rem 0; }
+@media (max-width: 40rem) { .family .who, .family summary { min-height: 2.75rem; } .family summary { line-height: 2.75rem; } }

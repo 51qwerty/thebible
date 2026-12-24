@@ -1,0 +1,120 @@
+/* The phone layout. Every rule hangs on body.is-phone, which ui/phone.js sets only where core/phone.js says "phone", so
+   tablets and desktop windows are not touched. */
+.phone-only, .studybar { display: none; }
+
+@media screen {
+  body.is-phone { display: flex; flex-direction: column; height: var(--app-h, 100dvh); overflow: hidden; overscroll-behavior: none; }
+  body.is-phone .phone-only { display: inline-block; }
+
+  /* ---- top bar: previous, passage, next, version, Library, more ---- */
+  body.is-phone .top { position: static; flex: none; height: 3rem; gap: .2rem; padding: 0 .2rem; z-index: 40; }
+  body.is-phone .top h1, body.is-phone #goto, body.is-phone #backbtn, body.is-phone #booksbtn, body.is-phone #share, body.is-phone #setbtn { display: none; }
+  body.is-phone .nav { display: flex; flex: 1; min-width: 0; gap: .2rem; }
+  body.is-phone .tools { display: flex; gap: .2rem; margin-left: 0; }
+  body.is-phone .top .btn { min-width: 2.5rem; height: 2.75rem; padding: 0 .35rem; font-size: .85rem; white-space: nowrap; }
+  body.is-phone #prev, body.is-phone #next { min-width: 2.25rem; font-size: 1.2rem; }
+  body.is-phone #refbtn { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  body.is-phone #verbtn { max-width: 6.5rem; overflow: hidden; text-overflow: ellipsis; }
+  body.is-phone #settings-panel { top: 3.2rem; max-height: calc(var(--app-h, 100dvh) - 4rem); overflow: auto; }
+
+  body.is-phone .shell, body.is-phone[data-side=left] .shell { display: block; flex: 1; min-height: 0; }
+  body.is-phone #panes { position: relative; height: 100%; margin: 0; min-height: 0 !important; overflow: auto; }
+  body.is-phone #library { display: none; position: fixed; inset: 3rem 0 0 0; height: auto; z-index: 35; overflow: auto; }
+  body.is-phone.lib-open #library { display: block; }
+  body.is-phone .add, body.is-phone .it { min-height: 2.75rem; }
+  body.is-phone .add { width: 2.75rem; }
+
+  @media (max-width: 22.4375rem) {
+    body.is-phone .top .btn { font-size: .75rem; padding: 0 .2rem; min-width: 2.25rem; }
+    body.is-phone #prev, body.is-phone #next { min-width: 1.75rem; }
+  }
+
+  /* ---- the reading, and the study area under it ---- */
+  body.is-phone[data-study] #panes { --study: 0px; }
+  body.is-phone[data-study=min] #panes { --study: 3.75rem; }
+  body.is-phone[data-study=split] #panes { --study: 49%; }
+  body.is-phone[data-study=full] #panes { --study: 100%; }
+  body.is-phone #panes:has(> .pane) { overflow: clip; }
+  body.is-phone .pane, body.is-phone .pane.continuous:not(.min), body.is-phone .pane.t-lexicon:not(.min) {
+    display: none; position: absolute !important; margin: 0; border: 0; border-radius: 0; min-height: 0; outline: 0; box-shadow: none; transform: none !important; visibility: visible !important; }
+  body.is-phone .pane > .phead, body.is-phone .pane > .back, body.is-phone .pane > .grip, body.is-phone .tray, body.is-phone .traymenu { display: none !important; }
+  body.is-phone .pane.primary, body.is-phone .pane.primary.continuous:not(.min) {
+    display: flex; left: 0 !important; top: 0 !important; width: 100% !important; height: calc(100% - var(--study)) !important; z-index: 1 !important; }
+  body.is-phone[data-study=full] .pane.primary, body.is-phone[data-study=full] .pane.primary.continuous:not(.min) { height: 51% !important; }
+  body.is-phone .pane.active:not(.primary), body.is-phone .pane.active.continuous:not(.primary):not(.min), body.is-phone .pane.active.t-lexicon:not(.min) {
+    display: flex; left: 0 !important; top: auto !important; bottom: 0; width: 100% !important; height: calc(var(--study) - 3.75rem) !important; z-index: 2 !important; background: var(--surface); }
+  body.is-phone[data-study=min] .pane.active:not(.primary) { display: none !important; }
+  body.is-phone.no-bible .pane.active, body.is-phone.no-bible .pane.active.t-lexicon:not(.min) { height: calc(100% - 3.75rem) !important; display: flex !important; }
+  body.is-phone .pane.min .pbar:not(:empty), body.is-phone .pane.min .pbody { display: flex; }
+  body.is-phone .pane.min .pbody { display: block; }
+  body.is-phone .pbody { overscroll-behavior: contain; padding: .6rem .8rem 1rem; }
+  body.is-phone .pane.active:not(.primary) > .pbar { max-height: 45%; overflow: auto; }
+  /* in half the screen the search fields give their room to the text; full height has them */
+  body.is-phone[data-study=split] .pane.active.t-lexicon > .pbar:has([data-v=word][aria-pressed=true]) { display: none; }
+  /* a second Bible in a tab is for reading; its options are there at full height */
+  body.is-phone[data-study=split] .pane.active:not(.primary):not(.tool) > .pbar { display: none; }
+  body.is-phone.side-by-side .pane.active:not(.primary) > .pbar { max-height: 35%; }
+  body.is-phone[data-study=split]:not(.side-by-side) .pane.active:not(.primary) > .pbar .searchbar { display: none; }
+
+  body.is-phone .studybar:not([hidden]) { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; bottom: calc(var(--study) - 3.75rem); height: 3.75rem; z-index: 3;
+    background: var(--surface); border-top: 2px solid var(--accent); border-bottom: 1px solid var(--rule); box-shadow: 0 -4px 14px #0002; }
+  body.is-phone.no-bible .studybar { bottom: calc(100% - 3.75rem); }
+  body.is-phone .sb-handle { all: unset; display: block; height: 1rem; cursor: ns-resize; touch-action: none; }
+  body.is-phone .sb-handle span { display: block; width: 2.5rem; height: 5px; margin: 5px auto 0; border-radius: 3px; background: var(--muted); }
+  body.is-phone .sb-handle:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  body.is-phone .sb-row { display: flex; flex: 1; min-height: 0; align-items: stretch; }
+  body.is-phone .sb-tabs { display: flex; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  body.is-phone .sb-tab, body.is-phone .sb-btn { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap; }
+  body.is-phone .sb-tab { padding: 0 .7rem; max-width: 10rem; flex: none; overflow: hidden; color: var(--muted); border-bottom: 3px solid transparent; }
+  body.is-phone .sb-tab[aria-selected=true] { color: var(--accent); font-weight: 600; border-bottom-color: var(--accent); }
+  body.is-phone .sb-btn { width: 2.75rem; flex: none; color: var(--muted); font-size: 1.3rem; }
+  body.is-phone .sb-btn[hidden] { display: none; }
+  body.is-phone .sb-add { color: var(--accent); }
+  body.is-phone[data-study=min] .sb-min { transform: rotate(180deg); }
+  body.is-phone .sb-tab:focus-visible, body.is-phone .sb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  /* ---- sideways: side by side, no heights to drag ---- */
+  body.is-phone.side-by-side[data-study=split] #panes, body.is-phone.side-by-side[data-study=full] #panes { --study: 0px; }
+  body.is-phone.side-by-side:is([data-study=split], [data-study=full]) .pane.primary.continuous:not(.min),
+  body.is-phone.side-by-side:is([data-study=split], [data-study=full]) .pane.primary { width: 55% !important; height: 100% !important; }
+  body.is-phone.side-by-side:is([data-study=split], [data-study=full]) .studybar { left: 55%; bottom: auto; top: 0; border-top: 0; border-left: 2px solid var(--accent); height: 2.75rem; }
+  body.is-phone.side-by-side:is([data-study=split], [data-study=full]) .sb-handle { display: none; }
+  body.is-phone.side-by-side:is([data-study=split], [data-study=full]) .pane.active:not(.primary),
+  body.is-phone.side-by-side:is([data-study=split], [data-study=full]) .pane.active.t-lexicon:not(.min) { left: 55% !important; top: 2.75rem !important; width: 45% !important; height: calc(100% - 2.75rem) !important; border-left: 2px solid var(--accent); }
+
+  /* ---- the Bible's options, as a sheet from the bottom ---- */
+  body.is-phone .pane.primary > .pbar { display: none; }
+  body.is-phone.options-on #panes { overflow: visible !important; }
+  body.is-phone.options-on #panes .pane.primary { z-index: 20 !important; overflow: visible; }
+  body.is-phone.options-on .pane.primary > .pbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; max-height: 75%; overflow: auto; z-index: 45;
+    background: var(--surface); border-top: 2px solid var(--accent); border-bottom: 0; border-radius: 14px 14px 0 0; box-shadow: 0 -8px 24px #0004; padding: 1rem; }
+  body.is-phone .pbar .opts { gap: .75rem 1rem; }
+  body.is-phone .pbar .tog { min-height: 2.75rem; }
+  body.is-phone .pbar input[type=checkbox] { width: 1.25rem; height: 1.25rem; }
+  body.is-phone .pbar .addsel, body.is-phone .pbar select { max-width: 100%; min-height: 2.75rem; }
+  body.is-phone .pbar .btn { min-height: 2.75rem; }
+  body.is-phone .chip { min-height: 2.75rem; }
+  body.is-phone .chip .x { min-width: 2rem; min-height: 2.75rem; text-align: center; }
+  body.is-phone .pbar .results { max-height: none; flex: none; }
+
+  /* ---- menus: bounded sheets from the bottom ---- */
+  body.is-phone .menu:not(.traymenu) { position: fixed; left: 0 !important; right: 0; top: auto !important; bottom: 0; max-width: none; max-height: 70%; overflow: auto; overscroll-behavior: contain;
+    z-index: 50; border-radius: 14px 14px 0 0; border-top: 2px solid var(--accent); padding: .5rem; }
+  body.is-phone .menu button { min-height: 2.75rem; flex: none; box-sizing: border-box; }
+  body.is-phone .menu.words { max-width: none; }
+
+  body.is-phone .backbar { bottom: calc(var(--study-px, 0px) + 1rem); }
+  body.is-phone[data-study=split] .backbar { bottom: 50%; }
+  body.is-phone[data-study=min] .backbar { bottom: 4.25rem; }
+  body.is-phone .linkbar { flex: none; max-height: 30%; overflow: auto; }
+  body.is-phone .selbar { z-index: 46; }
+
+  /* ---- the word study switch: the original word and the English definition, one tap apart ---- */
+  body.is-phone .lang-switch { display: flex; margin-bottom: .6rem; }
+  body.is-phone .lang-switch .btn { flex: 1; min-height: 2.75rem; border-radius: 0; }
+  body.is-phone .lang-switch .btn:first-child { border-radius: 8px 0 0 8px; }
+  body.is-phone .lang-switch .btn:last-child { border-radius: 0 8px 8px 0; border-left: 0; }
+  body.is-phone .lang-switch .btn[aria-pressed=true] { background: var(--accent); color: var(--surface); }
+  body.is-phone .picker-goto { display: flex; gap: .4rem; margin: .25rem 0 .75rem; }
+  body.is-phone .picker-goto input { flex: 1; min-width: 0; min-height: 2.75rem; }
+}

@@ -2,6 +2,8 @@
 import { el } from '../core/dom.js';
 import { define, wordsIn } from '../core/wordlookup.js';
 import { getStrongs } from '../core/data.js';
+import * as bus from '../core/bus.js';
+import { isPhone } from '../core/phone.js';
 import { openPop } from './wordpop.js';
 
 const HOLD = 500; // ms
@@ -10,6 +12,17 @@ const SLOP = 10; // px the finger may drift
 const CONTROLS = 'a, button, input, textarea, select, label, summary, .num, .wordpop, .menu, [contenteditable="true"]';
 
 const clip = (s, n = 600) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}…`);
+
+// Dictionary entries, each dictionary named once above its own.
+export function entryNodes(entries, limit = 600) {
+  const out = [];
+  let source = null;
+  for (const e of entries.slice(0, 6)) {
+    if (e.source !== source) { source = e.source; out.push(el('p', { class: 'wp-src muted' }, source)); }
+    out.push(el('p', { class: 'wp-def' }, el('strong', {}, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
+  }
+  return out;
+}
 
 // The word under a point, with the words that follow it, or null.
 function wordAt(x, y) {
@@ -34,6 +47,15 @@ function wordAt(x, y) {
 let seq = 0;
 export async function showDefinition({ word, next = [], lang, host, rect }) {
   const my = ++seq;
+  // Phone: a word of a verse opens in the study area, on its definition, with the Hebrew or Greek one tap away.
+  const verse = isPhone() && host.closest('.verse');
+  if (verse) {
+    const w = host.closest('.w, .cell');
+    document.querySelectorAll('.sel').forEach((s) => s.classList.remove('sel'));
+    w?.classList.add('sel');
+    bus.emit('word', { text: word, next, lang, ref: verse.dataset.ref, layer: w?.dataset.l, strongs: w?.dataset.s ? w.dataset.s.split(' ') : null, view: 'english' });
+    return;
+  }
   const body = openPop(word, host, rect);
   body.append(el('p', { class: 'muted' }, 'Looking up…'));
   const tagged = host.closest('.w, .cell'); // a Bible word linked to its Hebrew or Greek
@@ -55,11 +77,7 @@ export async function showDefinition({ word, next = [], lang, host, rect }) {
   if (!found) parts.push(el('p', { class: 'muted' }, 'The dictionary could not be loaded. Check your connection and try again.'));
   else {
     if (found.root) parts.push(el('p', { class: 'muted' }, `A form of “${found.root}”.`));
-    let source = null;
-    for (const e of found.entries.slice(0, 6)) {
-      if (e.source !== source) { source = e.source; parts.push(el('p', { class: 'wp-src muted' }, source)); }
-      parts.push(el('p', { class: 'wp-def' }, el('strong', {}, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text)}`));
-    }
+    parts.push(...entryNodes(found.entries));
     if (!found.entries.length && !original) {
       parts.push(el('p', { class: 'muted' }, found.covered ? 'No dictionary entry for this word.' : 'There is no dictionary for this language yet.'));
     }

@@ -1,5 +1,8 @@
 import { creditNodes } from '../core/credit.js';
 import { el, copy } from '../core/dom.js';
+import { isPhone } from '../core/phone.js';
+import { define } from '../core/wordlookup.js';
+import { entryNodes } from '../ui/holdlookup.js';
 import * as bus from '../core/bus.js';
 import { item, itemsOf, getStrongs, getGlosses, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, wordDicts, lookupWord, wordPrefix, manifest, lexicon } from '../core/data.js';
 import { baseLang, isRtl, langName } from '../core/lang.js';
@@ -36,7 +39,10 @@ function verseWords(ctx, verse, glosses, search) {
   const lang = words.some((t) => idsOf(t)[0][0] === 'H') ? 'he' : 'grc';
   const list = el('ul', { class: 'plist' }, ...words.map((t) => {
     const id = idsOf(t)[0];
-    return el('li', {}, el('button', { class: 'link', type: 'button', onclick: async () => out.replaceChildren(await entryCard(ctx, id, search)) },
+    return el('li', {}, el('button', { class: 'link', type: 'button', onclick: async () => {
+      out.replaceChildren(await entryCard(ctx, id, search));
+      if (isPhone()) out.scrollIntoView({ block: 'start' }); // the list above fills the study area
+    } },
       el('span', { class: 'orig', lang, dir: lang === 'he' ? 'rtl' : 'ltr' }, t[0]), ` ${glosses[id]?.[0] || ''} `, el('span', { class: 'sn' }, id)));
   }));
   return [list, out];
@@ -94,6 +100,44 @@ function study(ctx) {
     show(s ? { text: s.id, strongs: [s.id], typed: true } : { text: q, typed: true });
   }
 
+  // On a phone a word of a translation has two sides, one tap apart: its Hebrew or Greek, and what the word means.
+  // A tap opens the first, press and hold the second. Elsewhere only the first is drawn, as before.
+  function present(w, original, sid, my) {
+    const lang = baseLang(w.lang || 'en');
+    if (!isPhone() || w.typed || !w.ref || lang === 'he' || lang === 'grc') { body.replaceChildren(...original); return; }
+    const testament = bookOf(parseOsis(w.ref).b)?.t;
+    const L = sid ? sid[0] : testament === 'OT' ? 'H' : 'G';
+    const first = el('div', {}, ...original);
+    const second = el('div', {});
+    let defined = false;
+    const side = (english) => {
+      first.hidden = english;
+      second.hidden = !english;
+      a.setAttribute('aria-pressed', String(!english));
+      b.setAttribute('aria-pressed', String(english));
+      host.scrollTop = 0;
+      if (!english || defined) return;
+      defined = true;
+      second.replaceChildren(el('p', { class: 'muted' }, 'Looking up…'));
+      define(w.text, lang, w.next).then((found) => {
+        if (my !== seq) return;
+        second.replaceChildren(el('header', { class: 'wh' }, el('h2', {}, w.text), el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`)),
+          ...(found.root ? [el('p', { class: 'muted' }, `A form of “${found.root}”.`)] : []),
+          ...(found.entries.length ? entryNodes(found.entries, 2000) : [el('p', { class: 'muted' }, found.covered ? 'No dictionary entry for this word.' : 'There is no dictionary for this language yet.')]));
+      }).catch(() => {
+        if (my !== seq) return;
+        defined = false;
+        second.replaceChildren(el('p', { class: 'muted' }, 'The dictionary could not be loaded. Check your connection and try again.'));
+      });
+    };
+    const lemma = el('span', { class: 'orig', lang: L === 'H' ? 'he' : 'grc' });
+    const a = el('button', { class: 'btn', type: 'button', onclick: () => side(false) }, lemma, L === 'H' ? 'Hebrew' : 'Greek');
+    const b = el('button', { class: 'btn', type: 'button', onclick: () => side(true) }, langName(lang));
+    if (sid) getStrongs(sid).then((e) => { if (e?.lemma) lemma.textContent = `${e.lemma} · `; }).catch(() => {});
+    body.replaceChildren(el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Which side of the word' }, a, b), first, second);
+    side(w.view === 'english');
+  }
+
   async function show(w) {
     const my = ++seq;
     tab('word');
@@ -123,8 +167,15 @@ function study(ctx) {
     } else if (!['en', 'he', 'grc'].includes(lang)) {
       const found = await otherDictionaries(ctx, w, lang);
       if (my !== seq) return;
-      body.replaceChildren(el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null),
-        ...(found.length ? found : [el('p', { class: 'muted' }, `No public-domain ${langName(lang)} dictionary is installed. Open the Hebrew or Greek text, or search a Strong’s number above.`)]));
+      const head = () => el('header', { class: 'wh' }, el('h2', {}, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null);
+      const nodes = [head(), ...(found.length ? found : [el('p', { class: 'muted' }, `No public-domain ${langName(lang)} dictionary is installed. Open the Hebrew or Greek text, or search a Strong’s number above.`)])];
+      const verse = isPhone() && w.ref ? await originalVerse(parseOsis(w.ref)) : null;
+      if (my !== seq) return;
+      if (!verse) { body.replaceChildren(...nodes); return; }
+      // Phone: no word of this text is linked to the original, so offer the verse's own Hebrew or Greek words.
+      const words = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
+      if (my !== seq) return;
+      present(w, [head(), el('p', { class: 'basis' }, 'This text is not linked word by word to the Hebrew or Greek. Choose from the verse’s own words.'), ...verseWords(ctx, verse, words, search)], null, my);
       return;
     } else {
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
@@ -171,7 +222,7 @@ function study(ctx) {
     if (dict) {
       out.push(el('details', { class: 'dict', open: !ids.length }, el('summary', {}, `${dict.word} in ${dict.source}`), ...dict.text.split('\n').map((t) => el('p', {}, t))));
     }
-    body.replaceChildren(...out, ...others);
+    present(w, [...out, ...others], ids[0] || (inVerse ? idsOf(inVerse.find((t) => idsOf(t).length) || [])[0] : null), my);
   }
 
   const un = bus.on('word', show);

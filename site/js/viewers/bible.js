@@ -7,7 +7,7 @@ import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
-import { htmlLang, isRtl, baseLang } from '../core/lang.js';
+import { htmlLang, isRtl, baseLang, mineFirst } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
 import * as study from './bible-study.js';
@@ -139,7 +139,7 @@ export default {
       const sel = el('select', { class: 'addsel', 'aria-label': 'Add a text to this view', onchange: (e) => { addLayer(e.target.value); } },
         el('option', { value: '' }, '+ Add text'),
         ...groups.map(([t, label]) => {
-          const list = itemsOf(t).filter((i) => !cfg.layers.includes(i.id));
+          const list = mineFirst(itemsOf(t)).filter((i) => !cfg.layers.includes(i.id));
           return list.length ? el('optgroup', { label }, ...list.map((i) => el('option', { value: i.id }, i.name))) : null;
         }));
       return sel;

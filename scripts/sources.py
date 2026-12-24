@@ -496,6 +496,25 @@ def via_note(it):
     return f" Obtained through [{it['via']}]({it['via_url']})." if it.get("via_url") else f" Obtained through {it['via']}."
 
 
+def unlisted_lines(listed):
+    """SRC-CHECK: a section for every text under content/ that the sections above do not name yet (the hand-made importers:
+    Brenton, WEB, Strong's, Nestle 1904, Textus Receptus, Byzantine, Webster, Spurgeon, SBLGNT apparatus). Its name, license,
+    credit and source come from the text's own meta.json. scripts/check_sources.py reports any text still missing."""
+    out = []
+    for p in sorted(CONTENT.glob("*/*/meta.json")):
+        m = json.loads(p.read_text(encoding="utf-8"))
+        if not m.get("name") or m.get("name") in listed or f"`{m.get('id')}`" in listed:
+            continue
+        if "ccel.org/ccel/" in str(m.get("source_url", "")) and m["source_url"].split("ccel.org/ccel/", 1)[1].split("?")[0].strip("/") in listed:
+            continue
+        if not out:
+            out += ["", "## Other texts", ""]
+        lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
+        src = f" Source: {m['source_url']}" if m.get("source_url") else (f" Source: {m['source']}." if m.get("source") else "")
+        out.append(f"- **{m['name']}** (`{m.get('id')}`). {lic}. {m.get('attribution', '')}{src}")
+    return out
+
+
 def cmd_notices(a):
     reg = load()
     its = [i for i in reg["items"] if i.get("enabled", True)]
@@ -576,6 +595,7 @@ def cmd_notices(a):
             "(data CC BY-SA 4.0; `sources/versification/`) and, for the Hebrew, `VerseMap.xml` from openscriptures/morphhb (CC BY 4.0)."]
     import ccel
     out += ccel.notice_lines()  # CCEL-01: works from the Christian Classics Ethereal Library, from config/ccel/
+    out += unlisted_lines("\n".join(out))  # any other text under content/ that no section above names (SRC-CHECK)
     out += ["", "## Credit lines", ""]
     for it in sorted(its, key=lambda i: i["name"]):
         if it.get("attribution"):

@@ -1195,7 +1195,18 @@
   "What the signs mean": "Ce que signifient les signes",
   "The transcriptions could not be loaded.": "Les transcriptions n’ont pas pu être chargées.",
   "Sermon {0} · {1}, volume {2}, {3}": "Sermon {0} · {1}, volume {2}, {3}",
-  "Sermon {0} · {1}": "Sermon {0} · {1}"
+  "Sermon {0} · {1}": "Sermon {0} · {1}",
+  "Apocrypha and Non-Canonical Books": "Apocryphes et livres non canoniques",
+  "Deuterocanon (Apocrypha)": "Deutérocanoniques (Apocryphes)",
+  "Scripture in the Roman Catholic and Orthodox churches. Protestants generally call these books the Apocrypha and do not count them as Scripture.": "Ces livres font partie de l’Écriture pour l’Église catholique romaine et les Églises orthodoxes. Les protestants les appellent généralement Apocryphes et ne les tiennent pas pour Écriture.",
+  "Also in Orthodox Bibles": "Aussi dans les Bibles orthodoxes",
+  "In Greek and Russian Orthodox Bibles, not in the Roman Catholic canon.": "Présents dans les Bibles orthodoxes grecque et russe, mais pas dans le canon catholique romain.",
+  "Books printed in appendices": "Livres imprimés en appendice",
+  "2 Esdras is in the Slavonic Bible and in an appendix to the Latin Vulgate. 4 Maccabees is in an appendix to the Greek Bible.": "2 Esdras figure dans la Bible slavonne et dans un appendice de la Vulgate latine. 4 Maccabées figure dans un appendice de la Bible grecque.",
+  "Old Testament pseudepigrapha": "Pseudépigraphes de l’Ancien Testament",
+  "1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches. Most other churches and Jewish communities do not receive it. Jude 14-15 quotes it.": "1 Hénoch fait partie de l’Écriture pour les Églises orthodoxes Tewahedo d’Éthiopie et d’Érythrée. La plupart des autres Églises et des communautés juives ne le reçoivent pas. Jude 14-15 le cite.",
+  "New Testament apocrypha": "Apocryphes du Nouveau Testament",
+  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "Cette lettre se trouve dans de nombreux manuscrits latins de la Bible et dans la Bible de Wycliffe. Elle ne fait pas partie des livres du Nouveau Testament."
  },
  "books": {
   "Gen": "Genèse",

@@ -744,7 +744,8 @@
   },
   "background/apostolic-fathers": {
    "sources": [
-    "sources/background/*/data"
+    "sources/background/*/data/tlg0[56]*",
+    "sources/background/*/data/tlg1*"
    ]
   },
   "notes/uw-notes": {

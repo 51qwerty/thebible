@@ -17,6 +17,15 @@
     "sha256": "39ea559834e4cbcd2f1cc686037fc6ddc4590f29af94fd143292146ad9bf24c5",
     "url": "https://kaikki.org/dictionary/downloads/de/de-extract.jsonl.gz"
   },
+  "el": {
+    "bytes": 115806717,
+    "last_modified": "Fri, 30 Oct 2026 20:51:47 GMT",
+    "lines": {
+      "el": 798253
+    },
+    "sha256": "ddaf58feaaf2ade2cf382421569ac71a36546286845784e523fbf35251d11133",
+    "url": "https://kaikki.org/dictionary/downloads/el/el-extract.jsonl.gz"
+  },
   "english": {
     "bytes": 3082476978,
     "last_modified": "Fri, 30 Oct 2026 20:48:24 GMT",
@@ -36,6 +45,39 @@
     "sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
     "url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz"
   },
+  "english-more": {
+    "bytes": 3082476978,
+    "last_modified": "Fri, 30 Oct 2026 20:48:24 GMT",
+    "lines": {
+      "ar": 233417,
+      "bn": 11379,
+      "ceb": 19081,
+      "enm": 56687,
+      "eo": 135198,
+      "et": 13549,
+      "fa": 20350,
+      "fi": 267842,
+      "gu": 7626,
+      "haw": 4143,
+      "hi": 39513,
+      "hr": 70466,
+      "ht": 2260,
+      "is": 25404,
+      "ln": 1608,
+      "lt": 30371,
+      "my": 10505,
+      "pa": 10749,
+      "sk": 17792,
+      "sr": 70466,
+      "tw": 2005,
+      "uk": 60297,
+      "ur": 10507,
+      "yo": 6286,
+      "zh": 328919
+    },
+    "sha256": "5ff2c072f8099f2d2ce484bd6957bf179f046d2ad37bc36555edf8bb84cb5291",
+    "url": "https://kaikki.org/dictionary/raw-wiktextract-data.jsonl.gz"
+  },
   "es": {
     "bytes": 103226090,
     "last_modified": "Fri, 30 Oct 2026 20:48:52 GMT",
@@ -44,6 +86,15 @@
     },
     "sha256": "0a7a02456ecf34dd3419e0d5adf4f18da5531487dde31829d126afe86eade861",
     "url": "https://kaikki.org/dictionary/downloads/es/es-extract.jsonl.gz"
+  },
+  "fr": {
+    "bytes": 736596796,
+    "last_modified": "Fri, 30 Oct 2026 20:50:57 GMT",
+    "lines": {
+      "fr": 2112393
+    },
+    "sha256": "61d27bfc4bef9eb8f19d6e280ebf310adb07196da41d2f5777ff5942bef66a28",
+    "url": "https://kaikki.org/dictionary/downloads/fr/fr-extract.jsonl.gz"
   },
   "grc": {
     "bytes": 409139720,

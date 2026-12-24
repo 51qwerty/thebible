@@ -143,7 +143,7 @@ const restoreTop = (at) => {
 // ---- passage -----------------------------------------------------------------------------------------------
 // A reference tapped in a study pane shows a Bible, which on a phone may be far off screen, and offers the way back.
 let back = null; // { uid, passage }
-const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'builtin']; // builtin: links in My notes
+const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'builtin', 'people']; // builtin: links in My notes
 
 function dropBack() {
   back = null;

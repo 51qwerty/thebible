@@ -230,6 +230,47 @@
    "sha256": "5ffa2626f170a109a4a96afc90775c06f0821cb4ba81ed34e63663e085708d68",
    "source_url": "https://github.com/seven1m/open-bibles",
    "notice": "Words, weights, measures and money as the World English Bible’s editors explain them. The explanations reflect their views."
+  },
+  {
+   "id": "robertson-harmony",
+   "title": "A Harmony of the Gospels",
+   "short": "Gospel Harmony",
+   "author": "A. T. Robertson",
+   "year": "1922",
+   "category": "How to study",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/36264/pg36264-images.html",
+   "file": "pg36264-images.html",
+   "sha256": "232c23995cccf2d14c66de352d7d3eb8ebb408b765040ff05e554e6b83e48498",
+   "source_url": "https://www.gutenberg.org/ebooks/36264",
+   "origin": "Digital copy: Project Gutenberg eBook 36264.",
+   "sup": true,
+   "cell_lines": true,
+   "notice": "The whole text of the printed book as transcribed, with the four Gospels in parallel columns in the Revised Version. The map and pictures are not included. Views are the author’s own.",
+   "warning": "Published 1922. Later research may have changed its dates and views.",
+   "split": [
+    "h3",
+    "h4"
+   ]
+  },
+  {
+   "id": "augsburg-confession",
+   "title": "The Augsburg Confession",
+   "short": "Augsburg",
+   "author": "Philip Melanchthon",
+   "year": "1530",
+   "book": false,
+   "order": 7,
+   "category": "",
+   "format": "txt",
+   "url": "https://www.gutenberg.org/cache/epub/275/pg275.txt",
+   "file": "pg275.txt",
+   "sha256": "48d8cbd13722e0217d7522ce9fdd7a7cde6e3efeec7ef1206f8c7b7c90eb555a",
+   "source_url": "https://www.gutenberg.org/ebooks/275",
+   "origin": "Digital copy: Project Gutenberg eBook 275.",
+   "notice": "The Lutheran confession presented at Augsburg in 1530, in English, as transcribed. The digital copy does not name the translator.",
+   "warning": "These are historic statements, to be tested by Scripture. Christians disagree with them on several points, and they use the sharp language of their century about other churches.",
+   "heading": "PREFACE TO THE EMPEROR.*|Article [IVXL]+: .*|ARTICLES IN WHICH .*|CONCLUSION\\."
   }
  ]
 }

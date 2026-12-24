@@ -1,0 +1,32 @@
+{
+ "id": "enoch",
+ "type": "background",
+ "name": "1 Enoch (the Book of Enoch)",
+ "short": "1 Enoch",
+ "lang": "en",
+ "license": "Public domain",
+ "order": 20,
+ "description": "An ancient Jewish apocalypse, one of the Old Testament pseudepigrapha, in R. H. Charles's translation (1917). Not part of the Bible in most churches. The Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo Churches receive it as Scripture.",
+ "attribution": "The Book of Enoch, translated by R. H. Charles, with an introduction by W. O. E. Oesterley (S.P.C.K., 1917). Public domain. Digital text: Project Gutenberg eBook #77935.",
+ "source": "Project Gutenberg eBook #77935",
+ "source_url": "https://www.gutenberg.org/ebooks/77935",
+ "caveat": "Not part of the Bible in most churches. The Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo Churches receive it as Scripture.",
+ "managed": "enoch",
+ "works": [
+  {
+   "id": "1-enoch",
+   "title": "1 Enoch",
+   "langs": [
+    "en"
+   ],
+   "warning": "Signs in the text are the translator’s own; the first part explains them. Thick type marks words he emended."
+  },
+  {
+   "id": "introduction",
+   "title": "Introduction (1917)",
+   "langs": [
+    "en"
+   ]
+  }
+ ]
+}

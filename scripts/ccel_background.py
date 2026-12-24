@@ -78,6 +78,12 @@ SERIES.update({
 })
 
 
+SERIES["ccel-edersheim"] = single(
+    "edersheim/lifetimes", 14, "Edersheim: The Life and Times of Jesus the Messiah", "Edersheim", "Alfred Edersheim",
+    "The Life and Times of Jesus the Messiah", "1883",
+    "Alfred Edersheim's life of Jesus, with the Jewish world and writings of his day. Not part of the Bible.")
+
+
 def squeeze(s):
     """Runs of white space become one space. An em space stays: Wace sets off the parts of a list with it."""
     return re.sub(r"[^\S\u2003]+", " ", s or "")

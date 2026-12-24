@@ -1,6 +1,9 @@
 work	finding	count	fingerprint
 articles/isbe	different	1	ab8677dfd439c8f8
 articles/isbe	source not shown	470	-
+articles/tyndale-dictionary	paragraph split	11	ab703c570a543782
+articles/tyndale-dictionary	paragraphs joined	239	3d5b1eb01a3596ac
+articles/tyndale-dictionary	source not shown	169051	-
 background/apostolic-fathers	paragraph split	9	6a9d9b9bd9a0eb51
 background/apostolic-fathers	paragraphs joined	16	4768ae1f3fd8c9d2
 background/apostolic-fathers	source not shown	6377782	-
@@ -16,6 +19,9 @@ background/ccel-bede	source not shown	1525	-
 background/ccel-demonstration	paragraph split	2	f2a035f45f88c279
 background/ccel-demonstration	paragraphs joined	2	f51e278335a8a695
 background/ccel-demonstration	source not shown	16980	-
+background/ccel-edersheim	paragraph split	8	6fd014f66c0876aa
+background/ccel-edersheim	paragraphs joined	108	38ebd755f469e9d2
+background/ccel-edersheim	source not shown	28187	-
 background/ccel-miller	paragraph split	2	c2f4b427e24213d8
 background/ccel-miller	source not shown	2589	-
 background/ccel-npnf1	different	1	7e68e643b9d589ba
@@ -90,6 +96,8 @@ dict/torrey	paragraphs joined	1	b630048ca0b4ae4d
 dict/webster1828	paragraph split	43	7b35c98d6b232bd5
 dict/webster1828	paragraphs joined	2	6f2f49ae6903b258
 dict/webster1828	source not shown	999508	-
+guide/book-augsburg-confession	paragraph split	17	24f42e212398d2ca
+guide/book-augsburg-confession	source not shown	15929	-
 guide/book-barrows-companion	paragraph split	1431	583badd61c221f78
 guide/book-barrows-companion	paragraphs joined	149	b0d6cf509dcebe90
 guide/book-barrows-companion	source not shown	16181	-
@@ -108,6 +116,8 @@ guide/book-mcfadyen-old-testament	paragraph split	57	46299280cae7be36
 guide/book-mcfadyen-old-testament	source not shown	12056	-
 guide/book-pullan-new-testament	paragraph split	528	b17c40491398b1e5
 guide/book-pullan-new-testament	source not shown	17371	-
+guide/book-robertson-harmony	paragraph split	3	0e728cfe99aa0e4a
+guide/book-robertson-harmony	source not shown	16049	-
 guide/book-sayce-monuments	paragraph split	1	c219fc85c1f4d115
 guide/book-sayce-monuments	source not shown	16542	-
 guide/book-tidwell-book-by-book	paragraphs joined	4	cdda75d48bf4b2b2
@@ -127,6 +137,7 @@ guide/creeds	source not shown	966949	-
 guide/daily-light	paragraph split	732	9ef461febdcf8cc4
 guide/daily-light	paragraphs joined	2644	8b22c620eceeccc9
 guide/daily-light	source not shown	41702	-
+guide/spurgeon-morning-evening	source not shown	24377	-
 lexica/abbott-smith	different	1	6878abf5f5a3852b
 lexica/abbott-smith	paragraph split	11112	9b68100e6fce27a9
 lexica/abbott-smith	paragraphs joined	1	2ab4129642c68536
@@ -138,6 +149,8 @@ lexica/bdb	source not shown	96814	-
 lexica/dodson	source not shown	113997	-
 notes/biblica-notes	paragraph split	1	bbf21c57812af4d6
 notes/biblica-notes	source not shown	612751	-
+notes/tyndale-articles	paragraph split	79	edd02b3a85f35a5c
+notes/tyndale-articles	source not shown	14436	-
 notes/tyndale-notes	source not shown	215382	-
 notes/uw-academy	different	10	dfe3063dc2fe2678
 notes/uw-academy	paragraph split	846	48d318605fb11202

@@ -85,3 +85,9 @@ For the books in this table the year of a Project Gutenberg title is the date of
 2. Put the raw file in `sources/books/` (`python3 scripts/books.py fetch` downloads GITenberg files).
 3. Run `python3 scripts/books.py import`, then `python3 scripts/verify/books.py`.
 4. Run `python3 scripts/sources.py notices`, `python3 scripts/stage.py lock`, and `python3 scripts/stage.py push`.
+
+## Added 2026-12-24
+
+- **A Harmony of the Gospels** (A. T. Robertson, 1922): Project Gutenberg eBook 36264. The parallel columns keep the printed line breaks (`cell_lines`), and footnote marks are superscript (`sup`). The map and pictures are left out. `scripts/verify/books.py` matches 565,450 letters and digits.
+- **The Augsburg Confession** (1530): Project Gutenberg eBook 275, listed under Creeds and Reading (`"book": false`). The digital copy does not name the translator. 66,417 letters and digits match.
+

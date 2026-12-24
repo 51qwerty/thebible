@@ -48,8 +48,21 @@ The files are read from the pinned commits, not the release zips. The introducti
 
 | Work | Reason |
 |---|---|
-| Tyndale book introductions, introduction summaries, themes and profiles | The only copies reachable are the adapted ones, with nothing unchanged to check them against. To add them, put the official download from tyndaleopenresources.com in `sources/`. |
 | Aquifer Open Study Notes (Mission Mutual) | A reworded adaptation of Tyndale's notes, not Tyndale's text; how it was reworded isn't stated. |
 | Bible Aquifer's copy of the unfoldingWord notes | Built on release 93, after AI-generated notes began. |
 | unfoldingWord Translation Questions and Translation Words | No copy from before the AI-generated work was reached. |
 | SIL Open Translator's Notes (36 books) | CC BY-SA 4.0 according to Bible Aquifer's metadata only; SIL's own statement (opentn.bible) wasn't reachable. |
+
+## Tyndale's official downloads (2026-12-24)
+
+`scripts/tyndale.py` reads the two zips from tyndaleopenresources.com, kept unchanged in `sources/tyndale/` and pinned by SHA-256. License: CC BY-SA 4.0 (the download page and the `_README.txt` in the dictionary zip).
+
+| Item | What | Count |
+|---|---|---|
+| `tyndale-dictionary` (Word Study) | Tyndale Open Bible Dictionary, with its text boxes and charts inside the articles | 6,010 articles, 131 boxes and charts |
+| `tyndale-articles` (Study and Translation Notes) | book introductions and summaries, themes, profiles | 66 + 66, 299, 124 |
+
+`scripts/verify/tyndale.py` compares each entry's characters, in order, with the source (white space, letter case and the site's marks aside). Left out: the maps (PDF drawings), the picture captions (Tyndale cannot share the pictures), the letter pages that only list headwords, and the preface. Changes of layout: a chart's rows are lines with cells set apart by " | "; small-capital Bible version names are in capitals; superscripts and subscripts are Unicode characters. Links to study notes, maps and parts of an article show as plain words.
+
+The study notes (`tyndale-notes`) still come from the earlier pinned copies.
+

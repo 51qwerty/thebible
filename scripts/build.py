@@ -34,7 +34,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist", "people")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -667,6 +667,18 @@ def build_map(m):
     return public(m, h=h.hexdigest()[:8], **extra)
 
 
+def build_people(m):
+    """people/<id>/: the who's who (scripts/people.py), its index, records and chapter lists, copied byte for byte."""
+    h, folder = hashlib.sha1(), OUT / "people" / m["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    for f in sorted(m["_dir"].glob("*.json.gz")):
+        data = f.read_bytes()
+        (folder / f.name).write_bytes(data)
+        h.update(gzip.decompress(data))  # so that another zlib gives the same ?v=
+        ALL.update(gzip.decompress(data))
+    return public(m, h=h.hexdigest()[:8], shard=m["shard"], count=m["count"])
+
+
 def build_manuscript(m):
     h, extra = hashlib.sha1(), {}
     f = m["_dir"] / "images.json"
@@ -1120,6 +1132,8 @@ def main(argv=None):
             r = build_notes(m)
         elif t == "wordlist":
             r = build_wordlist(m)
+        elif t == "people":
+            r = build_people(m)
         elif m.get("kind") == "articles":
             r = build_articles(m)
         elif words(m):

@@ -150,6 +150,8 @@ textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
 .line:lang(he) { font-family: var(--hebrew); }
 .line:lang(ar), .line:lang(fa) { font-size: 1.15em; line-height: 1.9; }
 .group li.lang { display: block; }
+.group li.kind { padding: .5rem .5rem .1rem; font-size: calc(.8rem * var(--size)); }
+.group li.kind p { margin: .2rem 0 0; font-size: .92em; color: var(--rail-muted); }
 .langjump { width: 100%; margin-top: .35rem; } .langjump[hidden] { display: none; }
 .lh2 { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; padding: .3rem .5rem; cursor: pointer; font-size: calc(.76rem * var(--size)); letter-spacing: .04em; text-transform: uppercase; color: var(--rail-muted); }
 .lh2[aria-expanded=false]::before { content: "▸"; margin-inline-end: .35rem; } .lh2[aria-expanded=true]::before { content: "▾"; margin-inline-end: .35rem; } .lh2 span:first-child { flex: 1; }

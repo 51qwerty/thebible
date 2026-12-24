@@ -26,11 +26,15 @@ ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "wiktionary-cache"
 CONFIG = ROOT / "config" / "wiktionary.json"
 BASE = "https://kaikki.org/dictionary/"
-NATIVE = ["es", "pt", "de", "ru", "it", "nl", "pl", "cs", "ja", "ko", "vi"]
+NATIVE = ["es", "pt", "de", "ru", "it", "nl", "pl", "cs", "ja", "ko", "vi", "fr", "el"]
 ENGLISH = ["en", "he", "hu", "sv", "da", "nb", "nn", "sw", "chr", "tl", "la"]  # read from the English edition
+# Also from the English edition, added later: a download and pin of their own, so the earlier pin stays as it was.
+MORE = ["eo", "hi", "hr", "uk", "fi", "sr", "is", "et", "zh", "yo", "ht", "pa", "my", "ar", "fa", "bn",
+        "enm", "haw", "lt", "sk", "ln", "ur", "ceb", "tw", "gu"]
 GREEK = ["grc"]  # Ancient Greek: its own extract from the English edition (LOOK-01)
 GREEK_URL = BASE + "Ancient%20Greek/kaikki.org-dictionary-AncientGreek.jsonl"
-ALSO = {"nb": ["no"], "nn": ["no"]}  # Norwegian entries not split by written standard
+# Norwegian entries aren't split by written standard; Croatian and Serbian are filed as Serbo-Croatian, Twi also as Akan
+ALSO = {"nb": ["no"], "nn": ["no"], "hr": ["sh"], "sr": ["sh"], "tw": ["ak"]}
 
 
 class Hashing(io.RawIOBase):
@@ -84,10 +88,20 @@ TEXTS = ("bible", "translation", "original", "commentary", "guide", "sermon", "b
 NAMES = {"en": "English", "es": "Spanish", "pt": "Portuguese", "de": "German", "ru": "Russian", "it": "Italian", "nl": "Dutch",
          "pl": "Polish", "cs": "Czech", "ja": "Japanese", "ko": "Korean", "vi": "Vietnamese", "he": "Hebrew", "hu": "Hungarian",
          "sv": "Swedish", "da": "Danish", "nb": "Norwegian Bokmål", "nn": "Norwegian Nynorsk", "sw": "Swahili", "chr": "Cherokee",
-         "tl": "Tagalog", "la": "Latin", "grc": "Ancient Greek"}
+         "tl": "Tagalog", "la": "Latin", "grc": "Ancient Greek", "fr": "French", "el": "Greek", "eo": "Esperanto",
+         "hi": "Hindi", "hr": "Croatian", "uk": "Ukrainian", "fi": "Finnish", "sr": "Serbian", "is": "Icelandic",
+         "et": "Estonian", "zh": "Chinese", "yo": "Yoruba", "ht": "Haitian Creole", "pa": "Punjabi", "my": "Burmese",
+         "ar": "Arabic", "fa": "Persian", "bn": "Bengali", "enm": "Middle English", "haw": "Hawaiian",
+         "lt": "Lithuanian", "sk": "Slovak", "ln": "Lingala", "ur": "Urdu", "ceb": "Cebuano", "tw": "Twi", "gu": "Gujarati"}
 WORD = re.compile(r"(?:[^\W\d_]|[\u0300-\u036f\u0591-\u05c7\u3099\u309a'’-])+")
 SKIP_FORMS = {"romanization", "table-tags", "inflection-template", "class", "transliteration"}
-MAX_SPAN = 8  # longest Japanese headword looked for
+# For the languages added later: every combining mark is part of its word (Indian and Burmese vowel signs are marks),
+# and so are the two zero-width joiners.
+MARKS = "".join(chr(i) for i in range(0x300, 0x10000) if unicodedata.category(chr(i)).startswith("M"))
+MARKED_WORD = re.compile("(?:[^\\W\\d_]|[" + MARKS + "\u200c\u200d'’-])+")
+MARKED = set(MORE) | {"fr", "el"}
+SPANS = {"ja", "zh", "my"}  # headwords are looked for inside runs of text: words aren't set apart by spaces
+MAX_SPAN = 8  # longest headword looked for inside a run
 
 
 def strings(node):
@@ -103,7 +117,7 @@ def strings(node):
 
 def vocabulary():
     """{lang: set of folded words} of every text on the site; for ja and ko the runs of characters as written."""
-    found = {lang: set() for lang in NATIVE + ENGLISH + GREEK}
+    found = {lang: set() for lang in NATIVE + ENGLISH + MORE + GREEK}
     for kind in TEXTS:
         for meta in sorted((ROOT / "content").glob(f"{kind}/*/meta.json")):
             default = json.loads(meta.read_text(encoding="utf-8")).get("lang") or "en"
@@ -116,7 +130,7 @@ def vocabulary():
                     continue
                 data = f.read_bytes()
                 for s in strings(json.loads(gzip.decompress(data) if data[:2] == b"\x1f\x8b" else data)):
-                    for w in WORD.findall(unicodedata.normalize("NFC", s)):
+                    for w in (MARKED_WORD if lang in MARKED else WORD).findall(unicodedata.normalize("NFC", s)):
                         key = fold(w, lang)
                         if key:
                             found[lang].add(key)
@@ -126,7 +140,7 @@ def vocabulary():
 def matcher(lang, words):
     """key -> does it occur in the texts? Japanese has no spaces and Korean words carry particles; Vietnamese words are
     often several syllables, each written apart."""
-    if lang == "ja":
+    if lang in SPANS:
         inside = {w[i:j] for w in words for i in range(len(w)) for j in range(i + 1, min(len(w), i + MAX_SPAN) + 1)}
         return inside.__contains__
     if lang == "ko":
@@ -160,7 +174,7 @@ def convert(lang, words, keep):
         key = fold(e.get("word", ""), lang)
         if not key:
             continue
-        met = [k for k in (fold(f, lang) for f in forms_of(e)) if k and k != key and k in words]
+        met = [k for k in (fold(f, lang) for f in forms_of(e)) if k and k != key and (occurs(k) if lang in SPANS else k in words)]
         for k in met:
             links.setdefault(k, []).append(key)
         if met:
@@ -192,7 +206,7 @@ def build(only):
     words = vocabulary()
     pins = json.loads(CONFIG.read_text(encoding="utf-8"))
     (ROOT / "sources" / "wiktionary").mkdir(parents=True, exist_ok=True)
-    for lang in only or NATIVE + ENGLISH + GREEK:
+    for lang in only or NATIVE + ENGLISH + MORE + GREEK:
         if not words[lang] or not (CACHE / f"{lang}.jsonl.gz").exists():
             print(f"{lang}: no texts or not downloaded, skipped")
             continue
@@ -210,7 +224,7 @@ def build(only):
         for n, part in enumerate(parts):
             (src / (f"{lang}.jsonl.gz" if len(parts) == 1 else f"{lang}.{n}.jsonl.gz")).write_bytes(part)
         native = lang in NATIVE or lang == "en"
-        pin = pins[lang if lang in NATIVE or lang in GREEK else "english"]
+        pin = pins[lang if lang in NATIVE or lang in GREEK else "english-more" if lang in MORE else "english"]
         ident = f"wiktionary-{lang}"
         folder = ROOT / "content" / "wordlist" / ident
         folder.mkdir(parents=True, exist_ok=True)
@@ -231,6 +245,7 @@ def build(only):
 def fetch(only):
     jobs = [(lang, f"{BASE}downloads/{lang}/{lang}-extract.jsonl.gz", [lang]) for lang in NATIVE]
     jobs.append(("english", f"{BASE}raw-wiktextract-data.jsonl.gz", ENGLISH))
+    jobs.append(("english-more", f"{BASE}raw-wiktextract-data.jsonl.gz", MORE))
     jobs.append(("grc", GREEK_URL, GREEK))
     failed = []
     for name, url, langs in jobs:

@@ -54,6 +54,22 @@ class Fold(unittest.TestCase):
         self.assertEqual(lang_rules.fold("ரோம", "ta"), "ரோம")
         self.assertEqual(lang_rules.fold("été", "fr"), "ete")
 
+    def test_accents_that_make_another_letter_are_kept(self):
+        import lang_rules
+        for word, lang, key in (("Ää", "fi", "ää"), ("ȁć", "hr", "ać"), ("Ọ́rọ̀", "yo", "ọ́rọ̀"), ("ė́", "lt", "ė"),
+                                ("\u0645\u06cc\u200c\u0634", "fa", "\u0645\u06cc\u0634")):
+            self.assertEqual(lang_rules.fold(word, lang), lang_rules.unicodedata.normalize("NFC", key))
+
+
+class AddedLanguages(unittest.TestCase):
+    def test_vowel_signs_stay_inside_their_word(self):
+        self.assertEqual(wiktionary.MARKED_WORD.findall("किताब। ঈশ্বর"), ["किताब", "ঈশ্বর"])
+
+    def test_chinese_headwords_are_found_inside_a_clause(self):
+        occurs = wiktionary.matcher("zh", {"起初神创造天地"})
+        self.assertTrue(occurs("创造"))
+        self.assertFalse(occurs("光明"))
+
 
 if __name__ == "__main__":
     unittest.main()

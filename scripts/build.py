@@ -272,6 +272,11 @@ def renderings():
 
 def check_source_tags(m, books):
     """A translation's own Strong's numbers: drop the unreliable ones, and stop the build if too much is still wrong."""
+    if m["id"] in tags.UNRELIABLE:
+        tags.remove_tags(books)
+        m.pop("tagging", None)
+        print(f"  {m['id']}: the source's Strong's numbers are unreliable, so none are shown")
+        return
     lang = (m.get("lang") or "").split("-")[0]
     before, kept, seen, right = tags.filter_tags(books, lang, ORIGINAL_IDS, NATIVE_IDS, renderings())
     if not before:
@@ -388,7 +393,7 @@ def build_text(m, conc):
         for ci, ch in enumerate(books[b], 1):
             for vi, v in enumerate(ch, 1):
                 if isinstance(v, list):
-                    tagged = True
+                    tagged = tagged or m["type"] == "original" or any(len(t) > 2 and t[2] for t in v)
                     if m["type"] == "original":
                         for t in v:
                             for sid in (t[2].split() if len(t) > 2 else []):

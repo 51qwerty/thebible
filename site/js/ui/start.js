@@ -1,20 +1,21 @@
 // What a first visit shows, and what is left when every panel has been closed: a few plain choices.
 import { el } from '../core/dom.js';
+import { tr } from '../core/i18n.js';
 
 export function start({ version, onGospel, onFind, onBigger, onSmaller, onHelp, onPlan, onTopics, onDaily, onSermons, onMaps }) {
   const btn = (label, fn, name) => el('button', { class: 'btn', type: 'button', 'aria-label': name, onclick: fn }, label);
   const choice = (action, text) => el('li', {}, action, el('span', { class: 'muted' }, text));
   return el('section', { class: 'welcome start', 'aria-labelledby': 'start-h' },
-    el('h2', { id: 'start-h' }, 'Welcome. Where would you like to begin?'),
+    el('h2', { id: 'start-h' }, tr('Welcome. Where would you like to begin?')),
     el('ul', {},
-      version ? choice(btn('Read a Gospel', onGospel), `The life of Jesus as John tells it, in the ${version.name}.`) : null,
-      choice(btn('Find a passage', onFind), 'Choose a book and chapter.'),
-      onPlan ? choice(btn('Follow a reading plan', onPlan), 'A little each day.') : null,
-      onTopics ? choice(btn('Find a topic', onTopics), 'Bible passages by topic.') : null,
-      onDaily ? choice(btn('Daily Light', onDaily), 'Morning and evening readings.') : null,
-      onSermons ? choice(btn('Read a sermon', onSermons), 'Sermons by C. H. Spurgeon.') : null,
-      onMaps ? choice(btn('See the maps', onMaps), 'Places of the Bible.') : null,
-      choice(el('span', { class: 'sizes' }, btn('A−', onSmaller, 'Smaller text'), btn('A+', onBigger, 'Larger text')), 'Make the text smaller or bigger.'),
-      choice(btn('How to use this site', onHelp), 'A short guide.')),
-    el('p', { class: 'muted' }, 'Other translations and study tools are in the Library.'));
+      version ? choice(btn(tr('Read a Gospel'), onGospel), tr('The life of Jesus as John tells it, in the {0}.', version.name)) : null,
+      choice(btn(tr('Find a passage'), onFind), tr('Choose a book and chapter.')),
+      onPlan ? choice(btn(tr('Follow a reading plan'), onPlan), tr('A little each day.')) : null,
+      onTopics ? choice(btn(tr('Find a topic'), onTopics), tr('Bible passages by topic.')) : null,
+      onDaily ? choice(btn(tr('Daily Light'), onDaily), tr('Morning and evening readings.')) : null,
+      onSermons ? choice(btn(tr('Read a sermon'), onSermons), tr('Sermons by C. H. Spurgeon.')) : null,
+      onMaps ? choice(btn(tr('See the maps'), onMaps), tr('Places of the Bible.')) : null,
+      choice(el('span', { class: 'sizes' }, btn('A−', onSmaller, tr('Smaller text')), btn('A+', onBigger, tr('Larger text'))), tr('Make the text smaller or bigger.')),
+      choice(btn(tr('How to use this site'), onHelp), tr('A short guide.'))),
+    el('p', { class: 'muted' }, tr('Other translations and study tools are in the Library.')));
 }

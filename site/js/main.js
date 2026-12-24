@@ -1,18 +1,19 @@
 import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
 import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero } from './core/data.js';
-import { setBooks, books, parseRef, fmtRef, step, validChapter } from './core/refs.js';
+import { setBooks, setBookNames, books, parseRef, fmtRef, step, validChapter } from './core/refs.js';
 import { load, save, hasSaved, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
 import { sameChapter, samePassage, remember, topVerse, scrollToVerse } from './core/place.js';
 import { IS_STAGE, buildInfo, otherCopy } from './core/env.js';
 import { buildLibrary } from './ui/library.js';
-import { viewerFor, BUILTIN } from './viewers/index.js';
+import { viewerFor, BUILTIN, translateBuiltin } from './viewers/index.js';
 import { sheet } from './ui/sheet.js';
 import { picker } from './ui/picker.js';
 import { help } from './ui/help.js';
 import { start } from './ui/start.js';
 import { NAMES } from './ui/books.js';
 import { defaultText, setDefault } from './ui/versions.js';
+import { bibleLanguages, detectLanguage, setReaderLang, readerLang, mineFirst, isMine, baseLang, parseTag, languageLabel, englishName, langName, setNameLanguage } from './core/lang.js';
 import { findTopic } from './viewers/reader.js';
 // phone bottom sheet for study tools, word popup, offline download, renumbering notice (app shell block)
 import { decorate as toolDecorate, showTool, closeTools, isTool, initTools } from './ui/tools.js';
@@ -22,6 +23,7 @@ import { offlineSection } from './ui/offline.js';
 import { renumberNotice } from './ui/notice.js';
 import { isPhone } from './core/phone.js';
 import { initPhone, phoneState, restoreLevel, reveal, paintReference } from './ui/phone.js';
+import { tr, uiRtl, uiLang, loadStrings, translatePage, bookNames, bookAbbreviations } from './core/i18n.js';
 
 const APP_VERSION = '3.0';
 const S = load();
@@ -157,15 +159,15 @@ function showPassage(from) {
   }
   if (target) flash(target.pane.uid);
   $('#back')?.remove();
-  const name = itemOf(live.get(back.uid)?.pane.item)?.short || itemOf(live.get(back.uid)?.pane.item)?.name || 'study';
+  const name = itemOf(live.get(back.uid)?.pane.item)?.short || itemOf(live.get(back.uid)?.pane.item)?.name || tr('study##the panel to go back to');
   document.body.append(el('div', { id: 'back', class: 'backbar' },
     el('button', { class: 'btn', type: 'button', onclick: () => {
       const { uid: u, passage } = back;
       dropBack();
       setPassage(passage);
       flash(u);
-    } }, `← Back to ${name}`),
-    el('button', { class: 'x', type: 'button', 'aria-label': 'Dismiss', onclick: dropBack }, '×')));
+    } }, tr('← Back to {0}', name)),
+    el('button', { class: 'x', type: 'button', 'aria-label': tr('Dismiss'), onclick: dropBack }, '×')));
 }
 
 // Make sure a passage chosen by name can be seen: a linked Bible must be open, and (unless only stepping on) one
@@ -178,7 +180,12 @@ function ensureReading(b, needBook, c) {
   const fits = open_.find((x) => x.pane.uid === lastBible && has(x)) || open_.find(has);
   if (fits) return fits.pane.uid;
   if (open_.length && !needBook) return null;
-  const texts = [reading(), ...['web-ob', 'kjv-ob', 'webbe', 'dra'].map(dataItem), ...itemsOf('bible', 'translation')];
+  const all = itemsOf('bible', 'translation');
+  // a chosen default first; otherwise every text in the reader's language (one may hold only one Testament); then the
+  // usual default, English, and the editions with the Apocrypha
+  const first = reading();
+  const own = S.settings.bible ? [] : mineFirst(all).filter(isMine);
+  const texts = [...(S.settings.bible || isMine(first) ? [first] : []), ...own, first, ...['kjv', 'asv', 'web-ob', 'kjv-ob', 'webbe', 'dra'].map(dataItem), ...all];
   const it = texts.find((i) => i && holds(i.id));
   return it ? open(it.id)?.uid : null;
 }
@@ -241,7 +248,7 @@ function place(p) { // first free spot: the column whose last pane ends highest
   const cols = Math.max(1, Math.floor((W - GAP) / (w + GAP)));
   let best = null;
   for (let k = 0; k < cols; k++) {
-    const x = GAP + k * (w + GAP);
+    const x = uiRtl() ? Math.max(0, W - (k + 1) * (w + GAP)) : GAP + k * (w + GAP); // the first column is where reading starts
     const y = Math.max(GAP, ...S.panes.filter((q) => q !== p && q.rect && x < q.rect.x + q.rect.w && x + w > q.rect.x).map((q) => q.rect.y + q.rect.h + GAP));
     if (!best || y < best.y) best = { x, y };
   }
@@ -312,7 +319,7 @@ function mountPane(p) {
     persist();
   }, 'lk');
   const paintLink = () => {
-    const label = p.linked ? 'Moves along with your reading. Select to keep this panel where it is.' : 'Staying where it is. Select to move along with your reading again.';
+    const label = p.linked ? tr('Moves along with your reading. Select to keep this panel where it is.') : tr('Staying where it is. Select to move along with your reading again.');
     linkBtn.title = label;
     linkBtn.setAttribute('aria-label', label);
     linkBtn.setAttribute('aria-pressed', !p.linked);
@@ -330,11 +337,11 @@ function mountPane(p) {
     fit();
     persist();
   };
-  const head = el('header', { class: 'phead', title: 'Drag to move' }, el('h2', {}, it.name), passageAware ? linkBtn : null,
-    iconButton('wide', 'Change size: small, medium, large, full width', cycleSize),
-    iconButton('min', 'Collapse or expand', () => { p.min = !p.min; root.classList.toggle('min', !!p.min); fit(); persist(); }),
-    iconButton('close', `Close ${it.name}`, () => close(p.uid)));
-  const grip = el('div', { class: 'grip', title: 'Drag to resize' });
+  const head = el('header', { class: 'phead', title: tr('Drag to move') }, el('h2', {}, it.name), passageAware ? linkBtn : null,
+    iconButton('wide', tr('Change size: small, medium, large, full width'), cycleSize, 'sizebtn'),
+    iconButton('min', tr('Collapse or expand'), () => { p.min = !p.min; root.classList.toggle('min', !!p.min); fit(); persist(); }, 'minbtn'),
+    iconButton('close', tr('Close {0}', it.name), () => close(p.uid)));
+  const grip = el('div', { class: 'grip', title: tr('Drag to resize') });
   const root = el('section', { class: `pane t-${it.type}${isText(it) ? '' : ' tool'}${p.min ? ' min' : ''}`, dataset: { uid: p.uid }, 'aria-label': it.name }, head, bar, body, grip);
   root.addEventListener('pointerdown', () => { root.style.zIndex = ++zTop; if (isText(it)) lastBible = p.uid; });
   root.addEventListener('keydown', (e) => {
@@ -454,15 +461,15 @@ function showSheet(title, body) {
   const d = sheet(title, body, closeOverlay);
   openOverlay(d.remove);
 }
-const showHelp = () => showSheet('Help', help());
+const showHelp = () => showSheet(tr('Help'), help());
 function showBooks() {
   noteTop(); // so the list of recent passages is up to date
-  const typed = el('input', { type: 'text', list: 'booklist', placeholder: 'Go to a passage, e.g. John 3:16', 'aria-label': 'Go to a passage', autocomplete: 'off' });
+  const typed = el('input', { type: 'text', list: 'booklist', placeholder: tr('Go to a passage, e.g. John 3:16'), 'aria-label': tr('Go to a passage'), autocomplete: 'off' });
   const goTo = isPhone() ? el('form', { class: 'picker-goto', onsubmit: (e) => {
     e.preventDefault();
     closeOverlay();
     settled(() => { $('#ref').value = typed.value; $('#goto').requestSubmit(); });
-  } }, typed, el('button', { class: 'btn', type: 'submit' }, 'Go')) : null;
+  } }, typed, el('button', { class: 'btn', type: 'submit' }, tr('Go'))) : null;
   const books_ = picker({
     passage: S.passage,
     recent: S.recent,
@@ -476,7 +483,7 @@ function showBooks() {
       if (resume && r.v > 1) restoreTop(r);
     },
   });
-  showSheet('Books of the Bible', goTo ? el('div', {}, goTo, books_) : books_);
+  showSheet(tr('Books of the Bible'), goTo ? el('div', {}, goTo, books_) : books_);
 }
 
 // ---- chrome ------------------------------------------------------------------------------------------------
@@ -511,10 +518,10 @@ function paintChrome() {
 function linkBar() {
   $('#linkbar')?.remove();
   if (!visit?.panes && !visit?.passage) return;
-  const bar = el('div', { id: 'linkbar', class: 'linkbar', role: 'region', 'aria-label': 'You opened a link' });
+  const bar = el('div', { id: 'linkbar', class: 'linkbar', role: 'region', 'aria-label': tr('You opened a link') });
   const btn = (label, fn) => el('button', { class: 'btn', type: 'button', onclick: fn }, label);
   const mine = visit.passage && (visit.place || visit.passage);
-  const resume = mine && btn(`Continue where you left off: ${fmtRef(mine)}`, () => {
+  const resume = mine && btn(tr('Continue where you left off: {0}', fmtRef(mine)), () => {
     if (visit.panes) resume.remove();
     else bar.remove();
     const uidv = setPassage({ b: mine.b, c: mine.c, v: null }) || readingPane()?.pane.uid;
@@ -522,17 +529,72 @@ function linkBar() {
     if (uidv) flash(uidv);
     if (mine.v > 1) restoreTop(mine);
   });
-  const parts = [el('span', {}, visit.panes ? 'This link arranged the screen its own way. Your own layout is kept for next time.' : 'You opened a link.'), resume];
+  const parts = [el('span', {}, visit.panes ? tr('This link arranged the screen its own way. Your own layout is kept for next time.') : tr('You opened a link.')), resume];
   if (visit.panes) {
     parts.push(
-      btn('Use my layout now', () => {
+      btn(tr('Use my layout now'), () => {
         store();
         history.replaceState(null, '', `${location.pathname}${location.search || ''}`);
         location.reload();
       }),
-      btn('Keep this layout', () => { delete visit.panes; persist(); linkBar(); }));
+      btn(tr('Keep this layout'), () => { delete visit.panes; persist(); linkBar(); }));
   }
-  bar.append(...parts.filter(Boolean), el('button', { class: 'x', type: 'button', 'aria-label': 'Dismiss', onclick: () => bar.remove() }, '×'));
+  bar.append(...parts.filter(Boolean), el('button', { class: 'x', type: 'button', 'aria-label': tr('Dismiss'), onclick: () => bar.remove() }, '×'));
+  $('.top')?.after?.(bar);
+}
+
+// ---- the reader's language ---------------------------------------------------------------------------------
+const preferred = () => (navigator.languages?.length ? [...navigator.languages] : [navigator.language]).filter(Boolean);
+let linkArranged = false; // the panes came from someone's link, so a change of language leaves them alone
+
+// Settles settings.lang once, before anything is drawn. A first visit takes the browser's language and asks about it;
+// a reader who was here before this setting existed stays in English, as they were.
+function initLanguage(items, returning) {
+  const available = bibleLanguages(items);
+  if (!S.settings.lang && !returning) S.settings.langAsk = true;
+  if (!available.includes(S.settings.lang)) S.settings.lang = (S.settings.langAsk && detectLanguage(preferred(), available)) || 'en';
+  setReaderLang(S.settings.lang, preferred());
+}
+
+// A reload redraws every list in the new order. Saved panes and place are kept.
+function chooseLanguage(lang) {
+  delete S.settings.langAsk;
+  if (lang === S.settings.lang) { persist(); return; }
+  const before = reading()?.id;
+  S.settings.lang = lang;
+  setReaderLang(lang, preferred());
+  // a default Bible chosen in another language would override the new one
+  if (S.settings.bible && baseLang(dataItem(S.settings.bible)?.lang) !== parseTag(lang).base) { delete S.settings.bible; setDefault(null); }
+  // on a first visit, the Bible the program opened by itself follows the choice
+  const only = S.panes.length === 1 ? S.panes[0] : null;
+  const next = reading()?.id;
+  if (only && !linkArranged && only.item === before && next !== before && dataItem(next)?.books?.includes(S.passage.b)) { only.item = next; delete only.cfg.layers; }
+  store();
+  history.replaceState(null, '', address());
+  location.reload();
+}
+
+const languageSelect = (props) => el('select', props,
+  ...bibleLanguages(itemsOf('bible', 'translation')).map((t) => el('option', { value: t, selected: t === readerLang() }, languageLabel(t))));
+
+// A language's name for a sentence of ours, in the language of the labels.
+const nameHere = (tag) => (uiLang() === 'en' ? englishName(tag) : langName(tag));
+
+// First visit: say which language was found and let the reader change it.
+function languageBar() {
+  $('#langbar')?.remove();
+  if (!S.settings.langAsk) return;
+  const lang = readerLang();
+  const texts = itemsOf('bible', 'translation').filter(isMine);
+  const wanted = parseTag(preferred()[0]).base;
+  let note = tr('Choose the language of your Bible.');
+  if (wanted && parseTag(lang).base !== wanted) note = tr('There is no Bible in {0} here yet, so {1} is shown.', nameHere(wanted), nameHere(lang));
+  else if (lang !== 'en' && !texts.some((t) => t.books?.includes('John'))) note = tr('The {0} text here has no New Testament, so that opens in English.', nameHere(lang));
+  const select = languageSelect({ id: 'langpick' });
+  const bar = el('div', { id: 'langbar', class: 'linkbar', role: 'region', 'aria-label': tr('Your language') },
+    el('label', { for: 'langpick' }, note), select,
+    el('button', { class: 'btn', type: 'button', onclick: () => { const v = select.value; bar.remove(); chooseLanguage(v); } }, tr('Use this language')),
+    el('span', { class: 'muted' }, tr('You can change it later in Settings.')));
   $('.top')?.after?.(bar);
 }
 
@@ -540,23 +602,24 @@ function buildSettings() {
   const panel = $('#settings-panel');
   const side = (v, label) => el('label', {}, el('input', { type: 'radio', name: 'side', value: v, checked: S.settings.side === v, onchange: () => { S.settings.side = v; applySettings(); persist(); } }), ` ${label}`);
   panel.replaceChildren(
-    el('h2', {}, 'Settings'),
-    el('label', { class: 'row' }, 'Default Bible', el('select', { onchange: (e) => { S.settings.bible = e.target.value; setDefault(S.settings.bible); persist(); } },
-      ...itemsOf('bible', 'translation').filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
-    el('label', { class: 'row' }, el('input', { type: 'checkbox', checked: S.settings.hold !== false, onchange: (e) => { S.settings.hold = e.target.checked; persist(); } }), ' Press and hold a word to define it'),
+    el('h2', {}, tr('Settings')),
+    el('label', { class: 'row' }, tr('Language'), languageSelect({ onchange: (e) => chooseLanguage(e.target.value) })),
+    el('label', { class: 'row' }, tr('Default Bible'), el('select', { onchange: (e) => { S.settings.bible = e.target.value; setDefault(S.settings.bible); persist(); } },
+      ...mineFirst(itemsOf('bible', 'translation')).filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
+    el('label', { class: 'row' }, el('input', { type: 'checkbox', checked: S.settings.hold !== false, onchange: (e) => { S.settings.hold = e.target.checked; persist(); } }), tr(' Press and hold a word to define it')),
     offlineSection(),
-    el('fieldset', {}, el('legend', {}, 'Library position'), side('right', 'Right'), side('left', 'Left')),
-    el('div', { class: 'row' }, el('span', {}, 'Text size'),
-      el('button', { class: 'btn', type: 'button', 'aria-label': 'Smaller text', onclick: () => resize(-0.1) }, 'A−'),
-      el('button', { class: 'btn', type: 'button', 'aria-label': 'Larger text', onclick: () => resize(0.1) }, 'A+')),
-    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); setSettings(false); } }, 'Tidy up the panels'),
-      el('button', { class: 'btn', type: 'button', onclick: showHelp }, 'Help')),
+    el('fieldset', {}, el('legend', {}, tr('Library position')), side('right', tr('Right')), side('left', tr('Left'))),
+    el('div', { class: 'row' }, el('span', {}, tr('Text size')),
+      el('button', { class: 'btn', type: 'button', 'aria-label': tr('Smaller text'), onclick: () => resize(-0.1) }, 'A−'),
+      el('button', { class: 'btn', type: 'button', 'aria-label': tr('Larger text'), onclick: () => resize(0.1) }, 'A+')),
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { tidy(); setSettings(false); } }, tr('Tidy up the panels')),
+      el('button', { class: 'btn', type: 'button', onclick: showHelp }, tr('Help'))),
     el('button', { class: 'btn', type: 'button', onclick: () => {
-      if (!window.confirm('Start over? This closes every panel, forgets your place and recent passages, and goes back to the first screen and settings.\n\nYour notes and highlights are kept.')) return;
+      if (!window.confirm(tr('Start over? This closes every panel, forgets your place and recent passages, and goes back to the first screen and settings.\n\nYour notes and highlights are kept.'))) return;
       localStorage.removeItem(WS_KEY);
       history.replaceState(null, '', `${location.pathname}${location.search || ''}`);
       location.reload();
-    } }, 'Start over'),
+    } }, tr('Start over')),
     el('p', { class: 'muted', id: 'about-build', hidden: true }));
 }
 
@@ -570,7 +633,7 @@ function wire() {
       findTopic(typed).then((t) => { // "worry", "grief": open that Bible topic
         if (t && open(t.item)) { bus.emit('guide:open', t); return; }
         $('#ref').setAttribute('aria-invalid', 'true');
-        toast(`Could not find “${typed}”. Try a form like John 3:16.`);
+        toast(tr('Could not find “{0}”. Try a form like John 3:16.', typed));
       });
     }
   });
@@ -578,7 +641,7 @@ function wire() {
   const stepBy = (dir) => { const r = step(S.passage, dir); if (r) setPassage(r, null, { needBook: false }); };
   $('#prev').onclick = () => stepBy(-1);
   $('#next').onclick = () => stepBy(1);
-  $('#share').onclick = () => copy(location.href, 'Link to what you see copied');
+  $('#share').onclick = () => copy(location.href, tr('Link to what you see copied'));
   $('#booksbtn').onclick = showBooks;
   $('#backbtn').onclick = () => history.back();
   $('#libbtn').onclick = (e) => {
@@ -691,7 +754,6 @@ async function showEnvironment() {
   if (!M.books.length) throw new Error('the last build found no Bible text');
   for (const b of M.books) if (NAMES[b.id]) b.name = NAMES[b.id];
   setBooks(M.books);
-  $('#booklist').replaceChildren(...M.books.map((b) => el('option', { value: b.name })));
   const known = (p) => !!p && M.books.some((b) => b.id === p.b) && (p.c !== 0 || validChapter(p));
   const h = fromHash(location.hash);
   const linked = known(h.passage) ? h.passage : null;
@@ -699,6 +761,15 @@ async function showEnvironment() {
   const arriving = !own || own.visit; // by a link or a bookmark
   const returning = hasSaved();
   const mine = JSON.parse(JSON.stringify({ panes: S.panes, passage: S.passage, place: S.place }));
+  initLanguage(M.items, returning);
+  await loadStrings(readerLang()); // the reader's language, before anything is drawn
+  if (uiLang() !== 'en') {
+    setBookNames(bookNames(), bookAbbreviations());
+    setNameLanguage(uiLang());
+    translateBuiltin();
+    translatePage();
+  }
+  $('#booklist').replaceChildren(...M.books.map((b) => el('option', { value: b.name })));
   if (history.scrollRestoration) history.scrollRestoration = 'manual';
   depth = own?.n || 0;
   if (known(own?.at)) S.passage = own.at;
@@ -730,6 +801,7 @@ async function showEnvironment() {
     }
   }
 
+  linkArranged = !!visit?.panes || (!!h.open && !returning);
   console.info(`The Bible, app version ${APP_VERSION}`);
   panesEl.replaceChildren();
   applySettings();
@@ -737,7 +809,7 @@ async function showEnvironment() {
   lib = buildLibrary($('#library'), { S, save: persist, open, addToBible, isOpen: (id) => S.panes.some((p) => p.item === id), help: showHelp });
   initPhone({
     panes: panesEl, close, push, settled, goBack, openOverlay, closeOverlay, overlayDone, books: showBooks, help: showHelp,
-    tabName: (u) => { const it = itemOf(live.get(u)?.pane.item); return it === lexicon('strongs') ? 'Word' : it?.short || it?.name || 'Panel'; },
+    tabName: (u) => { const it = itemOf(live.get(u)?.pane.item); return it === lexicon('strongs') ? tr('Word') : it?.short || it?.name || tr('Panel'); },
     library: () => $('#libbtn').click(),
     reference: () => paintReference(fmtRef(S.passage)),
     relayout: () => { for (const p of S.panes) applyRect(p); fit(); },
@@ -758,6 +830,7 @@ async function showEnvironment() {
   });
   persist();
   linkBar();
+  languageBar();
   if (near) {
     S.place = top;
     if (top.v > 1) restoreTop(top);
@@ -771,11 +844,12 @@ async function showEnvironment() {
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((reg) => {
     new PerformanceObserver((list) => reg.active.postMessage({ keep: list.getEntries().map((e) => e.name) })).observe({ type: 'resource', buffered: true });
   }).catch(() => {});
-})().catch((err) => {
+})().catch(async (err) => {
   console.error(err);
+  if (uiLang() === 'en') await loadStrings(S.settings.lang);
   const developer = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   panesEl.replaceChildren(el('section', { class: 'welcome', role: 'alert' },
-    el('h2', {}, 'Could not load, check your connection'),
-    el('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, 'Retry'),
+    el('h2', {}, tr('Could not load, check your connection')),
+    el('button', { class: 'btn', type: 'button', onclick: () => location.reload() }, tr('Retry')),
     developer ? el('p', { class: 'muted' }, `Developer: ${err.message}. If site/data/ is missing or old, run python3 scripts/build.py.`) : null));
 });

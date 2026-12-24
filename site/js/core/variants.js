@@ -1,5 +1,6 @@
 // Notes on major textual variants, shown from the verse menu. Data: site/variants/variants.json (source and licence inside).
 import { el } from './dom.js';
+import { tr } from './i18n.js';
 
 let data = [];
 const ready = fetch('variants/variants.json').then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) data = j.variants; }).catch(() => {});
@@ -18,8 +19,8 @@ export async function show(x) {
     el('h3', {}, x.title),
     el('p', {}, x.summary),
     el('p', { class: 'muted' }, meta.review),
-    el('p', { class: 'muted' }, `Source: ${meta.source} Licence: ${meta.license}.`),
-    el('button', { class: 'btn', type: 'button', onclick: () => d.close() }, 'Close'));
+    el('p', { class: 'muted' }, tr('Source: {0} Licence: {1}.', meta.source, meta.license)),
+    el('button', { class: 'btn', type: 'button', onclick: () => d.close() }, tr('Close')));
   d.addEventListener('close', () => d.remove());
   document.body.append(d);
   d.showModal();

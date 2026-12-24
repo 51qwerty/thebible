@@ -85,7 +85,7 @@ References are English (KJV) everywhere: passages, highlights, notes, cross refe
 
 `config/sources.json` pins each upstream repository to a commit and records its license, credit, and notes. The files that the build uses are committed under `sources/`. `sources.py` converts them into the site's format, and the converted output is committed too. Readers can see where each text comes from, and a text can't change without a commit.
 
-Only languages that have been checked get word lookups. Other text isn't clickable, because a Strong's lookup would be wrong.
+Every word of a Bible can be tapped. A word is matched to a Strong's number only from the text's own checked tags or, in untagged English, from the King James usage lists. In other languages the reader is given the verse's Hebrew or Greek words to choose from, and nothing is matched.
 
 ## Stage and production
 

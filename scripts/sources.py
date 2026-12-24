@@ -577,7 +577,7 @@ def cmd_notices(a):
             "Raw TEI files are kept in `sources/background/` (`scripts/import_background.py`).", ""]
     for p in sorted(CONTENT.glob("background/*/meta.json")):
         m = json.loads(p.read_text(encoding="utf-8"))
-        if m.get("managed") == "ccel":  # listed in the CCEL section below
+        if m.get("managed") != "background":  # CCEL works are listed below, others by unlisted_lines
             continue
         out.append(f"- **{m['name']}.** [{m['license']}]({m['license_url']}). {m['attribution']} Source: {m['source_url']} at `{m['commit'][:12]}` "
                    "(also OpenGreekAndLatin/First1KGreek).")

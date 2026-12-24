@@ -658,6 +658,7 @@ These works come from the Christian Classics Ethereal Library (https://ccel.org)
 
 ## Other texts
 
+- **1 Enoch (the Book of Enoch)** (`enoch`). Public domain. The Book of Enoch, translated by R. H. Charles, with an introduction by W. O. E. Oesterley (S.P.C.K., 1917). Public domain. Digital text: Project Gutenberg eBook #77935. Source: https://www.gutenberg.org/ebooks/77935
 - **Brenton Septuagint (English, updated spelling)** (`brenton`). [Public domain; CC0 for the 2020 spelling and formatting update](https://creativecommons.org/publicdomain/zero/1.0/). Sir Lancelot C. L. Brenton, The Septuagint Version of the Old Testament (1851); spelling and formatting update by Adam Boyd (2020), via eBible.org. Source: https://ebible.org/englxxup/
 - **World English Bible (Free Bible Software Group file)** (`web`). Public domain. OSIS file from the Free Bible Software Group (Unbound Bible); its rights tag states the text is in the public domain. Which printed edition it follows is not stated. Source: https://github.com/lookitscook/osis-bibles/blob/b9f3dbec9f28c2f206d619551acb3b2b201e50da/en/web.xml
 - **Young's Literal Translation** (`ylt`). Public domain. OSIS file from the Free Bible Software Group (Unbound Bible); its rights tag states the text is in the public domain. Which printed edition it follows is not stated. Source: https://github.com/lookitscook/osis-bibles/blob/b9f3dbec9f28c2f206d619551acb3b2b201e50da/en/ylt.xml

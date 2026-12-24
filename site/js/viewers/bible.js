@@ -1,13 +1,13 @@
 import { el, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
-import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, wordDicts } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
-import { htmlLang, isRtl, baseLang } from '../core/lang.js';
+import { htmlLang, isRtl, baseLang, mineFirst } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
 import * as study from './bible-study.js';
@@ -139,7 +139,7 @@ export default {
       const sel = el('select', { class: 'addsel', 'aria-label': 'Add a text to this view', onchange: (e) => { addLayer(e.target.value); } },
         el('option', { value: '' }, '+ Add text'),
         ...groups.map(([t, label]) => {
-          const list = itemsOf(t).filter((i) => !cfg.layers.includes(i.id));
+          const list = mineFirst(itemsOf(t)).filter((i) => !cfg.layers.includes(i.id));
           return list.length ? el('optgroup', { label }, ...list.map((i) => el('option', { value: i.id }, i.name))) : null;
         }));
       return sel;
@@ -175,18 +175,13 @@ export default {
       iconButton('share', 'Share this passage', (e) => selection.shareChapter(e.currentTarget), 'sharebtn'));
     const go = (r) => r && ctx.goto(r);
 
-    // Plain words are worth clicking only where a dictionary can answer.
-    const clickable = (it) => baseLang(it.lang) === 'en' || wordDicts(it.lang).length > 0;
-
     function words(v, r, red, supplied) {
       const f = document.createDocumentFragment();
       const isRed = (k) => red === 1 || (Array.isArray(red) && red.some(([a, z]) => k >= a && k < z));
       const mk = (t, k, s = '', extra = {}) => el('span', { class: `w${cfg.red && isRed(k) ? ' red' : ''}${supplied?.some(([a, z]) => k >= a && k < z) ? ' supplied' : ''}`, dataset: { l: r.id, s, ...extra } }, t);
       if (isTokens(v)) {
         v.forEach((t, k) => f.append(mk(t[0], k, t[2] || '', isOrig(r.it) ? study.wordData(t) : {}), (t[1] || '') + (t[1] && t[1].endsWith(MAQAF) ? '' : ' ')));
-      } else if (!clickable(r.it) && !(red === 1 || Array.isArray(red))) {
-        f.append(v); // no word data for this language: plain text, not thousands of clickable spans
-      } else {
+      } else { // every word can be tapped: with or without a dictionary, Word Study lists the verse's Hebrew or Greek
         let i = 0;
         v.split(WORD).forEach((s, j) => (j % 2 ? f.append(mk(s, i++)) : f.append(s)));
       }
@@ -275,7 +270,7 @@ export default {
                 el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? 'How this word is rendered in this verse' : 'Dictionary meaning (no matching English word found in this verse)' }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
-            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : null, title: !isTokens(v) && !clickable(r.it) && v != null ? 'There is no dictionary for this language yet. Word lookups also work in texts with Strong’s numbers.' : null });
+            const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : null });
             if (live.length > 1) line.append(el('span', { class: 'tag' }, r.it.short));
             if (ownTag) line.append(ownTag);
             const arc = isOrig(r.it) && study.aramaicTag(v, r.it.lang);

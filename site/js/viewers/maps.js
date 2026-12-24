@@ -5,6 +5,7 @@ import { refList } from '../ui/reflist.js';
 import * as bus from '../core/bus.js';
 import { googleMapsUrl, osmUrl } from '../core/placeindex.js';
 import { fmtRef, parseOsis, books } from '../core/refs.js';
+import { ownText } from '../ui/versions.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}, ...kids) => {
@@ -255,7 +256,7 @@ export default {
         return;
       }
       const outside = sel.lon < W || sel.lon > E || sel.lat < S || sel.lat > N;
-      const layer = itemsOf('bible')[0]?.id;
+      const layer = (ownText(itemsOf('bible', 'translation')) || itemsOf('bible')[0])?.id;
       const refs = sel.refs || [];
       info.replaceChildren(...[...note, el('h3', {}, sel.name), el('p', {}, sel.desc || ''), ...proposalNotes(sel),
         el('p', {}, 'Open in ', el('a', { href: googleMapsUrl(sel), target: '_blank', rel: 'noopener noreferrer' }, 'Google Maps'), ' · ', el('a', { href: osmUrl(sel), target: '_blank', rel: 'noopener noreferrer' }, 'OpenStreetMap'), ' (opens another site)'),

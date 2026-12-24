@@ -36,7 +36,7 @@ eq('Urdu in Devanagari script', isRtl('ur', 'Deva'), false);
 import { readFileSync } from 'node:fs';
 const src = readFileSync(new URL('../site/js/ui/library.js', import.meta.url), 'utf8');
 const open = Object.fromEntries([...src.matchAll(/(\w+): \[([^\]]*)\]/g)].filter((m) => /OPEN_LANGS/.test(src.slice(m.index - 120, m.index))).map((m) => [m[1], m[2]]));
-for (const k of ['bible', 'word', 'topic']) eq(`OPEN_LANGS ${k} has en`, /'en'/.test(open[k] || ''), true);
+for (const k of ['bible', 'word', 'topic', 'serm']) eq(`OPEN_LANGS ${k} has en`, /'en'/.test(open[k] || ''), true);
 
 if (bad) { console.log(`${bad} failed`); process.exit(1); }
 console.log('library tests passed');

@@ -1,3 +1,5 @@
+import { tr, uiRtl } from './i18n.js';
+
 export const MIME = 'text/x-thebible-item';
 export const $ = (s, r = document) => r.querySelector(s);
 
@@ -37,6 +39,7 @@ const ICONS = {
   share: 'M4 12v7h16v-7M12 3v12M8 7l4-4 4 4',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.6v.4',
 };
+const MIRROR = { prev: 'next', next: 'prev' }; // arrows point the other way on a right-to-left page
 export function icon(name, label) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24');
@@ -49,7 +52,7 @@ export function icon(name, label) {
   s.setAttribute('stroke-linejoin', 'round');
   s.setAttribute('aria-hidden', 'true');
   const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  p.setAttribute('d', ICONS[name]);
+  p.setAttribute('d', ICONS[(uiRtl() && MIRROR[name]) || name]);
   s.append(p);
   return s;
 }
@@ -64,6 +67,6 @@ export function toast(msg) {
   setTimeout(() => t.remove(), 2200);
 }
 
-export const copy = async (text, ok = 'Copied') => {
-  try { await navigator.clipboard.writeText(text); toast(ok); } catch { toast('Copy is not available in this browser'); }
+export const copy = async (text, ok = tr('Copied')) => {
+  try { await navigator.clipboard.writeText(text); toast(ok); } catch { toast(tr('Copy is not available in this browser')); }
 };

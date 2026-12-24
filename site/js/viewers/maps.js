@@ -6,6 +6,7 @@ import * as bus from '../core/bus.js';
 import { googleMapsUrl, osmUrl } from '../core/placeindex.js';
 import { fmtRef, parseOsis, books } from '../core/refs.js';
 import { ownText } from '../ui/versions.js';
+import { tr, trn, trx, textAttrs } from '../core/i18n.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const s = (tag, a = {}, ...kids) => {
@@ -22,21 +23,22 @@ const names = (p) => [p.name, ...(p.alt || [])];
 const usedId = (p) => p.ids?.find((x) => x.use); // the OpenBible identification the marker is drawn from
 const hint = (p) => {
   const u = usedId(p);
-  return `${p.name}${u ? `: source score ${u.s}; ${p.ids.length} proposed identification${p.ids.length === 1 ? '' : 's'}` : ''}${p.unsure ? '; position uncertain' : ''}`;
+  const what = u ? trn(p.ids.length, '{0}: source score {1}; {2} proposed identification', '{0}: source score {1}; {2} proposed identifications', p.name, u.s, p.ids.length) : p.name;
+  return p.unsure ? tr('{0}; position uncertain', what) : what;
 };
 
 // The source's proposals and scores. The quoted words are from the source's readme.
 function proposalNotes(p) {
   const u = usedId(p);
-  if (!u) return [el('p', { class: 'muted' }, 'Theographic Bible Metadata: one position, no score.')];
+  if (!u) return [el('p', { class: 'muted' }, tr('Theographic Bible Metadata: one position, no score.'))];
   const n = p.ids.length;
   return [
-    el('p', {}, el('strong', {}, p.unsure ? 'Uncertain position. ' : ''), `Marker: ${u.at || u.d} (source score ${u.s}).`,
-      p.ids[0].s > u.s ? ' A higher-scored proposal has no position in the data.' : ''),
-    el('details', { open: n > 1 && n <= 6 }, el('summary', {}, n === 1 ? '1 proposed identification' : `${n} proposed identifications`),
-      el('ol', {}, ...p.ids.map((x) => el('li', {}, `${x.d}: score ${x.s}`, x.use ? el('strong', {}, ' (marker)') : null,
-        x.to ? el('div', { class: 'muted' }, `Location${x.to.length === 1 ? '' : 's'} in the source: ${x.to.join('; ')}`) : null))),
-      el('p', { class: 'muted' }, 'Score: OpenBible.info time_total (CC BY 4.0). Its documentation: “best viewed as a fraction of 1000, where 1000 represents very high confidence”. Published opinion, not archaeological proof.')),
+    el('p', {}, el('strong', {}, p.unsure ? tr('Uncertain position. ') : ''), tr('Marker: {0} (source score {1}).', u.at || u.d, u.s),
+      p.ids[0].s > u.s ? ` ${tr('A higher-scored proposal has no position in the data.')}` : ''),
+    el('details', { open: n > 1 && n <= 6 }, el('summary', {}, trn(n, '{0} proposed identification', '{0} proposed identifications', n)),
+      el('ol', {}, ...p.ids.map((x) => el('li', {}, tr('{0}: score {1}', x.d, x.s), x.use ? el('strong', {}, ` ${tr('(marker)')}`) : null,
+        x.to ? el('div', { class: 'muted' }, trn(x.to.length, 'Location in the source: {0}', 'Locations in the source: {0}', x.to.join('; '))) : null))),
+      el('p', { class: 'muted' }, tr('Score: OpenBible.info time_total (CC BY 4.0). Its documentation: “best viewed as a fraction of 1000, where 1000 represents very high confidence”. Published opinion, not archaeological proof.'))),
   ];
 }
 
@@ -89,9 +91,9 @@ export default {
       if (r.kind === 'lines') return r.lines[seg.line].map(([lo, la]) => [lo, la]);
       return [seg.from, seg.to].map((id) => byId.get(id)).filter(Boolean).map((p) => [p.lon, p.lat]);
     };
-    const nameOf = (r, x) => (r.kind === 'lines' ? x : byId.get(x)?.name) || 'a place not on this map';
+    const nameOf = (r, x) => (r.kind === 'lines' ? x : byId.get(x)?.name) || tr('a place not on this map');
     // A derived route pairs places in the order the text mentions them: do not word it as a journey from one to the other.
-    const segText = (r, seg) => `${nameOf(r, seg.from)}${r.derived ? ', then ' : ' to '}${nameOf(r, seg.to)}`;
+    const segText = (r, seg) => (r.derived ? tr('{0}, then {1}', nameOf(r, seg.from), nameOf(r, seg.to)) : tr('{0} to {1}', nameOf(r, seg.from), nameOf(r, seg.to)));
     const runText = (rs) => {
       const [a, z] = (rs[0] || '').split('-');
       return a ? fmtRef(parseOsis(a)) + (z ? `–${fmtRef(parseOsis(z))}` : '') + (rs.length > 1 ? ` +${rs.length - 1}` : '') : '';
@@ -121,20 +123,20 @@ export default {
       if (showRegions) await loadRegions();
       described = undefined;
       draw();
-    } }), 'Region outlines');
-    const mentionToggle = el('label', { class: 'tog', hidden: true }, el('input', { type: 'checkbox', onchange: (e) => { showMention = e.target.checked; described = undefined; draw(); } }), 'Order of mention');
-    const routeSel = el('select', { 'aria-label': 'Show a journey', onchange: (e) => {
+    } }), tr('Region outlines'));
+    const mentionToggle = el('label', { class: 'tog', hidden: true }, el('input', { type: 'checkbox', onchange: (e) => { showMention = e.target.checked; described = undefined; draw(); } }), tr('Order of mention'));
+    const routeSel = el('select', { 'aria-label': tr('Show a journey'), onchange: (e) => {
       route = jr.routes.find((r) => r.id === e.target.value) || null;
       if (route) { const pts = route.segs.flatMap((sg) => ends(route, sg)); if (pts.length) fitTo(bbox(pts)); }
       described = undefined;
       draw();
-    } }, el('option', { value: '' }, 'No journey'));
+    } }, el('option', { value: '' }, tr('No journey')));
     async function loadRegions() {
       const files = [...new Set(places.filter((p) => p.geo && (!foc || foc.ids.has(p.id))).map((p) => p.geo))].filter((f) => !regions.has(f));
       await Promise.all(files.slice(0, 40).map(async (f) => regions.set(f, await getRegion(it.id, f))));
     }
 
-    const svg = s('svg', { class: 'map', role: 'img', 'aria-label': `Map: ${it.name}` });
+    const svg = s('svg', { class: 'map', role: 'img', 'aria-label': tr('Map: {0}', it.name) });
     const list = el('ul', { class: 'plist' });
     const info = el('div', { class: 'pinfo' });
     const count = el('p', { class: 'muted' });
@@ -145,14 +147,14 @@ export default {
       draw();
     };
     bar.append(el('div', { class: 'searchbar' },
-      el('input', { type: 'search', placeholder: 'Find a place', 'aria-label': 'Find a place', oninput: (e) => { q = e.target.value.toLowerCase(); draw(); } }),
-      el('label', { class: 'tog' }, el('input', { type: 'checkbox', onchange: (e) => { here = e.target.checked; draw(); } }), 'Only this chapter'),
+      el('input', { type: 'search', placeholder: tr('Find a place'), 'aria-label': tr('Find a place'), oninput: (e) => { q = e.target.value.toLowerCase(); draw(); } }),
+      el('label', { class: 'tog' }, el('input', { type: 'checkbox', onchange: (e) => { here = e.target.checked; draw(); } }), tr('Only this chapter')),
       routeSel, regionToggle, mentionToggle,
-      el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom in', onclick: () => zoom(0.6) }, '+'),
-      el('button', { class: 'btn', type: 'button', 'aria-label': 'Zoom out', onclick: () => zoom(1.6) }, '−'),
-      el('button', { class: 'btn', type: 'button', onclick: () => { vb = { ...full }; draw(); } }, 'Reset')));
-    host.append(svg, el('p', { class: 'muted' }, 'Hollow marker: uncertain position (score below 500, this site’s threshold, or a rough Theographic position).'), info, count, list);
-    if (it.attribution) host.append(el('p', { class: 'muted' }, `${it.attribution} Coastlines and lakes are modern and may differ from ancient ones.`));
+      el('button', { class: 'btn', type: 'button', 'aria-label': tr('Zoom in'), onclick: () => zoom(0.6) }, '+'),
+      el('button', { class: 'btn', type: 'button', 'aria-label': tr('Zoom out'), onclick: () => zoom(1.6) }, '−'),
+      el('button', { class: 'btn', type: 'button', onclick: () => { vb = { ...full }; draw(); } }, tr('Reset'))));
+    host.append(svg, el('p', { class: 'muted' }, tr('Hollow marker: uncertain position (score below 500, this site’s threshold, or a rough Theographic position).')), info, count, list);
+    if (it.attribution) host.append(el('p', { class: 'muted' }, `${it.attribution} `, tr('Coastlines and lakes are modern and may differ from ancient ones.')));
 
     const inChapter = (p) => {
       const c = ctx.passage();
@@ -183,7 +185,7 @@ export default {
             const t = f.geometry?.type;
             const rings = t === 'Polygon' ? [f.geometry.coordinates] : t === 'MultiPolygon' ? f.geometry.coordinates : [];
             for (const poly of rings) {
-              parts.push(s('path', { d: poly.map((ring) => `M${ring.map(([lo, la]) => `${X(lo)},${Y(la)}`).join('L')}Z`).join(''), class: 'area', style: 'fill:#8a5a00;stroke:#8a5a00;fill-opacity:.1', 'fill-rule': 'evenodd', 'stroke-width': u * 0.12 }, s('title', {}, `${p.name}: outline from OpenBible.info`)));
+              parts.push(s('path', { d: poly.map((ring) => `M${ring.map(([lo, la]) => `${X(lo)},${Y(la)}`).join('L')}Z`).join(''), class: 'area', style: 'fill:#8a5a00;stroke:#8a5a00;fill-opacity:.1', 'fill-rule': 'evenodd', 'stroke-width': u * 0.12 }, s('title', {}, tr('{0}: outline from OpenBible.info', p.name))));
             }
             if (t === 'LineString') parts.push(s('polyline', { points: f.geometry.coordinates.map(([lo, la]) => `${X(lo)},${Y(la)}`).join(' '), class: 'area', style: 'fill:none;stroke:#8a5a00', 'stroke-width': u * 0.2 }));
           }
@@ -191,7 +193,7 @@ export default {
       }
       if (foc?.scope && showMention) {
         const mp = mentionOrder(places.filter((p) => foc.ids.has(p.id)), foc.scope, order);
-        if (mp.length > 1) parts.push(s('polyline', { points: mp.map((p) => `${X(p.lon)},${Y(p.lat)}`).join(' '), class: 'route', style: 'stroke:#666', 'stroke-width': u * 0.2, 'stroke-dasharray': `${u * 0.3} ${u * 0.5}` }, s('title', {}, 'Order of mention in the text, not a verified itinerary')));
+        if (mp.length > 1) parts.push(s('polyline', { points: mp.map((p) => `${X(p.lon)},${Y(p.lat)}`).join(' '), class: 'route', style: 'stroke:#666', 'stroke-width': u * 0.2, 'stroke-dasharray': `${u * 0.3} ${u * 0.5}` }, s('title', {}, tr('Order of mention in the text, not a verified itinerary'))));
       }
       for (const { r, items } of active()) {
         const color = COLORS[r.id] || '#b3261e';
@@ -226,9 +228,9 @@ export default {
       }
       svg.replaceChildren(...parts);
       const listed = q || here ? shown : ranked.slice(0, LIST);
-      list.replaceChildren(...listed.slice(0, LIST * 3).map((p) => el('li', {}, el('button', { class: `link${sel === p ? ' on' : ''}`, type: 'button', onclick: () => pick(p) }, p.name), p.unsure ? el('span', { class: 'badge' }, 'uncertain') : null, inChapter(p) ? el('span', { class: 'badge' }, 'this chapter') : null)));
-      count.textContent = !shown.length ? (places.length ? 'No place matches.' : '')
-        : listed.length < shown.length || listed.length > LIST * 3 ? `${shown.length} places; the most often named are listed. Search to find another.` : '';
+      list.replaceChildren(...listed.slice(0, LIST * 3).map((p) => el('li', {}, el('button', { class: `link${sel === p ? ' on' : ''}`, type: 'button', onclick: () => pick(p) }, p.name), p.unsure ? el('span', { class: 'badge' }, tr('uncertain')) : null, inChapter(p) ? el('span', { class: 'badge' }, tr('this chapter')) : null)));
+      count.textContent = !shown.length ? (places.length ? tr('No place matches.') : '')
+        : listed.length < shown.length || listed.length > LIST * 3 ? trn(shown.length, '{0} places; the most often named are listed. Search to find another.', '{0} places; the most often named are listed. Search to find another.', shown.length) : '';
       describe();
     }
     let described; // the place whose details are on screen, so that redrawing does not reload its verses
@@ -236,33 +238,33 @@ export default {
       if (described === sel) return;
       described = sel;
       const note = [];
-      if (foc) note.push(el('p', {}, `Showing the places named in ${foc.ref?.c ? fmtRef(foc.ref) : foc.ref ? (books().find((b) => b.id === foc.ref.b)?.name || foc.ref.b) : 'the passage'}. `, el('button', { class: 'link', type: 'button', onclick: () => { foc = null; vb = { ...full }; described = undefined; draw(); } }, 'Show all places')));
+      if (foc) note.push(el('p', {}, tr('Showing the places named in {0}. ', foc.ref?.c ? fmtRef(foc.ref) : foc.ref ? (books().find((b) => b.id === foc.ref.b)?.name || foc.ref.b) : tr('the passage')), el('button', { class: 'link', type: 'button', onclick: () => { foc = null; vb = { ...full }; described = undefined; draw(); } }, tr('Show all places'))));
       const act = active();
       if (foc?.scope) {
         const where = (books().find((b) => b.id === foc.scope.b)?.name || foc.scope.b) + (foc.scope.c ? ` ${foc.scope.c}` : '');
-        note.push(el('p', { class: 'muted' }, `${foc.ids.size} places named in ${where}. Route segments in or near it are drawn in the order of the route; numbers follow that order; fainter lines are in the neighbouring chapters.`));
+        note.push(el('p', { class: 'muted' }, `${trn(foc.ids.size, '{0} places named in {1}.', '{0} places named in {1}.', foc.ids.size, where)} ${tr('Route segments in or near it are drawn in the order of the route; numbers follow that order; fainter lines are in the neighbouring chapters.')}`));
       }
       for (const { r, items } of act) {
         note.push(el('div', { class: 'legend' },
-          el('p', {}, el('span', { class: 'swatch', style: `background:${COLORS[r.id] || '#b3261e'}` }), ' ', el('strong', {}, r.name), ` (${items.filter((x) => !x.near).length}${items.some((x) => x.near) ? ` + ${items.filter((x) => x.near).length} near` : ''})`),
+          el('p', {}, el('span', { class: 'swatch', style: `background:${COLORS[r.id] || '#b3261e'}` }), ' ', el('strong', {}, r.name), ` (${items.filter((x) => !x.near).length}${items.some((x) => x.near) ? ` + ${tr('{0} near', items.filter((x) => x.near).length)}` : ''})`),
           el('ol', {}, ...items.map(({ seg, near }) => el('li', { class: near ? 'muted' : '' }, `${segText(r, seg)} `, seg.r?.[0] ? el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(parseOsis(seg.r[0].split('-')[0])) }, runText(seg.r)) : null))),
-          el('p', { class: 'muted' }, `Source: ${r.source}. ${r.note}`)));
+          el('p', { class: 'muted' }, tr('Source: {0}. {1}', r.source, r.note))));
       }
-      if (foc?.scope && showMention) note.push(el('p', { class: 'muted' }, 'Dotted grey line: order of mention in the text, not a verified itinerary.'));
-      if (showRegions) note.push(el('p', { class: 'muted' }, 'Region outlines are OpenBible.info’s, shaded darker where more of its sources agree.'));
-      if (!foc?.scope && !route) note.push(el('p', { class: 'muted' }, 'Open the map from the Bible text (a verse’s menu: Map of this chapter or book) to see its places and the journey segments in it.'));
+      if (foc?.scope && showMention) note.push(el('p', { class: 'muted' }, tr('Dotted grey line: order of mention in the text, not a verified itinerary.')));
+      if (showRegions) note.push(el('p', { class: 'muted' }, tr('Region outlines are OpenBible.info’s, shaded darker where more of its sources agree.')));
+      if (!foc?.scope && !route) note.push(el('p', { class: 'muted' }, tr('Open the map from the Bible text (a verse’s menu: Map of this chapter or book) to see its places and the journey segments in it.')));
       if (!sel) {
-        info.replaceChildren(...note, el('p', { class: 'muted' }, it.basemapUrl ? 'Select a place.' : 'Select a place. No basemap image is installed, so places are shown on a coordinate grid (see docs/ADMIN.md to add one).'));
+        info.replaceChildren(...note, el('p', { class: 'muted' }, it.basemapUrl ? tr('Select a place.') : tr('Select a place. No basemap image is installed, so places are shown on a coordinate grid (see docs/ADMIN.md to add one).')));
         return;
       }
       const outside = sel.lon < W || sel.lon > E || sel.lat < S || sel.lat > N;
       const layer = (ownText(itemsOf('bible', 'translation')) || itemsOf('bible')[0])?.id;
       const refs = sel.refs || [];
-      info.replaceChildren(...[...note, el('h3', {}, sel.name), el('p', {}, sel.desc || ''), ...proposalNotes(sel),
-        el('p', {}, 'Open in ', el('a', { href: googleMapsUrl(sel), target: '_blank', rel: 'noopener noreferrer' }, 'Google Maps'), ' · ', el('a', { href: osmUrl(sel), target: '_blank', rel: 'noopener noreferrer' }, 'OpenStreetMap'), ' (opens another site)'),
-        sel.alt ? el('p', { class: 'muted' }, `Also called: ${sel.alt.join(', ')}`) : null,
-        outside ? el('p', { class: 'muted' }, 'This place lies beyond the edge of the map.') : null,
-        refs.length ? el('details', { open: refs.length <= 5 }, el('summary', {}, refs.length === 1 ? '1 verse' : `${refs.length} verses`),
+      info.replaceChildren(...[...note, el('h3', {}, sel.name), el('p', textAttrs(), sel.desc || ''), ...proposalNotes(sel),
+        el('p', {}, ...trx('Open in {0} · {1} (opens another site)', el('a', { href: googleMapsUrl(sel), target: '_blank', rel: 'noopener noreferrer' }, 'Google Maps'), el('a', { href: osmUrl(sel), target: '_blank', rel: 'noopener noreferrer' }, 'OpenStreetMap'))),
+        sel.alt ? el('p', { class: 'muted' }, tr('Also called: {0}', sel.alt.join(', '))) : null,
+        outside ? el('p', { class: 'muted' }, tr('This place lies beyond the edge of the map.')) : null,
+        refs.length ? el('details', { open: refs.length <= 5 }, el('summary', {}, trn(refs.length, '{0} verse', '{0} verses', refs.length)),
           refList(refs, { layer: () => layer, onOpen: (r) => ctx.goto(r), page: 10 })) : null].filter(Boolean));
     }
     let drag = null;

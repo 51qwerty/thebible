@@ -12,15 +12,16 @@ import { lexicaFor } from './lexica.js';
 import { createSearch } from './concordance.js';
 import { parsingBlock, isOriginalWord, bareWord } from './parsing.js';
 import { lexiconCitation, STYLES } from '../core/cite.js';
+import { tr, msgs, textAttrs, textPart, joined } from '../core/i18n.js';
 
-const sourceNote = {
+const sourceNote = msgs({
   tagged: 'This word is in the Hebrew or Greek text, which carries its Strong’s number.',
   bridge: 'This Greek text has no Strong’s numbers of its own; this one was linked from Nestle 1904 through the word’s dictionary form, or the same word in the same verse.',
   source: 'This number was supplied by the translation’s publisher and has not been checked here; it was tagged automatically. Numbers that fail a check against the Hebrew or Greek are left out, but the rest have not been proofread and some are wrong.',
   matched: 'The word you clicked has no Strong’s number. These are words of this verse’s original that the lexicon connects with the English word, so treat them as a strong hint, not a certainty.',
   unmatched: 'No word of this verse’s original could be connected with the English word. Choose from the verse’s own words below.',
   possible: 'No original text covers this word here, so these are only possibilities based on KJV usage.',
-};
+});
 
 // How far to trust the number a clicked word already carries.
 function carried(layer) {
@@ -53,35 +54,35 @@ async function entryCard(ctx, sid, search) {
   const p = parseStrongs(sid);
   const card = el('article', { class: 'entry' });
   if (!e) {
-    card.append(el('h3', {}, sid), el('p', { class: 'muted' }, 'No lexicon entry found for this number.'));
+    card.append(el('h3', {}, sid), el('p', { class: 'muted' }, tr('No lexicon entry found for this number.')));
     return card;
   }
   card.append(...[
     el('h3', {}, el('span', { class: 'orig', lang: p.L === 'H' ? 'he' : 'grc', dir: p.L === 'H' ? 'rtl' : 'ltr' }, e.lemma || ''), ' ',
       el('span', { class: 'sn' }, sid), e.xlit ? el('span', { class: 'muted', translate: 'no' }, ` ${e.xlit}`) : null),
     e.pron || e.pos ? el('p', { class: 'muted' }, [e.pron, e.pos].filter(Boolean).join(' · ')) : null,
-    e.def ? el('p', {}, e.def) : null,
-    e.use ? el('p', {}, el('strong', {}, 'All KJV renderings (alphabetical, not by frequency): '), e.use) : null,
-    e.src ? el('p', { class: 'muted' }, `Origin: ${e.src}`) : null,
+    e.def ? el('p', textAttrs(), e.def) : null,
+    e.use ? el('p', {}, el('strong', {}, tr('All KJV renderings (alphabetical, not by frequency): ')), textPart(e.use)) : null,
+    e.src ? el('p', { class: 'muted' }, ...joined([`${tr('Origin:')} `, textPart(e.src)])) : null,
   ].filter(Boolean));
   const cite = (style, label) => el('button', { class: 'link', type: 'button', onclick: () => copy(lexiconCitation(style, {
     id: sid, lemma: e.lemma || sid, lexicon: lexicon('strongs'), version: manifest().build, url: `${location.origin}${location.pathname}`,
-  }), 'Citation copied') }, label);
+  }), tr('Citation copied')) }, label);
   card.append(
     ...lexicaFor(ctx, sid),
-    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => search({ strongs: sid }) }, 'Where else is this word used?')),
-    el('p', { class: 'muted' }, 'Cite this entry: ', ...STYLES.flatMap(([v, l], k) => [k ? ', ' : '', cite(v, l)])));
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => search({ strongs: sid }) }, tr('Where else is this word used?'))),
+    el('p', { class: 'muted' }, tr('Cite this entry: '), ...STYLES.flatMap(([v, l], k) => [k ? ', ' : '', cite(v, l)])));
   return card;
 }
 
 function study(ctx) {
   const { host, bar } = ctx;
   let seq = 0;
-  const input = el('input', { type: 'search', placeholder: 'Strong’s number (H430, G26) or an English word', 'aria-label': 'Look up a word or Strong’s number' });
-  const lookupForm = el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); lookup(input.value); } }, input, el('button', { class: 'btn', type: 'submit' }, 'Look up'));
+  const input = el('input', { type: 'search', placeholder: tr('Strong’s number (H430, G26) or an English word'), 'aria-label': tr('Look up a word or Strong’s number') });
+  const lookupForm = el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); lookup(input.value); } }, input, el('button', { class: 'btn', type: 'submit' }, tr('Look up')));
   const body = el('div', { class: 'ws' });
   const finder = createSearch(ctx);
-  const tabs = [['word', 'Word'], ['find', 'Search and concordance']].map(([v, label]) => el('button', { class: 'btn', type: 'button', dataset: { v }, onclick: () => tab(v) }, label));
+  const tabs = [['word', tr('Word')], ['find', tr('Search and concordance')]].map(([v, label]) => el('button', { class: 'btn', type: 'button', dataset: { v }, onclick: () => tab(v) }, label));
   function tab(v) {
     for (const t of tabs) t.setAttribute('aria-pressed', String(t.dataset.v === v));
     lookupForm.hidden = v !== 'word';
@@ -118,30 +119,30 @@ function study(ctx) {
       host.scrollTop = 0;
       if (!english || defined) return;
       defined = true;
-      second.replaceChildren(el('p', { class: 'muted' }, 'Looking up…'));
+      second.replaceChildren(el('p', { class: 'muted' }, tr('Looking up…')));
       define(w.text, lang, w.next).then((found) => {
         if (my !== seq) return;
-        second.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`)),
-          ...(found.root ? [el('p', { class: 'muted' }, `A form of “${found.root}”.`)] : []),
-          ...(found.entries.length ? entryNodes(found.entries, 2000) : [el('p', { class: 'muted' }, found.covered ? 'No dictionary entry for this word.' : 'There is no dictionary for this language yet.')]));
+        second.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref))))),
+          ...(found.root ? [el('p', { class: 'muted' }, tr('A form of “{0}”.', found.root))] : []),
+          ...(found.entries.length ? entryNodes(found.entries, 2000) : [el('p', { class: 'muted' }, found.covered ? tr('No dictionary entry for this word.') : tr('There is no dictionary for this language yet.'))]));
       }).catch(() => {
         if (my !== seq) return;
         defined = false;
-        second.replaceChildren(el('p', { class: 'muted' }, 'The dictionary could not be loaded. Check your connection and try again.'));
+        second.replaceChildren(el('p', { class: 'muted' }, tr('The dictionary could not be loaded. Check your connection and try again.')));
       });
     };
     const lemma = el('span', { class: 'orig', lang: L === 'H' ? 'he' : 'grc' });
-    const a = el('button', { class: 'btn', type: 'button', onclick: () => side(false) }, lemma, L === 'H' ? 'Hebrew' : 'Greek');
+    const a = el('button', { class: 'btn', type: 'button', onclick: () => side(false) }, lemma, L === 'H' ? tr('Hebrew') : tr('Greek'));
     const b = el('button', { class: 'btn', type: 'button', onclick: () => side(true) }, langName(lang));
     if (sid) getStrongs(sid).then((e) => { if (e?.lemma) lemma.textContent = `${e.lemma} · `; }).catch(() => {});
-    body.replaceChildren(el('div', { class: 'lang-switch', role: 'group', 'aria-label': 'Which side of the word' }, a, b), first, second);
+    body.replaceChildren(el('div', { class: 'lang-switch', role: 'group', 'aria-label': tr('Which side of the word') }, a, b), first, second);
     side(w.view === 'english');
   }
 
   async function show(w) {
     const my = ++seq;
     tab('word');
-    body.replaceChildren(el('p', { class: 'muted' }, 'Looking up…'));
+    body.replaceChildren(el('p', { class: 'muted' }, tr('Looking up…')));
     let ids = [];
     let mode = null;
     let inVerse = null; // the verse's original words, to choose from when none could be matched
@@ -154,8 +155,8 @@ function study(ctx) {
         Promise.all((w.strongs || []).map((id) => entryCard(ctx, id, search))),
         baseLang(w.lang) === 'he' ? otherDictionaries(ctx, w, 'he') : []]);
       if (my !== seq) return;
-      body.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, bareWord(w.text)), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null),
-        ...[w.gloss ? el('p', {}, el('strong', {}, 'In this verse: '), w.gloss) : null, block, cards.length ? el('p', { class: 'basis' }, sourceNote[carried(w.layer)]) : null].filter(Boolean),
+      body.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, bareWord(w.text)), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null),
+        ...[w.gloss ? el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss) : null, block, cards.length ? el('p', { class: 'basis' }, tr(sourceNote[carried(w.layer)])) : null].filter(Boolean),
         ...cards, ...others);
       return;
     }
@@ -167,16 +168,16 @@ function study(ctx) {
     } else if (!['en', 'he', 'grc'].includes(lang)) {
       const found = await otherDictionaries(ctx, w, lang);
       if (my !== seq) return;
-      const head = () => el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null);
+      const head = () => el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null);
       const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
       if (my !== seq) return;
-      const none = `No public-domain ${langName(lang)} dictionary is installed.`;
-      const nodes = [head(), ...(found.length ? found : [el('p', { class: 'muted' }, verse ? none : `${none} Open the Hebrew or Greek text, or search a Strong’s number above.`)])];
+      const none = tr('No public-domain {0} dictionary is installed.', langName(lang));
+      const nodes = [head(), ...(found.length ? found : [el('p', { class: 'muted' }, verse ? none : `${none} ${tr('Open the Hebrew or Greek text, or search a Strong’s number above.')}`)])];
       if (!verse) { body.replaceChildren(...nodes); return; }
       // This word is not linked to the original, so offer the verse's own Hebrew or Greek words. Nothing is matched.
       const words = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
       if (my !== seq) return;
-      const original = [el('p', { class: 'basis' }, 'This word is not linked to the Hebrew or Greek. Choose from the verse’s own words.'), ...verseWords(ctx, verse, words, search)];
+      const original = [el('p', { class: 'basis' }, tr('This word is not linked to the Hebrew or Greek. Choose from the verse’s own words.')), ...verseWords(ctx, verse, words, search)];
       // A phone shows the two sides one tap apart, and its other side is the dictionary.
       if (isPhone()) present(w, [head(), ...original], null, my);
       else body.replaceChildren(...nodes, ...original);
@@ -208,23 +209,23 @@ function study(ctx) {
     const others = lang === 'en' ? [] : await otherDictionaries(ctx, w, lang); // Hebrew roots, beside Strong's
     if (my !== seq) return;
 
-    const out = [el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, `in ${fmtRef(parseOsis(w.ref))}`) : null)];
-    if (w.gloss) out.push(el('p', {}, el('strong', {}, 'In this verse: '), w.gloss));
+    const out = [el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null)];
+    if (w.gloss) out.push(el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss));
     if (inVerse) {
-      out.push(el('p', { class: 'basis' }, sourceNote.unmatched), ...verseWords(ctx, inVerse, glosses, search));
-      if (cards.length) out.push(el('details', { class: 'dict' }, el('summary', {}, 'Not found in this verse: words the KJV sometimes renders this way'), ...cards));
+      out.push(el('p', { class: 'basis' }, tr(sourceNote.unmatched)), ...verseWords(ctx, inVerse, glosses, search));
+      if (cards.length) out.push(el('details', { class: 'dict' }, el('summary', {}, tr('Not found in this verse: words the KJV sometimes renders this way')), ...cards));
     } else if (ids.length) {
-      if (mode) out.push(el('p', { class: 'basis' }, sourceNote[mode]));
+      if (mode) out.push(el('p', { class: 'basis' }, tr(sourceNote[mode])));
       if (order.length > 1) {
-        out.push(el('p', {}, 'In the order of this verse: ', ...order.flatMap((o, i) => [i ? ', ' : '',
+        out.push(el('p', {}, tr('In the order of this verse: '), ...order.flatMap((o, i) => [i ? ', ' : '',
           el('span', { class: 'orig', lang: o.id[0] === 'H' ? 'he' : 'grc' }, o.text), ' ', el('span', { class: 'sn' }, o.id)])));
       }
       out.push(...cards);
     } else if (!w.typed || !dict) {
-      out.push(el('p', { class: 'muted' }, 'No original-language match found. Try the Webster’s entry below, or look up a Strong’s number directly.'));
+      out.push(el('p', { class: 'muted' }, tr('No original-language match found. Try the Webster’s entry below, or look up a Strong’s number directly.')));
     }
     if (dict) {
-      out.push(el('details', { class: 'dict', open: !ids.length }, el('summary', {}, `${dict.word} in ${dict.source}`), ...dict.text.split('\n').map((t) => el('p', {}, t))));
+      out.push(el('details', { class: 'dict', open: !ids.length }, el('summary', {}, tr('{0} in {1}', dict.word, dict.source)), ...dict.text.split('\n').map((t) => el('p', textAttrs(), t))));
     }
     present(w, [...out, ...others], ids[0] || (inVerse ? idsOf(inVerse.find((t) => idsOf(t).length) || [])[0] : null), my);
   }
@@ -232,7 +233,7 @@ function study(ctx) {
   const un = bus.on('word', show);
   const prev = bus.last('word');
   if (prev) show(prev);
-  else body.append(el('p', { class: 'muted' }, 'Select any word in a Bible pane to see its original Hebrew or Greek word, its Strong’s number and its meaning. You can also search above.'));
+  else body.append(el('p', { class: 'muted' }, tr('Select any word in a Bible pane to see its original Hebrew or Greek word, its Strong’s number and its meaning. You can also search above.')));
   return { refresh() {}, destroy: un };
 }
 
@@ -258,10 +259,10 @@ async function otherDictionaries(ctx, w, lang) {
   const out = [];
   for (const d of wordDicts(lang)) {
     let found = [];
-    try { found = await lookupWord(w.text, d.id, w.strongs); } catch { out.push(el('p', { class: 'muted' }, `${d.name} could not be loaded.`)); continue; }
+    try { found = await lookupWord(w.text, d.id, w.strongs); } catch { out.push(el('p', { class: 'muted' }, tr('{0} could not be loaded.', d.name))); continue; }
     out.push(found.length
-      ? el('details', { class: 'dict', open: !out.length }, el('summary', {}, `${w.text} in ${d.short}`), ...articles(ctx, d, found), el('p', { class: 'muted' }, ...creditNodes(d, d.attribution || d.name)))
-      : el('p', { class: 'muted' }, `No entry for “${w.text}” in ${d.short}.${d.absent?.includes(w.text.toLowerCase()) ? ' The digital copy of this dictionary lacks some basic words.' : ''}`));
+      ? el('details', { class: 'dict', open: !out.length }, el('summary', {}, tr('{0} in {1}', w.text, d.short)), ...articles(ctx, d, found), el('p', { class: 'muted' }, ...creditNodes(d, d.attribution || d.name)))
+      : el('p', { class: 'muted' }, `${tr('No entry for “{0}” in {1}.', w.text, d.short)}${d.absent?.includes(w.text.toLowerCase()) ? ` ${tr('The digital copy of this dictionary lacks some basic words.')}` : ''}`));
   }
   return out;
 }
@@ -273,7 +274,7 @@ function dictionary(ctx) {
   const lang = baseLang(item.lang || 'en');
   const list = el('div', { class: 'sugg' });
   const out = el('div', { class: 'ws' });
-  const input = el('input', { type: 'search', placeholder: indexed ? 'Search the headings' : 'Look up a word', 'aria-label': 'Look up a word', autocomplete: 'off' });
+  const input = el('input', { type: 'search', placeholder: indexed ? tr('Search the headings') : tr('Look up a word'), 'aria-label': tr('Look up a word'), autocomplete: 'off' });
   let headings = [];
   const matching = (q) => {
     const n = q.trim().toLowerCase();
@@ -285,13 +286,13 @@ function dictionary(ctx) {
     if (foreign) {
       const found = await lookupWord(w, item.id, strongs);
       out.replaceChildren(...(found.length ? [...articles(ctx, item, found), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || item.name))]
-        : [el('p', { class: 'muted' }, `No entry for “${w}”.`)]));
+        : [el('p', { class: 'muted' }, tr('No entry for “{0}”.', w))]));
       host.scrollTop = 0;
       return;
     }
     const d = await getDictionary(w, item.id);
-    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', { translate: 'no' }, heading || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || d.source)))
-      : el('p', { class: 'muted' }, `No entry for “${w}”.`));
+    out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', d ? el('article', { class: 'entry' }, el('h3', { translate: 'no' }, heading || d.word), ...d.text.split('\n').map((t) => el('p', textAttrs(), ...rich(ctx, t))), el('p', { class: 'muted' }, ...creditNodes(item, item.attribution || d.source)))
+      : el('p', { class: 'muted' }, tr('No entry for “{0}”.', w)));
     host.scrollTop = 0;
   }
   const choose = (title, key) => { list.replaceChildren(); input.value = title; define(key, title); };
@@ -304,7 +305,7 @@ function dictionary(ctx) {
     e.preventDefault();
     const [first] = indexed ? matching(input.value) : [];
     if (first && input.value.trim()) choose(...first); else { list.replaceChildren(); define(input.value); }
-  } }, input, el('button', { class: 'btn', type: 'submit' }, indexed ? 'Open' : 'Define')));
+  } }, input, el('button', { class: 'btn', type: 'submit' }, indexed ? tr('Open') : tr('Define'))));
   host.append(list, out);
   // A tapped word opens in a word dictionary. A work with headings keeps the entry being read.
   // Only a word of the dictionary's own language; a tagged Hebrew word is found by its Strong's numbers.
@@ -314,12 +315,12 @@ function dictionary(ctx) {
     define(w.text, null, w.strongs);
   });
   if (item.caveat) out.append(el('p', { class: 'basis' }, item.caveat));
-  out.append(el('p', { class: 'muted' }, indexed ? 'Search the headings above.' : 'Type a word, or click a word in the text.'));
+  out.append(el('p', { class: 'muted' }, indexed ? tr('Search the headings above.') : tr('Type a word, or click a word in the text.')));
   if (indexed) {
     dictionaryIndex(item.id).then((h) => {
       headings = h;
       if (input.value) return;
-      out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', el('p', { class: 'muted' }, `${item.name}. Search the headings above.`),
+      out.replaceChildren(item.caveat ? el('p', { class: 'basis' }, item.caveat) : '', el('p', { class: 'muted' }, `${item.name}. ${tr('Search the headings above.')}`),
         ...(h.length <= 1000 ? [el('ul', { class: 'plist' }, ...h.map(([t, k]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t))))] : []));
     });
   }

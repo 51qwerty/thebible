@@ -1,6 +1,7 @@
 // A small popup at a tapped word: a short plain meaning first, "Study the Hebrew or Greek" as the second step.
 import { el } from '../core/dom.js';
 import { getStrongs } from '../core/data.js';
+import { tr, trx, textAttrs } from '../core/i18n.js';
 
 let tapped = null; // the word element that was just tapped (bible.js emits 'word' during the same click)
 document.addEventListener('click', (e) => { tapped = e.target.closest?.('.w, .cell') || null; }, true);
@@ -26,8 +27,8 @@ export function openPop(label, host, rect) {
   closeWordPop();
   opened = { word: host, top: host.getBoundingClientRect().top, left: host.getBoundingClientRect().left };
   const body = el('div', { class: 'wp-body' });
-  const box = el('div', { class: 'wordpop holdpop', role: 'dialog', 'aria-label': `Meaning of ${label}` },
-    el('div', { class: 'wp-head' }, el('strong', { translate: 'no' }, label), el('button', { class: 'ib', type: 'button', 'aria-label': 'Close', onclick: closeWordPop }, '×')), body);
+  const box = el('div', { class: 'wordpop holdpop', role: 'dialog', 'aria-label': tr('Meaning of {0}', label) },
+    el('div', { class: 'wp-head' }, el('strong', { translate: 'no' }, label), el('button', { class: 'ib', type: 'button', 'aria-label': tr('Close'), onclick: closeWordPop }, '×')), body);
   pop = box;
   document.body.append(box);
   // placed once, below the word if there is the room a full popup needs, else above it
@@ -45,12 +46,12 @@ export async function showWordPop(w, study) {
   const anchor = tapped;
   const at = anchor?.getBoundingClientRect();
   opened = at ? { word: anchor, top: at.top, left: at.left } : null;
-  const box = el('div', { class: 'wordpop', role: 'dialog', 'aria-label': `Meaning of ${w.text}` });
+  const box = el('div', { class: 'wordpop', role: 'dialog', 'aria-label': tr('Meaning of {0}', w.text) });
   pop = box;
-  const body = el('div', { class: 'wp-body' }, el('p', { class: 'muted' }, 'Looking up…'));
+  const body = el('div', { class: 'wp-body' }, el('p', { class: 'muted' }, tr('Looking up…')));
   box.append(el('div', { class: 'wp-head' }, el('strong', { translate: 'no' }, w.text),
-    el('button', { class: 'ib', type: 'button', 'aria-label': 'Close', onclick: closeWordPop }, '×')), body,
-    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { closeWordPop(); study(); } }, 'Study the Hebrew or Greek')));
+    el('button', { class: 'ib', type: 'button', 'aria-label': tr('Close'), onclick: closeWordPop }, '×')), body,
+    el('div', { class: 'row' }, el('button', { class: 'btn', type: 'button', onclick: () => { closeWordPop(); study(); } }, tr('Study the Hebrew or Greek'))));
   document.body.append(box);
   place(box, anchor);
 
@@ -58,13 +59,13 @@ export async function showWordPop(w, study) {
   try { if (w.strongs?.length) e = await getStrongs(w.strongs[0]); } catch { /* shown without it */ }
   if (my !== seq) return;
   const parts = [];
-  if (w.gloss) parts.push(el('p', {}, el('strong', {}, 'Here it means: '), w.gloss));
+  if (w.gloss) parts.push(el('p', {}, el('strong', {}, tr('Here it means: ')), w.gloss));
   if (e) {
     const orig = [e.lemma, e.xlit && `(${e.xlit})`].filter(Boolean).join(' ');
-    if (orig) parts.push(el('p', { class: 'muted' }, 'Original word: ', el('span', { translate: 'no' }, orig)));
-    if (e.def) parts.push(el('p', {}, short(e.def)));
+    if (orig) parts.push(el('p', { class: 'muted' }, ...trx('Original word: {0}', el('span', { translate: 'no' }, orig))));
+    if (e.def) parts.push(el('p', textAttrs(), short(e.def)));
   }
-  if (!parts.length) parts.push(el('p', { class: 'muted' }, 'No quick meaning is stored for this word. The study view can still look for it.'));
+  if (!parts.length) parts.push(el('p', { class: 'muted' }, tr('No quick meaning is stored for this word. The study view can still look for it.')));
   body.replaceChildren(...parts);
   place(box, anchor);
 }

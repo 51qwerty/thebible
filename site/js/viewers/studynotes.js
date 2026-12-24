@@ -5,6 +5,7 @@ import { rich } from './markup.js';
 import { bookOf, parseOsis } from '../core/refs.js';
 import { blocks, inline, target, entriesFor, heading } from '../core/notesmd.js';
 import * as bus from '../core/bus.js';
+import { tr, msgs, textAttrs } from '../core/i18n.js';
 
 const library = () => itemsOf('notes').find((i) => i.kind === 'articles');
 
@@ -44,7 +45,9 @@ function renderer(ctx, from, openArticle, articles, links = [], openTerm = null)
     if (kind === 'table') return el('table', {}, ...a.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, ...c.map(span))))));
     return el(a ? 'ol' : 'ul', a && node[3] > 1 ? { start: node[3] } : {}, ...b.map((it) => el('li', {}, ...it.kids.map(span), ...it.sub.map(block))));
   };
-  return { all: (text) => blocks(text).map(block), line: (text) => inline(text).map(span) };
+  const own = textAttrs();
+  const mark = (n) => { for (const [k, v] of Object.entries(own)) n.setAttribute(k, v); return n; };
+  return { all: (text) => blocks(text).map(block).map(mark), line: (text) => inline(text).map(span) };
 }
 
 export default {
@@ -58,14 +61,14 @@ export default {
     let at = null; // the verse chosen from a verse's menu, until the passage changes
     let q = '';
 
-    const caveat = (it) => (it.caveat ? el('p', { class: 'basis' }, it.caveat) : '');
-    const credit = (it) => el('p', { class: 'muted' }, `${it.attribution || ''} ${it.license || ''}`, it.source_url ? [' · ', el('a', { href: it.source_url, target: '_blank', rel: 'noopener' }, 'source')] : '');
+    const caveat = (it) => (it.caveat ? el('p', { class: 'basis', ...textAttrs() }, it.caveat) : '');
+    const credit = (it) => el('p', { class: 'muted', ...textAttrs() }, `${it.attribution || ''} ${it.license || ''}`, it.source_url ? [' · ', el('a', { href: it.source_url, target: '_blank', rel: 'noopener' }, tr('source'))] : '');
     const loadArticles = async () => {
       const lib = library();
       if (!articles && lib) articles = await getArticles(lib.id).catch(() => null);
       return articles;
     };
-    const failed = () => el('p', { class: 'muted' }, 'This page could not be loaded.');
+    const failed = () => el('p', { class: 'muted' }, tr('This page could not be loaded.'));
 
     async function article(key) {
       const my = ++seq;
@@ -75,13 +78,13 @@ export default {
       if (!a) { out.replaceChildren(failed()); return; }
       const r = renderer(ctx, { article: key }, article, articles);
       out.replaceChildren(
-        el('button', { class: 'btn', type: 'button', onclick: () => { if (isLibrary) contents(); else draw(); } }, isLibrary ? 'All articles' : 'Back to the notes'),
+        el('button', { class: 'btn', type: 'button', onclick: () => { if (isLibrary) contents(); else draw(); } }, isLibrary ? tr('All articles') : tr('Back to the notes')),
         el('h2', {}, a.title), a.question ? el('p', { class: 'muted' }, a.question) : '', ...r.all(a.text), credit(library()));
       host.scrollTop = 0;
     }
 
     // ---- the Translation Academy on its own: a list of articles
-    const PARTS = { intro: 'Introduction', process: 'Process', translate: 'Translating', checking: 'Checking' };
+    const PARTS = msgs({ intro: 'Introduction', process: 'Process', translate: 'Translating', checking: 'Checking' });
     async function contents() {
       const my = ++seq;
       await loadArticles();
@@ -94,9 +97,9 @@ export default {
           const list = found.filter(([k]) => k.startsWith(`${part}/`));
           if (!list.length) return '';
           const items = el('ul', { class: 'plist' }, ...list.map(([k, a]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => article(k) }, a.title))));
-          return el('details', { open: q || part === 'translate' ? '' : null }, el('summary', {}, name), items);
+          return el('details', { open: q || part === 'translate' ? '' : null }, el('summary', {}, tr(name)), items);
         }),
-        found.length ? '' : el('p', { class: 'muted' }, 'No article matches.'), credit(item));
+        found.length ? '' : el('p', { class: 'muted' }, tr('No article matches.')), credit(item));
     }
 
     // ---- a term of a dictionary that a note names
@@ -108,8 +111,8 @@ export default {
       const titles = d ? await dictionaryIndex(dict).catch(() => []) : [];
       if (my !== seq) return;
       out.replaceChildren(
-        el('button', { class: 'btn', type: 'button', onclick: () => draw() }, 'Back to the notes'),
-        ...(d ? [el('h2', {}, titles.find(([, k]) => k === d.word)?.[0] || d.word), ...d.text.split('\n').map((t) => el('p', {}, ...rich(ctx, t))), credit(work)] : [failed()]));
+        el('button', { class: 'btn', type: 'button', onclick: () => draw() }, tr('Back to the notes')),
+        ...(d ? [el('h2', {}, titles.find(([, k]) => k === d.word)?.[0] || d.word), ...d.text.split('\n').map((t) => el('p', textAttrs(), ...rich(ctx, t))), credit(work)] : [failed()]));
       host.scrollTop = 0;
     }
 
@@ -124,7 +127,7 @@ export default {
       return el('article', { class: 'entry' }, el('h3', {}, head),
         entry.q ? el('p', { class: 'orig', lang: hebrew ? 'he' : 'grc', dir: hebrew ? 'rtl' : 'ltr' }, entry.q) : '',
         ...r.all(entry.t || ''),
-        about ? el('p', { class: 'muted' }, 'More on this: ', el('button', { class: 'link', type: 'button', onclick: () => article(support.article) }, about.title)) : '');
+        about ? el('p', { class: 'muted' }, tr('More on this: '), el('button', { class: 'link', type: 'button', onclick: () => article(support.article) }, about.title)) : '');
     }
 
     async function draw() {
@@ -147,16 +150,16 @@ export default {
       out.replaceChildren(
         el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}${p.v ? `:${p.v}${p.ve ? `-${p.ve}` : ''}` : ''}`),
         caveat(item),
-        ...front.map((e) => el('details', { class: 'entry' }, el('summary', {}, e.ref ? 'Book introduction' : 'A note the source gives no verse for'), ...r.all(e.t || ''))),
-        ...(shown.length ? shown.map((x) => note(x, p)) : [el('p', { class: 'muted' }, 'No note for this passage in this work.')]),
-        p.v && shown.length < all.length ? el('button', { class: 'btn', type: 'button', onclick: () => { at = { b: p.b, c: p.c }; draw(); } }, 'Show the whole chapter') : '',
-        p.c !== 1 && data?.front?.length ? el('button', { class: 'btn', type: 'button', onclick: () => ctx.goto({ b: p.b, c: 1 }) }, 'Book introduction (chapter 1)') : '',
+        ...front.map((e) => el('details', { class: 'entry' }, el('summary', {}, e.ref ? tr('Book introduction') : tr('A note the source gives no verse for')), ...r.all(e.t || ''))),
+        ...(shown.length ? shown.map((x) => note(x, p)) : [el('p', { class: 'muted' }, tr('No note for this passage in this work.'))]),
+        p.v && shown.length < all.length ? el('button', { class: 'btn', type: 'button', onclick: () => { at = { b: p.b, c: p.c }; draw(); } }, tr('Show the whole chapter')) : '',
+        p.c !== 1 && data?.front?.length ? el('button', { class: 'btn', type: 'button', onclick: () => ctx.goto({ b: p.b, c: 1 }) }, tr('Book introduction (chapter 1)')) : '',
         credit(item));
       host.scrollTop = 0;
     }
 
     if (isLibrary) {
-      bar.append(el('div', { class: 'searchbar' }, el('input', { type: 'search', placeholder: 'Find an article', 'aria-label': 'Find an article', oninput: (e) => { q = norm(e.target.value.trim()); contents(); } })));
+      bar.append(el('div', { class: 'searchbar' }, el('input', { type: 'search', placeholder: tr('Find an article'), 'aria-label': tr('Find an article'), oninput: (e) => { q = norm(e.target.value.trim()); contents(); } })));
       contents();
       return { refresh() {}, destroy() {} };
     }

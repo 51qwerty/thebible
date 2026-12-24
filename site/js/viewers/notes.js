@@ -1,4 +1,4 @@
-import { el, copy, toast, norm } from '../core/dom.js';
+import { el, fill, copy, toast, norm } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { item, itemsOf, isText, getChapter } from '../core/data.js';
 import { books, fmtRef } from '../core/refs.js';
@@ -412,7 +412,7 @@ export default {
       const last = store.lastExport();
       const tab = (name, text) => el('button', { class: 'btn', type: 'button', 'aria-pressed': view === name,
         onclick: () => { view = name; message = null; draw(); out.querySelector(`[data-view="${name}"]`)?.focus(); }, dataset: { view: name } }, text);
-      out.replaceChildren(
+      fill(out,
         el('div', { class: 'row ntabs' }, tab('chapter', tr('This chapter')), tab('all', tr('My places'))),
         ...(view === 'all' ? listView() : chapterView()),
         exportRow(),

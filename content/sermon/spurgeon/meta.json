@@ -13,5 +13,6 @@
   "repo_url": "https://github.com/lyteword/chspurgeon-sermons",
   "commit": "e119f87bf728b36b04aa738cd723c004ccce25da",
   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "caveat": "This digital edition prints Spurgeon in lightly modernised English (for example \"you\" for \"thou\" in some of his quotations of Scripture) and the text of each sermon's Scripture reading is the edition's own wording, not necessarily the King James Version he preached from. The wording is shown exactly as the edition has it. Dates and places of preaching are not in this edition."
+  "caveat": "This digital edition prints Spurgeon in lightly modernised English (for example \"you\" for \"thou\" in some of his quotations of Scripture) and the text of each sermon's Scripture reading is the edition's own wording, not necessarily the King James Version he preached from. The wording is shown exactly as the edition has it. Dates and places of preaching are not in this edition.",
+  "category": "Baptist"
 }

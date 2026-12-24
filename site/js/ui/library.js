@@ -40,12 +40,14 @@ const APOCRYPHA = [
 ];
 const APART = new Set(APOCRYPHA.flatMap((g) => g.items || []));
 const apart = (i) => APART.has(i.id);
+// Ancient histories are imported like books (scripts/books.py) and listed with the background texts.
+const history = (i) => i.category === 'Ancient history';
 const GROUPS = [
   ['bible', msg('Bible Versions'), ofType('bible'), true],
   ['word', msg('Word Study'), wordStudy, true],
   ['topic', msg('Topical Study'), topical, true],
   ['help', msg('Creeds and Reading'), (i) => i.type === 'guide' && !i.book && !topical(i)],
-  ['books', msg('Books'), (i) => !!i.book],
+  ['books', msg('Books'), (i) => !!i.book && !history(i)],
   ['orig', msg('Hebrew and Greek'), ofType('original')],
   ['trans', msg('Older Translations'), ofType('translation')],
   ['geo', msg('Maps'), ofType('map')],
@@ -57,7 +59,7 @@ const GROUPS = [
   ['serm', msg('Sermons'), ofType('sermon')],
   ['apoc', msg('Apocrypha and Non-Canonical Books'), apart],
   ['church', msg('Church Fathers and History (not Scripture)'), church],
-  ['bg', msg('Background (not Scripture)'), (i) => i.type === 'background' && !church(i) && !apart(i)],
+  ['bg', msg('Background (not Scripture)'), (i) => (i.type === 'background' && !church(i) && !apart(i)) || history(i)],
   ['mine', msg('My Study'), ofType('builtin')],
   ['about', msg('Sources and Licenses'), ofType('about')],
 ];

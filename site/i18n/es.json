@@ -1240,7 +1240,18 @@
   "Named in {0} verses": {
    "one": "Nombrado en {0} versículo",
    "other": "Nombrado en {0} versículos"
-  }
+  },
+  "Apocrypha and Non-Canonical Books": "Apócrifos y libros no canónicos",
+  "Deuterocanon (Apocrypha)": "Deuterocanónicos (Apócrifos)",
+  "Scripture in the Roman Catholic and Orthodox churches. Protestants generally call these books the Apocrypha and do not count them as Scripture.": "Son Escritura en la Iglesia católica romana y en las Iglesias ortodoxas. Los protestantes suelen llamar Apócrifos a estos libros y no los consideran Escritura.",
+  "Also in Orthodox Bibles": "También en las Biblias ortodoxas",
+  "In Greek and Russian Orthodox Bibles, not in the Roman Catholic canon.": "Están en las Biblias ortodoxas griega y rusa, pero no en el canon católico romano.",
+  "Books printed in appendices": "Libros impresos en apéndices",
+  "2 Esdras is in the Slavonic Bible and in an appendix to the Latin Vulgate. 4 Maccabees is in an appendix to the Greek Bible.": "2 Esdras está en la Biblia eslava y en un apéndice de la Vulgata latina. 4 Macabeos está en un apéndice de la Biblia griega.",
+  "Old Testament pseudepigrapha": "Pseudoepígrafos del Antiguo Testamento",
+  "1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches. Most other churches and Jewish communities do not receive it. Jude 14-15 quotes it.": "1 Enoc es Escritura en las Iglesias ortodoxas Tewahedo de Etiopía y de Eritrea. La mayoría de las demás Iglesias y comunidades judías no lo reciben. Judas 14-15 lo cita.",
+  "New Testament apocrypha": "Apócrifos del Nuevo Testamento",
+  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "Se encuentra en muchos manuscritos latinos de la Biblia y en la Biblia de Wycliffe. No es uno de los libros del Nuevo Testamento."
  },
  "books": {
   "Gen": "Génesis",

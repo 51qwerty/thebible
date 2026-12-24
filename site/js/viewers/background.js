@@ -72,6 +72,8 @@ export function render(nodes, state, depth = 0) {
     }
     if (kind === 'del') return el('span', { class: 'bgdel', title: tr('Marked by the editor as not original') }, '[', ...kids(), ']');
     if (kind === 'i') return el('em', {}, ...kids());
+    if (kind === 'b') return el('b', {}, ...kids()); // thick type that means something (Charles's emended words)
+    if (kind === 'sup') return el('sup', {}, ...kids());
     if (kind === 'gap') return n[1];
     if (kind === 'br') return el('br');
     if (kind === 'list') return el('ul', {}, ...kids());

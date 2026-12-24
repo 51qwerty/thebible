@@ -1,6 +1,6 @@
 import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
-import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero } from './core/data.js';
+import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero, getBook } from './core/data.js';
 import { setBooks, setBookNames, books, parseRef, fmtRef, step, validChapter } from './core/refs.js';
 import { load, save, hasSaved, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
 import { sameChapter, samePassage, remember, topVerse, scrollToVerse } from './core/place.js';
@@ -215,6 +215,19 @@ function setPassage(r, from, { needBook = true } = {}) {
   bus.emit('passage', next);
   if (study) showPassage(from);
   else if (!from) return ensureReading(next.b, needBook, next.c);
+}
+
+// Open a book by name, as the Library's apocrypha list does: in a Bible that has it, at its first chapter with text
+// (Psalm 151 is chapter 151 in some Bibles and 1 in others).
+async function readBook(b) {
+  const at = setPassage({ b, c: 1 });
+  const pane = live.get(at)?.pane;
+  if (!pane) return;
+  flash(at);
+  const id = (pane.cfg?.layers || [pane.item]).find((x) => itemOf(x)?.books?.includes(b));
+  const chapters = (await getBook(id, b))?.c;
+  const c = chapters ? chapters.findIndex((ch) => ch?.some(Boolean)) + 1 : 0;
+  if (c > 1 && S.passage.b === b && S.passage.c === 1) setPassage({ b, c });
 }
 
 // A pane was scrolled into another chapter: update the reference and bring the other linked panes along, without
@@ -806,7 +819,7 @@ async function showEnvironment() {
   panesEl.replaceChildren();
   applySettings();
   buildSettings();
-  lib = buildLibrary($('#library'), { S, save: persist, open, addToBible, isOpen: (id) => S.panes.some((p) => p.item === id), help: showHelp });
+  lib = buildLibrary($('#library'), { S, save: persist, open, addToBible, readBook, isOpen: (id) => S.panes.some((p) => p.item === id), help: showHelp });
   initPhone({
     panes: panesEl, close, push, settled, goBack, openOverlay, closeOverlay, overlayDone, books: showBooks, help: showHelp,
     tabName: (u) => { const it = itemOf(live.get(u)?.pane.item); return it === lexicon('strongs') ? tr('Word') : it?.short || it?.name || tr('Panel'); },

@@ -1198,7 +1198,18 @@
   },
   "Named in {0} verses": {
    "other": "在{0}节经文中提及"
-  }
+  },
+  "Apocrypha and Non-Canonical Books": "次经与正典外书卷",
+  "Deuterocanon (Apocrypha)": "第二正典（次经）",
+  "Scripture in the Roman Catholic and Orthodox churches. Protestants generally call these books the Apocrypha and do not count them as Scripture.": "罗马天主教会和东正教会视这些书卷为圣经。新教通常称之为次经，不视为圣经。",
+  "Also in Orthodox Bibles": "东正教圣经另收的书卷",
+  "In Greek and Russian Orthodox Bibles, not in the Roman Catholic canon.": "见于希腊和俄罗斯东正教圣经，但不在罗马天主教正典之内。",
+  "Books printed in appendices": "附录中的书卷",
+  "2 Esdras is in the Slavonic Bible and in an appendix to the Latin Vulgate. 4 Maccabees is in an appendix to the Greek Bible.": "《以斯拉续编下》见于斯拉夫语圣经和拉丁文武加大译本的附录。《马加比四书》见于希腊文圣经的附录。",
+  "Old Testament pseudepigrapha": "旧约伪经",
+  "1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches. Most other churches and Jewish communities do not receive it. Jude 14-15 quotes it.": "埃塞俄比亚正教合一教会和厄立特里亚正教合一教会视《以诺一书》为圣经。其他大多数教会和犹太群体并不接受。《犹大书》14-15节引用了它。",
+  "New Testament apocrypha": "新约次经（外传）",
+  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "见于许多拉丁文圣经抄本和威克里夫圣经。它不属于新约书卷。"
  },
  "books": {
   "Gen": "创世记",

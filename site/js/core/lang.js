@@ -34,9 +34,62 @@ export function languageGroups(items, nameOf = englishName) {
     if (!groups.has(code)) groups.set(code, []);
     groups.get(code).push(i);
   }
-  const rank = (c) => (c === 'en' ? 0 : c === 'und' ? 2 : 1);
+  const own = parseTag(reader).base;
+  const rank = (c) => (c === own ? 0 : c === 'en' ? 1 : c === 'und' ? 3 : 2);
   const codes = [...groups.keys()].sort((a, b) => rank(a) - rank(b) || nameOf(a).localeCompare(nameOf(b), 'en') || a.localeCompare(b));
   return codes.map((code) => ({ code, items: groups.get(code) }));
+}
+// ---- the reader's language ---------------------------------------------------------------------------------------
+// A language code such as 'es', or 'zh-Hans' / 'zh-Hant' because the script matters for Chinese. main.js sets it after
+// the manifest has loaded and before the first draw. Lists then show that language first; English readers see no change.
+let reader = 'en';
+let region = '';
+// Codes that browsers or texts use for a language filed here under another one.
+const ALIAS = { no: 'nb', fil: 'tl', swh: 'sw', iw: 'he', in: 'id', cmn: 'zh', yue: 'zh', arb: 'ar', pes: 'fa' };
+const TRADITIONAL = new Set(['tw', 'hk', 'mo']);
+export function parseTag(tag) {
+  const [first, ...rest] = String(tag || '').replace(/_/g, '-').split('-');
+  const lang = first.toLowerCase();
+  const script = rest.find((p) => p.length === 4);
+  const reg = (rest.find((p) => p.length === 2) || '').toUpperCase();
+  const base = ALIAS[lang] || lang;
+  const zh = base === 'zh' ? (script ? script.toLowerCase() === 'hant' : lang === 'yue' || TRADITIONAL.has(reg.toLowerCase())) : null;
+  return { base, region: reg, script: zh === null ? '' : zh ? 'Hant' : 'Hans' };
+}
+const tagOf = (base, script) => (script ? `${base}-${script}` : base);
+const isBibleText = (i) => i.type === 'bible' || i.type === 'translation';
+// The languages a reader can choose: those with a Bible here.
+export function bibleLanguages(items) {
+  const tags = new Set(items.filter((i) => isBibleText(i) && i.lang).map((i) => tagOf(baseLang(i.lang), baseLang(i.lang) === 'zh' ? i.script : '')));
+  const rank = (t) => (t === 'en' ? 0 : 1);
+  return [...tags].sort((a, b) => rank(a) - rank(b) || englishName(a).localeCompare(englishName(b), 'en') || a.localeCompare(b));
+}
+// The first of the browser's languages that has a Bible here, or null.
+export function detectLanguage(preferred, available) {
+  for (const tag of preferred) {
+    const { base, script } = parseTag(tag);
+    const hit = available.find((a) => a === tagOf(base, script)) || available.find((a) => parseTag(a).base === base);
+    if (hit) return hit;
+  }
+  return null;
+}
+export function setReaderLang(tag, preferred = []) {
+  reader = tag || 'en';
+  const base = parseTag(reader).base;
+  region = preferred.map(parseTag).find((p) => p.base === base && p.region)?.region || '';
+}
+export const readerLang = () => reader;
+export const readerRegion = () => region;
+export const isMine = (i) => !!i?.lang && baseLang(i.lang) === parseTag(reader).base;
+// The same list with the reader's language ahead. Unchanged for English.
+export const mineFirst = (items) => (reader === 'en' ? items : [...items].sort((a, b) => isMine(b) - isMine(a)));
+// A language in its own words, then in English: "Deutsch (German)".
+export function languageLabel(tag) {
+  const en = dnEn?.of(tag) || englishName(tag);
+  let own = null;
+  try { own = new Intl.DisplayNames([tag], { type: 'language' }).of(tag); } catch { /* old browser */ }
+  const name = en === tag ? englishName(tag) : en;
+  return own && own !== name && own.toLowerCase() !== tag.toLowerCase() ? `${own} (${name})` : name;
 }
 // BCP 47 tag for the lang attribute, e.g. zh-Hant, pt-BR, en-GB.
 export const htmlLang = (it) => [it?.lang, it?.script, it?.region].filter(Boolean).join('-') || undefined;

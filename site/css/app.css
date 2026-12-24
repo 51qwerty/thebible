@@ -294,6 +294,7 @@ body:has(#back) .selbar { bottom: 4.5rem; }
 .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(3rem, 1fr)); gap: .35rem; padding: .3rem .5rem .8rem; } .chapters[hidden] { display: none; }
 .chapters .btn { min-height: 2.5rem; } .chapters .btn[aria-current=true] { background: var(--accent); color: var(--surface); }
 .linkbar { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; padding: .5rem 1rem; background: var(--mark); border-bottom: 1px solid var(--rule); font-size: calc(.92rem * var(--size)); }
+.linkbar select { max-width: 100%; min-width: 0; } #settings-panel .row select { max-width: 100%; }
 .linkbar .x { all: unset; cursor: pointer; margin-left: auto; padding: 0 .5rem; font-size: 1.3rem; }
 .it .nm .lv { display: block; font-size: calc(.74rem * var(--size)); font-weight: 400; color: var(--rail-muted); }
 .it .nm .rec { margin-left: .4rem; font-size: calc(.66rem * var(--size)); font-weight: 700; color: var(--rail-accent); text-transform: uppercase; }

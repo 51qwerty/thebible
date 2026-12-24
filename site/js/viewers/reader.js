@@ -7,6 +7,8 @@ import { parseOsis, fmtRef } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 import * as bus from '../core/bus.js';
 import { rich } from './markup.js';
+import { mineFirst } from '../core/lang.js';
+import { ownText } from '../ui/versions.js';
 
 // The page of a guide that answers a word such as "worry" or "grief": { item, page } or null.
 export async function findTopic(text) {
@@ -31,7 +33,7 @@ export default {
     let current = null; // the page on screen
     let seq = 0;
     let q = '';
-    let layer = itemsOf('bible')[0]?.id;
+    let layer = (ownText(itemsOf('bible', 'translation')) || itemsOf('bible')[0])?.id;
     const out = el('div', { class: 'ws guide' });
     const input = el('input', { type: 'search', placeholder: item.help ? 'Search topics: worry, grief, hope…' : 'Find a page', 'aria-label': 'Find a page', oninput: () => { q = norm(input.value).trim(); contents(); } });
     const step = (by) => {
@@ -39,7 +41,7 @@ export default {
       if (i >= 0) show(guide.pages[(i + by + guide.pages.length) % guide.pages.length].id);
     };
     const version = el('select', { class: 'mini', 'aria-label': 'Show verses from', onchange: (e) => { layer = e.target.value; out.querySelectorAll('.reflist').forEach((r) => r.refresh()); } },
-      ...itemsOf('bible', 'translation').map((i) => el('option', { value: i.id }, i.short)));
+      ...mineFirst(itemsOf('bible', 'translation')).map((i) => el('option', { value: i.id }, i.short)));
     if (layer) version.value = layer;
     bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); const first = q && matches()[0]; if (first) show(first.id); } },
       input,

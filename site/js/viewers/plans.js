@@ -6,6 +6,7 @@ import { getBook, itemsOf } from '../core/data.js';
 import { load } from '../core/state.js';
 import { store, today } from '../core/store.js';
 import { alwaysLinked } from './own.js';
+import { ownText } from '../ui/versions.js';
 
 const chapters = (list) => list.flatMap((b) => Array.from({ length: b.plan || b.ch }, (_, i) => ({ b: b.id, c: i + 1 })));
 const named = (ids) => ids.map(bookOf).filter(Boolean);
@@ -54,7 +55,7 @@ export default {
     // So that the coming week can be read without a connection, ask for those books now: the service worker keeps them.
     function keepAhead(days, from) {
       const text = load().panes.flatMap((p) => p.cfg?.layers || [p.item]).find((id) => itemsOf('bible', 'translation').some((i) => i.id === id))
-        || itemsOf('bible', 'translation')[0]?.id;
+        || (ownText(itemsOf('bible', 'translation')) || itemsOf('bible', 'translation')[0])?.id;
       const need = [...new Set(days.slice(from - 1, from + 6).flat().map((r) => r.b))];
       const key = `${text}:${need}`;
       if (!text || key === fetched) return;

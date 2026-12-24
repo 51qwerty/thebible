@@ -1,4 +1,4 @@
-import { el, iconButton, MIME, copy } from '../core/dom.js';
+import { el, fill, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
 import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
@@ -113,7 +113,7 @@ export default {
       const anyTokens = ids.some((id) => isOrig(item(id))) || itemsOf('original').length > 0;
       const anyRed = ids.some((id) => item(id).features?.red);
       const anyExtra = ids.some((id) => item(id).features?.extra);
-      opts.replaceChildren(
+      fill(opts,
         el('select', { 'aria-label': tr('Layout'), onchange: (e) => { cfg.mode = e.target.value; changed(false); } },
           ...MODES.map(([v, l]) => el('option', { value: v, selected: cfg.mode === v, disabled: v === 'inter' && !anyTokens }, tr(l)))),
         anyRed ? toggle(tr('Red letters'), 'red') : null,

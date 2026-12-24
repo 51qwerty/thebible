@@ -16,9 +16,13 @@ export function el(tag, a, ...kids) {
   // Hebrew and Greek are never machine-translated by the browser's page translation. Scripture in other languages is
   // marked where it is shown (translate: 'no'). An explicit translate wins.
   if (a?.translate == null && ORIGINAL.test(a?.lang || '')) n.setAttribute('translate', 'no');
-  n.append(...kids.flat().filter((x) => x != null && x !== false));
+  n.append(...present(kids));
   return n;
 }
+const present = (kids) => kids.flat().filter((x) => x != null && x !== false);
+// Replace what a node holds. The browser's own replaceChildren() and append() print a null as the word "null", so use
+// this (or a child of el()) wherever a part may be missing: cond ? el(...) : null.
+export const fill = (n, ...kids) => n.replaceChildren(...present(kids));
 const ORIGINAL = /^(he|hbo|grc)(-|$)/;
 
 // Case- and accent-insensitive form (also strips Hebrew points and Greek accents).

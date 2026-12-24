@@ -298,6 +298,18 @@ Only tier A works (the file says "Public Domain"). Raw files are in `sources/cce
 
 **Also fixed:** the importer lost the space at the edge of an italic word. It had joined two words in one Easton entry.
 
+## Sermon collections (2026-12-24)
+
+Four works, all marked Public Domain in the file, imported by `scripts/ccel_sermons.py` at the owner's request: `wesley/sermons` (141 sermons), `whitefield/sermons` (59), `whyte/pray` (23) and `spurgeon/till_he_come` (22, the last a hymn). Title pages, prefaces, contents and indexes are not included. Check: `python3 scripts/verify/ccel_sermons.py` compares every sermon's text and footnotes with the file.
+
+Faults in the files, shown as they are:
+
+- Till He Come: CCEL ran each text verse into the heading above it; the site puts them on two lines. One empty footnote is skipped. The hymn has no passage.
+- Wesley: sermon 52 has no title heading, so it is listed as "Sermon 52".
+- Whitefield: ten sermons name no text at their opening and are not indexed by passage. The printed references of sermons 5 (Psalm 14:10-11, really 45:10-11) and 6 (Psalm 55:45, really 105:45) are wrong; the text is unchanged and the sermons are indexed under the right verses.
+- Whyte: CCEL's sermon mark for number 3 says Psalm 42:8; the printed text says lxii. 8, which the site uses.
+- Stars between stanzas are shown as ∗, as in the other CCEL imports.
+
 ## Church history (CCEL-12)
 
 Chosen by the owner on 2026-12-24. All nine files say "Public Domain" (tier A). They are background texts in the library section "Church Fathers and History (not Scripture)", converted by `scripts/ccel_background.py`.

@@ -1,0 +1,16 @@
+{
+  "id": "spurgeon-communion",
+  "type": "sermon",
+  "lang": "en",
+  "name": "C. H. Spurgeon: Till He Come",
+  "short": "Till He Come",
+  "order": 5,
+  "description": "C. H. Spurgeon's addresses and meditations at the communion table.",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "C. H. Spurgeon, Till He Come: Communion Meditations and Addresses (1894). Text from the Christian Classics Ethereal Library, ccel.org/ccel/spurgeon/till_he_come. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/spurgeon/till_he_come",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/spurgeon/till_he_come",
+  "managed": "ccel"
+}

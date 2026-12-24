@@ -283,3 +283,11 @@ export async function getLexica(id, sid) {
     throw e;
   }
 }
+
+// ---- who's who (scripts/people.py) -------------------------------------------------------------------------------
+const peopleFile = (id, file) => getPacked(url('people', id, file));
+export const getPeopleIndex = (id) => peopleFile(id, 'index.json.gz');
+export const getPeopleChapters = (id) => peopleFile(id, 'books.json.gz');
+export async function getPerson(id, n) {
+  return (await peopleFile(id, `${String(Math.floor(n / item(id).shard)).padStart(3, '0')}.json.gz`))[n] ?? null;
+}

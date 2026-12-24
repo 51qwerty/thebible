@@ -63,7 +63,7 @@ LIST_HYPHEN = re.compile(r"^\s*-\s+")
 # bytes some files hold in place of punctuation. One for one, so that places in the text stay where they are.
 FORMATTING = {**{c: "'" for c in "`\u00b4\u2018\u2019\u201a\u2032\x91\x92"}, **{c: '"' for c in "\u201c\u201d\u201e\u00ab\u00bb\x93\x94"},
               **{c: "-" for c in "\u2010\u2011\u2012\u2013\u2014\u2015\x96\x97"}, "\u017f": "s", "{": "(", "}": ")"}
-DECORATION = str.maketrans("", "", "*∗•\u2060")  # the site's *italics*, bullets and invisible joiners; removed from both sides
+DECORATION = str.maketrans("", "", "*∗•")  # the site's *italics* and bullets; removed from both sides
 NOTE_TAGS = {"note", "footnote", "f", "x", "fn", "rdg"}
 HIDDEN_TAGS = {"script", "style", "teiheader", "header", "status"}  # not "head": in TEI that is a heading
 BLOCK_TAGS = set("p div l lg lb br li item list table tr row cell td th h1 h2 h3 h4 h5 h6 title sense entry entryfree "

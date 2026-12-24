@@ -19,6 +19,7 @@ from functools import lru_cache
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import errata as corrections  # noqa: E402
 import limits  # noqa: E402
 from versify import kjv_counts  # noqa: E402
 
@@ -59,7 +60,7 @@ def bible(item):
     work = {"osisID": head.get("osisWork"), "type": field("type"), "title": field("title"),
             "creators": [words(e.text) for e in head.findall(OSIS + "creator") if e.text],
             **{k: field(k) for k in ("date", "description", "publisher", "identifier", "source", "language", "rights")}}
-    errata, books = dict(config()["errata"].get(item, {})), []
+    errata, books = corrections.verses("text/" + item), []
     for div in text_el.findall(OSIS + "div"):
         chapters = []
         for chapter in div.findall(OSIS + "chapter"):

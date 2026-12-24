@@ -27,6 +27,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import commentary  # noqa: E402
 import convert  # noqa: E402
+import errata as corrections  # noqa: E402
 import parallels  # noqa: E402
 import versify  # noqa: E402
 from canon import NAMES, OT, ORDER  # noqa: E402
@@ -257,7 +258,8 @@ def blob_url(reg, it):
 
 def build_key(reg, it):
     h = hashlib.sha1()
-    h.update(json.dumps(it, sort_keys=True).encode())
+    fixed = corrections.verses("text/" + it["id"])  # config/errata.tsv: a changed row imports the text again
+    h.update(json.dumps({**it, "errata": fixed} if fixed else it, sort_keys=True).encode())
     h.update(reg["repos"][it["repo"]]["ref"].encode())
     code = {"commentary": ("commentary.py",), "parallels": ("parallels.py", "versify.py")}.get(it["type"], ("convert.py",))
     if it["format"] == "usfx-lxx":
@@ -268,7 +270,7 @@ def build_key(reg, it):
 
 
 def apply_errata(tagged, errata):
-    """Replace verses the source file has wrong: {"1Sam.17.20": "text"} in config/sources.json."""
+    """Replace verses the source file has wrong: {"1Sam.17.20": "text"}, from config/errata.tsv."""
     left = dict(errata)
     for b in tagged["books"]:
         for ch in b["chapters"]:
@@ -400,7 +402,7 @@ def import_item(reg, it, force=False, adopt=False):
     else:
         sys.exit(f"{it['id']}: unknown format {fmt}")
 
-    apply_errata(tagged, it.get("errata", {}))
+    apply_errata(tagged, corrections.verses("text/" + it["id"]))
     cov, partial = coverage(tagged)
     d.mkdir(parents=True, exist_ok=True)
     write_json(d / GEN, tagged)

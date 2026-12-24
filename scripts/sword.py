@@ -21,6 +21,7 @@ import zlib
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import errata as corrections  # noqa: E402
 import limits  # noqa: E402
 from canon import NAMES, ORDER  # noqa: E402
 from versify import kjv_counts  # noqa: E402
@@ -244,7 +245,7 @@ def _ref(passage, label, counts, tally):
 
 
 def errata(entries, rows):
-    """The references listed in config/smith-errata.json stay as the module prints them, no longer linked, and the right
+    """The references listed in config/errata.tsv stay as the module prints them, no longer linked, and the right
     reference follows as "[corrected: 16:14,15]" with the link. Each must be found, or the list is out of date."""
     for word, book, wrong, right in rows:
         (chapter, verses), (to, corrected) = wrong.split(":"), right.split(":")
@@ -266,7 +267,7 @@ def errata(entries, rows):
                 e["definition"], n = old.subn(fix, e["definition"])
                 done += n
         if not done:
-            sys.exit(f"config/smith-errata.json: {word} {book} {wrong} is not in the module")
+            sys.exit(f"config/errata.tsv: {word} {book} {wrong} is not in the module")
 
 
 def distinct(entries):
@@ -287,7 +288,7 @@ def dictionary(module):
         if key and text:
             out.append({"word": title_case(key), "definition": text})
     if module == "Smith":
-        errata(out, json.loads((ROOT / "config" / "smith-errata.json").read_text(encoding="utf-8"))["errata"])
+        errata(out, corrections.references())
     out = distinct(out)
     return out, f"{len(out)} entries, references: {tally['linked']} linked, {tally['left as text']} left as text"
 

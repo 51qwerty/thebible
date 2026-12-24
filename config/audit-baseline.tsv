@@ -1,0 +1,168 @@
+work	finding	count	fingerprint
+articles/isbe	different	1	ab8677dfd439c8f8
+articles/isbe	source not shown	470	-
+background/apostolic-fathers	paragraph split	9	6a9d9b9bd9a0eb51
+background/apostolic-fathers	paragraphs joined	16	4768ae1f3fd8c9d2
+background/apostolic-fathers	source not shown	6377782	-
+background/ccel-anf	paragraph split	313	7485cec27123b7f6
+background/ccel-anf	paragraphs joined	130	47eb012beccccb13
+background/ccel-anf	source not shown	363546	-
+background/ccel-npnf1	different	1	7e68e643b9d589ba
+background/ccel-npnf1	paragraph split	624	2041ca27c9a917bd
+background/ccel-npnf1	paragraphs joined	117	b0c06615d36c7987
+background/ccel-npnf1	source not shown	633707	-
+background/ccel-npnf2	paragraph split	496	8993d7d42f37068d
+background/ccel-npnf2	paragraphs joined	449	b3994f68b6ddfdd3
+background/ccel-npnf2	source not shown	1713610	-
+background/josephus	paragraph split	1	65e9b08f7dc6e2cf
+background/josephus	paragraphs joined	27	ce5faa4a2f195aa1
+background/josephus	source not shown	5	-
+commentary/barnes	different	23	a33734a30d772869
+commentary/barnes	paragraph split	697	1bbff93012828839
+commentary/barnes	paragraphs joined	20	d02b256e54a29da1
+commentary/barnes	source not shown	246596	-
+commentary/calvin	different	1	548efa682562c3cf
+commentary/calvin	paragraph split	836	476d4091329a5048
+commentary/calvin	paragraphs joined	3	f66c42fb508ef000
+commentary/calvin	source not shown	442428	-
+commentary/calvin-cts	different	1	bd3689c0f99c4305
+commentary/calvin-cts	paragraph split	1623	637d9b32750755cd
+commentary/calvin-cts	paragraphs joined	16920	7f42a96122dedf61
+commentary/calvin-cts	source not shown	783542	-
+commentary/clarke	different	3	97caba7bd78c45b8
+commentary/clarke	paragraph split	19968	7e98a61d06698673
+commentary/clarke	source not shown	143312	-
+commentary/jfb	paragraph split	66	a812a5b1313825f1
+commentary/jfb	paragraphs joined	137	911c9f6ae267798a
+commentary/jfb	source not shown	437166	-
+commentary/keil-delitzsch	different	5	5b6779fa96b90d16
+commentary/keil-delitzsch	paragraph split	10402	6211784dda3d3fed
+commentary/keil-delitzsch	paragraphs joined	141	f1bcee65905241e6
+commentary/keil-delitzsch	source not shown	44527	-
+commentary/mhenry	paragraphs joined	21	73bfadfe5cab75a2
+commentary/mhenry	source not shown	3439971	-
+commentary/pnt	paragraph split	112	c31f9dea5c691262
+commentary/pnt	paragraphs joined	482	b0bf80ef82b29e6e
+commentary/pnt	source not shown	63665	-
+commentary/rashi	paragraph split	79	d5f3b4a5d210f592
+commentary/rashi	source not shown	118037	-
+commentary/sblgnt-apparatus	paragraph split	6934	e18d309e243e705c
+commentary/sblgnt-apparatus	source not shown	54552	-
+commentary/treasury-of-david	paragraph split	2438	e6781b51158750cb
+commentary/treasury-of-david	source not shown	20468	-
+commentary/wesley	paragraph split	14	76ab380ad82390d5
+commentary/wesley	source not shown	20862	-
+dict/biblica-terms	source not shown	107080	-
+dict/easton	source not shown	136473	-
+dict/figueiredo	different	3	359b8d44580bf3ef
+dict/figueiredo	paragraph split	404863	20e550893ef58f21
+dict/figueiredo	paragraphs joined	5	4cd82778cf091c80
+dict/figueiredo	source not shown	279788	-
+dict/hitchcock	source not shown	19034	-
+dict/radak	paragraph split	23	c099f10d339bd6aa
+dict/radak	paragraphs joined	1	ffff975a807a5917
+dict/radak	source not shown	701739	-
+dict/schaff	paragraph split	22	1984e9788e6fd046
+dict/schaff	paragraphs joined	46	295a3edbf2ef3f18
+dict/schaff	source not shown	127394	-
+dict/swe1917	different	11	1e52759a1c063bb8
+dict/swe1917	paragraph split	319	4a0134f4ba76e40f
+dict/torrey	paragraphs joined	1	b630048ca0b4ae4d
+dict/webster1828	paragraph split	1292	6f6b9c11c381aa55
+dict/webster1828	paragraphs joined	25923	519901d04c5f1460
+dict/webster1828	source not shown	5600219	-
+guide/book-barrows-companion	paragraph split	1431	583badd61c221f78
+guide/book-barrows-companion	paragraphs joined	149	b0d6cf509dcebe90
+guide/book-barrows-companion	source not shown	16181	-
+guide/book-barton-archaeology	paragraph split	1	8fa7adbd6bbd633f
+guide/book-barton-archaeology	paragraphs joined	197	0c653835db435acf
+guide/book-barton-archaeology	source not shown	16197	-
+guide/book-davidson-canon	source not shown	16386	-
+guide/book-grant-people-palestine	paragraphs joined	16	b2d4466b35f1b89b
+guide/book-grant-people-palestine	source not shown	16761	-
+guide/book-gray-master-english-bible	paragraph split	64	3eabed513469c207
+guide/book-gray-master-english-bible	source not shown	16372	-
+guide/book-kent-geography	paragraphs joined	29	4edfd1fb36e17934
+guide/book-kent-geography	source not shown	16151	-
+guide/book-mcafee-english-classic	source not shown	8741	-
+guide/book-mcfadyen-old-testament	paragraph split	57	46299280cae7be36
+guide/book-mcfadyen-old-testament	source not shown	12056	-
+guide/book-pullan-new-testament	paragraph split	528	b17c40491398b1e5
+guide/book-pullan-new-testament	source not shown	17371	-
+guide/book-sayce-monuments	paragraph split	1	c219fc85c1f4d115
+guide/book-sayce-monuments	source not shown	16542	-
+guide/book-tidwell-book-by-book	paragraphs joined	4	cdda75d48bf4b2b2
+guide/book-tidwell-book-by-book	source not shown	16063	-
+guide/book-tidwell-period-by-period	paragraph split	2	499abe104ddd386d
+guide/book-tidwell-period-by-period	paragraphs joined	47	f2cac190d4f505b2
+guide/book-tidwell-period-by-period	source not shown	18726	-
+guide/book-web-glossary	source not shown	4063293	-
+guide/book-wood-bible-animals	paragraphs joined	85	4985f7a727098ac1
+guide/book-wood-bible-animals	source not shown	16392	-
+guide/ccel-dort	source not shown	931	-
+guide/ccel-heidelberg	source not shown	8150	-
+guide/ccel-larger	paragraph split	1	fd40f4883800e380
+guide/ccel-larger	source not shown	679	-
+guide/creeds	different	23	94214968078ae477
+guide/creeds	source not shown	966949	-
+guide/daily-light	paragraph split	732	9ef461febdcf8cc4
+guide/daily-light	paragraphs joined	2644	8b22c620eceeccc9
+guide/daily-light	source not shown	41702	-
+lexica/abbott-smith	different	1	6878abf5f5a3852b
+lexica/abbott-smith	paragraph split	11112	9b68100e6fce27a9
+lexica/abbott-smith	paragraphs joined	1	2ab4129642c68536
+lexica/abbott-smith	source not shown	115704	-
+lexica/bdb	different	35	2bfeaad28068d297
+lexica/bdb	paragraph split	45	e89421f6da2544b6
+lexica/bdb	paragraphs joined	13429	2635dee17af43f0e
+lexica/bdb	source not shown	96814	-
+lexica/dodson	source not shown	113997	-
+notes/biblica-notes	paragraph split	1	bbf21c57812af4d6
+notes/biblica-notes	source not shown	612751	-
+notes/tyndale-notes	source not shown	215382	-
+notes/uw-academy	different	10	dfe3063dc2fe2678
+notes/uw-academy	paragraph split	846	48d318605fb11202
+notes/uw-academy	source not shown	52230	-
+notes/uw-notes	different	1	f93f02c57ab5179a
+notes/uw-notes	paragraph split	8146	a52c2aaf410620d7
+notes/uw-notes	source not shown	6216325	-
+sermon/spurgeon	different	3	fbcc17856bbd971e
+sermon/spurgeon	paragraph split	28097	5c927accf91d9889
+sermon/spurgeon	source not shown	161882	-
+text/asv	source not shown	1110	-
+text/asv-fr	source not shown	1110	-
+text/asv-ob	source not shown	1110	-
+text/bpm	source not shown	95	-
+text/brenton	different	1	995eba7207b8b4a7
+text/brenton	source not shown	1531	-
+text/grcbrent	source not shown	4088	-
+text/kjv	source not shown	5276	-
+text/ob-ben-obcv	source not shown	332	-
+text/ob-ckb-okss	source not shown	316	-
+text/ob-cmn-occb	source not shown	94	-
+text/ob-cmn-occb-2	source not shown	94	-
+text/ob-gaz-onocv	source not shown	240	-
+text/ob-gaz-onocv-2	source not shown	528	-
+text/ob-hil-ohcb	source not shown	292	-
+text/ob-hin-ohcv	source not shown	166	-
+text/ob-hne-osca	source not shown	179	-
+text/ob-lin-olcb	source not shown	61	-
+text/ob-luo-onlt	source not shown	173	-
+text/ob-mar-omrcv	source not shown	364	-
+text/ob-npi-oncv	source not shown	271	-
+text/ob-ory-irvory	source not shown	46	-
+text/ob-sna-oscb	source not shown	59	-
+text/ob-srp-onsp	source not shown	178	-
+text/ob-srp-onst	source not shown	180	-
+text/ob-swh-onen	source not shown	325	-
+text/ob-swh-onmm	source not shown	349	-
+text/ob-ukr-onpu	source not shown	48	-
+text/ob-vie-ovcb	source not shown	130	-
+text/osen	different	2	005229702c37a7c6
+text/osen	source not shown	1695	-
+text/oses	source not shown	90	-
+text/osnb	source not shown	54	-
+text/swahili	different	1	57bc07c9dc25ded7
+text/swahili	source not shown	265	-
+text/web	source not shown	1217	-
+text/webbe	source not shown	103	-

@@ -120,7 +120,7 @@ Marks: **I** intended change, **R** risky (can lose or alter text without anyone
 | Text between `<ve/>` and the next `<v>` ignored | R | F6 |
 | Verses with unreadable numbers, or number < 1, skipped silently | R | No case found |
 | Verses with no letters not stored | R | F11 |
-| Errata replacement (`config/sources.json`, 1 Sam 17:20) | I | Declared, and fails if the verse is missing |
+| Errata replacement (`config/errata.tsv`) | I | Declared, and fails if the verse is missing |
 | JSON importers: `text` only, stripped | I | Exact match found |
 | MorphGNT: Strong's added by lemma | I | Declared in `meta.json` |
 | Cross references: only positive votes; ranges split per book | I | |

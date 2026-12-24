@@ -19,7 +19,7 @@ export function entryNodes(entries, limit = 600) {
   let source = null;
   for (const e of entries.slice(0, 6)) {
     if (e.source !== source) { source = e.source; out.push(el('p', { class: 'wp-src muted' }, source)); }
-    out.push(el('p', { class: 'wp-def' }, el('strong', {}, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
+    out.push(el('p', { class: 'wp-def' }, el('strong', { translate: 'no' }, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
   }
   return out;
 }
@@ -71,7 +71,7 @@ export async function showDefinition({ word, next = [], lang, host, rect }) {
   if (my !== seq || !body.isConnected) return;
   const parts = [];
   if (original) {
-    parts.push(el('p', { class: 'muted' }, `Original word: ${[original.lemma, original.xlit && `(${original.xlit})`].filter(Boolean).join(' ')}`));
+    parts.push(el('p', { class: 'muted' }, 'Original word: ', el('span', { translate: 'no' }, [original.lemma, original.xlit && `(${original.xlit})`].filter(Boolean).join(' '))));
     if (original.def) parts.push(el('p', {}, clip(original.def, 220)));
   }
   if (!found) parts.push(el('p', { class: 'muted' }, 'The dictionary could not be loaded. Check your connection and try again.'));

@@ -108,7 +108,9 @@ export default {
         return;
       }
       if (my !== seq) return;
-      out.replaceChildren(...[el('h2', {}, meta.title), el('p', { class: 'muted' }, meta.group), review(), ...blocks.map(block),
+      out.replaceChildren(...[el('h2', {}, meta.title), el('p', { class: 'muted' }, meta.group), review(),
+        // Daily Light's readings are made only of verses of Scripture, so the browser must not translate them.
+        ...blocks.map((b) => { const node = block(b); if (item.daily && b[0] === 'p') node.setAttribute('translate', 'no'); return node; }),
         item.help ? notice() : null, credit()].filter(Boolean));
       host.scrollTop = 0;
     }

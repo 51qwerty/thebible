@@ -1,0 +1,17 @@
+{
+  "id": "whyte-prayer",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Alexander Whyte: Lord, Teach Us to Pray",
+  "short": "Whyte",
+  "order": 4,
+  "description": "Alexander Whyte's sermons on prayer.",
+  "category": "Presbyterian (Free Church of Scotland)",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "Alexander Whyte, Lord, Teach Us to Pray (1922). Text from the Christian Classics Ethereal Library, ccel.org/ccel/whyte/pray. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/whyte/pray",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/whyte/pray",
+  "managed": "ccel"
+}

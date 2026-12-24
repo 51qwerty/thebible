@@ -7,6 +7,17 @@ background/apostolic-fathers	source not shown	6377782	-
 background/ccel-anf	paragraph split	313	7485cec27123b7f6
 background/ccel-anf	paragraphs joined	130	47eb012beccccb13
 background/ccel-anf	source not shown	363546	-
+background/ccel-bacon	paragraphs joined	11	717169bf97c9f9ff
+background/ccel-bacon	source not shown	3529	-
+background/ccel-baird	paragraphs joined	8	47c5f7e420e38d47
+background/ccel-baird	source not shown	2487	-
+background/ccel-bede	paragraphs joined	23	89362f803e7fd971
+background/ccel-bede	source not shown	1525	-
+background/ccel-demonstration	paragraph split	2	f2a035f45f88c279
+background/ccel-demonstration	paragraphs joined	2	f51e278335a8a695
+background/ccel-demonstration	source not shown	16980	-
+background/ccel-miller	paragraph split	2	c2f4b427e24213d8
+background/ccel-miller	source not shown	2589	-
 background/ccel-npnf1	different	1	7e68e643b9d589ba
 background/ccel-npnf1	paragraph split	624	2041ca27c9a917bd
 background/ccel-npnf1	paragraphs joined	117	b0c06615d36c7987
@@ -14,6 +25,14 @@ background/ccel-npnf1	source not shown	633707	-
 background/ccel-npnf2	paragraph split	496	8993d7d42f37068d
 background/ccel-npnf2	paragraphs joined	449	b3994f68b6ddfdd3
 background/ccel-npnf2	source not shown	1713610	-
+background/ccel-robertson	paragraphs joined	4	88edabe002333d3f
+background/ccel-robertson	source not shown	2492	-
+background/ccel-schaff-history	paragraph split	2	6d92996d82904098
+background/ccel-schaff-history	paragraphs joined	67	f2eef3c2d27190f3
+background/ccel-schaff-history	source not shown	177981	-
+background/ccel-wace	paragraph split	23	ee3d637fe8af4aaf
+background/ccel-wace	paragraphs joined	1	0ed7aec3375f1bb2
+background/ccel-wace	source not shown	84572	-
 background/josephus	paragraph split	1	65e9b08f7dc6e2cf
 background/josephus	paragraphs joined	27	ce5faa4a2f195aa1
 background/josephus	source not shown	5	-
@@ -129,6 +148,15 @@ notes/uw-notes	source not shown	6216325	-
 sermon/spurgeon	different	3	fbcc17856bbd971e
 sermon/spurgeon	paragraph split	28097	5c927accf91d9889
 sermon/spurgeon	source not shown	161882	-
+sermon/spurgeon-communion	paragraph split	456	d4948d96b03646e8
+sermon/spurgeon-communion	source not shown	7555	-
+sermon/wesley-sermons	paragraphs joined	5	125950667c77938d
+sermon/wesley-sermons	source not shown	75657	-
+sermon/whitefield-sermons	paragraph split	49	586640efc1e115b6
+sermon/whitefield-sermons	source not shown	10570	-
+sermon/whyte-prayer	paragraph split	22	25e83abbd1a161b4
+sermon/whyte-prayer	paragraphs joined	3	849661066cb68d29
+sermon/whyte-prayer	source not shown	22533	-
 text/asv	source not shown	1110	-
 text/asv-fr	source not shown	1110	-
 text/asv-ob	source not shown	1110	-

@@ -1,8 +1,10 @@
 import { el, norm } from '../core/dom.js';
 import { item, dataUrl } from '../core/data.js';
+import { isRtl } from '../core/lang.js';
 import { bookOf, parseRef } from '../core/refs.js';
 import { dataFetch } from '../core/bundles.js';
 import * as bus from '../core/bus.js';
+import { tr, trn, textAttrs } from '../core/i18n.js';
 
 // Sermons found by Bible passage (scripts/build.py build_sermon). Files, all gzipped:
 //   index.json.gz        { vols: {n: {series, year}}, list: [[id, title, vol, ref|null, shard]] }
@@ -46,6 +48,7 @@ export default {
   mount(ctx) {
     const { host, bar, item: it } = ctx;
     const nameOf = (r) => `${bookOf(r.b)?.name || r.b} ${r.c}${r.v ? `:${r.v}${r.ve ? `-${r.ve}` : ''}` : ''}`;
+    const own = textAttrs(it.lang || 'en', isRtl(it.lang, it.script)); // of the sermons' own words
     let index = null; // the list
     let query = '';
     let shown = PAGE;
@@ -53,15 +56,15 @@ export default {
     let follow = false;
     let seq = 0;
 
-    const box = el('input', { type: 'search', placeholder: 'Title, number (e.g. 1) or passage (e.g. John 3:16)', 'aria-label': 'Find a sermon by title, number or passage', oninput: (e) => { query = e.target.value.trim(); on = null; shown = PAGE; list(); } });
+    const box = el('input', { type: 'search', placeholder: tr('Title, number (e.g. 1) or passage (e.g. John 3:16)'), 'aria-label': tr('Find a sermon by title, number or passage'), oninput: (e) => { query = e.target.value.trim(); on = null; shown = PAGE; list(); } });
     const followBox = el('input', { type: 'checkbox', onchange: (e) => { follow = e.target.checked; if (follow) here(); } });
-    bar.append(el('div', { class: 'searchbar' }, box), el('label', { class: 'muted' }, followBox, ' Sermons on the passage I am reading'));
+    bar.append(el('div', { class: 'searchbar' }, box), el('label', { class: 'muted' }, followBox, ` ${tr('Sermons on the passage I am reading')}`));
     const out = el('div', { class: 'ws' });
     host.append(out);
 
-    const credit = () => el('p', { class: 'muted' }, `${it.name}. ${it.attribution || ''} ${it.license ? `Licence: ${it.license}.` : ''}`,
-      it.source_url ? [' ', el('a', { href: it.source_url, target: '_blank', rel: 'noopener' }, 'Source')] : '');
-    const caveat = () => (it.caveat ? el('p', { class: 'basis' }, it.caveat) : '');
+    const credit = () => el('p', { class: 'muted', ...textAttrs() }, `${it.name}. ${it.attribution || ''} ${it.license ? `Licence: ${it.license}.` : ''}`,
+      it.source_url ? [' ', el('a', { href: it.source_url, target: '_blank', rel: 'noopener' }, tr('Source'))] : '');
+    const caveat = () => (it.caveat ? el('p', { class: 'basis', ...textAttrs() }, it.caveat) : '');
 
     async function loadIndex() {
       if (!index) index = await file(it, 'index.json.gz');
@@ -85,27 +88,27 @@ export default {
 
     async function list() {
       const my = ++seq;
-      out.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+      out.replaceChildren(el('p', { class: 'muted' }, tr('Loading…')));
       let found;
-      try { found = await matches(); } catch { out.replaceChildren(el('p', { class: 'muted' }, 'The sermons could not be loaded. Check your connection and try again.')); return; }
+      try { found = await matches(); } catch { out.replaceChildren(el('p', { class: 'muted' }, tr('The sermons could not be loaded. Check your connection and try again.'))); return; }
       if (my !== seq) return;
-      const heading = on ? `Sermons on ${nameOf(on)}` : query ? `Sermons matching “${query}”` : it.name;
+      const heading = on ? tr('Sermons on {0}', nameOf(on)) : query ? tr('Sermons matching “{0}”', query) : it.name;
       out.replaceChildren(
         el('h2', {}, heading), on ? '' : caveat(),
-        el('p', { class: 'muted' }, `${found.length} sermon${found.length === 1 ? '' : 's'}`),
+        el('p', { class: 'muted' }, trn(found.length, '{0} sermon', '{0} sermons', found.length)),
         el('ul', { class: 'list' }, ...found.slice(0, shown).map((r) => el('li', {},
           el('button', { class: 'link', type: 'button', onclick: () => read(r[0]) }, `${r[0]}. ${r[1]}`),
           r[3] ? el('span', { class: 'muted' }, ` · ${r[3]}`) : ''))),
-        found.length > shown ? el('button', { class: 'btn', type: 'button', onclick: () => { shown += PAGE; list(); } }, `Show ${Math.min(PAGE, found.length - shown)} more`) : '',
-        found.length ? '' : el('p', { class: 'muted' }, on ? 'No sermon in this collection has a text in this passage.' : 'Nothing matches.'),
-        on ? el('button', { class: 'btn', type: 'button', onclick: () => { on = null; list(); } }, 'Show all sermons') : '',
+        found.length > shown ? el('button', { class: 'btn', type: 'button', onclick: () => { shown += PAGE; list(); } }, tr('Show {0} more', Math.min(PAGE, found.length - shown))) : '',
+        found.length ? '' : el('p', { class: 'muted' }, on ? tr('No sermon in this collection has a text in this passage.') : tr('Nothing matches.')),
+        on ? el('button', { class: 'btn', type: 'button', onclick: () => { on = null; list(); } }, tr('Show all sermons')) : '',
         credit());
       host.scrollTop = 0;
     }
 
     async function read(id) {
       const my = ++seq;
-      out.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+      out.replaceChildren(el('p', { class: 'muted' }, tr('Loading…')));
       try {
         const { list: all, vols } = await loadIndex();
         const row = all.find((r) => r[0] === id);
@@ -114,19 +117,19 @@ export default {
         const v = vols[row[2]] || {};
         const places = (s.osis || []).map((o) => { const [a, z] = o.split('-'); const [b, c, vs] = a.split('.'); return { b, c: +c, ...(vs ? { v: +vs } : {}), ...(z && vs ? { ve: +z.split('.')[2] } : {}) }; });
         out.replaceChildren(
-          el('button', { class: 'btn', type: 'button', onclick: () => list() }, '← All sermons'),
+          el('button', { class: 'btn', type: 'button', onclick: () => list() }, tr('← All sermons')),
           el('article', { class: 'entry sermon' },
-            el('h2', {}, row[1]),
-            el('p', { class: 'muted' }, `Sermon ${s.n} · ${v.series || ''}, volume ${row[2]}${v.year ? `, ${v.year}` : ''}`),
-            s.quote != null ? el('blockquote', { style: 'white-space:pre-line' }, s.quote, el('br'), places.length
-              ? el('button', { class: 'link', type: 'button', title: 'Go to this passage', onclick: () => ctx.goto(places[0]) }, s.ref)
+            el('h2', own, row[1]),
+            el('p', { class: 'muted' }, row[2] && v.year ? tr('Sermon {0} · {1}, volume {2}, {3}', s.n, v.series || '', row[2], v.year) : tr('Sermon {0} · {1}', s.n, v.series || '')),
+            s.quote != null ? el('blockquote', { style: 'white-space:pre-line', ...own }, s.quote, el('br'), places.length
+              ? el('button', { class: 'link', type: 'button', title: tr('Go to this passage'), onclick: () => ctx.goto(places[0]) }, s.ref)
               : s.ref) : '',
-            ...s.blocks.map((b) => (b[0] === 'h' ? el(`h${Math.min(b[1] + 1, 6)}`, {}, ...inline(b[2]))
-              : b[0] === 'q' ? el('blockquote', { style: 'white-space:pre-line' }, ...inline(b[1]))
-                : el('p', { style: 'white-space:pre-line' }, ...inline(b[1]))))),
-          el('p', { class: 'muted' }, 'The text is shown as the edition prints it.'), credit());
+            ...s.blocks.map((b) => (b[0] === 'h' ? el(`h${Math.min(b[1] + 1, 6)}`, own, ...inline(b[2]))
+              : b[0] === 'q' ? el('blockquote', { style: 'white-space:pre-line', ...own }, ...inline(b[1]))
+                : el('p', { style: 'white-space:pre-line', ...own }, ...inline(b[1]))))),
+          el('p', { class: 'muted' }, tr('The text is shown as the edition prints it.')), credit());
         host.scrollTop = 0;
-      } catch { out.replaceChildren(el('p', { class: 'muted' }, 'This sermon could not be loaded.'), el('button', { class: 'btn', type: 'button', onclick: () => list() }, '← All sermons')); }
+      } catch { out.replaceChildren(el('p', { class: 'muted' }, tr('This sermon could not be loaded.')), el('button', { class: 'btn', type: 'button', onclick: () => list() }, tr('← All sermons'))); }
     }
 
     async function limit(r) {

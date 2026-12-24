@@ -4,6 +4,7 @@ import { el, copy, toast } from '../core/dom.js';
 import { fmtRef } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { quote } from '../core/text.js';
+import { tr } from '../core/i18n.js';
 
 // Verses from..to in each of `list` ([{ it, v }]), each with its reference and translation. '' if none has them.
 export function quoted(p, list, from, to) {
@@ -17,7 +18,7 @@ export async function share(title, text) {
   if (canShare()) {
     try { await navigator.share({ title, text }); return; } catch (err) { if (err?.name === 'AbortError') return; }
   }
-  await copy(text, 'Sharing is not available here, so it was copied');
+  await copy(text, tr('Sharing is not available here, so it was copied'));
 }
 
 // One selection at a time, whichever pane it is in. { owner, p, texts, from, to, all, bar, keys }
@@ -60,25 +61,25 @@ export function createSelection({ host, ctx, layers, viewOf }) {
     const btn = (label, fn) => el('button', { class: 'btn', type: 'button', onclick: fn }, label);
     bar.replaceChildren(
       el('strong', { role: 'status' }, reference()),
-      el('span', { class: 'muted' }, 'Tap verses to lengthen or shorten.'),
-      texts.length > 1 ? el('select', { 'aria-label': 'Which translation', onchange: (e) => { active.all = e.target.value === 'all'; if (!active.all) { const i = +e.target.value; active.texts = [texts[i], ...texts.filter((_, k) => k !== i)]; drawBar(); } } },
+      el('span', { class: 'muted' }, tr('Tap verses to lengthen or shorten.')),
+      texts.length > 1 ? el('select', { 'aria-label': tr('Which translation'), onchange: (e) => { active.all = e.target.value === 'all'; if (!active.all) { const i = +e.target.value; active.texts = [texts[i], ...texts.filter((_, k) => k !== i)]; drawBar(); } } },
         ...texts.map((r, i) => el('option', { value: i, selected: !active.all && i === 0 }, r.it.short)),
-        el('option', { value: 'all', selected: !!active.all }, `All ${texts.length} texts`)) : el('span', { class: 'tag' }, texts[0]?.it.short || ''),
-      btn('Copy', () => copy(textFor(), `Copied ${reference()}`)),
-      canShare() ? btn('Share', () => share(reference(), withLink())) : null,
-      btn('Add to handout', () => {
+        el('option', { value: 'all', selected: !!active.all }, tr('All {0} texts', texts.length))) : el('span', { class: 'tag' }, texts[0]?.it.short || ''),
+      btn(tr('Copy'), () => copy(textFor(), tr('Copied {0}', reference()))),
+      canShare() ? btn(tr('Share'), () => share(reference(), withLink())) : null,
+      btn(tr('Add to handout'), () => {
         const first = active.texts.find((r) => quote(r.v, active.from, active.to));
         if (!first) return;
         const added = store.addToHandout({ k: 'p', b: p.b, c: p.c, from, to, t: first.id });
-        toast(added.saved ? `Added to “${added.title}”. See Handouts in the Library.` : 'This browser would not save it');
+        toast(added.saved ? tr('Added to “{0}”. See Handouts in the Library.', added.title) : tr('This browser would not save it'));
       }),
-      btn('Done', clearSelection));
+      btn(tr('Done'), clearSelection));
   }
 
   function start(p, rows, n) {
     clearSelection();
     const keys = (e) => { if (e.key === 'Escape') clearSelection(); };
-    const bar = el('div', { class: 'selbar', role: 'group', 'aria-label': 'Selected verses' });
+    const bar = el('div', { class: 'selbar', role: 'group', 'aria-label': tr('Selected verses') });
     active = { owner: me, p: { b: p.b, c: p.c }, texts: own(rows), from: n, to: n, all: false, bar, keys };
     document.body.append(bar);
     document.addEventListener('keydown', keys);
@@ -130,12 +131,12 @@ export function createSelection({ host, ctx, layers, viewOf }) {
     // Entries for the verse menu.
     menu(add, { p, rows, n, btn }) {
       const ref = `${p.b}.${p.c}.${n}`;
-      add(store.bookmarks()[ref] ? 'Remove bookmark' : 'Bookmark', () => {
+      add(store.bookmarks()[ref] ? tr('Remove bookmark') : tr('Bookmark##the button that adds one'), () => {
         btn.closest('.verse').classList.toggle('marked', store.toggleBookmark(ref));
       });
       const list = own(rows).filter((r) => r.v[n - 1] != null);
-      if (list.length) add('Share verse', () => share(fmtRef({ ...p, v: n }), `${quoted(p, list.slice(0, 1), n, n)}\n${ctx.link({ ...p, v: n, ve: undefined })}`));
-      add('Select verses', () => start(p, rows, n));
+      if (list.length) add(tr('Share verse'), () => share(fmtRef({ ...p, v: n }), `${quoted(p, list.slice(0, 1), n, n)}\n${ctx.link({ ...p, v: n, ve: undefined })}`));
+      add(tr('Select verses'), () => start(p, rows, n));
     },
     // The button by the chapter heading: the verses marked in the reference, else the whole chapter.
     shareChapter(node) {

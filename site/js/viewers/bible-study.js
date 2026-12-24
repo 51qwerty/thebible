@@ -10,40 +10,41 @@ import { translit } from '../core/translit.js';
 import { baseLang } from '../core/lang.js';
 import { STYLES, citation, numbered, ownNumbers, refLabel, isShorterEnding, csv, download, copyTable } from '../core/cite.js';
 import { bareWord } from './parsing.js';
+import { tr, trx, msg, msgs } from '../core/i18n.js';
 
 // ---- words of the Hebrew and Greek -------------------------------------------------------------------------------------
 // data- attributes of an original word: morphology code, and its lemma (Greek) or margin reading (Hebrew).
 export const wordData = (t) => ({ ...(t[3] ? { m: t[3] } : {}), ...(t[4] ? { lm: t[4] } : {}) });
 // The same, as fields of the 'word' event.
 export const wordDetail = (w, lang) => ({ morph: w.dataset.m || null, [lang === 'he' ? 'qere' : 'lemma']: w.dataset.lm || null });
-export const cellTitle = (t, lang) => [describe(t[3], lang), lang === 'he' ? t[4] : t[4] && `lemma ${t[4]}`].filter(Boolean).join('\n');
+export const cellTitle = (t, lang) => [describe(t[3], lang), lang === 'he' ? t[4] : t[4] && tr('lemma {0}', t[4])].filter(Boolean).join('\n');
 // Greek codes can begin with "A" too (adjective), so only a Hebrew text is asked.
 export const aramaicClass = (t, lang) => (lang === 'he' && isAramaic(t[3]) ? ' aramaic' : '');
 export function aramaicTag(v, lang) {
   if (lang !== 'he' || !isTokens(v)) return null;
   const n = v.filter((t) => isAramaic(t[3])).length;
-  return n ? el('span', { class: 'arc', title: 'Written in Aramaic, not Hebrew' }, n === v.length ? 'Aramaic' : 'Aramaic in part') : null;
+  return n ? el('span', { class: 'arc', title: tr('Written in Aramaic, not Hebrew') }, n === v.length ? tr('Aramaic') : tr('Aramaic in part')) : null;
 }
 
 // ---- verse numbers ----------------------------------------------------------------------------------------------------
 export const numberLabel = (b, c, n) => (isShorterEnding({ b, c, v: n }) ? 'alt' : n);
-export const numberName = (b, c, n) => (isShorterEnding({ b, c, v: n }) ? 'Shorter ending of Mark' : `Verse ${n}`);
+export const numberName = (b, c, n) => (isShorterEnding({ b, c, v: n }) ? tr('Shorter ending of Mark') : tr('Verse {0}', n));
 export const endingHeading = (b, c, n) => (isShorterEnding({ b, c, v: n })
-  ? el('p', { class: 'shead' }, 'Shorter ending of Mark, printed by this edition as an alternative to verses 9–20') : null);
+  ? el('p', { class: 'shead' }, tr('Shorter ending of Mark, printed by this edition as an alternative to verses 9–20')) : null);
 export const hitLabel = (r) => refLabel(r);
 export const hitNumber = (natives, id, r) => {
   const own = ownNumbers(natives[id], r.b, r.c, r.v);
-  return own ? el('span', { class: 'nat', title: `Numbered ${own} in ${item(id).name}` }, `[${item(id).short} ${own}]`) : null;
+  return own ? el('span', { class: 'nat', title: tr('Numbered {0} in {1}', own, item(id).name) }, `[${item(id).short} ${own}]`) : null;
 };
 
 // ---- apparatus signs ----------------------------------------------------------------------------------------------------
 const SIGNS = [
-  [/⸀/, '⸀', 'The editions the SBL compares differ at the word that follows.'],
-  [/⸁/, '⸁', 'A second such word in the same verse.'],
-  [/[⸂⸃]/, '⸂ ⸃', 'The editions differ in the words between these signs.'],
-  [/[⸄⸅]/, '⸄ ⸅', 'A second such phrase in the same verse.'],
-  [/⟦|⟧|\[\[|\]\]/, '⟦ ⟧ [[ ]]', 'A passage the editors do not regard as part of the original text, such as John 7:53–8:11.'],
-  [/(^|[^[])\[($|[^[])|(^|[^\]])\]($|[^\]])/, '[ ]', 'Words the editors regard as doubtful.'],
+  [/⸀/, '⸀', msg('The editions the SBL compares differ at the word that follows.')],
+  [/⸁/, '⸁', msg('A second such word in the same verse.')],
+  [/[⸂⸃]/, '⸂ ⸃', msg('The editions differ in the words between these signs.')],
+  [/[⸄⸅]/, '⸄ ⸅', msg('A second such phrase in the same verse.')],
+  [/⟦|⟧|\[\[|\]\]/, '⟦ ⟧ [[ ]]', msg('A passage the editors do not regard as part of the original text, such as John 7:53–8:11.')],
+  [/(^|[^[])\[($|[^[])|(^|[^\]])\]($|[^\]])/, '[ ]', msg('Words the editors regard as doubtful.')],
 ];
 export function signsLegend(rows) {
   const found = new Set();
@@ -57,10 +58,10 @@ export function signsLegend(rows) {
     }
   }
   if (!found.size) return null;
-  return el('details', { class: 'signs' }, el('summary', {}, 'Signs in the Greek text'),
-    el('dl', { class: 'cmp-signs' }, ...SIGNS.filter((s) => found.has(s)).flatMap(([, sign, what]) => [el('dt', {}, sign), el('dd', {}, what)])),
-    apparatus ? el('p', { class: 'muted' }, 'The apparatus itself, which says what each edition reads, is not included here. It is published at ',
-      el('a', { href: 'https://sblgnt.com/', target: '_blank', rel: 'noopener noreferrer' }, 'sblgnt.com'), '.') : null);
+  return el('details', { class: 'signs' }, el('summary', {}, tr('Signs in the Greek text')),
+    el('dl', { class: 'cmp-signs' }, ...SIGNS.filter((s) => found.has(s)).flatMap(([, sign, what]) => [el('dt', {}, sign), el('dd', {}, tr(what))])),
+    apparatus ? el('p', { class: 'muted' }, ...trx('The apparatus itself, which says what each edition reads, is not included here. It is published at {0}.',
+      el('a', { href: 'https://sblgnt.com/', target: '_blank', rel: 'noopener noreferrer' }, 'sblgnt.com'))) : null);
 }
 
 // ---- headings, psalm titles, footnotes and added words from a text's source file -------------------------------------
@@ -74,7 +75,7 @@ export function headingsFor(extras, rows, c, n) {
   if (n === 1) {
     for (const r of rows) {
       const title = extras[r.id]?.t?.[c];
-      if (title) out.push(el('p', { class: 'ptitle' }, rows.length > 1 ? el('span', { class: 'tag' }, r.it.short) : null, title));
+      if (title) out.push(el('p', { class: 'ptitle' }, rows.length > 1 ? el('span', { class: 'tag' }, r.it.short) : null, el('span', { translate: 'no' }, title)));
     }
   }
   return out;
@@ -84,7 +85,7 @@ export function footnotes(extras, id, c, n) {
   if (!notes) return [];
   return notes.flatMap((text, i) => {
     const body = el('span', { class: 'fntext', hidden: true }, text);
-    const btn = el('button', { class: 'fn', type: 'button', 'aria-expanded': false, 'aria-label': `Translators’ footnote ${i + 1}`, title: text, onclick: () => {
+    const btn = el('button', { class: 'fn', type: 'button', 'aria-expanded': false, 'aria-label': tr('Translators’ footnote {0}', i + 1), title: text, onclick: () => {
       body.hidden = !body.hidden;
       btn.setAttribute('aria-expanded', String(!body.hidden));
     } }, notes.length > 1 ? `†${i + 1}` : '†');
@@ -109,17 +110,17 @@ export function citeEntries({ p, from, to, texts, natives, link }) {
   };
   const has = texts.filter((r) => quote(r.v, from, to));
   return STYLES.flatMap(([style, label]) => [
-    [`${label}: ${has[0]?.it.short}`, () => copy(make(style, [has[0]]), 'Citation copied')],
-    ...(has.length > 1 ? [[`${label}: all ${has.length} texts`, () => copy(make(style, has), 'Citation copied')]] : []),
+    [`${label}: ${has[0]?.it.short}`, () => copy(make(style, [has[0]]), tr('Citation copied'))],
+    ...(has.length > 1 ? [[tr('{0}: all {1} texts', label, has.length), () => copy(make(style, has), tr('Citation copied'))]] : []),
   ]);
 }
 
 // ---- interlinear table -----------------------------------------------------------------------------------------------------
-const HEAD = ['Reference', 'Word', 'Transliteration', 'Lemma', 'Strong’s', 'Parsing', 'Gloss'];
+const HEAD = msgs(['Reference', 'Word', 'Transliteration', 'Lemma', 'Strong’s', 'Parsing', 'Gloss']);
 async function interlinear(o, p, from, to, english) {
   const lang = o.it.lang;
   const [gl, lemmas, native] = await Promise.all([getGlosses(lang === 'he' ? 'H' : 'G'), lang === 'he' ? getLemmas('H') : {}, getNative(o.it.id)]);
-  const rows = [HEAD];
+  const rows = [HEAD.map((h) => tr(h))];
   for (let n = from; n <= to; n++) {
     const v = o.v[n - 1];
     if (!isTokens(v)) continue;
@@ -141,7 +142,7 @@ export function interlinearEntries({ p, verse, range, rows }) {
     const o = await load();
     const en = rows.find((r) => r.it.type !== 'original' && baseLang(r.it.lang) === 'en' && r.v.length);
     const table = await interlinear(o, p, from, Math.min(to ?? o.v.length, o.v.length), en ? en.v : await getChapter('kjv', p.b, p.c));
-    const caption = `${bookOf(p.b)?.name || p.b} ${p.c}${from === to ? `:${from}` : to ? `:${from}-${to}` : ''}, ${o.it.name}. ${(o.it.attribution || o.it.license || '').replace(/\.$/, '')}. Glosses are matched by computer.`;
+    const caption = `${bookOf(p.b)?.name || p.b} ${p.c}${from === to ? `:${from}` : to ? `:${from}-${to}` : ''}, ${o.it.name}. ${(o.it.attribution || o.it.license || '').replace(/\.$/, '')}. ${tr('Glosses are matched by computer.')}`;
     return { rows: table, caption };
   };
   const run = async (from, to, save) => {
@@ -149,6 +150,10 @@ export function interlinearEntries({ p, verse, range, rows }) {
     const { rows: table, caption } = await build(from, to);
     return download(`interlinear-${p.b}-${p.c}${to ? `-${from}${to > from ? `-${to}` : ''}` : ''}.csv`, csv([...table, [], [caption]]));
   };
-  const spans = [['this verse', verse, verse], range ? [`verses ${range[0]}–${range[1]}`, ...range] : null, ['the chapter', 1, null]].filter(Boolean);
-  return [false, true].flatMap((save) => spans.map(([what, a, z]) => [`${save ? 'Save CSV of' : 'Copy table of'} ${what}`, () => run(a, z, save)]));
+  const spans = [
+    [tr('Copy table of this verse'), tr('Save CSV of this verse'), verse, verse],
+    range ? [tr('Copy table of verses {0}–{1}', ...range), tr('Save CSV of verses {0}–{1}', ...range), ...range] : null,
+    [tr('Copy table of the chapter'), tr('Save CSV of the chapter'), 1, null],
+  ].filter(Boolean);
+  return [false, true].flatMap((save) => spans.map(([table, file, a, z]) => [save ? file : table, () => run(a, z, save)]));
 }

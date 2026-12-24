@@ -1,11 +1,12 @@
 // References as they should be quoted: the other numbering of an edition, SBL and Chicago forms, CSV and clipboard.
 import { bookOf, fmtRef } from './refs.js';
 import { toast } from './dom.js';
+import { tr } from './i18n.js';
 
 // ---- verse numbers -------------------------------------------------------------------------------------------------------
 // Nestle 1904 prints the shorter ending of Mark under its own number; no edition calls it verse 99.
 export const isShorterEnding = (r) => r.b === 'Mark' && r.c === 16 && r.v === 99;
-export const refLabel = (r) => (isShorterEnding(r) ? `${bookOf(r.b)?.name || r.b} 16, shorter ending` : fmtRef(r));
+export const refLabel = (r) => (isShorterEnding(r) ? tr('{0} 16, shorter ending', bookOf(r.b)?.name || r.b) : fmtRef(r));
 
 // The numbers that verses `from` to `to` of a chapter have in an edition's own numbering ("51:3–4"), or null when they
 // are the same as the English ones the site uses. `native` is getNative(): { 'Ps.51.1': '51:3' }.
@@ -42,7 +43,7 @@ const ABBR = {
   chicago: table('Gen.|Exod.|Lev.|Num.|Deut.|Josh.|Judg.|Ruth|1 Sam.|2 Sam.|1 Kings|2 Kings|1 Chron.|2 Chron.|Ezra|Neh.|Esther|Job|Ps.|Prov.|Eccles.|Song of Sol.|Isa.|Jer.|Lam.|Ezek.|Dan.|Hosea|Joel|Amos|Obad.|Jon.|Mic.|Nah.|Hab.|Zeph.|Hag.|Zech.|Mal.|Matt.|Mark|Luke|John|Acts|Rom.|1 Cor.|2 Cor.|Gal.|Eph.|Phil.|Col.|1 Thess.|2 Thess.|1 Tim.|2 Tim.|Titus|Philem.|Heb.|James|1 Pet.|2 Pet.|1 John|2 John|3 John|Jude|Rev.|Tob.|Jth.|Wisd. of Sol.|Ecclus.|Bar.|1 Macc.|2 Macc.|3 Macc.|4 Macc.|1 Esd.|2 Esd.|Add. Esth.|Ep. Jer.|Pr. of Azar.|Sus.|Bel and Dragon|Pr. of Man.'),
 };
 export const STYLES = [['sbl', 'SBL'], ['chicago', 'Chicago']];
-export const abbr = (style, b) => ABBR[style][b] || bookOf(b)?.name || b;
+export const abbr = (style, b) => ABBR[style][b] || bookOf(b)?.en || bookOf(b)?.name || b;
 
 const today = () => new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -102,8 +103,8 @@ export async function copyTable(table) {
       'text/html': table.then(({ rows, caption }) => new Blob([htmlTable(rows, caption)], { type: 'text/html' })),
       'text/plain': plainText.then((t) => new Blob([t], { type: 'text/plain' })),
     })]);
-    toast('Copied');
+    toast(tr('Copied'));
   } catch {
-    try { await navigator.clipboard.writeText(await plainText); toast('Copied as text'); } catch { toast('Copy is not available in this browser'); }
+    try { await navigator.clipboard.writeText(await plainText); toast(tr('Copied as text')); } catch { toast(tr('Copy is not available in this browser')); }
   }
 }

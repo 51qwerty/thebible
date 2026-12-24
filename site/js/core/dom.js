@@ -1,3 +1,5 @@
+import { tr, uiRtl } from './i18n.js';
+
 export const MIME = 'text/x-thebible-item';
 export const $ = (s, r = document) => r.querySelector(s);
 
@@ -11,9 +13,13 @@ export function el(tag, a, ...kids) {
     else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
     else n.setAttribute(k, v === true ? '' : v);
   }
+  // Hebrew and Greek are never machine-translated by the browser's page translation. Scripture in other languages is
+  // marked where it is shown (translate: 'no'). An explicit translate wins.
+  if (a?.translate == null && ORIGINAL.test(a?.lang || '')) n.setAttribute('translate', 'no');
   n.append(...kids.flat().filter((x) => x != null && x !== false));
   return n;
 }
+const ORIGINAL = /^(he|hbo|grc)(-|$)/;
 
 // Case- and accent-insensitive form (also strips Hebrew points and Greek accents).
 export const norm = (s) => String(s).normalize('NFD').replace(/(?![\u0900-\u109f\u1780-\u17ff])\p{M}/gu, '').replace(/[’‘]/g, "'").toLowerCase();
@@ -33,6 +39,7 @@ const ICONS = {
   share: 'M4 12v7h16v-7M12 3v12M8 7l4-4 4 4',
   info: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v6M12 7.6v.4',
 };
+const MIRROR = { prev: 'next', next: 'prev' }; // arrows point the other way on a right-to-left page
 export function icon(name, label) {
   const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   s.setAttribute('viewBox', '0 0 24 24');
@@ -45,7 +52,7 @@ export function icon(name, label) {
   s.setAttribute('stroke-linejoin', 'round');
   s.setAttribute('aria-hidden', 'true');
   const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  p.setAttribute('d', ICONS[name]);
+  p.setAttribute('d', ICONS[(uiRtl() && MIRROR[name]) || name]);
   s.append(p);
   return s;
 }
@@ -60,6 +67,6 @@ export function toast(msg) {
   setTimeout(() => t.remove(), 2200);
 }
 
-export const copy = async (text, ok = 'Copied') => {
-  try { await navigator.clipboard.writeText(text); toast(ok); } catch { toast('Copy is not available in this browser'); }
+export const copy = async (text, ok = tr('Copied')) => {
+  try { await navigator.clipboard.writeText(text); toast(ok); } catch { toast(tr('Copy is not available in this browser')); }
 };

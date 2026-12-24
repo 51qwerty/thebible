@@ -6,6 +6,7 @@ import * as bus from '../core/bus.js';
 import { getLexica, getLexicaIndex, parseStrongs } from '../core/data.js';
 import { isRtl } from '../core/lang.js';
 import { rich } from './markup.js';
+import { tr, textAttrs } from '../core/i18n.js';
 
 // Matching ignores accents, breathings, vowel points and case.
 const fold = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -21,19 +22,19 @@ export default {
     let seq = 0;
     const entry = el('div', { class: 'ws' });
     const list = el('ul', { class: 'plist' });
-    const more = el('button', { class: 'btn', type: 'button', hidden: true, onclick: () => fill() }, 'Show more');
-    const input = el('input', { type: 'search', placeholder: `Headword or ${L}-number`, 'aria-label': 'Search this lexicon', autocomplete: 'off', oninput: () => draw() });
+    const more = el('button', { class: 'btn', type: 'button', hidden: true, onclick: () => fill() }, tr('Show more'));
+    const input = el('input', { type: 'search', placeholder: tr('Headword or {0}-number', L), 'aria-label': tr('Search this lexicon'), autocomplete: 'off', oninput: () => draw() });
     let found = [];
 
     async function show(sid) {
       const my = ++seq;
       let text = null;
-      try { text = await getLexica(item.id, sid); } catch { if (my === seq) entry.replaceChildren(el('p', { class: 'muted' }, `${item.name} could not be loaded.`)); return; }
+      try { text = await getLexica(item.id, sid); } catch { if (my === seq) entry.replaceChildren(el('p', { class: 'muted' }, tr('{0} could not be loaded.', item.name))); return; }
       if (my !== seq) return;
       entry.replaceChildren(text
-        ? el('article', { class: 'entry' }, el('p', { class: 'sn' }, sid), ...text.split('\n').map((t, i) => el(i ? 'p' : 'h3', i ? {} : { lang: item.lang, dir }, ...rich(ctx, t))),
-          el('p', { class: 'muted' }, ...creditNodes(item, [item.attribution, item.license, item.description].filter(Boolean).join(' · '))))
-        : el('p', { class: 'muted' }, `No entry for ${sid}.`));
+        ? el('article', { class: 'entry' }, el('p', { class: 'sn' }, sid), ...text.split('\n').map((t, i) => el(i ? 'p' : 'h3', i ? textAttrs() : { lang: item.lang, dir }, ...rich(ctx, t))),
+          el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, [item.attribution, item.license, item.description].filter(Boolean).join(' · '))))
+        : el('p', { class: 'muted' }, tr('No entry for {0}.', sid)));
       host.scrollTop = 0;
     }
     function fill() {
@@ -50,12 +51,12 @@ export default {
       shown = 0;
       list.replaceChildren();
       fill();
-      if (!found.length && index.length) list.append(el('li', { class: 'muted' }, 'No entry found.'));
+      if (!found.length && index.length) list.append(el('li', { class: 'muted' }, tr('No entry found.')));
     }
     bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); if (found.length) show(found[0][0]); } },
-      input, el('button', { class: 'btn', type: 'submit' }, 'Open')));
+      input, el('button', { class: 'btn', type: 'submit' }, tr('Open'))));
     host.append(entry, list, more);
-    getLexicaIndex(item.id).then((rows) => { index = rows; draw(); }, () => entry.replaceChildren(el('p', { class: 'muted' }, `${item.name} could not be loaded.`)));
+    getLexicaIndex(item.id).then((rows) => { index = rows; draw(); }, () => entry.replaceChildren(el('p', { class: 'muted' }, tr('{0} could not be loaded.', item.name))));
     // A tapped Hebrew or Greek word with a Strong's number opens its entry here.
     const un = bus.on('word', (w) => { const sid = w.strongs?.find((x) => x[0] === L); if (sid) show(sid); });
     const prev = bus.last('word');

@@ -4,6 +4,7 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { isPhone, phoneQuery } from '../core/phone.js';
+import { tr } from '../core/i18n.js';
 
 export const LEVELS = ['min', 'split', 'full'];
 const DRAG = 8; // px before a press on the handle counts as a drag
@@ -89,7 +90,7 @@ function draw() {
     lk.setAttribute('aria-label', link.getAttribute('aria-label'));
     lk.setAttribute('aria-pressed', link.getAttribute('aria-pressed'));
   }
-  bar.querySelector('.sb-close').setAttribute('aria-label', byUid(active) ? `Close ${byUid(active).getAttribute('aria-label')}` : 'Close');
+  bar.querySelector('.sb-close').setAttribute('aria-label', byUid(active) ? tr('Close {0}', byUid(active).getAttribute('aria-label')) : tr('Close'));
 }
 function select(uid) {
   active = uid;
@@ -135,7 +136,7 @@ function closeTab() {
 
 // ---- the handle ----------------------------------------------------------------------------------------------------
 function handle() {
-  const h = el('button', { type: 'button', class: 'sb-handle', 'aria-label': 'Resize the study panel' }, el('span', {}));
+  const h = el('button', { type: 'button', class: 'sb-handle', 'aria-label': tr('Resize the study panel') }, el('span', {}));
   let start = null;
   let moved = false;
   h.addEventListener('pointerdown', (e) => {
@@ -177,11 +178,11 @@ function studyBar() {
   return el('div', { class: 'studybar', hidden: true },
     handle(),
     el('div', { class: 'sb-row' },
-      el('div', { class: 'sb-tabs', role: 'tablist', 'aria-label': 'Study panels' }),
+      el('div', { class: 'sb-tabs', role: 'tablist', 'aria-label': tr('Study panels') }),
       el('button', { type: 'button', class: 'sb-btn sb-link', onclick: () => { byUid(active)?.querySelector('.phead .lk')?.click(); draw(); } }),
-      el('button', { type: 'button', class: 'sb-btn sb-min', 'aria-label': 'Minimise the study panel', onclick: () => setLevel(level === 0 ? 'split' : 'min') }, '▾'),
+      el('button', { type: 'button', class: 'sb-btn sb-min', 'aria-label': tr('Minimise the study panel'), onclick: () => setLevel(level === 0 ? 'split' : 'min') }, '▾'),
       el('button', { type: 'button', class: 'sb-btn sb-close', onclick: closeTab }, '×'),
-      el('button', { type: 'button', class: 'sb-btn sb-add', 'aria-label': 'Add a reference from the Library', onclick: () => app.library() }, '+')));
+      el('button', { type: 'button', class: 'sb-btn sb-add', 'aria-label': tr('Add a reference from the Library'), onclick: () => app.library() }, '+')));
 }
 
 // ---- the Bible's own options, behind the version button -------------------------------------------------------------
@@ -206,7 +207,7 @@ function paintVersion() {
   const b = $('#verbtn');
   if (!b) return;
   const chips = [...(primary()?.querySelectorAll('.pbar .chip') || [])].map((c) => c.firstChild?.textContent || '');
-  b.textContent = `${chips[0] || 'Bible'}${chips.length > 1 ? ` +${chips.length - 1}` : ''} ▾`;
+  b.textContent = `${chips[0] || tr('Bible')}${chips.length > 1 ? ` +${chips.length - 1}` : ''} ▾`;
   b.disabled = !primary();
 }
 
@@ -222,11 +223,11 @@ function closeMore() {
 function openMore() {
   if (more) return app.closeOverlay();
   const item = (text, fn) => el('button', { type: 'button', role: 'menuitem', onclick: (e) => { e.stopPropagation(); app.closeOverlay(); app.settled(fn); } }, text);
-  more = el('div', { class: 'menu moremenu', role: 'menu', 'aria-label': 'More' },
-    $('#backbtn').hidden ? null : item('Back', () => history.back()),
-    item('Copy link', () => $('#share').click()),
-    item('Settings', () => $('#setbtn').click()),
-    item('Help', () => app.help()));
+  more = el('div', { class: 'menu moremenu', role: 'menu', 'aria-label': tr('More') },
+    $('#backbtn').hidden ? null : item(tr('Back'), () => history.back()),
+    item(tr('Copy link'), () => $('#share').click()),
+    item(tr('Settings'), () => $('#setbtn').click()),
+    item(tr('Help'), () => app.help()));
   document.body.append(more);
   app.openOverlay(closeMore);
 }
@@ -235,8 +236,8 @@ function buildChrome() {
   if (chrome.length) return;
   const btn = (id, attrs, text) => el('button', { id, type: 'button', class: 'btn phone-only', ...attrs }, text);
   const ref = btn('refbtn', { 'aria-haspopup': 'dialog', onclick: () => app.books() }, '');
-  const ver = btn('verbtn', { 'aria-haspopup': 'dialog', 'aria-expanded': false, 'aria-label': 'Bible version and display options', onclick: openOptions }, 'Bible ▾');
-  const dots = btn('morebtn', { 'aria-haspopup': 'menu', 'aria-label': 'More: back, copy link, settings, help', onclick: (e) => { e.stopPropagation(); openMore(); } }, '⋯');
+  const ver = btn('verbtn', { 'aria-haspopup': 'dialog', 'aria-expanded': false, 'aria-label': tr('Bible version and display options'), onclick: openOptions }, `${tr('Bible')} ▾`);
+  const dots = btn('morebtn', { 'aria-haspopup': 'menu', 'aria-label': tr('More: back, copy link, settings, help'), onclick: (e) => { e.stopPropagation(); openMore(); } }, '⋯');
   $('#prev').after(ref);
   $('.tools').prepend(ver);
   $('.tools').append(dots);

@@ -1,6 +1,8 @@
 // A passcode-protected copy of the personal data, for backup files only: PBKDF2-SHA-256 and AES-256-GCM from the
 // browser's WebCrypto. The notes in this browser are never encrypted or replaced by this, so a forgotten passcode
 // loses the file, not the notes.
+import { tr } from '../core/i18n.js';
+
 const ITERATIONS = 600000;
 export const canEncrypt = () => !!globalThis.crypto?.subtle; // only on https and localhost
 
@@ -31,9 +33,9 @@ export const isEncrypted = (text) => {
 // Throws if the passcode is wrong or the file has been changed.
 export async function decrypt(text, passcode) {
   const e = JSON.parse(text).encrypted;
-  if (e?.v !== 1 || !(e.iterations >= 100000 && e.iterations <= 5000000)) throw new Error('this backup was made in a way this version cannot read');
+  if (e?.v !== 1 || !(e.iterations >= 100000 && e.iterations <= 5000000)) throw new Error(tr('this backup was made in a way this version cannot read'));
   try {
     const key = await keyFrom(passcode, bytes(e.salt), e.iterations);
     return new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(e.iv) }, key, bytes(e.data)));
-  } catch { throw new Error('wrong passcode, or the file is damaged'); }
+  } catch { throw new Error(tr('wrong passcode, or the file is damaged')); }
 }

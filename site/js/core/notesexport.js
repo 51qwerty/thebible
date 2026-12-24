@@ -1,7 +1,9 @@
 // Notes as a file to keep: plain text, a Word document (.docx) and the HTML that is printed to make a PDF.
 // `list` is [{ ref: 'John 3:16', text }] in the order to write it. Private notes are never passed in.
 
-export const asText = (list, date) => `My notes (${date})\n\n${list.map((n) => `${n.ref}\n${n.text}\n`).join('\n')}`;
+import { tr } from './i18n.js';
+
+export const asText = (list, date) => `${tr('My notes ({0})', date)}\n\n${list.map((n) => `${n.ref}\n${n.text}\n`).join('\n')}`;
 
 // Characters that XML 1.0 does not allow are dropped.
 const xml = (s) => String(s).replace(/[^\t\n\r\x20-퟿-�\u{10000}-\u{10FFFF}]/gu, '')
@@ -17,7 +19,7 @@ const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships
 const TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml';
 
 export function docxParts(list, date) {
-  const body = paragraph(`My notes (${date})`, 'Heading1') + list.map((n) => paragraph(n.ref, 'Heading2') + n.text.split(/\n{2,}/).map((p) => paragraph(p)).join('')).join('');
+  const body = paragraph(tr('My notes ({0})', date), 'Heading1') + list.map((n) => paragraph(n.ref, 'Heading2') + n.text.split(/\n{2,}/).map((p) => paragraph(p)).join('')).join('');
   return {
     '[Content_Types].xml': `${HEAD}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${TYPE}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${TYPE}.styles+xml"/></Types>`,
     '_rels/.rels': `${HEAD}<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/></Relationships>`,

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Runs the source and license check before each commit. Turn it on once per clone:
+#   git config core.hooksPath scripts/hooks
+# Only the check runs; it reads config/, content/, NOTICE.md, sources/ and site/ and writes nothing.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+python3 scripts/check_sources.py || {
+  echo "Commit stopped: fix the sources and licenses above (see scripts/check_sources.py)." >&2
+  exit 1
+}

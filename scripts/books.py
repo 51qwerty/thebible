@@ -68,13 +68,14 @@ def fetch():
         f = raw_path(b)
         if f.exists():
             continue
-        if not b.get("repo"):
+        if not b.get("repo") and not b.get("url"):
             sys.exit(f"{f.relative_to(ROOT)} is missing: run python3 scripts/sources.py sync")
-        request = urllib.request.Request(url(b), headers={"User-Agent": "static-bible-site/1.0"})
+        address = b.get("url") or url(b)
+        request = urllib.request.Request(address, headers={"User-Agent": "static-bible-site/1.0"})
         with urllib.request.urlopen(request, timeout=600) as r:
             data = r.read(limits.LIMIT + 1)
         if len(data) > limits.LIMIT or hashlib.sha256(data).hexdigest() != b["sha256"]:
-            sys.exit(f"{url(b)}: too large, or not the pinned file")
+            sys.exit(f"{address}: too large, or not the pinned file")
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(gzip.compress(data, 9, mtime=0))
         print("  fetched", f.relative_to(ROOT))
@@ -102,11 +103,15 @@ HEADINGS = ("h1", "h2", "h3", "h4", "h5", "h6")
 BREAKS = {"p", "div", "li", "blockquote", "center", "hr", "ul", "ol", "dl", "dt", "dd", "body", "html"}
 
 
+SUPERSCRIPT = str.maketrans("0123456789abcdefghijklmnoprstuvwxyz", "⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇᶜᵈᵉᶠᵍʰⁱʲᵏˡᵐⁿᵒᵖʳˢᵗᵘᵛʷˣʸᶻ")
+
+
 class Page(HTMLParser):
     """[kind, text] blocks of a page of HTML: h<n>, p, q, pre, and ["table", [[cell, ...], ...]]."""
 
-    def __init__(self):
+    def __init__(self, sup=False, cell_lines=False):
         super().__init__(convert_charrefs=True)
+        self.sup, self.cell_lines, self.raised = sup, cell_lines, 0  # config/books.json options of the same names
         self.out, self.text, self.kind, self.quote, self.skip, self.pre = [], [], "p", 0, [], 0
         self.table, self.row, self.depth = None, None, 0
 
@@ -120,7 +125,12 @@ class Page(HTMLParser):
             self.out.append(["q" if self.quote and self.kind == "p" else self.kind, value])
 
     def cell(self):
-        value = " ".join("".join(self.text).split())
+        raw = "".join(self.text)
+        if self.cell_lines:  # parallel columns: the printed lines, and the gaps that set them level, are kept
+            value = "\n".join(" ".join(x.split()) for x in raw.split("\x00")).rstrip("\n")
+            value = value if value.strip() else ""
+        else:
+            value = " ".join(raw.split())
         self.text = []
         if value or self.row:
             if self.row is None:
@@ -133,8 +143,10 @@ class Page(HTMLParser):
             if tag not in ("br", "img", "hr", "meta", "link", "input"):
                 self.skip.append(tag)
             return
-        if tag == "br":
-            self.text.append("\n" if self.pre else " ")
+        if tag == "sup" and self.sup:
+            self.raised += 1
+        elif tag == "br":
+            self.text.append("\n" if self.pre else "\x00" if self.cell_lines and self.table is not None else " ")
         elif self.table is not None:
             if tag == "table":
                 self.depth += 1
@@ -171,7 +183,9 @@ class Page(HTMLParser):
                 while self.skip.pop() != tag:
                     pass
             return
-        if self.table is not None:
+        if tag == "sup" and self.sup:
+            self.raised = max(0, self.raised - 1)
+        elif self.table is not None:
             if tag in ("td", "th"):
                 self.cell()
             elif tag == "tr":
@@ -198,11 +212,11 @@ class Page(HTMLParser):
 
     def handle_data(self, data):
         if not self.skip:
-            self.text.append(data)
+            self.text.append(data.translate(SUPERSCRIPT) if self.raised else data)
 
 
 def html_blocks(text, b):
-    page = Page()
+    page = Page(b.get("sup", False), b.get("cell_lines", False))
     page.feed(body(text, b))
     page.close()
     page.flush()
@@ -349,6 +363,7 @@ def guide_of(b, pages):
 
 def meta(b, order):
     origin = ("The World English Bible, eBible.org; file from seven1m/open-bibles." if b["format"] == "glossary" else
+              b["origin"] if b.get("origin") else
               f"Digital copy: GITenberg, {b['repo']}, at commit {b['commit'][:12]}.")
     return {"id": f"book-{b['id']}", "type": "guide", "lang": "en", "file": "guide.json", "book": True,
             "name": f"{b['title']} ({b['year']})" if b.get("year") else b["title"], "short": b["short"], "order": order,

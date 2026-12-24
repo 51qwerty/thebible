@@ -30,21 +30,25 @@ REF_FIXES = {
 WORKS = {
     "wesley/sermons": {
         "id": "wesley-sermons", "order": 2, "level": "div2", "name": "John Wesley: Sermons on Several Occasions", "short": "Wesley",
+        "category": "Methodist",
         "author": "John Wesley", "title": "Sermons on Several Occasions", "year": "1746 onward",
         "description": "John Wesley's sermons, in the five series of CCEL's edition.",
     },
     "whitefield/sermons": {
         "id": "whitefield-sermons", "order": 3, "level": "div1", "name": "George Whitefield: Selected Sermons", "short": "Whitefield",
+        "category": "Anglican, Calvinistic Methodist",
         "author": "George Whitefield", "title": "Selected Sermons of George Whitefield", "year": "1700s",
         "description": "Selected sermons of George Whitefield.",
     },
     "whyte/pray": {
         "id": "whyte-prayer", "order": 4, "level": "div2", "name": "Alexander Whyte: Lord, Teach Us to Pray", "short": "Whyte",
+        "category": "Presbyterian (Free Church of Scotland)",
         "author": "Alexander Whyte", "title": "Lord, Teach Us to Pray", "year": 1922,
         "description": "Alexander Whyte's sermons on prayer.",
     },
     "spurgeon/till_he_come": {
         "id": "spurgeon-communion", "order": 5, "level": "div1", "name": "C. H. Spurgeon: Till He Come", "short": "Till He Come",
+        "category": "Baptist",
         "author": "C. H. Spurgeon", "title": "Till He Come: Communion Meditations and Addresses", "year": "1894",
         "description": "C. H. Spurgeon's addresses and meditations at the communion table.",
     },
@@ -340,7 +344,7 @@ def import_sermons(work):
     d = ccel.CONTENT / "sermon" / spec["id"]
     d.mkdir(parents=True, exist_ok=True)
     dump = lambda name, obj: (d / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")  # noqa: E731
-    meta = {"id": spec["id"], "type": "sermon", "lang": "en", **{k: spec[k] for k in ("name", "short", "order", "description")},
+    meta = {"id": spec["id"], "type": "sermon", "lang": "en", **{k: spec[k] for k in ("name", "short", "order", "description", "category")},
             **ccel.credit_fields(pin, spec["author"], spec["title"], spec["year"]), "managed": "ccel"}
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     for old in d.glob("vol-*.json"):

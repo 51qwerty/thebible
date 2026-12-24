@@ -5,8 +5,9 @@
 import { creditNodes } from '../core/credit.js';
 import { el } from '../core/dom.js';
 import { getBackground } from '../core/data.js';
+import { tr, msgs, textAttrs, textPart, textDir } from '../core/i18n.js';
 
-const LANGS = { en: 'English', grc: 'Greek' };
+const LANGS = msgs({ en: 'English', grc: 'Greek' });
 const MARKS = [['“', '”'], ['‘', '’']];
 const chapterName = (unit, n) => (/^pr/.test(n) ? 'Preface' : `${unit === 'v' ? 'Section' : 'Chapter'} ${n}`);
 
@@ -35,7 +36,7 @@ export function render(nodes, state, depth = 0) {
         return el('section', { dataset: { ch: key } }, el('h4', {}, chapterName('c', num)), ...kids());
       }
       const div = el('div', { class: 'bgsec' }, ...kids());
-      const label = el('span', { class: 'nat', title: 'Section number' }, `§${num}`);
+      const label = el('span', { class: 'nat', title: tr('Section number') }, `§${num}`);
       const p = div.querySelector('p');
       if (p) p.prepend(label); else div.prepend(label);
       return div;
@@ -47,7 +48,7 @@ export function render(nodes, state, depth = 0) {
         return el('h4', { dataset: { ch: anchor('c', num) } }, chapterName('c', num));
       }
       const jump = state.byChapter ? null : anchor('v', num);
-      return el('span', { class: 'nat', title: 'Whiston’s chapter and section', dataset: jump == null ? {} : { ch: jump } },
+      return el('span', { class: 'nat', title: tr('Whiston’s chapter and section'), dataset: jump == null ? {} : { ch: jump } },
         state.byChapter && state.chapter ? `[${state.chapter}.${num}]` : `[${num}]`);
     }
     if (kind === 't') { // a division of the printed work: it can be jumped to, and prints nothing
@@ -66,10 +67,10 @@ export function render(nodes, state, depth = 0) {
     }
     if (kind === 'note') {
       const body = el('span', { class: 'bgnote', hidden: true }, ' (', ...render(n[2], state, 0), ') ');
-      return el('span', {}, el('button', { class: 'bgmark', type: 'button', 'aria-label': 'Note', title: 'Show or hide the note', 'aria-expanded': false,
+      return el('span', {}, el('button', { class: 'bgmark', type: 'button', 'aria-label': tr('Note'), title: tr('Show or hide the note'), 'aria-expanded': false,
         onclick: (e) => { body.hidden = !body.hidden; e.currentTarget.setAttribute('aria-expanded', String(!body.hidden)); } }, '†'), body);
     }
-    if (kind === 'del') return el('span', { class: 'bgdel', title: 'Marked by the editor as not original' }, '[', ...kids(), ']');
+    if (kind === 'del') return el('span', { class: 'bgdel', title: tr('Marked by the editor as not original') }, '[', ...kids(), ']');
     if (kind === 'i') return el('em', {}, ...kids());
     if (kind === 'gap') return n[1];
     if (kind === 'br') return el('br');
@@ -90,12 +91,12 @@ export default {
     let seq = 0;
 
     const select = (label, onchange) => el('select', { class: 'mini', 'aria-label': label, onchange: (e) => onchange(e.target.value) });
-    const work = select('Work', (v) => { at.w = v; at.b = 0; load(); });
-    const lang = select('Language', (v) => { at.l = v; load(); });
-    const book = select('Book', (v) => { at.b = +v; load(); });
-    const chap = select('Chapter', (v) => host.querySelector(`[data-ch="${CSS.escape(v)}"]`)?.scrollIntoView({ block: 'start' }));
-    const prev = el('button', { class: 'btn', type: 'button', onclick: () => step(-1) }, '‹ Previous');
-    const next = el('button', { class: 'btn', type: 'button', onclick: () => step(1) }, 'Next ›');
+    const work = select(tr('Work'), (v) => { at.w = v; at.b = 0; load(); });
+    const lang = select(tr('Language'), (v) => { at.l = v; load(); });
+    const book = select(tr('Book'), (v) => { at.b = +v; load(); });
+    const chap = select(tr('Chapter'), (v) => host.querySelector(`[data-ch="${CSS.escape(v)}"]`)?.scrollIntoView({ block: 'start' }));
+    const prev = el('button', { class: 'btn', type: 'button', onclick: () => step(-1) }, tr('‹ Previous'));
+    const next = el('button', { class: 'btn', type: 'button', onclick: () => step(1) }, tr('Next ›'));
     bar.append(el('div', { class: 'searchbar' }, work, lang, book, chap, prev, next));
     const out = el('div', { class: 'ws bg' });
     host.append(out);
@@ -121,7 +122,7 @@ export default {
 
     async function load() {
       const my = ++seq;
-      out.replaceChildren(el('p', { class: 'muted' }, 'Loading…'));
+      out.replaceChildren(el('p', { class: 'muted' }, tr('Loading…')));
       try {
         index = index || await getBackground(it.id, 'index');
         const w = current();
@@ -133,26 +134,26 @@ export default {
         if (my !== seq) return;
         const nodes = [...data.front, ...data.nodes];
         const state = { chapters: [], chapter: '', byChapter: hasChapters(nodes) };
-        const text = el('div', { lang: at.l, class: 'bgtext' }, ...render(nodes, state));
+        const text = el('div', { lang: at.l, dir: textDir(false), class: 'bgtext' }, ...render(nodes, state));
         chapters = state.chapters;
         fill(work, index.works.map((x) => [x.id, x.title]), w.id);
-        fill(lang, Object.keys(w.langs).map((l) => [l, LANGS[l] || l]), at.l);
+        fill(lang, Object.keys(w.langs).map((l) => [l, tr(LANGS[l] || l)]), at.l);
         fill(book, side.books.map(([, label], i) => [i, label || w.title]), at.b);
         fill(chap, chapters, chapters[0]?.[0] ?? '');
         prev.disabled = !place(-1);
         next.disabled = !place(1);
         const label = side.books[at.b][1];
         out.replaceChildren(
-          el('p', { class: 'basis', role: 'note' }, el('strong', {}, it.caveat || ''), w.warning ? ` ${w.warning}` : '',
-            text.querySelector('.bgdel') ? ' Words in [square brackets] are marked by the editor as not original.' : ''),
-          el('h2', {}, label ? `${w.title}: ${label}` : w.title),
+          el('p', { class: 'basis', role: 'note' }, el('strong', textAttrs(), it.caveat || ''), w.warning ? textPart(` ${w.warning}`) : '',
+            text.querySelector('.bgdel') ? tr(' Words in [square brackets] are marked by the editor as not original.') : ''),
+          el('h2', textAttrs(at.l), label ? `${w.title}: ${label}` : w.title),
           text,
-          el('p', { class: 'muted' }, ...creditNodes(it, `${it.attribution || ''} Licence: ${it.license}. `), ' · ', el('a', { href: side.url, target: '_blank', rel: 'noopener' }, 'Source file')));
+          el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(it, `${it.attribution || ''} Licence: ${it.license}. `), ' · ', el('a', { href: side.url, target: '_blank', rel: 'noopener' }, tr('Source file'))));
         host.scrollTop = 0;
         pane.cfg = { ...pane.cfg, at: { ...at } };
         ctx.save();
       } catch {
-        if (my === seq) out.replaceChildren(el('p', { class: 'muted' }, 'This text could not be loaded. Check your connection and try again.'));
+        if (my === seq) out.replaceChildren(el('p', { class: 'muted' }, tr('This text could not be loaded. Check your connection and try again.')));
       }
     }
     load();

@@ -2,6 +2,7 @@
 // A token is [text, after, strongs, morph, lemma]. No DOM and no fetching here.
 import { decode } from './morph.js';
 import { foldText } from './text.js';
+import { msg } from './i18n.js';
 
 // Accents, points, case and surrounding punctuation never prevent a match.
 export const wordKey = (s) => foldText(s).replace(/[^\p{L}\p{M}]/gu, '');
@@ -50,12 +51,12 @@ const range = (ids, a, z) => { const all = ids.split(' '); return all.slice(all.
 const OT = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal';
 export const GROUPS = {
   he: [
-    ['law', 'Law (Genesis to Deuteronomy)', range(OT, 'Gen', 'Deut')], ['history', 'History (Joshua to Esther)', range(OT, 'Josh', 'Esth')],
-    ['poetry', 'Poetry and wisdom (Job to Song)', range(OT, 'Job', 'Song')], ['major', 'Major prophets (Isaiah to Daniel)', range(OT, 'Isa', 'Dan')],
-    ['twelve', 'The twelve minor prophets', range(OT, 'Hos', 'Mal')],
+    ['law', msg('Law (Genesis to Deuteronomy)'), range(OT, 'Gen', 'Deut')], ['history', msg('History (Joshua to Esther)'), range(OT, 'Josh', 'Esth')],
+    ['poetry', msg('Poetry and wisdom (Job to Song)'), range(OT, 'Job', 'Song')], ['major', msg('Major prophets (Isaiah to Daniel)'), range(OT, 'Isa', 'Dan')],
+    ['twelve', msg('The twelve minor prophets'), range(OT, 'Hos', 'Mal')],
   ],
   grc: [
-    ['gospels', 'Gospels', range(NT, 'Matt', 'John')], ['lukeacts', 'Luke and Acts', ['Luke', 'Acts']], ['paul', 'Letters of Paul (13)', range(NT, 'Rom', 'Phlm')],
-    ['general', 'Hebrews to Jude', range(NT, 'Heb', 'Jude')], ['john', 'Johannine writings', ['John', '1John', '2John', '3John', 'Rev']],
+    ['gospels', msg('Gospels'), range(NT, 'Matt', 'John')], ['lukeacts', msg('Luke and Acts'), ['Luke', 'Acts']], ['paul', msg('Letters of Paul (13)'), range(NT, 'Rom', 'Phlm')],
+    ['general', msg('Hebrews to Jude'), range(NT, 'Heb', 'Jude')], ['john', msg('Johannine writings'), ['John', '1John', '2John', '3John', 'Rev']],
   ],
 };

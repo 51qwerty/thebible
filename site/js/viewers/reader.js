@@ -3,12 +3,14 @@
 import { creditNodes } from '../core/credit.js';
 import { el, norm } from '../core/dom.js';
 import { itemsOf, getGuide } from '../core/data.js';
+import { isRtl } from '../core/lang.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 import * as bus from '../core/bus.js';
 import { rich } from './markup.js';
 import { mineFirst } from '../core/lang.js';
 import { ownText } from '../ui/versions.js';
+import { tr, textAttrs } from '../core/i18n.js';
 
 // The page of a guide that answers a word such as "worry" or "grief": { item, page } or null.
 export async function findTopic(text) {
@@ -35,25 +37,26 @@ export default {
     let q = '';
     let layer = (ownText(itemsOf('bible', 'translation')) || itemsOf('bible')[0])?.id;
     const out = el('div', { class: 'ws guide' });
-    const input = el('input', { type: 'search', placeholder: item.help ? 'Search topics: worry, grief, hope…' : 'Find a page', 'aria-label': 'Find a page', oninput: () => { q = norm(input.value).trim(); contents(); } });
+    const own = textAttrs(item.gloss_lang || item.lang || 'en', isRtl(item.gloss_lang || item.lang || 'en', item.script)); // of the work's own words
+    const input = el('input', { type: 'search', placeholder: item.help ? tr('Search topics: worry, grief, hope…') : tr('Find a page'), 'aria-label': tr('Find a page'), oninput: () => { q = norm(input.value).trim(); contents(); } });
     const step = (by) => {
       const i = guide.pages.findIndex((p) => p.id === current);
       if (i >= 0) show(guide.pages[(i + by + guide.pages.length) % guide.pages.length].id);
     };
-    const version = el('select', { class: 'mini', 'aria-label': 'Show verses from', onchange: (e) => { layer = e.target.value; out.querySelectorAll('.reflist').forEach((r) => r.refresh()); } },
+    const version = el('select', { class: 'mini', 'aria-label': tr('Show verses from'), onchange: (e) => { layer = e.target.value; out.querySelectorAll('.reflist').forEach((r) => r.refresh()); } },
       ...mineFirst(itemsOf('bible', 'translation')).map((i) => el('option', { value: i.id }, i.short)));
     if (layer) version.value = layer;
     bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); const first = q && matches()[0]; if (first) show(first.id); } },
       input,
-      el('button', { class: 'btn', type: 'button', onclick: () => { input.value = ''; q = ''; contents(); } }, 'Contents'),
+      el('button', { class: 'btn', type: 'button', onclick: () => { input.value = ''; q = ''; contents(); } }, tr('Contents')),
       ...(item.daily ? [
-        el('button', { class: 'btn', type: 'button', onclick: () => step(-1) }, 'Previous day'),
-        el('button', { class: 'btn', type: 'button', onclick: () => show(today()) }, 'Today'),
-        el('button', { class: 'btn', type: 'button', onclick: () => step(1) }, 'Next day'),
+        el('button', { class: 'btn', type: 'button', onclick: () => step(-1) }, tr('Previous day')),
+        el('button', { class: 'btn', type: 'button', onclick: () => show(today()) }, tr('Today')),
+        el('button', { class: 'btn', type: 'button', onclick: () => step(1) }, tr('Next day')),
       ] : []),
       ...(item.book ? [
-        el('button', { class: 'btn', type: 'button', onclick: () => turn(-1) }, 'Previous'),
-        el('button', { class: 'btn', type: 'button', onclick: () => turn(1) }, 'Next'),
+        el('button', { class: 'btn', type: 'button', onclick: () => turn(-1) }, tr('Previous')),
+        el('button', { class: 'btn', type: 'button', onclick: () => turn(1) }, tr('Next')),
       ] : []),
       item.help ? version : null));
     host.append(out);
@@ -65,9 +68,9 @@ export default {
     };
 
     const matches = () => guide.pages.filter((p) => !q || [p.title, p.group, ...(p.words || [])].some((t) => norm(t).includes(q)));
-    const review = () => (item.caveat ? el('p', { class: 'basis' }, item.caveat) : null);
-    const notice = () => (guide.notice ? el('p', { class: 'muted' }, ...rich(ctx, guide.notice)) : null);
-    const credit = () => el('p', { class: 'muted' }, ...creditNodes(item, `${item.attribution || ''} ${item.license || ''}`));
+    const review = () => (item.caveat ? el('p', { class: 'basis', ...textAttrs() }, item.caveat) : null);
+    const notice = () => (guide.notice ? el('p', { class: 'muted', ...textAttrs() }, ...rich(ctx, guide.notice)) : null);
+    const credit = () => el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, `${item.attribution || ''} ${item.license || ''}`));
 
     function contents() {
       if (!guide) return;
@@ -77,11 +80,11 @@ export default {
       const groups = new Map();
       for (const p of found) groups.set(p.group, [...(groups.get(p.group) || []), p]);
       const links = (pages) => el('ul', { class: 'plist' }, ...pages.map((p) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => show(p.id) }, p.title))));
-      out.replaceChildren(...[el('h2', {}, item.name), review(), notice(),
+      out.replaceChildren(...[el('h2', own, item.name), review(), notice(),
         ...[...groups].map(([name, pages]) => (item.help || q || groups.size === 1
-          ? el('section', {}, el('h3', {}, name), links(pages))
-          : el('details', {}, el('summary', {}, name), links(pages)))),
-        found.length ? null : el('p', { class: 'muted' }, 'Nothing matches. Try another word, or search the Bible text.'),
+          ? el('section', own, el('h3', {}, name), links(pages))
+          : el('details', own, el('summary', {}, name), links(pages)))),
+        found.length ? null : el('p', { class: 'muted' }, tr('Nothing matches. Try another word, or search the Bible text.')),
         credit()].filter(Boolean));
       host.scrollTop = 0;
     }
@@ -90,13 +93,13 @@ export default {
     function block([kind, value]) {
       // A book's words are printed as they are: an asterisk or a brace in them is not a mark of ours.
       const marked = (text) => (item.book ? [text] : rich(ctx, text));
-      if (kind === 'pre') return el('pre', {}, value);
-      if (kind === 'table') return el('div', { class: 'scrollx' }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, ...marked(c))))))));
-      if (kind === 'h') return el('h3', {}, value);
-      if (kind === 'q') return el('blockquote', {}, ...marked(value));
+      if (kind === 'pre') return el('pre', own, value);
+      if (kind === 'table') return el('div', { class: 'scrollx', ...own }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, ...marked(c))))))));
+      if (kind === 'h') return el('h3', own, value);
+      if (kind === 'q') return el('blockquote', own, ...marked(value));
       if (kind === 'refs') return refList(value, { layer: () => layer, onOpen: (r) => ctx.goto(r), page: 50 });
       if (kind === 'cite') return el('p', { class: 'cite' }, ...value.flatMap((r, i) => [i ? '; ' : '', passage(r)]));
-      return el('p', {}, ...marked(value));
+      return el('p', own, ...marked(value));
     }
 
     async function show(id) {
@@ -106,11 +109,13 @@ export default {
       current = id;
       let blocks;
       try { blocks = (await getGuide(item.id, meta.part))[id]; } catch {
-        if (my === seq) out.replaceChildren(el('p', { class: 'muted' }, 'This page could not be loaded.'));
+        if (my === seq) out.replaceChildren(el('p', { class: 'muted' }, tr('This page could not be loaded.')));
         return;
       }
       if (my !== seq) return;
-      out.replaceChildren(...[el('h2', {}, meta.title), el('p', { class: 'muted' }, meta.group), review(), ...blocks.map(block),
+      out.replaceChildren(...[el('h2', own, meta.title), el('p', { class: 'muted', ...own }, meta.group), review(),
+        // Daily Light's readings are made only of verses of Scripture, so the browser must not translate them.
+        ...blocks.map((b) => { const node = block(b); if (item.daily && b[0] === 'p') node.setAttribute('translate', 'no'); return node; }),
         item.help ? notice() : null, credit()].filter(Boolean));
       host.scrollTop = 0;
     }
@@ -121,7 +126,7 @@ export default {
       guide = g;
       const first = wanted(bus.last('guide:open')) || (item.daily ? today() : null);
       if (first) show(first); else contents();
-    }).catch(() => out.replaceChildren(el('p', { class: 'muted' }, `${item.name} could not be loaded.`)));
+    }).catch(() => out.replaceChildren(el('p', { class: 'muted' }, tr('{0} could not be loaded.', item.name))));
     return { refresh() {}, destroy: un };
   },
 };

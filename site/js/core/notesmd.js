@@ -1,6 +1,8 @@
 // The Markdown of the translators' and study notes (scripts/studynotes.py stores it as the source wrote it), and what
 // its links point at. No DOM here, so tests/notes.test.mjs can run it.
 
+import { tr } from './i18n.js';
+
 // USFM book codes (as the unfoldingWord links write them) in the order of the OSIS ids below.
 const USFM = 'gen exo lev num deu jos jdg rut 1sa 2sa 1ki 2ki 1ch 2ch ezr neh est job psa pro ecc sng isa jer lam ezk dan hos jol amo oba jon mic nam hab zep hag zec mal mat mrk luk jhn act rom 1co 2co gal eph php col 1th 2th 1ti 2ti tit phm heb jas 1pe 2pe 1jn 2jn 3jn jud rev'.split(' ');
 const OSIS = 'Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev'.split(' ');
@@ -17,7 +19,7 @@ export function inline(text) {
     if (m[1] !== undefined) out.push(['b', inline(m[1])]);
     else if (m[2] !== undefined) out.push(['i', inline(m[2])]);
     else if (m[3] !== undefined) out.push(['a', m[3], []]); // [[rc://...]]: the link is all there is
-    else if (m[5] !== undefined) out.push(['a', m[5], [m[4] || 'Picture (on unfoldingWord’s server)']]);
+    else if (m[5] !== undefined) out.push(['a', m[5], [m[4] || tr('Picture (on unfoldingWord’s server)')]]);
     else if (m[7] !== undefined) out.push(['a', m[7], inline(m[6])]);
     else if (m[8] !== undefined) out.push([m[8], inline(m[9])]);
     else out.push(['br']);
@@ -141,10 +143,10 @@ export function entriesFor(data, c, v) {
 }
 
 export function heading(entry, chapter, c) {
-  if (entry.v === undefined) return 'Chapter introduction';
-  if (entry.title) return 'Psalm title';
+  if (entry.v === undefined) return tr('Chapter introduction');
+  if (entry.title) return tr('Psalm title');
   if (entry.ec) return `${chapter}:${entry.v}–${entry.ec}:${entry.ve}`;
   const where = chapter === c ? '' : `${chapter}:`;
-  if (entry.also) return `Verses ${where}${[entry.v, ...entry.also].join(', ')}`;
-  return entry.ve ? `Verses ${where}${entry.v}–${entry.ve}` : `Verse ${where}${entry.v}`;
+  if (entry.also) return tr('Verses {0}', `${where}${[entry.v, ...entry.also].join(', ')}`);
+  return entry.ve ? tr('Verses {0}', `${where}${entry.v}–${entry.ve}`) : tr('Verse {0}', `${where}${entry.v}`);
 }

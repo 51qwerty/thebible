@@ -6,6 +6,7 @@
 import { suffix } from './env.js';
 import { el } from './dom.js';
 import * as bus from './bus.js';
+import { tr } from './i18n.js';
 
 const KEY = `thebible:v2${suffix}`;
 const DAMAGED = `${KEY}:damaged`; // a copy of stored data that could not be read, kept before anything replaces it
@@ -33,7 +34,7 @@ function stored() {
   } catch {
     if (raw != null) {
       try { localStorage.setItem(DAMAGED, raw); } catch { blocked = true; }
-      warn('The notes saved in this browser could not be read. A copy of the damaged data has been kept.');
+      warn(tr('The notes saved in this browser could not be read. A copy of the damaged data has been kept.'));
     }
     return empty();
   }
@@ -58,7 +59,7 @@ function save(patch) {
     document.querySelectorAll('.savefail').forEach((n) => n.remove());
     changedSinceBackup(patch, s);
   } else {
-    warn('Not saved: this browser refused to store your notes or highlights (storage is full or blocked). Copy your text, or use “Save a backup file” in the Notes pane, before closing this page.');
+    warn(tr('Not saved: this browser refused to store your notes or highlights (storage is full or blocked). Copy your text, or use “Save a backup file” in the Notes pane, before closing this page.'));
   }
   paint(s);
   return ok;
@@ -68,7 +69,7 @@ function save(patch) {
 function warn(message) {
   document.querySelectorAll('.savefail').forEach((n) => n.remove());
   const box = el('div', { class: 'savefail', role: 'alert' }, el('span', {}, message),
-    el('button', { class: 'btn', type: 'button', onclick: () => box.remove() }, 'Dismiss'));
+    el('button', { class: 'btn', type: 'button', onclick: () => box.remove() }, tr('Dismiss')));
   document.body.append(box);
 }
 globalThis.window?.addEventListener?.('beforeunload', (e) => { if (unsaved()) { e.preventDefault(); e.returnValue = ''; } });
@@ -83,7 +84,7 @@ function paint(s) {
     const num = row.querySelector('.num');
     if (!num) continue;
     num.setAttribute('aria-pressed', String(!!s.highlights[ref]));
-    if (s.notes[ref]) num.setAttribute('title', 'Has a note'); else num.removeAttribute?.('title');
+    if (s.notes[ref]) num.setAttribute('title', tr('Has a note')); else num.removeAttribute?.('title');
   }
 }
 
@@ -127,11 +128,11 @@ function remind() {
   if (!due || document.querySelector('.savefail, .backupnote')) return;
   const later = () => { setBackupState({ ...backupState(), snooze: Date.now() + 7 * DAY }); box.remove(); };
   const message = due.open
-    ? 'Your notes are kept only in this browser, and clearing its data deletes them. Save a backup file somewhere safe.'
-    : 'Your private notes have no recent backup. Open Notes and choose “Back up with private notes”.';
+    ? tr('Your notes are kept only in this browser, and clearing its data deletes them. Save a backup file somewhere safe.')
+    : tr('Your private notes have no recent backup. Open Notes and choose “Back up with private notes”.');
   const box = el('div', { class: 'backupnote', role: 'status' }, el('span', {}, message),
-    due.open ? el('button', { class: 'btn', type: 'button', onclick: () => { store.exportFile(); box.remove(); } }, 'Save a backup now') : null,
-    el('button', { class: 'btn', type: 'button', onclick: later }, 'Remind me later'));
+    due.open ? el('button', { class: 'btn', type: 'button', onclick: () => { store.exportFile(); box.remove(); } }, tr('Save a backup now')) : null,
+    el('button', { class: 'btn', type: 'button', onclick: later }, tr('Remind me later')));
   document.body.append(box);
 }
 if (globalThis.window && globalThis.document?.body) setTimeout(remind, 4000);
@@ -207,7 +208,7 @@ export const store = {
     const h = read().handouts[id];
     const saved = save({ handouts: { [id]: { ...h, items: [...(h.items || []), entry] } } });
     bus.emit('handout', id);
-    return { title: h.title || 'Untitled handout', saved };
+    return { title: h.title || tr('Untitled handout'), saved };
   },
 
   // Private notes are left out unless `all` is asked for, which only the passcode backup does.
@@ -237,7 +238,7 @@ export const store = {
   // Where a note differs from the one here, both are kept. Returns what happened.
   import(text) {
     const d = JSON.parse(text);
-    if (d?.app !== 'thebible') throw new Error('this is not a thebible export');
+    if (d?.app !== 'thebible') throw new Error(tr('this is not a thebible export'));
     const s = read();
     const patch = empty();
     const out = { added: 0, same: 0, combined: [], highlights: 0, bookmarks: 0, handouts: 0, skipped: 0 };
@@ -249,7 +250,7 @@ export const store = {
       if (!theirs) continue;
       if (!mine) { patch.notes[k] = theirs; out.added++; } else if (holds(mine, theirs)) out.same++;
       else {
-        patch.notes[k] = holds(theirs, mine) ? theirs : `${mine}\n\n[From imported file]\n\n${theirs}`;
+        patch.notes[k] = holds(theirs, mine) ? theirs : `${mine}\n\n${tr('[From imported file]')}\n\n${theirs}`;
         out.combined.push(k);
       }
     }

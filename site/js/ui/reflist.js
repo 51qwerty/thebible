@@ -4,16 +4,17 @@ import { getChapter, item } from '../core/data.js';
 import { htmlLang } from '../core/lang.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
 import { plain } from '../core/text.js';
+import { tr } from '../core/i18n.js';
 
 export function refList(refs, { layer, onOpen, page = 20 }) {
   const root = el('div', { class: 'reflist' });
   const list = el('ul');
-  const more = el('button', { class: 'btn', type: 'button', onclick: () => add() }, 'Show more');
+  const more = el('button', { class: 'btn', type: 'button', onclick: () => add() }, tr('Show more'));
   let shown = 0;
 
   function row(s) {
     const r = parseOsis(s);
-    const t = el('span', { class: 'rt' }, '…');
+    const t = el('span', { class: 'rt', translate: 'no' }, '…');
     const li = el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => onOpen(r) }, fmtRef(r)), ' ', t);
     li._fill = async () => {
       const id = layer();
@@ -24,7 +25,7 @@ export function refList(refs, { layer, onOpen, page = 20 }) {
         const last = c < (r.ec || r.c) ? rows.length : r.ve || r.v;
         for (let v = c === r.c ? r.v : 1; v <= last; v++) if (rows[v - 1] != null) parts.push(plain(rows[v - 1]));
       }
-      t.textContent = parts.join(' ') || '(not in this text)';
+      t.textContent = parts.join(' ') || tr('(not in this text)');
     };
     li._fill();
     return li;

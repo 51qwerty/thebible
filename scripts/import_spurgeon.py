@@ -167,7 +167,17 @@ def convert():
             json.dumps({**volume_info(v), "sermons": recs}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (OUT / "unindexed.json").write_text(json.dumps(unindexed, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (OUT / "conversion-notes.json").write_text(json.dumps(sorted(problems), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    label_meta()
     print(f"{total} sermons in {len(by_vol)} volumes; {len(unindexed)} not indexed by passage; {len(problems)} notes")
+
+
+def label_meta():
+    """The denomination shown under the preacher's name in the library; the rest of meta.json is left as it is."""
+    path = OUT / "meta.json"
+    if path.exists():
+        meta = json.loads(path.read_text(encoding="utf-8"))
+        meta["category"] = "Baptist"
+        path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 # ---- verify ---------------------------------------------------------------------------------------------------

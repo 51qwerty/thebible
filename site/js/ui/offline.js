@@ -5,6 +5,7 @@ import { el } from '../core/dom.js';
 import { itemsOf, item, dataUrl } from '../core/data.js';
 import { suffix } from '../core/env.js';
 import { realUrls } from '../core/bundles.js';
+import { mineFirst } from '../core/lang.js';
 import { tr } from '../core/i18n.js';
 
 const KEY = `thebible:offline:v1${suffix}`;
@@ -21,7 +22,7 @@ export function filesOf(id) {
 }
 
 export function offlineSection() {
-  const opts = itemsOf('bible', 'translation', 'original');
+  const opts = mineFirst(itemsOf('bible', 'translation', 'original'));
   const sel = el('select', { 'aria-label': tr('Version to keep offline') }, ...opts.map((i) => el('option', { value: i.id }, i.name)));
   const status = el('p', { class: 'muted', role: 'status', 'aria-live': 'polite' });
   const bar = el('progress', { max: '1', value: '0', hidden: true, 'aria-label': tr('Download progress') });

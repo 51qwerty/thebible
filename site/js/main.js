@@ -13,6 +13,7 @@ import { help } from './ui/help.js';
 import { start } from './ui/start.js';
 import { NAMES } from './ui/books.js';
 import { defaultText, setDefault } from './ui/versions.js';
+import { bibleLanguages, detectLanguage, setReaderLang, readerLang, mineFirst, isMine, baseLang, parseTag, languageLabel, englishName, langName, setNameLanguage } from './core/lang.js';
 import { findTopic } from './viewers/reader.js';
 // phone bottom sheet for study tools, word popup, offline download, renumbering notice (app shell block)
 import { decorate as toolDecorate, showTool, closeTools, isTool, initTools } from './ui/tools.js';
@@ -22,7 +23,6 @@ import { offlineSection } from './ui/offline.js';
 import { renumberNotice } from './ui/notice.js';
 import { isPhone } from './core/phone.js';
 import { initPhone, phoneState, restoreLevel, reveal, paintReference } from './ui/phone.js';
-import { setNameLanguage } from './core/lang.js';
 import { tr, uiRtl, uiLang, loadStrings, translatePage, bookNames, bookAbbreviations } from './core/i18n.js';
 
 const APP_VERSION = '3.0';
@@ -180,7 +180,12 @@ function ensureReading(b, needBook, c) {
   const fits = open_.find((x) => x.pane.uid === lastBible && has(x)) || open_.find(has);
   if (fits) return fits.pane.uid;
   if (open_.length && !needBook) return null;
-  const texts = [reading(), ...['web-ob', 'kjv-ob', 'webbe', 'dra'].map(dataItem), ...itemsOf('bible', 'translation')];
+  const all = itemsOf('bible', 'translation');
+  // a chosen default first; otherwise every text in the reader's language (one may hold only one Testament); then the
+  // usual default, English, and the editions with the Apocrypha
+  const first = reading();
+  const own = S.settings.bible ? [] : mineFirst(all).filter(isMine);
+  const texts = [...(S.settings.bible || isMine(first) ? [first] : []), ...own, first, ...['kjv', 'asv', 'web-ob', 'kjv-ob', 'webbe', 'dra'].map(dataItem), ...all];
   const it = texts.find((i) => i && holds(i.id));
   return it ? open(it.id)?.uid : null;
 }
@@ -538,13 +543,69 @@ function linkBar() {
   $('.top')?.after?.(bar);
 }
 
+// ---- the reader's language ---------------------------------------------------------------------------------
+const preferred = () => (navigator.languages?.length ? [...navigator.languages] : [navigator.language]).filter(Boolean);
+let linkArranged = false; // the panes came from someone's link, so a change of language leaves them alone
+
+// Settles settings.lang once, before anything is drawn. A first visit takes the browser's language and asks about it;
+// a reader who was here before this setting existed stays in English, as they were.
+function initLanguage(items, returning) {
+  const available = bibleLanguages(items);
+  if (!S.settings.lang && !returning) S.settings.langAsk = true;
+  if (!available.includes(S.settings.lang)) S.settings.lang = (S.settings.langAsk && detectLanguage(preferred(), available)) || 'en';
+  setReaderLang(S.settings.lang, preferred());
+}
+
+// A reload redraws every list in the new order. Saved panes and place are kept.
+function chooseLanguage(lang) {
+  delete S.settings.langAsk;
+  if (lang === S.settings.lang) { persist(); return; }
+  const before = reading()?.id;
+  S.settings.lang = lang;
+  setReaderLang(lang, preferred());
+  // a default Bible chosen in another language would override the new one
+  if (S.settings.bible && baseLang(dataItem(S.settings.bible)?.lang) !== parseTag(lang).base) { delete S.settings.bible; setDefault(null); }
+  // on a first visit, the Bible the program opened by itself follows the choice
+  const only = S.panes.length === 1 ? S.panes[0] : null;
+  const next = reading()?.id;
+  if (only && !linkArranged && only.item === before && next !== before && dataItem(next)?.books?.includes(S.passage.b)) { only.item = next; delete only.cfg.layers; }
+  store();
+  history.replaceState(null, '', address());
+  location.reload();
+}
+
+const languageSelect = (props) => el('select', props,
+  ...bibleLanguages(itemsOf('bible', 'translation')).map((t) => el('option', { value: t, selected: t === readerLang() }, languageLabel(t))));
+
+// A language's name for a sentence of ours, in the language of the labels.
+const nameHere = (tag) => (uiLang() === 'en' ? englishName(tag) : langName(tag));
+
+// First visit: say which language was found and let the reader change it.
+function languageBar() {
+  $('#langbar')?.remove();
+  if (!S.settings.langAsk) return;
+  const lang = readerLang();
+  const texts = itemsOf('bible', 'translation').filter(isMine);
+  const wanted = parseTag(preferred()[0]).base;
+  let note = tr('Choose the language of your Bible.');
+  if (wanted && parseTag(lang).base !== wanted) note = tr('There is no Bible in {0} here yet, so {1} is shown.', nameHere(wanted), nameHere(lang));
+  else if (lang !== 'en' && !texts.some((t) => t.books?.includes('John'))) note = tr('The {0} text here has no New Testament, so that opens in English.', nameHere(lang));
+  const select = languageSelect({ id: 'langpick' });
+  const bar = el('div', { id: 'langbar', class: 'linkbar', role: 'region', 'aria-label': tr('Your language') },
+    el('label', { for: 'langpick' }, note), select,
+    el('button', { class: 'btn', type: 'button', onclick: () => { const v = select.value; bar.remove(); chooseLanguage(v); } }, tr('Use this language')),
+    el('span', { class: 'muted' }, tr('You can change it later in Settings.')));
+  $('.top')?.after?.(bar);
+}
+
 function buildSettings() {
   const panel = $('#settings-panel');
   const side = (v, label) => el('label', {}, el('input', { type: 'radio', name: 'side', value: v, checked: S.settings.side === v, onchange: () => { S.settings.side = v; applySettings(); persist(); } }), ` ${label}`);
   panel.replaceChildren(
     el('h2', {}, tr('Settings')),
+    el('label', { class: 'row' }, tr('Language'), languageSelect({ onchange: (e) => chooseLanguage(e.target.value) })),
     el('label', { class: 'row' }, tr('Default Bible'), el('select', { onchange: (e) => { S.settings.bible = e.target.value; setDefault(S.settings.bible); persist(); } },
-      ...itemsOf('bible', 'translation').filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
+      ...mineFirst(itemsOf('bible', 'translation')).filter((i) => i.books?.includes('John')).map((i) => el('option', { value: i.id, selected: i.id === reading()?.id }, i.name)))),
     el('label', { class: 'row' }, el('input', { type: 'checkbox', checked: S.settings.hold !== false, onchange: (e) => { S.settings.hold = e.target.checked; persist(); } }), tr(' Press and hold a word to define it')),
     offlineSection(),
     el('fieldset', {}, el('legend', {}, tr('Library position')), side('right', tr('Right')), side('left', tr('Left'))),
@@ -693,14 +754,6 @@ async function showEnvironment() {
   if (!M.books.length) throw new Error('the last build found no Bible text');
   for (const b of M.books) if (NAMES[b.id]) b.name = NAMES[b.id];
   setBooks(M.books);
-  await loadStrings(S.settings.lang); // the reader's language, before anything is drawn
-  if (uiLang() !== 'en') {
-    setBookNames(bookNames(), bookAbbreviations());
-    setNameLanguage(uiLang());
-    translateBuiltin();
-    translatePage();
-  }
-  $('#booklist').replaceChildren(...M.books.map((b) => el('option', { value: b.name })));
   const known = (p) => !!p && M.books.some((b) => b.id === p.b) && (p.c !== 0 || validChapter(p));
   const h = fromHash(location.hash);
   const linked = known(h.passage) ? h.passage : null;
@@ -708,6 +761,15 @@ async function showEnvironment() {
   const arriving = !own || own.visit; // by a link or a bookmark
   const returning = hasSaved();
   const mine = JSON.parse(JSON.stringify({ panes: S.panes, passage: S.passage, place: S.place }));
+  initLanguage(M.items, returning);
+  await loadStrings(readerLang()); // the reader's language, before anything is drawn
+  if (uiLang() !== 'en') {
+    setBookNames(bookNames(), bookAbbreviations());
+    setNameLanguage(uiLang());
+    translateBuiltin();
+    translatePage();
+  }
+  $('#booklist').replaceChildren(...M.books.map((b) => el('option', { value: b.name })));
   if (history.scrollRestoration) history.scrollRestoration = 'manual';
   depth = own?.n || 0;
   if (known(own?.at)) S.passage = own.at;
@@ -739,6 +801,7 @@ async function showEnvironment() {
     }
   }
 
+  linkArranged = !!visit?.panes || (!!h.open && !returning);
   console.info(`The Bible, app version ${APP_VERSION}`);
   panesEl.replaceChildren();
   applySettings();
@@ -767,6 +830,7 @@ async function showEnvironment() {
   });
   persist();
   linkBar();
+  languageBar();
   if (near) {
     S.place = top;
     if (top.v > 1) restoreTop(top);

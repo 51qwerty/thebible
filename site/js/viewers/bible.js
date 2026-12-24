@@ -7,12 +7,12 @@ import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
-import { htmlLang, isRtl, baseLang } from '../core/lang.js';
+import { htmlLang, isRtl, baseLang, mineFirst } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
 import * as study from './bible-study.js';
 import { loadPlaces, placesInVerse, placesInChapter, placesInBook, showOnMap } from '../core/placeindex.js';
-import { tr, trn, msg, msgs, textAttrs, textDir } from '../core/i18n.js';
+import { tr, trn, msg, msgs, num, textAttrs, textDir } from '../core/i18n.js';
 
 const LAYER_MIME = 'text/x-thebible-layer';
 // Interlinear ("word by word") needs an original-language text. Other texts can carry Strong's numbers too
@@ -140,7 +140,7 @@ export default {
       const sel = el('select', { class: 'addsel', 'aria-label': tr('Add a text to this view'), onchange: (e) => { addLayer(e.target.value); } },
         el('option', { value: '' }, tr('+ Add text')),
         ...groups.map(([t, label]) => {
-          const list = itemsOf(t).filter((i) => !cfg.layers.includes(i.id));
+          const list = mineFirst(itemsOf(t)).filter((i) => !cfg.layers.includes(i.id));
           return list.length ? el('optgroup', { label }, ...list.map((i) => el('option', { value: i.id }, i.name))) : null;
         }));
       return sel;

@@ -5,6 +5,7 @@ import { parseRef, parseOsis, fmtRef } from '../core/refs.js';
 import { parallelsFor } from '../core/parallels.js';
 import { refList } from '../ui/reflist.js';
 import { defaultText } from '../ui/versions.js';
+import { mineFirst } from '../core/lang.js';
 
 export default {
   mount(ctx) {
@@ -14,7 +15,7 @@ export default {
     let layer = defaultText(itemsOf('bible', 'translation'))?.id;
     const input = el('input', { type: 'search', placeholder: 'Verse, e.g. John 3:16', 'aria-label': 'Verse to find cross references for' });
     const pick = el('select', { class: 'mini', 'aria-label': 'Show verses from', onchange: (e) => { layer = e.target.value; host.querySelectorAll('.reflist').forEach((r) => r.refresh()); } },
-      ...itemsOf('bible', 'translation').map((i) => el('option', { value: i.id }, i.short)));
+      ...mineFirst(itemsOf('bible', 'translation')).map((i) => el('option', { value: i.id }, i.short)));
     const back = el('button', { class: 'btn', type: 'button', disabled: true, onclick: () => { focus = trail.pop(); draw(); } }, 'Back');
     bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); const r = parseRef(input.value); if (r?.v) setFocus(r); } }, input, el('button', { class: 'btn', type: 'submit' }, 'Show'), pick, back));
     const out = el('div', { class: 'ws' });

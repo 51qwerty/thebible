@@ -2,8 +2,8 @@ import { el, MIME, icon } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { manifest, isText } from '../core/data.js';
 import { BUILTIN } from '../viewers/index.js';
-import { langName, languageGroups, badge } from '../core/lang.js';
-import { FIRST, LEVEL, REPEATS, defaultText } from './versions.js';
+import { langName, languageGroups, badge, readerLang, baseLang, mineFirst, parseTag } from '../core/lang.js';
+import { FIRST, LEVEL, LEAD, REPEATS, defaultText } from './versions.js';
 
 // Order follows the original sketch; groups added since come after it.
 const ofType = (t) => (i) => i.type === t;
@@ -81,10 +81,17 @@ export function buildLibrary(root, app) {
 
   // The easiest places to start come first, and further copies of the same texts are folded away.
   function versions(code, its) {
-    const rank = (i) => { const n = FIRST.indexOf(i.id); return n < 0 ? FIRST.length : n; };
+    const own = parseTag(readerLang());
+    const rank = (i) => {
+      const n = FIRST.indexOf(i.id);
+      if (n >= 0) return n;
+      // the reader's script for Chinese, then the leading translation of their language
+      if (own.script && i.script && i.script !== own.script) return FIRST.length + 2;
+      return LEAD[own.base] === i.id ? -1 : FIRST.length;
+    };
     const main = its.filter((i) => !REPEATS.has(i.id)).sort((a, b) => rank(a) - rank(b));
     const repeats = its.filter((i) => REPEATS.has(i.id));
-    if (!repeats.length || !main.length) return its.map(row);
+    if (!repeats.length || !main.length) return (main.length ? main : its).map(row);
     const key = `more:${code}`;
     const closed = !filter && (app.S.settings.collapsed[key] ?? true);
     return [
@@ -102,10 +109,11 @@ export function buildLibrary(root, app) {
   function byLanguage(section, its) {
     const any = section === 'bible' ? [] : its.filter((i) => !i.lang);
     const groups = languageGroups(its.filter((x) => !any.includes(x)));
-    return [...any.map(row), ...groups.flatMap(({ code, items }) => {
+    const own = baseLang(readerLang());
+    const out = groups.map(({ code, items }) => {
       const key = section === 'bible' ? `lang:${code}` : `lang:${section}:${code}`;
       const stored = app.S.settings.collapsed[key];
-      const closed = !filter && (stored ?? !OPEN_LANGS[section].includes(code));
+      const closed = !filter && (stored ?? !(code === own || OPEN_LANGS[section].includes(code)));
       return [
         el('li', { class: 'lang' }, el('button', {
           class: 'lh2', type: 'button', dataset: { k: key }, 'aria-expanded': !closed,
@@ -113,7 +121,10 @@ export function buildLibrary(root, app) {
         }, el('span', {}, langName(code)), el('span', { class: 'count' }, items.length))),
         ...(closed ? [] : versions(code, items)),
       ];
-    })];
+    });
+    // The reader's own language goes above works that cover several; English readers see those first, as before.
+    const top = own !== 'en' && groups[0]?.code === own ? 1 : 0;
+    return [...out.slice(0, top), [...any.map(row)], ...out.slice(top)].flat();
   }
 
   function draw() {
@@ -127,7 +138,7 @@ export function buildLibrary(root, app) {
       return el('section', { class: 'group' },
         el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
           el('span', {}, title), el('span', { class: 'count' }, its.length)),
-        closed ? null : el('ul', {}, ...(grouped || OPEN_LANGS[key] ? byLanguage(key, its) : its.map(row))));
+        closed ? null : el('ul', {}, ...(grouped || OPEN_LANGS[key] ? byLanguage(key, its) : mineFirst(its).map(row))));
     }).filter(Boolean);
     drawJump(all.filter(ofType('bible')));
     list.replaceChildren(...(groups.length ? groups : [el('p', { class: 'empty' }, 'Nothing matches that.')]));

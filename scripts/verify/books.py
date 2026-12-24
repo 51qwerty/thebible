@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 
 
 def letters(s):
-    return "".join(c for c in unicodedata.normalize("NFC", s).lower() if c.isalnum())
+    return "".join(c for c in unicodedata.normalize("NFKC", s).lower() if c.isalnum())
 
 
 def source(b):

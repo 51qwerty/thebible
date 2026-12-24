@@ -328,3 +328,9 @@ Chosen by the owner on 2026-12-24. All nine files say "Public Domain" (tier A). 
 `scripts/verify/ccel.py` found nothing missing and nothing added. The findings of `scripts/audit.py` for these works are in `config/audit-baseline.tsv`; they were sampled, not all traced. The samples were CCEL's own indexes and descriptions, which are left out, and line breaks or headings that the audit reads differently from the site.
 
 **Not added:** Schaff's volumes 3 to 8 (the rights field is empty, tier B); Foxe's *Book of Martyrs* (no ThML at CCEL); Knox's *History of the Reformation* (the file is a 1949 edition).
+
+## Added 2026-12-24 at the owner's request
+
+- `edersheim/lifetimes` (marked Public Domain; CCEL names an Eerdmans 1953 printing of the 1883 work, which the owner approved): Background, `ccel-edersheim`. `ccel.py verify ccel-edersheim`: 7,343 paragraphs and 6,492 footnotes, none missing.
+- `spurgeon/morneve` (marked Public Domain): Creeds and Reading, `spurgeon-morning-evening`, opened at today's page (`scripts/ccel_daily.py`). 732 readings on 366 days; `scripts/verify/ccel_daily.py` finds no differences. This replaces the earlier note that devotionals were out of scope.
+

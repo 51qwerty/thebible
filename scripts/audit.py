@@ -989,6 +989,12 @@ def audit_work(job):
             segments = [PARA.join(raw.read_nestle(ROOT / entry["sources"][0]).done().values())]
         elif entry.get("reader") == "usfm":
             segments = [PARA.join(raw.read_usfm(ROOT / entry["sources"][0]).done().values())]
+        elif "members" in entry:  # only these files of a zip hold the work's words
+            segments = []
+            for path in entry["sources"]:
+                with zipfile.ZipFile(ROOT / path) as z:
+                    for member in sorted(n for n in z.namelist() if re.fullmatch(entry["members"], n)):
+                        segments += read_bytes(member, z.read(member))
         elif "html_remove" in entry:  # a web page: what is not the book's (page numbers, the site's own header) comes out first
             segments = []
             for path in entry["sources"]:

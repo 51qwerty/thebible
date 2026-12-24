@@ -28,6 +28,9 @@ FUNCTION_WORDS = {
               "nosotros vosotros este esta estos estas ese esa esos esas eso esto aquel aquella es son era eran fue fueron "
               "ser sea ha han he has había habían".split()),
 }
+# Texts whose source numbers are too wrong to repair, so none are shown. French Segond (eBible fraLSG): in the source file
+# "terre" never carries H776, the Hebrew for earth, and in Genesis 1:1 it carries the number for heaven.
+UNRELIABLE = {"lsg1910"}
 # Words whose original is not in doubt, to measure what is left. {language: {word: Strong's numbers}}
 ANCHORS = {
     "en": {"god": "H430 G2316", "earth": "H776 G1093", "heaven": "H8064 G3772", "heavens": "H8064 G3772", "king": "H4428 G935",
@@ -87,6 +90,16 @@ def _habits(books, original):
         if n >= 20 and n >= 0.6 * sum(counts.values()):
             out[key] = sid
     return out
+
+
+def remove_tags(books):
+    """Take every number off `books` in place. The words and what follows them stay as they are."""
+    for _, verse in list(_tagged(books)):
+        for t in verse:
+            if len(t) > 2:
+                t[2] = ""
+            while len(t) > 1 and not t[-1]:
+                t.pop()
 
 
 def filter_tags(books, lang, original, hebrew_numbered, renderings):

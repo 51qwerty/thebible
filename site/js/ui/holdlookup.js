@@ -5,6 +5,7 @@ import { getStrongs } from '../core/data.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
 import { openPop } from './wordpop.js';
+import { tr, textAttrs, uiRtl } from '../core/i18n.js';
 
 const HOLD = 500; // ms
 const SLOP = 10; // px the finger may drift
@@ -19,7 +20,7 @@ export function entryNodes(entries, limit = 600) {
   let source = null;
   for (const e of entries.slice(0, 6)) {
     if (e.source !== source) { source = e.source; out.push(el('p', { class: 'wp-src muted' }, source)); }
-    out.push(el('p', { class: 'wp-def' }, el('strong', {}, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
+    out.push(el('p', { class: 'wp-def', dir: uiRtl() ? 'auto' : null }, el('strong', {}, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
   }
   return out;
 }
@@ -57,7 +58,7 @@ export async function showDefinition({ word, next = [], lang, host, rect }) {
     return;
   }
   const body = openPop(word, host, rect);
-  body.append(el('p', { class: 'muted' }, 'Looking up…'));
+  body.append(el('p', { class: 'muted' }, tr('Looking up…')));
   const tagged = host.closest('.w, .cell'); // a Bible word linked to its Hebrew or Greek
   const sid = tagged?.dataset.s?.split(' ')[0];
   let found = null;
@@ -71,15 +72,15 @@ export async function showDefinition({ word, next = [], lang, host, rect }) {
   if (my !== seq || !body.isConnected) return;
   const parts = [];
   if (original) {
-    parts.push(el('p', { class: 'muted' }, `Original word: ${[original.lemma, original.xlit && `(${original.xlit})`].filter(Boolean).join(' ')}`));
-    if (original.def) parts.push(el('p', {}, clip(original.def, 220)));
+    parts.push(el('p', { class: 'muted' }, tr('Original word: {0}', [original.lemma, original.xlit && `(${original.xlit})`].filter(Boolean).join(' '))));
+    if (original.def) parts.push(el('p', textAttrs(), clip(original.def, 220)));
   }
-  if (!found) parts.push(el('p', { class: 'muted' }, 'The dictionary could not be loaded. Check your connection and try again.'));
+  if (!found) parts.push(el('p', { class: 'muted' }, tr('The dictionary could not be loaded. Check your connection and try again.')));
   else {
-    if (found.root) parts.push(el('p', { class: 'muted' }, `A form of “${found.root}”.`));
+    if (found.root) parts.push(el('p', { class: 'muted' }, tr('A form of “{0}”.', found.root)));
     parts.push(...entryNodes(found.entries));
     if (!found.entries.length && !original) {
-      parts.push(el('p', { class: 'muted' }, found.covered ? 'No dictionary entry for this word.' : 'There is no dictionary for this language yet.'));
+      parts.push(el('p', { class: 'muted' }, found.covered ? tr('No dictionary entry for this word.') : tr('There is no dictionary for this language yet.')));
     }
   }
   body.replaceChildren(...parts);

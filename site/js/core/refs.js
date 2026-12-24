@@ -3,6 +3,14 @@ let BOOKS = [];
 export const setBooks = (b) => { BOOKS = b; };
 export const books = () => BOOKS;
 export const bookOf = (id) => BOOKS.find((b) => b.id === id);
+// Book names in the reader's language (site/i18n): what a person may type besides the English. Empty on an English page.
+let OWN = [];
+export function setBookNames(names, abbreviations = {}) {
+  OWN = BOOKS.filter((b) => names[b.id]).map((b) => ({ id: b.id, name: ownKey(names[b.id]), abbr: (abbreviations[b.id] || []).map(ownKey) }));
+  for (const b of BOOKS) { b.en = b.name; b.name = names[b.id] || b.name; }
+}
+// Without accents, vowel points, spaces and full stops: "Génesis", "genesis" and "GENESIS" are the same.
+const ownKey = (s) => s.normalize('NFD').replace(/[^\p{L}\p{N}]/gu, '').toLowerCase();
 const key = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const ALIAS = {
   jn: 'John', jhn: 'John', mt: 'Matt', mk: 'Mark', mrk: 'Mark', lk: 'Luke', rm: 'Rom', php: 'Phil', phm: 'Phlm', ps: 'Ps', psalm: 'Ps',
@@ -11,19 +19,39 @@ const ALIAS = {
 };
 const ORDINAL = { '1st': 1, '2nd': 2, '3rd': 3, first: 1, second: 2, third: 3, i: 1, ii: 2, iii: 3 };
 
+function findOwn(s) {
+  const k = ownKey(s);
+  if (!k || !OWN.length) return null;
+  const hit = OWN.find((x) => x.name === k || x.abbr.includes(k)) ?? (/^[1-4]?$/.test(k) ? null : OWN.find((x) => x.name.startsWith(k)));
+  return hit ? bookOf(hit.id) : null;
+}
 export function findBook(s) {
+  const own = OWN.length ? bookOf(s) ?? findOwn(s) : null;
+  if (own) return own;
   const k = key(s);
   if (!k) return null;
-  return BOOKS.find((x) => key(x.id) === k || key(x.name) === k)
+  const name = (x) => key(x.en || x.name);
+  return BOOKS.find((x) => key(x.id) === k || name(x) === k)
     ?? BOOKS.find((x) => x.id === ALIAS[k])
-    ?? BOOKS.find((x) => key(x.name).startsWith(k) || key(x.id).startsWith(k))
+    ?? BOOKS.find((x) => name(x).startsWith(k) || key(x.id).startsWith(k))
     ?? null;
+}
+
+const REF = /^\s*((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\.?\s*(?:(\d+)(?:(?:\s*[:.]\s*|\s+)(\d+))?(?:\s*[-–]\s*(\d*))?)?\s*$/;
+const REF_OWN = /^\s*((?:[1-4]\s*)?\p{L}[\p{L}\p{M} .’'()-]*?)\.?\s*(?:(\d+)(?:(?:\s*[:.]\s*|\s+)(\d+))?(?:\s*[-–]\s*(\d*))?)?\s*$/u;
+// How other languages write a reference, as the English way of writing it: other digits and punctuation, "Juan 3,16",
+// and the Chinese words for chapter and verse.
+function plainRef(text) {
+  return String(text || '').normalize('NFKC')
+    .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x660).replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x6f0)
+    .replace(/[،、；؛]/g, ',').replace(/(\d)\s*[章篇]\s*(?=\d)/g, '$1:').replace(/(\d)\s*[章篇节節]/g, '$1')
+    .replace(/^([^:]*[^\d\s:,.][^\d:,]*\d+)\s*,\s*(\d+)/, '$1:$2');
 }
 
 // What a person types: "John 3:16", "john 3 16", "1st Corinthians 13", "Jude 5". Of a list only the first reference
 // is used, and of a range running into another chapter only its start. Returns null if it cannot be read.
 export function parseRef(text) {
-  const one = String(text || '').split(/[;,]/)[0]
+  const one = (OWN.length ? plainRef(text) : String(text || '')).split(/[;,]/)[0]
     .replace(/^\s*(1st|2nd|3rd|first|second|third|iii|ii|i)\s+/i, (_, o) => `${ORDINAL[o.toLowerCase()]} `);
   // "John 3:16-4:2": a range that ends in a later chapter. Kept as { c, v, ec, ve }.
   const x = /^(.*?\d+(?:\s*[:.]\s*|\s+)\d+)\s*[-–]\s*(\d+)\s*[:.]\s*(\d+)\s*$/.exec(one);
@@ -34,7 +62,7 @@ export function parseRef(text) {
     if (a?.v && bk && ec > a.c && ec <= bk.ch) return { ...a, ec, ve: +x[3] };
     return a;
   }
-  const m = /^\s*((?:[1-3]\s*)?[A-Za-z][A-Za-z ]*?)\.?\s*(?:(\d+)(?:(?:\s*[:.]\s*|\s+)(\d+))?(?:\s*[-–]\s*(\d*))?)?\s*$/.exec(one);
+  const m = (OWN.length ? REF_OWN : REF).exec(one);
   const b = m && findBook(m[1]);
   if (!b) return null;
   let c = m[2] ? +m[2] : 1;

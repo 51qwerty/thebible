@@ -12,6 +12,7 @@ const NAMES = {
 const LOCALES = [typeof navigator !== 'undefined' && navigator.language, 'en'].filter(Boolean);
 const dnOf = (list) => { try { return new Intl.DisplayNames(list, { type: 'language' }); } catch { return null; } }; // old browser: use the table
 const dn = dnOf(LOCALES);
+let dnUi = null; // for the language the site's labels are shown in
 const dnEn = dnOf(['en']);
 const ask = (d, b) => { try { const n = d?.of(b); return n && n.toLowerCase() !== b ? n : null; } catch { return null; } };
 
@@ -23,7 +24,8 @@ export const isRtl = (c, script) => {
   return RTL.has(baseLang(c));
 };
 // The name shown in the library: in the reader's language, then English, then our table, then the code.
-export const langName = (c) => { const b = baseLang(c) || 'und'; return ask(dn, b) || NAMES[b] || b; };
+export const langName = (c) => { const b = baseLang(c) || 'und'; return ask(dnUi || dn, b) || NAMES[b] || b; };
+export const setNameLanguage = (code) => { dnUi = code === 'en' ? null : dnOf([code, 'en']); };
 // The name used to sort: always English, so the order is the same everywhere.
 export const englishName = (c) => { const b = baseLang(c) || 'und'; return ask(dnEn, b) || NAMES[b] || b; };
 // Group items by language: English first, then A to Z by English name. Items with no language go to 'und' (last).

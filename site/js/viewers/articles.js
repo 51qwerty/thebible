@@ -5,6 +5,7 @@ import * as bus from '../core/bus.js';
 import { getArticle, getArticleIndex, parseStrongs } from '../core/data.js';
 import { baseLang, isRtl } from '../core/lang.js';
 import { rich } from './markup.js';
+import { tr } from '../core/i18n.js';
 
 // Matching ignores accents, breathings, vowel points and case.
 const fold = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
@@ -23,10 +24,10 @@ export default {
     let seq = 0;
     const entry = el('div', { class: 'ws' });
     const list = el('ul', { class: 'plist' });
-    const more = el('button', { class: 'btn', type: 'button', hidden: true, onclick: () => fill() }, 'Show more');
-    const input = el('input', { type: 'search', placeholder: L ? `Headword, meaning or ${L}-number` : 'Search the headings', 'aria-label': 'Search this work', autocomplete: 'off', oninput: () => draw() });
+    const more = el('button', { class: 'btn', type: 'button', hidden: true, onclick: () => fill() }, tr('Show more'));
+    const input = el('input', { type: 'search', placeholder: L ? tr('Headword, meaning or {0}-number', L) : tr('Search the headings'), 'aria-label': tr('Search this work'), autocomplete: 'off', oninput: () => draw() });
     const note = (text) => el('p', { class: 'muted' }, text);
-    const failed = () => entry.replaceChildren(note(`${item.name} could not be loaded.`));
+    const failed = () => entry.replaceChildren(note(tr('{0} could not be loaded.', item.name)));
 
     const link = (label, n) => el('button', { class: 'link', type: 'button', onclick: () => show(n) }, label);
     // {>headword|label} is another article; the rest of the marks are those of markup.js.
@@ -76,7 +77,7 @@ export default {
       shown = 0;
       list.replaceChildren();
       fill();
-      if (!found.length && rows.length) list.append(el('li', { class: 'muted' }, 'No article found.'));
+      if (!found.length && rows.length) list.append(el('li', { class: 'muted' }, tr('No article found.')));
     }
     // A tapped Hebrew or Greek word opens its article: the first one filed under its Strong's number; the rest are listed.
     function lookup(w) {
@@ -85,11 +86,11 @@ export default {
       input.value = sid;
       draw();
       if (found.length) show(found[0]);
-      else entry.replaceChildren(note(`No article for ${sid}.`));
+      else entry.replaceChildren(note(tr('No article for {0}.', sid)));
     }
 
     bar.append(el('form', { class: 'searchbar', onsubmit: (e) => { e.preventDefault(); if (found.length) show(found[0]); } },
-      input, el('button', { class: 'btn', type: 'submit' }, 'Open')));
+      input, el('button', { class: 'btn', type: 'submit' }, tr('Open'))));
     if (item.caveat) host.append(el('p', { class: 'basis' }, item.caveat));
     host.append(entry, list, more);
     getArticleIndex(item.id).then((index) => {

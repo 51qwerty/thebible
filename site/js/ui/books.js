@@ -1,10 +1,12 @@
 // A sentence about each book for the book picker, plus small corrections to what the data says about a few books.
+import { msg, msgs } from '../core/i18n.js';
+
 export const NAMES = { DAG: 'Daniel (Greek additions)' };
 
 // Books whose text starts after chapter 1: the chapters that exist.
 export const CHAPTERS = { Ps151: [151], EpJer: [6], DAG: [13, 14], EsthGr: [10, 11, 12, 13, 14, 15, 16] };
 
-export const ABOUT = {
+export const ABOUT = msgs({
   Gen: 'Creation, the fall, the flood, and God’s promises to Abraham, Isaac, Jacob and Joseph.',
   Exod: 'God brings Israel out of slavery in Egypt, gives the law at Sinai and comes to live among them.',
   Lev: 'Laws of sacrifice, priesthood and holy living.',
@@ -92,6 +94,6 @@ export const ABOUT = {
   EsthGr: 'Chapters that the Greek version adds to Esther.',
   DanGr: 'Daniel as the Greek version has it, with its additions.',
   EpLao: 'A short letter in Paul’s name, found in some Latin and Middle English Bibles.',
-};
+});
 
-export const APOCRYPHA_NOTE = 'Books that some churches include in the Bible and others do not. Only a few of the texts here have them.';
+export const APOCRYPHA_NOTE = msg('Books that some churches include in the Bible and others do not. Only a few of the texts here have them.');

@@ -1,7 +1,8 @@
 // A short help page in plain words.
 import { el } from '../core/dom.js';
+import { tr, msgs } from '../core/i18n.js';
 
-const HELP = [
+const HELP = msgs([
   ['Finding a passage', 'Select Books and choose a book and a chapter. Or type a reference such as John 3:16 in the box at the top and press Enter. The arrows go to the chapter before or after, and you can keep scrolling from one chapter into the next.'],
   ['Going back', 'Your phone’s or browser’s Back button returns to where you were before you jumped somewhere else.'],
   ['What a word means', 'Press and hold any word to see its definition. On a keyboard, select the word and press Alt+L. You can turn this off in Settings.'],
@@ -17,6 +18,6 @@ const HELP = [
   ['Without internet', 'The app keeps itself on your device after the first visit. In Settings, “Make available offline” also saves the whole text of the Bible version you choose, so you can read it with no connection. Commentaries, maps and word meanings work offline only after you have opened them once.'],
   ['Bigger text', 'Open Settings and select A+.'],
   ['Shared links', 'A link someone sends you opens what they were reading. Your own place and screen layout are kept unless you choose to keep theirs.'],
-];
+]);
 
-export const help = () => el('div', { class: 'help' }, ...HELP.flatMap(([h, t]) => [el('h3', {}, h), el('p', {}, t)]));
+export const help = () => el('div', { class: 'help' }, ...HELP.flatMap(([h, t]) => [el('h3', {}, tr(h)), el('p', {}, tr(t))]));

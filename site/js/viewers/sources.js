@@ -3,37 +3,38 @@ import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { manifest } from '../core/data.js';
 import { langName } from '../core/lang.js';
+import { tr, msg, msgs, textAttrs } from '../core/i18n.js';
 
 // Every text in the library with where it came from and under what license it may be reused.
 const CLASSES = [
-  ['pd', 'Public domain or free to copy', (i) => /public domain|free to copy|cc0/i.test(i.license || '') && !/BY/.test(i.license || '')],
-  ['by', 'Creative Commons: attribution required', (i) => /CC BY/i.test(i.license || '') && !i.share_alike && !/BY-SA/i.test(i.license || '')],
-  ['sa', 'Creative Commons: share-alike (changes must stay under the same license)', (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
-  ['other', 'Other terms (see each entry)', () => true],
+  ['pd', msg('Public domain or free to copy'), (i) => /public domain|free to copy|cc0/i.test(i.license || '') && !/BY/.test(i.license || '')],
+  ['by', msg('Creative Commons: attribution required'), (i) => /CC BY/i.test(i.license || '') && !i.share_alike && !/BY-SA/i.test(i.license || '')],
+  ['sa', msg('Creative Commons: share-alike (changes must stay under the same license)'), (i) => i.share_alike || /BY-SA/i.test(i.license || '')],
+  ['other', msg('Other terms (see each entry)'), () => true],
 ];
-const KIND = { bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map', background: 'Background text (not Scripture)', notes: 'Study and translation notes', wordlist: 'Word definitions (secondary)', sermon: 'Sermon collection' };
+const KIND = msgs({ bible: 'Bible text', translation: 'Bible text', original: 'Original-language text', lexicon: 'Dictionary or lexicon', commentary: 'Commentary', crossrefs: 'Cross references', parallels: 'Parallel passages', manuscript: 'Manuscript images', map: 'Map', background: 'Background text (not Scripture)', notes: 'Study and translation notes', wordlist: 'Word definitions (secondary)', sermon: 'Sermon collection' });
 
 const link = (href, text) => (href ? el('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text) : text);
 
 function entry(i) {
   const notes = [];
-  if (i.machine_translation) notes.push('Machine translation (large language model), not a committee translation.');
-  if (i.tagging === 'source') notes.push('Strong’s numbers come from the source file. Word-level alignment varies, so treat single-word lookups as a pointer, not a proof.');
-  if (i.tagging === 'bridge') notes.push('Strong’s numbers are linked by lemma from the Nestle 1904 data, not supplied by the source.');
-  if (i.features?.native) notes.push('Verses are shown under English (KJV) numbers; where this edition numbers one differently, its own number appears beside it. Conversion tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); Hebrew: the Open Scriptures verse map (CC BY 4.0).');
-  if (i.partial) notes.push('Partial edition.');
-  if (i.note) notes.push(i.note);
+  if (i.machine_translation) notes.push(tr('Machine translation (large language model), not a committee translation.'));
+  if (i.tagging === 'source') notes.push(tr('Strong’s numbers come from the source file. Word-level alignment varies, so treat single-word lookups as a pointer, not a proof.'));
+  if (i.tagging === 'bridge') notes.push(tr('Strong’s numbers are linked by lemma from the Nestle 1904 data, not supplied by the source.'));
+  if (i.features?.native) notes.push(tr('Verses are shown under English (KJV) numbers; where this edition numbers one differently, its own number appears beside it. Conversion tables: Copenhagen Alliance versification-specification (CC BY-SA 4.0); Hebrew: the Open Scriptures verse map (CC BY 4.0).'));
+  if (i.partial) notes.push(tr('Partial edition.'));
+  if (i.note) notes.push(el('span', textAttrs(), i.note));
   return el('article', { class: 'src', id: `src-${i.id}`, dataset: { id: i.id, find: `${i.name} ${i.short} ${langName(i.lang)} ${i.license || ''} ${i.source || ''}${i.via ? ` ${i.via}` : ''}${i.publisher ? ` ${i.publisher}` : ''}`.toLowerCase() } },
-    el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${KIND[i.type] || i.type} · ${i.short}${i.lang ? ` · ${langName(i.lang)}` : ''}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
-    i.coverage ? el('p', { class: 'muted' }, i.coverage) : null,
-    el('p', {}, el('strong', {}, 'License: '), link(i.license_url, i.license || 'not recorded'), i.license_url_2 ? [' and ', link(i.license_url_2, 'CC BY-SA 3.0')] : null),
+    el('h3', {}, i.name, ' ', el('span', { class: 'muted' }, `${tr(KIND[i.type] || i.type)} · ${i.short}${i.lang ? ` · ${langName(i.lang)}` : ''}${i.region ? ` (${i.region})` : ''}${i.year ? ` · ${i.year}` : ''}`)),
+    i.coverage ? el('p', { class: 'muted', ...textAttrs() }, i.coverage) : null,
+    el('p', {}, el('strong', {}, tr('License: ')), link(i.license_url, i.license || tr('not recorded')), i.license_url_2 ? [` ${tr('and')} `, link(i.license_url_2, 'CC BY-SA 3.0')] : null),
     i.source_url
-      ? el('p', {}, el('strong', {}, 'Source: '), link(i.source_url, i.source || i.path), i.commit ? [' at commit ', el('code', {}, i.commit.slice(0, 10))] : null,
-        i.repo_url ? [' (', link(i.repo_url, 'repository'), ')'] : null)
-      : (i.source ? el('p', {}, el('strong', {}, 'Source: '), i.source) : null),
-    creditLine(i) ? el('p', {}, ...creditLine(i)) : null,
-    i.attribution ? el('p', { class: 'attr' }, i.attribution) : null,
-    i.rights?.line ? el('p', { class: 'rights' }, el('strong', {}, 'What may I do with this? '), i.rights.line) : null,
+      ? el('p', {}, el('strong', {}, tr('Source: ')), link(i.source_url, i.source || i.path), i.commit ? [` ${tr('at commit')} `, el('code', {}, i.commit.slice(0, 10))] : null,
+        i.repo_url ? [' (', link(i.repo_url, tr('repository')), ')'] : null)
+      : (i.source ? el('p', {}, el('strong', {}, tr('Source: ')), i.source) : null),
+    creditLine(i) ? el('p', textAttrs(), ...creditLine(i)) : null,
+    i.attribution ? el('p', { class: 'attr', ...textAttrs() }, i.attribution) : null,
+    i.rights?.line ? el('p', { class: 'rights' }, el('strong', {}, tr('What may I do with this? ')), i.rights.line) : null,
     ...notes.map((n) => el('p', { class: 'muted' }, n)));
 }
 
@@ -41,7 +42,7 @@ export default {
   mount(ctx) {
     const { host, bar } = ctx;
     const all = manifest().items.filter((i) => KIND[i.type] && i.type !== 'sermon');
-    const input = el('input', { type: 'search', placeholder: 'Filter by name, language or license', 'aria-label': 'Filter sources', oninput: () => filter(input.value) });
+    const input = el('input', { type: 'search', placeholder: tr('Filter by name, language or license'), 'aria-label': tr('Filter sources'), oninput: () => filter(input.value) });
     bar.append(el('div', { class: 'searchbar' }, input));
     const body = el('div', { class: 'srcs' });
     const left = new Set();
@@ -50,14 +51,14 @@ export default {
       const its = all.filter((i) => !left.has(i.id) && test(i));
       its.forEach((i) => left.add(i.id));
       if (!its.length) continue;
-      sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${title} (${its.length})`), ...its.map(entry)));
+      sections.push(el('section', { class: `srcgroup g-${key}` }, el('h2', {}, `${tr(title)} (${its.length})`), ...its.map(entry)));
     }
     const sermons = manifest().items.filter((i) => i.type === 'sermon');
-    if (sermons.length) sections.push(el('section', { class: 'srcgroup g-sermons' }, el('h2', {}, `Sermons (${sermons.length})`), ...sermons.map(entry)));
+    if (sermons.length) sections.push(el('section', { class: 'srcgroup g-sermons' }, el('h2', {}, tr('Sermons ({0})', sermons.length)), ...sermons.map(entry)));
     const helps = manifest().items.filter((i) => !KIND[i.type]);
-    if (helps.length) sections.push(el('section', { class: 'srcgroup g-helps' }, el('h2', {}, `Study helps (${helps.length})`), ...helps.map(entry)));
+    if (helps.length) sections.push(el('section', { class: 'srcgroup g-helps' }, el('h2', {}, tr('Study helps ({0})', helps.length)), ...helps.map(entry)));
     body.append(
-      el('p', { class: 'muted' }, 'Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.'),
+      el('p', { class: 'muted' }, tr('Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.')),
       ...sections);
     host.append(body);
 

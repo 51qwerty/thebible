@@ -1,8 +1,10 @@
 // Which English text to put first, a line on how each reads, and which editions only repeat another.
+import { msgs } from '../core/i18n.js';
+
 export const DEFAULT = 'kjv'; // until the reader picks another in Settings
 export const FIRST = ['kjv', 'asv', 'web', 'bsb', 'bbe']; // listed in this order, ahead of the rest
 
-export const LEVEL = {
+export const LEVEL = msgs({
   bsb: 'Clear modern English. A good place to start.',
   web: 'Modern English that stays close to the older wording.',
   bbe: 'Very simple English with a small vocabulary.',
@@ -17,7 +19,7 @@ export const LEVEL = {
   osen: 'Everyday spoken English, made by AI rather than by translators.',
   'web-ob': 'World English Bible with the Apocrypha.',
   'kjv-ob': 'King James Version with the Apocrypha.',
-};
+});
 // Other copies of a text already listed. They stay available under "More editions".
 export const REPEATS = new Set(['web-ob', 'kjv-ob', 'asv-ob', 'asv-fr', 'darby-ob', 'darby-fr', 'luther1912-fr']);
 

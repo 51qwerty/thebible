@@ -2,6 +2,7 @@
 // "Back to reading" button, instead of stacking below the Bible. The layout itself is CSS (@media in app.css);
 // this module only toggles classes. On wide screens none of it has any effect.
 import { el } from '../core/dom.js';
+import { tr } from '../core/i18n.js';
 
 const narrow = () => window.matchMedia('(max-width: 56rem)').matches;
 
@@ -17,7 +18,7 @@ export function showTool(root) {
 }
 export function decorate(root) {
   if (!root.classList.contains('tool')) return;
-  root.prepend(el('button', { class: 'btn back', type: 'button', onclick: closeTools }, '‹ Back to reading'));
+  root.prepend(el('button', { class: 'btn back', type: 'button', onclick: closeTools }, tr('‹ Back to reading')));
 }
 export const isTool = (root) => root.classList.contains('tool');
 
@@ -29,12 +30,12 @@ export function initTools(panesEl) {
     const m = el('div', { class: 'traymenu', role: 'menu' }, ...tools.map((t) => el('button', { type: 'button', role: 'menuitem', onclick: () => { m.remove(); t.classList.remove('min'); showTool(t); } }, t.getAttribute('aria-label'))));
     document.body.append(m);
     setTimeout(() => document.addEventListener('click', () => m.remove(), { once: true }));
-  } }, 'Study tools');
+  } }, tr('Study tools'));
   document.body.append(tray);
   const sync = () => {
     const n = document.querySelectorAll('.pane.tool').length;
     document.body.classList.toggle('has-tools', n > 0);
-    tray.textContent = n > 1 ? `Study tools (${n})` : 'Study tools';
+    tray.textContent = n > 1 ? tr('Study tools ({0})', n) : tr('Study tools');
     if (!document.querySelector('.pane.sheet-open')) document.body.classList.remove('sheet-on');
   };
   new MutationObserver(sync).observe(panesEl, { childList: true });

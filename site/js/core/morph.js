@@ -5,23 +5,25 @@
 // decode() returns { lang, parts: [{ pos, stem, conj, tense, voice, mood, person, case, gender, number, state, ... }] }.
 // A Hebrew word has one part per prefix, stem and suffix; a Greek word has one. Values are the words shown to people.
 
+import { tr, msg, msgs } from './i18n.js';
+
 const pick = (table, ch) => table[ch] || undefined;
 
-const PERSON = { 1: '1st person', 2: '2nd person', 3: '3rd person' };
-const CASE = { N: 'nominative', G: 'genitive', D: 'dative', A: 'accusative', V: 'vocative' };
-const NUMBER = { S: 'singular', P: 'plural' };
-const GENDER = { M: 'masculine', F: 'feminine', N: 'neuter' };
+const PERSON = msgs({ 1: '1st person', 2: '2nd person', 3: '3rd person' });
+const CASE = msgs({ N: 'nominative', G: 'genitive', D: 'dative', A: 'accusative', V: 'vocative' });
+const NUMBER = msgs({ S: 'singular', P: 'plural' });
+const GENDER = msgs({ M: 'masculine', F: 'feminine', N: 'neuter' });
 
 // ---- Hebrew and Aramaic ------------------------------------------------------------------------------------------------
-const H_POS = { A: 'adjective', C: 'conjunction', D: 'adverb', N: 'noun', P: 'pronoun', R: 'preposition', S: 'suffix', T: 'particle', V: 'verb' };
-const H_TYPE = {
+const H_POS = msgs({ A: 'adjective', C: 'conjunction', D: 'adverb', N: 'noun', P: 'pronoun', R: 'preposition', S: 'suffix', T: 'particle', V: 'verb' });
+const H_TYPE = msgs({
   A: { c: 'cardinal number', g: 'gentilic', o: 'ordinal number' },
   N: { c: 'common', g: 'gentilic', p: 'proper name' },
   P: { d: 'demonstrative', f: 'indefinite', i: 'interrogative', p: 'personal', r: 'relative' },
   R: { d: 'with definite article' },
   S: { d: 'directional he', h: 'paragogic he', n: 'paragogic nun', p: 'pronoun' },
   T: { a: 'affirmation', d: 'definite article', e: 'exhortation', i: 'interrogative', j: 'interjection', m: 'demonstrative', n: 'negative', o: 'direct object marker', r: 'relative' },
-};
+});
 const HE_STEM = {
   q: 'Qal', N: 'Niphal', p: 'Piel', P: 'Pual', h: 'Hiphil', H: 'Hophal', t: 'Hithpael', o: 'Polel', O: 'Polal', r: 'Hithpolel', m: 'Poel', M: 'Poal',
   k: 'Palel', K: 'Pulal', Q: 'Qal passive', l: 'Pilpel', L: 'Polpal', f: 'Hithpalpel', D: 'Nithpael', j: 'Pealal', i: 'Pilel', u: 'Hothpaal', c: 'Tiphil',
@@ -32,12 +34,13 @@ const ARC_STEM = {
   i: 'Ithpeel', t: 'Hishtaphel', v: 'Ishtaphel', w: 'Hithaphel', o: 'Polel', z: 'Ithpoel', r: 'Hithpolel', f: 'Hithpalpel', b: 'Hephal', c: 'Tiphel',
   m: 'Poel', l: 'Palpel', L: 'Ithpalpel', O: 'Ithpolel', G: 'Ittaphal',
 };
-const CONJ = {
+const CONJ = msgs({
   p: 'perfect', q: 'sequential perfect', i: 'imperfect', w: 'sequential imperfect', h: 'cohortative', j: 'jussive', v: 'imperative',
   r: 'participle', s: 'passive participle', a: 'infinitive absolute', c: 'infinitive construct',
-};
-const H_GENDER = { m: 'masculine', f: 'feminine', b: 'masculine or feminine', c: 'common' };
-const H_NUMBER = { s: 'singular', p: 'plural', d: 'dual' };
+});
+const H_GENDER = msgs({ m: 'masculine', f: 'feminine', b: 'masculine or feminine', c: 'common' });
+const H_NUMBER = msgs({ s: 'singular', p: 'plural', d: 'dual' });
+const STATES = msgs({ absolute: 'absolute state', construct: 'construct state', determined: 'determined state' });
 const H_STATE = { a: 'absolute', c: 'construct', d: 'determined' };
 
 function hebrewPart(code, aramaic) {
@@ -62,22 +65,22 @@ function hebrewPart(code, aramaic) {
 function hebrew(code) {
   const aramaic = code[0] === 'A';
   const parts = code.slice(1).split('/').map((c) => hebrewPart(c, aramaic)).filter(Boolean);
-  return parts.length ? { lang: aramaic ? 'Aramaic' : 'Hebrew', parts } : null;
+  return parts.length ? { lang: aramaic ? msg('Aramaic') : msg('Hebrew'), parts } : null;
 }
 
 // ---- Greek -------------------------------------------------------------------------------------------------------------
-const TENSE = { P: 'present', I: 'imperfect', F: 'future', A: 'aorist', R: 'perfect', L: 'pluperfect', X: 'perfect', Y: 'pluperfect' };
-const VOICE = {
+const TENSE = msgs({ P: 'present', I: 'imperfect', F: 'future', A: 'aorist', R: 'perfect', L: 'pluperfect', X: 'perfect', Y: 'pluperfect' });
+const VOICE = msgs({
   A: 'active', M: 'middle', P: 'passive', E: 'middle or passive', D: 'middle deponent', O: 'passive deponent', N: 'middle or passive deponent', Q: 'impersonal active',
-};
-const MOOD = { I: 'indicative', S: 'subjunctive', O: 'optative', M: 'imperative', D: 'imperative', N: 'infinitive', P: 'participle', R: 'participle (imperative sense)' };
+});
+const MOOD = msgs({ I: 'indicative', S: 'subjunctive', O: 'optative', M: 'imperative', D: 'imperative', N: 'infinitive', P: 'participle', R: 'participle (imperative sense)' });
 
 const cng = (p, s) => Object.assign(p, { case: pick(CASE, s[0]), number: pick(NUMBER, s[1]), gender: pick(GENDER, s[2]) });
 
-const GNT_POS = {
+const GNT_POS = msgs({
   N: 'noun', V: 'verb', A: 'adjective', RA: 'article', C: 'conjunction', D: 'adverb', I: 'interjection', P: 'preposition', X: 'particle',
   RD: 'demonstrative pronoun', RI: 'interrogative or indefinite pronoun', RP: 'personal pronoun', RR: 'relative pronoun',
-};
+});
 function morphgnt(code) {
   const [tag, s = ''] = code.split(' ');
   const p = { pos: GNT_POS[tag] };
@@ -87,21 +90,21 @@ function morphgnt(code) {
     const t = person ? s.slice(1) : s;
     Object.assign(p, { person: person ? PERSON[s[0]] : undefined, tense: pick(TENSE, t[0]), voice: pick(VOICE, t[1]), mood: pick(MOOD, t[2]) });
     cng(p, t.slice(3));
-  } else if (/^[CS]$/.test(s)) p.degree = s === 'C' ? 'comparative' : 'superlative';
+  } else if (/^[CS]$/.test(s)) p.degree = s === 'C' ? msg('comparative') : msg('superlative');
   else {
     cng(p, s);
-    if (s[3] === 'C' || s[3] === 'S') p.degree = s[3] === 'C' ? 'comparative' : 'superlative';
+    if (s[3] === 'C' || s[3] === 'S') p.degree = s[3] === 'C' ? msg('comparative') : msg('superlative');
   }
   return { lang: 'Greek', parts: [p] };
 }
 
-const ROB_POS = {
+const ROB_POS = msgs({
   N: 'noun', A: 'adjective', T: 'article', V: 'verb', R: 'relative pronoun', C: 'reciprocal pronoun', D: 'demonstrative pronoun', K: 'correlative pronoun',
   I: 'interrogative pronoun', X: 'indefinite pronoun', Q: 'correlative or interrogative pronoun', F: 'reflexive pronoun', S: 'possessive pronoun', P: 'personal pronoun',
   ADV: 'adverb', CONJ: 'conjunction', COND: 'conditional particle', PRT: 'particle', PREP: 'preposition', INJ: 'interjection', ARAM: 'Aramaic word', HEB: 'Hebrew word',
-};
-const ROB_EXTRA = { S: 'superlative', C: 'comparative', N: 'negative', I: 'interrogative', K: 'contracted with another word', ATT: 'Attic form', P: 'with a particle', ABB: 'abbreviated' };
-const ROB_INDECL = { PRI: 'indeclinable proper name', NUI: 'indeclinable numeral', LI: 'letter of the alphabet', OI: 'indeclinable' };
+});
+const ROB_EXTRA = msgs({ S: 'superlative', C: 'comparative', N: 'negative', I: 'interrogative', K: 'contracted with another word', ATT: 'Attic form', P: 'with a particle', ABB: 'abbreviated' });
+const ROB_INDECL = msgs({ PRI: 'indeclinable proper name', NUI: 'indeclinable numeral', LI: 'letter of the alphabet', OI: 'indeclinable' });
 function robinson(code) {
   const [tag, ...rest] = code.split('-');
   const p = { pos: ROB_POS[tag] };
@@ -112,7 +115,7 @@ function robinson(code) {
     const second = t[0] === '2';
     if (second) t = t.slice(1);
     Object.assign(p, { tense: pick(TENSE, t[0]), voice: pick(VOICE, t[1]), mood: pick(MOOD, t[2]) });
-    if (second) p.second = 'second (strong) form';
+    if (second) p.second = msg('second (strong) form');
     const s = rest.shift() || t.slice(3); // one code in the text lacks its second hyphen
     if (/^\d/.test(s)) Object.assign(p, { person: PERSON[s[0]], number: pick(NUMBER, s[1]) });
     else cng(p, s);
@@ -124,7 +127,7 @@ function robinson(code) {
   } else if (rest.length && /^[123][SP][NGDAV][SP][MFN]$/.test(rest[0])) { // possessive: owner, then the noun it goes with
     const s = rest.shift();
     p.person = PERSON[s[0]];
-    extra.push(`${NUMBER[s[1]]} owner`);
+    extra.push(s[1] === 'S' ? msg('singular owner') : msg('plural owner'));
     cng(p, s.slice(2));
   }
   for (const r of rest) if (ROB_EXTRA[r]) extra.push(ROB_EXTRA[r]);
@@ -145,10 +148,11 @@ export const isAramaic = (code) => !!code && code[0] === 'A' && /^A[ACDNPRSTV]/.
 
 // One part in words: "verb: Qal sequential imperfect, 3rd person masculine singular".
 export function describePart(p) {
-  const head = [p.pos, p.type].filter(Boolean).join(', ');
-  const verb = [p.stem, p.conj, p.second, p.tense, p.voice, p.mood].filter(Boolean).join(' ');
-  const agree = [p.person, p.case, p.gender, p.number].filter(Boolean).join(' ');
-  const tail = [verb, agree, p.state && `${p.state} state`, p.degree, p.extra].filter(Boolean).join(', ');
+  const say = (list, by) => list.filter(Boolean).map((x) => tr(x)).join(by);
+  const head = say([p.pos, p.type], ', ');
+  const verb = say([p.stem, p.conj, p.second, p.tense, p.voice, p.mood], ' ');
+  const agree = say([p.person, p.case, p.gender, p.number], ' ');
+  const tail = [verb, agree, p.state && tr(STATES[p.state]), tr(p.degree), say((p.extra || '').split(', '), ', ')].filter(Boolean).join(', ');
   return tail ? `${head}: ${tail}` : head;
 }
 export function describe(code, lang) {

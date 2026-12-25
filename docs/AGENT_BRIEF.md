@@ -19,7 +19,7 @@ A static Bible study site. Plain ES-module JavaScript in `site/js`, raw inputs i
 3. **Recorded owner decisions.** These are settled. Don't reopen them, and record them as written:
    - The Danish 1931 Old Testament (`danish`) is usable (approved 2026-12-22; US public domain from 2027-01-01).
    - The Berean Bible (`bsb`) is public domain. open.bible labels it CC BY-NC-ND; keep the site's label.
-   - CCEL approved republishing its public-domain works on the condition that each work is cited and links back to CCEL. The approval was given to the owner and isn't quoted in the repository. Works CCEL licenses otherwise stay out. Tier B works (rights field empty) wait for CCEL's written confirmation.
+   - CCEL approved republishing its public-domain works on the condition that each work is cited and links back to CCEL. The approval was given to the owner and isn't quoted in the repository. Works CCEL licenses otherwise stay out. Tier B works (rights field empty): CCEL has given permission, asking for references back to its site (owner, 2026-12-25). Each work still has to be public domain itself.
    - Biblica gave the owner permission to use and download what open.bible publishes. It covers open.bible downloads only. Don't quote the permission text.
    - Content that is only available through API.Bible or platform.youversion.com (the NIV family and similar) is never held in the repository, the build or the browser's storage.
    - Spurgeon's sermons are public domain. Maps use sourced data only; never hand-generate a place, route or journey.

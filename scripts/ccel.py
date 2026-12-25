@@ -356,7 +356,9 @@ def inline(el, ctx, strip=True):
             elif c.tag in ("i", "em"):
                 out.append(emphasis(c, ctx))
             elif c.tag == "note":
-                ctx.notes.append(inline(c, ctx))
+                at = len(ctx.notes)
+                ctx.notes.append("")  # its place first, so that a note inside this one comes after it, as the marks do
+                ctx.notes[at] = inline(c, ctx)
             elif c.tag == "br":
                 out.append("\n")
             elif c.tag in SKIP and not (c.tag == "added" and restored(c)):
@@ -443,6 +445,13 @@ WORKS = {
                 "third edition is dated 1885; Schaff died in 1893), and the file at CCEL says Public Domain. Entries are the alphabetical articles; the preface, list of maps, list of works, appendix and indexes are not "
                 "included. Headwords are shown with the capitals reduced; the stress marks in them are the print edition's. Footnotes follow their paragraph as [n].",
     },
+    "nave/bible": {
+        "id": "nave", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 8, "index": True, "parser": "glossary",
+        "name": "Nave's Topical Bible", "short": "Nave", "author": "Orville J. Nave", "title": "Nave's Topical Bible", "year": 1896,
+        "description": "Orville J. Nave's topical index to the Bible: topics, each with the passages that speak of it.",
+        "note": "Public domain: published in 1896. CCEL's rights field is empty; CCEL has given permission, asking for a link back. "
+                "CCEL's title page is not included.",
+    },
 }
 
 
@@ -491,7 +500,9 @@ def blocks(e, ctx):
             out.append(f"[{n}] {note}")
         return out
     out = []
-    lead = inline(ET.Element("x", text=e.text or ""), ctx)
+    first = ET.Element("x")
+    first.text = e.text  # (Element(text=...) would set an attribute, and the words before a first block would be lost)
+    lead = inline(first, ctx)
     if lead:
         out.append(lead)
     for c in e:
@@ -605,6 +616,13 @@ def import_work(work):
     import ccel_sermons
     if work in ccel_sermons.WORKS:  # sermon collections
         ccel_sermons.import_sermons(work)
+        return
+    import ccel_books
+    if work in ccel_books.BOOKS:
+        ccel_books.import_book(work)
+        return
+    if work in ccel_books.SERMONS:
+        ccel_books.import_sermons(work)
         return
     spec = WORKS.get(work)
     if not spec:

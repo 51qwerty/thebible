@@ -14,6 +14,8 @@ How a paragraph finds its verse:
   * Text in a division before its first mark (book introductions, prefaces) is kept as an introduction of that book, or
     of that chapter.
   * A heading such as "17-19." at the start of a comment widens it to those verses.
+  * Two volumes have no marks. Bennett's Chronicles is placed by the references its chapter headings print; Maclaren's
+    volume from 2 Corinthians to 1 Timothy by the reference printed after the text at the head of each sermon.
 """
 import gzip
 import json
@@ -68,6 +70,84 @@ WORKS = {
 }
 
 
+def one(order, work, name, short, author, title, year, description, **more):
+    return {"works": [work], "order": order, "name": name, "short": short, "author": author, "title": title, "year": year,
+            "description": description, **more}
+
+
+# Added 2026-12-25, after CCEL's permission for works whose rights field is empty (config/ccel/*.json records it).
+WORKS.update({
+    "catena-aurea": {
+        "works": ["aquinas/catena1", "aquinas/catena2"], "order": 11, "verse_numbers": True, "name": "Thomas Aquinas: Catena Aurea (Matthew, Mark)", "short": "Catena Aurea",
+        "author": "Thomas Aquinas", "title": "Catena Aurea", "year": "1842",
+        "description": "Thomas Aquinas's chain of comments from the church fathers on Matthew and Mark, in the Oxford English edition (1842).",
+    },
+    "matthew-henry-concise": one(12, "henry/mhcc", "Matthew Henry: Concise Commentary", "Henry Concise", "Matthew Henry",
+                                 "Concise Commentary on the Whole Bible", "1706-1721", "The short form of Matthew Henry's commentary."),
+    "mcgarvey-acts": one(14, "mcgarvey/acts", "J. W. McGarvey: Commentary on Acts", "McGarvey", "J. W. McGarvey",
+                         "A Commentary on Acts of the Apostles", "1863", "J. W. McGarvey's commentary on Acts."),
+    "mcgarvey-gospels": one(15, "mcgarvey/gospels", "J. W. McGarvey: The Four-Fold Gospel", "Four-Fold Gospel", "J. W. McGarvey and Philip Y. Pendleton",
+                            "The Four-Fold Gospel", 1914, "A harmony of the four Gospels with comments (1914)."),
+    "ryle-matthew": one(16, "ryle/matthew", "J. C. Ryle: Expository Thoughts on Matthew", "Ryle", "J. C. Ryle",
+                        "Expository Thoughts on Matthew", "1856", "J. C. Ryle's thoughts on Matthew, passage by passage."),
+    "lightfoot-talmud": one(17, "lightfoot/talmud", "John Lightfoot: From the Talmud and Hebraica", "Lightfoot", "John Lightfoot",
+                            "From the Talmud and Hebraica", "1600s", "John Lightfoot's notes on the Gospels, Acts, Romans and 1 Corinthians from Jewish writings."),
+    "hodge-ephesians": one(18, "hodge/ephesians", "Charles Hodge: Ephesians", "Hodge", "Charles Hodge",
+                           "A Commentary on the Epistle to the Ephesians", "1856", "Charles Hodge's commentary on Ephesians."),
+    "trench-seven-churches": one(19, "trench/7churches", "R. C. Trench: The Seven Churches", "Trench", "Richard Chenevix Trench",
+                                 "Commentary on the Epistles to the Seven Churches in Asia", "1861", "Trench on Revelation 2 and 3."),
+    "bullinger-revelation": one(20, "bullinger/apocalypse", "E. W. Bullinger: Commentary on Revelation", "Bullinger", "E. W. Bullinger",
+                                "Commentary on Revelation", 1909, "E. W. Bullinger's reading of Revelation, one school's view of the book."),
+    "jowett-peter": one(21, "jowett/epistpeter", "J. H. Jowett: The Epistles of St. Peter", "Jowett", "John Henry Jowett",
+                        "The Epistles of St. Peter", "1905", "J. H. Jowett's devotional commentary on 1 and 2 Peter."),
+    "meyer-hebrews": one(22, "meyer/into_holiest", "F. B. Meyer: The Way into the Holiest", "Meyer", "F. B. Meyer",
+                         "The Way into the Holiest: Expositions of the Epistle to the Hebrews", "1893", "F. B. Meyer's expositions of Hebrews."),
+    "maclaren": {
+        "works": [f"maclaren/{w}" for w in ("gen_num", "deut", "2kings_eccl", "psalms", "isa_jer", "ezek_matt1", "matt2", "mark", "luke", "john1",
+                                           "john2", "acts", "rom_cor", "iicor_tim")],
+        "order": 23, "name": "Alexander Maclaren: Expositions of Holy Scripture", "short": "Maclaren", "author": "Alexander Maclaren",
+        "title": "Expositions of Holy Scripture", "year": "1900s",
+        "description": "Alexander Maclaren's expositions of passages of Scripture.",
+    },
+    "expositors-bible": {
+        "works": """dods/expositor1 chadwick/expositor2 kellogg/expositor3 watson_ra/expositornum harper/expositordeut blaikie/expositorjosh
+            watson_ra/expositor7 blaikie/expositor8 blaikie/expositor2sam farrar/expositor1kings farrar/expositor2kings bennett/expositor10
+            adeney/expositoreznehes watson_ra/expositorjob maclaren/expositorpsalms1 maclaren/expositorpsalms2 maclaren/expositorpsalms3
+            horton/expositorprov cox_s/expositoreccl adeney/expositorsonglament smith_ga/expositorisa1 smith_ga/expositorisa2 ball/expositorjer1
+            bennett/expositorjer2 skinner/expositorezek farrar/expositordan smith_ga/expositorprophets1 gibson/expositormatt chadwick/mark
+            burton/expositorluke dods/expositorjohn1 dods/expositorjohn2 stokes/expositoracts1 stokes/expositoracts2 moule/expositorromans
+            dods/expositor1cor denney/expositor2cor findlay/expositorgal findlay/expositoreph rainy/expositorphil maclaren/expositorcolphm
+            denney/expositorthess plummer/expositorpastoral edwards_tc/expositorheb plummer/expositorjamesjude lumby/expositorpeter
+            alexander_w/expositorjohnepistles milligan/expositorrev""".split(),
+        "order": 24, "name": "The Expositor's Bible", "short": "Expositor's", "author": "Various authors, edited by W. Robertson Nicoll",
+        "title": "The Expositor's Bible", "year": "1887-1905",
+        "description": "The Expositor's Bible: a series of expositions of the books of the Bible by various scholars.",
+    },
+})
+
+
+# Volumes without <scripCom>: where the passage is printed instead.
+HEADING_MARKS = {"bennett/expositor10"}  # the scripRef in a division's own heading
+SERMON_MARKS = {"maclaren/iicor_tim"}  # "...'—2 COR. iv. 18." after the text quoted at the head of each sermon
+PRINTED = re.compile(r"\u2014\s*(?:([123])\s*)?([A-Z][A-Za-z]+)\.?,?\s*([ivxlc]+)\.\s*(\d+)(?:\s*[-\u2013,]\s*(\d+))?", re.I)
+PRINTED_BOOKS = {"cor": "Cor", "gal": "Gal", "phil": "Phil", "col": "Col", "thess": "Thess", "tim": "Tim"}
+
+
+def printed_ref(div):
+    """The osisRef printed after the text that opens a sermon, or None."""
+    for p in list(div.iter("p"))[:4]:
+        m = PRINTED.search(" ".join("".join(p.itertext()).split()))
+        if m and m[2].lower() in PRINTED_BOOKS:
+            n, c, last = 0, 0, 0
+            for ch in reversed(m[3].lower()):
+                n = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}[ch]
+                c, last = (c - n, last) if n < last else (c + n, n)
+            book = (m[1] or "") + PRINTED_BOOKS[m[2].lower()]
+            end = f"-{book}.{c}.{m[5]}" if m[5] else ""
+            return f"{book}.{c}.{m[4]}{end}"
+    return None
+
+
 class Walk:
     def __init__(self, link_tally, counts, verse_numbers, end_marks=False, harmony=False):
         self.harmony = harmony
@@ -79,6 +159,7 @@ class Walk:
         self.intro, self.intro_title, self.title, self.last = [], "", "", None
         self.dropped, self.unplaced, self.verse, self.book = [], 0, 0, ""
         self.section, self.parallels, self.marked = [], [], set()  # a harmony's section and the passages it sets side by side
+        self.work = ""
 
     # ---- marks --------------------------------------------------------------------------------------------------
     def ref(self, osis):
@@ -240,6 +321,17 @@ class Walk:
             m = self.verse_numbers and re.match(r"(?:Introduction to|Commentary on) Chapter ([IVXLC]+)$", title, re.I)
             if m and not self.group:  # Leviticus 1 has no mark: its division says which chapter it is
                 self.chapter_heading(m.group(1))
+        if DIV.fullmatch(e.tag):
+            osis = None
+            if self.work in HEADING_MARKS:
+                head = next((c for c in e if re.fullmatch(r"h[1-6]", c.tag)), None)
+                ref = head.find(".//scripRef") if head is not None else None
+                osis = ref.get("osisRef") if ref is not None else None
+            elif self.work in SERMON_MARKS and not any(DIV.fullmatch(c.tag) for c in e):
+                osis = printed_ref(e)
+            if osis:
+                self.fresh = False
+                self.mark(ET.Element("scripCom", osisRef=osis))
         if e.tag in ccel.SKIP and not (e.tag == "added" and ccel.restored(e)):
             return
         inside = list(e.iter("scripCom"))
@@ -300,7 +392,7 @@ class Walk:
             book, c = self.last
             self.chapter(book, c).append({"kind": "appendix", "title": self.intro_title or "Appendix", "paras": self.intro})
             self.intro, self.intro_heads = [], True
-        self.group, self.entries, self.fresh, self.title = [], [], False, ""
+        self.group, self.entries, self.fresh, self.title, self.last = [], [], False, "", None
 
 
 def convert(spec_id, raws):
@@ -310,7 +402,8 @@ def convert(spec_id, raws):
     from canon import ORDER
     spec, tally = WORKS[spec_id], collections.Counter()
     w = Walk(tally, sword.kjv_counts(), spec.get("verse_numbers", False), spec.get("end_marks", False), spec.get("parallels", False))
-    for data in raws:
+    for work, data in zip(spec["works"], raws):
+        w.work = work
         w.walk(ccel.parse(data).find("ThML.body"))
         w.finish_work()
     out = {}
@@ -323,6 +416,19 @@ def convert(spec_id, raws):
         raise ccel.CcelError(f"{spec_id}: marks for books the site lacks: {sorted(missing)}")
     return out, {"references": w.ctx.refs, "linked": tally["linked"], "left as text": tally["left as text"],
                  "marks not placed": w.unplaced, "divisions left out": dict(collections.Counter(w.dropped))}
+
+
+def volumes(spec_id):
+    """[{title, url, books}] for a work in several volumes, so that each volume's own CCEL page is linked."""
+    out = []
+    spec = WORKS[spec_id]
+    for work in spec["works"]:
+        WORKS["_one"] = {**spec, "works": [work]}
+        data = ccel.raw(work)
+        books = list(convert("_one", [data])[0])
+        out.append({"title": ccel.head(ccel.parse(data))["title"], "url": ccel.work_url(work), "books": books})
+    del WORKS["_one"]
+    return out
 
 
 def import_commentary(spec_id):
@@ -342,6 +448,8 @@ def import_commentary(spec_id):
         url = f"{ccel.HOST}/ccel/{author}"
         meta.update(via_url=url, source_url=url, attribution=f"{spec['author']}, {spec['title']} ({spec['year']}). Text from the {ccel.VIA}, "
                     f"ccel.org/ccel/{author}. Public domain.")
+    if len(pins) > 1:  # each volume's own page at CCEL, with the books it comments on, for the link in the pane
+        meta["volumes"] = volumes(spec_id)
     meta.update(managed="ccel", file="commentary.generated.json.gz")
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

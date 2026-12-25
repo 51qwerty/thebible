@@ -334,3 +334,32 @@ Chosen by the owner on 2026-12-24. All nine files say "Public Domain" (tier A). 
 - `edersheim/lifetimes` (marked Public Domain; CCEL names an Eerdmans 1953 printing of the 1883 work, which the owner approved): Background, `ccel-edersheim`. `ccel.py verify ccel-edersheim`: 7,343 paragraphs and 6,492 footnotes, none missing.
 - `spurgeon/morneve` (marked Public Domain): Creeds and Reading, `spurgeon-morning-evening`, opened at today's page (`scripts/ccel_daily.py`). 732 readings on 366 days; `scripts/verify/ccel_daily.py` finds no differences. This replaces the earlier note that devotionals were out of scope.
 
+
+## Added 2026-12-25
+
+The owner reported on 2026-12-25 that CCEL has given permission and asks for references back to its site. That replaces the wait for written confirmation on tier B works (rights field empty); each such pin records it in `tier_b_confirmation`. Every work still has to be public domain itself. Every work shown links to its own CCEL page; works in several volumes also record each volume's page in `meta.json` (`volumes`).
+
+| Kind | Ids | Check |
+|---|---|---|
+| Church history | `ccel-schaff-history`, now volumes 1 to 8 | `scripts/verify/ccel.py` |
+| Topics | `nave` | `scripts/verify/ccel.py` |
+| Commentaries | `catena-aurea`, `matthew-henry-concise`, `mcgarvey-acts`, `mcgarvey-gospels`, `ryle-matthew`, `lightfoot-talmud`, `hodge-ephesians`, `trench-seven-churches`, `bullinger-revelation`, `jowett-peter`, `meyer-hebrews`, `maclaren`, `expositors-bible` | `scripts/verify/ccel.py` |
+| Creeds and reading | `ccel-luther-small`, `ccel-luther-large`, `ccel-spurgeon-catechism` | `scripts/verify/ccel.py` |
+| Books | the `BOOKS` of `scripts/ccel_books.py` | `scripts/verify/ccel_library.py` |
+| Sermons | `edwards-sermons`, `latimer-sermons`, `luther-sermons`, `torrey-revival`, `south-sermons` | `scripts/verify/ccel_library.py` |
+
+Kept as the files have them:
+
+- The Expositor's Bible, one index line is cut in two at "145 / sq.". Most of its volumes mark only chapters, so a comment opens with its whole chapter.
+- Edwards: the file names a modern contributor's outline in one sermon.
+- Luther: the files are from the Baker reprint of the 1906-1909 translation; one says some pages are omitted on line.
+- Jowett, *The Silver Lining*: CCEL's page images cut off the ends of some lines on page 160.
+
+Two importer faults were fixed on the way: words before a first block inside an element were dropped, and a footnote inside a footnote swapped numbers. Re-importing the earlier works changed none of their text.
+
+Not added:
+
+- Schaff, *Creeds of Christendom*: in US copyright until 2027-01-01.
+- Jowett, *The School of Calvary*: the file is a 1969 revision.
+- Harnack, *The Origin of the New Testament*: public domain, held for the owner because of the author's views.
+- Not looked at yet: other CCEL preachers and writers (for example Manton, Charnock, Tillotson, Manning).

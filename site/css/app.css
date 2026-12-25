@@ -122,6 +122,7 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .entry { border-top: 1px solid var(--rule); padding-top: .5rem; margin-top: .75rem; } .entry h3 { margin-top: 0; }
 .entry .orig { font: calc(1.6rem * var(--size)) var(--hebrew); } .entry .orig[lang=grc] { font-family: var(--greek); }
 details.entry summary { cursor: pointer; font-weight: 600; }
+.quoterow { margin: .4rem 0; } .quoterow + .row { margin: .4rem 0; } .quotepick { font-size: .8rem; margin-bottom: .2rem; }
 details.dict { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: .5rem; } details.dict summary { cursor: pointer; font-weight: 600; }
 .sugg { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-bottom: .5rem; }
 textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }

@@ -6,6 +6,7 @@ import * as bus from '../core/bus.js';
 import { rich, unmarked } from './markup.js';
 import { dataFetch } from '../core/bundles.js';
 import { tr, trn, textAttrs } from '../core/i18n.js';
+import { quoteButton, workCredit } from '../ui/quote.js';
 
 // *words* in a commentary are emphasis (which may hold references); {Gen.1.1|Gen 1:1} is a reference.
 const inline = (ctx, text) => text.split(/\*([^*]+)\*/).flatMap((s, i) => (i % 2 ? [el('em', {}, ...rich(ctx, s))] : rich(ctx, s)));
@@ -89,12 +90,18 @@ export default {
       item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, tr('source'))] : '',
       ...volumesFor(item, p.b).flatMap((v) => [' · ', el('a', { class: 'volume', href: v.url, target: '_blank', rel: 'noopener' }, v.title)]));
 
-    function article(e) {
+    function article(e, p) {
       const title = [verses(e), e.title].filter(Boolean).join(' · ') || tr('This chapter');
+      const where = `${bookOf(p.b)?.name || p.b} ${p.c}`;
+      const body = paragraphs(ctx, e.text);
+      const quote = quoteButton({
+        nodes: body, fresh: () => paragraphs(ctx, e.text), lang: item.lang,
+        from: [item.short || item.name, where, title].join(' · '), credit: workCredit(item, volumesFor(item, p.b).map((v) => v.url)),
+      });
       // Prefaces and book introductions are long: folded away until asked for.
       return e.kind
-        ? el('details', { class: 'entry' }, el('summary', textAttrs(), e.title), ...paragraphs(ctx, e.text))
-        : el('article', { class: 'entry' }, el('h3', {}, title), ...paragraphs(ctx, e.text));
+        ? el('details', { class: 'entry' }, el('summary', textAttrs(), e.title), ...body, quote)
+        : el('article', { class: 'entry' }, el('h3', {}, title), ...body, quote);
     }
 
     async function draw() {
@@ -108,7 +115,7 @@ export default {
       const entries = all.filter((e) => (!p.v || (e.vs && e.vs <= (p.ve || p.v) && (e.ve || e.vs) >= p.v))
         && (!q || norm(`${e.title || ''} ${unmarked(e.text)}`).includes(q)));
       const rest = p.v && entries.length < all.length;
-      const nodes = entries.map(article);
+      const nodes = entries.map((e) => article(e, p));
       let target = null;
       entries.forEach((e, i) => {
         if (!p.v || e.kind || !e.ve || e.ve === e.vs) return;
@@ -137,7 +144,7 @@ export default {
       }
     }
     function drawChapter(all, p) {
-      out.replaceChildren(el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`), caveat(), ...all.map(article), credit(p));
+      out.replaceChildren(el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`), caveat(), ...all.map((e) => article(e, p)), credit(p));
       shown = `${p.b}.${p.c}.${p.v || ''}.${p.ve || ''}.${q}`; // stays until the passage changes
       host.scrollTop = 0;
     }

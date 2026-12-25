@@ -5,6 +5,7 @@ import { bookOf, parseRef } from '../core/refs.js';
 import { dataFetch } from '../core/bundles.js';
 import * as bus from '../core/bus.js';
 import { tr, trn, textAttrs } from '../core/i18n.js';
+import { quoteButton, workCredit } from '../ui/quote.js';
 
 // Sermons found by Bible passage (scripts/build.py build_sermon). Files, all gzipped:
 //   index.json.gz        { vols: {n: {series, year}}, list: [[id, title, vol, ref|null, shard]] }
@@ -118,6 +119,10 @@ export default {
         if (my !== seq) return;
         const v = vols[row[2]] || {};
         const places = (s.osis || []).map((o) => { const [a, z] = o.split('-'); const [b, c, vs] = a.split('.'); return { b, c: +c, ...(vs ? { v: +vs } : {}), ...(z && vs ? { ve: +z.split('.')[2] } : {}) }; });
+        const blocks = () => s.blocks.map((b) => (b[0] === 'h' ? el(`h${Math.min(b[1] + 1, 6)}`, own, ...inline(b[2]))
+          : b[0] === 'q' ? el('blockquote', { style: 'white-space:pre-line', ...own }, ...inline(b[1]))
+            : el('p', { style: 'white-space:pre-line', ...own }, ...inline(b[1]))));
+        const body = blocks();
         out.replaceChildren(
           el('button', { class: 'btn', type: 'button', onclick: () => list() }, tr('← All sermons')),
           el('article', { class: 'entry sermon' },
@@ -126,9 +131,8 @@ export default {
             s.quote != null ? el('blockquote', { style: 'white-space:pre-line', ...own }, s.quote, el('br'), places.length
               ? el('button', { class: 'link', type: 'button', title: tr('Go to this passage'), onclick: () => ctx.goto(places[0]) }, s.ref)
               : s.ref) : '',
-            ...s.blocks.map((b) => (b[0] === 'h' ? el(`h${Math.min(b[1] + 1, 6)}`, own, ...inline(b[2]))
-              : b[0] === 'q' ? el('blockquote', { style: 'white-space:pre-line', ...own }, ...inline(b[1]))
-                : el('p', { style: 'white-space:pre-line', ...own }, ...inline(b[1]))))),
+            ...body,
+            quoteButton({ nodes: body, fresh: blocks, lang: it.lang, from: `${it.short || it.name} · ${row[1]}`, credit: workCredit(it, [it.volumes?.find((x) => x.vol === row[2])?.url]) })),
           el('p', { class: 'muted' }, tr('The text is shown as the edition prints it.')), credit());
         host.scrollTop = 0;
       } catch { out.replaceChildren(el('p', { class: 'muted' }, tr('This sermon could not be loaded.')), el('button', { class: 'btn', type: 'button', onclick: () => list() }, tr('← All sermons'))); }

@@ -129,3 +129,11 @@ The owner approved adding all of the researched list, wider than the focus state
 ### Second batch, 2026-12-25
 
 マルチン・ルターの小信仰問答書 (Japanese; `no_spaces`), Ilolaulu Jesuksesta (Finnish), Die Ostereyer (German), Doctrina Christiana 1593 (English essay with the Spanish and Tagalog text) from GITenberg, and Olney Hymns from Standard Ebooks (CC0). Not added: Doré's Bible Gallery (the pictures are the work, and the importer drops pictures); Moody's The Way to God (already under Sermons); Luther's Small Catechism and the Westminster Shorter Catechism (already on the site).
+
+## Added 2026-12-25: Open Bible Stories
+
+Twelve editions of unfoldingWord's Open Bible Stories (CC BY-SA 4.0), from git.door43.org at fixed commits: en, es-419,
+fr, pt-br, ru, sw, vi, tl, zh, zh-Hant, ar, hu. The raw file is each repository's zip, kept as `sources/books/obs-*.zip`
+(format `obs` in `config/books.json`). The pictures (Sweet Publishing) are left out. The publisher lists zh-Hant, ar and hu
+at checking level 1 of 3 (the zh-Hant and ar copies are Aquifer's); zh and tl at level 2; the others at level 3.
+Not imported: other languages, and second editions in the same language.

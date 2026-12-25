@@ -1,0 +1,18 @@
+{
+  "id": "staehlin-predigten",
+  "type": "sermon",
+  "lang": "de",
+  "name": "Stählin: Predigten",
+  "short": "Stählin",
+  "order": 66,
+  "description": "Einzeln gedruckte Predigten aus Nördlingen, Bayreuth und Ansbach.",
+  "category": "Lutheran",
+  "license": "Public domain",
+  "attribution": "Adolf von Stählin, Single sermons (1866 to 1876). Text from the German Wikisource, proofread against the scans there. Public domain: Stählin died in 1897.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://de.wikisource.org/wiki/Wie_Gottes_Wort_in_der_gegenw%C3%A4rtigen_Kriegszeit_uns_zur_Treue_mahnt",
+  "source": "Wikisource",
+  "source_url": "https://de.wikisource.org/wiki/Wie_Gottes_Wort_in_der_gegenw%C3%A4rtigen_Kriegszeit_uns_zur_Treue_mahnt",
+  "managed": "wikisource"
+}

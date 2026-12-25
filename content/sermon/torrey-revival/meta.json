@@ -1,0 +1,17 @@
+{
+  "id": "torrey-revival",
+  "type": "sermon",
+  "lang": "en",
+  "name": "R. A. Torrey: Revival Addresses",
+  "short": "Torrey",
+  "order": 9,
+  "description": "Addresses R. A. Torrey gave in evangelistic meetings.",
+  "category": "Evangelical",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "R. A. Torrey, Revival Addresses (1903). Text from the Christian Classics Ethereal Library, ccel.org/ccel/torrey/revival. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/torrey/revival",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/torrey/revival",
+  "managed": "ccel"
+}

@@ -36,10 +36,27 @@ WORKS = {
         "author": "Synod of Dort", "title": "Canons of Dort", "year": 1619,
         "description": "The Canons of the Synod of Dort (1619), the Reformed answer to the five Arminian articles.",
     },
+    "ccel-luther-small": {
+        "work": "luther/smallcat", "order": 7, "name": "Luther's Small Catechism", "short": "Small Catechism",
+        "author": "Martin Luther, translated by Robert E. Smith", "title": "The Small Catechism", "year": 1529,
+        "description": "Martin Luther's Small Catechism (1529).",
+    },
+    "ccel-luther-large": {
+        "work": "luther/largecatechism", "order": 8, "name": "Luther's Large Catechism", "short": "Large Catechism",
+        "author": "Martin Luther", "title": "The Large Catechism", "year": 1529,
+        "description": "Martin Luther's Large Catechism (1529).",
+    },
+    "ccel-spurgeon-catechism": {
+        "work": "spurgeon/catechism", "order": 9, "name": "Spurgeon's Puritan Catechism", "short": "Puritan Catechism",
+        "author": "C. H. Spurgeon", "title": "A Puritan Catechism", "year": 1855,
+        "description": "The catechism C. H. Spurgeon compiled for his church (1855).",
+    },
 }
 
 
 class Pages:
+    depth = 2  # the deepest division that opens a page of its own
+
     def __init__(self, counts, tally):
         self.ctx = ccel.Ctx(ccel.linker(counts, tally))
         self.pages, self.page, self.group, self.dropped = [], None, "", []
@@ -86,7 +103,7 @@ class Pages:
             level = int(e.tag[3])
             if level == 1:
                 self.group, self.page = title, None
-            elif level == 2:
+            elif level <= self.depth:
                 self.open(title)
         if e.tag in ccel.SKIP:
             return

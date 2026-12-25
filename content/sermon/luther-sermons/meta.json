@@ -1,0 +1,17 @@
+{
+  "id": "luther-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Martin Luther: Sermons",
+  "short": "Luther",
+  "order": 8,
+  "description": "A few of Martin Luther's sermons, in the English edition of 1906-1909.",
+  "category": "Lutheran",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "Martin Luther, Assorted Sermons (1500s). Text from the Christian Classics Ethereal Library, ccel.org/ccel/luther/sermons. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/luther/sermons",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/luther/sermons",
+  "managed": "ccel"
+}

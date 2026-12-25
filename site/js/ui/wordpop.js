@@ -1,6 +1,10 @@
 // A small popup at a tapped word: a short plain meaning first, "Study the Hebrew or Greek" as the second step.
 import { el } from '../core/dom.js';
 import { getStrongs } from '../core/data.js';
+import { baseLang } from '../core/lang.js';
+import { define } from '../core/wordlookup.js';
+import { matchInVerse, MATCHED_NOTE } from '../core/versematch.js';
+import { entryNodes } from './holdlookup.js';
 import { tr, trx, textAttrs } from '../core/i18n.js';
 
 let tapped = null; // the word element that was just tapped (bible.js emits 'word' during the same click)
@@ -40,6 +44,26 @@ export function openPop(label, host, rect) {
   return body;
 }
 
+// A word of a text without word tags (the King James here): the verse's own Hebrew or Greek words that the lexicon
+// connects with it, said to be a hint; failing that, what the dictionary of the text's language says.
+async function untagged(w) {
+  try {
+    const lang = baseLang(w.lang || 'en');
+    if (lang === 'en') {
+      const { ids } = await matchInVerse(w.text, w.ref);
+      const found = (await Promise.all(ids.slice(0, 3).map(getStrongs))).filter(Boolean);
+      if (found.length) {
+        return [...found.flatMap((e) => [
+          el('p', { class: 'muted' }, ...trx('Original word: {0}', el('span', { translate: 'no' }, [e.lemma, e.xlit && `(${e.xlit})`].filter(Boolean).join(' ')))),
+          e.def ? el('p', textAttrs(), short(e.def, found.length > 1 ? 110 : 220)) : null,
+        ].filter(Boolean)), el('p', { class: 'basis' }, tr(MATCHED_NOTE))];
+      }
+    }
+    const { entries } = await define(w.text, lang);
+    return entryNodes(entries.slice(0, 1), 300);
+  } catch { return []; } // said as "nothing stored", with the study view still to try
+}
+
 export async function showWordPop(w, study) {
   closeWordPop();
   const my = seq;
@@ -65,6 +89,8 @@ export async function showWordPop(w, study) {
     if (orig) parts.push(el('p', { class: 'muted' }, ...trx('Original word: {0}', el('span', { translate: 'no' }, orig))));
     if (e.def) parts.push(el('p', textAttrs(), short(e.def)));
   }
+  if (!w.strongs?.length) parts.push(...await untagged(w));
+  if (my !== seq) return;
   if (!parts.length) parts.push(el('p', { class: 'muted' }, tr('No quick meaning is stored for this word. The study view can still look for it.')));
   body.replaceChildren(...parts);
   place(box, anchor);

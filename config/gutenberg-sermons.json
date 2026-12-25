@@ -1,0 +1,427 @@
+{
+ "books": {
+  "33015": {
+   "series": "The Overcoming Life",
+   "levels": [
+    1
+   ],
+   "start": ".",
+   "title": "head",
+   "sha256": "0ad21ca13ec4ecd15e1d2b7ff2fbdfdfe142d19b1a8df896470e5d911cd60104"
+  },
+  "33340": {
+   "series": "Weighed and Wanting",
+   "levels": [
+    1
+   ],
+   "start": "(?i)^(Weighed|\\w+ Commandment|The Handwriting)",
+   "title": "head",
+   "sha256": "8a9f966906e91c48cb0183ae2bf5f52b6ffd348c69c8299d470449654873ffd1"
+  },
+  "30449": {
+   "series": "The Way to God",
+   "levels": [
+    1
+   ],
+   "start": "^CHAPTER",
+   "title": "next",
+   "sha256": "11217bee4bdfeb49245b906e13161cbbf9d0b85f32a50753e72fc9c949694db5"
+  },
+  "30657": {
+   "series": "Sovereign Grace",
+   "levels": [
+    1
+   ],
+   "start": "^(SOVEREIGN GRACE|CHAPTER)",
+   "title": "next",
+   "stop": "^GOSPEL DIALOGUES",
+   "sha256": "9ba0c230296f75e30480205eec6cbb1d44971db455cb54aa0d3e0ee87162d99d"
+  },
+  "33014": {
+   "series": "To the Work!",
+   "levels": [
+    1
+   ],
+   "start": "^CHAPTER",
+   "title": "next",
+   "sha256": "52a2a0a62778e92c8281ab4a6d589960018c0704d7b99bb8e666789796b95aec"
+  },
+  "33520": {
+   "series": "Wondrous Love",
+   "levels": [
+    1
+   ],
+   "start": ".",
+   "title": "head",
+   "sha256": "b3d0ed8f008cb9c206bf87d55731a51cc4b9ce427cb86cde7d04c94e3676070b"
+  },
+  "6669": {
+   "series": "Godliness",
+   "levels": [
+    1,
+    2
+   ],
+   "start": "^(CHAPTER|SECOND ADDRESS|THIRD ADDRESS|FOURTH ADDRESS)",
+   "title": "chapter",
+   "after": [
+    "^CONTENTS"
+   ],
+   "sha256": "42f6223f56da556563385510c856239bc04718661de2577997968d157bdd4b6e"
+  },
+  "14139": {
+   "series": "New Tabernacle Sermons",
+   "levels": [
+    3
+   ],
+   "start": ".",
+   "title": "head",
+   "after": [
+    "^CONTENTS"
+   ],
+   "sha256": "00b71e7023a8c40a34d750a692f0f8c6cc173ab25973251041666004fcb66e1c"
+  },
+  "14497": {
+   "series": "Addresses",
+   "levels": [
+    2
+   ],
+   "start": "^[IVX]+\\.",
+   "title": "numeral",
+   "sha256": "c103cca474863b2fa5f1458ccb85b2d46e372b2625fbb2a920d714a0f3f145fc"
+  },
+  "13204": {
+   "series": "Sermons to the Natural Man",
+   "levels": [
+    1,
+    2
+   ],
+   "start": ".",
+   "title": "head",
+   "after": [
+    "^SERMONS\\.$"
+   ],
+   "sha256": "c5b55d73971ce1a75fff83d4d67baf4877c88a55e6c8d11d76423cf20919a3fc"
+  },
+  "42340": {
+   "series": "Sermons of Christmas Evans",
+   "levels": [
+    3
+   ],
+   "start": "SERMON [IVXL]+\\.",
+   "title": "after-number",
+   "stop": "EXTRACTS",
+   "sha256": "0d67953d9ad8e637ba0b1b0028211a339a3cf080d97db4e9bedbe55680a82535"
+  },
+  "20578": {
+   "series": "Sermons on Biblical Characters",
+   "levels": [
+    2,
+    4
+   ],
+   "start": "^[IVX]+$",
+   "title": "next",
+   "after": [
+    "^SERMONS ON BIBLICAL CHARACTERS$"
+   ],
+   "stop": "^THE END",
+   "sha256": "f7db211a170e055b4003131f89fa84d1f533ffff8855d85d726f0f06f98de2cb"
+  },
+  "23096": {
+   "series": "And Judas Iscariot",
+   "levels": [
+    2
+   ],
+   "start": ".",
+   "title": "head",
+   "after": [
+    "^INTRODUCTION"
+   ],
+   "sha256": "1a612d2a9d785d38f59788a92c4cad2eeca585d21eaf5abac5ca655bb09b7703"
+  },
+  "24256": {
+   "series": "Parochial and Plain Sermons, Volume VII",
+   "levels": [
+    2
+   ],
+   "start": "^SERMON",
+   "title": "next",
+   "stop": "^END OF",
+   "sha256": "a33120cc1081cec53a2dddc8f06a10dc63a60ff6fed7df297bad9aef849d7833"
+  },
+  "24284": {
+   "series": "Parochial and Plain Sermons, Volume VIII",
+   "levels": [
+    2
+   ],
+   "start": "^SERMON",
+   "title": "next",
+   "stop": "^END OF",
+   "sha256": "42f68260008e726d0a0c02148438447a006d3ab86910ce8b90baa72e498528f3"
+  },
+  "42518": {
+   "series": "Talks to Farmers",
+   "levels": [
+    2
+   ],
+   "start": ".",
+   "title": "head",
+   "after": [
+    "^TABLE OF CONTENTS",
+    "^TALKS TO FARMERS"
+   ],
+   "sha256": "85cde45ee657e74cb54a4ba55ad67f3821062d8bef2c744e716b3d8a6e287284"
+  },
+  "28464": {
+   "series": "Epiphany, Easter and Pentecost",
+   "levels": [
+    2
+   ],
+   "start": ".",
+   "title": "head",
+   "after": [
+    "^Contents"
+   ],
+   "sha256": "0840452d6b3d01dd8453c9cc353c7a501866fd8c380ba8333b4f970cc134c19f"
+  },
+  "30619": {
+   "series": "Trinity Sunday to Advent",
+   "levels": [
+    2
+   ],
+   "start": ".",
+   "title": "head",
+   "after": [
+    "^Contents"
+   ],
+   "sha256": "62e80e440f6e86c10e81aa78b07a619474893ea7d8690b055fcc7a9cb3b7fee3"
+  }
+ },
+ "works": {
+  "moody-overcoming": {
+   "order": 10,
+   "name": "D. L. Moody: The Overcoming Life",
+   "short": "Overcoming Life",
+   "category": "Evangelical",
+   "author": "D. L. Moody",
+   "title": "The Overcoming Life, and Other Sermons",
+   "year": "1896",
+   "description": "D. L. Moody's sermons on the Christian's warfare and other subjects.",
+   "ebooks": [
+    33015
+   ],
+   "why_pd": "published before 1931; the author died in 1899"
+  },
+  "moody-commandments": {
+   "order": 11,
+   "name": "D. L. Moody: Weighed and Wanting",
+   "short": "Weighed and Wanting",
+   "category": "Evangelical",
+   "author": "D. L. Moody",
+   "title": "Weighed and Wanting: Addresses on the Ten Commandments",
+   "year": "1898",
+   "description": "D. L. Moody's addresses on the Ten Commandments.",
+   "ebooks": [
+    33340
+   ],
+   "why_pd": "published before 1931; the author died in 1899"
+  },
+  "moody-way-to-god": {
+   "order": 12,
+   "name": "D. L. Moody: The Way to God",
+   "short": "The Way to God",
+   "category": "Evangelical",
+   "author": "D. L. Moody",
+   "title": "The Way to God and How to Find It",
+   "year": "1884",
+   "description": "D. L. Moody's addresses on the way of salvation.",
+   "ebooks": [
+    30449
+   ],
+   "why_pd": "published before 1931; the author died in 1899"
+  },
+  "moody-sovereign-grace": {
+   "order": 13,
+   "name": "D. L. Moody: Sovereign Grace",
+   "short": "Sovereign Grace",
+   "category": "Evangelical",
+   "author": "D. L. Moody",
+   "title": "Sovereign Grace: Its Source, Its Nature and Its Effects",
+   "year": "1891",
+   "description": "D. L. Moody's addresses on grace.",
+   "ebooks": [
+    30657
+   ],
+   "why_pd": "published before 1931; the author died in 1899"
+  },
+  "moody-to-the-work": {
+   "order": 14,
+   "name": "D. L. Moody: To the Work!",
+   "short": "To the Work",
+   "category": "Evangelical",
+   "author": "D. L. Moody",
+   "title": "To the Work! To the Work! Exhortations to Christians",
+   "year": "1884",
+   "description": "D. L. Moody's addresses to Christians on their work.",
+   "ebooks": [
+    33014
+   ],
+   "why_pd": "published before 1931; the author died in 1899"
+  },
+  "moody-wondrous-love": {
+   "order": 15,
+   "name": "D. L. Moody: Wondrous Love",
+   "short": "Wondrous Love",
+   "category": "Evangelical",
+   "author": "D. L. Moody",
+   "title": "Wondrous Love, and other Gospel Addresses",
+   "year": "1875",
+   "description": "D. L. Moody's gospel addresses.",
+   "ebooks": [
+    33520
+   ],
+   "why_pd": "published before 1931; the author died in 1899"
+  },
+  "booth-godliness": {
+   "order": 20,
+   "name": "Catherine Booth: Godliness",
+   "short": "Godliness",
+   "category": "Salvation Army",
+   "author": "Catherine Booth",
+   "title": "Godliness",
+   "year": "1881",
+   "description": "Catherine Booth's addresses on holiness.",
+   "ebooks": [
+    6669
+   ],
+   "why_pd": "published before 1931; the author died in 1890"
+  },
+  "talmage-tabernacle": {
+   "order": 21,
+   "name": "T. De Witt Talmage: New Tabernacle Sermons",
+   "short": "Talmage",
+   "category": "Presbyterian",
+   "author": "T. De Witt Talmage",
+   "title": "New Tabernacle Sermons",
+   "year": "1886",
+   "description": "Sermons preached by T. De Witt Talmage at the Brooklyn Tabernacle.",
+   "ebooks": [
+    14139
+   ],
+   "why_pd": "published before 1931; the author died in 1902"
+  },
+  "brooks-addresses": {
+   "order": 22,
+   "name": "Phillips Brooks: Addresses",
+   "short": "Brooks",
+   "category": "Episcopal",
+   "author": "Phillips Brooks",
+   "title": "Addresses",
+   "year": "before 1900",
+   "description": "Addresses by Phillips Brooks, Bishop of Massachusetts.",
+   "ebooks": [
+    14497
+   ],
+   "why_pd": "published before 1931; the author died in 1893"
+  },
+  "shedd-natural-man": {
+   "order": 23,
+   "name": "W. G. T. Shedd: Sermons to the Natural Man",
+   "short": "Shedd",
+   "category": "Presbyterian",
+   "author": "William G. T. Shedd",
+   "title": "Sermons to the Natural Man",
+   "year": "1871",
+   "description": "W. G. T. Shedd's sermons on sin and grace.",
+   "ebooks": [
+    13204
+   ],
+   "why_pd": "published before 1931; the author died in 1894"
+  },
+  "evans-sermons": {
+   "order": 24,
+   "name": "Christmas Evans: Sermons",
+   "short": "Christmas Evans",
+   "category": "Baptist",
+   "author": "Christmas Evans",
+   "title": "Sermons of Christmas Evans",
+   "year": "1857",
+   "description": "Sermons of the Welsh preacher Christmas Evans, translated by Joseph Cross.",
+   "ebooks": [
+    42340
+   ],
+   "why_pd": "published before 1931; the author died in 1838"
+  },
+  "chappell-characters": {
+   "order": 25,
+   "name": "Clovis G. Chappell: Sermons on Biblical Characters",
+   "short": "Chappell",
+   "category": "Methodist",
+   "author": "Clovis G. Chappell",
+   "title": "Sermons on Biblical Characters",
+   "year": "1922",
+   "description": "Clovis Chappell's sermons on people of the Bible.",
+   "ebooks": [
+    20578
+   ],
+   "why_pd": "published in the United States before 1931"
+  },
+  "chapman-judas": {
+   "order": 26,
+   "name": "J. Wilbur Chapman: And Judas Iscariot",
+   "short": "Chapman",
+   "category": "Presbyterian",
+   "author": "J. Wilbur Chapman",
+   "title": "And Judas Iscariot, together with other Evangelistic Addresses",
+   "year": "1906",
+   "description": "J. Wilbur Chapman's evangelistic addresses.",
+   "ebooks": [
+    23096
+   ],
+   "why_pd": "published in the United States before 1931"
+  },
+  "newman-parochial": {
+   "order": 27,
+   "name": "John Henry Newman: Parochial and Plain Sermons, VII and VIII",
+   "short": "Newman",
+   "category": "Anglican",
+   "author": "John Henry Newman",
+   "title": "Parochial and Plain Sermons, volumes VII and VIII",
+   "year": "1868",
+   "description": "The last two volumes of the sermons Newman preached as an Anglican.",
+   "ebooks": [
+    24256,
+    24284
+   ],
+   "why_pd": "published before 1931; the author died in 1890"
+  },
+  "spurgeon-farmers": {
+   "order": 28,
+   "name": "C. H. Spurgeon: Talks to Farmers",
+   "short": "Talks to Farmers",
+   "category": "Baptist",
+   "author": "C. H. Spurgeon",
+   "title": "Talks to Farmers",
+   "year": "1882",
+   "description": "C. H. Spurgeon's addresses on farming texts.",
+   "ebooks": [
+    42518
+   ],
+   "why_pd": "published before 1931; the author died in 1892"
+  },
+  "luther-epistles": {
+   "order": 29,
+   "name": "Martin Luther: Epistle Sermons",
+   "short": "Luther",
+   "category": "Lutheran",
+   "author": "Martin Luther",
+   "title": "Epistle Sermons, volumes II and III (translated under John Nicholas Lenker)",
+   "year": "1909",
+   "description": "Luther's sermons on the Epistle readings of the church year, from Epiphany to Advent.",
+   "ebooks": [
+    28464,
+    30619
+   ],
+   "why_pd": "published in the United States in 1909"
+  }
+ }
+}

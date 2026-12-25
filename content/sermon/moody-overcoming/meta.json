@@ -1,0 +1,17 @@
+{
+  "id": "moody-overcoming",
+  "type": "sermon",
+  "lang": "en",
+  "name": "D. L. Moody: The Overcoming Life",
+  "short": "Overcoming Life",
+  "order": 10,
+  "description": "D. L. Moody's sermons on the Christian's warfare and other subjects.",
+  "category": "Evangelical",
+  "license": "Public domain",
+  "attribution": "D. L. Moody, The Overcoming Life, and Other Sermons (1896). Text from Project Gutenberg eBook #33015. Public domain: published before 1931; the author died in 1899.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/33015",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/33015",
+  "managed": "gutenberg"
+}

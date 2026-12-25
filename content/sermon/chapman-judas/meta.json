@@ -1,0 +1,17 @@
+{
+  "id": "chapman-judas",
+  "type": "sermon",
+  "lang": "en",
+  "name": "J. Wilbur Chapman: And Judas Iscariot",
+  "short": "Chapman",
+  "order": 26,
+  "description": "J. Wilbur Chapman's evangelistic addresses.",
+  "category": "Presbyterian",
+  "license": "Public domain",
+  "attribution": "J. Wilbur Chapman, And Judas Iscariot, together with other Evangelistic Addresses (1906). Text from Project Gutenberg eBook #23096. Public domain: published in the United States before 1931.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/23096",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/23096",
+  "managed": "gutenberg"
+}

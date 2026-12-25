@@ -71,6 +71,9 @@ BOOKS = {
                                "Things That Matter Most", 1913, "Devotional papers by J. H. Jowett."),
     "ccel-jowett-friend": book("jowett/friendonroad", 60, "Jowett: The Friend on the Road", "Friend on the Road", "John Henry Jowett",
                                "The Friend on the Road and Other Studies in the Gospels", 1922, "J. H. Jowett's studies in the Gospels."),
+    "ccel-spurgeon-commenting": book("spurgeon/comment", 61, "Spurgeon: Commenting and Commentaries", "Commenting", "C. H. Spurgeon",
+                                     "Commenting and Commentaries", 1876, "C. H. Spurgeon's two lectures on using commentaries. CCEL's copy does not include the catalogue of commentaries.",
+                                     category="Preaching"),
 }
 
 
@@ -252,7 +255,7 @@ def import_book(spec_id):
     guide, dropped = convert_book(spec_id, ccel.raw(spec["work"]))
     d = ccel.CONTENT / "guide" / spec_id
     d.mkdir(parents=True, exist_ok=True)
-    meta = {"id": spec_id, "type": "guide", "lang": "en", "book": True, **{k: spec[k] for k in ("name", "short", "order", "description")}}
+    meta = {"id": spec_id, "type": "guide", "lang": "en", "book": True, **{k: spec[k] for k in ("name", "short", "order", "description", "category") if k in spec}}
     meta.update(ccel.credit_fields(pin, spec["author"], spec["title"], spec["year"]))
     meta.update(managed="ccel", file="guide.json")
     dump = lambda name, obj: (d / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731

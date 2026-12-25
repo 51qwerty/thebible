@@ -25,6 +25,14 @@ RESULTS = ROOT / "test-results"  # screenshots of failures
 ADDRESSES = Path.home() / ".config" / "thebible-test" / "addresses.json"  # never committed
 TIMEOUT_MS = 30_000
 
+# Stage wears a fixed "STAGE" badge in a corner, which production does not have. It lies over whatever is scrolled there
+# (the end of the Library), so the checks put it away and see the page as production's readers do.
+NO_STAGE_BADGE = """document.addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = '.envtag { display: none !important; }';
+  document.head.append(style);
+});"""
+
 # Looked for on the page after every check, whatever it tested.
 EVERY_PAGE = """() => {
   const faults = [];
@@ -169,11 +177,18 @@ def say_version(base):
               " than the site will fail; check out the matching commit to compare like with like.")
 
 
+def shorten(text):
+    """The start of an error says what was waited for; the end of Playwright's log says why it could not be done."""
+    lines = text.splitlines()
+    return "\n".join(lines if len(lines) <= 14 else [*lines[:6], "...", *lines[-7:]])
+
+
 def one_check(browser, base, spec, size):
     """Run one check in a new browser context. Returns the list of what went wrong."""
     from kit import SIZES, Site
     context = browser.new_context(locale=spec["locale"], service_workers="allow" if spec["offline_copy"] else "block", **SIZES[size])
     context.set_default_timeout(TIMEOUT_MS)
+    context.add_init_script(NO_STAGE_BADGE)
     page = context.new_page()
     faults = []
     origin = "{0.scheme}://{0.netloc}".format(urlsplit(base))
@@ -185,7 +200,7 @@ def one_check(browser, base, spec, size):
         faults += page.evaluate(EVERY_PAGE)
     except Exception as error:
         text = re.sub(r"\x1b\[[0-9;]*m", "", str(error)).strip()
-        faults.insert(0, "\n".join(text.splitlines()[:8]) or type(error).__name__)
+        faults.insert(0, shorten(text) or type(error).__name__)
     if faults:
         RESULTS.mkdir(exist_ok=True)
         shot = RESULTS / f"{spec['id']}-{size}.png"

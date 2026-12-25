@@ -15,6 +15,8 @@ It runs, in order:
 
 It ends with `RESULT: PASS`, `FAIL` or `INCOMPLETE` (something could not run). A failed browser check leaves a screenshot in `test-results/`.
 
+Stage's "STAGE" badge is hidden while the checks run, because production has none.
+
 The checks come from your folder, so test stage from the commit stage was built from (usually an up-to-date `main`). The run says so when the two differ.
 
 Other ways to run it:

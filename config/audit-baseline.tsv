@@ -131,6 +131,9 @@ dict/webster1828	paragraphs joined	2	6f2f49ae6903b258
 dict/webster1828	source not shown	999508	-
 guide/book-augsburg-confession	paragraph split	17	24f42e212398d2ca
 guide/book-augsburg-confession	source not shown	15929	-
+guide/book-augustine-confessions	paragraph split	83	438299afc84e40fa
+guide/book-baltimore-catechism-1	source not shown	24	-
+guide/book-baltimore-catechism-2	source not shown	24	-
 guide/book-barrows-companion	paragraph split	1431	583badd61c221f78
 guide/book-barrows-companion	paragraphs joined	149	b0d6cf509dcebe90
 guide/book-barrows-companion	source not shown	16181	-
@@ -144,24 +147,43 @@ guide/book-cassius-dio	source not shown	3571	-
 guide/book-cyropaedia	paragraph split	29	63bfcedf38e007ce
 guide/book-cyropaedia	paragraphs joined	2	fc004ec867be9c2a
 guide/book-davidson-canon	source not shown	16386	-
+guide/book-gaebelein-lord-of-glory	paragraphs joined	2	9fb19e1c17c64be6
 guide/book-grant-people-palestine	paragraphs joined	16	b2d4466b35f1b89b
 guide/book-grant-people-palestine	source not shown	16761	-
 guide/book-gray-master-english-bible	paragraph split	64	3eabed513469c207
 guide/book-gray-master-english-bible	source not shown	16372	-
+guide/book-havergal-morning-bells	source not shown	55	-
 guide/book-herodotus	paragraph split	155	831d95ad190aa59b
+guide/book-hurlbut-bible-atlas	paragraph split	20	34593dce81951708
+guide/book-hurlbut-bible-atlas	paragraphs joined	42	4f79f33a39b9068b
+guide/book-imitation-of-christ	paragraph split	2	1f98cbeb92f60a7d
+guide/book-imitation-of-christ	source not shown	8624	-
+guide/book-jowett-daily-meditation	source not shown	7046	-
 guide/book-kent-geography	paragraphs joined	29	4edfd1fb36e17934
 guide/book-kent-geography	source not shown	16151	-
+guide/book-lawrence-presence	source not shown	124	-
+guide/book-luther-catechism-ja	source not shown	21	-
 guide/book-mcafee-english-classic	source not shown	8741	-
 guide/book-mcfadyen-old-testament	paragraph split	57	46299280cae7be36
 guide/book-mcfadyen-old-testament	source not shown	12056	-
+guide/book-muller-answers-to-prayer	source not shown	144	-
+guide/book-paley-evidences	paragraph split	4	a559bed7d535a796
+guide/book-paley-evidences	source not shown	29	-
+guide/book-pascal-pensees	paragraph split	8	343680f714aebe77
 guide/book-pliny-letters	paragraph split	55	d3121d346706748c
 guide/book-plutarch-lives	source not shown	130	-
 guide/book-pullan-new-testament	paragraph split	528	b17c40491398b1e5
 guide/book-pullan-new-testament	source not shown	17371	-
 guide/book-robertson-harmony	paragraph split	3	0e728cfe99aa0e4a
 guide/book-robertson-harmony	source not shown	16049	-
+guide/book-ryle-practical-religion	source not shown	97	-
+guide/book-salamnius-ilolaulu	paragraph split	2281	38107b826ff3038e
+guide/book-salamnius-ilolaulu	source not shown	23	-
 guide/book-sayce-monuments	paragraph split	1	c219fc85c1f4d115
 guide/book-sayce-monuments	source not shown	16542	-
+guide/book-spurgeon-wicket-gate	source not shown	9322	-
+guide/book-stalker-trial-death	paragraph split	92	b907f4cdcbd297e6
+guide/book-stalker-trial-death	source not shown	18	-
 guide/book-spurgeon-art-of-illustration	source not shown	3027	-
 guide/book-stalker-preacher-and-his-models	source not shown	385	-
 guide/book-strong-theology	paragraphs joined	1	e606c825110e0f01
@@ -173,9 +195,14 @@ guide/book-tidwell-book-by-book	source not shown	16063	-
 guide/book-tidwell-period-by-period	paragraph split	2	499abe104ddd386d
 guide/book-tidwell-period-by-period	paragraphs joined	47	f2cac190d4f505b2
 guide/book-tidwell-period-by-period	source not shown	18726	-
+guide/book-torrey-succeed	source not shown	11931	-
+guide/book-watts-divine-songs	source not shown	20	-
 guide/book-web-glossary	source not shown	4063293	-
 guide/book-wood-bible-animals	paragraphs joined	85	4985f7a727098ac1
 guide/book-wood-bible-animals	source not shown	16392	-
+guide/book-yonge-chosen-people	different	1	d334d8e27c0c63b7
+guide/book-yonge-chosen-people	paragraph split	60	4daf924bcdcb599c
+guide/book-yonge-chosen-people	source not shown	257	-
 guide/ccel-aquinas-summa	source not shown	39459	-
 guide/ccel-berkhof-nt	source not shown	3716	-
 guide/ccel-burgon-corruption	paragraph split	31	a23b40ef518ee85a

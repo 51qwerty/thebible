@@ -100,6 +100,15 @@ Herodotus (Macaulay), Tacitus Histories (Fyfe) and Annals (Church and Brodribb; 
 `scripts/verify/books.py` matches every letter and digit. The paragraph audit's known differences (mainly verse lines and title pages) are in `config/audit-baseline.tsv`.
 
 
+## Added 2026-12-25: preaching
+
+Category `Preaching`. `scripts/verify/books.py` compares every letter and digit of the two GITenberg books with their raw files (199,437 and 280,252 match); `scripts/verify/ccel_library.py ccel-spurgeon-commenting` finds all 83 paragraphs and 33 footnotes.
+
+- **The Art of Illustration** (C. H. Spurgeon, 1894): GITenberg 42558. Printed lines are kept (`cell_lines`). The publisher's advertisements after the footnotes, the transcriber's note and the pictures are left out.
+- **The Preacher and His Models** (James Stalker, 1891): GITenberg 24311. Printed lines are kept. The transcriber's two notes and the edition's "ToC" links (`leave_out_classes`) are left out.
+- **Commenting and Commentaries** (C. H. Spurgeon, 1876): from CCEL (`scripts/ccel_books.py`). Preface, the Pastors' College and both lectures. CCEL's copy does not include the catalogue of commentaries.
+- James M. Gray's **How to Master the English Bible** was already listed, under How to study.
+
 ## Added 2026-12-25: theology textbooks
 
 Category `Theology`. Calvin, *Institutes of the Christian Religion*, John Allen's translation (GITenberg 45001 and 64392), and A. H. Strong, *Systematic Theology*, 1907 (GITenberg 44035, 44555, 45283). Footnotes stand at the end of each volume, as in the digital copies. Printed page numbers and the note on the made-up cover are left out (`tei` and `pageno` in `config/books.json`). Aquinas, Schmid, Hodge and Butler come from CCEL ([CCEL](CCEL.md)).

@@ -50,6 +50,11 @@ def sums(folder):
                    for p in sorted(folder.rglob("*")) if p.is_file() and p.name not in ("SHA256SUMS", "SOURCE.txt"))
 
 
+def inside(name):
+    """Whether an archive name stays below the folder it is unpacked into."""
+    return not Path(name).is_absolute() and ".." not in Path(name).parts
+
+
 def fetch(src=None):
     """Copy every file of the repository (not .git) byte for byte; with --from, from a checkout at COMMIT."""
     if RAW.exists():
@@ -66,7 +71,7 @@ def fetch(src=None):
         with tarfile.open(fileobj=io.BytesIO(data)) as tar:
             for member in tar:
                 name = member.name.split("/", 1)[1] if "/" in member.name else ""
-                if member.isfile() and name and ".." not in Path(name).parts:
+                if member.isfile() and name and inside(name):
                     (RAW / name).parent.mkdir(parents=True, exist_ok=True)
                     (RAW / name).write_bytes(tar.extractfile(member).read())
     (RAW / "SOURCE.txt").write_text(

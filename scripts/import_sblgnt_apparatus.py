@@ -10,27 +10,29 @@ Witness sigla: WH Westcott-Hort, Treg Tregelles, NA28 Nestle-Aland 28, RP Robins
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pinned  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "sblgnt-apparatus"
 OUT = ROOT / "content" / "commentary" / "sblgnt-apparatus"
 URL = "https://github.com/LogosBible/SBLGNT.git"
+COMMIT = "1c804c41b98a92f4d3be04260d2e03e4cf7654fc"  # to take a newer one, read what changed upstream, then change this
 HEAD = re.compile(r"^(?:\d )?[A-Za-z ]+? (\d+):(\d+)(?:[-–](\d+))?$")
 
 
 def fetch():
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", URL, t], check=True)
-        commit = subprocess.run(["git", "-C", t, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        pinned.clone(URL, COMMIT, t)
         RAW.mkdir(parents=True, exist_ok=True)
         for f in (Path(t) / "data" / "sblgntapp" / "text").glob("*.txt"):
             shutil.copyfile(f, RAW / f.name)
         shutil.copyfile(Path(t) / "LICENSE", RAW / "LICENSE")
-        (RAW / "COMMIT").write_text(commit + "\n")
+        (RAW / "COMMIT").write_text(COMMIT + "\n")
 
 
 def convert():

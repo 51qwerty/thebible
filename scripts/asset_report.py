@@ -8,7 +8,7 @@ import os
 import sys
 
 MAX_FILES, WARN_FILES, MAX_BYTES = 20000, 18000, 25 * 1024 * 1024
-SKIP_NAMES = {".DS_Store", ".assetsignore"}  # not uploaded (site/.assetsignore)
+SKIP_NAMES = {".DS_Store", ".assetsignore", "_headers"}  # not served as files
 SKIP_DIRS = {"__pycache__"}
 
 

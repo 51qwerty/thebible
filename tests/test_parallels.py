@@ -1,5 +1,6 @@
 """python3 -m unittest discover -s tests -p 'test_*.py'"""
 import json
+import shutil
 import subprocess
 import sys
 import unittest
@@ -51,6 +52,7 @@ class Data(unittest.TestCase):
         self.assertTrue(any({"Joel.2.32", "Rom.10.13"} <= {r for m in g for r in m["r"]} for g in groups))
 
 
+@unittest.skipUnless(shutil.which("node"), "Node is not installed")
 class Lookup(unittest.TestCase):
     def test_groups_for_a_verse(self):
         script = """

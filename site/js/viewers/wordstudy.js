@@ -7,7 +7,8 @@ import * as bus from '../core/bus.js';
 import { item, itemsOf, getStrongs, getGlosses, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, wordDicts, lookupWord, wordPrefix, manifest, lexicon } from '../core/data.js';
 import { baseLang, isRtl, langName } from '../core/lang.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
-import { verseMatches } from '../core/align.js';
+import { matchInVerse, MATCHED_NOTE } from '../core/versematch.js';
+import { runs, runNodes } from '../core/richtext.js';
 import { lexicaFor } from './lexica.js';
 import { createSearch } from './concordance.js';
 import { parsingBlock, isOriginalWord, bareWord } from './parsing.js';
@@ -18,10 +19,10 @@ const sourceNote = msgs({
   tagged: 'This word is in the Hebrew or Greek text, which carries its Strong’s number.',
   bridge: 'This Greek text has no Strong’s numbers of its own; this one was linked from Nestle 1904 through the word’s dictionary form, or the same word in the same verse.',
   source: 'This number was supplied by the translation’s publisher and has not been checked here; it was tagged automatically. Numbers that fail a check against the Hebrew or Greek are left out, but the rest have not been proofread and some are wrong.',
-  matched: 'The word you clicked has no Strong’s number. These are words of this verse’s original that the lexicon connects with the English word, so treat them as a strong hint, not a certainty.',
   unmatched: 'No word of this verse’s original could be connected with the English word. Choose from the verse’s own words below.',
   possible: 'No original text covers this word here, so these are only possibilities based on KJV usage.',
 });
+const basis = (mode) => (mode === 'matched' ? MATCHED_NOTE : sourceNote[mode]);
 
 // How far to trust the number a clicked word already carries.
 function carried(layer) {
@@ -124,7 +125,7 @@ function study(ctx) {
         if (my !== seq) return;
         second.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref))))),
           ...(found.root ? [el('p', { class: 'muted' }, tr('A form of “{0}”.', found.root))] : []),
-          ...(found.entries.length ? entryNodes(found.entries, 2000) : [el('p', { class: 'muted' }, found.covered ? tr('No dictionary entry for this word.') : tr('There is no dictionary for this language yet.'))]));
+          ...(found.entries.length ? entryNodes(found.entries, 2000, ctx.goto) : [el('p', { class: 'muted' }, found.covered ? tr('No dictionary entry for this word.') : tr('There is no dictionary for this language yet.'))]));
       }).catch(() => {
         if (my !== seq) return;
         defined = false;
@@ -183,15 +184,9 @@ function study(ctx) {
       else body.replaceChildren(...nodes, ...original);
       return;
     } else {
-      const verse = w.ref ? await originalVerse(parseOsis(w.ref)) : null;
-      let matched = [];
-      if (verse) {
-        const here = [...new Set(verse.flatMap(idsOf))];
-        glosses = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
-        const entries = Object.fromEntries(await Promise.all(here.map(async (id) => [id, await getStrongs(id)])));
-        matched = verseMatches(w.text, verse, glosses, entries);
-        if (!matched.length && here.length) inVerse = verse;
-      }
+      const { verse, ids: matched, glosses: found } = await matchInVerse(w.text, w.ref);
+      glosses = found;
+      if (!matched.length && verse?.some((t) => idsOf(t).length)) inVerse = verse;
       if (matched.length) {
         ids = matched.slice(0, 4);
         mode = 'matched';
@@ -215,7 +210,7 @@ function study(ctx) {
       out.push(el('p', { class: 'basis' }, tr(sourceNote.unmatched)), ...verseWords(ctx, inVerse, glosses, search));
       if (cards.length) out.push(el('details', { class: 'dict' }, el('summary', {}, tr('Not found in this verse: words the KJV sometimes renders this way')), ...cards));
     } else if (ids.length) {
-      if (mode) out.push(el('p', { class: 'basis' }, tr(sourceNote[mode])));
+      if (mode) out.push(el('p', { class: 'basis' }, tr(basis(mode))));
       if (order.length > 1) {
         out.push(el('p', {}, tr('In the order of this verse: '), ...order.flatMap((o, i) => [i ? ', ' : '',
           el('span', { class: 'orig', lang: o.id[0] === 'H' ? 'he' : 'grc' }, o.text), ' ', el('span', { class: 'sn' }, o.id)])));
@@ -225,9 +220,9 @@ function study(ctx) {
       out.push(el('p', { class: 'muted' }, tr('No original-language match found. Try the Webster’s entry below, or look up a Strong’s number directly.')));
     }
     if (dict) {
-      out.push(el('details', { class: 'dict', open: !ids.length }, el('summary', {}, tr('{0} in {1}', dict.word, dict.source)), ...dict.text.split('\n').map((t) => el('p', textAttrs(), t))));
+      out.push(el('details', { class: 'dict', open: !ids.length }, el('summary', {}, tr('{0} in {1}', dict.word, dict.source)), ...dict.text.split('\n').map((t) => el('p', textAttrs(), ...rich(ctx, t)))));
     }
-    present(w, [...out, ...others], ids[0] || (inVerse ? idsOf(inVerse.find((t) => idsOf(t).length) || [])[0] : null), my);
+    present(w, [...out, ...others], inVerse || mode === 'possible' ? null : ids[0], my);
   }
 
   const un = bus.on('word', show);
@@ -237,18 +232,7 @@ function study(ctx) {
   return { refresh() {}, destroy: un };
 }
 
-// Text of an entry: *words* are emphasis, {Ps.46.5|Ps 46:5} is a reference that moves the passage.
-function rich(ctx, text) {
-  return text.split(/\{([^|{}]+\|[^{}]*)\}|\*([^*]+)\*/).map((s, i) => {
-    if (s === undefined) return '';
-    if (i % 3 === 2) return el('em', {}, s);
-    if (i % 3 === 0) return s;
-    const [ref, label] = s.split('|');
-    const [b, c, verses] = ref.split('.');
-    const [v, ve] = (verses || '').split('-').map(Number);
-    return el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b, c: +c, ...(v ? { v } : {}), ...(ve ? { ve } : {}) }) }, label);
-  });
-}
+const rich = (ctx, text) => runNodes(runs(text), ctx.goto);
 
 // Entries of a dictionary in another language, written in that language's direction.
 const articles = (ctx, d, found) => found.map((e) => el('article', { class: 'entry' },

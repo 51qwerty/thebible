@@ -46,6 +46,9 @@ mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 .
 .shell { display: grid; grid-template-columns: minmax(0, 1fr) 17.5rem; min-height: calc(100vh - 3.5rem); }
 body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } body[data-side=left] #library { order: -1; }
 #panes { position: relative; margin: 1rem; min-height: 60vh; }
+/* Panes are stacked among themselves (each one used gets a higher z-index), so none can cover the top bar. Narrow
+   screens are left alone: there a study tool is a sheet that rises over the bar. */
+@media (min-width: 56.01rem) { body:not(.is-phone) #panes { isolation: isolate; } }
 .welcome { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; padding: 2rem; max-width: 40rem; }
 .welcome h2 { font: 500 1.8rem var(--serif); margin: 0 0 .5rem; }
 
@@ -108,6 +111,7 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .cell .orig { font: calc(1.35rem * var(--size)) var(--hebrew); } .cells[lang=grc] .orig { font-family: var(--greek); }
 .gl { font-size: calc(.8rem * var(--size)); max-width: calc(7rem * var(--size)); text-align: center; line-height: 1.2; } .sn { font-size: calc(.7rem * var(--size)); color: var(--accent); }
 .menu { position: absolute; z-index: 40; min-width: 11rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px #0003; padding: .25rem; display: flex; flex-direction: column; }
+.menu { max-height: calc(100vh - 4.5rem); overflow-y: auto; overscroll-behavior: contain; } /* a long verse menu scrolls in itself */
 .menu button { all: unset; padding: .4rem .7rem; cursor: pointer; border-radius: 6px; font-size: calc(.9rem * var(--size)); } .menu button:hover, .menu button:focus-visible { background: var(--bg); }
 .toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: .5rem 1rem; border-radius: 8px; z-index: 60; }
 
@@ -118,6 +122,7 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .entry { border-top: 1px solid var(--rule); padding-top: .5rem; margin-top: .75rem; } .entry h3 { margin-top: 0; }
 .entry .orig { font: calc(1.6rem * var(--size)) var(--hebrew); } .entry .orig[lang=grc] { font-family: var(--greek); }
 details.entry summary { cursor: pointer; font-weight: 600; }
+.quoterow { margin: .4rem 0; } .quoterow + .row { margin: .4rem 0; } .quotepick { font-size: .8rem; margin-bottom: .2rem; }
 details.dict { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top: .5rem; } details.dict summary { cursor: pointer; font-weight: 600; }
 .sugg { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-bottom: .5rem; }
 textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
@@ -150,6 +155,8 @@ textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
 .line:lang(he) { font-family: var(--hebrew); }
 .line:lang(ar), .line:lang(fa) { font-size: 1.15em; line-height: 1.9; }
 .group li.lang { display: block; }
+.group li.kind { padding: .5rem .5rem .1rem; font-size: calc(.8rem * var(--size)); }
+.group li.kind p { margin: .2rem 0 0; font-size: .92em; color: var(--rail-muted); }
 .langjump { width: 100%; margin-top: .35rem; } .langjump[hidden] { display: none; }
 .lh2 { all: unset; box-sizing: border-box; width: 100%; display: flex; justify-content: space-between; padding: .3rem .5rem; cursor: pointer; font-size: calc(.76rem * var(--size)); letter-spacing: .04em; text-transform: uppercase; color: var(--rail-muted); }
 .lh2[aria-expanded=false]::before { content: "▸"; margin-inline-end: .35rem; } .lh2[aria-expanded=true]::before { content: "▾"; margin-inline-end: .35rem; } .lh2 span:first-child { flex: 1; }
@@ -417,3 +424,18 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
   [dir=rtl] body[data-side=left] .shell { grid-template-columns: minmax(0, 1fr) 17.5rem; } [dir=rtl] body[data-side=left] #library { order: 0; }
 }
 @media (max-width: 56rem) { [dir=rtl] .phead { padding: .15rem .6rem .15rem .25rem; } }
+
+/* who's who (viewers/people.js): a family tree as generations, one under the other, so it fits any width */
+.peoplebar input[type=search] { flex: 1; min-width: 9rem; }
+.family .gen { text-align: center; border-top: 2px solid var(--rule); margin-top: .75rem; padding-top: .25rem; }
+.family .gen h4 { margin: .25rem 0; font: 600 calc(.8rem * var(--size)) var(--sans); color: var(--muted); text-transform: uppercase; }
+.family .gen > ul { list-style: none; padding: 0; margin: .25rem 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: .5rem; }
+.family li { min-width: 0; max-width: 100%; }
+.family .rel { display: block; font-size: calc(.72rem * var(--size)); color: var(--muted); }
+.family .who { display: inline-block; max-width: 100%; border: 1px solid var(--rule); border-radius: .5rem; background: none; color: var(--accent); padding: .35rem .6rem; font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.family .who.on { color: inherit; font-weight: 700; border-width: 2px; cursor: default; }
+.family .who .hint { display: block; font-size: calc(.72rem * var(--size)); color: var(--muted); }
+.family summary { cursor: pointer; font: calc(.8rem * var(--size)) var(--sans); margin-top: .2rem; }
+.family ul.tree { list-style: none; margin: .25rem 0; padding-inline-start: .75rem; border-inline-start: 2px solid var(--rule); text-align: start; display: flex; flex-direction: column; gap: .4rem; }
+.family .line ol { list-style: none; padding: 0; text-align: center; } .family .line li { margin: .35rem 0; }
+@media (max-width: 40rem) { .family .who, .family summary { min-height: 2.75rem; } .family summary { line-height: 2.75rem; } }

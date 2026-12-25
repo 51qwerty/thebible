@@ -12,15 +12,18 @@ import csv
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pinned  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "byzantine"
 OUT = ROOT / "content" / "original" / "byz"
 URL = "https://github.com/byztxt/byzantine-majority-text.git"
+COMMIT = "ec71074459e13b7ef9c3831fcc804d5e364f2dfc"  # to take a newer one, read what changed upstream, then change this
 ED = "editions/rp2018-2023/csv"
 BOOKS = dict(zip("Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev".split(),
                  "MAT MAR LUK JOH ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAM 1PE 2PE 1JO 2JO 3JO JUD REV".split()))
@@ -29,14 +32,13 @@ PUNCT = re.compile(r"^(.*?)([,.;:··;!?’‘\"“”()\[\]—–\-]+)$", re.S
 
 def fetch():
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", URL, t], check=True)
-        commit = subprocess.run(["git", "-C", t, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        pinned.clone(URL, COMMIT, t)
         for sub in ("accented/no-variants", "strongs/with-parsing"):
             (RAW / sub).mkdir(parents=True, exist_ok=True)
             for code in BOOKS.values():
                 shutil.copyfile(Path(t) / ED / sub / f"{code}.csv", RAW / sub / f"{code}.csv")
         shutil.copyfile(Path(t) / "LICENSE", RAW / "LICENSE")
-        (RAW / "COMMIT").write_text(commit + "\n")
+        (RAW / "COMMIT").write_text(COMMIT + "\n")
 
 
 def rows(path):

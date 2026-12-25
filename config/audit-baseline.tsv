@@ -7,9 +7,9 @@ articles/tyndale-dictionary	source not shown	169051	-
 background/apostolic-fathers	paragraph split	9	6a9d9b9bd9a0eb51
 background/apostolic-fathers	paragraphs joined	16	4768ae1f3fd8c9d2
 background/apostolic-fathers	source not shown	6377782	-
-background/ccel-anf	paragraph split	313	7485cec27123b7f6
-background/ccel-anf	paragraphs joined	130	47eb012beccccb13
-background/ccel-anf	source not shown	363546	-
+background/ccel-anf	paragraph split	314	32795439920b3ac2
+background/ccel-anf	paragraphs joined	130	24df23659e88fabd
+background/ccel-anf	source not shown	324719	-
 background/ccel-bacon	paragraphs joined	11	717169bf97c9f9ff
 background/ccel-bacon	source not shown	3529	-
 background/ccel-baird	paragraphs joined	8	47c5f7e420e38d47
@@ -27,15 +27,15 @@ background/ccel-miller	source not shown	2589	-
 background/ccel-npnf1	different	1	7e68e643b9d589ba
 background/ccel-npnf1	paragraph split	624	2041ca27c9a917bd
 background/ccel-npnf1	paragraphs joined	117	b0c06615d36c7987
-background/ccel-npnf1	source not shown	633707	-
-background/ccel-npnf2	paragraph split	496	8993d7d42f37068d
-background/ccel-npnf2	paragraphs joined	449	b3994f68b6ddfdd3
-background/ccel-npnf2	source not shown	1713610	-
+background/ccel-npnf1	source not shown	430385	-
+background/ccel-npnf2	paragraph split	509	0c77c7d74d57a481
+background/ccel-npnf2	paragraphs joined	450	50fa8e7b16e7db58
+background/ccel-npnf2	source not shown	370858	-
 background/ccel-robertson	paragraphs joined	4	88edabe002333d3f
 background/ccel-robertson	source not shown	2492	-
-background/ccel-schaff-history	paragraph split	2	6d92996d82904098
-background/ccel-schaff-history	paragraphs joined	67	f2eef3c2d27190f3
-background/ccel-schaff-history	source not shown	177981	-
+background/ccel-schaff-history	paragraph split	9	b463cf7bfeb3b4fc
+background/ccel-schaff-history	paragraphs joined	243	ab654b4a8ace3069
+background/ccel-schaff-history	source not shown	387434	-
 background/ccel-wace	paragraph split	23	ee3d637fe8af4aaf
 background/ccel-wace	paragraphs joined	1	0ed7aec3375f1bb2
 background/ccel-wace	source not shown	84572	-
@@ -47,6 +47,9 @@ commentary/barnes	different	23	a33734a30d772869
 commentary/barnes	paragraph split	697	1bbff93012828839
 commentary/barnes	paragraphs joined	20	d02b256e54a29da1
 commentary/barnes	source not shown	246596	-
+commentary/bullinger-revelation	paragraph split	10	8048720afed8fd5b
+commentary/bullinger-revelation	paragraphs joined	85	9e05b986eda79b09
+commentary/bullinger-revelation	source not shown	15098	-
 commentary/calvin	different	1	548efa682562c3cf
 commentary/calvin	paragraph split	836	476d4091329a5048
 commentary/calvin	paragraphs joined	3	f66c42fb508ef000
@@ -55,16 +58,41 @@ commentary/calvin-cts	different	1	bd3689c0f99c4305
 commentary/calvin-cts	paragraph split	1623	637d9b32750755cd
 commentary/calvin-cts	paragraphs joined	16920	7f42a96122dedf61
 commentary/calvin-cts	source not shown	783542	-
+commentary/catena-aurea	paragraph split	1	6e17acf3900049f2
+commentary/catena-aurea	source not shown	12471	-
 commentary/clarke	different	3	97caba7bd78c45b8
 commentary/clarke	paragraph split	19968	7e98a61d06698673
 commentary/clarke	source not shown	143312	-
+commentary/expositors-bible	paragraph split	1002	82e0a169d9c6d94b
+commentary/expositors-bible	paragraphs joined	3124	e7fc065e612ca7d7
+commentary/expositors-bible	source not shown	147862	-
+commentary/hodge-ephesians	paragraph split	1	a977393c19b7cf49
+commentary/hodge-ephesians	paragraphs joined	2	cb4429d76425662a
+commentary/hodge-ephesians	source not shown	32189	-
 commentary/jfb	paragraph split	66	a812a5b1313825f1
 commentary/jfb	paragraphs joined	137	911c9f6ae267798a
 commentary/jfb	source not shown	437166	-
+commentary/jowett-peter	paragraphs joined	66	dc4edde710dd2534
+commentary/jowett-peter	source not shown	3386	-
 commentary/keil-delitzsch	different	5	5b6779fa96b90d16
 commentary/keil-delitzsch	paragraph split	10402	6211784dda3d3fed
 commentary/keil-delitzsch	paragraphs joined	141	f1bcee65905241e6
 commentary/keil-delitzsch	source not shown	44527	-
+commentary/lightfoot-talmud	paragraph split	2	486f96ea906c2427
+commentary/lightfoot-talmud	paragraphs joined	33	31c27a1faf6607ff
+commentary/lightfoot-talmud	source not shown	9665	-
+commentary/maclaren	paragraph split	83	bfe7a2e9d4a410be
+commentary/maclaren	paragraphs joined	259	ec574fd9c6e16d81
+commentary/maclaren	source not shown	57229	-
+commentary/matthew-henry-concise	paragraph split	141	50ab7d000dcc20d5
+commentary/matthew-henry-concise	paragraphs joined	2820	bd351f523b628496
+commentary/matthew-henry-concise	source not shown	81044	-
+commentary/mcgarvey-acts	paragraph split	8	a12f850066ad485e
+commentary/mcgarvey-acts	source not shown	10693	-
+commentary/mcgarvey-gospels	paragraph split	17	fc03369106004184
+commentary/mcgarvey-gospels	paragraphs joined	2	98dfcaa2e4dba6a2
+commentary/mcgarvey-gospels	source not shown	15974	-
+commentary/meyer-hebrews	source not shown	2182	-
 commentary/mhenry	paragraphs joined	21	73bfadfe5cab75a2
 commentary/mhenry	source not shown	3439971	-
 commentary/pnt	paragraph split	112	c31f9dea5c691262
@@ -72,10 +100,13 @@ commentary/pnt	paragraphs joined	482	b0bf80ef82b29e6e
 commentary/pnt	source not shown	63665	-
 commentary/rashi	paragraph split	79	d5f3b4a5d210f592
 commentary/rashi	source not shown	118037	-
+commentary/ryle-matthew	source not shown	4111	-
 commentary/sblgnt-apparatus	paragraph split	6934	e18d309e243e705c
 commentary/sblgnt-apparatus	source not shown	54552	-
 commentary/treasury-of-david	paragraph split	2438	e6781b51158750cb
 commentary/treasury-of-david	source not shown	20468	-
+commentary/trench-seven-churches	paragraphs joined	2	7b3db50d09af96b4
+commentary/trench-seven-churches	source not shown	32148	-
 commentary/wesley	paragraph split	14	76ab380ad82390d5
 commentary/wesley	source not shown	20862	-
 dict/biblica-terms	source not shown	107080	-
@@ -85,6 +116,7 @@ dict/figueiredo	paragraph split	404863	20e550893ef58f21
 dict/figueiredo	paragraphs joined	5	4cd82778cf091c80
 dict/figueiredo	source not shown	279788	-
 dict/hitchcock	source not shown	19034	-
+dict/nave	source not shown	40806	-
 dict/radak	paragraph split	23	c099f10d339bd6aa
 dict/radak	paragraphs joined	1	ffff975a807a5917
 dict/radak	source not shown	701739	-
@@ -140,10 +172,51 @@ guide/book-tidwell-period-by-period	source not shown	18726	-
 guide/book-web-glossary	source not shown	4063293	-
 guide/book-wood-bible-animals	paragraphs joined	85	4985f7a727098ac1
 guide/book-wood-bible-animals	source not shown	16392	-
+guide/ccel-berkhof-nt	source not shown	3716	-
+guide/ccel-burgon-corruption	paragraph split	31	a23b40ef518ee85a
+guide/ccel-burgon-corruption	paragraphs joined	26	2cf37790df3479aa
+guide/ccel-burgon-corruption	source not shown	43924	-
+guide/ccel-burgon-inspiration	paragraph split	6	dffd7f16ed0331ea
+guide/ccel-burgon-inspiration	paragraphs joined	11	30e9fb18e9b4819e
+guide/ccel-burgon-inspiration	source not shown	21538	-
+guide/ccel-burgon-mark	different	589	f760e0bd2cd4bbaa
+guide/ccel-burgon-mark	paragraph split	1	86dfa375ba24b51c
+guide/ccel-burgon-mark	paragraphs joined	12	aca418f4aeb41586
+guide/ccel-burgon-mark	source not shown	184077	-
+guide/ccel-deane-pseudepig	paragraph split	2	4118ff26889f700a
+guide/ccel-deane-pseudepig	paragraphs joined	3	bf5170111bf51fc3
+guide/ccel-deane-pseudepig	source not shown	14919	-
 guide/ccel-dort	source not shown	931	-
+guide/ccel-edersheim-sketches	source not shown	5230	-
+guide/ccel-edersheim-temple	paragraph split	3	f455578c804b783d
+guide/ccel-edersheim-temple	paragraphs joined	2	e315c9a99f67c4ab
+guide/ccel-edersheim-temple	source not shown	7169	-
+guide/ccel-gray-cwc	source not shown	13514	-
+guide/ccel-gray-synthetic	source not shown	315	-
 guide/ccel-heidelberg	source not shown	8150	-
+guide/ccel-jowett-brooks	source not shown	2492	-
+guide/ccel-jowett-friend	paragraph split	3	bafaab363ea44df4
+guide/ccel-jowett-friend	source not shown	2230	-
+guide/ccel-jowett-matter	source not shown	2996	-
+guide/ccel-jowett-passion	paragraph split	1	ce8ba2258fff0a64
+guide/ccel-jowett-passion	source not shown	2420	-
+guide/ccel-jowett-silver	source not shown	2725	-
 guide/ccel-larger	paragraph split	1	fd40f4883800e380
 guide/ccel-larger	source not shown	679	-
+guide/ccel-luther-large	source not shown	1330	-
+guide/ccel-luther-small	source not shown	1710	-
+guide/ccel-maclaren-david	source not shown	1220	-
+guide/ccel-meyer-homily	source not shown	4437	-
+guide/ccel-oxford-helps	paragraph split	6	f6424d27f08acd42
+guide/ccel-oxford-helps	source not shown	100765	-
+guide/ccel-spurgeon-catechism	paragraph split	198	cf791861b9e9b096
+guide/ccel-spurgeon-catechism	source not shown	517	-
+guide/ccel-tischendorf-gospels	source not shown	1901	-
+guide/ccel-tischendorf-origins	paragraph split	1	9c26bbdcc2cb7ce7
+guide/ccel-tischendorf-origins	paragraphs joined	3	b6ef0a6d307f90f4
+guide/ccel-tischendorf-origins	source not shown	15745	-
+guide/ccel-torrey-holy-spirit	source not shown	1311	-
+guide/ccel-torrey-pray	source not shown	2346	-
 guide/creeds	different	23	94214968078ae477
 guide/creeds	source not shown	966949	-
 guide/daily-light	paragraph split	732	9ef461febdcf8cc4
@@ -170,11 +243,24 @@ notes/uw-academy	source not shown	52230	-
 notes/uw-notes	different	1	f93f02c57ab5179a
 notes/uw-notes	paragraph split	8146	a52c2aaf410620d7
 notes/uw-notes	source not shown	6216325	-
+sermon/edwards-sermons	paragraph split	19	b1f1f139c2664f02
+sermon/edwards-sermons	source not shown	8167	-
+sermon/latimer-sermons	paragraph split	10	03792ab7867f730c
+sermon/latimer-sermons	paragraphs joined	7	0770c8516d16e13b
+sermon/latimer-sermons	source not shown	52716	-
+sermon/luther-sermons	paragraph split	3	3f3b346e4d9a5423
+sermon/luther-sermons	paragraphs joined	4	9d3451592017b697
+sermon/luther-sermons	source not shown	2344	-
+sermon/south-sermons	paragraph split	89	5a92156321109c25
+sermon/south-sermons	paragraphs joined	59	f649f3706fcf720c
+sermon/south-sermons	source not shown	565117	-
 sermon/spurgeon	different	3	fbcc17856bbd971e
 sermon/spurgeon	paragraph split	28097	5c927accf91d9889
 sermon/spurgeon	source not shown	161882	-
 sermon/spurgeon-communion	paragraph split	456	d4948d96b03646e8
 sermon/spurgeon-communion	source not shown	7555	-
+sermon/torrey-revival	paragraph split	22	d6f7a4587774c85c
+sermon/torrey-revival	source not shown	5807	-
 sermon/wesley-sermons	paragraphs joined	5	125950667c77938d
 sermon/wesley-sermons	source not shown	75657	-
 sermon/whitefield-sermons	paragraph split	49	586640efc1e115b6

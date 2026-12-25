@@ -10,7 +10,7 @@ import { bookOf } from '../core/refs.js';
 // Order follows the original sketch; groups added since come after it.
 const ofType = (t) => (i) => i.type === t;
 // Topical study resources arrange passages by subject; dictionaries and lexicons explain words.
-const TOPICAL = new Set(['torrey', 'find-help']);
+const TOPICAL = new Set(['torrey', 'nave', 'find-help']);
 const topical = (i) => TOPICAL.has(i.id);
 const wordStudy = (i) => (i.type === 'lexicon' || i.type === 'lexica') && !topical(i);
 // Early Christian writers and church history have their own section; the other background texts (Josephus) stay under Background.

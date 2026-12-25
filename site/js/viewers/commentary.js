@@ -12,6 +12,9 @@ const inline = (ctx, text) => text.split(/\*([^*]+)\*/).flatMap((s, i) => (i % 2
 const paragraphs = (ctx, text) => text.split(/\n\n+/).map((t) => el('p', textAttrs(), ...inline(ctx, t)));
 const verses = (e) => (e.vs ? (e.ve && e.ve !== e.vs ? tr('Verses {0}–{1}', e.vs, e.ve) : tr('Verse {0}', e.vs)) : '');
 
+// The volumes of a work that comment on a book (meta.json "volumes"), each with its own page at the source.
+export const volumesFor = (item, book) => (item.volumes || []).filter((v) => v.books?.includes(book));
+
 // Where a long section reaches verse v: the first paragraph that cites it ("Joh 3:16", "Joh 3:5-8"). The book's
 // abbreviation is whichever one the section cites most within its own verses. -1 if there is nothing to jump to.
 export function paragraphFor(entry, c, v) {
@@ -81,6 +84,11 @@ export default {
     // Something a reader should know before relying on the work: printed in the pane, where a phone shows it too.
     const caveat = () => (item.caveat ? el('p', { class: 'basis', ...textAttrs() }, item.caveat) : '');
 
+    // The credit, with the link back to the source. A work in several volumes also links the volume this book is in.
+    const credit = (p) => el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, `${item.name}. ${item.attribution || ''} ${item.license || ''}`),
+      item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, tr('source'))] : '',
+      ...volumesFor(item, p.b).flatMap((v) => [' · ', el('a', { class: 'volume', href: v.url, target: '_blank', rel: 'noopener' }, v.title)]));
+
     function article(e) {
       const title = [verses(e), e.title].filter(Boolean).join(' · ') || tr('This chapter');
       // Prefaces and book introductions are long: folded away until asked for.
@@ -114,7 +122,7 @@ export default {
         caveat(),
         ...(entries.length ? nodes : [el('p', { class: 'muted' }, q ? tr('Nothing in this chapter matches.') : tr('No commentary for this passage in this work.'))]),
         rest ? el('button', { class: 'btn', type: 'button', onclick: () => { shown = ''; drawChapter(all, p); } }, tr('Show the whole chapter')) : '',
-        el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, `${item.name}. ${item.attribution || ''} ${item.license || ''}`), item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener' }, tr('source'))] : ''),
+        credit(p),
       );
       shown = want;
       host.scrollTop = 0;
@@ -129,7 +137,7 @@ export default {
       }
     }
     function drawChapter(all, p) {
-      out.replaceChildren(el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`), caveat(), ...all.map(article));
+      out.replaceChildren(el('h2', {}, `${bookOf(p.b)?.name || p.b} ${p.c}`), caveat(), ...all.map(article), credit(p));
       shown = `${p.b}.${p.c}.${p.v || ''}.${p.ve || ''}.${q}`; // stays until the passage changes
       host.scrollTop = 0;
     }

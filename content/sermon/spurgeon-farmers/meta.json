@@ -1,0 +1,17 @@
+{
+  "id": "spurgeon-farmers",
+  "type": "sermon",
+  "lang": "en",
+  "name": "C. H. Spurgeon: Talks to Farmers",
+  "short": "Talks to Farmers",
+  "order": 28,
+  "description": "C. H. Spurgeon's addresses on farming texts.",
+  "category": "Baptist",
+  "license": "Public domain",
+  "attribution": "C. H. Spurgeon, Talks to Farmers (1882). Text from Project Gutenberg eBook #42518. Public domain: published before 1931; the author died in 1892.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/42518",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/42518",
+  "managed": "gutenberg"
+}

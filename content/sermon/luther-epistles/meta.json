@@ -1,0 +1,17 @@
+{
+  "id": "luther-epistles",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Martin Luther: Epistle Sermons",
+  "short": "Luther",
+  "order": 29,
+  "description": "Luther's sermons on the Epistle readings of the church year, from Epiphany to Advent.",
+  "category": "Lutheran",
+  "license": "Public domain",
+  "attribution": "Martin Luther, Epistle Sermons, volumes II and III (translated under John Nicholas Lenker) (1909). Text from Project Gutenberg eBook #28464, #30619. Public domain: published in the United States in 1909.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/28464",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/28464",
+  "managed": "gutenberg"
+}

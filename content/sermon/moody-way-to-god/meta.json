@@ -1,0 +1,17 @@
+{
+  "id": "moody-way-to-god",
+  "type": "sermon",
+  "lang": "en",
+  "name": "D. L. Moody: The Way to God",
+  "short": "The Way to God",
+  "order": 12,
+  "description": "D. L. Moody's addresses on the way of salvation.",
+  "category": "Evangelical",
+  "license": "Public domain",
+  "attribution": "D. L. Moody, The Way to God and How to Find It (1884). Text from Project Gutenberg eBook #30449. Public domain: published before 1931; the author died in 1899.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/30449",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/30449",
+  "managed": "gutenberg"
+}

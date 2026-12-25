@@ -301,6 +301,104 @@
     "sources/ccel/spurgeon--till_he_come.xml.gz"
    ]
   },
+  "sermon/moody-overcoming": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg33015-images.html"
+   ]
+  },
+  "sermon/moody-commandments": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg33340-images.html"
+   ]
+  },
+  "sermon/moody-way-to-god": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg30449-images.html"
+   ]
+  },
+  "sermon/moody-sovereign-grace": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg30657-images.html"
+   ]
+  },
+  "sermon/moody-to-the-work": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg33014-images.html"
+   ]
+  },
+  "sermon/moody-wondrous-love": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg33520-images.html"
+   ]
+  },
+  "sermon/booth-godliness": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg6669-images.html"
+   ]
+  },
+  "sermon/talmage-tabernacle": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg14139-images.html"
+   ]
+  },
+  "sermon/brooks-addresses": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg14497-images.html"
+   ]
+  },
+  "sermon/shedd-natural-man": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg13204-images.html"
+   ]
+  },
+  "sermon/evans-sermons": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg42340-images.html"
+   ]
+  },
+  "sermon/chappell-characters": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg20578-images.html"
+   ]
+  },
+  "sermon/chapman-judas": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg23096-images.html"
+   ]
+  },
+  "sermon/newman-parochial": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg24256-images.html",
+    "sources/gutenberg-sermons/pg24284-images.html"
+   ]
+  },
+  "sermon/spurgeon-farmers": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg42518-images.html"
+   ]
+  },
+  "sermon/luther-epistles": {
+   "html_remove": ["<span[^>]*class=\"(?:pagenum|indexpageno)\"[^>]*>.*?</span>", "<(header|footer|section)\\b[^>]*pg-boilerplate.*?</\\1>"],
+   "sources": [
+    "sources/gutenberg-sermons/pg28464-images.html",
+    "sources/gutenberg-sermons/pg30619-images.html"
+   ]
+  },
   "lexica/abbott-smith": {
    "sources": [
     "sources/lexica/abbott-smith.tei.xml.gz"

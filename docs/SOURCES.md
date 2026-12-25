@@ -298,3 +298,13 @@ Texts copied from the project's earlier repository (`asv`, `darby`, `web`, `ylt`
 ## Registry fragments
 
 `config/sources.d/<task-id>.json` adds items without editing `config/sources.json`. A fragment is `{"items": [...]}` (optionally `"repos": {...}`) or a bare list of items. `scripts/sources.py` merges fragments in file-name order after the main items and stops on a repeated item id or repo key. `save` writes each entry back to the file it came from.
+
+## Sermon books from Project Gutenberg
+
+`scripts/gutenberg_sermons.py` (`fetch`, then `convert`) turns the books listed in `config/gutenberg-sermons.json` into
+`content/sermon/<id>/`. Each book's HTML is kept unchanged in `sources/gutenberg-sermons/`, pinned by SHA-256. All are
+public domain (the reason is in each work's credit line). Title pages, contents, prefaces, advertisements, page numbers
+and Gutenberg's header and licence are left out; wording is unchanged, and faults in a file are kept as they are.
+`scripts/verify/gutenberg_sermons.py` compares the content with the files, and `scripts/audit.py` covers paragraph breaks.
+Known audit findings: in Luther's volume III a table puts verse numbers beside lines of a psalm, and the site puts each
+number on its line (2 findings); one heading of Moody's "The Overcoming Life" also stands in its contents (1 finding).

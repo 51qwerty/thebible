@@ -1,0 +1,17 @@
+{
+  "id": "moody-sovereign-grace",
+  "type": "sermon",
+  "lang": "en",
+  "name": "D. L. Moody: Sovereign Grace",
+  "short": "Sovereign Grace",
+  "order": 13,
+  "description": "D. L. Moody's addresses on grace.",
+  "category": "Evangelical",
+  "license": "Public domain",
+  "attribution": "D. L. Moody, Sovereign Grace: Its Source, Its Nature and Its Effects (1891). Text from Project Gutenberg eBook #30657. Public domain: published before 1931; the author died in 1899.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/30657",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/30657",
+  "managed": "gutenberg"
+}

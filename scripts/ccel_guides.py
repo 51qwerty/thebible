@@ -11,7 +11,7 @@ import re
 import xml.etree.ElementTree as ET
 
 import ccel
-from ccel_commentary import CCEL_OWN, DIV
+from ccel_commentary import DIV, own_division
 
 PART_SIZE = 150_000  # characters of blocks in one data file, as scripts/books.py
 HEADING = re.compile(r"h[1-6]")
@@ -80,7 +80,7 @@ class Pages:
     def walk(self, e):
         if DIV.fullmatch(e.tag):
             title = " ".join(e.attrib.get("title", "").split())
-            if CCEL_OWN.match(title):
+            if own_division(e):
                 self.dropped.append(title)
                 return
             level = int(e.tag[3])

@@ -156,13 +156,28 @@ def verify(work):
 
 
 # ---- commentaries (CCEL-03 to CCEL-05) -------------------------------------------------------------------------
-LEFT_OUT = re.compile(r"^(acknowledge?ments?|indexes|subject index(es)?|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
+LEFT_OUT = re.compile(r"^(acknowledge?ments?|indexes|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
                       r"|(greek|hebrew|latin|french|german) words and phrases|title page|cover|about this book|about the electronic edition)$", re.I)
 BREAKS = re.compile(r"\u2003|</?(?:p|div[1-6]?|h[1-6]|li|tr|td|th|table|ol|ul|blockquote|verse|pre|ThML\.body)\b[^>]*>")
 
 
 def words(s):
     return " ".join(s.split())
+
+
+def wraps_text(body, m):
+    """Whether the division opened at `m` is a "Title Page" that holds other divisions, which is the book's own text."""
+    if not re.search(r'\btitle="title page"', m.group(3), re.I):
+        return False
+    depth = 0
+    for d in re.finditer(r"<(/?)(div[1-6])\b([^>]*)>", body[m.start():]):
+        if d.group(2) == m.group(2):
+            depth += -1 if d.group(1) else 1
+            if not depth:
+                return False
+        elif not d.group(1) and not re.search(r'\btitle="title page', d.group(3), re.I):
+            return True
+    return False
 
 
 def raw_paragraphs(text):
@@ -183,7 +198,8 @@ def raw_paragraphs(text):
     for m in re.finditer(r"<(/?)(div[1-6])\b([^>]*)>", body):  # cut CCEL's own divisions, nested ones included
         level = int(m.group(2)[3])
         title = re.search(r'\btitle="([^"]*)"', m.group(3))
-        if out_until is None and not m.group(1) and title and LEFT_OUT.match(words(html.unescape(title.group(1)))):
+        if out_until is None and not m.group(1) and title and LEFT_OUT.match(words(html.unescape(title.group(1)))) \
+                and not wraps_text(body, m):
             kept.append(body[pos:m.start()])
             out_until, depth = level, 0
         if out_until == level:

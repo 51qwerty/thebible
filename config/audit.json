@@ -1,5 +1,5 @@
 {
- "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). 'html_remove' patterns are taken out of a web page before it is read (page numbers, a site's header). Bibles listed in config/sources.json need no line here. 'site_remove' patterns are words the site adds inside the source's own; they are taken out before comparing. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source. 'members' is a pattern for the files of a zip that hold the work. 'not_checked' names works the script cannot compare; they are reported as not checked, never as passing.",
+ "about": "For scripts/audit.py: the source files of each work in the built site ('kind/id'). 'html_remove' patterns are taken out of a web page before it is read (page numbers, a site's header). Bibles listed in config/sources.json need no line here. 'html_replace' [[pattern, replacement]] rewrites a page's markup before it is read (a rule between two paragraphs is a break). 'site_remove' patterns are words the site adds inside the source's own; they are taken out before comparing. 'site_text' holds patterns (regular expressions) for words the site itself writes; keep them narrow, each one hides a difference. 'numbered' {tag: [attribute, format]} is a number an XML source holds in an attribute and the site prints. 'source_replace' [[pattern, replacement]] takes a source's own markup out before comparing. 'betacode' converts the Greek of a Perseus XML source to Unicode. 'site_prefix' patterns are labels the site writes in front of the source's words. 'repairs' {character: character} are letters a file has wrong; a difference of only these is formatting. 'markdown' true takes Markdown marks off the source. 'members' is a pattern for the files of a zip that hold the work. 'not_checked' names works the script cannot compare; they are reported as not checked, never as passing.",
  "not_prose": {
   "conc": "an index built from the texts",
   "xrefs": "references only, no text",
@@ -451,7 +451,9 @@
    ]
   },
   "sermon/loehe-evangelien": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/evangelien-postille-wilhelm-loehe-advent-01-0e5be3e6.html.gz",
     "sources/wikisource-sermons/evangelien-postille-wilhelm-loehe-advent-02-ba09eeae.html.gz",
@@ -547,7 +549,9 @@
    ]
   },
   "sermon/loehe-epistel": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/epistel-postille-wilhelm-loehe-advent-01-ae390c50.html.gz",
     "sources/wikisource-sermons/epistel-postille-wilhelm-loehe-advent-02-29a7b998.html.gz",
@@ -619,7 +623,9 @@
    ]
   },
   "sermon/loehe-festzeit": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/predigten-fuer-die-festliche-haelfte-des-kirchenjahres-am-1-advent-1834-e893ebea.html.gz",
     "sources/wikisource-sermons/predigten-fuer-die-festliche-haelfte-des-kirchenjahres-am-2-advent-1834-da005a73.html.gz",
@@ -663,7 +669,9 @@
    ]
   },
   "sermon/loehe-predigten": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/sieben-predigten-in-nuernberg-zu-st-aegydien-2-auflage-von-der-seufzenden-creatu-c7f1c04c.html.gz",
     "sources/wikisource-sermons/sieben-predigten-in-nuernberg-zu-st-aegydien-2-auflage-von-den-falschen-prophete-635a7f2e.html.gz",
@@ -687,7 +695,9 @@
    ]
   },
   "sermon/bezzel-katechismus": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/die-zehn-gebote-hermann-von-bezzel-einfuehrung-b89afc1f.html.gz",
     "sources/wikisource-sermons/die-zehn-gebote-hermann-von-bezzel-erstes-gebot-i-3bc8a613.html.gz",
@@ -746,7 +756,9 @@
    ]
   },
   "sermon/bezzel-predigten": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/die-sieben-worte-jesu-am-kreuz-das-erste-wort-jesu-am-kreuz-54763016.html.gz",
     "sources/wikisource-sermons/die-sieben-worte-jesu-am-kreuz-das-zweite-wort-jesu-am-kreuz-08a630d0.html.gz",
@@ -769,7 +781,9 @@
    ]
   },
   "sermon/staehlin-predigten": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/mein-bekenntniss-beim-abschied-von-der-gemeinde-predigt-ueber-roem-1-16-gehalten-894f9796.html.gz",
     "sources/wikisource-sermons/trost-und-mahnung-fuer-die-kirche-des-herrn-d877977b.html.gz",
@@ -779,7 +793,9 @@
    ]
   },
   "sermon/deinzer-predigten": {
-   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>[^<]*</span>"],
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "site_remove": ["^\\[\\d+\\] "],
+   "html_remove": ["<div [^>]*class=\"PageNumber\"[^>]*>(?:(?!<div).)*?</div>", "<span [^>]*class=\"PageNumber\"[^>]*>(?:</?span[^>]*>|[^<])*?</span>", "<sup [^>]*class=\"[^\"]*reference[^>]*\"group\":\"WS\"[^>]*>.*?</sup>", "<span [^>]*visibility:\\s*hidden[^>]*>(?:</?tt[^>]*>|[^<])*</span>", "\u2191", "\\A.*?(?=<div[^>]*mw-parser-output)", "\\A.*?entsprechende Seitenzahl \\(in eckigen Klammern\\)\\.", "<div[^>]*class=\"ws-noexport\".*\\Z", "<div class=\"printfooter\".*\\Z"],
    "sources": [
     "sources/wikisource-sermons/die-mission-im-lichte-des-hohenpriesterlichen-gebetes-jesu-f09a2a7c.html.gz",
     "sources/wikisource-sermons/zwei-predigten-vom-sel-missionsinspektor-johannes-deinzer-eb49e5ab.html.gz"

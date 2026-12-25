@@ -1018,6 +1018,8 @@ def audit_work(job):
                 page = decode(gzip.decompress(data) if path.endswith(".gz") else data)
                 for pattern in entry["html_remove"]:
                     page = re.sub(pattern, "", page, flags=re.S)
+                for pattern, repl in entry.get("html_replace", []):
+                    page = re.sub(pattern, repl, page, flags=re.S)
                 segments += read_text(page.encode("utf-8")) if re.search(r"\.txt(\.gz)?$", path) else read_html(page.encode("utf-8"))
         elif "sources" in entry:
             segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))

@@ -148,7 +148,7 @@ def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
             "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
-            "help", "daily", "extra_source", "works", "book", "category")
+            "help", "daily", "extra_source", "works", "book", "category", "volumes")
     d = {k: m[k] for k in keys if k in m}
     d.update({k: m[k] for k in CREDIT_KEYS if m.get(k)})
     r = rights_for(m)

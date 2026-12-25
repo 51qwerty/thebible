@@ -63,7 +63,9 @@ export default {
     host.append(out);
 
     const credit = () => el('p', { class: 'muted', ...textAttrs() }, `${it.name}. ${it.attribution || ''} ${it.license ? `Licence: ${it.license}.` : ''}`,
-      it.source_url ? [' ', el('a', { href: it.source_url, target: '_blank', rel: 'noopener' }, tr('Source'))] : '');
+      it.source_url ? [' ', el('a', { href: it.source_url, target: '_blank', rel: 'noopener' }, tr('Source'))] : '',
+      // a collection in several volumes also links each volume's own page
+      ...(it.volumes || []).flatMap((v) => [' · ', el('a', { href: v.url, target: '_blank', rel: 'noopener' }, v.title)]));
     const caveat = () => (it.caveat ? el('p', { class: 'basis', ...textAttrs() }, it.caveat) : '');
 
     async function loadIndex() {

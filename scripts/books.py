@@ -380,7 +380,7 @@ def pages_of(blocks, b):
             subject = heads[1] if len(heads) > 1 else chunk[len(heads)][1]
             if isinstance(subject, str) and len(subject) < 90 and not subject.isdigit():
                 title = f"{title.rstrip('.')}. {subject.lstrip('>')}"
-        title = titled(title.rstrip(" .:"))
+        title = titled(" ".join(title.split()).rstrip(" .:"))
         out.append({"title": title[:120], "words": [],
                     "blocks": [["h", v] if k in HEADINGS else [k, v] for k, v in chunk]})
     return out

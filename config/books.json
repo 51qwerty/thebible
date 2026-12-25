@@ -756,7 +756,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "hurlbut-life-of-christ",
@@ -774,7 +775,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "newton-life-of-jesus-3",
@@ -791,7 +793,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "trotter-christ-life",
@@ -808,7 +811,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "gaebelein-lord-of-glory",
@@ -825,7 +829,8 @@
    "split": [
     "h1"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "spurgeon-wicket-gate",
@@ -849,7 +854,8 @@
      "Any book in this Catalogue sent postage prepaid on receipt of the price.",
      null
     ]
-   ]
+   ],
+   "cell_lines": true
   },
   {
    "id": "torrey-succeed",
@@ -873,7 +879,8 @@
      "Book catalogue",
      null
     ]
-   ]
+   ],
+   "cell_lines": true
   },
   {
    "id": "ryle-practical-religion",
@@ -891,7 +898,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "baltimore-catechism-1",
@@ -942,7 +950,8 @@
     "h1",
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "bunyan-holy-war",
@@ -960,7 +969,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "bunyan-grace-abounding",
@@ -979,7 +989,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "augustine-confessions",
@@ -997,7 +1008,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "imitation-of-christ",
@@ -1053,7 +1065,8 @@
     "h2"
    ],
    "page_chars": 40000,
-   "ends_with": "But, blessed be His name, my mighty God is in the rear as well as my foe. “Goodness and mercy shall follow me!” No hound can break through that defence. Between me and my guilt there is the infinite love of the Lord. The loving Lord will not permit my past to destroy my soul. I may sorrow for my past, but my very sorrow shall be a minister of moral and spiritual health. My Lord is Lord of the past as well as of the morrow, and so to-day “I will trust and not be afraid.”"
+   "ends_with": "But, blessed be His name, my mighty God is in the rear as well as my foe. “Goodness and mercy shall follow me!” No hound can break through that defence. Between me and my guilt there is the infinite love of the Lord. The loving Lord will not permit my past to destroy my soul. I may sorrow for my past, but my very sorrow shall be a minister of moral and spiritual health. My Lord is Lord of the past as well as of the morrow, and so to-day “I will trust and not be afraid.”",
+   "cell_lines": true
   },
   {
    "id": "moody-quiet-hour",
@@ -1071,7 +1084,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "bounds-purpose-in-prayer",
@@ -1089,7 +1103,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "gordon-quiet-talks-prayer",
@@ -1108,7 +1123,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "havergal-kept",
@@ -1126,7 +1142,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "muller-answers-to-prayer",
@@ -1144,7 +1161,8 @@
     "h2",
     "h4"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "boyd-machen-brief-history",
@@ -1162,7 +1180,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "hurlbut-bible-atlas",
@@ -1181,7 +1200,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "mortimer-peep-of-day",
@@ -1200,7 +1220,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "lathbury-story-of-bible",
@@ -1218,7 +1239,8 @@
    "split": [
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "pollard-young-folks-bible",
@@ -1236,7 +1258,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "hurlbut-bible-lessons",
@@ -1254,7 +1277,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "good-shepherd-life-of-christ",
@@ -1271,7 +1295,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "watts-divine-songs",
@@ -1305,7 +1330,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "yonge-chosen-people",
@@ -1356,7 +1382,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "greenleaf-testimony",
@@ -1396,7 +1423,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "paley-evidences",
@@ -1431,7 +1459,8 @@
     "h1",
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "taylor-retrospect",
@@ -1449,7 +1478,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "paton-autobiography",
@@ -1469,7 +1499,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "brainerd-life",
@@ -1488,7 +1519,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "foxe-martyrs",
@@ -1507,7 +1539,8 @@
    "split": [
     "h2"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "brownlie-greek-hymns",
@@ -1526,7 +1559,8 @@
     "h2",
     "h4"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   },
   {
    "id": "keble-christian-year",
@@ -1545,7 +1579,8 @@
     "h2",
     "h3"
    ],
-   "page_chars": 40000
+   "page_chars": 40000,
+   "cell_lines": true
   }
  ]
 }

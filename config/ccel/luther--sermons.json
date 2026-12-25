@@ -1,0 +1,11 @@
+{
+ "work": "luther/sermons",
+ "work_url": "https://ccel.org/ccel/luther/sermons",
+ "file_url": "https://ccel.org/ccel/luther/sermons.xml",
+ "sha256": "146c7e8324f23c40e70cae0639ae25185323ad9e4b9d9ad6b7bf4439fde8b82e",
+ "bytes": 231518,
+ "rights": "",
+ "tier": "B",
+ "date_fetched": "2026-12-25",
+ "tier_b_confirmation": "Owner, 2026-12-25: CCEL has given permission and asks for references back to its site; this covers works whose rights field is empty."
+}

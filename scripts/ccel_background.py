@@ -53,10 +53,10 @@ SERIES.update({
                                  "Irenaeus, translated by J. Armitage Robinson", "The Demonstration of the Apostolic Preaching", "1920",
                                  "Irenaeus's short summary of the apostles' teaching (second century), in J. Armitage Robinson's translation. Not part of the Bible."),
     "ccel-schaff-history": {
-        "works": ["schaff/hcc1", "schaff/hcc2"], "order": 7, "name": "Schaff: History of the Christian Church", "short": "Schaff History",
-        "author": "Philip Schaff", "title": "History of the Christian Church, volumes 1 and 2", "years": "first published 1882, revised editions",
+        "works": [f"schaff/hcc{n}" for n in range(1, 9)], "order": 7, "name": "Schaff: History of the Christian Church", "short": "Schaff History",
+        "author": "Philip Schaff", "title": "History of the Christian Church, volumes 1 to 8", "years": "first published 1858-1892, revised editions",
         "url": f"{ccel.HOST}/ccel/schaff",
-        "description": "Philip Schaff's history of the apostolic and ante-Nicene church, to the year 325. Not part of the Bible.",
+        "description": "Philip Schaff's history of the Christian church, from the apostles to the Reformation. Not part of the Bible.",
     },
     "ccel-robertson": single("robertson/history", 8, "Robertson: Sketches of Church History", "Robertson", "J. C. Robertson",
                              "Sketches of Church History, from AD 33 to the Reformation", "1904",

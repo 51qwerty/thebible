@@ -581,7 +581,7 @@ def cmd_notices(a):
             "are left out; the sermons' wording is unchanged.", ""]
     out += [f"- **{m['name']}** (`{m['id']}`). {m['license']}. {m['attribution']} Source: {m['source_url']}" for m in books]
     books = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("sermon/*/meta.json"))]
-    out += ["", "## German sermons from Wikisource", "",
+    out += ["", "## German, Portuguese and French sermons from Wikisource", "",
             "Each page's HTML is kept unchanged in `sources/wikisource-sermons/`, pinned by SHA-256 in `config/wikisource-sermons.json` "
             "(`scripts/wikisource_sermons.py`). Wikisource's page numbers, navigation and editors' notes are left out; the sermons' "
             "wording is as the page shows it. The works are public domain by age; Wikisource offers its pages under CC BY-SA 4.0.", ""]

@@ -1,0 +1,18 @@
+{
+  "id": "bossuet-sermons",
+  "type": "sermon",
+  "lang": "fr",
+  "name": "Bossuet: Sermons",
+  "short": "Bossuet",
+  "order": 69,
+  "description": "Trois sermons prêchés à la cour, dans l’édition d’Henri Brémond.",
+  "category": "Catholic",
+  "license": "Public domain",
+  "attribution": "Jacques-Bénigne Bossuet, Textes choisis et commentés par H. Brémond, tome 1 (1913). Text from the French Wikisource, checked against the scans there. Public domain: Bossuet died in 1704 and Brémond in 1933.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://fr.wikisource.org/wiki/Sermon_sur_la_mort",
+  "source": "Wikisource",
+  "source_url": "https://fr.wikisource.org/wiki/Sermon_sur_la_mort",
+  "managed": "wikisource"
+}

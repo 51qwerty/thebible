@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""German sermons from Wikisource -> content/sermon/<id>/, in the shape the sermon viewer reads. Standard library only.
+"""German, Portuguese and French sermons from Wikisource -> content/sermon/<id>/, in the shape the sermon viewer reads. Standard library only.
 
     python3 scripts/wikisource_sermons.py fetch      keep each page's HTML, unmodified (gzip), under sources/wikisource-sermons/
     python3 scripts/wikisource_sermons.py convert    sources/ -> content/sermon/<id>/
     python3 scripts/verify/wikisource_sermons.py     compare the content with the raw files, with a separate reader
 
 config/wikisource-sermons.json lists the works and, for each sermon, its page. Only pages Wikisource marks "fertig"
-(proofread twice against the scan) are listed. The text is what the page shows: Wikisource's page numbers, navigation
+(proofread twice against the scan) are listed from the German
+Wikisource; from the Portuguese and French ones, sermons whose scan pages are all marked proofread or validated. The text is what the page shows: Wikisource's page numbers, navigation
 hidden spacers and the notes Wikisource's editors added
-(their "Anmerkungen (Wikisource)") are left out; the book's own footnotes are kept. A page that is a whole small book begins with its title pages: "start" and "stop" in
+(their "Anmerkungen (Wikisource)"; on the Portuguese pages,
+readers' notes) are left out, as are a modern editor's notes where the config says "editor_notes"; the book's own footnotes are kept. A page that is a whole small book begins with its title pages: "start" and "stop" in
 the config say where the sermon begins and ends (regular expressions on a block's text). Italics are *marked*, a literal
 asterisk is written U+2217. A footnote keeps its mark and is given after its paragraph. Nothing is reworded.
 """
@@ -38,11 +40,12 @@ BLOCK = {"p", "div", "blockquote", "h1", "h2", "h3", "h4", "h5", "h6", "table", 
 HIDE = re.compile(r"display:\s*none|visibility:\s*hidden|font-size:\s*1%")  # the last: a spacer dot, too small to see
 # A page number in the margin is a <div> standing inside the paragraph: taken out first, or the parser would end the paragraph
 MARGIN = re.compile(r'<div [^>]*class="PageNumber"[^>]*>(?:(?!<div).)*?</div>', re.S)
-CLASSES = ("PageNumber", "ws-noexport", "noprint", "mw-cite-backlink", "mw-empty-elt")
+CLASSES = ("PageNumber", "ws-noexport", "noprint", "mw-cite-backlink", "mw-empty-elt",
+           "mw-editsection")
 
 
-def page_url(title):
-    return "https://de.wikisource.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe="/:(),!'")
+def page_url(title, lang="de"):
+    return f"https://{lang}.wikisource.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"), safe="/:(),!'")
 
 
 def file_of(title):
@@ -86,11 +89,31 @@ def find(node, test):
     return None
 
 
-def blocks_of(data):
+# A note a Wikisource reader added, on the Portuguese pages
+READER_NOTE = "Nota de usu\u00e1rio da Wikisource"
+NOTE_ITEM = re.compile(r'<li [^>]*id="(cite_note[^"]*)".*?</li>', re.S)
+
+
+def without_reader_notes(page):
+    """The page without those notes and the marks that point to them; the book's own footnotes stay."""
+    ids = {m[1] for m in NOTE_ITEM.finditer(page) if READER_NOTE in m[0]}
+    page = re.sub(r'<sup [^>]*class="[^"]*reference[^>]*>.*?</sup>',
+                  lambda m: "" if any(f'href="#{i}"' in m[0] for i in ids) else m[0], page, flags=re.S)
+    return NOTE_ITEM.sub(lambda m: "" if m[1] in ids else m[0], page)
+
+
+# the footnotes and their marks
+ALL_NOTES = re.compile(r'<sup [^>]*class="[^"]*reference[^>]*>.*?</sup>|<ol [^>]*class="[^"]*references[^>]*>.*?</ol>', re.S)
+
+
+def blocks_of(data, notes_too=True):
     """[[kind, (level,) text]] of one page, footnotes after the paragraphs that carry them."""
     tree = Tree()
-    tree.feed(MARGIN.sub("", data.decode("utf-8")))
-    top = find(tree.root, lambda n: n.has("mw-parser-output"))
+    page = without_reader_notes(data.decode("utf-8"))
+    tree.feed(MARGIN.sub("", page if notes_too else ALL_NOTES.sub("", page)))
+    # the text's own box: the page's quality badge is a "mw-parser-output" too
+    content = find(tree.root, lambda n: n.a.get("id") == "mw-content-text") or tree.root
+    top = find(content, lambda n: n.has("mw-parser-output"))
     footnotes, out = {}, []
 
     def emit(kind, level, run):
@@ -199,8 +222,10 @@ def key(s):
 
 
 def convert_page(spec, data):
-    whole = blocks_of(data)
+    whole = blocks_of(data, not spec.get("editor_notes"))
     blocks = cut(whole, spec)
+    # the Portuguese pages give a part's number twice, as a heading and again centred below it: keep one
+    blocks = [b for i, b in enumerate(blocks) if not (b[0] == "h" and i + 1 < len(blocks) and key(blocks[i + 1][-1]) == key(b[-1]))]
     title = spec.get("title")
     heads = [i for i, b in enumerate(blocks[:4]) if b[0] == "h"]
     if not title and heads:
@@ -210,6 +235,8 @@ def convert_page(spec, data):
     ref, osis = passage(blocks[:6])
     if not osis and spec.get("start"):  # a small book names its text on the title page, which is left out
         ref, osis = passage(whole[:14])
+    if spec.get("osis"):  # a text the reader above cannot read (Roman numerals, the Vulgate's Psalm numbers)
+        ref, osis = spec["ref"], spec["osis"]
     return {"title": title, "ref": ref, "osis": osis, "quote": None, "blocks": blocks}
 
 
@@ -234,7 +261,7 @@ def fetch():
             if path.exists():
                 raw(spec)
                 continue
-            request = urllib.request.Request(page_url(spec["page"]), headers={"User-Agent": AGENT})
+            request = urllib.request.Request(page_url(spec["page"], work.get("lang", "de")), headers={"User-Agent": AGENT})
             while True:
                 try:
                     with urllib.request.urlopen(request, timeout=60) as r:
@@ -252,11 +279,15 @@ def fetch():
 
 
 def meta_of(sid, work):
-    page = page_url(work["home"])
-    return {"id": sid, "type": "sermon", "lang": "de", **{k: work[k] for k in ("name", "short", "order", "description", "category")},
+    lang = work.get("lang", "de")
+    page = page_url(work["home"], lang)
+    language, checked = {"de": ("German", "proofread against the scans there"),
+                         "pt": ("Portuguese", "checked against the scans there"),
+                         "fr": ("French", "checked against the scans there")}[lang]
+    return {"id": sid, "type": "sermon", "lang": lang, **{k: work[k] for k in ("name", "short", "order", "description", "category")},
             "license": "Public domain",
-            "attribution": f"{work['author']}, {work['title']} ({work['year']}). Text from the German Wikisource, proofread "
-                           f"against the scans there. Public domain: {work['why_pd']}.",
+            "attribution": f"{work['author']}, {work['title']} ({work['year']}). Text from the {language} Wikisource, {checked}. "
+                           f"Public domain: {work['why_pd']}.",
             "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
             "via": "Wikisource", "via_url": page, "source": "Wikisource", "source_url": page, "managed": "wikisource"}
 

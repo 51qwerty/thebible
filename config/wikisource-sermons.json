@@ -1332,6 +1332,119 @@
      "title": "Predigt, gehalten am 7. Sonntag nach Trinitatis 1882"
     }
    ]
+  },
+  "vieira-sermoes": {
+   "lang": "pt",
+   "name": "Vieira: Sermões",
+   "short": "Vieira",
+   "order": 68,
+   "description": "Três sermões do padre António Vieira, na edição de Lisboa de 1854.",
+   "category": "Catholic",
+   "author": "António Vieira",
+   "title": "Sermões do padre Antonio Vieira",
+   "home": "Sermões do padre Antonio Vieira/Sermão da Sexagesima",
+   "year": "Lisboa, 1854",
+   "why_pd": "Vieira died in 1697",
+   "pages": [
+    {
+     "page": "Sermão pelo Bom Sucesso das Armas de Portugal contra as de Holanda (1640)",
+     "sha256": "e3f263e7dbea1b4f3f26a288f61f2e84973bc4444cd845147acb037d84527b47",
+     "start": "^Prégado",
+     "ref": "Psal. 43",
+     "osis": [
+      "Ps.44"
+     ]
+    },
+    {
+     "page": "Sermão de Santo António (1654)",
+     "sha256": "f9f0dc9c2a2e835d51b2d22c7f4b94ff331e0a8ec280732d326438caf7bcd4d5",
+     "start": "^Prégado"
+    },
+    {
+     "page": "Sermões do padre Antonio Vieira/Sermão da Sexagesima",
+     "sha256": "2274f433b5ff0b946e9ad52fb3dbb6f7cf94d5558a1711031d5e3275cccac649",
+     "start": "^Prégado",
+     "title": "Sermão da Sexagesima",
+     "ref": "Luc. VIII",
+     "osis": [
+      "Luke.8"
+     ]
+    }
+   ]
+  },
+  "bossuet-sermons": {
+   "lang": "fr",
+   "name": "Bossuet: Sermons",
+   "short": "Bossuet",
+   "order": 69,
+   "description": "Trois sermons prêchés à la cour, dans l’édition d’Henri Brémond.",
+   "category": "Catholic",
+   "author": "Jacques-Bénigne Bossuet",
+   "title": "Textes choisis et commentés par H. Brémond, tome 1",
+   "home": "Sermon sur la mort",
+   "year": "1913",
+   "why_pd": "Bossuet died in 1704 and Brémond in 1933",
+   "pages": [
+    {
+     "page": "Sermon sur l’ambition",
+     "sha256": "ad0b2732a5876c522acfdd6f19008e8d0dabf5c177968909b0b26739780e5276",
+     "title": "Sermon sur l’ambition",
+     "start": "^Jesus ergo, cum cognovisset",
+     "ref": "Joan., vi, 15",
+     "osis": [
+      "John.6.15"
+     ],
+     "editor_notes": true
+    },
+    {
+     "page": "Sermon sur la mort",
+     "sha256": "0cd142080c9eb1d7891616691a02975a75e2c4bc46d74a3df0facf523db71743",
+     "title": "Sermon sur la mort",
+     "start": "^Domine, veni et vide",
+     "ref": "Joan., XI., 34",
+     "osis": [
+      "John.11.34"
+     ],
+     "editor_notes": true
+    },
+    {
+     "page": "Sermon sur l’endurcissement",
+     "sha256": "af2f4ab74ff1c7fd1d012acc173ab2c5fd73c635d4efa8b9b3c1abed05dcd266",
+     "title": "Sermon sur l’endurcissement",
+     "start": "^Hora est jam nos",
+     "ref": "Rom., XIII, 11",
+     "osis": [
+      "Rom.13.11"
+     ],
+     "stop": "^Quelques-unes des principales oraisons",
+     "editor_notes": true
+    }
+   ]
+  },
+  "massillon-sermons": {
+   "lang": "fr",
+   "name": "Massillon: Sermon sur le petit nombre des élus",
+   "short": "Massillon",
+   "order": 70,
+   "description": "Le sermon pour le lundi de la troisième semaine de Carême.",
+   "category": "Catholic",
+   "author": "Jean-Baptiste Massillon",
+   "title": "Sermons et morceaux choisis",
+   "home": "Sur le petit nombre des élus (Massillon)",
+   "year": "1848",
+   "why_pd": "Massillon died in 1742",
+   "pages": [
+    {
+     "page": "Sur le petit nombre des élus (Massillon)",
+     "sha256": "c0d060ef09bdae17c4d8ec65385ac1fdc2e42428f2d5fdda82f45e900dd0da1c",
+     "title": "Sur le petit nombre des élus",
+     "start": "^Multi leprosi",
+     "ref": "Luc., c. 4, v, 27",
+     "osis": [
+      "Luke.4.27"
+     ]
+    }
+   ]
   }
  }
 }

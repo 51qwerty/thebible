@@ -4,7 +4,7 @@ importer's tree).
 
 The page is cut into the pieces that stand between block tags. Ignoring white space and asterisks, a sermon's
 paragraphs must be that many pieces in a row, so none is split, joined, changed or left out. The only pieces that may
-be passed over are the title again, and empty ones. Footnotes must be the page's own, and Wikisource's editors' notes
+be passed over are the title again, a part's number given twice, and empty ones. Footnotes must be the page's own, and Wikisource's editors' notes
 must not appear. References must be real verses.
 
     python3 scripts/verify/wikisource_sermons.py [-v]
@@ -57,7 +57,7 @@ class Pieces(HTMLParser):
         margin = "PageNumber" in classes  # stands inside a paragraph without ending it
         unseen = re.search(r"display:\s*none|visibility:\s*hidden|font-size:\s*1%", style)
         skip = (margin or bool(unseen) or tag in ("style", "script") or a.get("id") == "textdaten"
-                or bool({"ws-noexport", "noprint", "mw-cite-backlink", "mw-empty-elt"} & set(classes))
+                or bool({"ws-noexport", "noprint", "mw-cite-backlink", "mw-empty-elt", "mw-editsection"} & set(classes))
                 or (tag == "sup" and "reference" in classes and '"group":"WS"' in (a.get("data-mw") or "")))
         if tag in BREAKS and not margin and "display:none" not in style.replace(" ", "") and not self.state("skip"):
             self.cut()
@@ -96,7 +96,15 @@ def main(verbose=False):
                 bad.append(f"{where}: its page is not under sources/")
                 continue
             page = Pieces()
-            page.feed(gzip.decompress(files[spec["sha256"]].read_bytes()).decode("utf-8"))
+            text = gzip.decompress(files[spec["sha256"]].read_bytes()).decode("utf-8")
+            # a Portuguese reader's notes are not the book's: take out each one and its mark
+            for item in re.findall(r'(?s)<li [^>]*id="cite_note[^"]*".*?</li>', text):
+                if "Nota de usu\u00e1rio da Wikisource" in item:
+                    ident = re.search(r'id="(cite_note[^"]*)"', item)[1]
+                    text = re.sub(r'(?s)<sup [^>]*>(?:(?!</sup>).)*href="#' + re.escape(ident) + r'".*?</sup>', "", text.replace(item, ""))
+            if spec.get("editor_notes"):  # all its notes are a modern editor's: none of them, and no mark
+                text = re.sub(r'(?s)<sup [^>]*class="[^"]*reference[^>]*>.*?</sup>|<ol [^>]*class="[^"]*references.*?</ol>', "", text)
+            page.feed(text)
             page.close()
             page.cut()
             pieces = page.pieces
@@ -120,7 +128,8 @@ def main(verbose=False):
                 while j < len(body) and i < len(pieces):
                     if pieces[i] == body[j]:
                         j += 1
-                    elif letters(pieces[i]) != title and "Anmerkungen(Wikisource)" not in pieces[i]:
+                    elif (letters(pieces[i]) != title and "Anmerkungen(Wikisource)" not in pieces[i]
+                          and pieces[i] != pieces[i - 1]):  # a part's number given twice
                         break
                     i += 1
                 if best is None or j > best[0]:

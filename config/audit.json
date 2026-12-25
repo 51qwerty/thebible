@@ -801,6 +801,31 @@
     "sources/wikisource-sermons/zwei-predigten-vom-sel-missionsinspektor-johannes-deinzer-eb49e5ab.html.gz"
    ]
   },
+  "sermon/vieira-sermoes": {
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "html_remove": ["<li [^>]*id=\"cite_note(?:(?!</li>).)*?Nota de usuário da Wikisource.*?</li>", "\\A.*?(?=<div[^>]*mw-parser-output)", "<div class=\"printfooter\".*\\Z"],
+   "sources": [
+    "sources/wikisource-sermons/serm-o-pelo-bom-sucesso-das-armas-de-portugal-contra-as-de-holanda-1640-79702c4e.html.gz",
+    "sources/wikisource-sermons/serm-o-de-santo-ant-nio-1654-8c7f285d.html.gz",
+    "sources/wikisource-sermons/serm-es-do-padre-antonio-vieira-serm-o-da-sexagesima-2db9e564.html.gz"
+   ]
+  },
+  "sermon/bossuet-sermons": {
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "html_remove": ["<sup [^>]*class=\"[^\"]*reference[^>]*>.*?</sup>", "<ol [^>]*class=\"[^\"]*references[^>]*>.*?</ol>", "<span class=\"mw-editsection\">.*?</span></span>", "\\A.*?(?=<div[^>]*mw-content-ltr)", "<div class=\"printfooter\".*\\Z"],
+   "sources": [
+    "sources/wikisource-sermons/sermon-sur-l-ambition-1b5291ba.html.gz",
+    "sources/wikisource-sermons/sermon-sur-la-mort-b6557774.html.gz",
+    "sources/wikisource-sermons/sermon-sur-l-endurcissement-bcc23f7c.html.gz"
+   ]
+  },
+  "sermon/massillon-sermons": {
+   "html_replace": [["<hr\\b[^>]*>", "<br/>"]],
+   "html_remove": ["\\A.*?(?=<div[^>]*mw-content-ltr)", "<div class=\"printfooter\".*\\Z"],
+   "sources": [
+    "sources/wikisource-sermons/sur-le-petit-nombre-des-lus-massillon-4d0f9df2.html.gz"
+   ]
+  },
   "lexica/abbott-smith": {
    "sources": [
     "sources/lexica/abbott-smith.tei.xml.gz"

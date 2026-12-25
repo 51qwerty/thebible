@@ -9,6 +9,7 @@ def david(site):
     site.study_full()
     pane = site.pane("people")
     box = pane.locator("input[type=search]")
+    expect(pane.locator(".plist button").first).to_be_visible()  # the names have arrived; before that, Enter does nothing
     box.fill("David")
     box.press("Enter")
     expect(pane.locator(".family")).to_be_visible()

@@ -1,6 +1,7 @@
 """The one-command test runner (tests/browser/run.py), without a browser or a network."""
 import contextlib
 import io
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -36,6 +37,25 @@ class Verdict(unittest.TestCase):
 
     def test_pass(self):
         self.assertEqual(self.finish("PASS"), 0)
+
+
+class ChangedFolder(unittest.TestCase):
+    def test_a_switch_and_back_is_noticed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            def git(*args):
+                subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                                *args], cwd=folder, check=True, capture_output=True)
+            git("init", "-q")
+            git("commit", "-q", "--allow-empty", "-m", "one")
+            before = run.checkout_state(folder)
+            report = run.Report()
+            with contextlib.redirect_stdout(io.StringIO()):
+                run.check_unchanged(report, before, folder)
+                self.assertEqual(report.lines, [])
+                git("switch", "-q", "-c", "other")
+                git("switch", "-q", "-")
+                run.check_unchanged(report, before, folder)
+            self.assertEqual(report.count("NOT RUN"), 1)
 
 
 class Addresses(unittest.TestCase):

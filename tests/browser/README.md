@@ -15,6 +15,8 @@ It runs, in order:
 
 It ends with `RESULT: PASS`, `FAIL` or `INCOMPLETE` (something could not run). A failed browser check leaves a screenshot in `test-results/`.
 
+Stage's "STAGE" badge is hidden while the checks run, because production has none.
+
 The checks come from your folder, so test stage from the commit stage was built from (usually an up-to-date `main`). The run says so when the two differ.
 
 Other ways to run it:
@@ -26,7 +28,9 @@ scripts/test_site.sh --list                      # what is checked
 scripts/test_site.sh local                       # site/ in this folder, after scripts/build.py
 ```
 
-The setup is for Debian or Ubuntu and keeps everything in `~/.cache/thebible-test`. Node is only needed for the JavaScript tests.
+The setup is for Debian or Ubuntu and keeps everything in `~/.cache/thebible-test`. Node is only needed for the JavaScript tests and the few Python tests that run them; without it they are reported as not run.
+
+Leave the folder alone while it runs: if it is switched or updated meanwhile, the result is INCOMPLETE and the run should be repeated.
 
 ## Adding a test
 

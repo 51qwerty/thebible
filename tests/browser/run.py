@@ -25,6 +25,14 @@ RESULTS = ROOT / "test-results"  # screenshots of failures
 ADDRESSES = Path.home() / ".config" / "thebible-test" / "addresses.json"  # never committed
 TIMEOUT_MS = 30_000
 
+# Stage wears a fixed "STAGE" badge in a corner, which production does not have. It lies over whatever is scrolled there
+# (the end of the Library), so the checks put it away and see the page as production's readers do.
+NO_STAGE_BADGE = """document.addEventListener('DOMContentLoaded', () => {
+  const style = document.createElement('style');
+  style.textContent = '.envtag { display: none !important; }';
+  document.head.append(style);
+});"""
+
 # Looked for on the page after every check, whatever it tested.
 EVERY_PAGE = """() => {
   const faults = [];
@@ -133,8 +141,21 @@ def code_tests(report):
         if node:
             command(report, f"tests/{path.name}", [node, str(path)])
     if not node:
-        report.add("NOT RUN", "JavaScript tests (tests/*.test.mjs)", "Node is not installed on this computer.")
+        report.add("NOT RUN", "JavaScript tests (tests/*.test.mjs)", "Node is not installed on this computer, so the Python tests that need it are skipped too."
+                   " On Debian or Ubuntu: sudo apt install nodejs")
     command(report, "Every text is cited and licensed (scripts/check_sources.py)", [plain_python(), "scripts/check_sources.py"])
+
+
+def checkout_state(folder=ROOT):
+    """The last time this folder's checkout moved (a switch, pull or commit), even if it has since moved back."""
+    done = subprocess.run(["git", "reflog", "-n", "1", "--date=unix", "HEAD"], cwd=folder, capture_output=True, text=True)
+    return done.stdout.strip()
+
+
+def check_unchanged(report, before, folder=ROOT):
+    if checkout_state(folder) != before:
+        report.add("NOT RUN", "A run on an unchanged folder", "This folder was switched or updated while the tests ran, so the"
+                   " results above may mix two versions.\nRun the tests again when nothing else is using it.")
 
 
 def published_files(report, base):
@@ -156,11 +177,18 @@ def say_version(base):
               " than the site will fail; check out the matching commit to compare like with like.")
 
 
+def shorten(text):
+    """The start of an error says what was waited for; the end of Playwright's log says why it could not be done."""
+    lines = text.splitlines()
+    return "\n".join(lines if len(lines) <= 14 else [*lines[:6], "...", *lines[-7:]])
+
+
 def one_check(browser, base, spec, size):
     """Run one check in a new browser context. Returns the list of what went wrong."""
     from kit import SIZES, Site
     context = browser.new_context(locale=spec["locale"], service_workers="allow" if spec["offline_copy"] else "block", **SIZES[size])
     context.set_default_timeout(TIMEOUT_MS)
+    context.add_init_script(NO_STAGE_BADGE)
     page = context.new_page()
     faults = []
     origin = "{0.scheme}://{0.netloc}".format(urlsplit(base))
@@ -172,7 +200,7 @@ def one_check(browser, base, spec, size):
         faults += page.evaluate(EVERY_PAGE)
     except Exception as error:
         text = re.sub(r"\x1b\[[0-9;]*m", "", str(error)).strip()
-        faults.insert(0, "\n".join(text.splitlines()[:8]) or type(error).__name__)
+        faults.insert(0, shorten(text) or type(error).__name__)
     if faults:
         RESULTS.mkdir(exist_ok=True)
         shot = RESULTS / f"{spec['id']}-{size}.png"
@@ -238,12 +266,15 @@ def main(argv=None):
         base = base if base.endswith("/") else base + "/"
 
     report = Report()
+    before = checkout_state()
+    load_checks()  # now, so that a change to this folder during the slow tests cannot take them away
     if not (a.browser_only or a.word):
         code_tests(report)
         if a.target != "local":
             published_files(report, base)
     say_version(base)
     browser_checks(report, base, a.word, a.size)
+    check_unchanged(report, before)
     return report.finish()
 
 

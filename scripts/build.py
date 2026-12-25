@@ -695,10 +695,17 @@ def build_manuscript(m):
     return public(m, h=h.hexdigest()[:8], **extra)
 
 
+# Editorial notes inside a usage list, which are not renderings ("[as such unrepresented in English]").
+USAGE_NOTE = re.compile(r"\[(?:as such unrepresented in english|doubtful\.?|defective plural)\]")
+# An idiom ("×", or "X" in the Greek list) or a word joined with others ("+"): the word is only part of the rendering.
+USAGE_IDIOM = re.compile(r"[×+]|(?:^|\s)x(?=\s)")
+
+
 def usage_heads(use):
     """Split a KJV usage string into (primary, weak) English rendering words.
-    Short parentheticals such as "God (gods)" are weak renderings; long ones are notes and are dropped."""
-    weak = []
+    Weak renderings are short parentheticals such as "God (gods)" (long ones are notes and are dropped),
+    then the words of idioms and joined phrases."""
+    weak, idiom = [], []
 
     def grab(m):
         for part in m.group(1).split(","):
@@ -709,9 +716,12 @@ def usage_heads(use):
                     weak.extend(ws)
         return " "
 
-    rest = re.sub(r"\(([^)]*)\)", grab, use.lower())
-    primary = list(dict.fromkeys(re.findall(r"[a-z]{2,}", rest)))
-    return primary, list(dict.fromkeys(w for w in weak if w not in primary))
+    rest = re.sub(r"\(([^)]*)\)", grab, USAGE_NOTE.sub(" ", use.lower()))
+    primary = []
+    for part in re.split(r"[,.;]", rest):
+        (idiom if USAGE_IDIOM.search(part) else primary).extend(re.findall(r"[a-z]{2,}", part))
+    primary = list(dict.fromkeys(primary))
+    return primary, list(dict.fromkeys(w for w in weak + idiom if w not in primary))
 
 
 # A tagged English text used to choose the short meaning of each Greek word. Its absence only makes glosses cruder.
@@ -777,7 +787,8 @@ def build_strongs(m):
         entries.setdefault((L, (n - 1) // SHARD), {})[sid] = {k: v for k, v in e.items() if v}
         if e.get("lemma"):
             lemmas[L][sid] = e["lemma"]
-        gloss[L][sid] = [g, e.get("xlit", ""), primary[:10], weak[:4]]
+        # every rendering: the list is alphabetical, so any cut drops common words ("word" for logos)
+        gloss[L][sid] = [g, e.get("xlit", ""), primary, weak]
         top[L] = max(top[L], n)
         for w in dict.fromkeys(primary + re.findall(r"[a-z]{2,}", g.lower())):
             rev.setdefault(w[:2], {}).setdefault(w, []).append(sid)

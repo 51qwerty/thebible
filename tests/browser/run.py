@@ -133,8 +133,21 @@ def code_tests(report):
         if node:
             command(report, f"tests/{path.name}", [node, str(path)])
     if not node:
-        report.add("NOT RUN", "JavaScript tests (tests/*.test.mjs)", "Node is not installed on this computer.")
+        report.add("NOT RUN", "JavaScript tests (tests/*.test.mjs)", "Node is not installed on this computer, so the Python tests that need it are skipped too."
+                   " On Debian or Ubuntu: sudo apt install nodejs")
     command(report, "Every text is cited and licensed (scripts/check_sources.py)", [plain_python(), "scripts/check_sources.py"])
+
+
+def checkout_state(folder=ROOT):
+    """The last time this folder's checkout moved (a switch, pull or commit), even if it has since moved back."""
+    done = subprocess.run(["git", "reflog", "-n", "1", "--date=unix", "HEAD"], cwd=folder, capture_output=True, text=True)
+    return done.stdout.strip()
+
+
+def check_unchanged(report, before, folder=ROOT):
+    if checkout_state(folder) != before:
+        report.add("NOT RUN", "A run on an unchanged folder", "This folder was switched or updated while the tests ran, so the"
+                   " results above may mix two versions.\nRun the tests again when nothing else is using it.")
 
 
 def published_files(report, base):
@@ -238,12 +251,15 @@ def main(argv=None):
         base = base if base.endswith("/") else base + "/"
 
     report = Report()
+    before = checkout_state()
+    load_checks()  # now, so that a change to this folder during the slow tests cannot take them away
     if not (a.browser_only or a.word):
         code_tests(report)
         if a.target != "local":
             published_files(report, base)
     say_version(base)
     browser_checks(report, base, a.word, a.size)
+    check_unchanged(report, before)
     return report.finish()
 
 

@@ -387,8 +387,13 @@ export default {
     }
     function placeMenu(m, btn) {
       const r = btn.getBoundingClientRect();
-      m.style.top = `${r.bottom + window.scrollY + 4}px`;
-      m.style.left = `${Math.max(8, Math.min(r.left + window.scrollX, window.innerWidth - m.offsetWidth - 8))}px`;
+      // Below the verse number when there is room, else moved up to stay on the screen, beside the number.
+      const under = document.querySelector('.top').getBoundingClientRect().bottom + 4;
+      const fits = r.bottom + 4 + m.offsetHeight <= window.innerHeight - 8;
+      const top = fits ? r.bottom + 4 : Math.max(under, window.innerHeight - m.offsetHeight - 8);
+      const left = fits ? r.left : r.right + 4;
+      m.style.top = `${top + window.scrollY}px`;
+      m.style.left = `${Math.max(8, Math.min(left + window.scrollX, window.innerWidth - m.offsetWidth - 8))}px`;
     }
     function submenu(m, btn, label, entries) {
       m.setAttribute('aria-label', label);

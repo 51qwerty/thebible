@@ -2,6 +2,7 @@
 // one page at a time.
 import { creditNodes } from '../core/credit.js';
 import { el, norm } from '../core/dom.js';
+import { crisisPage } from '../core/crisis.js';
 import { itemsOf, getGuide } from '../core/data.js';
 import { isRtl } from '../core/lang.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
@@ -16,6 +17,10 @@ import { tr, textAttrs } from '../core/i18n.js';
 export async function findTopic(text) {
   const q = norm(text).trim().replace(/\s+/g, ' ').replace(/^(help (with|for) |i am |i'm |feeling )/, '');
   if (!q) return null;
+  // said first, and without waiting for anything to load
+  const urgent = crisisPage(text);
+  const help = urgent && itemsOf('guide').find((i) => i.help);
+  if (help) return { item: help.id, page: urgent };
   for (const it of itemsOf('guide').filter((i) => i.help)) {
     try {
       const found = (await getGuide(it.id)).pages.find((p) => norm(p.title) === q || (p.words || []).includes(q));
@@ -67,7 +72,8 @@ export default {
       if (next) show(next.id); else contents();
     };
 
-    const matches = () => guide.pages.filter((p) => !q || [p.title, p.group, ...(p.words || [])].some((t) => norm(t).includes(q)));
+    const matches = () => guide.pages.filter((p) => !q || (item.help && p.id === crisisPage(q))
+      || [p.title, p.group, ...(p.words || [])].some((t) => norm(t).includes(q)));
     const review = () => (item.caveat ? el('p', { class: 'basis', ...textAttrs() }, item.caveat) : null);
     const notice = () => (guide.notice ? el('p', { class: 'muted', ...textAttrs() }, ...rich(ctx, guide.notice)) : null);
     const credit = () => el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, `${item.attribution || ''} ${item.license || ''}`));

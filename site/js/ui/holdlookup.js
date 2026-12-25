@@ -3,6 +3,7 @@ import { el } from '../core/dom.js';
 import { define, wordsIn } from '../core/wordlookup.js';
 import { getStrongs } from '../core/data.js';
 import * as bus from '../core/bus.js';
+import { runs, clipRuns, runNodes } from '../core/richtext.js';
 import { isPhone } from '../core/phone.js';
 import { openPop } from './wordpop.js';
 import { tr, trx, textAttrs, uiRtl } from '../core/i18n.js';
@@ -15,12 +16,14 @@ const CONTROLS = 'a, button, input, textarea, select, label, summary, .num, .wor
 const clip = (s, n = 600) => (s.length <= n ? s : `${s.slice(0, n).replace(/\s+\S*$/, '')}…`);
 
 // Dictionary entries, each dictionary named once above its own.
-export function entryNodes(entries, limit = 600) {
+export function entryNodes(entries, limit = 600, goto = null) {
   const out = [];
   let source = null;
   for (const e of entries.slice(0, 6)) {
     if (e.source !== source) { source = e.source; out.push(el('p', { class: 'wp-src muted' }, source)); }
-    out.push(el('p', { class: 'wp-def', dir: uiRtl() ? 'auto' : null }, el('strong', { translate: 'no' }, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ` ${clip(e.text, limit)}`));
+    out.push(el('p', { class: 'wp-def', dir: uiRtl() ? 'auto' : null }, el('strong', { translate: 'no' }, e.head), e.pos ? el('em', {}, ` ${e.pos}`) : null, ' ',
+      // a word list's senses (with a part of speech) are plain text; a printed dictionary marks emphasis and references
+      ...(e.pos ? [clip(e.text, limit)] : runNodes(clipRuns(runs(e.text), limit), goto))));
   }
   return out;
 }

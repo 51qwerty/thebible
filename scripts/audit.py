@@ -320,6 +320,17 @@ def read_text(data):
     return [re.sub(r"\n[ \t\r]*\n\s*", PARA, decode(data))]
 
 
+def read_wiki(data):
+    """Wikisource wikitext: a blank line or a heading ends a paragraph; the header template and links are markup."""
+    text = decode(data)
+    text = text[re.search(r"(?m)^=+ *\d", text).start():]
+    text = re.sub(r"\{\{[^{}]*\}\}", "", text)
+    text = re.sub(r"''\(?\[\[:la:[^\]]*\]\]\)?''\)?|\[\[(?:Category|[a-z]{2}):[^\]]*\]\]", "", text)
+    text = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", text).replace("''", "")
+    text = re.sub(r"(?m)^=+ *(.*?) *=+[ \t]*$", r"\n\1\n", text)
+    return [re.sub(r"\n[ \t\r]*\n\s*", PARA, text)]
+
+
 def unmarkdown(s):
     s = re.sub(r"<br\s*/?>", PARA, s)
     s = re.sub(r"<[^>]+>", "", s)
@@ -432,6 +443,8 @@ def read_bytes(name, data, numbered=None, betacode=False):
         return read_html(data)
     if suffix in ("md", "markdown"):
         return read_markdown(data)
+    if suffix == "wiki":
+        return read_wiki(data)
     if suffix in ("json", "jsonl"):
         return read_json(data, suffix == "jsonl")
     if suffix in ("tsv", "csv"):
@@ -998,10 +1011,11 @@ def audit_work(job):
         elif "html_remove" in entry:  # a web page: what is not the book's (page numbers, the site's own header) comes out first
             segments = []
             for path in entry["sources"]:
-                page = (ROOT / path).read_text(encoding="utf-8")
+                data = (ROOT / path).read_bytes()
+                page = decode(gzip.decompress(data) if path.endswith(".gz") else data)
                 for pattern in entry["html_remove"]:
                     page = re.sub(pattern, "", page, flags=re.S)
-                segments += read_html(page.encode("utf-8"))
+                segments += read_text(page.encode("utf-8")) if re.search(r"\.txt(\.gz)?$", path) else read_html(page.encode("utf-8"))
         elif "sources" in entry:
             segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))
         else:

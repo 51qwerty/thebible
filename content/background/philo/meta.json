@@ -1,0 +1,28 @@
+{
+ "id": "philo",
+ "type": "background",
+ "name": "Philo: Embassy to Gaius",
+ "short": "Philo",
+ "lang": "en",
+ "license": "CC BY-SA 4.0",
+ "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+ "share_alike": true,
+ "order": 3,
+ "description": "Philo of Alexandria, a Jewish writer of the first century, on his embassy to the emperor Caligula. Not part of the Bible.",
+ "attribution": "Philo of Alexandria. English: Charles Duke Yonge's translation (1855). Digital text: Open Greek and Latin, First1KGreek (https://github.com/OpenGreekAndLatin/First1KGreek), CC BY-SA 4.0.",
+ "source": "Perseus Digital Library and Open Greek and Latin (GitHub), CC BY-SA 4.0",
+ "source_url": "https://github.com/OpenGreekAndLatin/First1KGreek",
+ "repo_url": "https://github.com/OpenGreekAndLatin/First1KGreek",
+ "commit": "7e515cb79f2a3cab7ee9789c27ba7bd08ebb7888",
+ "caveat": "Background text. Not part of the Bible.",
+ "managed": "background",
+ "works": [
+  {
+   "id": "embassy",
+   "title": "On the Embassy to Gaius",
+   "langs": [
+    "en"
+   ]
+  }
+ ]
+}

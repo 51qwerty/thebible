@@ -69,6 +69,15 @@ ITEMS = {
             josephus("apion", "Against Apion", "tlg0526.tlg003"),
         ],
     },
+    "philo": {
+        "name": "Philo: Embassy to Gaius", "short": "Philo", "order": 3, "repo": F,
+        "description": "Philo of Alexandria, a Jewish writer of the first century, on his embassy to the emperor Caligula. Not part of the Bible.",
+        "attribution": ("Philo of Alexandria. English: Charles Duke Yonge's translation (1855). Digital text: Open Greek and Latin, "
+                        "First1KGreek (https://github.com/OpenGreekAndLatin/First1KGreek), CC BY-SA 4.0."),
+        "works": [
+            {"id": "embassy", "title": "On the Embassy to Gaius", "tlg": "tlg0018.tlg031", "files": {"en": (F, "1st1K-eng1")}},
+        ],
+    },
     "apostolic-fathers": {
         "name": "Apostolic Fathers", "short": "Fathers", "order": 2,
         "description": "Early Christian writings after the New Testament, in Kirsopp Lake's edition. Not part of the Bible.",
@@ -125,7 +134,7 @@ def fetch():
 
 
 # ---- convert --------------------------------------------------------------------------------------------------
-TRANSPARENT = {"placeName", "date", "name", "num", "label", "bibl", "term", "gloss", "soCalled", "said", "sic"}
+TRANSPARENT = {"placeName", "cit", "date", "name", "num", "label", "bibl", "term", "gloss", "soCalled", "said", "sic"}
 ITALIC_Q = {"emph", "foreign", "title"}
 PLAIN = {"p": "p", "head": "h", "del": "del", "foreign": "i", "emph": "i", "title": "i", "hi": "i", "mentioned": "i",
          "list": "list", "item": "item", "l": "l", "quote": "block"}
@@ -185,7 +194,7 @@ def convert_element(e, marks):
     if tag == "gap":
         return [["gap", e.get("rend") or "…"]]
     if tag == "milestone":
-        unit = {"Whiston_chapter": "c", "Whiston_section": "v"}[e.get("unit")]
+        unit = {"Whiston_chapter": "c", "Whiston_section": "v", "chapter": "c"}[e.get("unit")]
         return [["m", unit, e.get("n")]]
     kids = convert_kids(e, marks)
     if tag == "div" and e.get("type") == "textpart":
@@ -293,8 +302,8 @@ def convert():
                 "license": "CC BY-SA 4.0", "license_url": "https://creativecommons.org/licenses/by-sa/4.0/", "share_alike": True,
                 "order": item["order"], "description": item["description"], "attribution": item["attribution"],
                 "source": "Perseus Digital Library and Open Greek and Latin (GitHub), CC BY-SA 4.0",
-                "source_url": f"https://github.com/{REPOS[P][0]}", "repo_url": f"https://github.com/{REPOS[P][0]}",
-                "commit": REPOS[P][1], "caveat": NOT_SCRIPTURE, "managed": "background", "works": works}
+                "source_url": f"https://github.com/{REPOS[item.get('repo', P)][0]}", "repo_url": f"https://github.com/{REPOS[item.get('repo', P)][0]}",
+                "commit": REPOS[item.get("repo", P)][1], "caveat": NOT_SCRIPTURE, "managed": "background", "works": works}
         (folder / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"  {iid}: {len(works)} works")
 

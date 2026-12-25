@@ -41,6 +41,12 @@ def source(b):
 
 def raw_text(b):
     t = source(b).replace("\r", "")
+    if b["format"] == "wikitext":  # the section headings and paragraphs, under the label the config gives the page
+        t = t[re.search(r"(?m)^=+ *\d", t).start():]
+        t = re.sub(r"\{\{(PD|Pd|translation license|Translation license).*?\}\}", " ", t, flags=re.S)
+        t = re.sub(r"\[\[:?(Category|[a-z][a-z]):[^\]]*\]\]", " ", t)
+        t = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", t)
+        return b["label"] + " " + t
     if b["format"] == "glossary":
         t = re.search(r'<book id="GLO">(.*?)</book>', t, re.S)[1]
         t = t[t.index('sfm="ip"'):]
@@ -59,10 +65,12 @@ def raw_text(b):
     t = re.sub(r"\A[^<]*</pre>", " ", t)  # the rest of the digital edition's header
     t = re.sub(r"<(style|script)\b.*?</\1>", " ", t, flags=re.S | re.I)
     t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
-    t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
+    t = re.sub(r"<div[^>]*class=\s*[\"']pagenum[\"'][^>]*>.*?</div>", " ", t, flags=re.S)
+    t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
     t = re.sub(r"<([pP]|[hH]\d)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
     t = re.sub(r"</?(a|i|b|em|strong|span|small|big|sup|sub|u|font|abbr|cite|ins|del|tt|q)\b[^>]*>", "", t, flags=re.I)
-    t = re.sub(r"<[a-zA-Z/!?][^>]*>", " ", t)
+    # a tag, with any ">" inside a quoted value
+    t = re.sub(r"<[a-zA-Z/!?](?:=\s*\"[^\"]*\"|=\s*'[^']*'|[^>])*>", " ", t)
     return html.unescape(t)
 
 
@@ -78,9 +86,13 @@ def converted(b):
 def main():
     bad = 0
     for b in json.loads((ROOT / "config/books.json").read_text(encoding="utf-8"))["books"]:
-        want, got = raw_text(b), converted(b)
+        files = [b]
+        if b.get("volumes"):
+            files = [{**{k: v for k, v in b.items() if k != "volumes"}, **v, "id": f"{b['id']}-{n}"}
+                     for n, v in enumerate(b["volumes"], 1)]
+        want, got = " ".join(raw_text(f) for f in files), converted(b)
         want, got = letters(want), letters(got)
-        if b["format"] == "txt":  # a sidenote standing alone becomes a heading, so the word "Sidenote" is not compared
+        if any(f["format"] == "txt" for f in files):  # a sidenote standing alone becomes a heading, so the word "Sidenote" is not compared
             want, got = want.replace("sidenote", ""), got.replace("sidenote", "")
         for first, stop in b.get("leave_out", []):
             i = want.index(letters(first))

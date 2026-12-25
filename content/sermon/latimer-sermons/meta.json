@@ -1,0 +1,17 @@
+{
+  "id": "latimer-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Hugh Latimer: Sermons",
+  "short": "Latimer",
+  "order": 7,
+  "description": "Sermons of the English reformer Hugh Latimer.",
+  "category": "Anglican (English Reformation)",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "Hugh Latimer, Sermons (1529-1550). Text from the Christian Classics Ethereal Library, ccel.org/ccel/latimer/sermons. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/latimer/sermons",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/latimer/sermons",
+  "managed": "ccel"
+}

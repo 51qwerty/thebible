@@ -1,0 +1,49 @@
+{
+  "id": "south-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Robert South: Sermons",
+  "short": "South",
+  "order": 10,
+  "description": "Robert South's sermons, volumes 1 to 4, 6 and 7 of the Oxford edition of 1823.",
+  "category": "Anglican",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "Robert South, Sermons Preached Upon Several Occasions (1600s). Text from the Christian Classics Ethereal Library, ccel.org/ccel/south_robert. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/south_robert",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/south_robert",
+  "managed": "ccel",
+  "volumes": [
+    {
+      "title": "South, volume 1",
+      "url": "https://ccel.org/ccel/south_robert/sermons01",
+      "vol": 1
+    },
+    {
+      "title": "South, volume 2",
+      "url": "https://ccel.org/ccel/south_robert/sermons02",
+      "vol": 2
+    },
+    {
+      "title": "South, volume 3",
+      "url": "https://ccel.org/ccel/south_robert/sermons03",
+      "vol": 3
+    },
+    {
+      "title": "South, volume 4",
+      "url": "https://ccel.org/ccel/south_robert/sermons04",
+      "vol": 4
+    },
+    {
+      "title": "South, volume 6",
+      "url": "https://ccel.org/ccel/south_robert/sermons06",
+      "vol": 6
+    },
+    {
+      "title": "South, volume 7",
+      "url": "https://ccel.org/ccel/south_robert/sermons07",
+      "vol": 7
+    }
+  ]
+}

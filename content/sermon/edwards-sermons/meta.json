@@ -1,0 +1,17 @@
+{
+  "id": "edwards-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Jonathan Edwards: Select Sermons",
+  "short": "Edwards",
+  "order": 6,
+  "description": "Sermons of Jonathan Edwards.",
+  "category": "Congregationalist",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "Jonathan Edwards, Select Sermons (1700s). Text from the Christian Classics Ethereal Library, ccel.org/ccel/edwards/sermons. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/edwards/sermons",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/edwards/sermons",
+  "managed": "ccel"
+}

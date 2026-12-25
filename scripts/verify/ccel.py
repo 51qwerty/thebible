@@ -219,7 +219,7 @@ def raw_paragraphs(text):
         return ""
 
     body = re.sub(r"<note\b[^>]*?(?<!/)>(.*?)</note>", take, body, flags=re.S)
-    body = re.sub(r"<br\b[^>]*>(?:(?:\s|</?(?:span|b|i)\b[^>]*>)*<br\b[^>]*>)+", "\u2003", body)  # two breaks in a row show as a new paragraph
+    body = re.sub(r"<br\b[^>]*>(?:(?:\s|</?(?:span|b|i|a|pb)\b[^>]*>)*<br\b[^>]*>)+", "\u2003", body)  # two breaks in a row show as a new paragraph
     body = body.replace("&emsp;", "\u2003").replace("&#8195;", "\u2003")
     return [p for p in (plain_text(x) for x in BREAKS.split(body)) if p], [n for n in notes if n]
 
@@ -252,7 +252,8 @@ def verify_commentary(spec_id):
             errs.append(f"{work}: raw file differs from the pinned SHA-256")
         if pin["tier"] != "A" and not pin.get("tier_b_confirmation"):
             errs.append(f"{work}: not tier A and no confirmation recorded")
-        p, n = raw_paragraphs(data.decode("utf-8"))
+        # an em space typed in the file is white space like any other; content's own em spaces part a table's cells
+        p, n = raw_paragraphs(re.sub("\u2003|&emsp;|&#8195;|&#x2003;", " ", data.decode("utf-8")))
         raws.update(p)
         raw_notes.update(n)
     d = ROOT / "content" / "commentary" / spec_id
@@ -264,7 +265,7 @@ def verify_commentary(spec_id):
     # a footnote line is content's own "[n] text"; compare notes apart from the text
     got = collections.Counter(x for x in paras if not re.match(r"\[[0-9]*\] ", x))
     whole = "".join("".join(x.split()) for x in paras)
-    missing = raws - got
+    missing = raws - collections.Counter(paras)  # a printed paragraph may itself open "[30] "
     extra = [p for p in got if p not in raws and not re.match(r"\[[^\]]{0,6}\]$", p)]
     lost_notes = [n for n in raw_notes if "".join(n.split()) not in whole]
     in_notes = "".join("".join(n.split()) for n in raw_notes)

@@ -65,6 +65,11 @@ def raw_text(b):
     t = re.sub(r"\A[^<]*</pre>", " ", t)  # the rest of the digital edition's header
     t = re.sub(r"<(style|script)\b.*?</\1>", " ", t, flags=re.S | re.I)
     t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+    if b.get("tei"):  # printed page numbers, and the transcriber's note on the made-up cover
+        t = re.sub(r"<span\s+class=\s*\"tei\s+tei-pb\".*?</span>", "", t, flags=re.S)
+        t = re.sub(r"<p\b[^>]*>\s*\[Transcriber's\s+Note:\s+The\s+above\s+cover\s+image[^<]*</p>", " ", t)
+    if b.get("pageno"):
+        t = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", t)
     t = re.sub(r"<div[^>]*class=\s*[\"']pagenum[\"'][^>]*>.*?</div>", " ", t, flags=re.S)
     t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
     t = re.sub(r"<([pP]|[hH]\d|center)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)

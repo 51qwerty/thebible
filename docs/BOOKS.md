@@ -100,6 +100,10 @@ Herodotus (Macaulay), Tacitus Histories (Fyfe) and Annals (Church and Brodribb; 
 `scripts/verify/books.py` matches every letter and digit. The paragraph audit's known differences (mainly verse lines and title pages) are in `config/audit-baseline.tsv`.
 
 
+## Added 2026-12-25: theology textbooks
+
+Category `Theology`. Calvin, *Institutes of the Christian Religion*, John Allen's translation (GITenberg 45001 and 64392), and A. H. Strong, *Systematic Theology*, 1907 (GITenberg 44035, 44555, 45283). Footnotes stand at the end of each volume, as in the digital copies. Printed page numbers and the note on the made-up cover are left out (`tei` and `pageno` in `config/books.json`). Aquinas, Schmid, Hodge and Butler come from CCEL ([CCEL](CCEL.md)).
+
 ## Added 2026-12-25: books for knowing Jesus and understanding the Bible
 
 The owner approved adding all of the researched list, wider than the focus stated at the top of this page. Digital copies are GITenberg files at the commits in `config/books.json`. The first year printed in the config comes from the research list and was not checked against each title page; books with no `year` had none confirmed. A stretch without headings is cut between paragraphs (`page_chars`), and publishers' advertisements at the end of three books are left out (`leave_out`, `ends_with`). Books were not read through.

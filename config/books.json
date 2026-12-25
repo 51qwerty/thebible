@@ -724,6 +724,828 @@
    "format": "html",
    "cell_lines": true,
    "origin": "Translated by C. H. W. Johns. Digital copy: GITenberg, The-Oldest-Code-of-Laws-in-the-WorldB.C.-2285-2242_17150, at commit 45573ebb7bd3."
+  },
+  {
+   "id": "stalker-trial-death",
+   "title": "The Trial and Death of Jesus Christ",
+   "short": "Trial and Death",
+   "author": "James Stalker",
+   "year": "1894",
+   "category": "Life of Jesus",
+   "format": "txt",
+   "repo": "The-Trial-and-Death-of-Jesus-ChristA-Devotional-History-of-our-Lord-s-Passion_21814",
+   "commit": "66586afe5217f899ddc96b81a95e8dadc67c68de",
+   "file": "21814-8.txt",
+   "sha256": "132acc411a910839b6a85bde0e697b4ccaa7ae7915014f7ed1448980fb376362",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "[IVXL]+L?\\.|CHAPTER [IVXL]+\\.?|PREFACE\\.|CONTENTS\\.?",
+   "page_chars": 40000
+  },
+  {
+   "id": "arnot-parables",
+   "title": "The Parables of Our Lord",
+   "short": "Arnot: Parables",
+   "author": "William Arnot",
+   "category": "Life of Jesus",
+   "format": "html",
+   "repo": "The-Parables-of-Our-Lord_21328",
+   "commit": "0ffcbced0ee21e57b8874b6173d813121a06333d",
+   "file": "21328-h/21328-h.htm",
+   "sha256": "dac5eb2395e19384e40b0f8d31bcf1a646379c550bc06ff3bf5df0596040565f",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "hurlbut-life-of-christ",
+   "title": "Hurlbut's Life of Christ for Young and Old",
+   "short": "Life of Christ",
+   "author": "Jesse Lyman Hurlbut",
+   "year": "1915",
+   "category": "Life of Jesus",
+   "format": "html",
+   "repo": "Hurlbut-s-Life-of-Christ-For-Young-and-Oldon-the-Gospel-Narrative_40460",
+   "commit": "96fe2d077270ab7def6bb148277680ca753b72a5",
+   "file": "40460-h/40460-h.htm",
+   "sha256": "e5d6ce261db7f374241ec9f3db513fe697b4cee18fb7fb0f8e1c197ea2fee8f9",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "newton-life-of-jesus-3",
+   "title": "The Life of Jesus Christ for the Young, volume 3",
+   "short": "Newton, vol. 3",
+   "author": "Richard Newton",
+   "category": "Life of Jesus",
+   "format": "html",
+   "repo": "The-Life-of-Jesus-Christ-for-the-Young-Vol.-3_11509",
+   "commit": "ff853583b80152842943298caaf1a5428819cc40",
+   "file": "11509-h/11509-h.htm",
+   "sha256": "7f595ebb7ced4b62a75798570ec20255fec7f4f5755ea6c62471186a50988938",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "trotter-christ-life",
+   "title": "Parables of the Christ-life",
+   "short": "Christ-life",
+   "author": "I. Lilias Trotter",
+   "category": "Life of Jesus",
+   "format": "html",
+   "repo": "Parables-of-the-Christ-life_22432",
+   "commit": "bfea95d24e638fc72cb85d01116dc62bb0b2aa42",
+   "file": "22432-h/22432-h.htm",
+   "sha256": "a5214015aaaf3be7bcd4daf7e0da1708a496ac6da1d86c44f7e016fb3f95a98e",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "gaebelein-lord-of-glory",
+   "title": "The Lord of Glory",
+   "short": "Lord of Glory",
+   "author": "Arno C. Gaebelein",
+   "category": "Life of Jesus",
+   "format": "html",
+   "repo": "The-Lord-of-GloryMeditations-on-the-person-the-work-and-glory-of-our-Lord-Jesus-Christ_29557",
+   "commit": "c2f01e5450083f501df5172795b35c9598ba4b1d",
+   "file": "29557-h/29557-h.htm",
+   "sha256": "dd9f7213c09b4ac5d48cdfbb93ed3230ed4f097e7cf01a4b8b671f7a65fa4597",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h1"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "spurgeon-wicket-gate",
+   "title": "Around the Wicket Gate",
+   "short": "Wicket Gate",
+   "author": "C. H. Spurgeon",
+   "year": "1890",
+   "category": "Christian living",
+   "format": "html",
+   "repo": "Around-the-Wicket-Gate-or-a-friendly-talk-with-seekers-concerning-faith-in-the-Lord-Jesus-Chr__60669",
+   "commit": "77d94fd2084aedf775a98fec102e78f86613f197",
+   "file": "60669-h/60669-h.htm",
+   "sha256": "b30a056b3e39e46f213f6848b395d67fb1397d528e8650bbbc7f62867628db5c",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included. The publisher’s advertisements at the end are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "leave_out": [
+    [
+     "Any book in this Catalogue sent postage prepaid on receipt of the price.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "torrey-succeed",
+   "title": "How to Succeed in the Christian Life",
+   "short": "Christian Life",
+   "author": "R. A. Torrey",
+   "year": "1906",
+   "category": "Christian living",
+   "format": "html",
+   "repo": "How-to-Succeed-in-the-Christian-Life_55743",
+   "commit": "1d7b7f9b535c6f09ed70efcaa9f0c5251f429f63",
+   "file": "55743-h/55743-h.htm",
+   "sha256": "656066611ac76c3f4a9bf49a35768398d5b6a55b86bd253cddf3333736342bac",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included. The publisher’s advertisements at the end are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "leave_out": [
+    [
+     "Book catalogue",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "ryle-practical-religion",
+   "title": "Practical Religion",
+   "short": "Practical Religion",
+   "author": "J. C. Ryle",
+   "year": "1878",
+   "category": "Christian living",
+   "format": "html",
+   "repo": "Practical-ReligionBeing-Plain-Papers-on-the-Daily-Duties-Experience-Dangers-and-Privileges-of__38162",
+   "commit": "716a86e7da2bedf4e0c9baee202c7e4d6e14655a",
+   "file": "38162-h/38162-h.htm",
+   "sha256": "e64a470af2d660c17b5bf12e769b2036c3ad3aa52283ddbe6fb660802ff8b727",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "baltimore-catechism-1",
+   "title": "Baltimore Catechism No. 1",
+   "short": "Baltimore No. 1",
+   "author": "Third Plenary Council of Baltimore",
+   "year": "1885",
+   "category": "For children",
+   "format": "txt",
+   "repo": "A-Catechism-of-Christian-Doctrine_14551",
+   "commit": "7d87d68286f69813d9df4927a5713ec119b6f96a",
+   "file": "14551.txt",
+   "sha256": "a6430e8d9f709e76972e79997e2bd5912181bc7b9bd187d36c346a300db1dcc0",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "PRAYERS|CATECHISM|LESSON [A-Z -]+ ON .*",
+   "page_chars": 40000
+  },
+  {
+   "id": "baltimore-catechism-2",
+   "title": "Baltimore Catechism No. 2",
+   "short": "Baltimore No. 2",
+   "author": "Third Plenary Council of Baltimore",
+   "year": "1885",
+   "category": "Christian living",
+   "format": "txt",
+   "repo": "A-Catechism-of-Christian-Doctrine_14552",
+   "commit": "f04428908ef9247a803445cdc2fef0e55cec1e5a",
+   "file": "14552.txt",
+   "sha256": "14012913adadf3c1129a01f79f3f24568b944bc033983985fe7f4a85aac29cd1",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "PRAYERS|CATECHISM|LESSON [A-Z -]+ ON .*",
+   "page_chars": 40000
+  },
+  {
+   "id": "bunyan-pilgrims-progress",
+   "title": "The Pilgrim's Progress",
+   "short": "Pilgrim’s Progress",
+   "author": "John Bunyan",
+   "year": "1678",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "The-Pilgrim-s-Progress-from-this-world-to-that-which-is-to-come--13-Delivered-under-the-similit__131",
+   "commit": "8f66248213b95baf02cd4575f44d03894f945a74",
+   "file": "131-h/131-h.htm",
+   "sha256": "2c8f3e814985352a47aa937cd44eafa60cfef082117498734fab22797e767c9d",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h1",
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "bunyan-holy-war",
+   "title": "The Holy War",
+   "short": "Holy War",
+   "author": "John Bunyan",
+   "year": "1682",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "The-Holy-War-Made-by-King-Shaddai-Upon-Diabolus-for-the-Regaining-of-the-Metropolis-of-the-Worl__395",
+   "commit": "b1bb18dc49123e4bf5d9809ad67792a30d86452f",
+   "file": "395-h/395-h.htm",
+   "sha256": "f62c300c9e76c58ce0e6d92d04c53e80eb55112d9d17ad72a9c349a9611f920d",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "bunyan-grace-abounding",
+   "title": "Grace Abounding to the Chief of Sinners",
+   "short": "Grace Abounding",
+   "author": "John Bunyan",
+   "year": "1666",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "Grace-Abounding-to-the-Chief-of-Sinners_654",
+   "commit": "7b3e3e2ec647192690e43e243377cf38c8eedf5d",
+   "file": "654-h/654-h.htm",
+   "sha256": "d08e1b63de6d81502f50c9f45d7a66fc6b8b8555f8de91bef917a31b23d0e8a6",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "augustine-confessions",
+   "title": "The Confessions of St. Augustine",
+   "short": "Confessions",
+   "author": "Augustine of Hippo",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "The-Confessions-of-St.-Augustine_3296",
+   "commit": "fc042496c40f0bc2c2e46c7a12a21e6de12c4533",
+   "file": "3296-h/3296-h.htm",
+   "sha256": "2a859f6cd29b84441d0ed471c0c34c9374836164c601d016a96a23afe6a99391",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "origin": "Translated by E. B. Pusey. Digital copy: GITenberg, The-Confessions-of-St.-Augustine_3296, at commit fc042496c40f.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "imitation-of-christ",
+   "title": "The Imitation of Christ",
+   "short": "Imitation of Christ",
+   "author": "Thomas à Kempis",
+   "category": "Prayer and devotion",
+   "format": "txt",
+   "repo": "The-Imitation-of-Christ_1653",
+   "commit": "a15dfc4b9a5df8c7b12acae980d7d6a86dc5f6a8",
+   "file": "1653.txt",
+   "sha256": "8c711d890bd5dff3a675ec31b193e9f5a1bde9328464099b487e33c792f64ade",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "origin": "Translated by William Benham. Digital copy: GITenberg, The-Imitation-of-Christ_1653, at commit a15dfc4b9a5d.",
+   "heading": "INTRODUCTORY NOTE|THE (FIRST|SECOND|THIRD|FOURTH) BOOK|CHAPTER [IVXL]+",
+   "page_chars": 40000,
+   "leave_out": [
+    [
+     "Project Gutenberg Etext Imitation of Christ, by Thomas A Kempis",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "lawrence-presence",
+   "title": "The Practice of the Presence of God",
+   "short": "Presence of God",
+   "author": "Brother Lawrence",
+   "category": "Prayer and devotion",
+   "format": "txt",
+   "repo": "The-Practice-of-the-Presence-of-God-the-Best-Rule-of-a-Holy-Life_13871",
+   "commit": "a2c7fd571d9abbd9f35fa6e40eef2590630505a0",
+   "file": "13871.txt",
+   "sha256": "bce67d8fe5f91091de3874d2b091bdc829f88f5e59c669caccaf11335e2ed1e8",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "PREFACE\\.|CONVERSATIONS\\.|[A-Z]+ CONVERSATION\\.|LETTERS\\.|[A-Z]+ LETTER\\.",
+   "page_chars": 40000
+  },
+  {
+   "id": "jowett-daily-meditation",
+   "title": "My Daily Meditation for the Circling Year",
+   "short": "Daily Meditation",
+   "author": "J. H. Jowett",
+   "year": "1914",
+   "category": "Prayer and devotion",
+   "format": "html",
+   "repo": "My-Daily-Meditation-for-the-Circling-Year_23241",
+   "commit": "0387c66cb09507c4a0e4defa0b35adbc7e9c1040",
+   "file": "23241-h/23241-h.htm",
+   "sha256": "cae3b323e0f9fd1460f9c0fb23409460d7d8137e1f2fc28f2b374dca3b039231",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included. The publisher’s advertisements at the end are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "ends_with": "But, blessed be His name, my mighty God is in the rear as well as my foe. “Goodness and mercy shall follow me!” No hound can break through that defence. Between me and my guilt there is the infinite love of the Lord. The loving Lord will not permit my past to destroy my soul. I may sorrow for my past, but my very sorrow shall be a minister of moral and spiritual health. My Lord is Lord of the past as well as of the morrow, and so to-day “I will trust and not be afraid.”"
+  },
+  {
+   "id": "moody-quiet-hour",
+   "title": "Thoughts for the Quiet Hour",
+   "short": "Quiet Hour",
+   "author": "D. L. Moody, editor",
+   "year": "1900",
+   "category": "Prayer and devotion",
+   "format": "html",
+   "repo": "Thoughts-for-the-Quiet-Hour_37292",
+   "commit": "ffd135704e6a04ae1fedba00b634521d1a44e15c",
+   "file": "37292-h/37292-h.htm",
+   "sha256": "f6fa2bbe09caaf7650cb2d78920668fbe461988e0eb81c178d8ea91af14d060b",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "bounds-purpose-in-prayer",
+   "title": "Purpose in Prayer",
+   "short": "Purpose in Prayer",
+   "author": "E. M. Bounds",
+   "year": "1920",
+   "category": "Prayer and devotion",
+   "format": "html",
+   "repo": "Purpose-in-Prayer_66112",
+   "commit": "399549c9b7d4f8290b545af6db998240c1eb761f",
+   "file": "66112-h/66112-h.htm",
+   "sha256": "5a6167067fdc8d96098b6793bb26715d7408f51e3729a1a7c11fc486c3b3b90b",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "gordon-quiet-talks-prayer",
+   "title": "Quiet Talks on Prayer",
+   "short": "Quiet Talks",
+   "author": "S. D. Gordon",
+   "year": "1904",
+   "category": "Prayer and devotion",
+   "format": "html",
+   "repo": "Quiet-Talks-on-Prayer_13196",
+   "commit": "d78f167e544c27c335b671558c2105c53496be8b",
+   "file": "13196-h/13196-h.htm",
+   "sha256": "dad620c892abbe97dfece462285c2904783f27094bb499463c511fe338b48b92",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "havergal-kept",
+   "title": "Kept for the Master’s Use",
+   "short": "Kept",
+   "author": "Frances Ridley Havergal",
+   "year": "1879",
+   "category": "Prayer and devotion",
+   "format": "html",
+   "repo": "Kept-for-the-Master-s-Use_31647",
+   "commit": "52c18997a92940912eb265b51a3ddd88e87a6d46",
+   "file": "31647-h/31647-h.htm",
+   "sha256": "8c50e5f2c8458dbe4882851d1d945b1aeaa08761005e0abe29b7042b313cd957",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "muller-answers-to-prayer",
+   "title": "Answers to Prayer, from George Müller’s Narratives",
+   "short": "Answers to Prayer",
+   "author": "George Müller, compiled by A. E. C. Brooks",
+   "category": "Prayer and devotion",
+   "format": "html",
+   "repo": "Answers-to-PrayerFrom-George-M-ller-s-Narratives_25891",
+   "commit": "ecbb925b2e7d9064a731a88bcfff647328d14979",
+   "file": "25891-h/25891-h.htm",
+   "sha256": "b2268fce7919f9270338530f8c00b445845cdca47485123d9e9a20e75227fa45",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h4"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "boyd-machen-brief-history",
+   "title": "A Brief Bible History",
+   "short": "Brief History",
+   "author": "James Oscar Boyd and J. Gresham Machen",
+   "year": "1922",
+   "category": "Bible history and study",
+   "format": "html",
+   "repo": "A-Brief-Bible-HistoryA-Survey-of-the-Old-and-New-Testaments_43533",
+   "commit": "06a173dfacbcff7a562e122a68ba548ef538b081",
+   "file": "43533-h/43533-h.htm",
+   "sha256": "d333f4953d623c1f18feed917272f5b35f8bd69d88db37f61e0a49ca28441fa8",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "hurlbut-bible-atlas",
+   "title": "Bible Atlas: A Manual of Biblical Geography and History",
+   "short": "Bible Atlas",
+   "author": "Jesse Lyman Hurlbut",
+   "year": "1884",
+   "category": "Bible history and study",
+   "format": "html",
+   "repo": "The-Rand-McNally-Bible-AtlasA-Manual-of-Biblical-Geography-and-History_41140",
+   "commit": "a96fbd64049832d0f08f4db3011b47a16c821999",
+   "file": "41140-h/41140-h.htm",
+   "sha256": "b8e0c7cc0a8b41ff687c590b86ae073b599a6e7ea88549de0b348ee704a3718c",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. The maps and pictures of the printed atlas are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "mortimer-peep-of-day",
+   "title": "The Peep of Day",
+   "short": "Peep of Day",
+   "author": "Favell Lee Mortimer",
+   "year": "1833",
+   "category": "For children",
+   "format": "html",
+   "repo": "The-Peep-of-Day_53894",
+   "commit": "284a4dd39516729f82d4458e32e75305cd44231b",
+   "file": "53894-h/53894-h.htm",
+   "sha256": "d45d44f25c685b50d5c75ef75db754cd4fc1295a72fe96662616d5e955351864",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Speaks to young children about punishment and hell in a way many readers today find severe.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "lathbury-story-of-bible",
+   "title": "Child's Story of the Bible",
+   "short": "Child’s Bible Story",
+   "author": "Mary A. Lathbury",
+   "year": "1898",
+   "category": "For children",
+   "format": "html",
+   "repo": "Child-s-Story-of-the-Bible_25309",
+   "commit": "85b351ff51316ff1b8d8616779f77f5878035b81",
+   "file": "25309-h/25309-h.htm",
+   "sha256": "3d075d827ea05b113466633b9b0cab2a7aa131436a08150d13bfc72a7ca91924",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "pollard-young-folks-bible",
+   "title": "Young Folks' Bible in Words of Easy Reading",
+   "short": "Young Folks’ Bible",
+   "author": "Josephine Pollard",
+   "year": "1890",
+   "category": "For children",
+   "format": "html",
+   "repo": "Young-Folks-Bible-in-Words-of-Easy-ReadingThe-Sweet-Stories-of-God-s-Word-in-the-Language-of-__39431",
+   "commit": "c15754b029a0f0fc09ca6a8e4a26edf5d4b9af55",
+   "file": "39431-h/39431-h.htm",
+   "sha256": "d7911d046152fe5e1f2a0cd8a026a5fb8f9e766290db057f2684f5476119b6af",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "hurlbut-bible-lessons",
+   "title": "Hurlbut's Bible Lessons for Boys and Girls",
+   "short": "Bible Lessons",
+   "author": "Jesse Lyman Hurlbut",
+   "category": "For children",
+   "format": "html",
+   "repo": "Hurlbut-s-Bible-Lessons-for-Boys-and-Girls_29067",
+   "commit": "8ad2754e3c6d6eddbe79eced287b7459138862e7",
+   "file": "29067-h/29067-h.htm",
+   "sha256": "aa86d27f63ef3ea57e4cf0a298a284b93e90f77f45fee0ef55fc67808cfe9248",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "good-shepherd-life-of-christ",
+   "title": "The Good Shepherd: A Life of Christ for Children",
+   "short": "Good Shepherd",
+   "author": "Author not named",
+   "category": "For children",
+   "format": "html",
+   "repo": "The-Good-ShepherdA-Life-of-Christ-for-Children_18558",
+   "commit": "ab9e008b53214466c55524706df12e92bd31f7fb",
+   "file": "18558-h/18558-h.htm",
+   "sha256": "3289ca78ce8abc868f5257b35a6eb0546b6d23a02441fcb3bbed80ec450b3bc1",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "watts-divine-songs",
+   "title": "Divine Songs for Children",
+   "short": "Divine Songs",
+   "author": "Isaac Watts",
+   "year": "1715",
+   "category": "For children",
+   "format": "txt",
+   "repo": "Divine-Songs_13439",
+   "commit": "e9c17fdcc6ed41fd6e1914b45979bd11cf6800e7",
+   "file": "13439.txt",
+   "sha256": "0b95e5a13bec3c33d33ab363855d16ca32aae64578c0cf6bb78276e670b146f6",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "Song \\d+\\..*",
+   "page_chars": 40000
+  },
+  {
+   "id": "havergal-morning-bells",
+   "title": "Morning Bells",
+   "short": "Morning Bells",
+   "author": "Frances Ridley Havergal",
+   "year": "1880",
+   "category": "For children",
+   "format": "html",
+   "repo": "Morning-Bells--Or-Waking-Thoughts-for-Little-Ones_11563",
+   "commit": "264871971792a37bd4b89a40ad84a96b8f1af093",
+   "file": "11563-h/11563-h.htm",
+   "sha256": "7a1361062ea4797cd8e302ad0ccf41a5db098471a2ca06bce47238fb1a5d5c3c",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "yonge-chosen-people",
+   "title": "The Chosen People",
+   "short": "Chosen People",
+   "author": "Charlotte M. Yonge",
+   "year": "1859",
+   "category": "For children",
+   "format": "txt",
+   "repo": "The-Chosen-People-A-Compendium-of-Sacred-and-Church-History-for-School-Children_7284",
+   "commit": "d945b2cb8ed08995bf32b17a437df1d082439d51",
+   "file": "7284-8.txt",
+   "sha256": "700208d5b8ad6eecd1297a64e6dc76f844ba83379e9176dba3befd6b9e24cd0c",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "PREFACE\\.|LESSON [IVXL]+\\.",
+   "page_chars": 40000
+  },
+  {
+   "id": "chesterton-orthodoxy",
+   "title": "Orthodoxy",
+   "short": "Orthodoxy",
+   "author": "G. K. Chesterton",
+   "year": "1908",
+   "category": "Evidences",
+   "format": "txt",
+   "repo": "Orthodoxy_130",
+   "commit": "5cace3ff86c29787cbd9a15c73200c9e2184b8b5",
+   "file": "130.txt",
+   "sha256": "09e2fb4134ea452325c284e8eb1d5251bff0320c5e80fed779d5544ebab89b64",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "PREFACE|[IVX]+ [A-Z][A-Z ]+",
+   "page_chars": 40000
+  },
+  {
+   "id": "chesterton-everlasting-man",
+   "title": "The Everlasting Man",
+   "short": "Everlasting Man",
+   "author": "G. K. Chesterton",
+   "year": "1925",
+   "category": "Evidences",
+   "format": "html",
+   "repo": "The-Everlasting-Man_65688",
+   "commit": "dc1cc4d5615eb735b164183c845f32283f7dfc2f",
+   "file": "65688-h/65688-h.htm",
+   "sha256": "d1eba22fe145ce4f1e119e3bd4a5ea7bb46501507ef0db925c9256c2a248ed49",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "greenleaf-testimony",
+   "title": "An Examination of the Testimony of the Four Evangelists",
+   "short": "Testimony",
+   "author": "Simon Greenleaf",
+   "year": "1846",
+   "category": "Evidences",
+   "format": "html",
+   "repo": "An-Examination-of-the-Testimony-of-the-Four-Evangelists-by-the-Rules-of-Evidence-administered__34989",
+   "commit": "5bf2dcfaa0c3926e7e8cdbd0fb141cab2dc74627",
+   "file": "34989-h/34989-h.html",
+   "sha256": "285360911bff3b232cc0f4ca7f0090c16e6e82c9ab4f32e04af78dff8754a2b4",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "cell_lines": true,
+   "split": [
+    "h1",
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "pascal-pensees",
+   "title": "Pascal’s Pensées",
+   "short": "Pensées",
+   "author": "Blaise Pascal",
+   "year": "1670",
+   "category": "Evidences",
+   "format": "html",
+   "repo": "Pascal-s-Pens-es_18269",
+   "commit": "47bd862f003a98fae44e3eb6903e2cb17e82611f",
+   "file": "18269-h/18269-h.htm",
+   "sha256": "7332ee6a92b9d67b92dc1c311b595f5cd76240a51fa9d3cf2cbbc12ab6de4942",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "paley-evidences",
+   "title": "Evidences of Christianity",
+   "short": "Evidences",
+   "author": "William Paley",
+   "year": "1794",
+   "category": "Evidences",
+   "format": "txt",
+   "repo": "Evidences-of-Christianity_14780",
+   "commit": "a2a8e983d5554ddb1e7a99eecd1392ee6ae5581b",
+   "file": "14780.txt",
+   "sha256": "7f95812547a84c505308f25eb8e01d11a5bc1af6b2a80764aaed6783a924c8c0",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "CHAPTER [IVXL]+\\.?|PART [IVX]+\\.?",
+   "page_chars": 40000
+  },
+  {
+   "id": "childs-lost-faith",
+   "title": "The Lost Faith, and Difficulties of the Bible",
+   "short": "Lost Faith",
+   "author": "Thomas S. Childs",
+   "year": "1888",
+   "category": "Evidences",
+   "format": "html",
+   "repo": "The-Lost-FaithAnd-Difficulties-of-the-Bible-as-Tested-by-the-Laws-of-Evidence_43328",
+   "commit": "229000f8167b1cf80eb4740e9ef5053b4aa3263b",
+   "file": "43328-h/43328-h.htm",
+   "sha256": "190e50cfffe0bfc7f878db73a07038133fd372f96e187405b5c6c0c2cbd111e3",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h1",
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "taylor-retrospect",
+   "title": "A Retrospect",
+   "short": "Retrospect",
+   "author": "J. Hudson Taylor",
+   "year": "1894",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "A-Retrospect_26744",
+   "commit": "282061bdf43ae54185c6e7cce7a57ccf8ea10ffc",
+   "file": "26744-h/26744-h.htm",
+   "sha256": "fe1254eb213fb1e1a0236cecdc374e292fcdf092732824188702e7e4c8491854",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "paton-autobiography",
+   "title": "John G. Paton, Missionary to the New Hebrides, volume 1",
+   "short": "Paton",
+   "author": "John G. Paton",
+   "year": "1889",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "John-G-Paton-Missionary-to-the-New-Hebrides-first-part-b-An-autobiography_71542",
+   "commit": "14230adf1e181a7cb4c9eabb77b2961fcaf4c7c7",
+   "file": "71542-h/71542-h.htm",
+   "sha256": "e396fa716b81545e58bb3a27dc762c870abf67cad948d9cde49ece71e29d8505",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Written in the 1800s; its language about island peoples is of its time.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "brainerd-life",
+   "title": "The Life of Rev. David Brainerd",
+   "short": "Brainerd",
+   "author": "David Brainerd, edited by Jonathan Edwards",
+   "year": "1749",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "The-Life-of-Rev-David-Brainerd-Chiefly-Extracted-from-His-Diary_65066",
+   "commit": "1f5359f9efcdc0dbfb1fdb1deb632600cac3f7db",
+   "file": "65066-h/65066-h.htm",
+   "sha256": "60858e9a36b5d8a055215bea2126ff8837c2e42021c94ff57c4ec106c9622aa1",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "foxe-martyrs",
+   "title": "Fox's Book of Martyrs",
+   "short": "Book of Martyrs",
+   "author": "John Foxe (abridged)",
+   "year": "1563",
+   "category": "Christian classics",
+   "format": "html",
+   "repo": "Fox-s-Book-of-MartyrsDeaths-of-the-Primitive-Protestant-Martyrs_22400",
+   "commit": "2c6ce8694c58a12c1c6c8c2eb4c9c231076c56fa",
+   "file": "22400-h/22400-h.htm",
+   "sha256": "ef2d2a3effa2af0a18f4339b4a16de002c39c0412d04250c1747349ea3941cfd",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Graphic accounts, sharply anti-Catholic.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "brownlie-greek-hymns",
+   "title": "Hymns of the Greek Church",
+   "short": "Greek Hymns",
+   "author": "John Brownlie, translator",
+   "year": "1900",
+   "category": "Hymns",
+   "format": "html",
+   "repo": "Hymns-of-the-Greek-ChurchTranslated-with-Introduction-and-Notes_27848",
+   "commit": "ad02bf54744e6612f8c4aef0a45b688d3c4ec92d",
+   "file": "27848-h/27848-h.htm",
+   "sha256": "f31955af0786cebe71c5901308f9df83ffc4af4dcc07de56759eb791e16d26e0",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h4"
+   ],
+   "page_chars": 40000
+  },
+  {
+   "id": "keble-christian-year",
+   "title": "The Christian Year",
+   "short": "Christian Year",
+   "author": "John Keble",
+   "year": "1827",
+   "category": "Hymns",
+   "format": "html",
+   "repo": "The-Christian-Year_4272",
+   "commit": "3a3937173f99d41c3af277e1fb2648847f37ed5b",
+   "file": "4272-h/4272-h.htm",
+   "sha256": "48dc5e7f2f1dc323604b8e1f5eff8846fdd2eb1b05edae128a263af97d1155cb",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000
   }
  ]
 }

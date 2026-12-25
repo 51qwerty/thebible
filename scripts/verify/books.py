@@ -67,7 +67,7 @@ def raw_text(b):
     t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
     t = re.sub(r"<div[^>]*class=\s*[\"']pagenum[\"'][^>]*>.*?</div>", " ", t, flags=re.S)
     t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
-    t = re.sub(r"<([pP]|[hH]\d)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
+    t = re.sub(r"<([pP]|[hH]\d|center)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
     t = re.sub(r"</?(a|i|b|em|strong|span|small|big|sup|sub|u|font|abbr|cite|ins|del|tt|q)\b[^>]*>", "", t, flags=re.I)
     # a tag, with any ">" inside a quoted value
     t = re.sub(r"<[a-zA-Z/!?](?:=\s*\"[^\"]*\"|=\s*'[^']*'|[^>])*>", " ", t)
@@ -97,6 +97,8 @@ def main():
         for first, stop in b.get("leave_out", []):
             i = want.index(letters(first))
             want = want[:i] + want[want.index(letters(stop), i + len(letters(first))) if stop else len(want):]
+        if b.get("ends_with"):
+            want = want[:want.rindex(letters(b["ends_with"])) + len(letters(b["ends_with"]))]
         if b["format"] == "glossary":  # the pages are by first letter, so compare the pieces, not the order of the whole
             want, got = "".join(sorted(want)), "".join(sorted(got))
         if want == got:

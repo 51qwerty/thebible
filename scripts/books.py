@@ -97,7 +97,9 @@ def body(text, b):
         end = re.search(r"\n[ \t]*(?:\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg)", text)
         return text[start.end():end.start() if end else len(text)]
     start = re.search(r"\*\*\* ?START OF TH[^<]*", text)
-    after = re.compile(r"</pre>|</p>", re.I).search(text, start.end())
+    # the marker's own element closes right after it; in older files more of the header comes first
+    after = (re.compile(r"</(?:pre|p|div|span)>", re.I).match(text, start.end())
+             or re.compile(r"</pre>|</p>", re.I).search(text, start.end()))
     end = re.compile(r"\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg|id=\"pgfooter\"").search(text, after.end())
     cut = len(text)
     if end:  # back to the start of the element that holds the closing words
@@ -349,6 +351,19 @@ def pages_of(blocks, b):
         current.append(block)
     if current:
         pages.append(current)
+    if b.get("page_chars"):  # a long stretch without headings is cut between two paragraphs, so a page still opens quickly
+        cut = []
+        for chunk in pages:
+            piece, size = [], 0
+            for block in chunk:
+                length = len(json.dumps(block[1], ensure_ascii=False))
+                if piece and size + length > b["page_chars"] and any(x[0] not in HEADINGS for x in piece):
+                    cut.append(piece)
+                    piece, size = [], 0
+                piece.append(block)
+                size += length
+            cut.append(piece)
+        pages = cut
     out = []
     for chunk in pages:
         heads = []
@@ -357,7 +372,8 @@ def pages_of(blocks, b):
                 break
             heads.append(value)
         skip = b.get("running_head")  # a heading that every chapter repeats says nothing in the contents list
-        title = next((h for h in heads if h != skip), "Title page")
+        # a page cut by "page_chars" has no heading of its own: it carries on the one before
+        title = next((h for h in heads if h != skip), out[-1]["title"] if out and b.get("page_chars") else "Title page")
         if skip and title.isdigit():
             title = f"Book {title}"
         if NUMBER_ONLY.fullmatch(title) and len(chunk) > 1:  # "CHAPTER I." and its subject on the next line
@@ -389,6 +405,8 @@ def convert(b):
         i = next(i for i, x in enumerate(blocks) if x[1] == first)
         j = next(j for j in range(i + 1, len(blocks)) if blocks[j][1] == stop) if stop else len(blocks)
         del blocks[i:j]
+    if b.get("ends_with"):  # the last paragraph of the book, where the printing goes on with advertisements
+        del blocks[max(i for i, x in enumerate(blocks) if x[1] == b["ends_with"]) + 1:]
     return pages_of(blocks, b)
 
 

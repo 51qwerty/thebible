@@ -18,7 +18,9 @@ const entryName = (x) => fmtRef({ b: x.b, c: x.c, v: x.from, ve: x.from && x.to 
 // The handout as blocks ready to write out. A passage that cannot be read is marked `failed`, never left blank.
 export async function compose(handout) {
   const used = new Map();
+  const quoted = new Set((handout.items || []).filter((x) => x.k === 'q' && x.credit).map((x) => x.credit));
   const blocks = await Promise.all((handout.items || []).map(async (x) => {
+    if (x.k === 'q') return { k: 'q', s: x.s, from: x.from, lang: x.lang };
     if (x.k !== 'p') return { k: x.k, s: x.s };
     const it = item(x.t);
     let rows = null;
@@ -31,29 +33,32 @@ export async function compose(handout) {
     return { k: 'p', ref: entryName(x), short: it.short, s, lang: htmlLang(it), dir: textDir(isRtl(it.lang, it.script)) };
   }));
   const credits = [...used.values()].map((it) => [`${it.short}: ${it.name}.`, it.license ? `${it.license}.` : tr('License not recorded.'), it.attribution, it.source_url, creditText(it)].filter(Boolean).join(' '));
-  return { title: handout.title || tr('Untitled handout'), blocks, credits, failed: blocks.filter((b) => b.failed).map((b) => `${b.ref} (${b.short})`) };
+  return { title: handout.title || tr('Untitled handout'), blocks, credits, quoted: [...quoted], failed: blocks.filter((b) => b.failed).map((b) => `${b.ref} (${b.short})`) };
 }
 
-export function asText({ title, blocks, credits }) {
+export function asText({ title, blocks, credits, quoted = [] }) {
   const body = blocks.map((b) => {
     if (b.k === 'h') return b.s.toUpperCase();
     if (b.k === 'c') return b.s;
+    if (b.k === 'q') return `${b.from}\n${b.s}`;
     return `${b.ref} (${b.short})\n${b.failed ? tr('[text not available]') : b.s}`;
   });
-  return `${[title, ...body, ...(credits.length ? [[tr('Bible texts:'), ...credits].join('\n')] : [])].filter(Boolean).join('\n\n')}\n`;
+  return `${[title, ...body, ...(credits.length ? [[tr('Bible texts:'), ...credits].join('\n')] : []), ...(quoted.length ? [[tr('Quoted works:'), ...quoted].join('\n')] : [])].filter(Boolean).join('\n\n')}\n`;
 }
 
 // Built as elements, so that nothing typed or read can turn into markup.
-export function sheet({ title, blocks, credits }) {
+export function sheet({ title, blocks, credits, quoted = [] }) {
   return el('article', { class: 'sheet' },
     el('h1', {}, title),
     ...blocks.map((b) => {
       if (b.k === 'h') return el('h2', {}, b.s);
       if (b.k === 'c') return el('p', { class: 'comment', style: 'white-space: pre-wrap' }, b.s);
+      if (b.k === 'q') return el('blockquote', {}, el('p', {}, el('strong', {}, b.from)), el('p', { lang: b.lang, dir: 'auto', style: 'white-space: pre-wrap' }, b.s));
       return el('blockquote', {}, el('p', {}, el('strong', {}, `${b.ref} (${b.short})`)),
         el('p', { lang: b.lang || null, dir: b.dir, translate: b.failed ? null : 'no' }, b.failed ? tr('[text not available]') : b.s));
     }),
-    credits.length ? el('footer', {}, el('p', {}, el('strong', {}, tr('Bible texts'))), ...credits.map((c) => el('p', {}, c))) : null);
+    credits.length ? el('footer', {}, el('p', {}, el('strong', {}, tr('Bible texts'))), ...credits.map((c) => el('p', {}, c))) : null,
+    quoted.length ? el('footer', {}, el('p', {}, el('strong', {}, tr('Quoted works'))), ...quoted.map((c) => el('p', {}, c))) : null);
 }
 export const asWord = (node) => `<html><head><meta charset="utf-8"></head><body>${node.outerHTML}</body></html>`;
 
@@ -98,9 +103,10 @@ export default {
 
     function entry(x, i, count, words) {
       const move = (by) => change((h) => { const [m] = h.items.splice(i, 1); h.items.splice(i + by, 0, m); });
-      const what = x.k === 'p' ? entryName(x) : x.k === 'h' ? tr('heading##part of a handout, inside a sentence') : tr('comment##part of a handout, inside a sentence');
+      const what = x.k === 'p' ? entryName(x) : x.k === 'q' ? tr('quotation##part of a handout, inside a sentence') : x.k === 'h' ? tr('heading##part of a handout, inside a sentence') : tr('comment##part of a handout, inside a sentence');
       const btn = (label, aria, fn, disabled) => el('button', { class: 'btn', type: 'button', 'aria-label': aria, disabled, onclick: fn }, label);
       const body = x.k === 'p' ? [el('p', {}, el('strong', {}, entryName(x)), ' ', el('span', { class: 'tag' }, item(x.t)?.short || x.t)), words]
+        : x.k === 'q' ? [el('p', {}, el('strong', {}, x.from)), el('p', { class: 'rt', lang: x.lang, dir: 'auto', style: 'white-space: pre-wrap' }, x.s)]
         : x.k === 'h' ? [el('input', { type: 'text', 'aria-label': tr('Heading'), placeholder: tr('Heading'), value: x.s || null, oninput: (e) => change((h) => { h.items[i] = { k: 'h', s: e.target.value }; }, false) })]
           : [el('textarea', { rows: 3, 'aria-label': tr('Comment'), placeholder: tr('Comment'), oninput: (e) => change((h) => { h.items[i] = { k: 'c', s: e.target.value }; }, false) }, x.s || '')];
       return el('li', {}, ...body, el('div', { class: 'row' },

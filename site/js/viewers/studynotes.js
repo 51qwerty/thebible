@@ -5,6 +5,7 @@ import { rich } from './markup.js';
 import { bookOf, parseOsis } from '../core/refs.js';
 import { blocks, inline, target, entriesFor, heading } from '../core/notesmd.js';
 import * as bus from '../core/bus.js';
+import { quoteButton, workCredit } from '../ui/quote.js';
 import { tr, msgs, textAttrs } from '../core/i18n.js';
 
 const library = () => itemsOf('notes').find((i) => i.kind === 'articles');
@@ -120,13 +121,18 @@ export default {
     function note({ entry, chapter }, p) {
       const r = renderer(ctx, { b: p.b, c: chapter }, article, articles, entry.l, term);
       const head = heading(entry, chapter, p.c);
-      if (entry.v === undefined) return el('details', { class: 'entry' }, el('summary', {}, head), ...r.all(entry.t || ''));
+      const body = r.all(entry.t || '');
+      const quote = body.length ? quoteButton({
+        nodes: body, fresh: () => r.all(entry.t || ''), lang: item.lang,
+        from: [item.name, `${bookOf(p.b)?.name || p.b} ${chapter}`, head].join(' · '), credit: workCredit(item),
+      }) : '';
+      if (entry.v === undefined) return el('details', { class: 'entry' }, el('summary', {}, head), ...body, quote);
       const hebrew = /[֐-׿]/.test(entry.q || '');
       const support = entry.sr && target(entry.sr, {});
       const about = support?.article && articles?.[support.article];
       return el('article', { class: 'entry' }, el('h3', {}, head),
         entry.q ? el('p', { class: 'orig', lang: hebrew ? 'he' : 'grc', dir: hebrew ? 'rtl' : 'ltr' }, entry.q) : '',
-        ...r.all(entry.t || ''),
+        ...body, quote,
         about ? el('p', { class: 'muted' }, tr('More on this: '), el('button', { class: 'link', type: 'button', onclick: () => article(support.article) }, about.title)) : '');
     }
 

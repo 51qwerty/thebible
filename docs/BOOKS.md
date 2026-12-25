@@ -116,3 +116,7 @@ The owner approved adding all of the researched list, wider than the focus state
 - **Bible history and study:** A Brief Bible History (James Oscar Boyd and J. Gresham Machen); Bible Atlas: A Manual of Biblical Geography and History (Jesse Lyman Hurlbut).
 - **Evidences:** Orthodoxy (G. K. Chesterton); The Everlasting Man (G. K. Chesterton); An Examination of the Testimony of the Four Evangelists (Simon Greenleaf); Pascal’s Pensées (Blaise Pascal); Evidences of Christianity (William Paley); The Lost Faith, and Difficulties of the Bible (Thomas S. Childs).
 - **Hymns:** Hymns of the Greek Church (John Brownlie, translator); The Christian Year (John Keble).
+
+### Second batch, 2026-12-25
+
+マルチン・ルターの小信仰問答書 (Japanese; `no_spaces`), Ilolaulu Jesuksesta (Finnish), Die Ostereyer (German), Doctrina Christiana 1593 (English essay with the Spanish and Tagalog text) from GITenberg, and Olney Hymns from Standard Ebooks (CC0). Not added: Doré's Bible Gallery (the pictures are the work, and the importer drops pictures); Moody's The Way to God (already under Sermons); Luther's Small Catechism and the Westminster Shorter Catechism (already on the site).

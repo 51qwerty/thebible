@@ -92,6 +92,8 @@ def fetch():
 # ---- the book without the digital edition's own header and licence ---------------------------------------------------
 def body(text, b):
     """The part of the raw file between the digital edition's header and its licence."""
+    if b["file"].endswith(".xhtml"):  # one file of a Standard Ebooks book: its body, without the links back to a note
+        return re.search(r"(?s)<body[^>]*>(.*)</body>", text)[1].replace("\u21a9", "")
     if b["file"].endswith(".txt"):
         start = re.search(r"\*\*\* ?START OF TH[^\n]*\n(?:[^\n]*\*\*\*[ \t]*\r?\n)?|\*END\*THE SMALL PRINT[^\n]*\n", text)
         end = re.search(r"\n[ \t]*(?:\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg)", text)
@@ -264,6 +266,9 @@ def text_blocks(text, b):
             continue
         plain = re.sub(r"_([^_]+)_", r"\1", para)  # _words_ are the transcriber's mark for italics
         joined = " ".join(plain.split())
+        if b.get("no_spaces"):  # Japanese: a line break inside a sentence is not a space, and U+3000 is a character
+            joined = re.sub(r"(?<=[^\x00-\x7f])\n(?=[^\x00-\x7f])", "", plain)
+            joined = re.sub(r"[ \t\n]+", " ", joined).strip(" ")
         note = re.fullmatch(r"\[Sidenote: (.*)\]", joined)
         if note:
             out.append(["h4", note[1]])
@@ -444,7 +449,7 @@ def meta(b, order):
     origin = ("The World English Bible, eBible.org; file from seven1m/open-bibles." if b["format"] == "glossary" else
               b["origin"] if b.get("origin") else
               f"Digital copy: GITenberg, {b['repo']}, at commit {b['commit'][:12]}.")
-    return {"id": f"book-{b['id']}", "type": "guide", "lang": "en", "file": "guide.json", "book": True,
+    return {"id": f"book-{b['id']}", "type": "guide", "lang": b.get("lang", "en"), "file": "guide.json", "book": True,
             "name": f"{b['title']} ({b['year']})" if b.get("year") else b["title"], "short": b["short"], "order": order,
             "year": b.get("year"), "category": b["category"], "license": "Public domain",
             "description": f"{b['author']}, {b['title']}.", "attribution": f"{b['author']}. {origin}",

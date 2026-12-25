@@ -1665,6 +1665,127 @@
    ],
    "page_chars": 40000,
    "cell_lines": true
+  },
+  {
+   "id": "luther-catechism-ja",
+   "title": "マルチン・ルターの小信仰問答書",
+   "short": "小信仰問答書",
+   "author": "Martin Luther",
+   "year": "1529",
+   "category": "Christian living",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "\\d+(\\.\\d+)*\\. .*",
+   "no_spaces": true,
+   "origin": "Translated into Japanese by Hiroshi Yuki, who placed the translation in the public domain.",
+   "lang": "ja",
+   "format": "txt",
+   "repo": "---------------_2592",
+   "commit": "2709e28a77b06868a95bbb2beed858c1088c6b52",
+   "file": "2592-0.txt",
+   "sha256": "0ba03b1067c50b152129a2bb6b36d538ed2d257e74d37ae7cdc1864c9412a6a9",
+   "page_chars": 40000
+  },
+  {
+   "id": "salamnius-ilolaulu",
+   "title": "Ilolaulu Jesuksesta",
+   "short": "Ilolaulu",
+   "author": "Mattias Salamnius",
+   "year": "1690",
+   "category": "Hymns",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "heading": "ESIPUHE\\.|Luku [IVXL]+\\.",
+   "lang": "fi",
+   "format": "txt",
+   "repo": "Ilolaulu-Jesuksesta_35923",
+   "commit": "20cf5187989af85449cbcb867b3cd3e0eef8f10d",
+   "file": "35923-8.txt",
+   "sha256": "110f864741c60959148fbf3367e9f5ec785b95f0c2dcd5c4ef511397784a8faf",
+   "page_chars": 40000
+  },
+  {
+   "id": "schmid-ostereyer",
+   "title": "Die Ostereyer",
+   "short": "Ostereyer",
+   "author": "Christoph von Schmid",
+   "year": "1818",
+   "category": "For children",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "split": [
+    "h2"
+   ],
+   "cell_lines": true,
+   "lang": "de",
+   "format": "html",
+   "repo": "Die-Ostereyer-Eine-Erzahlung-zum-Ostergeschenke-fur-Kinder_54586",
+   "commit": "75b07f43f1ce06fd2a0039b048f74275e94dfdb3",
+   "file": "54586-h/54586-h.htm",
+   "sha256": "1c49c13dfaa2d900d77d3320bbdd6493f3b4602e83020c2f2221b5bfce105fa4",
+   "page_chars": 40000
+  },
+  {
+   "id": "doctrina-christiana-1593",
+   "title": "Doctrina Christiana (Manila, 1593)",
+   "short": "Doctrina 1593",
+   "author": "Introductory essay by Edwin Wolf 2nd",
+   "year": "1593",
+   "category": "Text and translations",
+   "notice": "A facsimile edition as transcribed: an introductory essay and the text of 1593 in Spanish and Tagalog. Illustrations are not included.",
+   "split": [
+    "h1",
+    "h2"
+   ],
+   "cell_lines": true,
+   "lang": "en",
+   "format": "html",
+   "repo": "Doctrina-Christiana--13-The-first-book-printed-in-the-Philippines-Manila-1593._16119",
+   "commit": "0d16c27e9e93c13f3b2044fd8f50fb94a9495e8e",
+   "file": "16119-h/16119-h.htm",
+   "sha256": "f5703a8d2db805d3b8b40bfbc48565acf89df1f6ffed5a781229b598718b624e",
+   "page_chars": 40000
+  },
+  {
+   "id": "olney-hymns",
+   "title": "Olney Hymns",
+   "short": "Olney Hymns",
+   "author": "John Newton and William Cowper",
+   "year": "1779",
+   "category": "Hymns",
+   "format": "html",
+   "notice": "The whole text of the hymn book, with its preface and notes, from the Standard Ebooks edition (CC0), which modernizes some typography.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "cell_lines": true,
+   "origin": "Digital copy: Standard Ebooks, john-newton_william-cowper_olney-hymns, at commit 4881ac83b164 (CC0).",
+   "source_url": "https://github.com/standardebooks/john-newton_william-cowper_olney-hymns/tree/4881ac83b1649c46aef7a902d07bcf8f300ecf6e",
+   "volumes": [
+    {
+     "file": "src/epub/text/preface.xhtml",
+     "sha256": "5f65185b44526a7f089575fae8e065d99881920cee769108a11076c27add39bd",
+     "url": "https://raw.githubusercontent.com/standardebooks/john-newton_william-cowper_olney-hymns/4881ac83b1649c46aef7a902d07bcf8f300ecf6e/src/epub/text/preface.xhtml"
+    },
+    {
+     "file": "src/epub/text/book-1.xhtml",
+     "sha256": "b6dcc611aecbf82db1b61449892c7277cbbc4f41f712ed5056e0624a2511d76f",
+     "url": "https://raw.githubusercontent.com/standardebooks/john-newton_william-cowper_olney-hymns/4881ac83b1649c46aef7a902d07bcf8f300ecf6e/src/epub/text/book-1.xhtml"
+    },
+    {
+     "file": "src/epub/text/book-2.xhtml",
+     "sha256": "206b64ae4e80ac2e9d1e3222fcac7e95d7a348f6631ec6d0e187581544b4a096",
+     "url": "https://raw.githubusercontent.com/standardebooks/john-newton_william-cowper_olney-hymns/4881ac83b1649c46aef7a902d07bcf8f300ecf6e/src/epub/text/book-2.xhtml"
+    },
+    {
+     "file": "src/epub/text/book-3.xhtml",
+     "sha256": "97e1bc34ff48bdc7aa1424d2c6a2ba1ffdce9bdb2a9cedf69e3b84c4db0197fb",
+     "url": "https://raw.githubusercontent.com/standardebooks/john-newton_william-cowper_olney-hymns/4881ac83b1649c46aef7a902d07bcf8f300ecf6e/src/epub/text/book-3.xhtml"
+    },
+    {
+     "file": "src/epub/text/endnotes.xhtml",
+     "sha256": "645f48d04db2b6e1ffc5833a1ffb2a780fd05f1b8ed36960ffbba90a29aa856a",
+     "url": "https://raw.githubusercontent.com/standardebooks/john-newton_william-cowper_olney-hymns/4881ac83b1649c46aef7a902d07bcf8f300ecf6e/src/epub/text/endnotes.xhtml"
+    }
+   ]
   }
  ]
 }

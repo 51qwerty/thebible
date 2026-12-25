@@ -52,6 +52,9 @@ def raw_text(b):
         t = t[t.index('sfm="ip"'):]
         t = re.sub(r"<(id|h|toc)\b[^>]*>.*?</\1>", " ", "<p " + t, flags=re.S)
         return html.unescape(re.sub(r"<[^>]*>", " ", t))
+    if b["file"].endswith(".xhtml"):
+        t = re.search(r"<body[^>]*>(.*)</body>", t, re.S)[1].replace("\u21a9", "")
+        return html.unescape(re.sub(r"<[^>]*>", " ", re.sub(r"</?(a|span|i|em|b|abbr|cite|q)\b[^>]*>", "", t)))
     lines = t.split("\n")
     first = next(i for i, x in enumerate(lines) if re.search(r"\*\*\* ?START OF TH|\*END\*THE SMALL PRINT", x))
     last = next((i for i in range(first + 1, len(lines)) if re.search(

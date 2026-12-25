@@ -1,0 +1,17 @@
+{
+  "id": "newman-parochial",
+  "type": "sermon",
+  "lang": "en",
+  "name": "John Henry Newman: Parochial and Plain Sermons, VII and VIII",
+  "short": "Newman",
+  "order": 27,
+  "description": "The last two volumes of the sermons Newman preached as an Anglican.",
+  "category": "Anglican",
+  "license": "Public domain",
+  "attribution": "John Henry Newman, Parochial and Plain Sermons, volumes VII and VIII (1868). Text from Project Gutenberg eBook #24256, #24284. Public domain: published before 1931; the author died in 1890.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/24256",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/24256",
+  "managed": "gutenberg"
+}

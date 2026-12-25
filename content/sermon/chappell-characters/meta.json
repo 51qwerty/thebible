@@ -1,0 +1,17 @@
+{
+  "id": "chappell-characters",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Clovis G. Chappell: Sermons on Biblical Characters",
+  "short": "Chappell",
+  "order": 25,
+  "description": "Clovis Chappell's sermons on people of the Bible.",
+  "category": "Methodist",
+  "license": "Public domain",
+  "attribution": "Clovis G. Chappell, Sermons on Biblical Characters (1922). Text from Project Gutenberg eBook #20578. Public domain: published in the United States before 1931.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/20578",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/20578",
+  "managed": "gutenberg"
+}

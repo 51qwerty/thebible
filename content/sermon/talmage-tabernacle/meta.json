@@ -1,0 +1,17 @@
+{
+  "id": "talmage-tabernacle",
+  "type": "sermon",
+  "lang": "en",
+  "name": "T. De Witt Talmage: New Tabernacle Sermons",
+  "short": "Talmage",
+  "order": 21,
+  "description": "Sermons preached by T. De Witt Talmage at the Brooklyn Tabernacle.",
+  "category": "Presbyterian",
+  "license": "Public domain",
+  "attribution": "T. De Witt Talmage, New Tabernacle Sermons (1886). Text from Project Gutenberg eBook #14139. Public domain: published before 1931; the author died in 1902.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/14139",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/14139",
+  "managed": "gutenberg"
+}

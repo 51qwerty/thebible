@@ -585,6 +585,9 @@ def displayed(site, kind, item):
         for f in files(site / kind / item / "s"):
             for key, s in load(f).items():
                 for field in ("quote", "ref"):
+                    # with no quotation, a reference copied out of the sermon's own text is not a paragraph of its own
+                    if field == "ref" and s.get("ref") and not s.get("quote") and any(s["ref"] in " ".join(b[-1].replace("*", "").split()) for b in s["blocks"]):
+                        continue
                     if s.get(field):
                         yield f"sermon {key} {field}", s[field]
                 yield from blocks_text(f"sermon {key}", s["blocks"])

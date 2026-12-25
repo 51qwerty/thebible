@@ -1,0 +1,17 @@
+{
+  "id": "booth-godliness",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Catherine Booth: Godliness",
+  "short": "Godliness",
+  "order": 20,
+  "description": "Catherine Booth's addresses on holiness.",
+  "category": "Salvation Army",
+  "license": "Public domain",
+  "attribution": "Catherine Booth, Godliness (1881). Text from Project Gutenberg eBook #6669. Public domain: published before 1931; the author died in 1890.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/6669",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/6669",
+  "managed": "gutenberg"
+}

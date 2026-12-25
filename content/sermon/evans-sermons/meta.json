@@ -1,0 +1,17 @@
+{
+  "id": "evans-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Christmas Evans: Sermons",
+  "short": "Christmas Evans",
+  "order": 24,
+  "description": "Sermons of the Welsh preacher Christmas Evans, translated by Joseph Cross.",
+  "category": "Baptist",
+  "license": "Public domain",
+  "attribution": "Christmas Evans, Sermons of Christmas Evans (1857). Text from Project Gutenberg eBook #42340. Public domain: published before 1931; the author died in 1838.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/42340",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/42340",
+  "managed": "gutenberg"
+}

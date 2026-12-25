@@ -308,3 +308,16 @@ and Gutenberg's header and licence are left out; wording is unchanged, and fault
 `scripts/verify/gutenberg_sermons.py` compares the content with the files, and `scripts/audit.py` covers paragraph breaks.
 Known audit findings: in Luther's volume III a table puts verse numbers beside lines of a psalm, and the site puts each
 number on its line (2 findings); one heading of Moody's "The Overcoming Life" also stands in its contents (1 finding).
+
+## German, Portuguese and French sermons from Wikisource
+
+`scripts/wikisource_sermons.py` (`fetch`, then `convert`) turns the pages listed in `config/wikisource-sermons.json` into
+`content/sermon/<id>/`: Wilhelm Löhe, Hermann von Bezzel, Adolf von Stählin and Johannes Deinzer, António Vieira, Bossuet and Massillon. Each page's HTML is
+kept unchanged in `sources/wikisource-sermons/`, pinned by SHA-256. From the German Wikisource only pages marked
+proofread twice are used; Vieira's three sermons (Portuguese, 1854 edition) are those whose scan pages are all marked
+proofread once or twice. The same holds for the French sermons (Bossuet in Brémond's 1913 edition, without the editor's
+introductions and notes, and Massillon in the 1848 selection). Page numbers, navigation and the notes Wikisource's editors added are left out; title pages, printers' lines and
+advertisements of the single pamphlets are cut by "start" and "stop" in the config. Where Wikisource's page shows its own
+correction of a printer's fault (the print's reading is in a hover note), the text is the one the page shows.
+`scripts/verify/wikisource_sermons.py` compares every paragraph with the pages, and `scripts/audit.py` covers the built site.
+Fetch one page at a time, with the pause Wikimedia's `robots.txt` asks for; the API is not used.

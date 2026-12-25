@@ -1,0 +1,1450 @@
+{
+ "works": {
+  "loehe-evangelien": {
+   "name": "Löhe: Evangelien-Postille",
+   "short": "Löhe, Evangelien",
+   "order": 60,
+   "description": "Predigten über die Evangelien der Sonn- und Festtage des Kirchenjahres.",
+   "category": "Lutheran",
+   "author": "Wilhelm Löhe",
+   "title": "Evangelien-Postille",
+   "home": "Evangelien-Postille (Wilhelm Löhe)",
+   "year": "1859, 3rd edition",
+   "why_pd": "Löhe died in 1872",
+   "pages": [
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Advent 01",
+     "sha256": "c1e1e747cd42811515962a30d99a6437a4b9cacf4ab25cbb8a504de124f76797"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Advent 02",
+     "sha256": "20be6117f7f33034445f8c8415e13dabdfb8e9609fcd9bd313a938e7c7cc68f6"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Advent 03",
+     "sha256": "89868e88b308a9ff377a136aaba8f0c358d17f0391d895769c0fe13ee1f24416"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Advent 04",
+     "sha256": "33a50e36e97d80b63d0a1748198bdf9ca3285bc04fc5337d28d3cc3e01b125ca"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Weihnachtstag 1",
+     "sha256": "a1690e3667f9ee435203739b13f9327d7d30dd96de5fd8620936fad5fb874d70"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Weihnachtstag 2",
+     "sha256": "6b8869a1f97a0ef0d2f64a98a5831c9e843470934cdfa668da1c96a51b0f7b7a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Sonntag nach Weihnachten",
+     "sha256": "feddad46e7011fd9c7d9420500f045a9d16ebd5f448682ba810c8749eacf7c90"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Neujahrstag",
+     "sha256": "bb5c5aa5a779e7bdc914aabb9aa1fc2f495e815175a22c55cfd5583914398f35"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Sonntag nach dem Beschneidungsfest",
+     "sha256": "6c8804a7870e24d04a8ddad73c1aaa945c99f24c3ff6e625a05e072255bad2a0"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias",
+     "sha256": "8d5ec0f45a379cd7e371aae340b73ce021796ed51b9403796617b7b32374cc05"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias 01",
+     "sha256": "2021d2d5d020ea8069144a20537524392bc5df2cf0bee1912bda6ebe85e2ddba"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias 02",
+     "sha256": "fd4abe05efa5ce4a4054f8bbccf0ee8a8b66d6247e05f841f342e37318319298"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias 03",
+     "sha256": "555273927a9429deae30d419aa9344bfbbb6e8fca9cc553d1c47db1cda97a770"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias 04",
+     "sha256": "3cd3fbcc11e5dea58811fa12de2ae0e59fe48f89a5456b0fe5e31d5c931180f5"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias 05",
+     "sha256": "64f368d4d9f15f5d42d294c0dfcf441126b41cc5b493636f6f243a6731d17712"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Epiphanias 06",
+     "sha256": "e2d3d4ad5c0ef803136392a883bb884da206d7a4a0eae4bebd255f9e88fcc888"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Septuagesimae",
+     "sha256": "be635207ddf5845d9a39508cd3db3ba6f2c701ec1e991bc8b32286fdaddf5e49"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Sexagesimae",
+     "sha256": "24fd6486eeee6e38ac7bbc4200ccc68338fa8f6d0c770dfeddce92169a0b4cc4"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Estomihi",
+     "sha256": "02e7435d636c8f7ec826e3954835fc16822a3316b22c38c32e7b0f1b7876f2b1"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Invocavit",
+     "sha256": "ff9a9bccefcbd63924089c95b7380e8cb2b51d01183114c9a0bfdba4f7fec3c5"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Reminiscere",
+     "sha256": "634e0e6e97fe307e8df5df674f60fd493caee9933ffa71eed4f1905ddb96e5ef"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Oculi",
+     "sha256": "5c8203613185eb012195fbff50a5702376357469725d2da9fc35e712f7645862"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Laetare",
+     "sha256": "4599489b4859f377686b2c1bbc2738645b9e50d9473ae42b04d094232c62d61a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Judica",
+     "sha256": "cb74462e10c820cb9141b286aa9904f3a4fb64159f4ab46d8ea5cd616ef37f90"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Palmarum",
+     "sha256": "041e29cf8b2360979fe34e7dd23c7a28131472935c68cd509a8b40c51913d7da"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Gründonnerstag",
+     "sha256": "afafe801599b7ec63b1bfcb79c00d493d8d578b861f872c70a28152f8fb274fd"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Gründonnerstag 2",
+     "sha256": "2e92fbf99dcea01b8a6b4a0907ed0ccdc9bba5c6845acbd6e7b2886c92a047bc"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Karfreitag",
+     "sha256": "c10f6b72d51396e78332544f2ae46c26cc37b360a453f49a57adf49b91338fd1"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Osterfest 1",
+     "sha256": "c90b4415005b9bbf7bf6f769b0844ecd72a6ed1535b004fefdd57a20fbeb8845"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Osterfest 2",
+     "sha256": "d90e82079219514f9b427db9d35704d0d78c94c75db5e92bd92ef42e90709f69"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Quasimodogeniti",
+     "sha256": "14599d904ac07e50691e3da33c09c37df4b233dd1c37e6684bd80b109f3c16d2"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Misericordias Domini",
+     "sha256": "26a29c4f5bd78680b1ca5284e0773d4a85a8dbc30f8ead86c79a751688fffb2f"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Jubilate",
+     "sha256": "8659223c5c7b2ea9e68995085249bd9fa050ca532a0482f3f840d89fcaade842"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Cantate",
+     "sha256": "fcf1a462adc5dc7d287deae2c6031362171a921979f7a6ffff7a0b57bd9769c3"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Rogate",
+     "sha256": "a17c99e7d6c99f557e58de238c81baff5dab0f2066dd8d3e0294ebe7da05252b"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Himmelfahrtstag",
+     "sha256": "8ff64aa4da8d3683447cab49df2e28770c9d6f7fa3327d6fa753fe98e24c271e"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Exaudi",
+     "sha256": "da8f7bb846c8f063ead599ac24f2a86bc099329e05b9180ac3cfa4e0b3a70085"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Pfingsttag",
+     "sha256": "32a7c0d5ce66399405677d78ef0c0853be099d0c6e93da3fb7e6755f5d261696"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Pfingsttag 2",
+     "sha256": "c7fb68ee5cc5670382cc006695c771fcf005c293c5bcbb098cdbb9a1bb5d609a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 01",
+     "sha256": "f75920d4238c779c32440917813b27413e131c9bd6ef9bd54794f6ba3ca36754"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 02",
+     "sha256": "047a9b956e0e66a46974b45102c27fc5fdb67a013f2861abcd34af22da34e633"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 03",
+     "sha256": "6494a1bd6e4ede4b624b3667217add2c6ae27f3005192189e45f7b950ea94c10"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 04",
+     "sha256": "d2972e188ed4c0ef1aac51905f21efb821b9309505e8d3c8a3db2a48fb81fb90"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 05",
+     "sha256": "7da4c36a9302c6ba010e7f87f07583b2190871945f34dc96ced6aebc1c6221f5"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 06",
+     "sha256": "e0e249c55810f88d72198c4248f17a1d40f31f610c6e38b1a15b9808a4da635a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 07",
+     "sha256": "f311f8238926e8fe7f55640cefde1635fb50b2a5eb174e9008b66293df5468a6"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 08",
+     "sha256": "3c5a578fe06452a6c23274cf1317f9f0f3e8390233bfe6cbbb08298b0764b08f"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 09",
+     "sha256": "25663c01c87f19728dd04e919ecc82b98adc3df763c04b0e3d3519c685122bac"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 10",
+     "sha256": "4d3ada222079407a2f97d7a620ba39a11d4aaedebed977dce3625a215bd8859b"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 11",
+     "sha256": "ac4eb7958c38aa9196ed454123fa44018d6226ff10e6babe7f862340cbb16ebb"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 12",
+     "sha256": "a63b71dc9b590e864bd88ca6a5bd627e272c50b421c342ac0f97cd93aaebe444"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 13",
+     "sha256": "bfb07f5fd08bec6bc4bdb62a8b0f5eb15a8d607fab961ac2d9dcb4ee41d6ee0a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 14",
+     "sha256": "8bd35a94fab3c4193eff5d712678ef1df1fa50aab404d5c9c47128a4a6bb6cae"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 15",
+     "sha256": "bc0de53ad8397272f006811dc635b68d68eace47d2182da61e36d17a36d4c296"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 16",
+     "sha256": "3c051af3e509c50358a039113bfdbfa112d234a2566baf470dcc89a5a5aca73e"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Passionskapitel 17",
+     "sha256": "52c341d913dc3a11b47156e74799ab3e5b600cee4a0fc8c57182c2ca3b966e5a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis",
+     "sha256": "39dec12b59a2b2a38180d5df340bc67d2a6506d6ef9014ed7743f4911463ca9a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 01",
+     "sha256": "7364d7240e2e6c11321f04c310ef4b08e9128a419c6a1cae278774257f09492b"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 02",
+     "sha256": "dde82f9669b7bf19d28f2be44de553bb0bf9b73c2ba90c7c0a2f28f0fe73fc7f"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 03",
+     "sha256": "5f3c69c4d8f4a51e311ca0a69cb8d2e49ede959ddce84f6203535196413fb95b"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 04",
+     "sha256": "b6a13101f3e0166110f108c68d3f863c5cd5050d19643304df719c8948828e24"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 05",
+     "sha256": "bbfebdc22934bcacef1e3a492a277e13f72b38919101df1ce2a8763e535e3815"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 06",
+     "sha256": "5e203b70ea9f026a01ac5d32e174041f14130bd2d9331228827120847e532e6f"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 07",
+     "sha256": "0216edddfc3ebaaa5b10747b086ee5277bdca5a64162646b3261467e6b01a4b5"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 08",
+     "sha256": "ed96f787d028fc6f52738c8e14af3298cd33259df398b99a0c9a0879e4146733"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 09",
+     "sha256": "a472bf5130a2a0c56a44e5ee33e60815a87950603d1b6fce3bd7fd89048322ad"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 10",
+     "sha256": "e9f720fb6fe4e660f7997583ad513caac30187889bfec56587fbf10059bfd9a1"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 11",
+     "sha256": "a2c9f9bd0afa1b458e8573495cac6cf9d5f2e9f754bc1c2e50e88fec5c14284e"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 12",
+     "sha256": "f7edc0d7ac82a1d84e0bd5527e3ffb788e4a2cce2e8c7efd58bfbb2d5e8171aa"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 13",
+     "sha256": "0e9e242f913f4f10626510eeb46fa04e902c4301ab5443d505b70addd306c1cc"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 14",
+     "sha256": "72182f3713d078993ef1f8483740089c1ee32d50f9363f8d419279e9a44443bb"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 15",
+     "sha256": "9c4ce48860b5f2623847b22624da4ec4220e7d780b3f221dc5bab06545c8fb7c"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 16",
+     "sha256": "4080591a4728f130ba244237f03b8b865ba7d0e7832a3d7df7ff3696031cb914"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 17",
+     "sha256": "93c327a3560307b921cc26ef85ded6d348896b2445d3d39e19d30b349546b818"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 18",
+     "sha256": "abdc6a4751df1ea539bedba2420f5f475025f7635e95566da74a82633c2cb9fb"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 19",
+     "sha256": "1722b3e807b21f0ece32065aa9049b13d21409d18ae813184cd80b49cb21fbd0"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 20",
+     "sha256": "a73735ea37b075511b29529618bc9f8c580267f9457440eca77480720c02456c"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 21",
+     "sha256": "5b46dce923665835ae1b8adf8c63f41f3a7a98078fb68ed6363f926e31640540"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 22",
+     "sha256": "6d7457c70ded0e93e3e9222530e7b3e884f498dc0562e1ffff53d8ef346e331d"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 23",
+     "sha256": "d7211b258b46e1e6a3aae7a6d83d0da55a9f0c45c48db0203f22e85a3f992c7d"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 24",
+     "sha256": "8e63f5e7c8adbdbf5bb23a793735353ad99d455136c6ca2e73a9fb29d0558b42"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 25",
+     "sha256": "ee933e47292403e4b9120020bb81195d9aa08c273f4272e7154244462aa7a318"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 26",
+     "sha256": "6ca329d6cf3bd08cbe42750c987c8ee262f552daf73ee96e664707ad14d17e82"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Trinitatis 27",
+     "sha256": "cb4b0766345a406c1a9726f8a5be131180777cca129fb792566bd871a0c52471"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Marien Reinigung",
+     "sha256": "4a19c121f4fb99bc93c1dda81292836be7e8579fae581962593d5f84ab1e7cc5"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Marien Verkündigung",
+     "sha256": "177e4d817ecd95de7fe789b0013d4e40cb4ec5e8d2d1074a43792c70a5f2a427"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Marien Heimsuchung",
+     "sha256": "c3eaa6308157cdbcb60087c1fb9f674e15a799bdcc323d2de7f1a840e8ac8dbd"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/St. Michaelistag",
+     "sha256": "0083a7275c608eb5eb7d063af47729870a012d47b0777fd69eb3d7947829940a"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Reformationsfest",
+     "sha256": "3ae6faf45986764e9d037e207d717810d3a4fcaed6a6cc60f4e4f50516ed7b55"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Kirchweihfest",
+     "sha256": "a71af25af2349bc5658320503d5030172f60810294d1679f9634540bcb275622"
+    },
+    {
+     "page": "Evangelien-Postille (Wilhelm Löhe)/Aerntefest",
+     "sha256": "109c4a06acca0a3ee61cd6294db88d4c2c3e256b2b7b03eb8ec36bd28e236d59"
+    }
+   ]
+  },
+  "loehe-epistel": {
+   "name": "Löhe: Epistel-Postille",
+   "short": "Löhe, Episteln",
+   "order": 61,
+   "description": "Predigten über die Episteln der Sonn- und Festtage des Kirchenjahres.",
+   "category": "Lutheran",
+   "author": "Wilhelm Löhe",
+   "title": "Epistel-Postille",
+   "home": "Epistel-Postille (Wilhelm Löhe)",
+   "year": "1858",
+   "why_pd": "Löhe died in 1872",
+   "pages": [
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Advent 01",
+     "sha256": "b3c508aa123147597b288a4bd27c74a348b581c5efe7ba54f015585f71ac73cf"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Advent 02",
+     "sha256": "0a8e04b9068ada47b5cf61e3b759ed48ea62067cafcbe6809ad5cce3358ca27f"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Advent 03",
+     "sha256": "251de8f16f14dab565c606220e3716879b24a246f6b57da4421ce8aa7558550a"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Advent 04",
+     "sha256": "af02a246a0f9f19cc375efe193c4399f12c49aa2a41c92260db3e4e1eb6087b5"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Weihnachtstag 1",
+     "sha256": "033b2e7f2c1d30dd5a0cfb6814b7ff5ae58869368c11a5cbfa3885a42b58bbfa"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Weihnachtstag 2",
+     "sha256": "bd67b602472dda23a53f6c94deb7267432181e187de4c6f2febeb6fbbb1da77d"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Sonntag nach Weihnachten",
+     "sha256": "53ef4aa0516d4602c6bfd0506b43d017c7cc2c1687929acd8587a86416f12272"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Neujahrstag",
+     "sha256": "5853d23fc29ade2e9e3ea015ceb243f01c22bda1166192fc15410fe3469b5e20"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Sonntag nach dem Beschneidungsfest",
+     "sha256": "e61fa8aa487dadcd1ca5399e9f65ebdfd1682cf45f6b4e39a3529ecd94017694"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias",
+     "sha256": "a6e091b6736a46d70bd25b468e8f2a2cba9c458b87ef4e476d62a0df8092d9f3"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias 01",
+     "sha256": "34b83f57980fe82f2a0103877e8da48d349bb6996ee5c32d6389825950bf9c3b"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias 02",
+     "sha256": "4bcff5f5944ab3b96238f2f44f681dd7c4193865bd7f3542cf629e43622fac44"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias 03",
+     "sha256": "488eb98aa8bf4224a81cae7c9bf228964363a1cc0ed4b6f544e8cbc7bac236b4"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias 04",
+     "sha256": "f82633f2d0561d28ad3a7c7f522a65eb9b556d6f02992593bffbe33c7c7df780"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias 05",
+     "sha256": "920e066e80dcda8749a9782157537eaa388e67fa42d593697f372e1751df9de1"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Epiphanias 06",
+     "sha256": "75a773ed77a929eb5133d2f91bb2b974dda0003c7d3a1ca002461fee0608674d"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Septuagesimae",
+     "sha256": "c4dc8fdd7b19d528033d410a17ce6ec0ec84924417ea68d26e5fb48c62dda331"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Sexagesimae",
+     "sha256": "fd3da0c21af81f47afd3173a5948365118bf68537896d52aaa904427ca35da32"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Estomihi",
+     "sha256": "af9d83f3babf2b1f6c34fa7c175f3b25a1f2bcb3ad554c6671c9d1226de77296"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Invocavit",
+     "sha256": "321e840b7a2f86296af13d5f7f291da291bb650a31b4fed375ae647f4172815c"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Reminiscere",
+     "sha256": "e936fce8d3f6636dd5222a5b34fb44198873deb4b90394596f9c226058ce6623"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Oculi",
+     "sha256": "90209e6d87c725be8a4f3c7dc3e7ef708bf58bf619d84ee5c78d52abbd6d5f37"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Laetare",
+     "sha256": "bce10d20eefc8ff67abec0af7bde2e04dbadf9237e0247423e4033107bcfd16e"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Judica",
+     "sha256": "20c1d9c4196de038ecd35f285e48fd4e16ed6d61fe38652bdbbea3ceb6a82a4a"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Palmarum",
+     "sha256": "df87b3b9966b45ec7f5db033088fa5813ad3afa4db9145c760637eba86b2e33f"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Gründonnerstag",
+     "sha256": "d1c12cf6370af6ea0c8e656aa935b63650e0330059ce427ddc45b0be56c0e22a"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Karfreitag",
+     "sha256": "2fd75f6920ecaaaf51d11baacaaceab3e3d9e7611a694a53b96a701ccc687862"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Osterfest 1",
+     "sha256": "34289d096e663fb47419bf6b662f01180a241f236d0a6411873f6409ae133035"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Osterfest 2",
+     "sha256": "4cb7f26919447d875fd3b96ec5ae6158d18d33ff21e70c6fbae27f3c413554a4"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Ostermontag",
+     "sha256": "bd1a770400cfc37b87fe8d85b8acc882c4f3b82674431d75268bc689a0749b93"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Quasimodogeniti",
+     "sha256": "364e905d51b713fc02fcfad8cc65000eea85b721c7f9e23bf4669b24d7920124"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Misericordias Domini",
+     "sha256": "a1b54e1e64fc45db9d7de4d3801c13689d5a3068366d05371add6bef5a6598d6"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Jubilate",
+     "sha256": "64836a495628a80871a4a2fdf98f487444a74102fb9915ba0c04838eb1a13c9f"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Cantate",
+     "sha256": "33991a69ade5d0b9939e37ed24483b894a7e0b6c61645c8506cda463a3b15e4f"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Rogate",
+     "sha256": "13e58d8ee927b2d021353b3487ecd98856742a0159c5fc5e0dc5efb5bd48cd45"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Himmelfahrtstag",
+     "sha256": "38a41d089281a8b09563bfcd19f86e1d6cf285b5cf68b006017d5fd5bc62890b"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Exaudi",
+     "sha256": "73d93e376f378493619de7ff16dff9326496e9b08c41216ffa6e99ec1b66ddc4"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Pfingsttag",
+     "sha256": "7a5e8a1a9981f4199e3cb301d0ec669c1f0585d1fc8257f7d8a7ab15048dbb11"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/2. Pfingsttag",
+     "sha256": "41c223a3f445bcb52393337b0beb708461099406ff289b1cb1bb95e643679a0b"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis",
+     "sha256": "e9018fa71b52145f59780b5eab224968b693f411e892e6def64108b2f1740b72"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 01",
+     "sha256": "c965f110a590ab44bac1e5f44edbd042e5a31642ebb7f65ca6795cb07f822f4c"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 02",
+     "sha256": "3f1f3d13d757045713bb6d8aa7427104c6dd005f0c468b5f65e035e26976e0c3"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 03",
+     "sha256": "6b08e7bb7a5806624bc5b808aee9abf23ab999f83910d1c4f3fc9e8b8da5fe35"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 04",
+     "sha256": "20afff7bb99a287dddafacc69d0052bf0246bfe725ff353a512829c1f68d1754"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 05",
+     "sha256": "5f622f11f2deb3501657696937e226158e2fe9da350c20e2db0f3f25062ece81"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 06",
+     "sha256": "eb810e35bb79c1ede2895295f539d51cc3fbcc2d1c978103c943c8693727e934"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 07",
+     "sha256": "067d5ad90a051d13273ae93415cbba1095be3e3c82aaee869c4f9b2142eb0e13"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 08",
+     "sha256": "5ed4bbd63ff98ffba95b22c7c9ee9f1287ae8fe4722f2bfd2b3b20b55d34941d"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 09",
+     "sha256": "10073ce79e7a644ef0c2630c3ab165123a204ddb93f30026b97d42cb13532cc6"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 10",
+     "sha256": "bb958adff19516219f451d71423de4ed3fe24b0cd77c0d2a5e41ee13fe3c8fc4"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 11",
+     "sha256": "1a49d23ccddc888c46dce688164555e14fdb8b8ce1857776b3f4402083493584"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 12",
+     "sha256": "7d8af8dbd345135e42c0d8142b11ef9cd87f9b0c12deaeee8e37b7d89e07bc8e"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 13",
+     "sha256": "bbaae01c20954b78842faf89d452f21d35799f9d97deb36bc45d4737801a4dd1"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 14",
+     "sha256": "e51bca53bd7954cf7571faae2ae44d65142a4f2086f247a3fb9492d3445a56d8"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 15",
+     "sha256": "1be8c3d363e4e40b0c8149eb310146c29e3853ccd360ab8c37010237f13cacfa"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 16",
+     "sha256": "4bbc3310d01b78a097926ba64955f048e499161c39429c46f602a8da8fe23e4b"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 17",
+     "sha256": "0acbd78c9a6b0cb50cfc2af43ec4e2b2b964997c915bcdea6e5db31540d71bd4"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 18",
+     "sha256": "c065f86f8f70db499c04b5ec72bf8b3c5ec721e95d67be64aca72a70991ae33e"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 19",
+     "sha256": "ab47fa89a571b3392646a098a9266b5177b692aafca5e77b3f61f46d705dfced"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 20",
+     "sha256": "53247175da127b61fe1919c0c29a951ba4fa5c418e010ad9c8dc2abcb40a1c80"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 21",
+     "sha256": "661c040af8dfa77d3fa8161cec4981082344299405d9d7273b6cdd880bb9ce10"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 22",
+     "sha256": "dd4f607875e096463eb1cf957c15dfc534e66fe12b83b49b98ad8bf05996bbca"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 23",
+     "sha256": "d1dc4df02583f2b73fb9a79d7b0579dcff029f57c7b9fefe8c949f352bbed223"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 24",
+     "sha256": "4e282e12e43ce89a21e8dd0b14231edec3de51e1c3606b1b6d02a664ae6eb3bc"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 25",
+     "sha256": "606001b481c3b86b92572ee2a578b80b8747161d4964ca20b2605830130aa9fe"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 26",
+     "sha256": "394611941adcb4c7c6170d00b2d3ae49113bf3bebadeff08367da46249f4aef2"
+    },
+    {
+     "page": "Epistel-Postille (Wilhelm Löhe)/Trinitatis 27",
+     "sha256": "00188138d6e333248c309f0fc7f471931ef11391521c4b24bf77bbec37c78e9b"
+    }
+   ]
+  },
+  "loehe-festzeit": {
+   "name": "Löhe: Predigten für die festliche Hälfte des Kirchenjahres",
+   "short": "Löhe, Festzeit",
+   "order": 62,
+   "description": "Predigten aus seinen ersten Amtsjahren, herausgegeben von seiner Tochter.",
+   "category": "Lutheran",
+   "author": "Wilhelm Löhe",
+   "title": "Predigten für die festliche Hälfte des Kirchenjahres",
+   "home": "Predigten für die festliche Hälfte des Kirchenjahres",
+   "year": "1899",
+   "why_pd": "Löhe died in 1872; the book was printed in 1899",
+   "pages": [
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 1. Advent 1834",
+     "sha256": "96a8c614d0784ef576bd267968d1d5e10df5ecaa56c416c513eca144ad3056dc"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 2. Advent 1834",
+     "sha256": "0c706e90d19a4d4d68fb979297ea95bb269c84cb2313e527e0c6361ba1c821bf"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 3. Advent 1834",
+     "sha256": "54e4c0bb37028f9d3a503b0a0f7bb62b89e6b31073c45e215f430d3db621e87d"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am heiligen Weihnachtsfeste 1831",
+     "sha256": "47b31b10a2069eee54b3c50ea4f044c3c960bd22652610ece6a2accd79b60865"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am heiligen Weihnachtsfeste 1834",
+     "sha256": "17f3d20938fdf6aea98c39a13e59f9f58bdcdd3ccff2f0c0eb778b46b2004e34"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag nach Weihnachten 1834",
+     "sha256": "ccdbdf4c6a00e43ae9aad0e487bea1a10c767cb5cabcba0d88fea6baac4f2b59"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Neujahrstage 1836",
+     "sha256": "171031d0df3736757f0a4535e12effd9cbc03fe7d51fa63bf62b3061d8f67502"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Neujahrstage 1837",
+     "sha256": "98cb0c321eee6017bf59af575c06e77644ea52cea09536c02ae490b47107c525"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag nach Neujahr 1835",
+     "sha256": "51f5d2cb8853c967b13aaa7bc35a636c6dfe19d0b832bbed541d4043aff5caa5"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 1. Sonntag nach Epiphanias 1832",
+     "sha256": "1732eb45e43b2e0443522c81ec10e0a91c65a998cb6c996e77fee78a8af8ca36"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 1. Sonntag nach Epiphanias 1835",
+     "sha256": "88df5a7f841e0f3eea0df56f51a532e3f1a661acf9ed2bfc81685a4a97ce7dc2"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 2. Sonntag nach Epiphanias 1837",
+     "sha256": "b73251937999b964bd6915c669077b87634d383b9e8feb01563a5856cb604738"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 3. Sonntag nach Epiphanias 1835",
+     "sha256": "17d321638050e18d5ab791f874175cc68c498955c303c66570009e41a5c8c56a"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 4. Sonntag nach Epiphanias 1835",
+     "sha256": "8fee073988e2a21eead51c0d62d969ebad1645a51c14e347085d7e8257857347"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Mittwoch, den 28. Januar 1835",
+     "sha256": "b8e17ef6c9e446ba4346d639af87d1a83fa1197019b71964910c8faac1059725"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 1. Sonntag nach Epiphanias 1836",
+     "sha256": "63c6aab4e455a68c25701eb8e00ae9343db762fc35f9bcccddff73fcfa4bbf4f"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 2. Sonntag nach Epiphanias 1836",
+     "sha256": "e7033f4dc740cc1ab2e4327c0c91b0a008adfcf042cf2dc4e8f88ed683a9ba8d"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 3. Sonntag nach Epiphanias 1836",
+     "sha256": "01b2093b947468e19a1ff0f71203a5987d4a98d3565dcfb7487f150bf9330f74"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Septuagesimä 1836",
+     "sha256": "175d8e3fce373df6ea548d0241dc90fd054da041a80722ee39019c86e9e5b6b9"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Sexagesimä 1836",
+     "sha256": "0849166d6704a4cde7d71db217d764a807a227f3fb7d1049777f3766375ca623"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Septuagesimä 1837",
+     "sha256": "96b1e1a54acb05acd0c9850ec22a28680dd0dd2d652d01a011d92865e2a0f432"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Sexagesimä 1837",
+     "sha256": "6a4cbb008adc1827d567bc669988ef8a62441b6d19168198554a8590ad2596c8"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Estomihi 1836",
+     "sha256": "17cbe58deeebd4c3692fb56f93e302e018e03748eef83f5fc4d802e8caac63ca"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Oculi 1836",
+     "sha256": "89697e06a00cae57ecc695877fccf335ac70834f9e7e3f9a77679b8afd739a5b"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Lätare 1836",
+     "sha256": "99f838c89511eed53c99ec35fda3c06d3594a3a59a2887d6474a2ea4c85483a2"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Judica 1836",
+     "sha256": "7571f7577bbcd810839397df6847ecb65b9f227727fd80d4c8ad30ca288088bf"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Oculi 1837",
+     "sha256": "a9314f0f631e6dfb330571ea753237dae05cd05ec19780b362e44b48a5053beb"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Palmsonntage 1836",
+     "sha256": "b6676090fd84186149dca38ab8a352c31117932c829d3b347c761de9cdd49280"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Quasimodogeniti 1836",
+     "sha256": "70721efddace38f9c446ed7633780852a73be7da69da8b3842cfe806e867d6db"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Rogate 1832",
+     "sha256": "c1f006e432b06aa3187fdb2b2a247a74f98e4dbd7e4d6602c05f6cce5b01e5bd"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Rogate 1834",
+     "sha256": "d61ca9906e24e190b37b6c299577bdce0cd6cfa7768b133acc7359e9fe94a5af"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Himmelfahrtsfeste 1834",
+     "sha256": "d52c796349c0675ad2b0ab5c78504ac228913aba132676646697b70f3d3b1a33"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Himmelfahrtsfeste 1836",
+     "sha256": "032d6fef503e91f8a85fa2745aded7b6636a01d31308738565329b3cdfb2f8ae"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Sonntag Exaudi 1834",
+     "sha256": "25b76b91110d4ec8f3dfb88e6a0cf1add59fef93cad4bfa4440c0c3bfc9a8d6e"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am Montag nach Exaudi 1834",
+     "sha256": "7c0b4968e1e3bd78df835235ba483d1c6fca5ae684ee7ec4961740dadae680fa"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 1. Pfingsttage 1836",
+     "sha256": "03e3d06df0416211be1da679954943ec37ff3e60a95fbc143be859c7059c81ee"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am heiligen Pfingstfest",
+     "sha256": "bb9fe2e953dc6f440f7e7bf3afa6ef5951578a3ea00bdd3aa5188d6399b313f8"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 2. Pfingsttage 1836 (Apg. 8, 26–39)",
+     "sha256": "a7dced8ea3e3b6a4b73c88511dc4fc4e67cb71b3b9d54de19cb6ca36294a90f2"
+    },
+    {
+     "page": "Predigten für die festliche Hälfte des Kirchenjahres/Am 2. Pfingsttage 1836 (Ps. 107, 1–7)",
+     "sha256": "846111e496b4c37e14cbf3c26a35170ba0056330a9c6a431e31aad82cee36cdd"
+    }
+   ]
+  },
+  "loehe-predigten": {
+   "name": "Löhe: Predigten und Vorträge",
+   "short": "Löhe, Predigten",
+   "order": 63,
+   "description": "Predigten in Nürnberg, Vorträge über die Worte Jesu am Kreuz und einzeln gedruckte Predigten.",
+   "category": "Lutheran",
+   "author": "Wilhelm Löhe",
+   "title": "Sieben Predigten, Sieben Vorträge and single sermons",
+   "home": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)",
+   "year": "1836 to 1873",
+   "why_pd": "Löhe died in 1872",
+   "pages": [
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Von der seufzenden Creatur",
+     "sha256": "51e07a083767881919efa8af1d5bced6e3954b712b617509510a53c493fc5c6e"
+    },
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Von den falschen Propheten",
+     "sha256": "48c8ced69b3aef597e9e5e353c9fe9beb06fb31732e3cc7ce8eb0ee430eacb7c"
+    },
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Lasset euch versöhnen mit Gott I",
+     "sha256": "7921d60c479efa54f7bf309569269c244c9796a0fdfe86de3ce5d7224263f81d"
+    },
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Lasset euch versöhnen mit Gott II",
+     "sha256": "a9bb900b659ad5250bae847a76b29813f7416057ab7796ef34f2d3d263c7b84b"
+    },
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Reformationsfest",
+     "sha256": "0dc16fae6fa951014259e1ecab9329e248c3693fd30d6a3e76ca13094b6baf5b"
+    },
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Vom Trost an Sterbebetten",
+     "sha256": "f4441b138194b125438ba24ebbdf2d09af10efc6f739983a5426feba094c3824"
+    },
+    {
+     "page": "Sieben Predigten in Nürnberg zu St. Aegydien (2. Auflage)/Er kommt!",
+     "sha256": "e2151211b6b197e5e61e38f668a368bd5e07d806f6bacd1ac5f5a01a9b8f5a67"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 1",
+     "sha256": "51c6b5f30cc4ffea5e32163291394f6426c9e029f8bb03d40842924516c7db12"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 2",
+     "sha256": "1130d0955414189ab3fbf1471a0d23aa1e6cfbccc79779ac1d772ba3a11783f6"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 3",
+     "sha256": "5ade94b551c178fd561f3570499d5e0058191bd5e73545d495c8b9d71545876a"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 4",
+     "sha256": "a294afd5d5f8bc203ef196eccd7fb3264607459e78745867bc89633bdf25e104"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 5",
+     "sha256": "dae48db46f171df06a1c21b03063673ab1e137d812f698d38d353e1d7c8ca759"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 6",
+     "sha256": "17ffcf862a7f718c855cfa591a23e88748cfef1c3d05d6761ac9d6a93bab4268"
+    },
+    {
+     "page": "Sieben Vorträge über die Worte JEsu Christi vom Kreuze/Kapitel 7",
+     "sha256": "b1e01ea143fb9e4c53242d8eaf7f0266eecd1594c95191de8503bf49de277dfa"
+    },
+    {
+     "page": "Erste Predigt zu Neuendettelsau",
+     "sha256": "2c48333f92ed1c3be32690462190907383c34e1f8ba6aeca3c04fe6bc77cb84c",
+     "start": "^I\\. N\\. J\\."
+    },
+    {
+     "page": "Predigt das Evangelium aller Kreatur!",
+     "sha256": "7e505c0c039bcd9c9509a0d414d02e86d36824a69a45cbd73628c9f0da971b9b",
+     "start": "^Marc\\. 16, 15\\.",
+     "stop": "^Campescher Druck"
+    },
+    {
+     "page": "Missionspredigt von der Abendmahlszucht",
+     "sha256": "cbb3494a39d6807b263f4f1c1fa24d622a4f637c5d8be3794403fc8a4ba4b449",
+     "start": "^Eine protestantische Missionspredigt"
+    },
+    {
+     "page": "Zum Gedächtnis meines Pathenkindes Lorenz Wilh. Friedr. August Kündinger",
+     "sha256": "5c4416dcccb4accec510a7bd36c180dfda4dd593b4a829ee780793304628c6da",
+     "start": "^Der Gott des Friedens"
+    },
+    {
+     "page": "Das Entgegenkommen zur Auferstehung der Todten",
+     "sha256": "ff66f20b62443b4c1c6df94ad75de0f6d440cadbfdf46904d4765ad24b68287a",
+     "start": "^I\\. N\\. J\\."
+    }
+   ]
+  },
+  "bezzel-katechismus": {
+   "name": "Bezzel: Katechismuspredigten",
+   "short": "Bezzel, Katechismus",
+   "order": 64,
+   "description": "Predigten über die Zehn Gebote und die drei Glaubensartikel.",
+   "category": "Lutheran",
+   "author": "Hermann von Bezzel",
+   "title": "Die zehn Gebote and Der 1. to 3. Glaubensartikel",
+   "home": "Die zehn Gebote (Hermann von Bezzel)",
+   "year": "1925 to 1928",
+   "why_pd": "Bezzel died in 1917 and the book was printed before 1931",
+   "pages": [
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Einführung",
+     "sha256": "3f2e0673db1f6627efae7c11ebb82b6c0d372cc8d6c676d26e1e87b14ff22113"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Erstes Gebot I",
+     "sha256": "0009b28ff890b582de138e523fff309b676c4c1123c9a0e7a28c35dfe057ed01"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Erstes Gebot II",
+     "sha256": "3c36b775a2c2f7c8288be0e687c24b5f9f48c8ad741482f37e43a90dbcac27f0"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Zweites Gebot I",
+     "sha256": "108f0adb941cc046d6be9e481fbf86a959d1bebf1e2b8699b8d8122a6b93310c"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Zweites Gebot II",
+     "sha256": "e2ecd87f23808713dd8a2225801e2fd28b79f0cb711f229bfc764211b6cea284"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Zweites Gebot III",
+     "sha256": "fd121db0849a532e911900679d4dfc4784311494758b2d3287a68e93a03877c1"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Drittes Gebot I",
+     "sha256": "06e9527d336b398cb19e5c5c905c7f58461785e64efa3c20eb7fcc0f8a0b524f"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Drittes Gebot II",
+     "sha256": "4b147edef726aa48a60da0770ace652a215f9372ed7e85b36133ec9d098994f0"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Drittes Gebot III",
+     "sha256": "ac082428f5f1980f8ecfa26fde894da36ced4b76ec5bf23b1103774ea13039f5"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Viertes Gebot I",
+     "sha256": "7bde9996a03b79d217229ea97a73a1f3a2f21d1b54663763d5a39b4dc7b5fb1b"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Viertes Gebot II",
+     "sha256": "c78dcc72898abc0dcb5939f0696180a4d582da272919831b8e676b8daa06b502"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Viertes Gebot III",
+     "sha256": "555b29421d123149b128e69f936e6ce848a9a267f82715595e79ee7a86822ef0"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Fünftes Gebot I",
+     "sha256": "be4b66a18c7e3e7fb3a86622f32ab79877ce72ddd6bf96d57df9b30d8922eb59"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Fünftes Gebot II",
+     "sha256": "01f55fd4cffe65ce9088091049c6e3b5fc29a0c2bcac23945da3c2b1b4ef0b7a"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Sechstes Gebot I",
+     "sha256": "73e01cbf85321c5c65b6933a4806ed8414da2b647ccdfda1726e323c7af1b7ae"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Sechstes Gebot II",
+     "sha256": "e5653981629e97907acc01f92936c786968252e2d510de5ddfe8086469a795e4"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Siebtes Gebot I",
+     "sha256": "054f109ef73a29aad74551936090aef1cacf74a3e998723a73c56745a66b947e"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Siebtes Gebot II",
+     "sha256": "2aa4d8121455f42255dcfae8cf5f44f13b604b4ffb52877745908f1b2c523d6f"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Achtes Gebot I",
+     "sha256": "0af3580e05a7250e4d9d4aef3c90177c89229872d31ff62a9f1245f8b24d0e71"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Achtes Gebot II",
+     "sha256": "a933e4f5303fd42de64418d257096ca990ac2edcd9e3f58517f9e1b4b88464ac"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Neuntes Gebot",
+     "sha256": "2f1edfcbc9ab73990b2dae8182688518288ca66d1383b5fe2e9f20a20132ae78"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Zehntes Gebot",
+     "sha256": "f46ae93a9fe5ec0587bb957a31d30199940a9e57b80070df32387b2362d6ef65"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Schluß der Gebote I",
+     "sha256": "bb235ce299ed88cc23592995f0a4ac07ff10dfb4a277d05d834ca02d0f0eb187"
+    },
+    {
+     "page": "Die zehn Gebote (Hermann von Bezzel)/Schluß der Gebote II",
+     "sha256": "16e6aaa63a3be6f22fd45cacc6d34ba075addd8972dfbb202ded69848d557cf8"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/1. Und die Apostel sprachen zu dem Herrn: Stärke uns den Glauben!",
+     "sha256": "c1dfc8bf2b24158a1a1c2ebcdcf2addccfb25c535732eef5f995bb8b9696407c"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/2. Es ist aber der Glaube eine gewisse Zuversicht des, das man hoffet, und nicht zweifeln an dem, das man nicht siehst.",
+     "sha256": "dc17557db757ce4540a8222ce7c8d8059747bcbc47d124b077b77447b74f151b"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/3. Ich glaube an Gott den Vater, Allmächtigen.",
+     "sha256": "afc5c2d823e7cb03ef45bdb5650633b01a65e8d9393cd299bc8505e2b756f6ee"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/4. Herr, lehre mich doch, daß es ein Ende mit mir haben muß und mein Leben ein Ziel hat, und ich davon muß.",
+     "sha256": "c19ee98476b319b9f3f3ba247b5fa842a727a27109890d88756f15f760f15ec9"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/5. Ich glaube an Gott den Vater, allmächtigen Schöpfer Himmels und der Erde.",
+     "sha256": "a4fcaebef790020f0d0621cb1024720b05c5fbfeedd2331bb6ae2c445be095a4"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/6. Ich glaube, daß mich Gott geschaffen hat samt allen Kreaturen, mir Leib und Seele, Augen, Ohren und alle Glieder, Vernunft und alle Sinne gegeben hat und noch erhält.",
+     "sha256": "b4af7c10f466351746ca3c2e1f37f4a596e1d879badc432aeabaaf1c04e5b606"
+    },
+    {
+     "page": "Der 1. Glaubensartikel/7. Das alles aus lauter väterlicher göttlicher Güte und Barmherzigkeit, ohne alle mein Verdienst und Würdigkeit.",
+     "sha256": "b9f0c898ea7267df51c4c2bfead3f726871659f251daf4646696604902305fe6"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Ich glaube, daß Jesus Christus in Ewigkeit geboren",
+     "sha256": "da89f0123e3df939a3032b6a2eaeeeef83a9a4523ff93ff0aa71d4c07aeff8e5"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Wahrhaftiger Gott von der Jungfrau Maria geboren",
+     "sha256": "fbbc2160bde2c15df6c9188fd061dd51f1d7a4c37410708eb880d4ac32a63f3f"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Gelitten",
+     "sha256": "1628ab35519877c329e947afc07f6ab965d4f20d84c7c76c274dd4c4ddc01a95"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Jesus Christus ist mein Herr",
+     "sha256": "c7f87ecc234b9f491f1c1ba37df2c0929156091887e6075503bad578aed9464a"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Unter Pontio Pilato",
+     "sha256": "56c5f059f7ed74d69ba540aa51c73d1c2f7385599809b5bbb56cbe68d02b6a8f"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Gekreuziget",
+     "sha256": "48dc7d80889b3993fc7fb58b35e49e7fae4cf2b2f1c23091b3121442cae92b9d"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Gestorben und begraben",
+     "sha256": "b48e6f0c92774e87fffb2ecad8f7e2581473b7b6e77d91e74a0420308688b3a0"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Niedergefahren zur Hölle",
+     "sha256": "d68ae0c989c448b4301f69009bec5dce7ba4bd2ccd42d39e35618d65f31e501c"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Am dritten Tage wieder auferstanden von den Toten",
+     "sha256": "df3a6c852fd1e4582d9d1e6fad4eb50d959d2c115fbe802996a6355917777454"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Aufgefahren gen Himmel, sitzend zur Rechten Gottes, des allmächtigen Vaters",
+     "sha256": "76b1335ad75e84344d1437be3c27d9c37feddad733b19f6ee56c0231e2bbe750"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Von dannen er kommen wird, zu richten die Lebendigen und die Toten",
+     "sha256": "50bb6c842acee08cde1d82dd28c9bf16f9b699d7b87056a221289e7ea2479ffb"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Ich glaube, daß Jesus Christus sei mein Herr",
+     "sha256": "f3d56553d56acdd40453ebd0fd04a9de2c7bf75925de15f7c2aed97c8ee4cf05"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Auf daß ich sein eigen sei und in seinem Reiche unter ihm lebe",
+     "sha256": "c69303f06d419c44a322ab0a3131216dae2e3b47e75b0c7e262229fbaff7fa14"
+    },
+    {
+     "page": "Der 2. Glaubensartikel/Auf daß ich sein eigen sei",
+     "sha256": "26c8a1f61baf46003a4ae6c6b450f90c38ca80a1136691d5e50b9dfc295b2a20"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/1. Kor. 15, 11–20. Ich glaube an den Heiligen Geist",
+     "sha256": "5a609b335093faae508c383b4ec8b2c3f69e1f8d8a51deff68ba8477816fc5aa"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/Ps. 51, 14. Ich glaube an den Heiligen Geist",
+     "sha256": "1cf96e3b478d889a749a226efc60a2999e8e8bca71f71bc2f7fa5c9960e2b21f"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/Eph. 4, 13–15. Ich glaube eine heilige christliche Kirche",
+     "sha256": "c547c40516aaef677a37ae35680fe01521e18665aca4991dc1c8a53a8551dd92"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/Jer. 17, 5–8. Ich glaube die Gemeinde der Heiligen",
+     "sha256": "862e257160f4cdc62706ab20e5887652ae6a04c46f9d2bbe35da415971ef081d"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/Ps. 93. Ich glaube eine Vergebung der Sünden",
+     "sha256": "f33fc01d319c7144f17a73e59c9d65889d215d35ec295253b9969513862bbca4"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/2. Kor. 4 u. 5. Ich glaube an eine Auferstehung des Fleisches und ein ewiges Leben",
+     "sha256": "cde71f1ad9a002e65d9fe111cafa8dc7cbd49aa742e9a9ccb2fffdba9ff59cb2"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/1. Kor. 2, 10–16. Ich glaube, daß ich nicht aus eigener Vernunft",
+     "sha256": "b99486436ab05f3c9abf80a8b10cf3a49e439919a83ed6ea24ac8c224fe7a1b2"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/Röm. 11, 33–36. Gleich wie er die ganze Christenheit",
+     "sha256": "02382fa7b6540164508f4c553e415f776380189959efed7ee6ad39ee4b3cf089"
+    },
+    {
+     "page": "Der 3. Glaubensartikel/Jes. 33. In welcher Christenheit er mir und",
+     "sha256": "528e4359f5dd6d750e2dc95f14eb77b2a25f11929b7fe9c242d65c9745bd004f"
+    }
+   ]
+  },
+  "bezzel-predigten": {
+   "name": "Bezzel: Predigten",
+   "short": "Bezzel, Predigten",
+   "order": 65,
+   "description": "Passionsandachten über die sieben Worte am Kreuz und einzeln gedruckte Predigten.",
+   "category": "Lutheran",
+   "author": "Hermann von Bezzel",
+   "title": "Die sieben Worte Jesu am Kreuz and single sermons",
+   "home": "Die sieben Worte Jesu am Kreuz",
+   "year": "1908 to 1918",
+   "why_pd": "Bezzel died in 1917 and the book was printed before 1931",
+   "pages": [
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das erste Wort Jesu am Kreuz",
+     "sha256": "3297b09c2b8101371375a5841bc7c60f94db0e524bdf406d4397b1a39aca54ae"
+    },
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das zweite Wort Jesu am Kreuz",
+     "sha256": "c08850c72bfbd6e3a0a6d225f3c3e318dffa78d02a1e75a08aed390eeed6caf4"
+    },
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das dritte Wort Jesu am Kreuz",
+     "sha256": "0115c6471a4efe9aeec5e0e0464b77bbfd498ead9543609bf3a5d50793a51e66"
+    },
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das vierte Wort Jesu am Kreuz",
+     "sha256": "86f385934c1550c4a0da6353a13d560c8596360de987ba154dcfa1ad80dfb640"
+    },
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das fünfte Wort Jesu am Kreuz",
+     "sha256": "6468c4566edf84b3fc34af9faf57fe638a6941b503ee45a2b362a623ab0bc6be"
+    },
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das sechste Wort Jesu am Kreuz",
+     "sha256": "9cc1e1aa121c3001012e243e1d6ec1e73e3e68b3e1313dc7b776a3a4c867e7a1"
+    },
+    {
+     "page": "Die sieben Worte Jesu am Kreuz/Das siebte Wort Jesu am Kreuz",
+     "sha256": "4be190d3c6188d17386aeeed8834058600f5a12fa1c69fe8293c11bcca4ba567"
+    },
+    {
+     "page": "Rede bei der Beerdigung des Herrn Dr. Hermann Bechmann",
+     "sha256": "a69771201feba01aa640bf6b2afbcfd341ebc53b4103565b2ea2b08364140582",
+     "start": "^Gelobt sei Gott"
+    },
+    {
+     "page": "Was unser Herr Präsident am Feste der Reformation seiner Kirche zu sagen hat",
+     "sha256": "cf8c8c5533ccc50263a154d49d7910840ab08c0ecdfd46f199709f884523257b",
+     "start": "^In dem allen überwinden"
+    },
+    {
+     "page": "Predigt anlässlich der 11. Wander-Versammlung der bayer. Missionskonferenz",
+     "sha256": "5e6a67229f0abdc30232bec6f882de58df8bba1d59467b21fa8fc621489e6e68",
+     "start": "^Das ist je gewißlich",
+     "stop": "^Karl Döres"
+    },
+    {
+     "page": "Predigt am Missionsfest in Nürnberg",
+     "sha256": "ae9fddeb8c6eff582c4838e0e3cf3bbe1bc5edbf189cd051ade9e234b9ff8da2",
+     "start": "^Gnade sei mit euch"
+    },
+    {
+     "page": "Predigt am Jubiläum des Evangelischen Arbeitervereins Nürnberg",
+     "sha256": "72463481daff433fb1b9e95408e564df94b2380fcde0007df134bdb303243b75",
+     "start": "^Die Güte des Herrn ist es"
+    },
+    {
+     "page": "Festpredigt über 3. Joh. 15",
+     "sha256": "edf264bb39660b4f61a7b2b8fe094ec3cb2be2b0a96a6271a4ac254ad57acf06",
+     "start": "^Die Gnade unseres",
+     "stop": "^J\\. M\\. Richter"
+    },
+    {
+     "page": "Festpredigt und Rede gehalten bei der Einweihung des Maria-Martha-Stifts mit Altersheim",
+     "sha256": "273594472bb65ccff71508f4da2a64b0c2eb9a140c385425c8472dbfd0e25e25",
+     "start": "^In dem Herrn Geliebte",
+     "stop": "^Buchdruckerei Stoffel"
+    },
+    {
+     "page": "Predigt am Sonntag Exaudi 1912",
+     "sha256": "5d1cb40ace5dada140a8593cd4b2251d5b5f9a46aea9c146c1e99b6faf7f80ea",
+     "start": "^Die Gnade unseres",
+     "stop": "^Druck von"
+    },
+    {
+     "page": "Predigt zur Eröffnung der Generalsynode am 16. September 1913",
+     "sha256": "c84ef9b11f969ab13e8a56607e1f65a7a5727cd8c1ac2bf7a6730a68d2f468a3",
+     "start": "^Text: Hebr"
+    },
+    {
+     "page": "Dienet! Werbet! Betet!",
+     "sha256": "a610dec28a321dff611308f2f372068af4ba9c189a22e240af6f15b0d55adec1",
+     "start": "^Da sie nun nahe",
+     "stop": "^Druck der Morich"
+    },
+    {
+     "page": "Predigt beim 25jährigen Jubiläum des Vereins für innere Mission in Nürnberg",
+     "sha256": "6488daccea3c4f9a8842f19290cdbbfb5a21e494dda7ca41e9ed78956d268e53",
+     "start": "^Gnade sei mit Euch",
+     "stop": "^Druckereigenossenschaft"
+    }
+   ]
+  },
+  "staehlin-predigten": {
+   "name": "Stählin: Predigten",
+   "short": "Stählin",
+   "order": 66,
+   "description": "Einzeln gedruckte Predigten aus Nördlingen, Bayreuth und Ansbach.",
+   "category": "Lutheran",
+   "author": "Adolf von Stählin",
+   "title": "Single sermons",
+   "home": "Wie Gottes Wort in der gegenwärtigen Kriegszeit uns zur Treue mahnt",
+   "year": "1866 to 1876",
+   "why_pd": "Stählin died in 1897",
+   "pages": [
+    {
+     "page": "Mein Bekenntniß beim Abschied von der Gemeinde. Predigt über Röm. 1, 16, gehalten am 14. October 1866 in der protestanischen Hauptkirche zu Nördlingen",
+     "sha256": "8f2030ac2c2f727b2b7f0e61d4a57036dea4fefc14d717b9c4f849e4e7c9554a",
+     "start": "^Die Gnade unseres",
+     "title": "Mein Bekenntniß beim Abschied von der Gemeinde"
+    },
+    {
+     "page": "Trost und Mahnung für die Kirche des Herrn",
+     "sha256": "6112d50153dab5984eac0a3e950fba42981a47bbcaae6b3ac5a6890b2e9a1beb",
+     "start": "^Die Gnade unseres"
+    },
+    {
+     "page": "Wie Gottes Wort in der gegenwärtigen Kriegszeit uns zur Treue mahnt",
+     "sha256": "1af80027cf03b1f0cae31ea3384f26841d4fcc520b82cd4926277e73b6bb54c1",
+     "start": "^Die Gnade unseres"
+    },
+    {
+     "page": "Predigt gehalten zur Feier des Friedensfestes",
+     "sha256": "4fe4229562a2f8474b4045b8f910a569ee6e0bbe07aa40a7559295e697c9207f",
+     "start": "^Gnade sei mit euch"
+    },
+    {
+     "page": "Rede zur Einweihung der Emmerans-Kirche",
+     "sha256": "93e8cd9c22620653ad55c87aeea17fcf246fd13942b2f82275a01922959c5e5f",
+     "start": "^Unser Anfang sei"
+    }
+   ]
+  },
+  "deinzer-predigten": {
+   "name": "Deinzer: Predigten",
+   "short": "Deinzer",
+   "order": 67,
+   "description": "Eine Missionspredigt und zwei Predigten aus Neuendettelsau.",
+   "category": "Lutheran",
+   "author": "Johannes Deinzer",
+   "title": "Die Mission im Lichte des hohenpriesterlichen Gebetes Jesu; Zwei Predigten",
+   "home": "Zwei Predigten vom sel. Missionsinspektor Johannes Deinzer",
+   "year": "1889 and 1908",
+   "why_pd": "Deinzer died in 1897 and the books were printed before 1931",
+   "pages": [
+    {
+     "page": "Die Mission im Lichte des hohenpriesterlichen Gebetes Jesu",
+     "sha256": "1f282e63451485db648e1b79ece03c47cbde58f831f82bcfa37144b0b0adf57f",
+     "start": "^Evang\\. Joh\\. 17, 18",
+     "stop": "^In demselben Verlage"
+    },
+    {
+     "page": "Zwei Predigten vom sel. Missionsinspektor Johannes Deinzer",
+     "sha256": "6af024c2d0ce069ed1f7cb5db76210d1b0dac44a86d35a62889a9a1d63039fa5",
+     "start": "^gehalten am 17\\. Sonntag",
+     "stop": "^Missionsanstalt zu Neuendettelsau\\.$",
+     "title": "Predigt, gehalten am 17. Sonntag nach Trinit. 1882"
+    },
+    {
+     "page": "Zwei Predigten vom sel. Missionsinspektor Johannes Deinzer",
+     "sha256": "6af024c2d0ce069ed1f7cb5db76210d1b0dac44a86d35a62889a9a1d63039fa5",
+     "start": "^gehalten am 7\\. Sonntag nach Trinitatis",
+     "stop": "^Inneres der Dorfkirche",
+     "title": "Predigt, gehalten am 7. Sonntag nach Trinitatis 1882"
+    }
+   ]
+  },
+  "vieira-sermoes": {
+   "lang": "pt",
+   "name": "Vieira: Sermões",
+   "short": "Vieira",
+   "order": 68,
+   "description": "Três sermões do padre António Vieira, na edição de Lisboa de 1854.",
+   "category": "Catholic",
+   "author": "António Vieira",
+   "title": "Sermões do padre Antonio Vieira",
+   "home": "Sermões do padre Antonio Vieira/Sermão da Sexagesima",
+   "year": "Lisboa, 1854",
+   "why_pd": "Vieira died in 1697",
+   "pages": [
+    {
+     "page": "Sermão pelo Bom Sucesso das Armas de Portugal contra as de Holanda (1640)",
+     "sha256": "e3f263e7dbea1b4f3f26a288f61f2e84973bc4444cd845147acb037d84527b47",
+     "start": "^Prégado",
+     "ref": "Psal. 43",
+     "osis": [
+      "Ps.44"
+     ]
+    },
+    {
+     "page": "Sermão de Santo António (1654)",
+     "sha256": "f9f0dc9c2a2e835d51b2d22c7f4b94ff331e0a8ec280732d326438caf7bcd4d5",
+     "start": "^Prégado"
+    },
+    {
+     "page": "Sermões do padre Antonio Vieira/Sermão da Sexagesima",
+     "sha256": "2274f433b5ff0b946e9ad52fb3dbb6f7cf94d5558a1711031d5e3275cccac649",
+     "start": "^Prégado",
+     "title": "Sermão da Sexagesima",
+     "ref": "Luc. VIII",
+     "osis": [
+      "Luke.8"
+     ]
+    }
+   ]
+  },
+  "bossuet-sermons": {
+   "lang": "fr",
+   "name": "Bossuet: Sermons",
+   "short": "Bossuet",
+   "order": 69,
+   "description": "Trois sermons prêchés à la cour, dans l’édition d’Henri Brémond.",
+   "category": "Catholic",
+   "author": "Jacques-Bénigne Bossuet",
+   "title": "Textes choisis et commentés par H. Brémond, tome 1",
+   "home": "Sermon sur la mort",
+   "year": "1913",
+   "why_pd": "Bossuet died in 1704 and Brémond in 1933",
+   "pages": [
+    {
+     "page": "Sermon sur l’ambition",
+     "sha256": "ad0b2732a5876c522acfdd6f19008e8d0dabf5c177968909b0b26739780e5276",
+     "title": "Sermon sur l’ambition",
+     "start": "^Jesus ergo, cum cognovisset",
+     "ref": "Joan., vi, 15",
+     "osis": [
+      "John.6.15"
+     ],
+     "editor_notes": true
+    },
+    {
+     "page": "Sermon sur la mort",
+     "sha256": "0cd142080c9eb1d7891616691a02975a75e2c4bc46d74a3df0facf523db71743",
+     "title": "Sermon sur la mort",
+     "start": "^Domine, veni et vide",
+     "ref": "Joan., XI., 34",
+     "osis": [
+      "John.11.34"
+     ],
+     "editor_notes": true
+    },
+    {
+     "page": "Sermon sur l’endurcissement",
+     "sha256": "af2f4ab74ff1c7fd1d012acc173ab2c5fd73c635d4efa8b9b3c1abed05dcd266",
+     "title": "Sermon sur l’endurcissement",
+     "start": "^Hora est jam nos",
+     "ref": "Rom., XIII, 11",
+     "osis": [
+      "Rom.13.11"
+     ],
+     "stop": "^Quelques-unes des principales oraisons",
+     "editor_notes": true
+    }
+   ]
+  },
+  "massillon-sermons": {
+   "lang": "fr",
+   "name": "Massillon: Sermon sur le petit nombre des élus",
+   "short": "Massillon",
+   "order": 70,
+   "description": "Le sermon pour le lundi de la troisième semaine de Carême.",
+   "category": "Catholic",
+   "author": "Jean-Baptiste Massillon",
+   "title": "Sermons et morceaux choisis",
+   "home": "Sur le petit nombre des élus (Massillon)",
+   "year": "1848",
+   "why_pd": "Massillon died in 1742",
+   "pages": [
+    {
+     "page": "Sur le petit nombre des élus (Massillon)",
+     "sha256": "c0d060ef09bdae17c4d8ec65385ac1fdc2e42428f2d5fdda82f45e900dd0da1c",
+     "title": "Sur le petit nombre des élus",
+     "start": "^Multi leprosi",
+     "ref": "Luc., c. 4, v, 27",
+     "osis": [
+      "Luke.4.27"
+     ]
+    }
+   ]
+  }
+ }
+}

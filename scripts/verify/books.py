@@ -76,6 +76,8 @@ def raw_text(b):
     t = re.sub(r"<div[^>]*class=\s*[\"']pagenum[\"'][^>]*>.*?</div>", " ", t, flags=re.S)
     t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
     t = re.sub(r"<([pP]|[hH]\d|center)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
+    for name in b.get("leave_out_classes", []):
+        t = re.sub(rf"<span[^>]*class=\s*[\"']{name}[\"'][^>]*>.*?</span>", "", t, flags=re.S)
     t = re.sub(r"</?(a|i|b|em|strong|span|small|big|sup|sub|u|font|abbr|cite|ins|del|tt|q)\b[^>]*>", "", t, flags=re.I)
     # a tag, with any ">" inside a quoted value
     t = re.sub(r"<[a-zA-Z/!?](?:=\s*\"[^\"]*\"|=\s*'[^']*'|[^>])*>", " ", t)

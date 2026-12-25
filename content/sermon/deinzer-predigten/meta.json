@@ -1,0 +1,18 @@
+{
+  "id": "deinzer-predigten",
+  "type": "sermon",
+  "lang": "de",
+  "name": "Deinzer: Predigten",
+  "short": "Deinzer",
+  "order": 67,
+  "description": "Eine Missionspredigt und zwei Predigten aus Neuendettelsau.",
+  "category": "Lutheran",
+  "license": "Public domain",
+  "attribution": "Johannes Deinzer, Die Mission im Lichte des hohenpriesterlichen Gebetes Jesu; Zwei Predigten (1889 and 1908). Text from the German Wikisource, proofread against the scans there. Public domain: Deinzer died in 1897 and the books were printed before 1931.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://de.wikisource.org/wiki/Zwei_Predigten_vom_sel._Missionsinspektor_Johannes_Deinzer",
+  "source": "Wikisource",
+  "source_url": "https://de.wikisource.org/wiki/Zwei_Predigten_vom_sel._Missionsinspektor_Johannes_Deinzer",
+  "managed": "wikisource"
+}

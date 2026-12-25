@@ -71,6 +71,9 @@ BOOKS = {
                                "Things That Matter Most", 1913, "Devotional papers by J. H. Jowett."),
     "ccel-jowett-friend": book("jowett/friendonroad", 60, "Jowett: The Friend on the Road", "Friend on the Road", "John Henry Jowett",
                                "The Friend on the Road and Other Studies in the Gospels", 1922, "J. H. Jowett's studies in the Gospels."),
+    "ccel-spurgeon-commenting": book("spurgeon/comment", 61, "Spurgeon: Commenting and Commentaries", "Commenting", "C. H. Spurgeon",
+                                     "Commenting and Commentaries", 1876, "C. H. Spurgeon's two lectures on using commentaries. CCEL's copy does not include the catalogue of commentaries.",
+                                     category="Preaching"),
     # theology textbooks, chosen by the owner 2026-12-25
     "ccel-aquinas-summa": book("aquinas/summa", 70, "Aquinas: Summa Theologica", "Summa Theologica", "Thomas Aquinas",
         "Summa Theologica", "1265-1274",

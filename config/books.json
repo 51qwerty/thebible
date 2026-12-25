@@ -805,6 +805,49 @@
    ],
    "origin": "Digital copy: GITenberg, Project Gutenberg eBooks 44035, 44555 and 45283.",
    "source_url": "https://github.com/GITenberg/Systematic-Theology--Volume-1-of-3-_44035"
+  },
+  {
+   "id": "spurgeon-art-of-illustration",
+   "title": "The Art of Illustration",
+   "short": "Art of Illustration",
+   "author": "C. H. Spurgeon",
+   "year": "1894",
+   "category": "Preaching",
+   "format": "html",
+   "repo": "The-Art-of-Illustration_42558",
+   "commit": "90f3260a43742a401c76821d9020615e574ce901",
+   "file": "42558-h/42558-h.htm",
+   "sha256": "411eedb0bfc4fe65df813a30a7cd59bfd9cc88e42278d9abfba74dfc039cfaa4",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "cell_lines": true,
+   "leave_out": [["SUNDAY-SCHOOL AS AN INSTITUTION, What Shall We Do With The.—By George Lansing Taylor, D. D. Fourth edition. Square 16mo, cloth, 30 cents. Paper, 20 cents.", null]],
+   "_leave_out": "The publisher's advertisements and the transcriber's note after the footnotes are not part of the book.",
+   "split": [
+    "h2"
+   ]
+  },
+  {
+   "id": "stalker-preacher-and-his-models",
+   "title": "The Preacher and His Models",
+   "short": "Preacher and Models",
+   "author": "James Stalker",
+   "year": "1891",
+   "category": "Preaching",
+   "format": "html",
+   "repo": "The-Preacher-and-His-ModelsThe-Yale-Lectures-on-Preaching-1891_24311",
+   "commit": "b21d90aae04bffb9e2f559239cf3c2db250161e3",
+   "file": "24311-h/24311-h.htm",
+   "sha256": "bc4ec1155656f7396550f4938976a618c56dfc59ff0e4113a8f4c4e744fded67",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "cell_lines": true,
+   "leave_out": [["Transcriber's Note:", "THE PREACHER AND HIS MODELS"], ["Typographical errors corrected in text:", null]],
+   "_leave_out": "The transcriber's two notes are not part of the book.",
+   "split": [
+    "h3"
+   ],
+   "leave_out_classes": [
+    "totoc"
+   ]
   }
  ]
 }

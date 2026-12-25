@@ -119,9 +119,10 @@ SUPERSCRIPT = str.maketrans("0123456789abcdefghijklmnoprstuvwxyz", "⁰¹²³⁴
 class Page(HTMLParser):
     """[kind, text] blocks of a page of HTML: h<n>, p, q, pre, and ["table", [[cell, ...], ...]]."""
 
-    def __init__(self, sup=False, cell_lines=False):
+    def __init__(self, sup=False, cell_lines=False, leave_out_classes=()):
         super().__init__(convert_charrefs=True)
         self.sup, self.cell_lines, self.raised = sup, cell_lines, 0  # config/books.json options of the same names
+        self.left_out = set(leave_out_classes)  # the digital edition's own links, marked by class
         self.out, self.text, self.kind, self.quote, self.skip, self.pre = [], [], "p", 0, [], 0
         self.table, self.row, self.depth = None, None, 0
 
@@ -154,7 +155,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         classes = (dict(attrs).get("class") or "").split()
-        if self.skip or tag in ("script", "style") or any(re.fullmatch(r"pagenum\d*", c) for c in classes):
+        if self.skip or tag in ("script", "style") or self.left_out & set(classes) or any(re.fullmatch(r"pagenum\d*", c) for c in classes):
             if tag not in ("br", "img", "hr", "meta", "link", "input"):
                 self.skip.append(tag)
             return
@@ -239,7 +240,7 @@ def tei(text):
 
 
 def html_blocks(text, b):
-    page = Page(b.get("sup", False), b.get("cell_lines", False))
+    page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()))
     part = body(text, b)
     if b.get("tei"):
         part = tei(part)

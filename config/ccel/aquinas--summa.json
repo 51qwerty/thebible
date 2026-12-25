@@ -1,0 +1,11 @@
+{
+ "work": "aquinas/summa",
+ "work_url": "https://ccel.org/ccel/aquinas/summa",
+ "file_url": "https://ccel.org/ccel/aquinas/summa.xml",
+ "sha256": "550eb0b0758f119dfe50346e43072026e8c3070d806d4942025525fb24fb7f5b",
+ "bytes": 18855316,
+ "rights": "Public Domain",
+ "tier": "A",
+ "date_fetched": "2026-12-25",
+ "tier_b_confirmation": "Owner, 2026-12-25: CCEL has given permission and asks for references back to its site; this covers works whose rights field is empty."
+}

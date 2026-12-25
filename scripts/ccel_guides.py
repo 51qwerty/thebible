@@ -55,6 +55,8 @@ WORKS = {
 
 
 class Pages:
+    depth = 2  # the deepest division that opens a page of its own
+
     def __init__(self, counts, tally):
         self.ctx = ccel.Ctx(ccel.linker(counts, tally))
         self.pages, self.page, self.group, self.dropped = [], None, "", []
@@ -101,7 +103,7 @@ class Pages:
             level = int(e.tag[3])
             if level == 1:
                 self.group, self.page = title, None
-            elif level == 2:
+            elif level <= self.depth:
                 self.open(title)
         if e.tag in ccel.SKIP:
             return

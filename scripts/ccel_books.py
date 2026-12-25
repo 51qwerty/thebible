@@ -71,6 +71,25 @@ BOOKS = {
                                "Things That Matter Most", 1913, "Devotional papers by J. H. Jowett."),
     "ccel-jowett-friend": book("jowett/friendonroad", 60, "Jowett: The Friend on the Road", "Friend on the Road", "John Henry Jowett",
                                "The Friend on the Road and Other Studies in the Gospels", 1922, "J. H. Jowett's studies in the Gospels."),
+    # theology textbooks, chosen by the owner 2026-12-25
+    "ccel-aquinas-summa": book("aquinas/summa", 70, "Aquinas: Summa Theologica", "Summa Theologica", "Thomas Aquinas",
+        "Summa Theologica", "1265-1274",
+        "Thomas Aquinas, Catholic. The translation by the Fathers of the English Dominican Province (Benziger edition of 1947).", category="Theology", depth=3),
+    "ccel-schmid-theology": book("schmid/theology", 71, "Schmid: Doctrinal Theology", "Schmid", "Heinrich Schmid",
+        "The Doctrinal Theology of the Evangelical Lutheran Church", "1899",
+        "Lutheran. Heinrich Schmid, translated by Charles A. Hay and Henry E. Jacobs, third edition.", category="Theology", depth=3, skip=r"^preface to reprint edition$"),
+    "ccel-hodge-theology-1": book("hodge/theology1", 72, "Hodge: Systematic Theology, volume 1", "Hodge 1", "Charles Hodge",
+        "Systematic Theology, volume 1", "1871-1873",
+        "Charles Hodge, Presbyterian. Volume 1 of 3.", category="Theology", depth=3, skip=r"^title$"),
+    "ccel-hodge-theology-2": book("hodge/theology2", 73, "Hodge: Systematic Theology, volume 2", "Hodge 2", "Charles Hodge",
+        "Systematic Theology, volume 2", "1871-1873",
+        "Charles Hodge, Presbyterian. Volume 2 of 3.", category="Theology", depth=3, skip=r"^title$"),
+    "ccel-hodge-theology-3": book("hodge/theology3", 74, "Hodge: Systematic Theology, volume 3", "Hodge 3", "Charles Hodge",
+        "Systematic Theology, volume 3", "1871-1873",
+        "Charles Hodge, Presbyterian. Volume 3 of 3.", category="Theology", depth=3, skip=r"^title$"),
+    "ccel-butler-analogy": book("butler/analogy", 75, "Butler: The Analogy of Religion", "Analogy of Religion", "Joseph Butler",
+        "The Analogy of Religion", "1736",
+        "Joseph Butler, Anglican. A defence of natural and revealed religion, with an account of the author by Samuel Halifax.", category="Theology", depth=3),
 }
 
 
@@ -130,6 +149,7 @@ def plain(text):
 
 def convert_book(spec_id, data):
     w = Plain(BOOKS[spec_id].get("skip"))
+    w.depth = BOOKS[spec_id].get("depth", w.depth)
     w.walk(ccel.parse(data).find("ThML.body"))
     pages = [p for p in w.pages if p["blocks"]]
     part, size, seen, out = 0, 0, collections.Counter(), []
@@ -252,7 +272,7 @@ def import_book(spec_id):
     guide, dropped = convert_book(spec_id, ccel.raw(spec["work"]))
     d = ccel.CONTENT / "guide" / spec_id
     d.mkdir(parents=True, exist_ok=True)
-    meta = {"id": spec_id, "type": "guide", "lang": "en", "book": True, **{k: spec[k] for k in ("name", "short", "order", "description")}}
+    meta = {"id": spec_id, "type": "guide", "lang": "en", "book": True, **{k: spec[k] for k in ("name", "short", "order", "description", "category") if k in spec}}
     meta.update(ccel.credit_fields(pin, spec["author"], spec["title"], spec["year"]))
     meta.update(managed="ccel", file="guide.json")
     dump = lambda name, obj: (d / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731

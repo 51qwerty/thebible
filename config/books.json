@@ -724,6 +724,87 @@
    "format": "html",
    "cell_lines": true,
    "origin": "Translated by C. H. W. Johns. Digital copy: GITenberg, The-Oldest-Code-of-Laws-in-the-WorldB.C.-2285-2242_17150, at commit 45573ebb7bd3."
+  },
+  {
+   "id": "calvin-institutes",
+   "title": "Institutes of the Christian Religion",
+   "short": "Calvin: Institutes",
+   "author": "John Calvin",
+   "year": "1559",
+   "category": "Theology",
+   "format": "html",
+   "sup": true,
+   "notice": "John Allen’s English translation, as transcribed by volunteers from the printed book. Reformed. Views are the author’s own.",
+   "split": [
+    "h1",
+    "h2"
+   ],
+   "volumes": [
+    {
+     "label": "Volume 1",
+     "repo": "Institutes-of-the-Christian-Religion--Vol.-1-of-2-_45001",
+     "tei": true,
+     "commit": "d38e38eb6b9de75b3feeb8ec5f35047a875856ac",
+     "file": "45001-h/45001-h.html",
+     "sha256": "4ef11df811791a650fc71c618eb705c9ff72a2617e4df060e7cd25a66716ee46"
+    },
+    {
+     "label": "Volume 2",
+     "repo": "Institutes-of-the-Christian-Religion-Vol-2-of-2_64392",
+     "pageno": true,
+     "sup": false,
+     "split": ["h2", "h3"],
+     "commit": "3f1103d8009f9f12e45c774867e9de62801a897d",
+     "file": "64392-h/64392-h.htm",
+     "sha256": "7743126cd69585d477a173ba24f42d952e5b7c34147aee06cab8cf036c0906c3"
+    }
+   ],
+   "origin": "Translated by John Allen. Digital copy: GITenberg, Project Gutenberg eBooks 45001 and 64392.",
+   "source_url": "https://github.com/GITenberg/Institutes-of-the-Christian-Religion--Vol.-1-of-2-_45001"
+  },
+  {
+   "id": "strong-theology",
+   "title": "Systematic Theology",
+   "short": "Strong: Theology",
+   "author": "Augustus Hopkins Strong",
+   "year": "1907",
+   "category": "Theology",
+   "format": "html",
+   "sup": true,
+   "notice": "The printed book of 1907 as transcribed by volunteers. Baptist. Views are the author’s own.",
+   "split": [
+    "h1",
+    "h2",
+    "h3"
+   ],
+   "volumes": [
+    {
+     "label": "Volume 1",
+     "repo": "Systematic-Theology--Volume-1-of-3-_44035",
+     "tei": true,
+     "commit": "1317dbca08877c7a1b8b464f8781804b65ede773",
+     "file": "44035-h/44035-h.html",
+     "sha256": "9cbafd64cde500a081d98789a2d364596021b383ab307f1c78d21367693e9b25"
+    },
+    {
+     "label": "Volume 2",
+     "repo": "Systematic-Theology--Volume-2-of-3-_44555",
+     "tei": true,
+     "commit": "f097a83cbfd449b709b5acd7f430c3f1b5750fb9",
+     "file": "44555-h/44555-h.html",
+     "sha256": "83b5bf483e2b1840eb1a66134ac06d61bc7a6b576640a955b9f71d93761397ad"
+    },
+    {
+     "label": "Volume 3",
+     "repo": "Systematic-Theology--Volume-3-of-3-_45283",
+     "tei": true,
+     "commit": "5d87da22e74512b9db9a3c41375caa9675eba52f",
+     "file": "45283-h/45283-h.html",
+     "sha256": "e14b72d6811027829cae3a9a2a473c8b460572d3cbcc00e2de6797a9cf87b0a5"
+    }
+   ],
+   "origin": "Digital copy: GITenberg, Project Gutenberg eBooks 44035, 44555 and 45283.",
+   "source_url": "https://github.com/GITenberg/Systematic-Theology--Volume-1-of-3-_44035"
   }
  ]
 }

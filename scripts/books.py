@@ -98,6 +98,8 @@ def body(text, b):
         return text[start.end():end.start() if end else len(text)]
     start = re.search(r"\*\*\* ?START OF TH[^<]*", text)
     after = re.compile(r"</pre>|</p>", re.I).search(text, start.end())
+    if text.startswith("</div>", start.end()):  # the opening words stand in a <div> of their own
+        after = re.compile("</div>").search(text, start.end())
     end = re.compile(r"\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg|id=\"pgfooter\"").search(text, after.end())
     cut = len(text)
     if end:  # back to the start of the element that holds the closing words
@@ -229,9 +231,22 @@ class Page(HTMLParser):
             self.text.append(data.translate(SUPERSCRIPT) if self.raised else data)
 
 
+def tei(text):
+    """Project Gutenberg files made from TEI (config "tei"): their page numbers and the note on the made-up cover are not
+    the book's, and a footnote's number is set in a styled span, not in <sup>."""
+    text = re.sub(r'<span\s+class=\s*"tei\s+tei-pb"[^>]*>[^<]*</span>', "", text)
+    text = re.sub(r"<p\b[^>]*>\s*\[Transcriber's\s+Note:\s+The\s+above\s+cover\s+image[^<]*</p>", "", text)
+    return re.sub(r'<span\s+class=\s*"tei\s+tei-noteref"><span\s[^>]*>([^<]*)</span></span>', r"<sup>\1</sup>", text)
+
+
 def html_blocks(text, b):
     page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()))
-    page.feed(body(text, b))
+    part = body(text, b)
+    if b.get("tei"):
+        part = tei(part)
+    if b.get("pageno"):  # printed page numbers, marked in a way of their own
+        part = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", part)
+    page.feed(part)
     page.close()
     page.flush()
     return page.out

@@ -108,3 +108,7 @@ Category `Preaching`. `scripts/verify/books.py` compares every letter and digit 
 - **The Preacher and His Models** (James Stalker, 1891): GITenberg 24311. Printed lines are kept. The transcriber's two notes and the edition's "ToC" links (`leave_out_classes`) are left out.
 - **Commenting and Commentaries** (C. H. Spurgeon, 1876): from CCEL (`scripts/ccel_books.py`). Preface, the Pastors' College and both lectures. CCEL's copy does not include the catalogue of commentaries.
 - James M. Gray's **How to Master the English Bible** was already listed, under How to study.
+
+## Added 2026-12-25: theology textbooks
+
+Category `Theology`. Calvin, *Institutes of the Christian Religion*, John Allen's translation (GITenberg 45001 and 64392), and A. H. Strong, *Systematic Theology*, 1907 (GITenberg 44035, 44555, 45283). Footnotes stand at the end of each volume, as in the digital copies. Printed page numbers and the note on the made-up cover are left out (`tei` and `pageno` in `config/books.json`). Aquinas, Schmid, Hodge and Butler come from CCEL ([CCEL](CCEL.md)).

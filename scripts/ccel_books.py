@@ -74,6 +74,25 @@ BOOKS = {
     "ccel-spurgeon-commenting": book("spurgeon/comment", 61, "Spurgeon: Commenting and Commentaries", "Commenting", "C. H. Spurgeon",
                                      "Commenting and Commentaries", 1876, "C. H. Spurgeon's two lectures on using commentaries. CCEL's copy does not include the catalogue of commentaries.",
                                      category="Preaching"),
+    # theology textbooks, chosen by the owner 2026-12-25
+    "ccel-aquinas-summa": book("aquinas/summa", 70, "Aquinas: Summa Theologica", "Summa Theologica", "Thomas Aquinas",
+        "Summa Theologica", "1265-1274",
+        "Thomas Aquinas, Catholic. The translation by the Fathers of the English Dominican Province (Benziger edition of 1947).", category="Theology", depth=3),
+    "ccel-schmid-theology": book("schmid/theology", 71, "Schmid: Doctrinal Theology", "Schmid", "Heinrich Schmid",
+        "The Doctrinal Theology of the Evangelical Lutheran Church", "1899",
+        "Lutheran. Heinrich Schmid, translated by Charles A. Hay and Henry E. Jacobs, third edition.", category="Theology", depth=3, skip=r"^preface to reprint edition$"),
+    "ccel-hodge-theology-1": book("hodge/theology1", 72, "Hodge: Systematic Theology, volume 1", "Hodge 1", "Charles Hodge",
+        "Systematic Theology, volume 1", "1871-1873",
+        "Charles Hodge, Presbyterian. Volume 1 of 3.", category="Theology", depth=3, skip=r"^title$"),
+    "ccel-hodge-theology-2": book("hodge/theology2", 73, "Hodge: Systematic Theology, volume 2", "Hodge 2", "Charles Hodge",
+        "Systematic Theology, volume 2", "1871-1873",
+        "Charles Hodge, Presbyterian. Volume 2 of 3.", category="Theology", depth=3, skip=r"^title$"),
+    "ccel-hodge-theology-3": book("hodge/theology3", 74, "Hodge: Systematic Theology, volume 3", "Hodge 3", "Charles Hodge",
+        "Systematic Theology, volume 3", "1871-1873",
+        "Charles Hodge, Presbyterian. Volume 3 of 3.", category="Theology", depth=3, skip=r"^title$"),
+    "ccel-butler-analogy": book("butler/analogy", 75, "Butler: The Analogy of Religion", "Analogy of Religion", "Joseph Butler",
+        "The Analogy of Religion", "1736",
+        "Joseph Butler, Anglican. A defence of natural and revealed religion, with an account of the author by Samuel Halifax.", category="Theology", depth=3),
 }
 
 
@@ -133,6 +152,7 @@ def plain(text):
 
 def convert_book(spec_id, data):
     w = Plain(BOOKS[spec_id].get("skip"))
+    w.depth = BOOKS[spec_id].get("depth", w.depth)
     w.walk(ccel.parse(data).find("ThML.body"))
     pages = [p for p in w.pages if p["blocks"]]
     part, size, seen, out = 0, 0, collections.Counter(), []

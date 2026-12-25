@@ -13,7 +13,7 @@ import json
 import re
 
 import ccel
-from ccel_commentary import CCEL_OWN, DIV
+from ccel_commentary import DIV, own_division
 
 BOOK_SIZE = 300_000  # characters of text above which a division is cut at its own divisions
 NOT_SCRIPTURE = "Background text. Not part of the Bible."
@@ -93,7 +93,7 @@ def nodes(e, out):
     """Append the nodes of element `e` (not its tail) to `out`."""
     if e.tag in SKIP:
         return
-    if DIV.fullmatch(e.tag) and CCEL_OWN.match(" ".join(e.attrib.get("title", "").split())):
+    if DIV.fullmatch(e.tag) and own_division(e):
         return
     kids = []
     if e.text:
@@ -141,7 +141,10 @@ def title_of(div):
 def cut(div, above):
     """[(label, [node])] for a division: whole, or its own divisions when it is long. Text before the first of those
     is a part of its own, under the division's name."""
-    label = ": ".join(x for x in (above, title_of(div)) if x)
+    title = title_of(div)
+    if title.lower() == "title page" and size(div) > BOOK_SIZE:  # a wrapper round a whole book: its parts go by their own names
+        title = ""
+    label = ": ".join(x for x in (above, title) if x)
     subs = [c for c in div if DIV.fullmatch(c.tag)]
     if size(div) <= BOOK_SIZE or not subs:
         out = []
@@ -156,7 +159,7 @@ def cut(div, above):
     for c in div:
         if DIV.fullmatch(c.tag):
             started = True
-            if not CCEL_OWN.match(title_of(c)):
+            if not own_division(c):
                 books.extend(cut(c, label))
             if (c.tail or "").strip():
                 books[-1][1].append(squeeze(c.tail))
@@ -169,7 +172,7 @@ def cut(div, above):
         if books and len(json.dumps(lead, ensure_ascii=False)) < 300:  # a heading or two: they open the first part
             books[0] = (books[0][0], lead + books[0][1])
         else:
-            books.insert(0, (label, lead))
+            books.insert(0, (label or "Title Page", lead))
     return books
 
 
@@ -179,7 +182,7 @@ def convert(data):
     body = root.find("ThML.body")
     books = []
     for c in body:
-        if DIV.fullmatch(c.tag) and not CCEL_OWN.match(title_of(c)):
+        if DIV.fullmatch(c.tag) and not own_division(c):
             books.extend(cut(c, ""))
     return books, ccel.head(root)
 

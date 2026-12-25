@@ -24,10 +24,20 @@ import ccel
 
 CONTAINERS = ccel.BLOCKS | {"l", "td", "th"}
 DIV = re.compile(r"div[1-6]")
-CCEL_OWN = re.compile(r"^(acknowledge?ments?|indexes|subject index(es)?|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
+CCEL_OWN = re.compile(r"^(acknowledge?ments?|indexes|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
                       r"|(greek|hebrew|latin|french|german) words and phrases|title page|cover|about this book|about the electronic edition)$", re.I)
 CAPTION = re.compile(r"\{(\w+)\.(\d+)\.(\d+)(?:-(\d+))?\|[^}]*\}")
 RANGE = re.compile(r"^(?:Verses? |Ver\. )?(\d+)\s*(?:-|\u2013|\u2014|,)\s*(\d+)\b")
+
+def own_division(div):
+    """Whether a division is CCEL's own and left out. A "Title Page" that holds other divisions is not one: in two of the
+    Fathers' volumes the file wraps the book's own text in it (all of Hilary of Poitiers in npnf209, the preface in anf01)."""
+    title = " ".join(div.attrib.get("title", "").split())
+    if not CCEL_OWN.match(title):
+        return False
+    return not (title.lower() == "title page" and any(DIV.fullmatch(c.tag) and not c.attrib.get("title", "").lower().startswith("title page")
+                                                       for c in div))
+
 
 WORKS = {
     "jfb": {
@@ -220,7 +230,7 @@ class Walk:
         self.heading = False
         if DIV.fullmatch(e.tag):
             title = " ".join(e.attrib.get("title", "").split())
-            if CCEL_OWN.match(title):
+            if own_division(e):
                 self.dropped.append(title)
                 return
             self.level = int(e.tag[3])

@@ -12,18 +12,19 @@ are not shown.
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pinned  # noqa: E402
 from canon import ORDER  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "cntr"
 OUT = ROOT / "content" / "manuscript" / "cntr-transcriptions"
 URL = "https://github.com/Center-for-New-Testament-Restoration/transcriptions"
+COMMIT = "4e743a41a4b2ca010ece53229cd272aa59b1efe6"  # to take a newer one, read what changed upstream, then change this
 
 LETTERS = "\u03b1-\u03c9\u00af\u03d7\u03db\u03df\u2ce8\u0375\ufffd\ue001"
 MOU = "\ue001"  # CNTR's private-use sign for the ligature of mu, omicron, upsilon; no ordinary font has it
@@ -86,14 +87,13 @@ def order(siglum):
 
 def fetch():
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", URL, t], check=True)
-        commit = subprocess.run(["git", "-C", t, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        pinned.clone(URL, COMMIT, t)
         (RAW / "class1").mkdir(parents=True, exist_ok=True)
         for f in (Path(t) / "class 1").glob("*.txt"):
             shutil.copyfile(f, RAW / "class1" / f.name)
         for name in ("LICENSE.md", "README.md"):
             shutil.copyfile(Path(t) / name, RAW / name)
-        (RAW / "COMMIT").write_text(commit + "\n")
+        (RAW / "COMMIT").write_text(COMMIT + "\n")
 
 
 def convert():

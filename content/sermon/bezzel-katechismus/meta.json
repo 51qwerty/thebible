@@ -1,0 +1,18 @@
+{
+  "id": "bezzel-katechismus",
+  "type": "sermon",
+  "lang": "de",
+  "name": "Bezzel: Katechismuspredigten",
+  "short": "Bezzel, Katechismus",
+  "order": 64,
+  "description": "Predigten über die Zehn Gebote und die drei Glaubensartikel.",
+  "category": "Lutheran",
+  "license": "Public domain",
+  "attribution": "Hermann von Bezzel, Die zehn Gebote and Der 1. to 3. Glaubensartikel (1925 to 1928). Text from the German Wikisource, proofread against the scans there. Public domain: Bezzel died in 1917 and the book was printed before 1931.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://de.wikisource.org/wiki/Die_zehn_Gebote_(Hermann_von_Bezzel)",
+  "source": "Wikisource",
+  "source_url": "https://de.wikisource.org/wiki/Die_zehn_Gebote_(Hermann_von_Bezzel)",
+  "managed": "wikisource"
+}

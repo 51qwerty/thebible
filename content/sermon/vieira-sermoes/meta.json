@@ -1,0 +1,18 @@
+{
+  "id": "vieira-sermoes",
+  "type": "sermon",
+  "lang": "pt",
+  "name": "Vieira: Sermões",
+  "short": "Vieira",
+  "order": 68,
+  "description": "Três sermões do padre António Vieira, na edição de Lisboa de 1854.",
+  "category": "Catholic",
+  "license": "Public domain",
+  "attribution": "António Vieira, Sermões do padre Antonio Vieira (Lisboa, 1854). Text from the Portuguese Wikisource, checked against the scans there. Public domain: Vieira died in 1697.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://pt.wikisource.org/wiki/Serm%C3%B5es_do_padre_Antonio_Vieira/Serm%C3%A3o_da_Sexagesima",
+  "source": "Wikisource",
+  "source_url": "https://pt.wikisource.org/wiki/Serm%C3%B5es_do_padre_Antonio_Vieira/Serm%C3%A3o_da_Sexagesima",
+  "managed": "wikisource"
+}

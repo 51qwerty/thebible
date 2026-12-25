@@ -1,0 +1,18 @@
+{
+  "id": "loehe-festzeit",
+  "type": "sermon",
+  "lang": "de",
+  "name": "Löhe: Predigten für die festliche Hälfte des Kirchenjahres",
+  "short": "Löhe, Festzeit",
+  "order": 62,
+  "description": "Predigten aus seinen ersten Amtsjahren, herausgegeben von seiner Tochter.",
+  "category": "Lutheran",
+  "license": "Public domain",
+  "attribution": "Wilhelm Löhe, Predigten für die festliche Hälfte des Kirchenjahres (1899). Text from the German Wikisource, proofread against the scans there. Public domain: Löhe died in 1872; the book was printed in 1899.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://de.wikisource.org/wiki/Predigten_f%C3%BCr_die_festliche_H%C3%A4lfte_des_Kirchenjahres",
+  "source": "Wikisource",
+  "source_url": "https://de.wikisource.org/wiki/Predigten_f%C3%BCr_die_festliche_H%C3%A4lfte_des_Kirchenjahres",
+  "managed": "wikisource"
+}

@@ -363,3 +363,16 @@ Not added:
 - Jowett, *The School of Calvary*: the file is a 1969 revision.
 - Harnack, *The Origin of the New Testament*: public domain, held for the owner because of the author's views.
 - Not looked at yet: other CCEL preachers and writers (for example Manton, Charnock, Tillotson, Manning).
+
+## Theology textbooks (2026-12-25)
+
+Chosen by the owner. Library section Books, category Theology (`BOOKS` in `scripts/ccel_books.py`; check: `scripts/verify/ccel_library.py`).
+
+| Id | Work | Notes |
+|---|---|---|
+| `ccel-aquinas-summa` | Aquinas, *Summa Theologica*, English Dominican translation, Benziger 1947 | Rights field: Public Domain |
+| `ccel-schmid-theology` | Schmid, *Doctrinal Theology of the Evangelical Lutheran Church*, 3rd ed. | The 1961 preface to the reprint is left out. The index is Project Wittenberg's file's own |
+| `ccel-hodge-theology-1` to `-3` | Charles Hodge, *Systematic Theology* | Rights field empty (tier B) |
+| `ccel-butler-analogy` | Butler, *The Analogy of Religion*, with Halifax's account (Carter printing) | Rights field empty (tier B). Used instead of Project Gutenberg 53346, whose editor (Malcom) changed Butler's wording |
+
+CCEL's Hodge has a few scanning errors ("arid" for "and", "must he" for "must be"); they are shown as in the file.

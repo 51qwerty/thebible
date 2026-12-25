@@ -1064,7 +1064,7 @@ def write_shell():
     files = []
     for p in sorted(site.rglob("*")):
         rel = p.relative_to(site)
-        if (p.is_file() and rel.parts[0] != "data" and rel.as_posix() not in ("sw.js", "build-info.json")
+        if (p.is_file() and rel.parts[0] != "data" and rel.as_posix() not in ("sw.js", "build-info.json", "_headers")
                 and not any(x.startswith(".") for x in rel.parts)):
             files.append(rel.as_posix())
             h.update(f"{rel.as_posix()}\0".encode() + p.read_bytes())

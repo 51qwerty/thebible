@@ -19,6 +19,8 @@ import threading
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import version
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 RESULTS = ROOT / "test-results"  # screenshots of failures
@@ -98,6 +100,7 @@ def serve(folder):
 class Report:
     def __init__(self):
         self.lines = []  # (status, label, detail)
+        self.void = []  # why the results, passes and failures alike, say nothing about the site
 
     def add(self, status, label, detail=""):
         self.lines.append((status, label, detail))
@@ -115,6 +118,11 @@ class Report:
             if status != "PASS":
                 print(f"  {status:<8} {label}")
         print(f"{self.count('PASS')} passed, {failed} failed, {missed} not run")
+        if self.void:
+            for reason in self.void:
+                print(f"\n{reason}")
+            print("RESULT: INCOMPLETE. Do not go by the results above; run the tests again.")
+            return 2
         print("RESULT: FAIL" if failed else "RESULT: INCOMPLETE (something could not run)" if missed or not self.lines else "RESULT: PASS")
         return 1 if failed else 2 if missed or not self.lines else 0
 
@@ -154,27 +162,14 @@ def checkout_state(folder=ROOT):
 
 def check_unchanged(report, before, folder=ROOT):
     if checkout_state(folder) != before:
-        report.add("NOT RUN", "A run on an unchanged folder", "This folder was switched or updated while the tests ran, so the"
-                   " results above may mix two versions.\nRun the tests again when nothing else is using it.")
+        report.add("NOT RUN", "A run on an unchanged folder")
+        report.void.append("This folder was switched or updated while the tests ran, so they may mix two versions."
+                           "\nRun them again when nothing else is using it.")
 
 
 def published_files(report, base):
     print("\nThe published files")
     command(report, "The files load (scripts/smoke_test.py)", [plain_python(), "scripts/smoke_test.py", base])
-
-
-def say_version(base):
-    """A check for a feature the site does not have yet fails, so say when the site and this folder differ."""
-    import urllib.request
-    try:
-        with urllib.request.urlopen(base + "build-info.json", timeout=30) as response:
-            sha = json.load(response)["sha"]
-        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    except Exception:
-        return
-    if head and sha != head:
-        print(f"\nNote: the site was built from {sha[:10]}, and this folder is at {head[:10]}. A check for something newer"
-              " than the site will fail; check out the matching commit to compare like with like.")
 
 
 def shorten(text):
@@ -213,7 +208,8 @@ def one_check(browser, base, spec, size):
     return list(dict.fromkeys(faults))[:12]
 
 
-def browser_checks(report, base, word, size):
+def browser_checks(report, base, word, size, expected=""):
+    """expected: the commit the site served at the start; if that changes, the run stops."""
     print(f"\nThe site in a browser: {base}")
     try:
         from playwright.sync_api import expect, sync_playwright
@@ -232,6 +228,11 @@ def browser_checks(report, base, word, size):
             return
         for spec, at in chosen:
             faults = one_check(browser, base, spec, at)
+            now = expected and version.site_commit(base)[0]
+            if now and now != expected:  # a release landed: this and every earlier result may be of either copy
+                report.add("NOT RUN", "The rest of the browser checks")
+                report.void.append(f"The site changed during the run, from {expected[:10]} to {now[:10]}.")
+                break
             report.add("FAIL" if faults else "PASS", f"[{at}] {spec['title']}", "\n".join(faults))
         browser.close()
 
@@ -244,6 +245,7 @@ def main(argv=None):
     ap.add_argument("-k", dest="word", help="only browser checks whose name or title contains this")
     ap.add_argument("--size", choices=("phone", "desktop"))
     ap.add_argument("--browser-only", action="store_true", help="skip the code tests and the file check")
+    ap.add_argument("--any-version", action="store_true", help="test the site even if it was not built from this folder's commit")
     ap.add_argument("--list", action="store_true", help="name the browser checks and stop")
     a = ap.parse_args(argv)
     if a.list:
@@ -268,12 +270,20 @@ def main(argv=None):
     report = Report()
     before = checkout_state()
     load_checks()  # now, so that a change to this folder during the slow tests cannot take them away
+    served = ""
+    if a.target != "local" and not a.any_version:
+        head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        served, stop = version.same_version(base, a.target, head, ROOT)
+        if stop:
+            print(f"\n{stop}\nNothing was tested. To test the site as it is anyway, add --any-version.\nRESULT: INCOMPLETE")
+            return 2
+    elif a.target != "local":
+        served = version.site_commit(base)[0] or ""
     if not (a.browser_only or a.word):
         code_tests(report)
         if a.target != "local":
             published_files(report, base)
-    say_version(base)
-    browser_checks(report, base, a.word, a.size)
+    browser_checks(report, base, a.word, a.size, served)
     check_unchanged(report, before)
     return report.finish()
 

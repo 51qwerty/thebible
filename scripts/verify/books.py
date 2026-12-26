@@ -11,10 +11,12 @@ taken out. Also checks each raw file's SHA-256.
 import gzip
 import hashlib
 import html
+import io
 import json
 import re
 import sys
 import unicodedata
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
@@ -39,7 +41,23 @@ def source(b):
         return data.decode("cp1252")
 
 
+def stories(b):
+    """Open Bible Stories: the Markdown files in the order of the pages, without pictures and link targets."""
+    f = ROOT / "sources" / f"books/{b['id']}.zip"
+    data = f.read_bytes()
+    if hashlib.sha256(data).hexdigest() != b["sha256"]:
+        sys.exit(f"{f}: not the pinned file")
+    z = zipfile.ZipFile(io.BytesIO(data))
+    names = {n[n.index("/") + 1:]: n for n in z.namelist() if n.endswith(".md")}
+    order = ["content/front/title.md", "content/front/intro.md"] + [f"content/{n:02}.md" for n in range(1, 51)]
+    t = "\n".join(z.read(names[n]).decode("utf-8-sig") for n in order + ["content/back/intro.md"] if n in names)
+    t = re.sub(r"<font[^>]*>|</font>", " ", t)
+    return re.sub(r"\]\([^)\s]*\)", "]", re.sub(r"!?\[?Image\]\(https://cdn[^)]*\)|!\[[^\]]*\]\([^)]*\)", " ", t))
+
+
 def raw_text(b):
+    if b["format"] == "obs":
+        return stories(b)
     t = source(b).replace("\r", "")
     if b["format"] == "wikitext":  # the section headings and paragraphs, under the label the config gives the page
         t = t[re.search(r"(?m)^=+ *\d", t).start():]

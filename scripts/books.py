@@ -13,10 +13,12 @@ Standard library only.
 import gzip
 import hashlib
 import html
+import io
 import json
 import re
 import sys
 import urllib.request
+import zipfile
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -34,7 +36,8 @@ def books():
 
 
 def raw_path(b):
-    return ROOT / "sources" / (b.get("path") or f"books/{b['id']}.{b['file'].rsplit('.', 1)[1]}.gz")
+    kind = b["file"].rsplit(".", 1)[1]  # a zip file is stored as it is, everything else compressed
+    return ROOT / "sources" / (b.get("path") or f"books/{b['id']}.{kind}" + ("" if kind == "zip" else ".gz"))
 
 
 def url(b):
@@ -49,15 +52,20 @@ def volumes(b):
     return [{**base, **v, "id": f"{b['id']}-{n}"} for n, v in enumerate(b["volumes"], 1)]
 
 
-def read(b):
-    """The book's raw file, checked against its pin, as text."""
+def raw_bytes(b):
+    """The book's raw file, checked against its pin."""
     f = raw_path(b)
     data = f.read_bytes()
     if f.suffix == ".gz":
         data = limits.inflate(data, f.name, wbits=31)
     if b.get("sha256") and hashlib.sha256(data).hexdigest() != b["sha256"]:
         sys.exit(f"{f.relative_to(ROOT)} differs from the SHA-256 in config/books.json")
-    return decode(data)
+    return data
+
+
+def read(b):
+    """The book's raw file as text."""
+    return decode(raw_bytes(b))
 
 
 def decode(data):
@@ -85,7 +93,7 @@ def fetch():
         if len(data) > limits.LIMIT or hashlib.sha256(data).hexdigest() != b["sha256"]:
             sys.exit(f"{address}: too large, or not the pinned file")
         f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_bytes(gzip.compress(data, 9, mtime=0))
+        f.write_bytes(gzip.compress(data, 9, mtime=0) if f.suffix == ".gz" else data)
         print("  fetched", f.relative_to(ROOT))
 
 
@@ -308,6 +316,61 @@ def wikitext_blocks(text, b):
     return [["h2", b["label"]], *out]
 
 
+# ---- Open Bible Stories ----------------------------------------------------------------------------------------------
+def markdown_blocks(text):
+    """The Markdown of Open Bible Stories: headings, paragraphs and list items. Pictures are left out; a link keeps its
+    printed words, and the marks for bold and italics, and stray <font> tags, are dropped."""
+    # pictures; the Chinese edition has one whose "[" is missing and one whose "!" is
+    picture = r"!?\[[^\[\]\n]*\]\(https://cdn\.door43\.org/[^)]*\)|!(?:\[[^\]]*\]|\w+\])\([^)]*\)"
+    text = re.sub(picture + r"|</?font\b[^>]*>", "", text.replace("\r", ""))
+    text = re.sub(r"\[([^\[\]]*)\]\([^()\s]*\)", r"\1", text)
+    text = re.sub(r"\*+|__|(?<![A-Za-z0-9])_|_(?![A-Za-z0-9])", "", text)
+    out, para = [], []
+
+    def flush():
+        value = " ".join(" ".join(para).split())
+        para.clear()
+        if value:
+            out.append(["p", value])
+    for line in (x.strip() for x in text.split("\n")):
+        head = re.fullmatch(r"(#+)\s*(.*?)(?:\s+#+)?", line)
+        if head:
+            flush()
+            if head[2]:
+                out.append(["h2" if len(head[1]) == 1 else "h3", head[2]])
+        else:
+            if not line or re.match(r"[-+] ", line):
+                flush()
+            if line:
+                para.append(line)
+    flush()
+    return out
+
+
+def obs_pages(b):
+    """A page for each of the 50 stories, with the edition's own front and back matter around them, from the zip file
+    of its repository."""
+    with zipfile.ZipFile(io.BytesIO(raw_bytes(b))) as z:
+        names = {n.split("/", 1)[1]: n for n in z.namelist() if "/" in n}
+
+        def blocks(name):
+            return markdown_blocks(limits.member(z, names[name]).decode("utf-8-sig")) if name in names else []
+        stories = [f"content/{n:02d}.md" for n in range(1, 51)]
+        order = ["content/front/title.md", "content/front/intro.md", *stories, "content/back/intro.md"]
+        out = []
+        for name in order:
+            chunk = blocks(name)
+            if name in stories and not (chunk and chunk[0][0] == "h2"):
+                sys.exit(f"{b['id']}: {name} is missing or has no heading")
+            if not chunk:
+                continue
+            title = chunk[0][1] if name in stories else {"content/front/title.md": "Title page", "content/front/intro.md": "Introduction",
+                                                       "content/back/intro.md": "Afterword"}[name]
+            out.append({"title": title[:120], "words": [],
+                        "blocks": [["h", v] if k in HEADINGS else [k, v] for k, v in chunk]})
+    return out
+
+
 # ---- the glossary of the World English Bible -------------------------------------------------------------------------
 def glossary(text, b):
     """[(term, [paragraphs])] from the GLO book of a USFX file, and the paragraphs before the first term."""
@@ -414,6 +477,8 @@ def convert(b):
             out += [{**p, "title": p["title"] if p["title"] == v.get("label") else f"{label}{p['title']}"[:120]}
                     for p in convert(v)]
         return out
+    if b["format"] == "obs":
+        return obs_pages(b)
     text = read(b)
     if b["format"] == "glossary":
         return glossary_pages(text, b)
@@ -452,7 +517,8 @@ def meta(b, order):
               f"Digital copy: GITenberg, {b['repo']}, at commit {b['commit'][:12]}.")
     return {"id": f"book-{b['id']}", "type": "guide", "lang": b.get("lang", "en"), "file": "guide.json", "book": True,
             "name": f"{b['title']} ({b['year']})" if b.get("year") else b["title"], "short": b["short"], "order": order,
-            "year": b.get("year"), "category": b["category"], "license": "Public domain",
+            "year": b.get("year"), "category": b["category"], "license": b.get("license", "Public domain"),
+            **({"license_url": b["license_url"], "share_alike": True} if b.get("license_url") else {}),
             "description": f"{b['author']}, {b['title']}.", "attribution": f"{b['author']}. {origin}",
             "source_url": b.get("source_url") or f"https://github.com/GITenberg/{b['repo']}/tree/{b['commit']}",
             **({"commit": b["commit"]} if b.get("commit") else {}), **({"caveat": b["warning"]} if b.get("warning") else {}),

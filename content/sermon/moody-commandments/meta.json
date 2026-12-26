@@ -1,0 +1,17 @@
+{
+  "id": "moody-commandments",
+  "type": "sermon",
+  "lang": "en",
+  "name": "D. L. Moody: Weighed and Wanting",
+  "short": "Weighed and Wanting",
+  "order": 11,
+  "description": "D. L. Moody's addresses on the Ten Commandments.",
+  "category": "Evangelical",
+  "license": "Public domain",
+  "attribution": "D. L. Moody, Weighed and Wanting: Addresses on the Ten Commandments (1898). Text from Project Gutenberg eBook #33340. Public domain: published before 1931; the author died in 1899.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/33340",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/33340",
+  "managed": "gutenberg"
+}

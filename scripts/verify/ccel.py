@@ -156,13 +156,28 @@ def verify(work):
 
 
 # ---- commentaries (CCEL-03 to CCEL-05) -------------------------------------------------------------------------
-LEFT_OUT = re.compile(r"^(acknowledge?ments?|indexes|subject index(es)?|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
+LEFT_OUT = re.compile(r"^(acknowledge?ments?|indexes|index of (scripture|greek|hebrew|latin|french|german|pages|names)\b.*"
                       r"|(greek|hebrew|latin|french|german) words and phrases|title page|cover|about this book|about the electronic edition)$", re.I)
 BREAKS = re.compile(r"\u2003|</?(?:p|div[1-6]?|h[1-6]|li|tr|td|th|table|ol|ul|blockquote|verse|pre|ThML\.body)\b[^>]*>")
 
 
 def words(s):
     return " ".join(s.split())
+
+
+def wraps_text(body, m):
+    """Whether the division opened at `m` is a "Title Page" that holds other divisions, which is the book's own text."""
+    if not re.search(r'\btitle="title page"', m.group(3), re.I):
+        return False
+    depth = 0
+    for d in re.finditer(r"<(/?)(div[1-6])\b([^>]*)>", body[m.start():]):
+        if d.group(2) == m.group(2):
+            depth += -1 if d.group(1) else 1
+            if not depth:
+                return False
+        elif not d.group(1) and not re.search(r'\btitle="title page', d.group(3), re.I):
+            return True
+    return False
 
 
 def raw_paragraphs(text):
@@ -183,7 +198,8 @@ def raw_paragraphs(text):
     for m in re.finditer(r"<(/?)(div[1-6])\b([^>]*)>", body):  # cut CCEL's own divisions, nested ones included
         level = int(m.group(2)[3])
         title = re.search(r'\btitle="([^"]*)"', m.group(3))
-        if out_until is None and not m.group(1) and title and LEFT_OUT.match(words(html.unescape(title.group(1)))):
+        if out_until is None and not m.group(1) and title and LEFT_OUT.match(words(html.unescape(title.group(1)))) \
+                and not wraps_text(body, m):
             kept.append(body[pos:m.start()])
             out_until, depth = level, 0
         if out_until == level:
@@ -203,7 +219,7 @@ def raw_paragraphs(text):
         return ""
 
     body = re.sub(r"<note\b[^>]*?(?<!/)>(.*?)</note>", take, body, flags=re.S)
-    body = re.sub(r"<br\b[^>]*>(?:(?:\s|</?(?:span|b|i)\b[^>]*>)*<br\b[^>]*>)+", "\u2003", body)  # two breaks in a row show as a new paragraph
+    body = re.sub(r"<br\b[^>]*>(?:(?:\s|</?(?:span|b|i|a|pb)\b[^>]*>)*<br\b[^>]*>)+", "\u2003", body)  # two breaks in a row show as a new paragraph
     body = body.replace("&emsp;", "\u2003").replace("&#8195;", "\u2003")
     return [p for p in (plain_text(x) for x in BREAKS.split(body)) if p], [n for n in notes if n]
 
@@ -236,7 +252,8 @@ def verify_commentary(spec_id):
             errs.append(f"{work}: raw file differs from the pinned SHA-256")
         if pin["tier"] != "A" and not pin.get("tier_b_confirmation"):
             errs.append(f"{work}: not tier A and no confirmation recorded")
-        p, n = raw_paragraphs(data.decode("utf-8"))
+        # an em space typed in the file is white space like any other; content's own em spaces part a table's cells
+        p, n = raw_paragraphs(re.sub("\u2003|&emsp;|&#8195;|&#x2003;", " ", data.decode("utf-8")))
         raws.update(p)
         raw_notes.update(n)
     d = ROOT / "content" / "commentary" / spec_id
@@ -248,7 +265,7 @@ def verify_commentary(spec_id):
     # a footnote line is content's own "[n] text"; compare notes apart from the text
     got = collections.Counter(x for x in paras if not re.match(r"\[[0-9]*\] ", x))
     whole = "".join("".join(x.split()) for x in paras)
-    missing = raws - got
+    missing = raws - collections.Counter(paras)  # a printed paragraph may itself open "[30] "
     extra = [p for p in got if p not in raws and not re.match(r"\[[^\]]{0,6}\]$", p)]
     lost_notes = [n for n in raw_notes if "".join(n.split()) not in whole]
     in_notes = "".join("".join(n.split()) for n in raw_notes)

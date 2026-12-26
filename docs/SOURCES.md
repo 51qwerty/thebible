@@ -298,3 +298,26 @@ Texts copied from the project's earlier repository (`asv`, `darby`, `web`, `ylt`
 ## Registry fragments
 
 `config/sources.d/<task-id>.json` adds items without editing `config/sources.json`. A fragment is `{"items": [...]}` (optionally `"repos": {...}`) or a bare list of items. `scripts/sources.py` merges fragments in file-name order after the main items and stops on a repeated item id or repo key. `save` writes each entry back to the file it came from.
+
+## Sermon books from Project Gutenberg
+
+`scripts/gutenberg_sermons.py` (`fetch`, then `convert`) turns the books listed in `config/gutenberg-sermons.json` into
+`content/sermon/<id>/`. Each book's HTML is kept unchanged in `sources/gutenberg-sermons/`, pinned by SHA-256. All are
+public domain (the reason is in each work's credit line). Title pages, contents, prefaces, advertisements, page numbers
+and Gutenberg's header and licence are left out; wording is unchanged, and faults in a file are kept as they are.
+`scripts/verify/gutenberg_sermons.py` compares the content with the files, and `scripts/audit.py` covers paragraph breaks.
+Known audit findings: in Luther's volume III a table puts verse numbers beside lines of a psalm, and the site puts each
+number on its line (2 findings); one heading of Moody's "The Overcoming Life" also stands in its contents (1 finding).
+
+## German, Portuguese and French sermons from Wikisource
+
+`scripts/wikisource_sermons.py` (`fetch`, then `convert`) turns the pages listed in `config/wikisource-sermons.json` into
+`content/sermon/<id>/`: Wilhelm Löhe, Hermann von Bezzel, Adolf von Stählin and Johannes Deinzer, António Vieira, Bossuet and Massillon. Each page's HTML is
+kept unchanged in `sources/wikisource-sermons/`, pinned by SHA-256. From the German Wikisource only pages marked
+proofread twice are used; Vieira's three sermons (Portuguese, 1854 edition) are those whose scan pages are all marked
+proofread once or twice. The same holds for the French sermons (Bossuet in Brémond's 1913 edition, without the editor's
+introductions and notes, and Massillon in the 1848 selection). Page numbers, navigation and the notes Wikisource's editors added are left out; title pages, printers' lines and
+advertisements of the single pamphlets are cut by "start" and "stop" in the config. Where Wikisource's page shows its own
+correction of a printer's fault (the print's reading is in a hover note), the text is the one the page shows.
+`scripts/verify/wikisource_sermons.py` compares every paragraph with the pages, and `scripts/audit.py` covers the built site.
+Fetch one page at a time, with the pause Wikimedia's `robots.txt` asks for; the API is not used.

@@ -585,6 +585,9 @@ def displayed(site, kind, item):
         for f in files(site / kind / item / "s"):
             for key, s in load(f).items():
                 for field in ("quote", "ref"):
+                    # with no quotation, a reference copied out of the sermon's own text is not a paragraph of its own
+                    if field == "ref" and s.get("ref") and not s.get("quote") and any(s["ref"] in " ".join(b[-1].replace("*", "").split()) for b in s["blocks"]):
+                        continue
                     if s.get(field):
                         yield f"sermon {key} {field}", s[field]
                 yield from blocks_text(f"sermon {key}", s["blocks"])
@@ -1015,6 +1018,8 @@ def audit_work(job):
                 page = decode(gzip.decompress(data) if path.endswith(".gz") else data)
                 for pattern in entry["html_remove"]:
                     page = re.sub(pattern, "", page, flags=re.S)
+                for pattern, repl in entry.get("html_replace", []):
+                    page = re.sub(pattern, repl, page, flags=re.S)
                 segments += read_text(page.encode("utf-8")) if re.search(r"\.txt(\.gz)?$", path) else read_html(page.encode("utf-8"))
         elif "sources" in entry:
             segments = read_sources(entry["sources"], entry.get("numbered"), entry.get("betacode", False))

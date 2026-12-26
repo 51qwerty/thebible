@@ -17,7 +17,13 @@ It ends with `RESULT: PASS`, `FAIL` or `INCOMPLETE` (something could not run). A
 
 Stage's "STAGE" badge is hidden while the checks run, because production has none.
 
-The checks come from your folder, so test stage from the commit stage was built from (usually an up-to-date `main`). The run says so when the two differ.
+The checks come from your folder, so the site has to be built from your folder's commit (usually an up-to-date `main`). The run compares the two first:
+
+- If that commit was released and the site is not serving it yet, it waits, up to 20 minutes.
+- If a different commit was released, or which version the site serves cannot be read, it stops and says so.
+- If a new release lands during the run, the result is INCOMPLETE and the run should be repeated.
+
+`--any-version` skips the comparison, for example to see what an older production copy does.
 
 Other ways to run it:
 

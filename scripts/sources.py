@@ -573,6 +573,20 @@ def cmd_notices(a):
         lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")
         src = f" Source: {m['source_url']}" + (f" at `{m['commit'][:12]}`." if m.get("commit") else "") if m.get("source_url") else ""
         out.append(f"- **{m['name']}.** {lic}. {m.get('attribution', '')}{src}")
+    books = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("sermon/*/meta.json"))]
+    books = [m for m in books if m.get("managed") == "gutenberg"]
+    out += ["", "## Sermons from Project Gutenberg", "",
+            "The HTML files are kept unchanged in `sources/gutenberg-sermons/`, pinned by SHA-256 in `config/gutenberg-sermons.json` "
+            "(`scripts/gutenberg_sermons.py`). Title pages, contents, prefaces, advertisements and Gutenberg's own header and licence "
+            "are left out; the sermons' wording is unchanged.", ""]
+    out += [f"- **{m['name']}** (`{m['id']}`). {m['license']}. {m['attribution']} Source: {m['source_url']}" for m in books]
+    books = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("sermon/*/meta.json"))]
+    out += ["", "## German, Portuguese and French sermons from Wikisource", "",
+            "Each page's HTML is kept unchanged in `sources/wikisource-sermons/`, pinned by SHA-256 in `config/wikisource-sermons.json` "
+            "(`scripts/wikisource_sermons.py`). Wikisource's page numbers, navigation and editors' notes are left out; the sermons' "
+            "wording is as the page shows it. The works are public domain by age; Wikisource offers its pages under CC BY-SA 4.0.", ""]
+    out += [f"- **{m['name']}** (`{m['id']}`). {m['license']}. {m['attribution']} Source: {m['source_url']}"
+            for m in books if m.get("managed") == "wikisource"]
     out += ["", "## Background texts (not Scripture)", "",
             "Raw TEI files are kept in `sources/background/` (`scripts/import_background.py`).", ""]
     for p in sorted(CONTENT.glob("background/*/meta.json")):

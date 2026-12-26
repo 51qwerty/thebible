@@ -1,0 +1,18 @@
+{
+  "id": "loehe-predigten",
+  "type": "sermon",
+  "lang": "de",
+  "name": "Löhe: Predigten und Vorträge",
+  "short": "Löhe, Predigten",
+  "order": 63,
+  "description": "Predigten in Nürnberg, Vorträge über die Worte Jesu am Kreuz und einzeln gedruckte Predigten.",
+  "category": "Lutheran",
+  "license": "Public domain",
+  "attribution": "Wilhelm Löhe, Sieben Predigten, Sieben Vorträge and single sermons (1836 to 1873). Text from the German Wikisource, proofread against the scans there. Public domain: Löhe died in 1872.",
+  "note": "The works are public domain by age. Wikisource offers its pages under CC BY-SA 4.0.",
+  "via": "Wikisource",
+  "via_url": "https://de.wikisource.org/wiki/Sieben_Predigten_in_N%C3%BCrnberg_zu_St._Aegydien_(2._Auflage)",
+  "source": "Wikisource",
+  "source_url": "https://de.wikisource.org/wiki/Sieben_Predigten_in_N%C3%BCrnberg_zu_St._Aegydien_(2._Auflage)",
+  "managed": "wikisource"
+}

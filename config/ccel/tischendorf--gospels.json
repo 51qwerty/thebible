@@ -1,0 +1,11 @@
+{
+ "work": "tischendorf/gospels",
+ "work_url": "https://ccel.org/ccel/tischendorf/gospels",
+ "file_url": "https://ccel.org/ccel/tischendorf/gospels.xml",
+ "sha256": "2397cfb163bde79617b72c468e508a0df07f636242ea52249aaf6ab52343f0e7",
+ "bytes": 170216,
+ "rights": "",
+ "tier": "B",
+ "date_fetched": "2026-12-25",
+ "tier_b_confirmation": "Owner, 2026-12-25: CCEL has given permission and asks for references back to its site; this covers works whose rights field is empty."
+}

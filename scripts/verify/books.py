@@ -52,6 +52,9 @@ def raw_text(b):
         t = t[t.index('sfm="ip"'):]
         t = re.sub(r"<(id|h|toc)\b[^>]*>.*?</\1>", " ", "<p " + t, flags=re.S)
         return html.unescape(re.sub(r"<[^>]*>", " ", t))
+    if b["file"].endswith(".xhtml"):
+        t = re.search(r"<body[^>]*>(.*)</body>", t, re.S)[1].replace("\u21a9", "")
+        return html.unescape(re.sub(r"<[^>]*>", " ", re.sub(r"</?(a|span|i|em|b|abbr|cite|q)\b[^>]*>", "", t)))
     lines = t.split("\n")
     first = next(i for i, x in enumerate(lines) if re.search(r"\*\*\* ?START OF TH|\*END\*THE SMALL PRINT", x))
     last = next((i for i in range(first + 1, len(lines)) if re.search(
@@ -65,9 +68,16 @@ def raw_text(b):
     t = re.sub(r"\A[^<]*</pre>", " ", t)  # the rest of the digital edition's header
     t = re.sub(r"<(style|script)\b.*?</\1>", " ", t, flags=re.S | re.I)
     t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+    if b.get("tei"):  # printed page numbers, and the transcriber's note on the made-up cover
+        t = re.sub(r"<span\s+class=\s*\"tei\s+tei-pb\".*?</span>", "", t, flags=re.S)
+        t = re.sub(r"<p\b[^>]*>\s*\[Transcriber's\s+Note:\s+The\s+above\s+cover\s+image[^<]*</p>", " ", t)
+    if b.get("pageno"):
+        t = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", t)
     t = re.sub(r"<div[^>]*class=\s*[\"']pagenum[\"'][^>]*>.*?</div>", " ", t, flags=re.S)
     t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
-    t = re.sub(r"<([pP]|[hH]\d)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
+    t = re.sub(r"<([pP]|[hH]\d|center)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
+    for name in b.get("leave_out_classes", []):
+        t = re.sub(rf"<span[^>]*class=\s*[\"']{name}[\"'][^>]*>.*?</span>", "", t, flags=re.S)
     t = re.sub(r"</?(a|i|b|em|strong|span|small|big|sup|sub|u|font|abbr|cite|ins|del|tt|q)\b[^>]*>", "", t, flags=re.I)
     # a tag, with any ">" inside a quoted value
     t = re.sub(r"<[a-zA-Z/!?](?:=\s*\"[^\"]*\"|=\s*'[^']*'|[^>])*>", " ", t)
@@ -97,6 +107,8 @@ def main():
         for first, stop in b.get("leave_out", []):
             i = want.index(letters(first))
             want = want[:i] + want[want.index(letters(stop), i + len(letters(first))) if stop else len(want):]
+        if b.get("ends_with"):
+            want = want[:want.rindex(letters(b["ends_with"])) + len(letters(b["ends_with"]))]
         if b["format"] == "glossary":  # the pages are by first letter, so compare the pieces, not the order of the whole
             want, got = "".join(sorted(want)), "".join(sorted(got))
         if want == got:

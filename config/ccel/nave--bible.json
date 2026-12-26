@@ -1,0 +1,11 @@
+{
+ "work": "nave/bible",
+ "work_url": "https://ccel.org/ccel/nave/bible",
+ "file_url": "https://ccel.org/ccel/nave/bible.xml",
+ "sha256": "dc58dd4e37d5af639f508a4c64657b40f5ccbe727f523b219ffaa70d661f619d",
+ "bytes": 11374641,
+ "rights": "",
+ "tier": "B",
+ "date_fetched": "2026-12-25",
+ "tier_b_confirmation": "Owner, 2026-12-25: CCEL has given permission and asks for references back to its site; this covers works whose rights field is empty."
+}

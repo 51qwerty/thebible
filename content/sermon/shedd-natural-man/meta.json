@@ -1,0 +1,17 @@
+{
+  "id": "shedd-natural-man",
+  "type": "sermon",
+  "lang": "en",
+  "name": "W. G. T. Shedd: Sermons to the Natural Man",
+  "short": "Shedd",
+  "order": 23,
+  "description": "W. G. T. Shedd's sermons on sin and grace.",
+  "category": "Presbyterian",
+  "license": "Public domain",
+  "attribution": "William G. T. Shedd, Sermons to the Natural Man (1871). Text from Project Gutenberg eBook #13204. Public domain: published before 1931; the author died in 1894.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/13204",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/13204",
+  "managed": "gutenberg"
+}

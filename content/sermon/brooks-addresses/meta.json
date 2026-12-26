@@ -1,0 +1,17 @@
+{
+  "id": "brooks-addresses",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Phillips Brooks: Addresses",
+  "short": "Brooks",
+  "order": 22,
+  "description": "Addresses by Phillips Brooks, Bishop of Massachusetts.",
+  "category": "Episcopal",
+  "license": "Public domain",
+  "attribution": "Phillips Brooks, Addresses (before 1900). Text from Project Gutenberg eBook #14497. Public domain: published before 1931; the author died in 1893.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/14497",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/14497",
+  "managed": "gutenberg"
+}

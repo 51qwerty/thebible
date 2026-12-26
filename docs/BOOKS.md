@@ -99,3 +99,33 @@ Herodotus (Macaulay), Tacitus Histories (Fyfe) and Annals (Church and Brodribb; 
 
 `scripts/verify/books.py` matches every letter and digit. The paragraph audit's known differences (mainly verse lines and title pages) are in `config/audit-baseline.tsv`.
 
+
+## Added 2026-12-25: preaching
+
+Category `Preaching`. `scripts/verify/books.py` compares every letter and digit of the two GITenberg books with their raw files (199,437 and 280,252 match); `scripts/verify/ccel_library.py ccel-spurgeon-commenting` finds all 83 paragraphs and 33 footnotes.
+
+- **The Art of Illustration** (C. H. Spurgeon, 1894): GITenberg 42558. Printed lines are kept (`cell_lines`). The publisher's advertisements after the footnotes, the transcriber's note and the pictures are left out.
+- **The Preacher and His Models** (James Stalker, 1891): GITenberg 24311. Printed lines are kept. The transcriber's two notes and the edition's "ToC" links (`leave_out_classes`) are left out.
+- **Commenting and Commentaries** (C. H. Spurgeon, 1876): from CCEL (`scripts/ccel_books.py`). Preface, the Pastors' College and both lectures. CCEL's copy does not include the catalogue of commentaries.
+- James M. Gray's **How to Master the English Bible** was already listed, under How to study.
+
+## Added 2026-12-25: theology textbooks
+
+Category `Theology`. Calvin, *Institutes of the Christian Religion*, John Allen's translation (GITenberg 45001 and 64392), and A. H. Strong, *Systematic Theology*, 1907 (GITenberg 44035, 44555, 45283). Footnotes stand at the end of each volume, as in the digital copies. Printed page numbers and the note on the made-up cover are left out (`tei` and `pageno` in `config/books.json`). Aquinas, Schmid, Hodge and Butler come from CCEL ([CCEL](CCEL.md)).
+
+## Added 2026-12-25: books for knowing Jesus and understanding the Bible
+
+The owner approved adding all of the researched list, wider than the focus stated at the top of this page. Digital copies are GITenberg files at the commits in `config/books.json`. The first year printed in the config comes from the research list and was not checked against each title page; books with no `year` had none confirmed. A stretch without headings is cut between paragraphs (`page_chars`), and publishers' advertisements at the end of three books are left out (`leave_out`, `ends_with`). Books were not read through.
+
+- **Life of Jesus:** The Trial and Death of Jesus Christ (James Stalker); The Parables of Our Lord (William Arnot); Hurlbut's Life of Christ for Young and Old (Jesse Lyman Hurlbut); The Life of Jesus Christ for the Young, volume 3 (Richard Newton); Parables of the Christ-life (I. Lilias Trotter); The Lord of Glory (Arno C. Gaebelein).
+- **Christian living:** Around the Wicket Gate (C. H. Spurgeon); How to Succeed in the Christian Life (R. A. Torrey); Practical Religion (J. C. Ryle); Baltimore Catechism No. 2 (Third Plenary Council of Baltimore).
+- **For children:** Baltimore Catechism No. 1 (Third Plenary Council of Baltimore); The Peep of Day (Favell Lee Mortimer); Child's Story of the Bible (Mary A. Lathbury); Young Folks' Bible in Words of Easy Reading (Josephine Pollard); Hurlbut's Bible Lessons for Boys and Girls (Jesse Lyman Hurlbut); The Good Shepherd: A Life of Christ for Children (Author not named); Divine Songs for Children (Isaac Watts); Morning Bells (Frances Ridley Havergal); The Chosen People (Charlotte M. Yonge).
+- **Christian classics:** The Pilgrim's Progress (John Bunyan); The Holy War (John Bunyan); Grace Abounding to the Chief of Sinners (John Bunyan); The Confessions of St. Augustine (Augustine of Hippo); A Retrospect (J. Hudson Taylor); John G. Paton, Missionary to the New Hebrides, volume 1 (John G. Paton); The Life of Rev. David Brainerd (David Brainerd, edited by Jonathan Edwards); Fox's Book of Martyrs (John Foxe (abridged)).
+- **Prayer and devotion:** The Imitation of Christ (Thomas à Kempis); The Practice of the Presence of God (Brother Lawrence); My Daily Meditation for the Circling Year (J. H. Jowett); Thoughts for the Quiet Hour (D. L. Moody, editor); Purpose in Prayer (E. M. Bounds); Quiet Talks on Prayer (S. D. Gordon); Kept for the Master’s Use (Frances Ridley Havergal); Answers to Prayer, from George Müller’s Narratives (George Müller, compiled by A. E. C. Brooks).
+- **Bible history and study:** A Brief Bible History (James Oscar Boyd and J. Gresham Machen); Bible Atlas: A Manual of Biblical Geography and History (Jesse Lyman Hurlbut).
+- **Evidences:** Orthodoxy (G. K. Chesterton); The Everlasting Man (G. K. Chesterton); An Examination of the Testimony of the Four Evangelists (Simon Greenleaf); Pascal’s Pensées (Blaise Pascal); Evidences of Christianity (William Paley); The Lost Faith, and Difficulties of the Bible (Thomas S. Childs).
+- **Hymns:** Hymns of the Greek Church (John Brownlie, translator); The Christian Year (John Keble).
+
+### Second batch, 2026-12-25
+
+マルチン・ルターの小信仰問答書 (Japanese; `no_spaces`), Ilolaulu Jesuksesta (Finnish), Die Ostereyer (German), Doctrina Christiana 1593 (English essay with the Spanish and Tagalog text) from GITenberg, and Olney Hymns from Standard Ebooks (CC0). Not added: Doré's Bible Gallery (the pictures are the work, and the importer drops pictures); Moody's The Way to God (already under Sermons); Luther's Small Catechism and the Westminster Shorter Catechism (already on the site).

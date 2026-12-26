@@ -17,12 +17,12 @@ the Prologue of Sirach (the translator's foreword, raw verses 1 to 1g of chapter
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pinned  # noqa: E402
 import versify  # noqa: E402
 from canon import USFM_TO_OSIS  # noqa: E402
 
@@ -30,16 +30,16 @@ ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "brenton"
 OUT = ROOT / "content" / "bible" / "brenton"
 URL = "https://github.com/curran-gehring/modern-brenton-septuagint.git"
+COMMIT = "b03adcc6734f60d4eb8ca8302bbc3a48cd5be32e"  # to take a newer one, read what changed upstream, then change this
 
 
 def fetch():
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", URL, t], check=True)
-        commit = subprocess.run(["git", "-C", t, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        pinned.clone(URL, COMMIT, t)
         RAW.mkdir(parents=True, exist_ok=True)
         for f in (Path(t) / "data" / "source" / "usfm").glob("*"):
             shutil.copyfile(f, RAW / f.name)
-        (RAW / "COMMIT").write_text(commit + "\n")
+        (RAW / "COMMIT").write_text(COMMIT + "\n")
 
 
 def parse(path):

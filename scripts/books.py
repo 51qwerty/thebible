@@ -92,12 +92,16 @@ def fetch():
 # ---- the book without the digital edition's own header and licence ---------------------------------------------------
 def body(text, b):
     """The part of the raw file between the digital edition's header and its licence."""
+    if b["file"].endswith(".xhtml"):  # one file of a Standard Ebooks book: its body, without the links back to a note
+        return re.search(r"(?s)<body[^>]*>(.*)</body>", text)[1].replace("\u21a9", "")
     if b["file"].endswith(".txt"):
         start = re.search(r"\*\*\* ?START OF TH[^\n]*\n(?:[^\n]*\*\*\*[ \t]*\r?\n)?|\*END\*THE SMALL PRINT[^\n]*\n", text)
         end = re.search(r"\n[ \t]*(?:\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg)", text)
         return text[start.end():end.start() if end else len(text)]
     start = re.search(r"\*\*\* ?START OF TH[^<]*", text)
-    after = re.compile(r"</pre>|</p>", re.I).search(text, start.end())
+    # the marker's own element closes right after it; in older files more of the header comes first
+    after = (re.compile(r"</(?:pre|p|div|span)>", re.I).match(text, start.end())
+             or re.compile(r"</pre>|</p>", re.I).search(text, start.end()))
     end = re.compile(r"\*\*\* ?END OF TH|End of (?:the )?(?:Project )?Gutenberg|id=\"pgfooter\"").search(text, after.end())
     cut = len(text)
     if end:  # back to the start of the element that holds the closing words
@@ -117,9 +121,10 @@ SUPERSCRIPT = str.maketrans("0123456789abcdefghijklmnoprstuvwxyz", "⁰¹²³⁴
 class Page(HTMLParser):
     """[kind, text] blocks of a page of HTML: h<n>, p, q, pre, and ["table", [[cell, ...], ...]]."""
 
-    def __init__(self, sup=False, cell_lines=False):
+    def __init__(self, sup=False, cell_lines=False, leave_out_classes=()):
         super().__init__(convert_charrefs=True)
         self.sup, self.cell_lines, self.raised = sup, cell_lines, 0  # config/books.json options of the same names
+        self.left_out = set(leave_out_classes)  # the digital edition's own links, marked by class
         self.out, self.text, self.kind, self.quote, self.skip, self.pre = [], [], "p", 0, [], 0
         self.table, self.row, self.depth = None, None, 0
 
@@ -152,7 +157,7 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         classes = (dict(attrs).get("class") or "").split()
-        if self.skip or tag in ("script", "style") or any(re.fullmatch(r"pagenum\d*", c) for c in classes):
+        if self.skip or tag in ("script", "style") or self.left_out & set(classes) or any(re.fullmatch(r"pagenum\d*", c) for c in classes):
             if tag not in ("br", "img", "hr", "meta", "link", "input"):
                 self.skip.append(tag)
             return
@@ -228,9 +233,22 @@ class Page(HTMLParser):
             self.text.append(data.translate(SUPERSCRIPT) if self.raised else data)
 
 
+def tei(text):
+    """Project Gutenberg files made from TEI (config "tei"): their page numbers and the note on the made-up cover are not
+    the book's, and a footnote's number is set in a styled span, not in <sup>."""
+    text = re.sub(r'<span\s+class=\s*"tei\s+tei-pb"[^>]*>[^<]*</span>', "", text)
+    text = re.sub(r"<p\b[^>]*>\s*\[Transcriber's\s+Note:\s+The\s+above\s+cover\s+image[^<]*</p>", "", text)
+    return re.sub(r'<span\s+class=\s*"tei\s+tei-noteref"><span\s[^>]*>([^<]*)</span></span>', r"<sup>\1</sup>", text)
+
+
 def html_blocks(text, b):
-    page = Page(b.get("sup", False), b.get("cell_lines", False))
-    page.feed(body(text, b))
+    page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()))
+    part = body(text, b)
+    if b.get("tei"):
+        part = tei(part)
+    if b.get("pageno"):  # printed page numbers, marked in a way of their own
+        part = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", part)
+    page.feed(part)
     page.close()
     page.flush()
     return page.out
@@ -249,6 +267,9 @@ def text_blocks(text, b):
             continue
         plain = re.sub(r"_([^_]+)_", r"\1", para)  # _words_ are the transcriber's mark for italics
         joined = " ".join(plain.split())
+        if b.get("no_spaces"):  # Japanese: a line break inside a sentence is not a space, and U+3000 is a character
+            joined = re.sub(r"(?<=[^\x00-\x7f])\n(?=[^\x00-\x7f])", "", plain)
+            joined = re.sub(r"[ \t\n]+", " ", joined).strip(" ")
         note = re.fullmatch(r"\[Sidenote: (.*)\]", joined)
         if note:
             out.append(["h4", note[1]])
@@ -349,6 +370,19 @@ def pages_of(blocks, b):
         current.append(block)
     if current:
         pages.append(current)
+    if b.get("page_chars"):  # a long stretch without headings is cut between two paragraphs, so a page still opens quickly
+        cut = []
+        for chunk in pages:
+            piece, size = [], 0
+            for block in chunk:
+                length = len(json.dumps(block[1], ensure_ascii=False))
+                if piece and size + length > b["page_chars"] and any(x[0] not in HEADINGS for x in piece):
+                    cut.append(piece)
+                    piece, size = [], 0
+                piece.append(block)
+                size += length
+            cut.append(piece)
+        pages = cut
     out = []
     for chunk in pages:
         heads = []
@@ -357,14 +391,15 @@ def pages_of(blocks, b):
                 break
             heads.append(value)
         skip = b.get("running_head")  # a heading that every chapter repeats says nothing in the contents list
-        title = next((h for h in heads if h != skip), "Title page")
+        # a page cut by "page_chars" has no heading of its own: it carries on the one before
+        title = next((h for h in heads if h != skip), out[-1]["title"] if out and b.get("page_chars") else "Title page")
         if skip and title.isdigit():
             title = f"Book {title}"
         if NUMBER_ONLY.fullmatch(title) and len(chunk) > 1:  # "CHAPTER I." and its subject on the next line
             subject = heads[1] if len(heads) > 1 else chunk[len(heads)][1]
             if isinstance(subject, str) and len(subject) < 90 and not subject.isdigit():
                 title = f"{title.rstrip('.')}. {subject.lstrip('>')}"
-        title = titled(title.rstrip(" .:"))
+        title = titled(" ".join(title.split()).rstrip(" .:"))
         out.append({"title": title[:120], "words": [],
                     "blocks": [["h", v] if k in HEADINGS else [k, v] for k, v in chunk]})
     return out
@@ -389,6 +424,8 @@ def convert(b):
         i = next(i for i, x in enumerate(blocks) if x[1] == first)
         j = next(j for j in range(i + 1, len(blocks)) if blocks[j][1] == stop) if stop else len(blocks)
         del blocks[i:j]
+    if b.get("ends_with"):  # the last paragraph of the book, where the printing goes on with advertisements
+        del blocks[max(i for i, x in enumerate(blocks) if x[1] == b["ends_with"]) + 1:]
     return pages_of(blocks, b)
 
 
@@ -413,7 +450,7 @@ def meta(b, order):
     origin = ("The World English Bible, eBible.org; file from seven1m/open-bibles." if b["format"] == "glossary" else
               b["origin"] if b.get("origin") else
               f"Digital copy: GITenberg, {b['repo']}, at commit {b['commit'][:12]}.")
-    return {"id": f"book-{b['id']}", "type": "guide", "lang": "en", "file": "guide.json", "book": True,
+    return {"id": f"book-{b['id']}", "type": "guide", "lang": b.get("lang", "en"), "file": "guide.json", "book": True,
             "name": f"{b['title']} ({b['year']})" if b.get("year") else b["title"], "short": b["short"], "order": order,
             "year": b.get("year"), "category": b["category"], "license": "Public domain",
             "description": f"{b['author']}, {b['title']}.", "attribution": f"{b['author']}. {origin}",

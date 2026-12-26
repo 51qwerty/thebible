@@ -136,4 +136,5 @@ Twelve editions of unfoldingWord's Open Bible Stories (CC BY-SA 4.0), from git.d
 fr, pt-br, ru, sw, vi, tl, zh, zh-Hant, ar, hu. The raw file is each repository's zip, kept as `sources/books/obs-*.zip`
 (format `obs` in `config/books.json`). The pictures (Sweet Publishing) are left out. The publisher lists zh-Hant, ar and hu
 at checking level 1 of 3 (the zh-Hant and ar copies are Aquifer's); zh and tl at level 2; the others at level 3.
+Each edition states its level on the site (`warning` in `config/books.json`), taken from its `manifest.yaml`.
 Not imported: other languages, and second editions in the same language.

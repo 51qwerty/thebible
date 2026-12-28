@@ -88,6 +88,288 @@
     "attribution": "Codex Bezae Cantabrigiensis, photographic facsimile (Cambridge University Press, 1899). Scan: Internet Archive.",
     "source_url": "https://archive.org/details/codexbezaecantab01univ"
    }
+  },
+  {
+   "id": "petersburg-prophets",
+   "ocr": false,
+   "numbering": "hebrew",
+   "scans": [
+    "CodexBabylonicusPetropolitanusSt.PetersburgRussianNationalLibraryEvr.I.B3"
+   ],
+   "read": {
+    "CodexBabylonicusPetropolitanusSt.PetersburgRussianNationalLibraryEvr.I.B3": [
+     "5 Isa 1.1-13; 6 Isa 1.13-27; 7 Isa 1.27-2.9; 8 Isa 2.9-3.3; 9 Isa 3.3-18; 10 Isa 3.18-5.1; 11 Isa 5.1-13; 12 Isa 5.13-26",
+     "13 Isa 5.26-6.8; 14 Isa 6.8-7.4; 15 Isa 7.4-19; 16 Isa 7.19-8.6; 17 Isa 8.6-19; 18 Isa 8.19-9.6; 19 Isa 9.7-20; 20 Isa 10.1-13",
+     "21 Isa 10.13-25; 22 Isa 10.25-11.7; 23 Isa 11.7-12.2; 24 Isa 12.2-13.11; 25 Isa 13.11-14.2; 26 Isa 14.2-17; 27 Isa 14.17-31; 28 Isa 14.31-16.3",
+     "29 Isa 16.3-14; 30 Isa 17.1-13; 31 Isa 17.13-19.1; 32 Isa 19.1-15; 33 Isa 19.15-25; 34 Isa 20.1-21.6; 35 Isa 21.7-22.4; 36 Isa 22.4-17",
+     "37 Isa 22.18-23.7; 38 Isa 23.7-24.2; 39 Isa 24.2-18; 40 Isa 24.18-25.7; 41 Isa 25.7-26.10; 42 Isa 26.10-27.1; 43 Isa 27.1-13; 44 Isa 27.13-28.13",
+     "45 Isa 28.13-25; 46 Isa 28.24-29.8; 47 Isa 29.8-19; 48 Isa 29.19-30.7; 49 Isa 30.7-20; 50 Isa 30.20-30; 51 Isa 30.30-31.8; 52 Isa 31.8-32.14",
+     "53 Isa 32.14-33.10; 54 Isa 33.10-23; 55 Isa 33.23-34.13; 56 Isa 34.13-35.9; 57 Isa 35.9-36.8; 58 Isa 36.8-17; 59 Isa 36.17-37.6; 60 Isa 37.6-17",
+     "61 Isa 37.17-28; 62 Isa 37.28-38.1; 63 Isa 38.1-13; 64 Isa 38.13-39.3; 65 Isa 39.3-40.9; 66 Isa 40.9-23; 67 Isa 40.24-41.7; 68 Isa 41.7-18",
+     "69 Isa 41.18-42.3; 70 Isa 42.3-16; 71 Isa 42.16-43.3; 72 Isa 43.3-17; 73 Isa 43.17-44.5; 74 Isa 44.5-16; 75 Isa 44.16-27; 76 Isa 44.25-45.11",
+     "77 Isa 45.11-21; 78 Isa 45.21-46.10; 79 Isa 46.10-47.9; 80 Isa 47.9-48.6; 81 Isa 48.6-20; 82 Isa 48.20-49.8; 83 Isa 49.8-22; 84 Isa 49.22-50.5",
+     "85 Isa 50.6-51.6; 86 Isa 51.6-16; 87 Isa 51.16-52.5; 88 Isa 52.5-53.3; 89 Isa 53.4-54.4; 90 Isa 54.4-16; 91 Isa 54.16-55.11; 92 Isa 55.11-56.8",
+     "93 Isa 56.9-57.10; 94 Isa 57.10-58.2; 95 Isa 58.2-12; 96 Isa 58.12-59.9; 97 Isa 59.9-21; 98 Isa 59.21-60.13; 99 Isa 60.13-61.1; 100 Isa 61.2-62.1",
+     "101 Isa 62.1-12; 102 Isa 63.1-14; 103 Isa 63.14-64.8; 104 Isa 64.8-65.9; 105 Isa 65.9-20; 106 Isa 65.20-66.5; 107 Isa 66.5-17; 108 Isa 66.17-24, Jer 1.1-2",
+     "109 Jer 1.2-15; 110 Jer 1.15-2.6; 111 Jer 2.6-19; 112 Jer 2.19-30; 113 Jer 2.30-3.5; 114 Jer 3.5-15; 115 Jer 3.15-25; 116 Jer 3.25-4.10",
+     "117 Jer 4.10-23; 118 Jer 4.23-5.4; 119 Jer 5.4-15; 120 Jer 5.15-27; 121 Jer 5.27-6.10; 122 Jer 6.10-21; 123 Jer 6.21-7.4; 124 Jer 7.4-14",
+     "125 Jer 7.14-24; 126 Jer 7.24-8.1; 127 Jer 8.1-10; 128 Jer 8.10-21; 129 Jer 8.22-9.11; 130 Jer 9.11-21; 131 Jer 9.22-10.9; 132 Jer 10.9-21",
+     "133 Jer 10.22-11.7; 134 Jer 11.7-15; 135 Jer 11.15-12.1; 136 Jer 12.2-13; 137 Jer 12.13-13.8; 138 Jer 13.9-17; 139 Jer 13.17-14.3; 140 Jer 14.3-14",
+     "141 Jer 14.14-15.1; 142 Jer 15.1-11; 143 Jer 15.11-16.3; 144 Jer 16.3-11; 145 Jer 16.11-19; 146 Jer 16.19-17.10; 147 Jer 17.10-22; 148 Jer 17.22-18.6",
+     "149 Jer 18.6-18; 150 Jer 18.18-19.4; 151 Jer 19.4-13; 152 Jer 19.13-20.5; 153 Jer 20.5-16; 154 Jer 20.16-21.7; 155 Jer 21.7-22.3; 156 Jer 22.3-14",
+     "157 Jer 22.14-26; 158 Jer 22.26-23.6; 159 Jer 23.6-15; 160 Jer 23.15-27; 161 Jer 23.27-38; 162 Jer 23.39-24.8; 163 Jer 24.8-25.6; 164 Jer 25.6-15",
+     "165 Jer 25.15-27; 166 Jer 25.27-38; 167 Jer 25.38-26.9; 168 Jer 26.9-18; 169 Jer 26.18-27.3; 170 Jer 27.3-11; 171 Jer 27.11-20; 172 Jer 27.20-28.6",
+     "173 Jer 28.6-15; 174 Jer 28.15-29.9; 175 Jer 29.9-18; 176 Jer 29.18-26; 177 Jer 29.26-30.4; 178 Jer 30.4-16; 179 Jer 30.16-31.4; 180 Jer 31.4-14",
+     "181 Jer 31.14-24; 182 Jer 31.24-35; 183 Jer 31.35-32.4; 184 Jer 32.4-13; 185 Jer 32.13-23; 186 Jer 32.23-32; 187 Jer 32.32-42; 188 Jer 32.42-33.8",
+     "189 Jer 33.8-15; 190 Jer 33.15-26; 191 Jer 34.1-8; 192 Jer 34.8-17; 193 Jer 34.17-35.4; 194 Jer 35.4-14; 195 Jer 35.14-36.2; 196 Jer 36.2-10",
+     "197 Jer 36.10-19; 198 Jer 36.19-28; 199 Jer 36.28-37.3; 200 Jer 37.3-13; 201 Jer 37.14-38.2; 202 Jer 38.2-10; 203 Jer 38.10-17; 204 Jer 38.17-26",
+     "205 Jer 38.26-39.6; 206 Jer 39.6-17; 207 Jer 39.17-40.7; 208 Jer 40.7-14; 209 Jer 40.14-41.6; 210 Jer 41.6-14; 211 Jer 41.14-42.4; 212 Jer 42.4-15",
+     "213 Jer 42.15-43.1; 214 Jer 43.1-10; 215 Jer 43.10-44.6; 216 Jer 44.6-13; 217 Jer 44.13-21; 218 Jer 44.21-28; 219 Jer 44.28-46.2; 220 Jer 46.2-13",
+     "221 Jer 46.13-26; 222 Jer 46.26-47.7; 223 Jer 47.7-48.13; 224 Jer 48.13-29; 225 Jer 48.29-42; 226 Jer 48.42-49.6; 227 Jer 49.6-18; 228 Jer 49.18-30",
+     "229 Jer 49.30-50.2; 230 Jer 50.2-13; 231 Jer 50.13-23; 232 Jer 50.23-35; 233 Jer 50.35-46; 234 Jer 51.1-12; 235 Jer 51.12-26; 236 Jer 51.26-37",
+     "237 Jer 51.37-51; 238 Jer 51.52-61; 239 Jer 51.62-52.7; 240 Jer 52.8-18; 241 Jer 52.18-26; 242 Jer 52.26-34, Ezek 1.1-1; 243 Ezek 1.1-13; 244 Ezek 1.13-25",
+     "245 Ezek 1.25-2.6; 246 Ezek 2.6-3.8; 247 Ezek 3.8-20; 248 Ezek 3.20-4.3; 249 Ezek 4.3-13; 250 Ezek 4.13-5.6; 251 Ezek 5.6-15; 252 Ezek 5.15-6.9",
+     "253 Ezek 6.9-7.4; 254 Ezek 7.4-18; 255 Ezek 7.18-8.3; 256 Ezek 8.3-12; 257 Ezek 8.13-9.3; 258 Ezek 9.3-10.1; 259 Ezek 10.1-11; 260 Ezek 10.11-11.1",
+     "261 Ezek 11.1-13; 262 Ezek 11.13-23; 263 Ezek 11.23-12.10; 264 Ezek 12.11-23; 265 Ezek 12.23-13.7; 266 Ezek 13.7-17; 267 Ezek 13.18-14.4; 268 Ezek 14.4-13",
+     "269 Ezek 14.13-23; 270 Ezek 14.23-16.5; 271 Ezek 16.5-17; 272 Ezek 16.17-30; 273 Ezek 16.31-41; 274 Ezek 16.41-52; 275 Ezek 16.52-63; 276 Ezek 16.63-17.11",
+     "277 Ezek 17.11-22; 278 Ezek 17.22-18.9; 279 Ezek 18.9-20; 280 Ezek 18.21-19.2; 281 Ezek 19.2-20.1; 282 Ezek 20.1-11; 283 Ezek 20.11-21; 284 Ezek 20.21-31",
+     "285 Ezek 20.31-40; 286 Ezek 20.40-21.7; 287 Ezek 21.8-19; 288 Ezek 21.19-31; 289 Ezek 21.31-22.5; 290 Ezek 22.5-20; 291 Ezek 22.20-23.2; 292 Ezek 23.2-15",
+     "293 Ezek 23.15-25; 294 Ezek 23.25-37; 295 Ezek 23.37-48; 296 Ezek 23.48-24.11; 297 Ezek 24.12-24; 298 Ezek 24.24-25.7; 299 Ezek 25.8-26.2; 300 Ezek 26.2-13",
+     "301 Ezek 26.13-27.3; 302 Ezek 27.3-16; 303 Ezek 27.16-30; 304 Ezek 27.30-28.7; 305 Ezek 28.8-19; 306 Ezek 28.19-29.4; 307 Ezek 29.4-13; 308 Ezek 29.13-30.4",
+     "309 Ezek 30.4-15; 310 Ezek 30.15-26; 311 Ezek 30.26-31.12; 312 Ezek 31.12-32.2; 313 Ezek 32.2-13; 314 Ezek 32.13-25; 315 Ezek 32.25-33.2; 316 Ezek 33.2-12",
+     "317 Ezek 33.12-23; 318 Ezek 33.24-32; 319 Ezek 33.32-34.10; 320 Ezek 34.10-20; 321 Ezek 34.20-35.1; 322 Ezek 35.1-14; 323 Ezek 35.14-36.6; 324 Ezek 36.7-19",
+     "325 Ezek 36.19-30; 326 Ezek 36.30-37.2; 327 Ezek 37.2-12; 328 Ezek 37.12-22; 329 Ezek 37.22-38.4; 330 Ezek 38.4-14; 331 Ezek 38.14-23; 332 Ezek 38.23-39.11",
+     "333 Ezek 39.11-22; 334 Ezek 39.22-40.4; 335 Ezek 40.4-13; 336 Ezek 40.14-25; 337 Ezek 40.25-38; 338 Ezek 40.38-47; 339 Ezek 40.47-41.7; 340 Ezek 41.7-18",
+     "341 Ezek 41.18-42.4; 342 Ezek 42.4-14; 343 Ezek 42.14-43.7; 344 Ezek 43.7-16; 345 Ezek 43.16-27; 346 Ezek 43.27-44.9; 347 Ezek 44.9-17; 348 Ezek 44.18-30",
+     "349 Ezek 44.30-45.7; 350 Ezek 45.7-17; 351 Ezek 45.17-46.2; 352 Ezek 46.2-13; 353 Ezek 46.13-22; 354 Ezek 46.22-47.9; 355 Ezek 47.9-19; 356 Ezek 47.19-48.8",
+     "357 Ezek 48.8-17; 358 Ezek 48.17-28; 359 Ezek 48.28-35, Hos 1.1-2; 360 Hos 1.2-2.5; 361 Hos 2.5-17; 362 Hos 2.17-3.3; 363 Hos 3.3-4.12; 364 Hos 4.12-5.6",
+     "365 Hos 5.6-6.4; 366 Hos 6.5-7.9; 367 Hos 7.9-8.8; 368 Hos 8.8-9.7; 369 Hos 9.7-10.3; 370 Hos 10.3-15; 371 Hos 10.15-12.2; 372 Hos 12.2-13.2",
+     "373 Hos 13.2-14.3; 374 Hos 14.3-10, Joel 1.1-6; 375 Joel 1.6-19; 376 Joel 1.20-2.12; 377 Joel 2.12-23; 378 Joel 2.23-4.3; 379 Joel 4.3-16; 380 Joel 4.16-21, Amos 1.1-5",
+     "381 Amos 1.5-2.1; 382 Amos 2.1-11; 383 Amos 2.11-3.9; 384 Amos 3.9-4.5; 385 Amos 4.5-13; 386 Amos 5.1-14; 387 Amos 5.14-6.1; 388 Amos 6.1-13",
+     "389 Amos 6.13-7.10; 390 Amos 7.10-8.5; 391 Amos 8.5-9.1; 392 Amos 9.1-10; 393 Amos 9.10-15, Obad 1.1-5; 394 Obad 1.5-18; 395 Obad 1.18-21, Jonah 1.1-7; 396 Jonah 1.7-2.1",
+     "397 Jonah 2.1-3.5; 398 Jonah 3.5-4.6; 399 Jonah 4.6-11, Mic 1.1-4; 400 Mic 1.4-2.1; 401 Mic 2.1-13; 402 Mic 2.13-3.11; 403 Mic 3.11-4.8; 404 Mic 4.8-5.4",
+     "405 Mic 5.4-6.4; 406 Mic 6.4-16; 407 Mic 6.16-7.12; 408 Mic 7.12-20, Nah 1.1-5; 409 Nah 1.5-2.5; 410 Nah 2.5-3.5; 411 Nah 3.5-18; 412 Nah 3.18-19, Hab 1.1-12",
+     "413 Hab 1.13-2.8; 414 Hab 2.8-3.2; 415 Hab 3.2-16; 416 Hab 3.17-19, Zeph 1.1-9; 417 Zeph 1.9-2.2; 418 Zeph 2.2-13; 419 Zeph 2.14-3.9; 420 Zeph 3.9-20",
+     "421 Hag 1.1-11; 422 Hag 1.11-2.4; 423 Hag 2.4-15; 424 Hag 2.15-23, Zech 1.1-1; 425 Zech 1.1-10; 426 Zech 1.10-2.4; 427 Zech 2.4-16; 428 Zech 2.16-3.9",
+     "429 Zech 3.9-4.12; 430 Zech 4.12-5.9; 431 Zech 5.9-6.10; 432 Zech 6.11-7.6; 433 Zech 7.6-8.3; 434 Zech 8.4-13; 435 Zech 8.13-22; 436 Zech 8.23-9.10",
+     "437 Zech 9.10-10.5; 438 Zech 10.5-11.6; 439 Zech 11.6-16; 440 Zech 11.16-12.8; 441 Zech 12.8-13.5; 442 Zech 13.5-14.5; 443 Zech 14.5-15; 444 Zech 14.15-21, Mal 1.1-3",
+     "445 Mal 1.3-13; 446 Mal 1.13-2.9; 447 Mal 2.9-3.1; 448 Mal 3.1-11; 449 Mal 3.11-21; 450 Mal 3.21-24"
+    ]
+   },
+   "meta": {
+    "name": "Petersburg Codex of the Prophets, 916 (facsimile, 1876)",
+    "short": "Petersburg Prophets",
+    "lang": "he",
+    "order": 0.3,
+    "description": "Isaiah, Jeremiah, Ezekiel and the twelve Minor Prophets in Hebrew, with vowel signs written above the letters. Verses are from the heading printed on each page, given here in English numbering.",
+    "license": "Public domain",
+    "attribution": "Prophetarum posteriorum codex Babylonicus Petropolitanus, ed. H. Strack (St Petersburg, 1876). Photographs of the book: Nehemia Gordon, Internet Archive (Public Domain Mark).",
+    "source_url": "https://archive.org/details/CodexBabylonicusPetropolitanusSt.PetersburgRussianNationalLibraryEvr.I.B3"
+   }
+  },
+  {
+   "id": "ambrosian-peshitta",
+   "ocr": false,
+   "scans": [
+    "translatiosyrape12unse"
+   ],
+   "headings": {
+    "translatiosyrape12unse": [
+     "13: Gen1 Gen4 Gen5 Gen9 Gen9 Gen14 Gen14 Gen18 Gen19 Gen22 Gen22 Gen24 Gen25",
+     "26: Gen27 Gen28 Gen30 Gen31 Gen33 Gen34 Gen37 Gen38 Gen41 Gen41 Gen43 Gen43 Gen46 Gen47 Gen49 Gen50",
+     "42: Exod3 Exod4 Exod7 Exod8 Exod10 Exod11 Exod13 Exod14 Exod16 Exod16 Exod19 Exod20 Exod23 Exod23 Exod25 Exod26 Exod28 Exod28 Exod30 Exod30 Exod33 Exod33 Exod35 Exod36 Exod38 Exod38 Exod40",
+     "69: Lev1 Lev5 Lev5 Lev8 Lev8 Lev11 Lev11 Lev13 Lev14 Lev15 Lev15 Lev18 Lev19 Lev21 Lev22 Lev24 Lev24 Lev26 Lev26",
+     "88: Num1 Num1 Num3 Num3 Num4 Num4 Num4 Num4 Num5 Num5 Num6 Num6 Num7 Num8 Num10 Num11 Num14 Num14 Num16 Num16 Num19 Num19 Num22 Num22 Num24 Num25 Num28 Num28 Num31 Num31 Num33 Num33 Num36",
+     "121: Deut1 Deut3 Deut3 Deut5 Deut5 Deut9 Deut9 Deut12 Deut12 Deut16 Deut17 Deut20 Deut21 Deut24 Deut25 Deut28 Deut28 Deut31 Deut31 Deut33 Deut34",
+     "142: Job5 Job6 Job12 Job13 Job19 Job20 Job27 Job28 Job33 Job34 Job39 Job40",
+     "154: Josh2 Josh3 Josh6 Josh7 Josh9 Josh9 Josh11 Josh12 Josh15 Josh16 Josh19 Josh20 Josh22 Josh23",
+     "168: Judg2 Judg2 Judg5 Judg6 Judg8 Judg8 Judg11 Judg11 Judg14 Judg15 Judg18 Judg18 Judg20 Judg21",
+     "182: 1Sam2 1Sam3 1Sam6 1Sam7 1Sam10 1Sam10 1Sam14 1Sam16 1Sam18 1Sam18 1Sam21 1Sam22 1Sam24 1Sam25 1Sam28 1Sam28",
+     "198: 2Sam1 2Sam2 2Sam4 2Sam5 2Sam8 2Sam9 2Sam12 2Sam13 2Sam15 2Sam15 2Sam17 2Sam18 2Sam19 2Sam20 2Sam22 2Sam23",
+     "214: Ps5 Ps8 Ps18 Ps18 Ps28 Ps30 Ps37 Ps38 Ps45 Ps48 Ps56 Ps58 Ps68 Ps68 Ps74 Ps75 Ps80 Ps82 Ps89 Ps91 Ps102 Ps103 Ps107 Ps107 Ps118 Ps119 Ps122 Ps126 Ps139 Ps141",
+     "244: 1Kgs1 1Kgs1 1Kgs2 1Kgs3 1Kgs5 1Kgs6 1Kgs7 1Kgs8 1Kgs9 1Kgs9 1Kgs11 1Kgs12 1Kgs14 1Kgs14 1Kgs17 1Kgs17 1Kgs19 1Kgs20 1Kgs22 1Kgs22",
+     "264: 2Kgs2 2Kgs3 2Kgs5 2Kgs6 2Kgs8 2Kgs9 2Kgs10 2Kgs11 2Kgs14 2Kgs14 2Kgs17 2Kgs17 2Kgs19 2Kgs19 2Kgs22 2Kgs23 2Kgs25 2Kgs25",
+     "282: Prov5 Prov6 Prov10 Prov11 Prov15 Prov16 Prov20 Prov21 Prov25 Prov26 Prov31 Wis1 Wis5 Wis6 Wis10 Wis11 Wis14 Wis15 Wis17 Wis19 Eccl2 Eccl5 Eccl10 Eccl11 Song6 Song8",
+     "308: Isa4 Isa5 Isa9 Isa10 Isa14 Isa16 Isa22 Isa23 Isa28 Isa28 Isa32 Isa33 Isa37 Isa37 Isa41 Isa42 Isa45 Isa47 Isa51 Isa51 Isa57 Isa58 Isa63 Isa63",
+     "332: Jer1 Jer2 Jer4 Jer4 Jer7 Jer7 Jer11 Jer11 Jer14 Jer15 Jer18 Jer18 Jer22 Jer23 Jer25 Jer25 Jer28 Jer29 Jer31 Jer31 Jer33 Jer33 Jer36 Jer36 Jer40 Jer40 Jer44 Jer44 Jer48 Jer48 Jer50 Jer50 Jer52 Jer52 Lam3 Lam3",
+     "372: EpJer1 EpJer1 _ _ Bar2 Bar2 Bar5 Ezek1 Ezek4 Ezek4 Ezek8 Ezek8 Ezek12 Ezek12 Ezek16 Ezek16 Ezek18 Ezek18 Ezek20 Ezek21 Ezek23 Ezek23 Ezek26 Ezek27 Ezek30 Ezek30 Ezek33 Ezek33 Ezek36 Ezek37 Ezek39 Ezek40 Ezek42 Ezek43 Ezek45 Ezek46 Ezek48 Ezek48",
+     "410: Hos5 Hos7 Hos12 Hos13 Joel3 Amos1 Amos5 Amos5 Obad1 Obad1 Mic2 Mic3 Nah1 Nah2 Hab3 Zeph1 Hag2 Hag2 Zech5 Zech6 Zech10 Zech11 Mal1 Mal2",
+     "434: Dan2 Dan2 Dan3 Dan3 Dan4 Dan5 Dan7 Dan7 Dan9 Dan10 Dan12 Bel1 Ruth1 Ruth2 Sus1 Sus1 Sus1 Esth1 Esth3 Esth3 Esth7 Esth8 Jdt1 Jdt2 Jdt5 Jdt5 Jdt7 Jdt8 Jdt10 Jdt10 Jdt12 Jdt13 Jdt16 Jdt16",
+     "468: Sir4 Sir4 Sir8 Sir8 Sir11 Sir12 Sir15 Sir16 Sir18 Sir19 Sir22 Sir22 Sir25 Sir25 Sir27 Sir28 Sir34 Sir34 Sir31 Sir32 Sir38 Sir38 Sir41 Sir42 Sir46 Sir47 Sir50 Sir51",
+     "496: 1Chr2 1Chr3 1Chr6 1Chr6 1Chr8 1Chr9 1Chr11 1Chr11 1Chr12 1Chr14 1Chr17 1Chr17 1Chr19 1Chr19 1Chr22 1Chr22 1Chr25 1Chr26 1Chr28 1Chr28",
+     "516: 2Chr1 2Chr2 _ _ 2Chr7 2Chr8 2Chr10 2Chr11 2Chr13 2Chr14 2Chr18 2Chr19 2Chr20 2Chr20 2Chr23 2Chr24 2Chr25 2Chr26 2Chr29 2Chr29 2Chr31 2Chr31 2Chr33 2Chr33 2Chr35 2Chr35",
+     "562: 2Esd3 2Esd3 2Esd4 2Esd5 2Esd5 2Esd6 2Esd7 2Esd7 2Esd7 2Esd7 2Esd8 2Esd8 2Esd9 2Esd9 2Esd10 2Esd11 2Esd12 2Esd12 2Esd14 2Esd14",
+     "582: Ezra2 Ezra2 Ezra4 Ezra5 Ezra7 Ezra7 Ezra9 Ezra10 Neh2 Neh3 Neh5 Neh5 Neh7 Neh7 Neh9 Neh9 Neh11 Neh12 Neh13 Neh13",
+     "602: 1Macc1 1Macc2 1Macc3 1Macc3 1Macc4 1Macc4 1Macc5 1Macc5 1Macc6 1Macc7 1Macc8 1Macc9 1Macc9 1Macc10 1Macc11 1Macc11 1Macc12 1Macc12 1Macc13 1Macc13 1Macc14 1Macc15 1Macc16",
+     "625: 2Macc1 2Macc2 2Macc2 2Macc4 2Macc4 2Macc5 2Macc5 2Macc6 2Macc7 2Macc8 2Macc8 2Macc9 2Macc9 2Macc11 2Macc11 2Macc12 2Macc12 2Macc14 2Macc14 2Macc15 2Macc15",
+     "646: 3Macc1 3Macc1 3Macc3 3Macc3 3Macc5 3Macc5 3Macc6 3Macc6 3Macc7 3Macc7 4Macc5 4Macc3 4Macc7 4Macc7 4Macc9 4Macc10 4Macc13 4Macc13 4Macc15 4Macc16 4Macc18"
+    ]
+   },
+   "also": {
+    "translatiosyrape12unse": {
+     "365": "Lam1 Lam2",
+     "375": "Bar1",
+     "419": "Jonah1 Jonah2 Jonah3 Jonah4"
+    }
+   },
+   "meta": {
+    "name": "Ambrosian Peshitta: the Syriac Old Testament (facsimile, 1876)",
+    "short": "Peshitta OT",
+    "lang": "syr",
+    "order": 7,
+    "description": "A Syriac Old Testament of about the 6th or 7th century, with books the Protestant Old Testament leaves out. Chapters are from the heading of each page, so they are approximate: a page may begin or end part way through one.",
+    "license": "Public domain",
+    "attribution": "Translatio Syra Pescitto Veteris Testamenti ex codice Ambrosiano, ed. A. M. Ceriani (Milan, 1876). Scan: Princeton Theological Seminary Library, Internet Archive.",
+    "source_url": "https://archive.org/details/translatiosyrape12unse"
+   }
+  },
+  {
+   "id": "boernerianus",
+   "ocr": false,
+   "scans": [
+    "dercodexboerneri00reic"
+   ],
+   "headings": {
+    "dercodexboerneri00reic": [
+     "28: Rom1 Rom1 Rom1 Rom1 Rom2 Rom2 Rom3 Rom3 Rom3 Rom3 Rom4 Rom4 Rom5 Rom5 Rom6 Rom6 Rom6 Rom6 Rom7 Rom7 Rom8 Rom8 Rom9 Rom9 Rom9 Rom9 Rom10 Rom11 Rom11 Rom11 Rom12 Rom12 Rom13 Rom14 Rom14 Rom14 Rom15 Rom15 Rom16 Rom16 1Cor1 1Cor1 1Cor1 1Cor1 1Cor2 1Cor3 1Cor3 1Cor4 1Cor5 1Cor5 1Cor6 1Cor6 1Cor7 1Cor7 1Cor7 1Cor7 1Cor8 1Cor9 1Cor9 1Cor9 1Cor10 1Cor10 1Cor11 1Cor11 1Cor11 1Cor11 1Cor12 1Cor12 1Cor13 1Cor13 1Cor14 1Cor14 1Cor15 1Cor15 1Cor15 1Cor15 1Cor15 1Cor15 1Cor16 1Cor16 2Cor1 2Cor1 2Cor2 2Cor2 2Cor3 2Cor3 2Cor4 2Cor4 2Cor5 2Cor5 2Cor6 2Cor7 2Cor8 2Cor8 2Cor9 2Cor9 2Cor10 2Cor10 2Cor11 2Cor11 2Cor11 2Cor11 2Cor12 2Cor12 2Cor13 2Cor13 Gal1 Gal1 Gal2 Gal2 Gal3 Gal3 Gal4 Gal4 Gal4 Gal4 Gal5 Gal5 Gal6 Gal6 Eph1 Eph1 Eph2 Eph2 Eph3 Eph3 Eph3 Eph3 Eph4 Eph4 Eph5 Eph5 Eph6 Eph6 Eph6 Eph6 Phil1 Phil1 Phil2 Phil2 Phil3 Phil3 Phil4 Phil4 Phil4 Phil4 Col1 Col1 Col2 Col2 Col3 Col3 Col4 Col4 Col4 Col4 1Thess1 1Thess2 1Thess3 1Thess3 1Thess4 1Thess4 1Thess5 1Thess5 2Thess1 2Thess1 2Thess2 2Thess2 2Thess3 2Thess3 1Tim1 1Tim1 1Tim2 1Tim2 1Tim3 1Tim4 1Tim4 1Tim4 1Tim5 1Tim5 1Tim6 1Tim6 2Tim1 2Tim1 2Tim2 2Tim2 2Tim3 2Tim3 2Tim4 2Tim4 Titus1 Titus1 Titus2 Titus2 Titus3 Titus3 Phlm1 Phlm1"
+    ]
+   },
+   "meta": {
+    "name": "Codex Boernerianus: Paul's letters in Greek and Latin (facsimile, 1909)",
+    "short": "Boernerianus",
+    "lang": "grc",
+    "order": 4.5,
+    "description": "A 9th century copy of Paul's letters in Greek, with Latin written between the lines. Chapters are from the notes pencilled at the top of the pages, so they are approximate. Some passages are missing from the manuscript.",
+    "license": "Public domain",
+    "attribution": "Der Codex Boernerianus, photographic facsimile with a preface by A. Reichardt (Leipzig, 1909). Scan: University of Toronto, Internet Archive.",
+    "source_url": "https://archive.org/details/dercodexboerneri00reic"
+   }
+  },
+  {
+   "id": "freer-psalms",
+   "ocr": false,
+   "scans": [
+    "PhotographsWash00Swai"
+   ],
+   "psalter": {
+    "PhotographsWash00Swai": {
+     "starts": [
+      "1:1 2:1 3:2 4:2 5:3 6:5 7:6 8:7 9:8 10:12 11:12 12:13 13:14 14:15 15:15 16:17 17:19 18:23 19:24 20:25",
+      "21:26 22:29 23:30 24:31 25:32 26:33 27:35 28:36 29:37 30:38 31:41 32:42 33:44 34:45 35:48 36:49 37:53 38:55 39:56 40:58",
+      "41:59 42:61 43:61 44:64 45:66 46:67 47:67 48:68 49:70 50:72 51:74 52:75 53:76 54:76 55:78 56:80 57:80 58:81 59:83 60:85",
+      "61:85 62:86 63:88 64:89 65:90 66:92 67:92 68:96 69:99 70:100 71:102 72:104 73:106 74:108 75:109 76:110 77:112 78:118 79:120 80:122",
+      "81:123 82:124 83:125 84:126 85:128 86:129 87:130 88:131 89:136 90:137 91:138 92:140 93:140 94:142 95:143 96:145 97:146 98:146 99:148 100:149",
+      "101:150 102:152 103:154 104:157 105:160 106:163 107:167 108:168 109:171 110:171 111:172 112:173 113:174 114:175 115:176 116:177 117:177 118:179 119:192 120:193",
+      "121:193 122:194 123:195 124:195 125:196 126:196 127:197 128:197 129:198 130:199 131:199 132:200 133:200 134:201 135:203 136:205 137:205 138:206 139:208 140:210",
+      "141:211 142:212 143:214 144:216 145:220 146:221 147:222 148:222 149:223 150:224"
+     ],
+     "pages": 226,
+     "step": 2,
+     "offset": -8,
+     "plates": {
+      "10": [
+       1,
+       4,
+       5,
+       8
+      ],
+      "12": [
+       2,
+       3,
+       6,
+       7
+      ],
+      "14": [
+       9,
+       11
+      ],
+      "16": [
+       10,
+       12
+      ]
+     }
+    }
+   },
+   "meta": {
+    "name": "Freer Psalms: the Washington manuscript of the Psalms (photographs, 1919)",
+    "short": "Freer Psalms",
+    "lang": "grc",
+    "order": 4.2,
+    "description": "A badly damaged Greek Psalter written in the early centuries of the church. Which psalms a page holds follows H. A. Sanders's study of 1917 and is approximate; psalm numbers are given as in English Bibles.",
+    "license": "Public domain",
+    "attribution": "Photographs of the Washington manuscript of the Psalms in the Freer collection, by G. R. Swain (1919). Scan: Smithsonian Libraries, Internet Archive. Page contents: H. A. Sanders, The Washington Manuscript of the Psalms (1917).",
+    "source_url": "https://archive.org/details/PhotographsWash00Swai"
+   }
+  },
+  {
+   "id": "sassoon-1053",
+   "ocr": false,
+   "scans": [
+    "tanakh-ms-sassoon-1053-color-images"
+   ],
+   "anchored": {
+    "tanakh-ms-sassoon-1053-color-images": {
+     "anchors": "config/sassoon-anchors.json",
+     "books": "Gen Exod Lev Num Deut Josh Judg 1Sam 2Sam 1Kgs 2Kgs Isa Jer Ezek Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal 1Chr 2Chr Ps Job Prov Ruth Song Eccl Lam Esth Dan Ezra Neh",
+     "pages": [
+      8,
+      799
+     ],
+     "short": {
+      "29": 1,
+      "30": 0.35,
+      "31": 0.35,
+      "32": 0.35,
+      "33": 0.35,
+      "694": 0.35,
+      "695": 0.35
+     }
+    }
+   },
+   "meta": {
+    "name": "Codex Sassoon 1053 (about 900), Hebrew Bible",
+    "short": "Sassoon",
+    "lang": "he",
+    "order": 0.1,
+    "description": "A nearly complete Hebrew Bible with vowels, accents and masoretic notes. Some leaves are lost, and Genesis begins at 11:2. About one page in eight was read to place it; pages marked \"about\" are estimates to the chapter.",
+    "license": "Public domain",
+    "attribution": "Photo by Ardon Bar-Hama. National Library of Israel copy, from the Internet Archive.",
+    "source_url": "https://archive.org/details/tanakh-ms-sassoon-1053-color-images"
+   }
+  },
+  {
+   "id": "damascus-pentateuch",
+   "ocr": false,
+   "scans": [
+    "damascus-codex-torah-ms-sassoon-507-images"
+   ],
+   "anchored": {
+    "damascus-codex-torah-ms-sassoon-507-images": {
+     "anchors": "config/damascus-anchors.json",
+     "books": "Gen Exod Lev Num Deut",
+     "pages": [
+      2,
+      461
+     ],
+     "skip": [
+      142,
+      143
+     ],
+     "short": {
+      "141": 1
+     }
+    }
+   },
+   "meta": {
+    "name": "Damascus Pentateuch (10th century), Torah",
+    "short": "Damascus",
+    "lang": "he",
+    "order": 0.2,
+    "description": "The five books of Moses in Hebrew with vowels, accents and masoretic notes. It begins at Genesis 9:26, and a leaf with Exodus 18:1–23 is missing. About one page in eight was read to place it; pages marked \"about\" are estimates to the chapter.",
+    "license": "Public domain",
+    "attribution": "The National Library of Israel. \"Ktiv\" Project. From the Internet Archive.",
+    "source_url": "https://archive.org/details/damascus-codex-torah-ms-sassoon-507-images"
+   }
   }
  ]
 }

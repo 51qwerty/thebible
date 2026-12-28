@@ -1,0 +1,12 @@
+{
+ "id": "freer-psalms",
+ "type": "manuscript",
+ "name": "Freer Psalms: the Washington manuscript of the Psalms (photographs, 1919)",
+ "short": "Freer Psalms",
+ "lang": "grc",
+ "order": 4.2,
+ "description": "A badly damaged Greek Psalter written in the early centuries of the church. Which psalms a page holds follows H. A. Sanders's study of 1917 and is approximate; psalm numbers are given as in English Bibles.",
+ "license": "Public domain",
+ "attribution": "Photographs of the Washington manuscript of the Psalms in the Freer collection, by G. R. Swain (1919). Scan: Smithsonian Libraries, Internet Archive. Page contents: H. A. Sanders, The Washington Manuscript of the Psalms (1917).",
+ "source_url": "https://archive.org/details/PhotographsWash00Swai"
+}

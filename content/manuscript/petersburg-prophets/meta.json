@@ -1,0 +1,12 @@
+{
+ "id": "petersburg-prophets",
+ "type": "manuscript",
+ "name": "Petersburg Codex of the Prophets, 916 (facsimile, 1876)",
+ "short": "Petersburg Prophets",
+ "lang": "he",
+ "order": 0.3,
+ "description": "Isaiah, Jeremiah, Ezekiel and the twelve Minor Prophets in Hebrew, with vowel signs written above the letters. Verses are from the heading printed on each page, given here in English numbering.",
+ "license": "Public domain",
+ "attribution": "Prophetarum posteriorum codex Babylonicus Petropolitanus, ed. H. Strack (St Petersburg, 1876). Photographs of the book: Nehemia Gordon, Internet Archive (Public Domain Mark).",
+ "source_url": "https://archive.org/details/CodexBabylonicusPetropolitanusSt.PetersburgRussianNationalLibraryEvr.I.B3"
+}

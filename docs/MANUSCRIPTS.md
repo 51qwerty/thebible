@@ -26,6 +26,12 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Freer Minor Prophets and Genesis papyrus, 1927 facsimile | 126 | Public domain | Printed captions |
 | Alexandrinus, Genesis to Ruth, reduced facsimile | 317 | Public domain | Printed captions |
 | Alexandrinus New Testament, 1909 facsimile | link to the volume | Public domain | Not matched |
+| Codex Sassoon 1053 (about 900), Hebrew Bible | 792 | Public domain | Estimated from reference pages: see "Added 2026-12-28" |
+| Damascus Pentateuch (10th century), Hebrew Torah | 458 | Public domain | Estimated from reference pages |
+| Petersburg Codex of the Prophets (916), 1876 facsimile | 446 | Public domain | Printed page headings |
+| Ambrosian Peshitta (6th to 7th century), Syriac Old Testament, 1876-83 facsimile | 627 | Public domain | Printed and pencilled page headings; chapters only |
+| Codex Boernerianus (9th century), Greek and Latin Pauline letters, 1909 facsimile | 198 | Public domain | Pencilled notes; chapters only |
+| Freer Psalms, 1917 photographs | 218 | Public domain | Sanders's study of the pages; chapters only |
 
 The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) must come out if the project ever becomes commercial.
 
@@ -77,3 +83,16 @@ The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) mus
   - Printed slips corrected: Bezae volume 1, scan page 154 (prints XII.38 for XXII.38); volume 2, scan page 121 (prints IX.19 for XI.19). Bezae's 3 John leaf prints no verses and is not listed.
   - Alexandrinus pages touching Exodus 36 to 39 are captioned in the Greek order, so they are listed under all four chapters and marked "Greek numbering".
   - Not done: the Sinaiticus Old Testament and Freer Deuteronomy to Joshua facsimiles print no verse captions, so their pages would have to be matched by reading the Greek.
+
+## Added 2026-12-28
+
+Six facsimiles and photograph sets from the Internet Archive, all marked public domain there, imported by `scripts/facsimiles.py`. Every page heading and reference page was read once, by Claude from the images; no Hebrew or Syriac reader has checked them.
+
+- **Sassoon and Damascus.** `config/sassoon-anchors.json` (112 pages) and `config/damascus-anchors.json` (61 pages) record the first words of the right-hand column, matched by script to the Westminster Leningrad text. Pages between them are placed by the length of the Hebrew text; their captions say "about", give chapters only and offer neighbouring chapters. Leaving out one reference page at a time and estimating it from the two around it (twice the usual spacing), nine in ten fell within 0.4 of a page; the worst was 1.3. Each book's estimated first page is within one page of the one the uploader lists. 14 pages that were not used as reference pages were read afterwards, and each began inside its captioned chapters.
+  - Sassoon: leaves are lost in Genesis 27 to 41 and at the start of Job; pages that are only a strip, or that a gap follows, are listed in "short" in `config/facsimiles.json`.
+  - Damascus: begins at Genesis 9:26; the blank pictures that stand for the lost leaf with Exodus 18:1-23 are skipped.
+  - Terms: both uploads quote the National Library of Israel as allowing any use, with the credit shown on the site. The library's own pages could not be reached from the build machine, so its terms have not been read there.
+- **Petersburg Prophets.** Headings are in Hebrew numbering and are converted to English. One printed slip is corrected: page 285 prints "20,31 - 20,4" and is listed as 20:31-40.
+- **Ambrosian Peshitta.** A page is listed from its own chapter to the chapter the next page starts with. Left out: pages with no usable heading, 2 Baruch, and Josephus. 4 Maccabees has two pictures that appear out of order and are kept as headed.
+- **Boernerianus.** The notes are pencilled on right-hand pages; the left-hand page takes the chapter of the right-hand page before it. The note for 1 Timothy 6 is faint.
+- **Freer Psalms.** Each photograph carries Sanders's page number; where each psalm starts was taken from his transcription. A page is listed under the psalm running on to it as well, so a caption can include one psalm too many. Greek numbers are converted to English.

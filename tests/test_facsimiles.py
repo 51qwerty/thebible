@@ -32,6 +32,30 @@ class Captions(unittest.TestCase):
         self.assertEqual(row["label"], "Exodus 36:14–37:2 (Greek numbering)")
 
 
+class Pages(unittest.TestCase):
+    def test_headings(self):
+        got = facsimiles.headings(["1: Gen1 Gen4 _ Gen9 Exod2"], {"3": "Lev1"}, kjv_counts())
+        self.assertEqual(got[1], [("Gen", 1, 0, 4, 0)])
+        self.assertEqual(got[3], [("Lev", 1, 0, 1, 0)])  # "also" on a page with no heading of its own
+        self.assertEqual(got[4], [("Gen", 9, 0, 50, 0), ("Exod", 1, 0, 2, 0)])
+
+    def test_greek_psalm_numbers(self):
+        self.assertEqual([facsimiles.english_psalms(n) for n in (8, 9, 10, 113, 115, 147, 151)],
+                         [[8], [9, 10], [11], [114, 115], [116], [147], [151]])
+
+    def test_hebrew_codices(self):
+        for item in json.loads(facsimiles.CONFIG.read_text(encoding="utf-8"))["items"]:
+            for scan, spec in item.get("anchored", {}).items():
+                placed = facsimiles.anchored(spec)
+                anchors = json.loads((ROOT / spec["anchors"]).read_text(encoding="utf-8"))
+                for n, a in anchors.items():  # a reference page is captioned from the chapter read on it
+                    book, chapter, verse = a["ref"].split(".")
+                    english = facsimiles.org_to_english(book, int(chapter), int(verse))[0]
+                    self.assertEqual(placed[int(n)][0][0][:2], english[:2], f"{scan} {n}")
+                for n in spec.get("skip", []):
+                    self.assertNotIn(n, placed)
+
+
 class Content(unittest.TestCase):
     def test_content_matches_importer(self):
         for item in json.loads(facsimiles.CONFIG.read_text(encoding="utf-8"))["items"]:

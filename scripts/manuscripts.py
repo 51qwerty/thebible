@@ -320,26 +320,33 @@ NOT_TEXT = set(range(244, 253)) | {449, 647, 648, 719}  # carpet pages and blank
 MARGIN, POETRY_MARGIN = 0.25, 0.75
 
 
-def kennicott_layout():
-    """(verses, starts): verses is [(offset, book, chapter, verse)] in manuscript order, in consonants from Genesis 1:1;
-    starts is {canvas: (offset of the page's first letter, read from the page or not)}, plus the end."""
+def layout(order, pages, anchors):
+    """(verses, starts, total) for a Hebrew manuscript whose pages hold the books of `order`: verses is
+    [(offset, book, chapter, verse)], in consonants from the first book's first letter; starts is {page: (offset of the
+    page's first letter, read from the page or not)} from the reference pages in the file `anchors`, interpolated."""
     books = {b["osisID"]: b for b in json.loads(HEBREW.read_text(encoding="utf-8"))["books"]}
     verses, at, total = [], {}, 0
-    for b in KENNICOTT_ORDER:
+    for b in order:
         for c in books[b]["chapters"]:
             for v in c["verses"]:
                 verses.append((total, b, c["n"], v["n"]))
                 at[f"{b}.{c['n']}.{v['n']}"] = total
                 total += sum("\u05d0" <= ch <= "\u05ea" for w in v["w"] for ch in w[0])
-    pages = [i for i in range(FIRST_PAGE, LAST_PAGE + 1) if i not in NOT_TEXT]
-    known = {int(k): at[a["ref"]] + a["letter"] for k, a in json.loads(ANCHORS.read_text(encoding="utf-8")).items()}
+    known = {int(k): at[a["ref"]] + a["letter"] for k, a in json.loads(anchors.read_text(encoding="utf-8")).items()}
     marks = sorted((pages.index(i), offset) for i, offset in known.items()) + [(len(pages), total)]
     starts = {}
     for (a, x), (b, y) in zip(marks, marks[1:]):
         for n in range(a, b):
             starts[pages[n]] = (x + (y - x) * (n - a) / (b - a), n == a)
     if pages[0] not in starts or any(starts[p][0] >= starts[q][0] for p, q in zip(pages, pages[1:])):
-        sys.exit("kennicott: the reference pages in config/kennicott-anchors.json are out of order")
+        sys.exit(f"{anchors.name}: the reference pages are out of order")
+    return verses, starts, total
+
+
+def kennicott_layout():
+    """(verses, pages, starts, total) for the Kennicott Bible; see layout()."""
+    pages = [i for i in range(FIRST_PAGE, LAST_PAGE + 1) if i not in NOT_TEXT]
+    verses, starts, total = layout(KENNICOTT_ORDER, pages, ANCHORS)
     return verses, pages, starts, total
 
 

@@ -92,6 +92,7 @@ def raw_text(b):
     if b.get("pageno"):
         t = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", t)
     t = re.sub(r"<div[^>]*class=\s*[\"']pagenum[\"'][^>]*>.*?</div>", " ", t, flags=re.S)
+    t = re.sub(r'<(p|td) class="pagenum">.*?</\1>', " ", t, flags=re.S)
     t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
     t = re.sub(r"<([pP]|[hH]\d|center)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
     for name in b.get("leave_out_classes", []):

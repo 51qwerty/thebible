@@ -138,3 +138,36 @@ fr, pt-br, ru, sw, vi, tl, zh, zh-Hant, ar, hu. The raw file is each repository'
 at checking level 1 of 3 (the zh-Hant and ar copies are Aquifer's); zh and tl at level 2; the others at level 3.
 Each edition states its level on the site (`warning` in `config/books.json`), taken from its `manifest.yaml`.
 Not imported: other languages, and second editions in the same language.
+
+## Added 2026-12-28: church history
+
+Category `Church history`, to stand in the library section "Church Fathers and History". Chosen to cover the periods the
+section lacked: the early Middle Ages, the Reformation in several countries, and the 1600s to the 1800s. Digital copies
+are GITenberg files at the commits in `config/books.json`. The years printed in the config are of first publication (or
+of the translation used) and were not all checked against title pages. Books were not read through.
+
+| Title | Author | Volumes | GITenberg | Letters and digits matched |
+|---|---|---|---|---|
+| Church History | J. H. Kurtz, tr. Macpherson | 3 | 51489, 51490, 37404 | 3,521,926 |
+| The Church and the Barbarians (461 to 1003) | W. H. Hutton | 1 | 22366 | 295,886 |
+| The Church and the Empire (1003 to 1304) | D. J. Medley | 1 | 7343 | 379,686 |
+| A History of the Reformation | T. M. Lindsay | 2 | 40615, 40798 | 1,939,791 |
+| History of the Reformation in the Sixteenth Century | J. H. Merle d'Aubigné | 5 | 40858, 41470, 41253, 40971, 41484 | 3,928,496 |
+| The same, in the Time of Calvin | J. H. Merle d'Aubigné | 8 | 59352, 60152, 60774, 60035, 61277, 65984, 61913, 62913 | 6,495,110 |
+| Life of John Knox | Thomas M'Crie | 2 | 52939, 52940 | 1,366,891 |
+| History of the Waldenses | J. A. Wylie | 1 | 74084 | 299,544 |
+| A History of the Moravian Church | J. E. Hutton | 1 | 2099 | 784,859 |
+| History of the Catholic Church from the Renaissance to the French Revolution | James MacCaffrey | 2 | 2396, 2455 | 1,390,966 |
+| Missions of the American Board to the Oriental Churches | Rufus Anderson | 2 | 18930, 19939 | 1,042,266 |
+
+Options added to `scripts/books.py` for these: `sup_anchor` (a footnote number that is a link raised by the style
+sheet) and `cell_paragraphs` (paragraphs inside a table cell stay on their own lines; Kurtz and M'Crie set their
+footnotes in tables).
+
+Audit differences kept in `config/audit-baseline.tsv`: verse and indented lines shown line by line, sidenotes shown as
+headings without the "[Sidenote: ]" mark, transcribers' credit lines, and one joined paragraph each in Kurtz, M'Crie and
+Hutton's Barbarians. In Hutton's Moravian Church the transcription marks a few whole paragraphs as headings; they are
+shown that way.
+
+Left out for now: Stoughton's *Ecclesiastical History of England* (only two of five volumes found in GITenberg) and
+missions outside the Near East (no suitable transcription picked yet).

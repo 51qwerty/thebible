@@ -1257,7 +1257,36 @@
   "1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches, and Jude 14-15 quotes it. The Testaments of the Twelve Patriarchs, handed down by Christians, are in the Armenian Bible printed in 1666. Most churches and Jewish communities do not receive these books.": "1 Enoc es Escritura en las Iglesias ortodoxas Tewahedo de Etiopía y de Eritrea, y Judas 14-15 lo cita. Los Testamentos de los Doce Patriarcas, transmitidos por cristianos, figuran en la Biblia armenia impresa en 1666. La mayoría de las Iglesias y comunidades judías no reciben estos libros.",
   "Testaments of the Twelve Patriarchs": "Testamentos de los Doce Patriarcas",
   "New Testament apocrypha": "Apócrifos del Nuevo Testamento",
-  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "Se encuentra en muchos manuscritos latinos de la Biblia y en la Biblia de Wycliffe. No es uno de los libros del Nuevo Testamento."
+  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "Se encuentra en muchos manuscritos latinos de la Biblia y en la Biblia de Wycliffe. No es uno de los libros del Nuevo Testamento.",
+  "Timeline": "Línea del tiempo",
+  "Empires": "Imperios",
+  "World history": "Historia universal",
+  "Church history": "Historia de la Iglesia",
+  "Find an event or a year": "Buscar un acontecimiento o un año",
+  "Go to an event": "Ir a un acontecimiento",
+  "Show more years": "Mostrar más años",
+  "Show fewer years": "Mostrar menos años",
+  "List": "Lista",
+  "Show or hide": "Mostrar u ocultar",
+  "The Great Events, volume {0}, which has an article on this (Project Gutenberg)": "The Great Events, volumen {0}, con un artículo sobre esto (Project Gutenberg)",
+  "Date uncertain": "Fecha incierta",
+  "In the Bible": "En la Biblia",
+  "Read more": "Leer más",
+  "‹ Earlier": "‹ Anterior",
+  "Later ›": "Posterior ›",
+  "No event found.": "No se encontró ningún acontecimiento.",
+  "Go to {0}": "Ir a {0}",
+  "In {0}": "En {0}",
+  "The timeline has no event for {0}.": "La línea del tiempo no tiene ningún acontecimiento para {0}.",
+  "Go to…": "Ir a…",
+  "{0} events": {
+   "one": "{0} acontecimiento",
+   "other": "{0} acontecimientos"
+  },
+  "{0} more events here": {
+   "one": "{0} acontecimiento más aquí",
+   "other": "{0} acontecimientos más aquí"
+  }
  },
  "books": {
   "Gen": "Génesis",

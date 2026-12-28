@@ -3,6 +3,7 @@
 //   index.json.gz                 { works: [{ id, title, warning?, langs: { en: { url, books: [[n, label]] } } }] }
 //   <work>.<lang>.<book>.json.gz  { front, nodes }   the node kinds are listed in scripts/import_background.py
 import { creditNodes } from '../core/credit.js';
+import * as bus from '../core/bus.js';
 import { el } from '../core/dom.js';
 import { getBackground } from '../core/data.js';
 import { tr, msgs, textAttrs, textPart, textDir } from '../core/i18n.js';
@@ -122,7 +123,8 @@ export default {
       if (p) { Object.assign(at, p); load(); }
     }
 
-    async function load() {
+    // `division`: the name of a division (a 't' node) to go to once the book is there.
+    async function load(division) {
       const my = ++seq;
       out.replaceChildren(el('p', { class: 'muted' }, tr('Loading…')));
       try {
@@ -152,13 +154,17 @@ export default {
           text,
           el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(it, `${it.attribution || ''} Licence: ${it.license}. `), ' · ', el('a', { href: side.url, target: '_blank', rel: 'noopener' }, tr('Source file'))));
         host.scrollTop = 0;
+        const go = division && chapters.find(([, label]) => label === division);
+        if (go) { chap.value = go[0]; host.querySelector(`[data-ch="${go[0]}"]`)?.scrollIntoView({ block: 'start' }); }
         pane.cfg = { ...pane.cfg, at: { ...at } };
         ctx.save();
       } catch {
         if (my === seq) out.replaceChildren(el('p', { class: 'muted' }, tr('This text could not be loaded. Check your connection and try again.')));
       }
     }
+    // Another panel (the timeline) opens a book of a work, and a division of it: { item, w, b, c }.
+    const un = bus.on('background:open', (t) => { if (t.item === it.id) { Object.assign(at, { w: t.w, l: 'en', b: t.b }); load(t.c); } });
     load();
-    return { refresh() {}, destroy: () => { seq++; } };
+    return { refresh() {}, destroy: () => { seq++; un(); } };
   },
 };

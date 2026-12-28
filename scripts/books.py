@@ -129,8 +129,9 @@ SUPERSCRIPT = str.maketrans("0123456789abcdefghijklmnoprstuvwxyz", "⁰¹²³⁴
 class Page(HTMLParser):
     """[kind, text] blocks of a page of HTML: h<n>, p, q, pre, and ["table", [[cell, ...], ...]]."""
 
-    def __init__(self, sup=False, cell_lines=False, leave_out_classes=()):
+    def __init__(self, sup=False, cell_lines=False, leave_out_classes=(), cell_paragraphs=False):
         super().__init__(convert_charrefs=True)
+        self.cell_paragraphs = cell_paragraphs  # a paragraph inside a table cell starts a new line of the cell
         self.sup, self.cell_lines, self.raised = sup, cell_lines, 0  # config/books.json options of the same names
         self.left_out = set(leave_out_classes)  # the digital edition's own links, marked by class
         self.out, self.text, self.kind, self.quote, self.skip, self.pre = [], [], "p", 0, [], 0
@@ -155,6 +156,8 @@ class Page(HTMLParser):
         if self.cell_lines:  # parallel columns: the printed lines, and the gaps that set them level, are kept
             value = "\n".join(" ".join(x.split()) for x in raw.split("\x00")).rstrip("\n")
             value = value if value.strip() else ""
+            if self.cell_paragraphs:
+                value = value.strip("\n")
         else:
             value = " ".join(raw.split())
         self.text = []
@@ -183,7 +186,7 @@ class Page(HTMLParser):
                     self.end_row()
                 self.text = []
             elif tag in BREAKS or tag in HEADINGS:
-                self.text.append(" ")
+                self.text.append("\x00" if self.cell_paragraphs and self.cell_lines and tag == "p" else " ")
         elif tag == "table":
             self.flush()
             self.table, self.row = [], None
@@ -250,10 +253,13 @@ def tei(text):
 
 
 def html_blocks(text, b):
-    page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()))
+    page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()),
+                b.get("cell_paragraphs", False))
     part = body(text, b)
     if b.get("tei"):
         part = tei(part)
+    if b.get("sup_anchor"):  # a footnote's number is a link set as superscript by the style sheet, not by <sup>
+        part = re.sub(r'(<a\b[^<>]*?class="anchor"[^<>]*>)\s*(\d+)\s*</a>', r"\1<sup>\2</sup></a>", part)
     if b.get("pageno"):  # printed page numbers, marked in a way of their own
         part = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", part)
     page.feed(part)

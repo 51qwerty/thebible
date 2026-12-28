@@ -1,0 +1,103 @@
+{
+ "repos": {
+  "ebible-engmsb": {
+   "url": "https://ebible.org/Scriptures/engmsb_usfx.zip",
+   "download": "engmsb_usfx.zip",
+   "extract": [
+    "engmsb_usfx.xml",
+    "copr.htm",
+    "engmsbmetadata.xml"
+   ],
+   "ref": "5be779bcd70dee871e43dab0e51905d03de538685b7ae1c5837de01930fd789b",
+   "commit_date": "2026-12-28",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-28 (ref). The copyright page inside the zip (copr.htm) and the metadata are kept beside it."
+  },
+  "ebible-englsv": {
+   "url": "https://ebible.org/Scriptures/englsv_usfx.zip",
+   "download": "englsv_usfx.zip",
+   "extract": [
+    "englsv_usfx.xml",
+    "copr.htm",
+    "englsvmetadata.xml"
+   ],
+   "ref": "3ae8099ad8c2e8b99eb1483fe906dbdadb2bef9c3083237e84e01db3a24727cf",
+   "commit_date": "2026-12-28",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-28 (ref). The copyright page inside the zip (copr.htm) and the metadata are kept beside it."
+  },
+  "ebible-engfbv": {
+   "url": "https://ebible.org/Scriptures/engfbv_usfx.zip",
+   "download": "engfbv_usfx.zip",
+   "extract": [
+    "engfbv_usfx.xml",
+    "copr.htm",
+    "engfbvmetadata.xml"
+   ],
+   "ref": "78241a90d1f0722d7424dd963651e8ace99fef8af714b397a52bfd4fafbeb43e",
+   "commit_date": "2026-12-28",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2026-12-28 (ref). The copyright page inside the zip (copr.htm) and the metadata are kept beside it."
+  }
+ },
+ "items": [
+  {
+   "id": "msb",
+   "repo": "ebible-engmsb",
+   "path": "engmsb_usfx.xml",
+   "type": "bible",
+   "format": "usfx",
+   "lang": "en",
+   "enabled": true,
+   "order": 13,
+   "name": "Majority Standard Bible",
+   "short": "MSB",
+   "license": "Public domain",
+   "attribution": "",
+   "description": "Modern English from the Berean Bible translators; its New Testament follows the majority of Greek manuscripts.",
+   "note": "Public domain: https://ebible.org/engmsb/copyright.htm says \"This text of God's Word has been dedicated to the public domain\"; open.bible labels it PD (https://open.bible/bibles/majority-standard-bible).",
+   "tagging": "source"
+  },
+  {
+   "id": "lsv",
+   "repo": "ebible-englsv",
+   "path": "englsv_usfx.xml",
+   "type": "bible",
+   "format": "usfx",
+   "lang": "en",
+   "enabled": true,
+   "order": 13,
+   "name": "Literal Standard Version",
+   "short": "LSV",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "attribution": "Literal Standard Version, copyright © 2020 Covenant Press (lsvbible.com). CC BY-SA 4.0. Text from eBible.org; verse text unchanged, set out verse by verse.",
+   "description": "A literal modern English translation from Covenant Press.",
+   "note": "Two labels. https://ebible.org/englsv/copyright.htm says Creative Commons Attribution Share-Alike 4.0. https://open.bible/bibles/literal-standard-version lists both CC BY-NC and CC BY-SA 4.0. The more open one is used (owner decision, 2026-12-22).",
+   "tagging": "source"
+  },
+  {
+   "id": "fbv",
+   "repo": "ebible-engfbv",
+   "path": "engfbv_usfx.xml",
+   "type": "bible",
+   "format": "usfx",
+   "lang": "en",
+   "enabled": true,
+   "order": 13,
+   "name": "Free Bible Version",
+   "short": "FBV",
+   "license": "CC BY-SA 4.0",
+   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "share_alike": true,
+   "books": {
+    "drop": [
+     "p:sp",
+     "d:d"
+    ]
+   },
+   "attribution": "Free Bible Version, copyright © 2018 Dr. Jonathan Gallagher. CC BY-SA 4.0. Text from eBible.org; verse text unchanged, set out verse by verse; speaker labels and the letter headings of Psalm 119 are not part of the verses.",
+   "description": "A plain modern English translation by Jonathan Gallagher.",
+   "note": "Two labels. https://ebible.org/engfbv/copyright.htm says Creative Commons Attribution Share-Alike 4.0. https://open.bible/bibles/free-bible-version lists CC BY-SA and CC BY-ND 4.0. The more open one is used (owner decision, 2026-12-22).",
+   "tagging": "source"
+  }
+ ]
+}

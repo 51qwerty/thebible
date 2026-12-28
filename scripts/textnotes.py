@@ -48,6 +48,8 @@ def source_of(item_id):
     main = json.loads(reg.read_text(encoding="utf-8"))
     parts = [(main, False)]
     parts += [(json.loads(f.read_text(encoding="utf-8")), True) for f in sorted((ROOT / "config" / "sources.d").glob("LANG-*.json"))]
+    # English texts from a fragment show their headings and footnotes, as those in sources.json do.
+    parts += [(json.loads(f.read_text(encoding="utf-8")), False) for f in sorted((ROOT / "config" / "sources.d").glob("EN-*.json"))]
     repos = {k: r for data, _ in parts for k, r in data.get("repos", {}).items()}
     for data, titles_only in parts:
         for it in data.get("items", []):
@@ -67,6 +69,8 @@ def left_out(item_id):
     """The elements a text's registry item leaves out of verses (`books.drop`, see convert._book_options)."""
     reg = ROOT / "config" / "sources.json"
     items = json.loads(reg.read_text(encoding="utf-8"))["items"] if reg.exists() else []
+    for f in sorted((ROOT / "config" / "sources.d").glob("EN-*.json")):
+        items = items + json.loads(f.read_text(encoding="utf-8")).get("items", [])
     return next((set((it.get("books") or {}).get("drop") or []) for it in items if it["id"] == item_id), set())
 
 

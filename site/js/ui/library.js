@@ -16,7 +16,8 @@ const wordStudy = (i) => (i.type === 'lexicon' || i.type === 'lexica') && !topic
 // Early Christian writers and church history have their own section; the other background texts (Josephus) stay under Background.
 const CHURCH = new Set(['apostolic-fathers', 'ccel-anf', 'ccel-npnf1', 'ccel-npnf2', 'ccel-demonstration',
   'ccel-schaff-history', 'ccel-robertson', 'ccel-bede', 'ccel-miller', 'ccel-bacon', 'ccel-baird', 'ccel-wace']);
-const church = (i) => CHURCH.has(i.id);
+// Church histories imported like books (scripts/books.py, category "Church history") are listed there too.
+const church = (i) => CHURCH.has(i.id) || i.category === 'Church history';
 // Apocryphal and other books outside some or all canons, in groups by who receives them. A group holds books that stand
 // inside some Bibles (opened there; no Bible's text changes) or works of their own. The note says who counts it as Scripture.
 const APOCRYPHA = [
@@ -47,7 +48,7 @@ const GROUPS = [
   ['word', msg('Word Study'), wordStudy, true],
   ['topic', msg('Topical Study'), topical, true],
   ['help', msg('Creeds and Reading'), (i) => i.type === 'guide' && !i.book && !topical(i)],
-  ['books', msg('Books'), (i) => !!i.book && !history(i)],
+  ['books', msg('Books'), (i) => !!i.book && !history(i) && !church(i)],
   ['orig', msg('Hebrew and Greek'), ofType('original')],
   ['trans', msg('Older Translations'), ofType('translation')],
   ['geo', msg('Maps'), ofType('map')],

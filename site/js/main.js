@@ -143,7 +143,7 @@ const restoreTop = (at) => {
 // ---- passage -----------------------------------------------------------------------------------------------
 // A reference tapped in a study pane shows a Bible, which on a phone may be far off screen, and offers the way back.
 let back = null; // { uid, passage }
-const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'builtin', 'people']; // builtin: links in My notes
+const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'builtin', 'people', 'timeline']; // builtin: links in My notes
 
 function dropBack() {
   back = null;
@@ -276,6 +276,13 @@ function place(p) { // first free spot: the column whose last pane ends highest
   }
   p.rect = { x: best.x, y: best.y, w, h };
 }
+function widen(p) { // a new pane that is read from side to side (the timeline) takes the free room beside it
+  const r = p.rect;
+  r.h = 680;
+  if (uiRtl()) return;
+  const beside = S.panes.filter((q) => q !== p && q.rect && q.rect.x > r.x && q.rect.y < r.y + r.h && q.rect.y + q.rect.h > r.y).map((q) => q.rect.x);
+  r.w = Math.max(r.w, Math.min(panesEl.clientWidth, ...beside) - GAP - r.x);
+}
 function applyRect(p) {
   const root = live.get(p.uid)?.root;
   if (!root || !p.rect) return;
@@ -377,7 +384,7 @@ function mountPane(p) {
   panesEl.append(root);
   toolDecorate(root);
   live.set(p.uid, { pane: p, root, inst: null });
-  if (!p.rect) place(p);
+  if (!p.rect) { place(p); if (viewer.wide) widen(p); }
   applyRect(p);
   drag(head, p, 'move');
   drag(grip, p, 'size');

@@ -1215,7 +1215,34 @@
   "1 Enoch is Scripture in the Ethiopian Orthodox Tewahedo and Eritrean Orthodox Tewahedo churches, and Jude 14-15 quotes it. The Testaments of the Twelve Patriarchs, handed down by Christians, are in the Armenian Bible printed in 1666. Most churches and Jewish communities do not receive these books.": "衣索比亞正教合一教會和厄利垂亞正教合一教會視《以諾一書》為聖經，《猶大書》14-15節引用了它。由基督徒傳抄下來的《十二族長遺訓》收在1666年刊印的亞美尼亞語聖經中。大多數教會和猶太群體並不接受這些書卷。",
   "Testaments of the Twelve Patriarchs": "十二族長遺訓",
   "New Testament apocrypha": "新約次經（外傳）",
-  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "見於許多拉丁文聖經抄本和威克里夫聖經。它不屬於新約書卷。"
+  "Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.": "見於許多拉丁文聖經抄本和威克里夫聖經。它不屬於新約書卷。",
+  "Timeline": "時間線",
+  "Empires": "帝國",
+  "World history": "世界歷史",
+  "Church history": "教會歷史",
+  "Find an event or a year": "尋找事件或年份",
+  "Go to an event": "前往事件",
+  "Show more years": "顯示更多年份",
+  "Show fewer years": "顯示更少年份",
+  "List": "清單",
+  "Show or hide": "顯示或隱藏",
+  "The Great Events, volume {0}, which has an article on this (Project Gutenberg)": "The Great Events 第{0}卷，其中有關於此事的文章（Project Gutenberg）",
+  "Date uncertain": "日期不確定",
+  "In the Bible": "聖經中的記載",
+  "Read more": "延伸閱讀",
+  "‹ Earlier": "‹ 更早",
+  "Later ›": "更晚 ›",
+  "No event found.": "未找到事件。",
+  "Go to {0}": "前往{0}",
+  "In {0}": "{0}中的事件",
+  "The timeline has no event for {0}.": "時間線上沒有{0}的事件。",
+  "Go to…": "前往…",
+  "{0} events": {
+   "other": "{0}個事件"
+  },
+  "{0} more events here": {
+   "other": "此處還有{0}個事件"
+  }
  },
  "books": {
   "Gen": "創世記",

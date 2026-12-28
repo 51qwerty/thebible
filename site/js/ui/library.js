@@ -52,6 +52,7 @@ const GROUPS = [
   ['trans', msg('Older Translations'), ofType('translation')],
   ['geo', msg('Maps'), ofType('map')],
   ['who', msg('People and Family Trees'), ofType('people')],
+  ['time', msg('Timeline'), ofType('timeline')],
   ['ms', msg('Manuscripts'), ofType('manuscript')],
   ['xref', msg('Cross References'), ofType('crossrefs')],
   ['comm', msg('Commentary'), ofType('commentary')],

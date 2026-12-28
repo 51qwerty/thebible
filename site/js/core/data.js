@@ -291,3 +291,6 @@ export const getPeopleChapters = (id) => peopleFile(id, 'books.json.gz');
 export async function getPerson(id, n) {
   return (await peopleFile(id, `${String(Math.floor(n / item(id).shard)).padStart(3, '0')}.json.gz`))[n] ?? null;
 }
+
+// ---- timeline (scripts/timeline.py) ------------------------------------------------------------------------------
+export const getTimeline = (id) => getPacked(url('timeline', id, 'events.json.gz'));

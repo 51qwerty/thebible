@@ -96,3 +96,22 @@ Six facsimiles and photograph sets from the Internet Archive, all marked public 
 - **Ambrosian Peshitta.** A page is listed from its own chapter to the chapter the next page starts with. Left out: pages with no usable heading, 2 Baruch, and Josephus. 4 Maccabees has two pictures that appear out of order and are kept as headed.
 - **Boernerianus.** The notes are pencilled on right-hand pages; the left-hand page takes the chapter of the right-hand page before it. The note for 1 Timothy 6 is faint.
 - **Freer Psalms.** Each photograph carries Sanders's page number; where each psalm starts was taken from his transcription. A page is listed under the psalm running on to it as well, so a caption can include one psalm too many. Greek numbers are converted to English.
+
+## Added 2026-12-29: printed editions
+
+Five printed editions from the Internet Archive, imported by `scripts/facsimiles.py`. They are **not photographs of the manuscripts**, and each name and description on the site says so. All are public domain in the United States by date of publication (1845 to 1910).
+
+| Item | Pages listed | Matched by | Scan |
+|---|---|---|---|
+| Sinai Syriac Gospels, A. S. Lewis, 1910 | 267 | Printed page headings (verses) | `oldsyriacgospels00lewirich` |
+| Curetonian Gospels, F. C. Burkitt, 1904, volume 1: Syriac and facing English | 534 | Running heads (chapters only) | `evangeliondameph0001fcra` |
+| Codex Ephraemi, Old Testament leaves, Tischendorf, 1845 | 127 | Printed captions | `codexephraemisyr00tisc` |
+| Codex Claromontanus, Tischendorf, 1852 | 531 | Printed captions | `bub_gb_OrrpVnbAOfIC` |
+| Codex Amiatinus, New Testament, Tischendorf, 1854 | 344 | Printed captions; end pages of books by their text | `codexamiatinusno00tsch` |
+
+- The captions were read once, by Claude from the page images; no Greek, Latin or Syriac reader has checked them. In the captioned books a script compared each page's first verse with the previous page's last. The breaks left are verses or leaves the edition does not have (and, in Amiatinus and Claromontanus, places where the chapter's last verse is numbered differently or out of order).
+- **Amiatinus.** The last page of each book prints no caption (and two other pages print none); those were read from the text at the top and bottom of the page. Page 279 prints XXV for Acts XXVI. Capitula (chapter lists), prefaces and the introduction are not listed.
+- **Claromontanus.** Some captions are on skewed pages and were read from enlarged crops. 1 Corinthians 14 follows the manuscript's order (verses 34-35 after 37-39).
+- **Ephraemi.** Job, Proverbs, Ecclesiastes, Song of Songs, Wisdom and Sirach, with gaps. Numbering is the edition's Greek numbering; where Proverbs runs out of order the caption says so, and Sirach 30 to 33 pages are marked "Greek numbering". Page 159 of the scan prints XVII for XLVII. **The New Testament volume (1843) was not found on the Internet Archive as page images** (one upload is a .chm file) and is not included.
+- **Curetonian.** The volume the research list linked (`evangeliondameph0000unse`) is volume 2, the introduction and notes; volume 1 has the text. Burkitt prints the Sinai text where the Curetonian is lost (preface: "When C fails us, as in the whole of S. Mark, S is placed in the text"), so Mark pages before 16:17 are captioned as Sinai text. In other books only the margin letters C and S show which manuscript a passage is from.
+

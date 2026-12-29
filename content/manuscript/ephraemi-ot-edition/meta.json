@@ -1,0 +1,12 @@
+{
+ "id": "ephraemi-ot-edition",
+ "type": "manuscript",
+ "name": "Codex Ephraemi, Old Testament leaves (printed edition, 1845)",
+ "short": "Ephraemi OT, printed",
+ "lang": "grc",
+ "order": 5.4,
+ "description": "A printed edition, not photographs of the manuscript: Tischendorf's transcription of the Old Testament leaves of a 5th century Greek palimpsest (Job, Proverbs, Ecclesiastes, Song of Songs, Wisdom and Sirach). Verses are numbered as in his Greek text. His New Testament volume is not included.",
+ "license": "Public domain",
+ "attribution": "Constantin Tischendorf, Codex Ephraemi Syri rescriptus, Old Testament fragments (Leipzig, 1845). Scan: Getty Research Institute, Internet Archive.",
+ "source_url": "https://archive.org/details/codexephraemisyr00tisc"
+}

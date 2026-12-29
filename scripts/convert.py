@@ -17,6 +17,7 @@ convert_bible() sniffs the format and returns (tagged, red, info).
 import csv
 import io
 import re
+import sys
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
@@ -27,7 +28,24 @@ from canon import APOCRYPHA, NAMES, ORDER, USFM_TO_OSIS, osis_id
 MAQAF = "־"
 OPENERS = set("“‘([«¿¡„‚")
 STRONG = re.compile(r"\b([HG])\s*0*(\d+)", re.I)
-LETTERWORD = re.compile(r"[^\W\d_][^\W\d_’'\-]*")
+
+
+def _letters_and_marks():
+    """The character class [\\p{L}\\p{M}], which Python's re lacks."""
+    spans, start = [], None
+    for cp in range(sys.maxunicode + 2):
+        if cp <= sys.maxunicode and unicodedata.category(chr(cp))[0] in "LM":
+            start = cp if start is None else start
+        elif start is not None:
+            spans.append(f"\\U{start:08x}-\\U{cp - 1:08x}")
+            start = None
+    return "".join(spans)
+
+
+# The words of a verse, exactly as WORD in site/js/core/text.js splits them: red-letter ranges of plain verses count these.
+# Combining marks belong to a word (Indic vowel signs, Hebrew points, the tones of Yoruba and Igbo).
+_LM = _letters_and_marks()
+LETTERWORD = re.compile(f"[{_LM}][{_LM}’'\\-]*")
 LIMIT = {"H": 8674, "G": 5624}  # higher numbers in some modules are grammar codes, not lexicon entries
 
 

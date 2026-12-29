@@ -1,0 +1,17 @@
+{
+  "id": "bunyan-jerusalem-sinner",
+  "type": "sermon",
+  "lang": "en",
+  "name": "John Bunyan: The Jerusalem Sinner Saved",
+  "short": "Bunyan",
+  "order": 44,
+  "description": "Bunyan's discourse on \"beginning at Jerusalem\", Luke 24:47.",
+  "category": "Baptist",
+  "license": "Public domain",
+  "attribution": "John Bunyan, The Jerusalem Sinner Saved (1688). Text from Project Gutenberg eBook #3270. Public domain: published before 1931; the author died in 1688.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/3270",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/3270",
+  "managed": "gutenberg"
+}

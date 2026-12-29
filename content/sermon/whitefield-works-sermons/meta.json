@@ -1,0 +1,17 @@
+{
+  "id": "whitefield-works-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "George Whitefield: Sermons (Works, volumes 5 and 6)",
+  "short": "Whitefield, Works",
+  "order": 40,
+  "description": "The sermons in Whitefield's collected Works. Some also appear in the Selected Sermons.",
+  "category": "Anglican, Calvinistic Methodist",
+  "license": "Public domain",
+  "attribution": "George Whitefield, The Works of the Reverend George Whitefield, volumes 5 and 6 (1771-1772). Text from Project Gutenberg eBook #77034, #77041. Public domain: published before 1931; the author died in 1770.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/77034",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/77034",
+  "managed": "gutenberg"
+}

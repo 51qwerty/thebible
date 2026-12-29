@@ -1,0 +1,433 @@
+{
+ "files": {
+  "68976": "98081b5529d304f78a689ef00a3e2c35e811141729555bce82229f80f2ec81c2",
+  "71140": "acab83c3c8e4b80dd87bd6cc3d83a0b3bc68986f1111f221431d809863584125",
+  "73012": "d14ad06b47c198ba5338162286c933d74f2879d45989ea01537a116c6458745f",
+  "73267": "ebd1c1bb974d5af8f8799c62ea9b9f20386107e693c681608d4d0fb783c1324b",
+  "77034": "1bbcbd9bf4106ff14ca220fa13ee3adc8eb37768198d20602e734025bf2a8ad9",
+  "77041": "9fd0fa6dcac033f3f8996663cdc8290edf793370bcb2e0fa03800ba6519ee07a",
+  "7954": "98c8ee74cf5dbb7990a1b2a03ce160dbc5b8c94ca90990bdbacd93462dbc43a3",
+  "11536": "b0c864e0464bc9c2749a3fbb4ff3b99972c434d03adf488f566650813025efa7",
+  "7051": "e2c8fa830d61e3820c44030c3bf7373d25f0b57100f8970653bb2cc9df14996c",
+  "24238": "a0622323cddbdaeff7a692f17b3303cb22bb5ed3f7c10dd38121d0f0fbeb0c40",
+  "3270": "c0b101fd2ed2d760dc4aed7ce82c4fbdc2f4ff8f1a2c7862ce752b277e9713b4",
+  "21024": "0c2f38a9e3f4dea969b773bed6138c3e921a9ba118fc5afba319eecb792dff35",
+  "57722": "2b7c9152c2980b307eb5bce24c1a78db96b132924cf42cc33fbe1fff9a56df11",
+  "16645": "35ff2db4427e3902d898849fc2f19b4f32873644fca4c87befe0128c6e6e8c85",
+  "9057": "e6d79e1779ab4dbc9f262f274a0f530a8499686ba700d06397a04690195ce3ce"
+ },
+ "works": {
+  "whitefield-works-sermons": {
+   "order": 40,
+   "name": "George Whitefield: Sermons (Works, volumes 5 and 6)",
+   "short": "Whitefield, Works",
+   "category": "Anglican, Calvinistic Methodist",
+   "author": "George Whitefield",
+   "title": "The Works of the Reverend George Whitefield, volumes 5 and 6",
+   "year": "1771-1772",
+   "description": "The sermons in Whitefield's collected Works. Some also appear in the Selected Sermons.",
+   "why_pd": "published before 1931; the author died in 1770",
+   "parts": [
+    {
+     "ebook": 77034,
+     "series": "Works, volume 5",
+     "levels": [
+      2
+     ],
+     "start": "^SERMON [IVXL]+",
+     "title": "next",
+     "end": "(?i)^(The End of the \\w+ Volume|END of the \\w+ Volume|FINIS)\\.?$"
+    },
+    {
+     "ebook": 77041,
+     "series": "Works, volume 6",
+     "levels": [
+      2
+     ],
+     "start": "^SERMON [IVXL]+",
+     "title": "next",
+     "end": "(?i)^(The End of the \\w+ Volume|END of the \\w+ Volume|FINIS)\\.?$"
+    }
+   ]
+  },
+  "whitefield-works-letters": {
+   "order": 41,
+   "name": "George Whitefield: Letters and Tracts (Works, volumes 1 to 4)",
+   "short": "Whitefield, Letters",
+   "category": "Anglican, Calvinistic Methodist",
+   "author": "George Whitefield",
+   "title": "The Works of the Reverend George Whitefield, volumes 1 to 4",
+   "year": "1771",
+   "description": "Whitefield's letters (volumes 1 to 3, with his account of the Orphan-House) and tracts (volume 4). These are not sermons.",
+   "why_pd": "published before 1931; the author died in 1770",
+   "parts": [
+    {
+     "ebook": 68976,
+     "series": "Letters, volume 1",
+     "levels": [
+      3
+     ],
+     "start": "^LETTER ",
+     "title": "letter",
+     "ref": false,
+     "end": "(?i)^(The End of the \\w+ Volume|END of the \\w+ Volume|FINIS)\\.?$"
+    },
+    {
+     "ebook": 71140,
+     "series": "Letters, volume 2",
+     "levels": [
+      3
+     ],
+     "start": "^LETTER ",
+     "title": "letter",
+     "ref": false,
+     "end": "(?i)^(The End of the \\w+ Volume|END of the \\w+ Volume|FINIS)\\.?$"
+    },
+    {
+     "ebook": 73012,
+     "series": "Letters, volume 3",
+     "levels": [
+      3
+     ],
+     "start": "^LETTER |^\\[?LETTER",
+     "stop": "^AN ACCOUNT of the Orphan-House",
+     "title": "letter",
+     "ref": false,
+     "end": "(?i)^(The End of the \\w+ Volume|END of the \\w+ Volume|FINIS)\\.?$"
+    },
+    {
+     "ebook": 73012,
+     "series": "Account of the Orphan-House",
+     "levels": [
+      2
+     ],
+     "start": "^AN ACCOUNT of the Orphan-House",
+     "ref": false,
+     "end": "(?i)^(The )?End of the Third Volume\\.?$"
+    },
+    {
+     "ebook": 73267,
+     "series": "Tracts, volume 4",
+     "levels": [
+      2
+     ],
+     "start": ".",
+     "ref": false,
+     "stop": "^INDEX"
+    }
+   ]
+  },
+  "kingsley-sermons": {
+   "order": 42,
+   "name": "Charles Kingsley: Sermons",
+   "short": "Kingsley",
+   "category": "Anglican",
+   "author": "Charles Kingsley",
+   "title": "Twenty-Five Village Sermons; Town and Country Sermons; The Good News of God",
+   "year": "1849 onward",
+   "description": "Three books of Charles Kingsley's parish sermons.",
+   "why_pd": "published before 1931; the author died in 1875",
+   "parts": [
+    {
+     "ebook": 7954,
+     "series": "Twenty-Five Village Sermons",
+     "levels": [
+      2
+     ],
+     "start": "^SERMON [IVXL]+\\.",
+     "strip": "^SERMON [IVXL]+\\.\\s*",
+     "stop": "^FOOTNOTES",
+     "end": "^Footnotes:$"
+    },
+    {
+     "ebook": 11536,
+     "series": "Town and Country Sermons",
+     "levels": [
+      2
+     ],
+     "start": "^SERMON [IVXL]+\\.",
+     "strip": "^SERMON [IVXL]+\\.\\s*",
+     "stop": "^FOOTNOTES",
+     "end": "^Footnotes:$"
+    },
+    {
+     "ebook": 7051,
+     "series": "The Good News of God",
+     "levels": [
+      2
+     ],
+     "start": "^SERMON [IVXL]+\\.",
+     "strip": "^SERMON [IVXL]+\\.\\s*",
+     "stop": "^FOOTNOTES",
+     "end": "^Footnotes:$"
+    }
+   ]
+  },
+  "binning-works": {
+   "order": 43,
+   "name": "Hugh Binning: Works",
+   "short": "Binning",
+   "category": "Presbyterian (Church of Scotland)",
+   "author": "Hugh Binning",
+   "title": "The Works of the Rev. Hugh Binning",
+   "year": "17th century",
+   "description": "Sermons, lectures on the catechism and treatises of Hugh Binning, edited by M. Leishman.",
+   "why_pd": "the author died in 1653; this edition was published before 1931",
+   "parts": [
+    {
+     "ebook": 24238,
+     "series": "The Common Principles of the Christian Religion",
+     "levels": [
+      2
+     ],
+     "start": "^Lecture [IVXL]+\\.",
+     "after": [
+      "^The Common Principles"
+     ],
+     "stop": "^The Sinner's Sanctuary",
+     "title": "sub",
+     "number": "Lecture [IVXL]+",
+     "skip": "^\\[pg \\w+\\]$"
+    },
+    {
+     "ebook": 24238,
+     "series": "The Sinner's Sanctuary",
+     "levels": [
+      2
+     ],
+     "start": "^Sermon [IVXL]+\\.",
+     "after": [
+      "^The Sinner's Sanctuary"
+     ],
+     "stop": "^Fellowship With God",
+     "skip": "^\\[pg \\w+\\]$"
+    },
+    {
+     "ebook": 24238,
+     "series": "Fellowship with God",
+     "levels": [
+      2
+     ],
+     "start": "^Sermon [IVXL]+\\.",
+     "after": [
+      "^Fellowship With God"
+     ],
+     "stop": "^Heart-Humiliation",
+     "skip": "^\\[pg \\w+\\]$"
+    },
+    {
+     "ebook": 24238,
+     "series": "Heart-Humiliation",
+     "levels": [
+      2
+     ],
+     "start": "^Sermon [IVXL]+\\.",
+     "after": [
+      "^Heart-Humiliation"
+     ],
+     "stop": "^An Useful Case",
+     "skip": "^\\[pg \\w+\\]$"
+    },
+    {
+     "ebook": 24238,
+     "series": "A Useful Case of Conscience",
+     "levels": [
+      2
+     ],
+     "start": "^Section [IVXL]+\\.",
+     "after": [
+      "^An Useful Case"
+     ],
+     "stop": "^A Treatise Of Christian Love",
+     "title": "sub",
+     "number": "Section [IVXL]+",
+     "ref": false,
+     "skip": "^\\[pg \\w+\\]$"
+    },
+    {
+     "ebook": 24238,
+     "series": "A Treatise of Christian Love",
+     "levels": [
+      2
+     ],
+     "start": "^Chapter [IVXL]+\\.",
+     "after": [
+      "^A Treatise Of Christian Love"
+     ],
+     "stop": "^Several Sermons",
+     "ref": false,
+     "skip": "^\\[pg \\w+\\]$"
+    },
+    {
+     "ebook": 24238,
+     "series": "Several Sermons",
+     "levels": [
+      2
+     ],
+     "start": "^Sermon [IVXL]+\\.",
+     "after": [
+      "^Several Sermons"
+     ],
+     "stop": "^Footnotes",
+     "skip": "^\\[pg \\w+\\]$"
+    }
+   ]
+  },
+  "bunyan-jerusalem-sinner": {
+   "order": 44,
+   "name": "John Bunyan: The Jerusalem Sinner Saved",
+   "short": "Bunyan",
+   "category": "Baptist",
+   "author": "John Bunyan",
+   "title": "The Jerusalem Sinner Saved",
+   "year": "1688",
+   "description": "Bunyan's discourse on \"beginning at Jerusalem\", Luke 24:47.",
+   "why_pd": "published before 1931; the author died in 1688",
+   "parts": [
+    {
+     "ebook": 3270,
+     "series": "The Jerusalem Sinner Saved",
+     "levels": [
+      1
+     ],
+     "start": "^THE JERUSALEM SINNER",
+     "strip": ";.*$"
+    }
+   ]
+  },
+  "guthrie-angels-song": {
+   "order": 45,
+   "name": "Thomas Guthrie: The Angels' Song",
+   "short": "Guthrie",
+   "category": "Presbyterian (Free Church of Scotland)",
+   "author": "Thomas Guthrie",
+   "title": "The Angels' Song",
+   "year": "1866",
+   "description": "Thomas Guthrie on the song of the angels at Christ's birth.",
+   "why_pd": "published before 1931; the author died in 1873",
+   "parts": [
+    {
+     "ebook": 21024,
+     "series": "The Angels' Song",
+     "levels": [
+      2
+     ],
+     "start": "^(PART [IVXL]+|[IVXL]+)\\.$",
+     "title": "sub",
+     "number": "[IVXL]+",
+     "end": "^(THE END\\.?$|Transcriber)"
+    }
+   ]
+  },
+  "gore-sermon-mount": {
+   "order": 46,
+   "name": "Charles Gore: The Sermon on the Mount",
+   "short": "Gore",
+   "category": "Anglican",
+   "author": "Charles Gore",
+   "title": "The Sermon on the Mount: A Practical Exposition",
+   "year": "1896",
+   "description": "Charles Gore's exposition of Matthew 5 to 7.",
+   "why_pd": "published before 1931; the author died in 1932",
+   "parts": [
+    {
+     "ebook": 57722,
+     "series": "The Sermon on the Mount",
+     "levels": [
+      2,
+      3
+     ],
+     "start": "^(CHAPTER [IVXL]+ |APPENDIX [IVXL]+)",
+     "strip": "^CHAPTER [IVXL]+ ",
+     "cut": "^APPENDICES",
+     "stop": "^(INDEXES|Footnotes|Transcriber)",
+     "ref": false
+    }
+   ]
+  },
+  "robertson-brighton": {
+   "order": 47,
+   "name": "F. W. Robertson: Sermons Preached at Brighton, third series",
+   "short": "Robertson",
+   "category": "Anglican",
+   "author": "Frederick W. Robertson",
+   "title": "Sermons Preached at Brighton, third series",
+   "year": "1884",
+   "description": "Sermons preached by F. W. Robertson at Trinity Chapel, Brighton.",
+   "why_pd": "published before 1931; the author died in 1853",
+   "parts": [
+    {
+     "ebook": 16645,
+     "series": "Third series",
+     "levels": [
+      2
+     ],
+     "start": "Preached",
+     "after": [
+      "^SERMONS\\.$"
+     ],
+     "strip": "^.*Preached[^.]*\\.\\s*",
+     "end": "^THE END\\.$"
+    }
+   ]
+  },
+  "macdonald-unspoken": {
+   "order": 48,
+   "name": "George MacDonald: Unspoken Sermons",
+   "short": "MacDonald",
+   "category": "Congregational",
+   "author": "George MacDonald",
+   "title": "Unspoken Sermons, series I, II and III",
+   "year": "1867-1889",
+   "description": "George MacDonald's Unspoken Sermons. He held that God will in the end save all.",
+   "why_pd": "published before 1931; the author died in 1905",
+   "parts": [
+    {
+     "ebook": 9057,
+     "series": "First series",
+     "levels": [
+      1,
+      2
+     ],
+     "start": "^(?!UNSPOKEN|TO MY WIFE|THESE ALSO|END OF|CORAGGIO)",
+     "after": [
+      "FIRST SERIES$"
+     ],
+     "stop": "^UNSPOKEN SERMONS SERIES TWO",
+     "skip": "^END OF "
+    },
+    {
+     "ebook": 9057,
+     "series": "Second series",
+     "levels": [
+      1,
+      2
+     ],
+     "start": "^(?!UNSPOKEN|TO MY WIFE|THESE ALSO|END OF|CORAGGIO)",
+     "after": [
+      "FIRST SERIES$",
+      "^UNSPOKEN SERMONS SERIES TWO$"
+     ],
+     "stop": "^UNSPOKEN SERMONS SERIES THREE",
+     "skip": "^END OF "
+    },
+    {
+     "ebook": 9057,
+     "series": "Third series",
+     "levels": [
+      1,
+      2
+     ],
+     "start": "^(?!UNSPOKEN|TO MY WIFE|THESE ALSO|END OF|CORAGGIO)",
+     "after": [
+      "FIRST SERIES$",
+      "SERIES TWO$",
+      "^UNSPOKEN SERMONS SERIES THREE$"
+     ],
+     "stop": "^END",
+     "skip": "^END OF "
+    }
+   ]
+  }
+ }
+}

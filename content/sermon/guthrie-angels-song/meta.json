@@ -1,0 +1,17 @@
+{
+  "id": "guthrie-angels-song",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Thomas Guthrie: The Angels' Song",
+  "short": "Guthrie",
+  "order": 45,
+  "description": "Thomas Guthrie on the song of the angels at Christ's birth.",
+  "category": "Presbyterian (Free Church of Scotland)",
+  "license": "Public domain",
+  "attribution": "Thomas Guthrie, The Angels' Song (1866). Text from Project Gutenberg eBook #21024. Public domain: published before 1931; the author died in 1873.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/21024",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/21024",
+  "managed": "gutenberg"
+}

@@ -16,7 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKS = {"wesley--sermons": ("wesley-sermons", "div2"), "whitefield--sermons": ("whitefield-sermons", "div1"),
-         "whyte--pray": ("whyte-prayer", "div2"), "spurgeon--till_he_come": ("spurgeon-communion", "div1")}
+         "whyte--pray": ("whyte-prayer", "div2"), "spurgeon--till_he_come": ("spurgeon-communion", "div1"),
+         "spurgeon--proverbs": ("spurgeon-proverbs", "div1")}
 FRONT = re.compile(r"^(title page|prefac\w* note|preface|contents|table of contents|indexes|index of .*)$", re.I)
 
 

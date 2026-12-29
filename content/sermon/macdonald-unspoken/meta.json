@@ -1,0 +1,17 @@
+{
+  "id": "macdonald-unspoken",
+  "type": "sermon",
+  "lang": "en",
+  "name": "George MacDonald: Unspoken Sermons",
+  "short": "MacDonald",
+  "order": 48,
+  "description": "George MacDonald's Unspoken Sermons. He held that God will in the end save all.",
+  "category": "Congregational",
+  "license": "Public domain",
+  "attribution": "George MacDonald, Unspoken Sermons, series I, II and III (1867-1889). Text from Project Gutenberg eBook #9057. Public domain: published before 1931; the author died in 1905.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/9057",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/9057",
+  "managed": "gutenberg"
+}

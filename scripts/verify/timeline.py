@@ -89,7 +89,7 @@ def main():
     names = sorted(osis.values(), key=place)
     after = {o: n for n, o in enumerate(names)}
     theirs = {f"b{r['fields']['eventID']}": r["fields"] for r in load(src / "events.json.gz")}
-    mine = {e["i"]: e for e in events if e["k"] == "bible"}
+    mine = {e["i"]: e for e in events if e["k"] in ("bible", "jones")}
     refs = 0
     if theirs.keys() != mine.keys():
         bad.append(f"Bible events: {len(theirs)} in the source, {len(mine)} here")
@@ -120,11 +120,67 @@ def main():
         if str(e["y"]) not in e["t"] or str(e.get("e", e["y"])) not in e["t"]:
             bad.append(f"{e['i']}: years not in the heading: {e['t']}")
 
+    # Ussher: every paragraph is in the 1658 text, and has its year in its own margin
+    raw = gzip.decompress((ROOT / "sources" / "timeline" / cfg["ussher"]["file"]).read_bytes()).decode()
+    raw = raw[raw.index("<text"):]
+    raw = re.sub(r"(?s)<note\b.*?</note>|<am\b.*?</am>", "", raw)
+    raw = re.sub(r'(?s)<g ref="char:EOLhyphen"\s*/>', "", raw)
+    book, years, opened, ends = [], [], [], {}
+    length = 0
+    for part in re.split(r"(?s)(<label\b.*?</label>|<p\b[^>]*>|</p>)", raw):
+        if part.startswith("<label"):
+            label = signs(html.unescape(re.sub(r"<[^>]*>", " ", part)))
+            m = re.match(r"(?i)Yearbefore\w*?t(\d+)|Yearafter\w*?t(\d+)|YearoftheWorld(\d+)", label)
+            if m:
+                years.append((length, "b" if m[1] else "a" if m[2] else "w", int(m[1] or m[2] or m[3])))
+        elif part.startswith("<p") and part[2:3] in " >\n":
+            opened.append(length)
+        elif part == "</p>":
+            start = opened.pop()
+            ends[start] = max(ends.get(start, 0), length)  # a paragraph may hold others
+        else:
+            text = signs(html.unescape(re.sub(r"<[^>]*>", "", part)).replace("ſ", "s"))
+            book.append(text)
+            length += len(text)
+    book, at, ussher = "".join(book), 0, [e for e in events if e["k"] == "ussher"]
+    for e in sorted(ussher, key=lambda e: int(e["i"][1:])):
+        words = signs(e["t"])
+        start = book.find(words, at)
+        if start < 0:
+            bad.append(f"{e['i']}: not in Ussher's text, or out of order: {e['t'][:60]}")
+            continue
+        at = start + 1
+        near = [y for y in years if start <= y[0] <= ends.get(start, 0)]
+        iso = {"b": lambda n: 1 - n, "a": lambda n: n, "w": lambda n: n - 4003}
+        if e["y"] not in [iso[k](n) for _, k, n in near]:
+            bad.append(f"{e['i']}: {e['y']} is not in its margin: {near}")
+
+    # Hales and the other creation dates: the figures are in Easton's article or the Britannica's page
+    easton = signs((ROOT / "content" / "lexicon" / "easton" / "dictionary.json").read_text(encoding="utf-8"))
+    page = signs((ROOT / "sources" / "timeline" / cfg["britannica"]["file"]).read_text(encoding="utf-8"))
+    for e in (e for e in events if e["k"] in ("hales", "creation")):
+        if e["k"] == "creation" and not all(signs(x) in (easton if e["q"] == "easton" else page) for x in e["m"].split(" … ")):
+            bad.append(f"{e['i']}: not in the source: {e['m']}")
+        name = signs(e["t"].split(": ")[-1])
+        if e["q"] == "easton" and f"{name}{1895 - e['y']}" not in easton and not re.search(rf"{name.replace('theTemple', '.{0,3}theTemple')}\d{{3,4}}{1 - e['y']}", easton):
+            bad.append(f"{e['i']}: year {e['y']}")
+
+    # Bible: a year counted from a verse. Follow each back to a start.
+    counted = {e["i"]: e for e in events if e["k"] == "bible"}
+    for e in counted.values():
+        seen, x = set(), e
+        while x["c"].get("f"):
+            if x["i"] in seen or x["c"]["f"] not in counted:
+                bad.append(f"{e['i']}: its counting leads nowhere")
+                break
+            seen.add(x["i"])
+            x = counted[x["c"]["f"]]
+
     for line in bad[:30]:
         print(line)
     world = sum(e["k"] == "world" for e in events)
     print(f"timeline: {world} world entries ({letters} letters and digits), {len(mine)} Bible events ({refs} verse references), "
-          f"{len(church)} church headings, {len(bad)} differences")
+          f"{len(church)} church headings, {len(ussher)} paragraphs of Ussher, {len(counted)} Bible years counted, {len(bad)} differences")
     return 1 if bad else 0
 
 

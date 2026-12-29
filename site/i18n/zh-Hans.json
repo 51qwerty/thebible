@@ -1242,7 +1242,15 @@
   },
   "{0} more events here": {
    "other": "此处还有{0}个事件"
-  }
+  },
+  "Other creation dates": "其他创世年代",
+  "The older years are counted back from here. No verse ties this year to the birth of Jesus, so it is the year the chronologists give from other records.": "更早的年份从这里往前推算。没有经文把这一年与耶稣降生联系起来，因此这是年代学者根据其他记录给出的年份。",
+  "The years are counted from here, forward and back.": "年份从这里向前和向后推算。",
+  "Told beside: {0}.": "与此事一同记载：{0}。",
+  "Counted: {0} years after {1}.": "推算：{1}之后{0}年。",
+  "Counted: {0} years before {1}.": "推算：{1}之前{0}年。",
+  "The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.": "页边印作{0}，系误印。此处的年份依据旁边所印的创世纪年{1}。",
+  "The source has:": "来源原文："
  },
  "books": {
   "Gen": "创世记",

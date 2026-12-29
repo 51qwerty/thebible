@@ -46,3 +46,23 @@ def year(site):
     wide = pane.locator(".tlline").evaluate("n => n.clientWidth")
     pane.get_by_role("button", name="Show fewer years").click()
     assert pane.locator(".tlline").evaluate("n => n.clientWidth") > wide, "the line did not get longer"
+
+
+@check("Each chronology on the timeline has its own line, and a Bible year shows the verse it is counted from")
+def chronologies(site):
+    pane = open_timeline(site)
+    hales = pane.locator(".tlkey", has_text="Hales")
+    expect(pane.locator(".tltrack[data-k=hales]")).to_have_count(0)
+    hales.click()
+    expect(pane.locator(".tltrack[data-k=hales]")).to_have_count(1)
+    hales.click()
+    expect(pane.locator(".tltrack[data-k=hales]")).to_have_count(0)
+    box = pane.locator("input[type=search]")
+    box.fill("Exodus from Egypt")
+    pane.locator(".tlrows button").first.click()
+    expect(pane.locator(".tldetail")).to_contain_text("479 years before")
+    expect(pane.locator(".tldetail")).to_contain_text("1 Kings 6:1")
+    box.fill("IN the beginning God created")
+    pane.locator(".tlrows button").first.click()
+    expect(pane.locator(".tldetail")).to_contain_text("4004 BC")
+    expect(pane.locator(".tldetail")).to_contain_text("Ussher")

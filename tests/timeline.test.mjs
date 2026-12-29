@@ -1,10 +1,11 @@
 // Run: node tests/timeline.test.mjs
-import { extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents } from '../site/js/core/timeline.js';
+import { tracksOf, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents } from '../site/js/core/timeline.js';
 
 let bad = 0;
 const ok = (cond, what) => { if (!cond) { bad++; console.log('FAIL', what); } };
 const fold = (s) => s.toLowerCase();
 
+ok(tracksOf({}).length === 4 && tracksOf({ tracks: [{ id: 'ussher' }] })[0].id === 'ussher', 'the lines come with the data');
 ok(extent([{ y: -10 }, { y: 5, e: 50 }]).join() === '-30,90', 'the ends have room');
 
 // 100 BC is -99 and AD 100 is 100: round years in both eras, and AD 1 between them.

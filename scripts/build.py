@@ -686,7 +686,7 @@ def build_timeline(m):
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "events.json.gz").write_bytes(data)
     ALL.update(gzip.decompress(data))
-    return public(m, h=hashlib.sha1(gzip.decompress(data)).hexdigest()[:8], count=m["count"], volumes=m["volumes"])
+    return public(m, h=hashlib.sha1(gzip.decompress(data)).hexdigest()[:8], count=m["count"], volumes=m["volumes"], tracks=m["tracks"])
 
 
 def build_manuscript(m):

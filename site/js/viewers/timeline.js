@@ -1,15 +1,19 @@
 // The timeline (scripts/timeline.py): events of the Bible on one line of time, with the empires, world history and church
-// history of the same years beside them. The words and dates are the sources' and are not translated.
+// history of the same years beside them. The line "Bible" holds the years counted from the Bible's own numbers; every
+// chronology (Jones, Ussher, Hales ...) has a line of its own. The words and dates are the sources' and are not translated.
 import { el, norm, fill } from '../core/dom.js';
 import { getTimeline, item as itemOf } from '../core/data.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
-import { TRACKS, ZOOMS, eraYear, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents } from '../core/timeline.js';
+import { ZOOMS, tracksOf, eraYear, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents } from '../core/timeline.js';
 import * as bus from '../core/bus.js';
-import { tr, trn, msgs, num, textAttrs } from '../core/i18n.js';
+import { tr, trn, trx, msgs, num, textAttrs } from '../core/i18n.js';
 
-const NAMES = msgs({ bible: 'Bible', empire: 'Empires', world: 'World history', church: 'Church history' });
-const LANES = { bible: 5, empire: 2, world: 4, church: 3 };
-const SOURCES = { bible: 'Theographic Bible Metadata', empire: 'Jesse L. Hurlbut, Bible Atlas', world: 'John Rudd, The Great Events by Famous Historians', church: '' };
+const NAMES = msgs({ bible: 'Bible', empire: 'Empires', world: 'World history', church: 'Church history', creation: 'Other creation dates' });
+const LANES = { bible: 5, jones: 3, ussher: 3, hales: 1, creation: 3, empire: 2, world: 4, church: 3 };
+const SOURCES = { bible: 'Theographic Bible Metadata', jones: 'Theographic Bible Metadata, after Floyd Nolen Jones, The Chronology of the Old Testament',
+  ussher: 'James Ussher, The Annals of the World, London 1658', easton: 'M. G. Easton, Illustrated Bible Dictionary, “Chronology”',
+  britannica: 'Encyclopædia Britannica, 11th edition, “Chronology”', empire: 'Jesse L. Hurlbut, Bible Atlas', world: 'John Rudd, The Great Events by Famous Historians', church: '' };
+const lanesOf = (k) => LANES[k] ?? 2;
 const PAGE = 60;
 const START = 4; // of ZOOMS
 const data = () => textAttrs('en'); // the source's words are English
@@ -18,7 +22,11 @@ export default {
   wide: true, // main.js gives it the free width of the workspace
   mount(ctx) {
     const { host, bar, item } = ctx;
-    const at = { y: null, z: START, id: null, off: [], ...(ctx.pane.cfg.at || {}) }; // year in the middle, zoom, event shown, tracks hidden
+    const at = { y: null, z: START, id: null, on: {}, ...(ctx.pane.cfg.at || {}) }; // year in the middle, zoom, event shown, lines shown or hidden by the reader
+    const tracks = tracksOf(item); // [{ id, name, on }]
+    const TRACKS = tracks.map((k) => k.id);
+    const isOn = (k) => at.on[k] ?? !!tracks.find((x) => x.id === k)?.on;
+    const nameOf = (k) => (NAMES[k] ? tr(NAMES[k]) : tracks.find((x) => x.id === k)?.name ?? k); // a chronology's name is not translated
     let events = null;
     let byId = new Map();
     let range = [0, 0];
@@ -38,7 +46,7 @@ export default {
     const year = (y) => { const [n, bc] = eraYear(y); return bc ? tr('{0} BC', n) : tr('AD {0}', n); };
     const span = (e) => (e.e == null || e.e === e.y ? year(e.y) : `${year(e.y)} – ${year(e.e)}`);
     const date = (e) => (e.d ? el('span', data(), e.d) : span(e));
-    const visible = (e) => !at.off.includes(e.k);
+    const visible = (e) => isOn(e.k);
 
     // ---- the controls
     const input = el('input', { type: 'search', placeholder: tr('Find an event or a year'), 'aria-label': tr('Find an event or a year'), autocomplete: 'off', oninput: () => { if (input.value.trim()) showList(); else showLine(); } });
@@ -56,12 +64,12 @@ export default {
 
     // ---- the line
     const legend = el('div', { class: 'chips tllegend', role: 'group', 'aria-label': tr('Show or hide') }, ...TRACKS.map((k) =>
-      el('button', { class: 'tlkey', type: 'button', dataset: { k }, 'aria-pressed': !at.off.includes(k), onclick: (e) => {
-        at.off = at.off.includes(k) ? at.off.filter((x) => x !== k) : [...at.off, k];
-        e.currentTarget.setAttribute('aria-pressed', String(!at.off.includes(k)));
+      el('button', { class: 'tlkey', type: 'button', dataset: { k }, 'aria-pressed': isOn(k), onclick: (e) => {
+        at.on = { ...at.on, [k]: !isOn(k) };
+        e.currentTarget.setAttribute('aria-pressed', String(isOn(k)));
         if (list.hidden) build(); else showList();
         save();
-      } }, tr(NAMES[k]))));
+      } }, nameOf(k))));
     const em = el('span', { class: 'tlem', 'aria-hidden': 'true' }); // 1em wide, so that a new text size is noticed
     const line = el('div', { class: 'tlline' });
     const view = el('div', { class: 'tlview', dir: 'ltr', tabindex: 0, role: 'group', 'aria-label': tr('Timeline') }, line);
@@ -97,10 +105,10 @@ export default {
       const parts = [];
       const axis = el('div', { class: 'tlaxis', 'aria-hidden': 'true' });
       for (const k of TRACKS) {
-        if (!at.off.includes(k)) {
-          drawn[k] = layout(events.filter((e) => e.k === k), { from: range[0], ppy: px(), lanes: LANES[k], width, cell: size * 3.6 });
-          drawn[k].box = el('div', { class: 'tllanes', style: `--lanes:${LANES[k] + (drawn[k].more.length ? 0.8 : 0)}` });
-          parts.push(el('div', { class: 'tltrack', dataset: { k }, role: 'group', 'aria-label': tr(NAMES[k]) }, el('div', { class: 'tlname', 'aria-hidden': 'true' }, tr(NAMES[k])), drawn[k].box));
+        if (isOn(k)) {
+          drawn[k] = layout(events.filter((e) => e.k === k), { from: range[0], ppy: px(), lanes: lanesOf(k), width, cell: size * 3.6 });
+          drawn[k].box = el('div', { class: 'tllanes', style: `--lanes:${lanesOf(k) + (drawn[k].more.length ? 0.8 : 0)}` });
+          parts.push(el('div', { class: 'tltrack', dataset: { k }, role: 'group', 'aria-label': nameOf(k) }, el('div', { class: 'tlname', 'aria-hidden': 'true' }, nameOf(k)), drawn[k].box));
         }
         if (k === 'bible') parts.push(axis);
       }
@@ -134,7 +142,7 @@ export default {
         for (const p of drawn[k].placed) if (p.x < to && p.x + p.w > from) plan.push([drawn[k].box, p.e.i, () => mark(p, place)]);
         for (const m of drawn[k].more) {
           if (m.x < to && m.x + m.w > from) {
-            plan.push([drawn[k].box, `${k}+${m.x}`, () => el('button', { class: 'tlmore', type: 'button', style: `${place(m.x, m.w - 3)};--lane:${LANES[k]}`,
+            plan.push([drawn[k].box, `${k}+${m.x}`, () => el('button', { class: 'tlmore', type: 'button', style: `${place(m.x, m.w - 3)};--lane:${lanesOf(k)}`,
               'aria-label': trn(m.list.length, '{0} more event here', '{0} more events here', num(m.list.length)), onclick: () => showMore(m.list) }, `+${m.list.length}`)]);
           }
         }
@@ -207,7 +215,7 @@ export default {
     }
     function select(e, go = false) {
       if (!visible(e)) {
-        at.off = at.off.filter((k) => k !== e.k);
+        at.on = { ...at.on, [e.k]: true };
         legend.querySelector(`[data-k=${e.k}]`).setAttribute('aria-pressed', 'true');
         if (list.hidden) build();
       }
@@ -220,6 +228,24 @@ export default {
       for (const n of nodes.values()) if (n.dataset.id) { if (n.dataset.id === e.i) n.setAttribute('aria-current', 'true'); else n.removeAttribute('aria-current'); }
       showDetail(e);
       save();
+    }
+    // How a year on the line "Bible" is reached: so many years from another event, and the verse that says so.
+    function counted(e) {
+      if (!e.c) return null;
+      const from = byId.get(e.c.f);
+      if (!from) {
+        return el('p', { class: 'basis' }, e.y < -100
+          ? tr('The older years are counted back from here. No verse ties this year to the birth of Jesus, so it is the year the chronologists give from other records.')
+          : tr('The years are counted from here, forward and back.'));
+      }
+      const n = Math.abs(e.y - from.y);
+      const other = el('button', { class: 'link', type: 'button', onclick: () => select(from, true) }, el('span', data(), from.t));
+      const say = e.c.x || !n ? trx('Told beside: {0}.', other)
+        : e.y > from.y ? trx('Counted: {0} years after {1}.', num(n), other) : trx('Counted: {0} years before {1}.', num(n), other);
+      return el('p', { class: 'basis' }, ...say, ' ', ...e.c.v.flatMap((s, i) => {
+        const r = parseOsis(s);
+        return [i ? '; ' : null, el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(r) }, fmtRef(r))];
+      }));
     }
     function showDetail(e, scroll = true) {
       const same = events.filter((x) => x.k === e.k);
@@ -238,21 +264,25 @@ export default {
       const volume = e.k === 'world' ? +/^w(\d+)/.exec(e.i)[1] : null;
       if (e.s) web(e.s, tr('The Great Events, volume {0}, which has an article on this (Project Gutenberg)', e.s));
       fill(detail,
-        el('p', { class: 'tldate', dataset: { k: e.k } }, el('strong', {}, date(e)), ` · ${tr(NAMES[e.k])}`, e.u ? ` · ${tr('Date uncertain')}` : null),
+        el('p', { class: 'tldate', dataset: { k: e.k } }, el('strong', {}, date(e)), ` · ${nameOf(e.k)}`, e.u ? ` · ${tr('Date uncertain')}` : null),
         el('p', { class: 'tltext', ...data() }, e.t),
+        counted(e),
+        e.w ? el('p', { class: 'muted' }, tr('The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.', e.m, e.w))
+          : e.m ? el('p', { class: 'muted' }, tr('The source has:'), ' ', el('span', data(), e.m)) : null,
         e.n ? el('p', { class: 'muted', ...data() }, e.n) : null,
         e.v?.length ? el('div', {}, el('h3', {}, tr('In the Bible')), el('p', { class: 'chips' }, ...e.v.map((s) => {
           const r = parseOsis(s);
           return el('button', { class: 'btn', type: 'button', onclick: () => ctx.goto(r) }, fmtRef(r));
         }))) : null,
         links.length ? el('div', {}, el('h3', {}, tr('Read more')), el('ul', {}, ...links)) : null,
-        SOURCES[e.k] ? el('p', { class: 'muted' }, tr('Source:'), ' ', el('span', data(), `${SOURCES[e.k]}${volume ? `, vol. ${volume}` : ''}`)) : null,
+        SOURCES[e.q || e.k] ? el('p', { class: 'muted' }, tr('Source:'), ' ', el('span', data(), `${SOURCES[e.q || e.k]}${volume ? `, vol. ${volume}` : ''}`)) : null,
         el('p', { class: 'chips' }, step(-1, tr('‹ Earlier')), step(1, tr('Later ›'))));
       if (scroll) reveal();
     }
 
     // ---- lists of events
-    const row = (e, inside) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => select(e, inside) }, el('span', { class: 'tldot', dataset: { k: e.k } }), date(e), ' ', el('span', data(), e.t)));
+    const chronology = (e) => !NAMES[e.k] || e.k === 'creation'; // lines of one colour: the name says which
+    const row = (e, inside) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => select(e, inside) }, el('span', { class: 'tldot', dataset: { k: e.k } }), date(e), ' ', el('span', data(), e.t), chronology(e) ? el('span', { class: 'muted' }, ` · ${nameOf(e.k)}`) : null));
     function showMore(some) {
       fill(detail, el('p', {}, el('strong', {}, trn(some.length, '{0} more event here', '{0} more events here', num(some.length)))), el('ul', { class: 'tlrows' }, ...some.map((e) => row(e, true))));
       reveal();
@@ -262,8 +292,8 @@ export default {
       if (!events) return;
       const q = input.value.trim();
       const y = typedYear();
-      found = events.filter(visible);
-      if (y != null) found = found.filter((e) => e.y === y); else if (q) found = findEvents(found, q, norm);
+      // A search looks on the hidden lines too; opening such an event shows its line.
+      found = y != null ? events.filter((e) => e.y === y) : q ? findEvents(events, q, norm) : events.filter(visible);
       const rows = el('ul', { class: 'tlrows' });
       const more = el('button', { class: 'btn', type: 'button', onclick: () => page() }, tr('Show more'));
       const page = () => { rows.append(...found.slice(shown, shown + PAGE).map((e) => row(e, true))); shown = Math.min(found.length, shown + PAGE); more.hidden = shown >= found.length; };
@@ -290,7 +320,7 @@ export default {
     function showChapter() {
       if (!events) return;
       markChapter();
-      const some = [...here];
+      const some = [...here].filter(visible);
       if (some.length === 1) { select(some[0], true); return; }
       if (!list.hidden) { input.value = ''; showLine(); }
       if (some.length) centre(some[0].y);
@@ -305,7 +335,7 @@ export default {
       events = rows;
       byId = new Map(rows.map((e) => [e.i, e]));
       range = extent(rows);
-      jump.append(el('option', { value: '' }, tr('Go to…')), ...TRACKS.map((k) => el('optgroup', { label: tr(NAMES[k]) },
+      jump.append(el('option', { value: '' }, tr('Go to…')), ...TRACKS.map((k) => el('optgroup', { label: nameOf(k) },
         ...rows.filter((e) => e.k === k && e.p === 0).map((e) => el('option', { value: e.i, ...data() }, `${span(e)}: ${e.t.length > 60 ? `${e.t.slice(0, 57)}…` : e.t}`)))));
       markChapter();
       if (at.y == null) { // near what is being read, else the birth of Christ

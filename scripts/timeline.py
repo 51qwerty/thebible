@@ -6,7 +6,11 @@
 
 Tracks, and where every date and word comes from:
     bible    Theographic Bible Metadata's events (CC BY-SA 4.0; the map's copy in sources/places/theographic/): title, start,
-             length and verses.
+             length and verses. Only those whose year can be counted from the Bible's own numbers (config/timeline-counted.json).
+    jones    the rest of those events: their years rest on Floyd Nolen Jones's and Theographic's chronology.
+    ussher   James Ussher's Annals of the World, the 1658 printing (scripts/timeline_ussher.py).
+    hales    the five years of Hales's chronology in Easton's Bible Dictionary.
+    creation the other creation dates Easton lists, and the longest and shortest in the Encyclopaedia Britannica of 1911.
     empire   the great empires, with the years Hurlbut's Bible Atlas gives them (in the Library).
     world    John Rudd's Chronology of Universal History, at the end of each volume of The Great Events by Famous Historians
              (1905), volumes 1 to 10: 5867 BC to AD 1608. Every entry, in the book's words.
@@ -17,7 +21,10 @@ the import stops if they no longer match. Check the result with python3 scripts/
 
 content/timeline/history/events.json.gz
     [event, ...] in order of time. An event: i id, k track, y first year, e last year (left out when it is one year), t text,
-    d the date as the source prints it, u 1 when the source marks it uncertain, n the source's footnote,
+    d the date as the source prints it (world), m the same where the year had to be worked out from it (chronologies), w the year of the
+    world beside it when m is a misprint, c how a
+    Bible year is counted ({f: event it is counted from, v: verses, x: 1 when it has no number of its own}; {} where the
+    counting starts), u 1 when the source marks it uncertain, n the source's footnote,
     v verses (runs), p rank (0 shown first, then 1, 2), s [volume, title of the article] of the Great Events,
     l links into the Library: {item, page} for a book, {item, w, b, c} for a background work (c: words of the division).
     Years are numbered as ISO 8601 does: 0 is 1 BC.
@@ -35,11 +42,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canon import ORDER  # noqa: E402
 from places_routes import runs, theo  # noqa: E402
+import timeline_ussher  # noqa: E402
 from versify import kjv_counts  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "timeline"
 CONFIG = ROOT / "config" / "timeline.json"
+COUNTED = ROOT / "config" / "timeline-counted.json"
 OUT = ROOT / "content" / "timeline" / "history"
 
 
@@ -47,20 +56,32 @@ def config():
     return json.loads(CONFIG.read_text(encoding="utf-8"))
 
 
-def raw(v):
-    """A volume of the Great Events, checked against its pin, as text."""
+# The lines of the timeline from top to bottom, and which are shown until the reader chooses.
+TRACKS = [("bible", "Bible", 1), ("jones", "Jones (Theographic)", 1), ("ussher", "Ussher", 1), ("hales", "Hales", 0),
+          ("creation", "Other creation dates", 0), ("empire", "Empires", 1), ("world", "World history", 1), ("church", "Church history", 1)]
+
+
+def pinned(v):
     f = RAW / v["file"]
     if not f.exists():
         sys.exit(f"sources/timeline/{v['file']} is missing: run python3 scripts/timeline.py fetch")
-    data = gzip.decompress(f.read_bytes())
+    data = f.read_bytes()
+    data = gzip.decompress(data) if f.suffix == ".gz" else data
     if hashlib.sha256(data).hexdigest() != v["sha256"]:
         sys.exit(f"sources/timeline/{v['file']} differs from the SHA-256 in config/timeline.json")
+    return data
+
+
+def raw(v):
+    """A volume of the Great Events, checked against its pin, as text."""
+    data = pinned(v)
     return data.decode(re.search(rb"charset=[\"']?([\w-]+)", data)[1].decode())
 
 
 def fetch():
     RAW.mkdir(parents=True, exist_ok=True)
-    for v in config()["volumes"]:
+    cfg = config()
+    for v in [*cfg["volumes"], cfg["ussher"], cfg["britannica"]]:
         f = RAW / v["file"]
         if not f.exists():
             request = urllib.request.Request(v["url"], headers={"User-Agent": "static-bible-site/1.0"})
@@ -68,10 +89,10 @@ def fetch():
                 data = r.read()
             if hashlib.sha256(data).hexdigest() != v["sha256"]:
                 sys.exit(f"{v['url']}: differs from the SHA-256 in config/timeline.json")
-            f.write_bytes(gzip.compress(data, 9, mtime=0))
+            f.write_bytes(gzip.compress(data, 9, mtime=0) if f.suffix == ".gz" else data)
             print("  fetched", v["file"])
             time.sleep(5)
-        raw(v)
+        pinned(v)
 
 
 # ---- the Great Events' chronologies ----------------------------------------------------------------------------------
@@ -208,6 +229,107 @@ def bible():
     return out
 
 
+def kjv():
+    books = json.loads((ROOT / "content" / "bible" / "kjv" / "text.json").read_text(encoding="utf-8"))["books"]
+    return {v["osisID"]: v["text"] for b in books for c in b["chapters"] for v in c["content"] if v["type"] == "verse"}
+
+
+def count(events):
+    """Which Bible events can be dated by counting (config/timeline-counted.json), with the verses; the rest go to Jones."""
+    cfg = json.loads(COUNTED.read_text(encoding="utf-8"))
+    by, text = {e["i"]: e for e in events}, kjv()
+    letters = lambda s: re.sub(r"\W+", " ", s).lower()  # noqa: E731
+
+    for row in cfg["steps"]:
+        e = by[f"b{row[0]}"]
+        if len(row) == 1:
+            e["c"] = {}
+            continue
+        _, start, number, ref, words = row
+        if letters(words) not in letters(text[ref]):
+            PROBLEMS.append(f"timeline-counted.json: {ref} does not say {words!r}")
+        apart = abs(e["y"] - by[f"b{start}"]["y"])
+        if abs(apart - number) > 1:
+            PROBLEMS.append(f"timeline-counted.json: {e['t']} is {apart} years from {by[f'b{start}']['t']}, not {number}")
+        e["c"] = {"f": f"b{start}", "v": [ref]}
+    for some, start, refs in cfg["around"]:
+        if not all(ref in text for ref in refs):
+            PROBLEMS.append(f"timeline-counted.json: no such verse in {refs}")
+        for x in some:
+            a, _, z = str(x).partition("-")
+            for n in range(int(a), int(z or a) + 1):
+                e = by.get(f"b{n}")
+                if e:
+                    if "c" in e:
+                        PROBLEMS.append(f"timeline-counted.json: {n} is there twice")
+                    e["c"] = {"f": f"b{start}", "v": refs, "x": 1}
+    for e in events:
+        at, steps = e, 0
+        while at.get("c"):
+            at, steps = by[at["c"]["f"]], steps + 1
+            if steps > 60 or "c" not in at:
+                PROBLEMS.append(f"timeline-counted.json: {e['t']} does not lead back to a start")
+                break
+        if "c" not in e:
+            e["k"] = "jones"
+
+
+# ---- chronologies ------------------------------------------------------------------------------------------------------
+BOOKS = {"Gen": "Gen", "Exod": "Exod", "Levit": "Lev", "Num": "Num", "Numb": "Num", "Deut": "Deut", "Iosh": "Josh", "Josh": "Josh", "Iudg": "Judg",
+         "Judg": "Judg", "Ruth": "Ruth", "1 Sam": "1Sam", "2 Sam": "2Sam", "1 King": "1Kgs", "2 King": "2Kgs", "1 Kings": "1Kgs", "2 Kings": "2Kgs",
+         "1 Chron": "1Chr", "2 Chron": "2Chr", "Ezra": "Ezra", "Nehem": "Neh", "Esth": "Esth", "Esther": "Esth", "Iob": "Job", "Job": "Job",
+         "Psal": "Ps", "Esay": "Isa", "Isa": "Isa", "Ier": "Jer", "Jer": "Jer", "Ezek": "Ezek", "Ezech": "Ezek", "Dan": "Dan", "Hos": "Hos", "Amos": "Amos",
+         "Hag": "Hag", "Zach": "Zech", "Mal": "Mal", "Mat": "Matt", "Math": "Matt", "Matth": "Matt", "Mark": "Mark", "Luk": "Luke", "Luke": "Luke",
+         "Ioh": "John", "Joh": "John", "John": "John", "Act": "Acts", "Acts": "Acts", "Rom": "Rom", "1 Cor": "1Cor", "2 Cor": "2Cor", "Gal": "Gal",
+         "Heb": "Heb", "Hebr": "Heb"}
+CITED = re.compile(r"(?<![\w.])((?:[12] )?(?:" + "|".join(sorted({b.split()[-1] for b in BOOKS}, key=len, reverse=True)) + r"))\.? (\d{1,3})\. ?(?:v|ver|vers|verse)?\.? ?(\d{1,3})(?!\d)")
+
+
+def ussher(cfg):
+    """The verses are those the paragraph itself cites, "[Gen. 5. v. 3.]"."""
+    rows, problems = timeline_ussher.paragraphs(pinned(cfg["ussher"]), cfg["ussher"])
+    PROBLEMS.extend(problems)
+    counts, out = kjv_counts(), []
+    for n, y, printed, beside, text, notes in rows:
+        refs = []
+        for m in CITED.finditer(text):
+            b = BOOKS.get(m[1])
+            if b and 0 < int(m[3]) <= counts.get((b, int(m[2])), 0):
+                refs.append(f"{b}.{m[2]}.{m[3]}")
+        out.append({"i": f"u{n}", "k": "ussher", "y": y, "t": timeline_ussher.cut(text), "n": notes or None, "v": list(dict.fromkeys(refs))[:12] or None,
+                    "m": printed if beside or "World" in printed else None, "w": beside, "p": 1 if y < 1 and refs else 2})
+    return out
+
+
+def creations(cfg):
+    """Hales's dates and the other creation dates in Easton's article Chronology, and the extremes the Britannica names."""
+    entries = json.loads((ROOT / "content" / "lexicon" / "easton" / "dictionary.json").read_text(encoding="utf-8"))
+    entries = entries if isinstance(entries, list) else next(v for v in entries.values() if isinstance(v, list))
+    article = next(e["definition"] for e in entries if e["word"] == "Chronology")
+    out = []
+    for n, (title, row) in enumerate(cfg["hales"], 1):
+        if f"| {row}" not in article:
+            PROBLEMS.append(f"Easton's table has no row {row!r}")
+        out.append({"i": f"h{n}", "k": "hales", "y": 1 - int(row.split()[-1]), "t": title, "p": 0, "q": "easton"})
+    listed = article[article.index("From Creation to 1894."):]
+    for n, name in enumerate(cfg["creations"], 1):
+        found = re.search(re.escape(name) + r", (\d),(\d{3})[;.]", listed)
+        if not found:
+            PROBLEMS.append(f"Easton's list has no {name!r}")
+            continue
+        years = int(found[1] + found[2])
+        out.append({"i": f"o{n}", "k": "creation", "y": 1894 - years + 1, "t": f"Creation: {name}", "p": 0, "q": "easton",
+                    "m": f"From Creation to 1894 … {found[0][:-1]}"})
+    page = pinned(cfg["britannica"]).decode()
+    quote = re.search(r"Des Vignoles, in the preface to his ''Chronology of Sacred History'', asserts that he collected upwards of two hundred "
+                      r"different calculations, the shortest of which reckons only (3483) years between the creation of the world and the "
+                      r"commencement of the vulgar era and the longest (6984)\.", page)
+    for n, which in ((1, "the shortest"), (2, "the longest")):
+        out.append({"i": f"o{90 + n}", "k": "creation", "y": 1 - int(quote[n]), "t": f"Creation: {which} of two hundred calculations (Des Vignoles)",
+                    "p": 0, "q": "britannica", "m": quote[0].replace("''", "")})
+    return out
+
+
 # ---- church histories in the Library ---------------------------------------------------------------------------------
 YEAR = re.compile(r"(?<!\d)(?:1[0-6]\d\d|[1-9]\d\d)(?!\d)|(?<=A\.D\. )\d\d(?!\d)|(?<=AD )\d\d(?!\d)|(?<=a\.d\. )\d\d(?!\d)")
 
@@ -331,22 +453,24 @@ def empires(cfg):
 
 def build():
     cfg = config()
-    events = bible() + empires(cfg) + world(cfg) + church(cfg)
+    events = bible()
+    count(events)
+    events += empires(cfg) + world(cfg) + church(cfg) + creations(cfg) + ussher(cfg)
     curate(events, cfg)
     if PROBLEMS:
         sys.exit("config/timeline.json:\n  " + "\n  ".join(PROBLEMS))
-    order = {k: n for n, k in enumerate(("bible", "empire", "world", "church"))}
+    order = {k: n for n, k in enumerate(t[0] for t in TRACKS)}
     events = [e for _, e in sorted(enumerate(events), key=lambda x: (order[x[1]["k"]], x[1].get("o", x[1]["y"]), x[0]))]
     events = [{k: v for k, v in e.items() if v is not None and k not in ("o", "z")} for e in events]
     OUT.mkdir(parents=True, exist_ok=True)
     data = (json.dumps(events, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
     (OUT / "events.json.gz").write_bytes(gzip.compress(data, 9, mtime=0))
-    count = {k: sum(e["k"] == k for e in events) for k in order}
+    number = {k: sum(e["k"] == k for e in events) for k in order}
     meta = {"id": "history", "type": "timeline", "name": "Timeline of the Bible and World History", "short": "Timeline", "order": 1,
-            "count": len(events), "volumes": {str(v["volume"]): f"https://www.gutenberg.org/ebooks/{v['ebook']}" for v in cfg["volumes"]},
+            "count": len(events), "tracks": [{"id": k, "name": name, "on": on} for k, name, on in TRACKS], "volumes": {str(v["volume"]): f"https://www.gutenberg.org/ebooks/{v['ebook']}" for v in cfg["volumes"]},
             **cfg["meta"]}
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"  timeline: {count}, {sum(len(e.get('v', [])) for e in events)} verse runs, {sum(len(e.get('l', [])) for e in events)} links, {len(data)} bytes")
+    print(f"  timeline: {number}, {sum(len(e.get('v', [])) for e in events)} verse runs, {sum(len(e.get('l', [])) for e in events)} links, {len(data)} bytes")
     return events
 
 

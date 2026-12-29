@@ -47,12 +47,30 @@ class TimelineTest(unittest.TestCase):
         rome = self.one("empire", "The Roman Empire")
         self.assertEqual((rome["y"], rome["e"]), (-59, 476))
 
+    def test_only_counted_years_are_on_the_bible_line(self):
+        by = {e["i"]: e for e in self.events}
+        starts = {e["t"] for e in self.events if e["k"] == "bible" and not e["c"].get("f")}
+        self.assertEqual(starts, {"Birth of Jesus", "Cyrus decrees the rebuilding of the Temple"})
+        exodus = self.one("bible", "Exodus from Egypt")
+        self.assertEqual((by[exodus["c"]["f"]]["t"], exodus["c"]["v"]), ("Construction of Solomon's Temple", ["1Kgs.6.1"]))
+        for words in ("Creation of all things", "The Great Flood begins", "Tower of Babel", "Esther is made queen"):
+            self.assertEqual(self.one("jones", words)["k"], "jones")
+
+    def test_chronologies(self):
+        creation = self.one("ussher", "IN the beginning God created Heaven and Earth")
+        self.assertEqual(creation["y"], -4003)
+        self.assertEqual(self.one("ussher", "God called Abraham out of Uz")["y"], -1920)
+        misprint = self.one("ussher", "Simeon was borne.")  # the margin has 1457 BC beside the year of the world 2247
+        self.assertEqual((misprint["y"], misprint["m"], misprint["w"]), (-1756, "1457 BC", 2247))
+        self.assertEqual(self.one("creation", "Constantinopolitan")["y"], -5508)
+        self.assertEqual(self.one("hales", "Flood")["y"], -3154)
+
     def test_every_event_is_whole(self):
         self.assertEqual(len({e["i"] for e in self.events}), len(self.events))
         for e in self.events:
-            self.assertTrue(e["t"].strip() and e["k"] in ("bible", "empire", "world", "church"), e)
+            self.assertTrue(e["t"].strip() and e["k"] in ("bible", "jones", "ussher", "hales", "creation", "empire", "world", "church"), e)
             self.assertGreaterEqual(e.get("e", e["y"]), e["y"], e)
-            if e["k"] == "bible":
+            if e["k"] in ("bible", "jones"):
                 self.assertTrue(e["v"], e)
 
     def test_links_open_something(self):

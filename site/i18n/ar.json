@@ -1463,7 +1463,15 @@
    "few": "{0} أحداث أخرى هنا",
    "many": "{0} حدثًا آخر هنا",
    "other": "{0} حدث آخر هنا"
-  }
+  },
+  "Other creation dates": "تواريخ أخرى للخلق",
+  "The older years are counted back from here. No verse ties this year to the birth of Jesus, so it is the year the chronologists give from other records.": "تُحسب السنوات الأقدم رجوعًا من هنا. لا توجد آية تربط هذه السنة بميلاد يسوع، فهي السنة التي يذكرها المؤرخون من سجلات أخرى.",
+  "The years are counted from here, forward and back.": "تُحسب السنوات من هنا إلى الأمام وإلى الوراء.",
+  "Told beside: {0}.": "يُروى إلى جانب: {0}.",
+  "Counted: {0} years after {1}.": "الحساب: {0} سنة بعد {1}.",
+  "Counted: {0} years before {1}.": "الحساب: {0} سنة قبل {1}.",
+  "The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.": "في الهامش المطبوع {0}، وهو خطأ مطبعي. السنة هنا تتبع سنة العالم المطبوعة بجانبه، {1}.",
+  "The source has:": "في المصدر:"
  },
  "books": {
   "Gen": "التكوين",

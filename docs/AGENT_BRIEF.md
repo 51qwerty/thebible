@@ -87,7 +87,7 @@ Use only the hosts the task names. If a host doesn't resolve (eBible.org, open.b
 - Work on the branch you were given. Commit small, working steps:
 
   ```bash
-  git -c commit.gpgsign=false -c user.name=josh -c user.email=59372273+51qwerty@users.noreply.github.com commit -m "<message>" 
+  git -c commit.gpgsign=false -c user.name=owner -c user.email=59372273+51qwerty@users.noreply.github.com commit -m "<message>" 
   ```
 
   End every commit message with this trailer on its own line:
@@ -98,6 +98,7 @@ Use only the hosts the task names. If a host doesn't resolve (eBible.org, open.b
 
 - Never push, tag, release, merge into `main`, change git config, rewrite history, or use `git stash` (the stack is shared). Don't bring back refs or files from before the 2026-12-14 history rewrite.
 - Don't commit `site/data/` output, scratch folders, secrets, or files over 50 MB.
+- The owner's personal name never appears in a commit (author, message or files) or in a pull request (title, description or comments). Write "the owner" or "developer lead". Book names such as Josh (Joshua) in the text and code are not the owner's name and stay as they are.
 - Commit only verified work. If a check fails, fix it or leave the task unfinished and say so.
 
 ## Report

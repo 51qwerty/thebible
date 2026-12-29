@@ -12,4 +12,9 @@ def listed_with_church_history(site):
         if header.get_attribute("aria-expanded") == "false":
             header.click()
         section = library.locator("section.group").filter(has=site.page.locator(f'button.gh[data-k="{key}"]'))
+        for _ in range(50): # language groups start minimized, so open them to see what they hold
+            closed = section.locator('button.lh2[aria-expanded="false"]')
+            if closed.count() == 0:
+                break
+            closed.first.click()
         expect(section.get_by_text(wanted[0]["name"], exact=False)).to_have_count(count)

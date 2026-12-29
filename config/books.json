@@ -2694,35 +2694,6 @@
    "cell_lines": true
   },
   {
-   "id": "robertson-james",
-   "title": "Studies in the Epistle of James",
-   "short": "James",
-   "author": "A. T. Robertson",
-   "category": "Bible history and study",
-   "format": "html",
-   "url": "https://www.gutenberg.org/cache/epub/48411/pg48411-images.html",
-   "file": "pg48411-images.html",
-   "sha256": "1d8dec7b754acb93ac1af143253d7f6cd227710509345f266bac3a9d27503188",
-   "source_url": "https://www.gutenberg.org/ebooks/48411",
-   "origin": "Digital copy: Project Gutenberg eBook 48411.",
-   "sup": true,
-   "notice": "This is the 1959 edition revised and edited by Heber F. Peacock (Broadman Press), not the wording of the first printing (1915, as Practical and Social Aspects of Christianity).",
-   "split": [
-    "h2"
-   ],
-   "page_chars": 40000,
-   "leave_out_classes": [
-    "pb"
-   ],
-   "leave_out": [
-    [
-     "Transcriber’s Notes",
-     null
-    ]
-   ],
-   "cell_lines": true
-  },
-  {
    "id": "lightfoot-colossians",
    "title": "St. Paul’s Epistles to the Colossians and to Philemon",
    "short": "Lightfoot: Colossians",

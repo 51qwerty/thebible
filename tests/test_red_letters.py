@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from convert import LETTERWORD  # noqa: E402
 from kjv_red import transfer, verses, words  # noqa: E402
+from web_red import carry  # noqa: E402
 
 BIBLES = ROOT / "content" / "bible"
 
@@ -48,6 +49,13 @@ class King(unittest.TestCase):
         red = json.loads((BIBLES / "kjv/redletter.json").read_text(encoding="utf-8"))
         spoken = [(5, range(3, 49)), (6, range(1, 35)), (7, range(1, 28))]
         self.assertEqual([f"Matt.{c}.{v}" for c, vs in spoken for v in vs if f"Matt.{c}.{v}" not in red], [])
+
+
+class Web(unittest.TestCase):
+    def test_carry(self):
+        self.assertEqual(carry(1, ["a"], ["b"]), 1)
+        self.assertEqual(carry([[1, 3]], list("abc"), list("abc")), [[1, 3]])
+        self.assertIsNone(carry([[1, 3]], list("abc"), list("xbc")))
 
 
 if __name__ == "__main__":

@@ -1286,7 +1286,15 @@
   "{0} more events here": {
    "one": "{0} acontecimiento más aquí",
    "other": "{0} acontecimientos más aquí"
-  }
+  },
+  "Other creation dates": "Otras fechas de la creación",
+  "The older years are counted back from here. No verse ties this year to the birth of Jesus, so it is the year the chronologists give from other records.": "Los años anteriores se cuentan hacia atrás desde aquí. Ningún versículo une este año con el nacimiento de Jesús; es el año que dan los cronologistas a partir de otros registros.",
+  "The years are counted from here, forward and back.": "Los años se cuentan desde aquí, hacia adelante y hacia atrás.",
+  "Told beside: {0}.": "Se narra junto a: {0}.",
+  "Counted: {0} years after {1}.": "Cálculo: {0} años después de {1}.",
+  "Counted: {0} years before {1}.": "Cálculo: {0} años antes de {1}.",
+  "The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.": "El margen imprime {0}, una errata. El año indicado aquí sigue el año del mundo impreso al lado, {1}.",
+  "The source has:": "La fuente dice:"
  },
  "books": {
   "Gen": "Génesis",

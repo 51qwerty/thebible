@@ -444,6 +444,7 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
    in every language. The four colours tell the tracks apart; the words are always in the text colour. */
 .timeline { --tl-bible: #257de0; --tl-empire: #f47230; --tl-world: #00b894; --tl-church: #6a4ce2; --tl-row: calc(2.75rem * var(--size)); }
 @media (prefers-color-scheme: dark) { .timeline { --tl-bible: #338ced; --tl-empire: #e76624; --tl-world: #00a888; --tl-church: #9887ef; } }
+.timeline [data-k] { --c: var(--muted); }
 .timeline [data-k=bible] { --c: var(--tl-bible); } .timeline [data-k=empire] { --c: var(--tl-empire); }
 .timeline [data-k=world] { --c: var(--tl-world); } .timeline [data-k=church] { --c: var(--tl-church); }
 .tlbar input[type=search] { flex: 1; min-width: 9rem; } .tlbar select { width: 7rem; } .tlbar .btn[aria-pressed=true] { background: var(--accent); color: var(--surface); }

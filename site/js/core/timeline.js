@@ -2,7 +2,8 @@
 // so that a year is always the same width and there is no hole where "year 0" would be.
 import { eraYear } from './people.js';
 
-export const TRACKS = ['bible', 'empire', 'world', 'church'];
+// The lines from top to bottom, { id, name, on }: `on` is what is shown until the reader chooses.
+export const tracksOf = (item) => item.tracks ?? ['bible', 'empire', 'world', 'church'].map((id) => ({ id, name: id, on: 1 }));
 export const ZOOMS = [0.15, 0.3, 0.6, 1.2, 2.5, 5, 10, 20, 40, 80]; // pixels for one year
 const STEPS = [1, 5, 10, 25, 50, 100, 250, 500, 1000];
 

@@ -67,7 +67,7 @@ const GROUPS = [
 ];
 // A line under the name where the name alone does not say what the thing is.
 const HINT = msgs({ strongs: 'The Hebrew or Greek word behind the English.' });
-// Other languages start collapsed so a long list stays short.
+// Which sections are grouped by language. Every language group starts collapsed, see byLanguage.
 export const OPEN_LANGS = { bible: ['en'], word: ['en', 'he', 'grc'], topic: ['en'], serm: ['en'] };
 
 export function buildLibrary(root, app) {
@@ -149,7 +149,7 @@ export function buildLibrary(root, app) {
     const out = groups.map(({ code, items }) => {
       const key = section === 'bible' ? `lang:${code}` : `lang:${section}:${code}`;
       const stored = app.S.settings.collapsed[key];
-      const closed = !filter && (stored ?? !(code === own || OPEN_LANGS[section].includes(code)));
+      const closed = !filter && (stored ?? true); // every language starts minimized until opened
       return [
         el('li', { class: 'lang' }, el('button', {
           class: 'lh2', type: 'button', dataset: { k: key }, 'aria-expanded': !closed,
@@ -200,9 +200,9 @@ export function buildLibrary(root, app) {
       if (key === 'apoc') return apocrypha(title, all);
       const its = all.filter((i) => member(i) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
       if (!its.length) return null; // an empty group tells the reader nothing
-      const closed = app.S.settings.collapsed[key] && !filter;
+      const closed = (app.S.settings.collapsed[key] ?? true) && !filter; // every section starts minimized until opened
       return el('section', { class: 'group' },
-        el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
+        el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !closed; app.save(); } },
           el('span', {}, tr(title)), el('span', { class: 'count' }, its.length)),
         closed ? null : el('ul', {}, ...(grouped || OPEN_LANGS[key] ? byLanguage(key, its) : mineFirst(its).map(row))));
     }).filter(Boolean);

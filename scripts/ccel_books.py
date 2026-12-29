@@ -93,6 +93,44 @@ BOOKS = {
     "ccel-butler-analogy": book("butler/analogy", 75, "Butler: The Analogy of Religion", "Analogy of Religion", "Joseph Butler",
         "The Analogy of Religion", "1736",
         "Joseph Butler, Anglican. A defence of natural and revealed religion, with an account of the author by Samuel Halifax.", category="Theology", depth=3),
+    # chosen by the owner 2026-12-29 from the list of further public-domain works
+    "ccel-watson-divinity": book("watson/divinity", 80, "Watson: A Body of Divinity", "Body of Divinity", "Thomas Watson",
+        "A Body of Divinity", "1692", "Thomas Watson, Puritan. Sermons on the Westminster Catechism, with a memoir compiled by C. H. Spurgeon. The edition's style was modernised by its later editor.",
+        category="Theology", skip=r"^a body of divinity$"),
+    "ccel-watson-commandments": book("watson/commandments", 81, "Watson: The Ten Commandments", "Ten Commandments", "Thomas Watson",
+        "The Ten Commandments", "1692", "Thomas Watson, Puritan, on the Ten Commandments, the law and sin, and the way of salvation.", category="Christian living"),
+    "ccel-watson-beatitudes": book("watson/beatitudes", 82, "Watson: The Beatitudes", "Beatitudes", "Thomas Watson",
+        "The Beatitudes: An Exposition of Matthew 5:1-12", "1660", "Thomas Watson, Puritan, on Matthew 5:1-12.", category="Bible history and study"),
+    "ccel-ryle-holiness": book("ryle/holiness", 83, "Ryle: Holiness", "Holiness", "J. C. Ryle",
+        "Holiness: Its Nature, Hindrances, Difficulties, and Roots", "1879", "J. C. Ryle, Anglican, on holiness (the James Clarke printing of 1952).", category="Christian living"),
+    "ccel-ryle-upper-room": book("ryle/upper_room", 84, "Ryle: The Upper Room", "Upper Room", "J. C. Ryle",
+        "The Upper Room: Being a Few Truths for the Times", "1888", "Papers and addresses by J. C. Ryle, Anglican.", category="Christian living"),
+    "ccel-spurgeon-all-of-grace": book("spurgeon/grace", 85, "Spurgeon: All of Grace", "All of Grace", "C. H. Spurgeon",
+        "All of Grace", "1886", "C. H. Spurgeon on salvation by grace, for those seeking it.", category="Christian living"),
+    "ccel-spurgeon-checkbook": book("spurgeon/checkbook", 86, "Spurgeon: Faith's Checkbook", "Faith's Checkbook", "C. H. Spurgeon",
+        "Faith's Checkbook", "1888", "C. H. Spurgeon's daily promises with short comments, a page for each month.", category="Prayer and devotion", depth=1),
+    "ccel-murray-school-of-prayer": book("murray/prayer", 87, "Murray: With Christ in the School of Prayer", "School of Prayer", "Andrew Murray",
+        "With Christ in the School of Prayer", "1885", "Andrew Murray's lessons on prayer.", category="Prayer and devotion"),
+    "ccel-bonar-way-of-peace": book("bonar/peace", 88, "Bonar: God's Way of Peace", "Way of Peace", "Horatius Bonar",
+        "God's Way of Peace", "1862", "Horatius Bonar, Church of Scotland tradition, for those anxious about their salvation.", category="Christian living"),
+    "ccel-boston-crook": book("boston/crook", 89, "Boston: The Crook in the Lot", "Crook in the Lot", "Thomas Boston",
+        "The Crook in the Lot", "1737", "Thomas Boston, Church of Scotland, on affliction and God's providence.", category="Christian living"),
+    "ccel-flavel-method-of-grace": book("flavel/grace", 90, "Flavel: The Method of Grace", "Method of Grace", "John Flavel",
+        "The Method of Grace in the Gospel Redemption", "1681", "John Flavel, Puritan. Sermons on how redemption is applied to the soul.", category="Theology"),
+    "ccel-baxter-unconverted": book("baxter/unconverted", 91, "Baxter: A Call to the Unconverted", "Call to the Unconverted", "Richard Baxter",
+        "A Call to the Unconverted to Turn and Live", "1658", "Richard Baxter's appeal to turn to God (the York printing of 1795).", category="Christian classics"),
+    "ccel-gordon-talks-jesus": book("gordon/talksjesus", 92, "Gordon: Quiet Talks About Jesus", "Quiet Talks: Jesus", "S. D. Gordon",
+        "Quiet Talks About Jesus", "1906", "S. D. Gordon's talks on the purpose, person and life of Jesus.", category="Life of Jesus"),
+    "ccel-gordon-talks-power": book("gordon/talkspower", 93, "Gordon: Quiet Talks on Power", "Quiet Talks: Power", "S. D. Gordon",
+        "Quiet Talks on Power", "1903", "S. D. Gordon's talks on spiritual power.", category="Christian living"),
+    "ccel-westcott-hebrews": book("westcott/epistlehebrews", 94, "Westcott: The Epistle to the Hebrews", "Westcott: Hebrews", "B. F. Westcott",
+        "The Epistle to the Hebrews", "1892", "B. F. Westcott's commentary on the Greek text of Hebrews. CCEL's text is a machine reading of page scans with errors, most in the Greek and the textual notes; check the printed book before quoting.",
+        category="Bible history and study"),
+    "ccel-denney-death-of-christ": book("denney/christ_death", 95, "Denney: The Death of Christ", "Death of Christ", "James Denney",
+        "The Death of Christ", "1911", "James Denney, Presbyterian, on the death of Christ in the New Testament. A modern reprint's foreword is left out.",
+        category="Theology", skip=r"^forward$"),
+    "ccel-bavinck-revelation": book("bavinck/revelation", 96, "Bavinck: The Philosophy of Revelation", "Philosophy of Revelation", "Herman Bavinck",
+        "The Philosophy of Revelation", "1909", "Herman Bavinck, Reformed. The Stone Lectures for 1908-1909.", category="Theology"),
 }
 
 
@@ -150,10 +188,22 @@ def plain(text):
     return text.replace("*", "").replace("\u2217", "*")
 
 
+def note_paragraphs(body):
+    """Put a blank line between the paragraphs of a footnote, which the parser would otherwise run into one."""
+    for note in body.iter("note"):
+        paras = [c for c in note.iter() if c.tag in ("p", "li")]
+        for p in paras[:-1]:
+            p.append(ET.Element("br"))
+            p.append(ET.Element("br"))
+
+
 def convert_book(spec_id, data):
     w = Plain(BOOKS[spec_id].get("skip"))
     w.depth = BOOKS[spec_id].get("depth", w.depth)
-    w.walk(ccel.parse(data).find("ThML.body"))
+    body = ccel.parse(data).find("ThML.body")
+    if BOOKS[spec_id]["order"] >= 80:  # a footnote of several paragraphs keeps them (books added from 2026-12-29 on)
+        note_paragraphs(body)
+    w.walk(body)
     pages = [p for p in w.pages if p["blocks"]]
     part, size, seen, out = 0, 0, collections.Counter(), []
     for n, p in enumerate(pages):

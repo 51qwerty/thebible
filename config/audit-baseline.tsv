@@ -109,6 +109,9 @@ commentary/trench-seven-churches	paragraphs joined	2	7b3db50d09af96b4
 commentary/trench-seven-churches	source not shown	32148	-
 commentary/wesley	paragraph split	14	76ab380ad82390d5
 commentary/wesley	source not shown	20862	-
+commentary/word-pictures	paragraph split	4	af5fc89b0565c689
+commentary/word-pictures	paragraphs joined	5	939d27e4adeb5939
+commentary/word-pictures	source not shown	1420	-
 dict/biblica-terms	source not shown	107080	-
 dict/easton	source not shown	136473	-
 dict/figueiredo	different	3	359b8d44580bf3ef
@@ -141,14 +144,18 @@ guide/book-barrows-companion	source not shown	16181	-
 guide/book-barton-archaeology	paragraph split	1	8fa7adbd6bbd633f
 guide/book-barton-archaeology	paragraphs joined	197	0c653835db435acf
 guide/book-barton-archaeology	source not shown	16197	-
+guide/book-baxter-directory	source not shown	3097	-
+guide/book-baxter-saints-rest	source not shown	154	-
 guide/book-calvin-institutes	paragraphs joined	33	39e3f2f2a856b711
 guide/book-cassius-dio	different	1	b2998eadea13d974
 guide/book-cassius-dio	paragraph split	316	105823ace6f42c5c
 guide/book-cassius-dio	source not shown	3571	-
+guide/book-charnock-attributes	source not shown	8931	-
 guide/book-cyropaedia	paragraph split	29	63bfcedf38e007ce
 guide/book-cyropaedia	paragraphs joined	2	fc004ec867be9c2a
 guide/book-davidson-canon	source not shown	16386	-
 guide/book-gaebelein-lord-of-glory	paragraphs joined	2	9fb19e1c17c64be6
+guide/book-gordon-ministry-spirit	source not shown	730	-
 guide/book-grant-people-palestine	paragraphs joined	16	b2d4466b35f1b89b
 guide/book-grant-people-palestine	source not shown	16761	-
 guide/book-gray-master-english-bible	paragraph split	64	3eabed513469c207
@@ -168,14 +175,17 @@ guide/book-kent-geography	paragraphs joined	29	4edfd1fb36e17934
 guide/book-kent-geography	source not shown	16151	-
 guide/book-kurtz-church-history	paragraphs joined	1	b6ad38652ab670ff
 guide/book-lawrence-presence	source not shown	124	-
+guide/book-lightfoot-colossians	source not shown	2303	-
 guide/book-luther-catechism-ja	source not shown	21	-
 guide/book-maccaffrey-catholic-church	paragraph split	504	77cfae130e081184
+guide/book-machen-paul	source not shown	459	-
 guide/book-mcafee-english-classic	source not shown	8741	-
 guide/book-mccrie-knox	paragraphs joined	1	7851440e67668bf7
 guide/book-mcfadyen-old-testament	paragraph split	57	46299280cae7be36
 guide/book-mcfadyen-old-testament	source not shown	12056	-
 guide/book-medley-church-empire	paragraph split	297	7e58cf9708ebd9e0
 guide/book-medley-church-empire	source not shown	3212	-
+guide/book-meyer-john-baptist	source not shown	268	-
 guide/book-muller-answers-to-prayer	source not shown	144	-
 guide/book-obs-en	paragraph split	2	529c38a68d21ccf0
 guide/book-obs-en	source not shown	60	-
@@ -201,6 +211,7 @@ guide/book-pullan-new-testament	paragraph split	528	b17c40491398b1e5
 guide/book-pullan-new-testament	source not shown	17371	-
 guide/book-robertson-harmony	paragraph split	3	0e728cfe99aa0e4a
 guide/book-robertson-harmony	source not shown	16049	-
+guide/book-robertson-james	source not shown	145	-
 guide/book-ryle-practical-religion	source not shown	97	-
 guide/book-salamnius-ilolaulu	paragraph split	2281	38107b826ff3038e
 guide/book-salamnius-ilolaulu	source not shown	23	-
@@ -229,7 +240,11 @@ guide/book-yonge-chosen-people	different	1	d334d8e27c0c63b7
 guide/book-yonge-chosen-people	paragraph split	60	4daf924bcdcb599c
 guide/book-yonge-chosen-people	source not shown	257	-
 guide/ccel-aquinas-summa	source not shown	39459	-
+guide/ccel-bavinck-revelation	source not shown	1115	-
+guide/ccel-baxter-unconverted	source not shown	3154	-
 guide/ccel-berkhof-nt	source not shown	3716	-
+guide/ccel-bonar-way-of-peace	source not shown	1384	-
+guide/ccel-boston-crook	source not shown	984	-
 guide/ccel-burgon-corruption	paragraph split	31	a23b40ef518ee85a
 guide/ccel-burgon-corruption	paragraphs joined	26	2cf37790df3479aa
 guide/ccel-burgon-corruption	source not shown	43924	-
@@ -246,11 +261,15 @@ guide/ccel-butler-analogy	source not shown	4812	-
 guide/ccel-deane-pseudepig	paragraph split	2	4118ff26889f700a
 guide/ccel-deane-pseudepig	paragraphs joined	3	bf5170111bf51fc3
 guide/ccel-deane-pseudepig	source not shown	14919	-
+guide/ccel-denney-death-of-christ	source not shown	13607	-
 guide/ccel-dort	source not shown	931	-
 guide/ccel-edersheim-sketches	source not shown	5230	-
 guide/ccel-edersheim-temple	paragraph split	3	f455578c804b783d
 guide/ccel-edersheim-temple	paragraphs joined	2	e315c9a99f67c4ab
 guide/ccel-edersheim-temple	source not shown	7169	-
+guide/ccel-flavel-method-of-grace	source not shown	11563	-
+guide/ccel-gordon-talks-jesus	source not shown	400	-
+guide/ccel-gordon-talks-power	source not shown	1120	-
 guide/ccel-gray-cwc	source not shown	13514	-
 guide/ccel-gray-synthetic	source not shown	315	-
 guide/ccel-heidelberg	source not shown	8150	-
@@ -276,13 +295,18 @@ guide/ccel-luther-large	source not shown	1330	-
 guide/ccel-luther-small	source not shown	1710	-
 guide/ccel-maclaren-david	source not shown	1220	-
 guide/ccel-meyer-homily	source not shown	4437	-
+guide/ccel-murray-school-of-prayer	source not shown	2964	-
 guide/ccel-oxford-helps	paragraph split	6	f6424d27f08acd42
 guide/ccel-oxford-helps	source not shown	100765	-
+guide/ccel-ryle-holiness	source not shown	6696	-
+guide/ccel-ryle-upper-room	source not shown	3665	-
 guide/ccel-schmid-theology	paragraph split	593	bea885a8f518fed9
 guide/ccel-schmid-theology	paragraphs joined	1	af96dedff52bfcdf
 guide/ccel-schmid-theology	source not shown	34294	-
+guide/ccel-spurgeon-all-of-grace	source not shown	1295	-
 guide/ccel-spurgeon-catechism	paragraph split	198	cf791861b9e9b096
 guide/ccel-spurgeon-catechism	source not shown	517	-
+guide/ccel-spurgeon-checkbook	source not shown	4409	-
 guide/ccel-spurgeon-commenting	source not shown	1628	-
 guide/ccel-tischendorf-gospels	source not shown	1901	-
 guide/ccel-tischendorf-origins	paragraph split	1	9c26bbdcc2cb7ce7
@@ -290,6 +314,11 @@ guide/ccel-tischendorf-origins	paragraphs joined	3	b6ef0a6d307f90f4
 guide/ccel-tischendorf-origins	source not shown	15745	-
 guide/ccel-torrey-holy-spirit	source not shown	1311	-
 guide/ccel-torrey-pray	source not shown	2346	-
+guide/ccel-watson-beatitudes	source not shown	8938	-
+guide/ccel-watson-commandments	source not shown	13855	-
+guide/ccel-watson-divinity	source not shown	9972	-
+guide/ccel-westcott-hebrews	paragraph split	1	fe69df804de17d61
+guide/ccel-westcott-hebrews	source not shown	1956	-
 guide/creeds	different	23	94214968078ae477
 guide/creeds	source not shown	966949	-
 guide/daily-light	paragraph split	732	9ef461febdcf8cc4

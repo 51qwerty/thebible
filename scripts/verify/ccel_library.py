@@ -88,7 +88,8 @@ def check(spec_id, spec, kind):
     whole, raw_whole = "".join(key(t) for t in texts), "".join(want.elements())
     # a paragraph the two readers cut differently is still there, whole, in the other side's running text
     missing = [p for p in want - got if p not in whole]
-    extra = [p for p in got - want if p not in raw_whole and not re.fullmatch(r"\[[^\]]{0,6}\].*", p)]
+    in_notes = "".join(key(n.replace("*", "")) for n in notes)  # the later paragraphs of a footnote of several
+    extra = [p for p in got - want if p not in raw_whole and p not in in_notes and not re.fullmatch(r"\[[^\]]{0,6}\].*", p)]
     lost = [n for n in notes if key(n.replace("*", "")) not in whole]
     print(f"{spec_id}: raw {sum(want.values())} paragraphs, {len(notes)} footnotes; missing {len(missing)}, "
           f"not in the raw file {len(extra)}, footnotes missing {len(lost)}")

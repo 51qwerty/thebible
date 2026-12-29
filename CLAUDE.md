@@ -17,8 +17,9 @@ A static Bible study site: plain ES-module JavaScript in `site/js`, inputs in `c
 
 ## Branches
 
-- Current work is on `word_lookup`, which is ahead of `main`. Start from `word_lookup` unless told otherwise.
-- In a cloud session, push your own task branch and open a pull request into `word_lookup`. This is the one exception to the brief's "never push" rule.
+- `main` is the release line. Start from `main` unless told otherwise.
+- Library materials (texts, dictionaries, sermons, timelines) go on a `content` branch; site and app changes go on an `app` branch. Both are created from `main` once the merge of the current work lands. Keep the two apart.
+- In a cloud session, push your own task branch and open a pull request into `main`. This is the one exception to the brief's "never push" rule.
 - Never push to `main`, force-push, rewrite history, or move the `stage` and `prod` tags: moving a tag deploys the site.
 - The repository uses Git's SHA-256 object format. If a tool can't clone or fetch it, stop and report that; don't convert or re-create the repository.
 

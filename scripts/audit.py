@@ -7,7 +7,7 @@
     python3 scripts/audit.py new-id --source sources/new   # a new work, before it is listed in config/audit.json
 
     python3 scripts/audit.py --jobs 4                      # several works at once
-    python3 scripts/audit.py --changed origin/word_lookup  # only what the commits since there can have changed
+    python3 scripts/audit.py --changed origin/main  # only what the commits since there can have changed
     python3 scripts/audit.py --update-baseline             # after reading the findings: record what is known
 
 It changes nothing but, with --update-baseline, config/audit-baseline.tsv. Every run writes one file per work, plus

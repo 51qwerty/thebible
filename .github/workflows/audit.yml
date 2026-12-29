@@ -2,13 +2,13 @@ name: Audit
 
 # Is what a reader sees the same as the source, or the source with a correction listed in config/errata.tsv?
 # A pull request audits the works it changed (all of them if it changes a source or an audit rule). Every push to
-# word_lookup audits everything. Nothing is published. Actions are pinned to the same commits as deploy.yml.
+# app or content audits everything. Nothing is published. Actions are pinned to the same commits as deploy.yml.
 # "Run workflow" appears in GitHub only once this file is on the default branch.
 
 on:
   pull_request:
   push:
-    branches: [word_lookup]
+    branches: [app, content]
   workflow_dispatch:
 
 permissions:

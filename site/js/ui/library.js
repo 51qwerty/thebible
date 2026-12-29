@@ -200,9 +200,9 @@ export function buildLibrary(root, app) {
       if (key === 'apoc') return apocrypha(title, all);
       const its = all.filter((i) => member(i) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
       if (!its.length) return null; // an empty group tells the reader nothing
-      const closed = app.S.settings.collapsed[key] && !filter;
+      const closed = (app.S.settings.collapsed[key] ?? true) && !filter; // every section starts minimized until opened
       return el('section', { class: 'group' },
-        el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !app.S.settings.collapsed[key]; app.save(); } },
+        el('button', { class: 'gh', type: 'button', dataset: { k: key }, 'aria-expanded': !closed, onclick: () => { app.S.settings.collapsed[key] = !closed; app.save(); } },
           el('span', {}, tr(title)), el('span', { class: 'count' }, its.length)),
         closed ? null : el('ul', {}, ...(grouped || OPEN_LANGS[key] ? byLanguage(key, its) : mineFirst(its).map(row))));
     }).filter(Boolean);

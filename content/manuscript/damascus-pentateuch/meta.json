@@ -1,0 +1,12 @@
+{
+ "id": "damascus-pentateuch",
+ "type": "manuscript",
+ "name": "Damascus Pentateuch (10th century), Torah",
+ "short": "Damascus",
+ "lang": "he",
+ "order": 0.2,
+ "description": "The five books of Moses in Hebrew with vowels, accents and masoretic notes. It begins at Genesis 9:26, and a leaf with Exodus 18:1–23 is missing. About one page in eight was read to place it; pages marked \"about\" are estimates to the chapter.",
+ "license": "Public domain",
+ "attribution": "The National Library of Israel. \"Ktiv\" Project. From the Internet Archive.",
+ "source_url": "https://archive.org/details/damascus-codex-torah-ms-sassoon-507-images"
+}

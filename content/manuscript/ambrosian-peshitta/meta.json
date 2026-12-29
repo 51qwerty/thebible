@@ -1,0 +1,12 @@
+{
+ "id": "ambrosian-peshitta",
+ "type": "manuscript",
+ "name": "Ambrosian Peshitta: the Syriac Old Testament (facsimile, 1876)",
+ "short": "Peshitta OT",
+ "lang": "syr",
+ "order": 7,
+ "description": "A Syriac Old Testament of about the 6th or 7th century, with books the Protestant Old Testament leaves out. Chapters are from the heading of each page, so they are approximate: a page may begin or end part way through one.",
+ "license": "Public domain",
+ "attribution": "Translatio Syra Pescitto Veteris Testamenti ex codice Ambrosiano, ed. A. M. Ceriani (Milan, 1876). Scan: Princeton Theological Seminary Library, Internet Archive.",
+ "source_url": "https://archive.org/details/translatiosyrape12unse"
+}

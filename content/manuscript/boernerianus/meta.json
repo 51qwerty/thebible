@@ -1,0 +1,12 @@
+{
+ "id": "boernerianus",
+ "type": "manuscript",
+ "name": "Codex Boernerianus: Paul's letters in Greek and Latin (facsimile, 1909)",
+ "short": "Boernerianus",
+ "lang": "grc",
+ "order": 4.5,
+ "description": "A 9th century copy of Paul's letters in Greek, with Latin written between the lines. Chapters are from the notes pencilled at the top of the pages, so they are approximate. Some passages are missing from the manuscript.",
+ "license": "Public domain",
+ "attribution": "Der Codex Boernerianus, photographic facsimile with a preface by A. Reichardt (Leipzig, 1909). Scan: University of Toronto, Internet Archive.",
+ "source_url": "https://archive.org/details/dercodexboerneri00reic"
+}

@@ -372,6 +372,9 @@ def shards(out, items):
             have = {f: (out / "people" / i / f).read_bytes() for f in _files(out / "people" / i)}
             if have != want:
                 errors.append(f"{name}: the files differ from content/: {sorted(set(want) ^ set(have))[:5]}")
+        elif m["type"] == "timeline":
+            if (out / "timeline" / i / "events.json.gz").read_bytes() != (m["_dir"] / "events.json.gz").read_bytes():
+                errors.append(f"{name}: events.json.gz differs from content/")
         elif r.get("features", {}).get("articles"):
             want = json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes()))
             folder = out / "articles" / i
@@ -417,7 +420,7 @@ def source_audits():
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek", "tyndale", "ccel_daily", "people"):
+    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek", "tyndale", "ccel_daily", "people", "timeline"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

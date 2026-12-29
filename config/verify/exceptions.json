@@ -20,5 +20,6 @@
  {"item": "diodati", "match": "'della visione\\.'", "reason": "The end of the same title, after its cross-reference."},
  {"item": "ulb-ilo", "match": "'Para iti panguloen ti musiko; naisimpa iti estilo ", "reason": "The title of Psalm 9, set as a plain paragraph."},
  {"item": "ulb-ilo", "match": "'Maikapat a Libro\\. Kararag ni Moises", "reason": "The book division and title of Psalm 90, set as a plain paragraph."},
- {"item": "ulb-ilo", "match": "'Matthew 20: 1", "reason": "A reference line typed before Matthew 20:1; not Scripture."}
+ {"item": "ulb-ilo", "match": "'Matthew 20: 1", "reason": "A reference line typed before Matthew 20:1; not Scripture."},
+ {"item": "fbv", "match": "Psalm 42 and 43 were originally one psalm", "count": 1, "reason": "An editor's note standing before verse 1 of Psalm 43 in eBible's engfbv file. It is a note, not verse text or a psalm title, so it is not shown."}
 ]

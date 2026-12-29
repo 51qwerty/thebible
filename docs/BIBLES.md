@@ -57,6 +57,16 @@ Researched on 2026-12-16. Imported since: Danish OT 1871, NT 1907; French Louis 
 | Finnish | Biblia, 1776 | PD, [CrossWire `finbiblia.conf`](https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz) | 78 books; 35,445 v | [scrollmapper `fi/FinBiblia`](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fi/FinBiblia) | JSON | Yes: note 12. **Imported 2026-12-23 as `finbiblia1776`**; note 18 |
 | French NT | Synodale, 1921 (with Psalms) | PD, [CrossWire `fresynodale1921.conf`](https://crosswire.org/ftpmirror/pub/sword/raw/mods.d.tar.gz) | 28 books; 10,418 v | [scrollmapper `fr/FreSynodale1921`](https://github.com/scrollmapper/bible_databases/tree/59b18c5af5845728c275d5b7178ad0d024172b1f/sources/fr/FreSynodale1921) | JSON | Yes: note 14. **Imported 2026-12-22 as `synodale1921`** |
 
+## Modern English versions from eBible.org (2026-12-28)
+
+Imported with `scripts/sources.py` from the fragment `config/sources.d/EN-01.json`; the fragment holds each license, both labels where two sources differ, and the SHA-256 of each zip. NASB, NIV and ESV are under copyright and are not held.
+
+| id | Text | License | Verses stored | Notes |
+|---|---|---|---:|---|
+| `msb` | Majority Standard Bible | Public domain | 31,098 | Psalm titles are inside verse 1. |
+| `lsv` | Literal Standard Version | CC BY-SA 4.0 | 31,102 | Psalm titles are inside verse 1. The publisher's inline `[[or ...]]` readings stay in the verses. |
+| `fbv` | Free Bible Version | CC BY-SA 4.0 | 31,087 | 117 titles above the psalms (116 and the "Aleph" heading of Psalm 119), and footnotes. Speaker labels in the Song of Songs and the other letter headings of Psalm 119 are not part of the verses. The note before Psalm 43:1 is not shown. |
+
 ## Importing
 
 - **USFX:** download the file from eBible.org, then use `python3 scripts/admin.py add bible --id ID --file FILE.xml`. No new code is needed.

@@ -34,7 +34,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist", "people")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist", "people", "timeline")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -679,6 +679,16 @@ def build_people(m):
     return public(m, h=h.hexdigest()[:8], shard=m["shard"], count=m["count"])
 
 
+def build_timeline(m):
+    """timeline/<id>/events.json.gz: the timeline's events (scripts/timeline.py), copied byte for byte."""
+    data = (m["_dir"] / "events.json.gz").read_bytes()
+    folder = OUT / "timeline" / m["id"]
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "events.json.gz").write_bytes(data)
+    ALL.update(gzip.decompress(data))
+    return public(m, h=hashlib.sha1(gzip.decompress(data)).hexdigest()[:8], count=m["count"], volumes=m["volumes"])
+
+
 def build_manuscript(m):
     h, extra = hashlib.sha1(), {}
     f = m["_dir"] / "images.json"
@@ -1145,6 +1155,8 @@ def main(argv=None):
             r = build_wordlist(m)
         elif t == "people":
             r = build_people(m)
+        elif t == "timeline":
+            r = build_timeline(m)
         elif m.get("kind") == "articles":
             r = build_articles(m)
         elif words(m):

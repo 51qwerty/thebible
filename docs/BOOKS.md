@@ -171,3 +171,17 @@ shown that way.
 
 Left out for now: Stoughton's *Ecclesiastical History of England* (only two of five volumes found in GITenberg) and
 missions outside the Near East (no suitable transcription picked yet).
+
+## Added 2026-12-29: missions and church history
+
+John G. Paton, volumes 2 and 3, joined volume 1, and 17 works were added under Church history. All are GITenberg copies of Project Gutenberg transcriptions, which Gutenberg's catalogue marks public domain in the USA. Every work was published before 1931. Status outside the US was not checked.
+
+Left out, as the digital edition's own or not part of the work (`leave_out` and `ends_with` in `config/books.json`):
+
+- transcribers' opening and closing notes;
+- in M'Cheyne, a modern reprint's preface and table of contents, whose rights were not checked;
+- in Dallmann's John Hus, the advertisements at the end.
+
+Page numbers in the text of Paton volume 1 are also gone now. Publishers' advertisements in Paton's volumes are kept. Mitchell's margin notes stand before their paragraphs (`margin_notes`).
+
+The text audit found no changed words. The differences recorded in `config/audit-baseline.tsv` are paragraph breaks (mostly verse, tables and contents lists) and the omissions above.

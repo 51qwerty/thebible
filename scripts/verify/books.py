@@ -95,6 +95,12 @@ def raw_text(b):
     t = re.sub(r'<(p|td) class="pagenum">.*?</\1>', " ", t, flags=re.S)
     t = re.sub(r"<span[^>]*class=\s*[\"'][^\"']*\bpagenum\d*\b[^>]*>(?:(?!</?span).|<span[^>]*>.*?</span>)*</span>", "", t, flags=re.S)
     t = re.sub(r"<([pP]|[hH]\d|center)\b[^>]*>(?:\s|<[^>]*>)*(E-text prepared|Produced by|This eBook was produced)(?:(?!</\1>).)*</\1>", " ", t, flags=re.S)
+    if b.get("margin_notes"):  # a note printed in the margin is shown in front of its paragraph, so compare it there
+        mark = rf'<span class="{b["margin_notes"]}">(.*?)</span>'
+        pieces = re.split(r"(?=<p\b)|(?<=</p>)", t)
+        t = "".join(" ".join(["", *re.findall(mark, x, re.S), re.sub(mark, "", x, flags=re.S)]) if x.startswith("<p") else x
+                    for x in pieces)
+    t = re.sub(r"<b>Produced by\b.*?</b>", " ", t, flags=re.S)  # a credit line set in the header's own preformatted block
     for name in b.get("leave_out_classes", []):
         t = re.sub(rf"<(span|div|small)\b[^>]*class=\s*[\"']{name}[\"'][^>]*>.*?</\1>", "", t, flags=re.S)
     if b.get("braces"):
@@ -114,14 +120,6 @@ def converted(b):
     return " ".join(out)
 
 
-def without(want, sections):
-    """The letters of a book without the sections listed in "leave_out"."""
-    for first, stop in sections:
-        i = want.index(letters(first))
-        want = want[:i] + want[want.index(letters(stop), i + len(letters(first))) if stop else len(want):]
-    return want
-
-
 def main():
     bad = 0
     for b in json.loads((ROOT / "config/books.json").read_text(encoding="utf-8"))["books"]:
@@ -129,18 +127,18 @@ def main():
         if b.get("volumes"):
             files = [{**{k: v for k, v in b.items() if k != "volumes"}, **v, "id": f"{b['id']}-{n}"}
                      for n, v in enumerate(b["volumes"], 1)]
-        texts = []
-        for f in files:  # a volume may leave out sections of its own
-            t = letters(raw_text(f))
-            if f is not b:
-                t = without(t, f.get("leave_out", []))
-            texts.append(t)
-        want, got = "".join(texts), letters(converted(b))
+        wants = []
+        for f in files:  # what is left out, and where a book ends, is said for each file
+            one = letters(raw_text(f))
+            for first, stop in f.get("leave_out", []):
+                i = one.index(letters(first))
+                one = one[:i] + one[one.index(letters(stop), i + len(letters(first))) if stop else len(one):]
+            if f.get("ends_with"):
+                one = one[:one.rindex(letters(f["ends_with"])) + len(letters(f["ends_with"]))]
+            wants.append(one)
+        want, got = "".join(wants), letters(converted(b))
         if any(f["format"] == "txt" for f in files):  # a sidenote standing alone becomes a heading, so the word "Sidenote" is not compared
             want, got = want.replace("sidenote", ""), got.replace("sidenote", "")
-        want = without(want, b.get("leave_out", []))
-        if b.get("ends_with"):
-            want = want[:want.rindex(letters(b["ends_with"])) + len(letters(b["ends_with"]))]
         if b["format"] == "glossary":  # the pages are by first letter, so compare the pieces, not the order of the whole
             want, got = "".join(sorted(want)), "".join(sorted(got))
         if want == got:

@@ -252,6 +252,15 @@ def tei(text):
     return re.sub(r'<span\s+class=\s*"tei\s+tei-noteref"><span\s[^>]*>([^<]*)</span></span>', r"<sup>\1</sup>", text)
 
 
+def margin_notes(part, name):
+    """Each <span class=name> inside a paragraph is moved to a small heading in front of that paragraph."""
+    note = re.compile(rf'(?s)<span class="{name}">(.*?)</span>')
+
+    def move(m):
+        return "".join(f"<h6>{x}</h6>" for x in note.findall(m[0])) + note.sub("", m[0])
+    return re.sub(r"(?s)<p\b[^>]*>.*?</p>", move, part)
+
+
 def html_blocks(text, b):
     page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()),
                 b.get("cell_paragraphs", False))
@@ -264,6 +273,11 @@ def html_blocks(text, b):
         part = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", part)
     if b.get("braces"):  # printed page numbers written as {99}
         part = re.sub(r"\{(?:\d+|[ivxl]+)\}", "", part)
+    if b.get("sup_class"):  # a footnote's number is a link set as superscript by the style sheet, marked by this class
+        part = re.sub(rf'(<a\b[^<>]*?class="{b["sup_class"]}"[^<>]*>)\s*([^<]*?)\s*</a>', r"\1<sup>\2</sup></a>", part)
+        page.sup = True
+    if b.get("margin_notes"):  # notes printed in the margin stand before their paragraph, not inside its sentences
+        part = margin_notes(part, b["margin_notes"])
     page.feed(part)
     page.close()
     page.flush()
@@ -282,6 +296,8 @@ def text_blocks(text, b):
         if not para.strip():
             continue
         plain = re.sub(r"_([^_]+)_", r"\1", para)  # _words_ are the transcriber's mark for italics
+        if b.get("italic_marks"):  # italics that run over several paragraphs leave a lone mark at each end
+            plain = plain.replace("_", "")
         joined = " ".join(plain.split())
         if b.get("no_spaces"):  # Japanese: a line break inside a sentence is not a space, and U+3000 is a character
             joined = re.sub(r"(?<=[^\x00-\x7f])\n(?=[^\x00-\x7f])", "", plain)

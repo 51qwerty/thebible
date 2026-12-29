@@ -1624,16 +1624,12 @@
   },
   {
    "id": "paton-autobiography",
-   "title": "John G. Paton, Missionary to the New Hebrides, volume 1",
+   "title": "John G. Paton, Missionary to the New Hebrides",
    "short": "Paton",
    "author": "John G. Paton",
    "year": "1889",
    "category": "Christian classics",
    "format": "html",
-   "repo": "John-G-Paton-Missionary-to-the-New-Hebrides-first-part-b-An-autobiography_71542",
-   "commit": "14230adf1e181a7cb4c9eabb77b2961fcaf4c7c7",
-   "file": "71542-h/71542-h.htm",
-   "sha256": "e396fa716b81545e58bb3a27dc762c870abf67cad948d9cde49ece71e29d8505",
    "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
    "warning": "Written in the 1800s; its language about island peoples is of its time.",
    "split": [
@@ -1641,7 +1637,55 @@
     "h3"
    ],
    "page_chars": 40000,
-   "cell_lines": true
+   "cell_lines": true,
+   "origin": "Digital copy: GITenberg, volumes 1 to 3 (Project Gutenberg 71542, 75800 and 74994).",
+   "source_url": "https://www.gutenberg.org/ebooks/71542",
+   "volumes": [
+    {
+     "repo": "John-G-Paton-Missionary-to-the-New-Hebrides-first-part-b-An-autobiography_71542",
+     "commit": "14230adf1e181a7cb4c9eabb77b2961fcaf4c7c7",
+     "file": "71542-h/71542-h.htm",
+     "sha256": "e396fa716b81545e58bb3a27dc762c870abf67cad948d9cde49ece71e29d8505",
+     "path": "books/paton-autobiography.htm.gz",
+     "pageno": true,
+     "label": "Volume 1"
+    },
+    {
+     "repo": "John-G-Paton-missionary-to-the-New-Hebrides-volume-2-of-3-b-An-autobiography-edited-by-his-br__75800",
+     "commit": "2c168d87484cb80ed435efa9b99b1c79bd2a7858",
+     "file": "75800-h/75800-h.htm",
+     "sha256": "32ea2b0d2d9d3b05a609377f96672ea30996fe18dd84391f54b3f84cc0309824",
+     "label": "Volume 2",
+     "leave_out": [
+      [
+       "TRANSCRIBER’S NOTE",
+       "NEW AND CHEAPER EDITION ILLUSTRATED."
+      ],
+      [
+       "TRANSCRIBER’S NOTE",
+       null
+      ]
+     ]
+    },
+    {
+     "repo": "John-G-Paton-missionary-to-the-New-Hebrides-volume-3-of-3-b-An-autobiography-with-a-historica__74994",
+     "commit": "4cd7ce0a7091ae3ca06920b2a031a1b4301d3eb2",
+     "file": "74994-h/74994-h.htm",
+     "sha256": "ac6a1f3716faf91801247b0d06fd51ffac15265646b696e1ffaa9cc8b9d9f9be",
+     "label": "Volume 3",
+     "pageno": true,
+     "leave_out": [
+      [
+       "Transcriber’s Note:",
+       "Æt. 70."
+      ],
+      [
+       "TRANSCRIBER’S NOTES",
+       null
+      ]
+     ]
+    }
+   ]
   },
   {
    "id": "brainerd-life",
@@ -2552,6 +2596,392 @@
    ],
    "origin": "Digital copy: GITenberg, 2 volumes (config/books.json names each repository and commit).",
    "source_url": "https://github.com/GITenberg/History-Of-The-Missions-Of-The-American-Board-Of-Commissioners-For-Foreign-Missions-To-The-Or__18930/tree/5b4367ea16a6e013258345c30bf14bf84c6a1ce7"
+  },
+  {
+   "id": "livingstone-slessor",
+   "title": "Mary Slessor of Calabar, Pioneer Missionary",
+   "short": "Mary Slessor",
+   "author": "W. P. Livingstone",
+   "year": "1915",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. A Scottish missionary in Nigeria. Its language about African peoples is of its time.",
+   "repo": "Mary-Slessor-of-Calabar-Pioneer-Missionary_8906",
+   "commit": "f9efe9a39e34c9ee528eb1aafa4ff6cfad10858a",
+   "file": "8906-8.txt",
+   "sha256": "e3448c298034bf1b06ff2d466533da9ec8ba47dbcd3384e4bcc573e8882e92de",
+   "italic_marks": true,
+   "format": "txt",
+   "page_chars": 40000,
+   "heading": "(FIRST|SECOND|THIRD|FOURTH|FIFTH) PHASE|[IVXL]+\\. [A-Z][^a-z]*(Box)?"
+  },
+  {
+   "id": "smith-carey",
+   "title": "The Life of William Carey, Shoemaker and Missionary",
+   "short": "Carey",
+   "author": "George Smith",
+   "year": "1885",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included. Words in {braces} were added by the transcriber.",
+   "warning": "Church history, not Scripture. Carey in India. Its language about other peoples and religions is of its time.",
+   "repo": "The-Life-of-William-Carey-Shoemaker--amp--Missionary_2056",
+   "commit": "b6e149c21f44e162c69477ef2664f58fc4715a3b",
+   "file": "2056-h/2056-h.htm",
+   "sha256": "63b910374fe9c41722ed57469a5355982b7bc23788587575aa30e352b468d433",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "leave_out": [
+    [
+     "{Note from the preparer of this etext: I have had to insert a view comments mainly in regards to adjustments to fonts to allow for some of the characters in the Indian names; you will find any of my own notes enclosed in these brackets—{}. I have also renumbered the footnotes and placed them at the end of this e-text, removing them from within the document where they fell at the end of each corresponding page.}",
+     "The Life of William Carey,"
+    ]
+   ]
+  },
+  {
+   "id": "fagg-south-china",
+   "title": "Forty Years in South China: The Life of Rev. John Van Nest Talmage, D.D.",
+   "short": "Talmage",
+   "author": "John Gerardus Fagg",
+   "year": "1894",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. A missionary at Amoy. Its language about other peoples and religions is of its time.",
+   "repo": "Forty-Years-in-South-ChinaThe-Life-of-Rev.-John-Van-Nest-Talmage-D.D._11754",
+   "commit": "23d2b9823df041cb0858e915d701933d18770a1f",
+   "file": "11754.txt",
+   "sha256": "1e95ce9c2c390db9d8f0490a9e352ba66d1e66c3fd2e41c8dd6c347f448d0ba4",
+   "format": "txt",
+   "page_chars": 40000,
+   "heading": "PREFACE\\.|INTRODUCTION\\.|APPENDIX\\.|[IVXL]+\\. [A-Z][^a-z]*"
+  },
+  {
+   "id": "talmage-amoy",
+   "title": "History and Ecclesiastical Relations of the Churches of the Presbyterial Order at Amoy, China",
+   "short": "Amoy",
+   "author": "John Van Nest Talmage",
+   "year": "1863",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. An argument, from one side, about how the churches at Amoy should be governed.",
+   "repo": "History-and-Ecclesiastical-Relations-of-the-Churches-of-the-Presbyterial-Order-at-Amoy-China_17002",
+   "commit": "b06e2a009d6c3ada97b18f39c769960eb5d86e6c",
+   "file": "17002-h/17002-h.htm",
+   "sha256": "1dbda757f4aa838e20a84f1c8df46134ac3b2c165ceef087d3dd49e0d9767bd3",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2",
+    "h3"
+   ]
+  },
+  {
+   "id": "underwood-korea",
+   "title": "Fifteen Years Among the Top-Knots; or, Life in Korea",
+   "short": "Korea",
+   "author": "Lillias H. Underwood",
+   "year": "1904",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. A medical missionary in Korea. Its language about other peoples and religions is of its time.",
+   "repo": "Fifteen-Years-Among-the-Top-Knots-Life-in-Korea_50609",
+   "commit": "bc0ad37d0736e00d02b297f58d051b2559979818",
+   "file": "50609-h/50609-h.htm",
+   "sha256": "301964d8829f6d29865ca6c214ca1deff28ea4ff01093fdbeb751771f43ad2db",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "sup_class": "fnanchor",
+   "leave_out": [
+    [
+     "Transcriber's Note:",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "kennedy-benares",
+   "title": "Life and Work in Benares and Kumaon, 1839-1877",
+   "short": "Benares",
+   "author": "James Kennedy",
+   "year": "1884",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. A missionary in India, including the Mutiny of 1857. Its language about other peoples and religions is of its time.",
+   "repo": "Life-and-Work-in-Benares-and-Kumaon-1839-1877_24416",
+   "commit": "e99703278de727c8cd0d1dbf367ffd789117ba30",
+   "file": "24416-h/24416-h.htm",
+   "sha256": "67ec6aa8a21064cb323284bf7230f0883643f13741f484f3381d5b1a652e8dc1",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "leave_out": [
+    [
+     "[Transcriber's Note: In the original source edition, most odd-numbered page headers consisted of a short phrase describing the material below. These page headers have been incorporated into the text as sidenotes.]",
+     "UNION CHURCH, RANEE KHET."
+    ],
+    [
+     "[Transcriber's Note: The following typographical errors from the original edition have been corrected.",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "judson-life",
+   "title": "The Life of Adoniram Judson",
+   "short": "Judson",
+   "author": "Edward Judson",
+   "year": "1883",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. A Baptist missionary in Burma. Its language about other peoples and religions is of its time.",
+   "repo": "The-life-of-Adoniram-Judson_70894",
+   "commit": "00e7eac3f9cad0bb92b2e377455a7f7db2b7521a",
+   "file": "70894-h/70894-h.htm",
+   "sha256": "c5e79bde065ffebf4632ff34b94aec926b658436119bfbd210fa678d7d634eb9",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "sup": true,
+   "pageno": true,
+   "leave_out": [
+    [
+     "Transcriber’s Note:",
+     "THE LIFE OF ADONIRAM JUDSON"
+    ],
+    [
+     "Transcriber’s Note",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "yonge-patteson",
+   "title": "Life of John Coleridge Patteson, Missionary Bishop of the Melanesian Islands",
+   "short": "Patteson",
+   "author": "Charlotte M. Yonge",
+   "year": "1874",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. An Anglican bishop in the Pacific. Its language about island peoples is of its time.",
+   "repo": "Life-of-John-Coleridge-Patteson---Missionary-Bishop-of-the-Melanesian-Islands_4952",
+   "commit": "1f7a4adde11bee428df5a5a3c920247223ed3a91",
+   "file": "4952-h/4952-h.htm",
+   "sha256": "d03fe8f439ad994cf87d09fb607053bd0bff1812734aec83a420fc7e03e47d7c",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "leave_out": [
+    [
+     "Transcriber's note: This Etext of the Life of John Coleridge Patteson: Missionary Bishop of the Melanesian Islands, by Charlotte Mary Yonge was prepared by Sandra Laythorpe and others. More information about the history of the Anglican Church may be found at Project Canterbury A web page for Charlotte M Yonge may be found at www.menorot.com/cmyonge.htm.",
+     "CONTENTS"
+    ]
+   ]
+  },
+  {
+   "id": "yonge-pioneers",
+   "title": "Pioneers and Founders, or Recent Workers in the Mission Field",
+   "short": "Pioneers",
+   "author": "Charlotte M. Yonge",
+   "year": "1874",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. Lives of Protestant missionaries. Its language about other peoples and religions is of its time.",
+   "repo": "Pioneers-and-Foundersor-Recent-Workers-in-the-Mission-field_19308",
+   "commit": "9e7d3b67e1ff4eab6e26abd3211afeca2b7f2ecf",
+   "file": "19308-h/19308-h.htm",
+   "sha256": "d764fe077a5f1bfbebda78e9329b275137ac8cd993b946b1410e3a16d5f91408",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ]
+  },
+  {
+   "id": "killen-ancient-church",
+   "title": "The Ancient Church: Its History, Doctrine, Worship, and Constitution",
+   "short": "Ancient Church",
+   "author": "W. D. Killen",
+   "year": "1859",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. The first three centuries, by an Irish Presbyterian who argues for Presbyterian church government.",
+   "repo": "The-Ancient-ChurchIts-History-Doctrine-Worship-and-Constitution_16700",
+   "commit": "8d4ea62f76fcb777862d9d1e6edc70c29fc49969",
+   "file": "16700-8.txt",
+   "sha256": "0fd4089bc88c8129b4563c30cdfb76554ff11c9635eeda28fa24b5f1e29242da",
+   "format": "txt",
+   "page_chars": 40000,
+   "heading": "PERIOD [IVX]+\\.?|SECTION [IVX]+\\.|CHAPTER [IVX]+\\.?|PREFACE\\.|PREFATORY NOTE\\."
+  },
+  {
+   "id": "ayer-source-book",
+   "title": "A Source Book for Ancient Church History",
+   "short": "Source Book",
+   "author": "Joseph Cullen Ayer",
+   "year": "1913",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. Early documents in English translation, with the editor’s introductions.",
+   "repo": "A-Source-Book-for-Ancient-Church-History_24979",
+   "commit": "cea252923ce191e6508228c34127a2a5b4359d9b",
+   "file": "24979-h/24979-h.html",
+   "sha256": "09af19a944a036e7d9d9a8cfe328557e01a421f2910589a7518f7f6832d3393c",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2",
+    "h3",
+    "h4"
+   ],
+   "tei": true
+  },
+  {
+   "id": "mitchell-scottish-reformation",
+   "title": "The Scottish Reformation",
+   "short": "Scottish Reformation",
+   "author": "Alexander F. Mitchell",
+   "year": "1900",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included. The notes printed in the margin stand before their paragraphs.",
+   "warning": "Church history, not Scripture. By a Scottish Presbyterian historian.",
+   "repo": "The-Scottish-ReformationIts-Epochs-Episodes-Leaders-and-Distinctive-Characteristics_22023",
+   "commit": "37efdfe9ea47a02b395afd744d5621b554378f86",
+   "file": "22023-h/22023-h.htm",
+   "sha256": "6244d54cf5f31648a58d6ed517f960700e71ab7a995666f3eeec038a1d347df0",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "margin_notes": "sidenote"
+  },
+  {
+   "id": "smiles-huguenots",
+   "title": "The Huguenots in France",
+   "short": "Huguenots",
+   "author": "Samuel Smiles",
+   "year": "1903",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. French Protestants after 1685, written from a Protestant standpoint.",
+   "repo": "The-Huguenots-in-France_26524",
+   "commit": "8b92ec81a52b5e7a90ce004eeeac2f7018d0b899",
+   "file": "26524-h/26524-h.htm",
+   "sha256": "e2230e7048842352cbaf852ba13450c9460293cf24fe32a71638eee458aacc38",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "leave_out": [
+    [
+     "Transcriber's note: Obvious printer's errors have been corrected, all other inconsistencies are as in the original. The author's spelling has been maintained.",
+     "THE HUGUENOTS IN FRANCE"
+    ]
+   ]
+  },
+  {
+   "id": "dallmann-hus",
+   "title": "John Hus: A Brief Story of the Life of a Martyr",
+   "short": "John Hus",
+   "author": "William Dallmann",
+   "year": "1915",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. By a Lutheran writer, sharply critical of Rome.",
+   "repo": "John-HusA-brief-story-of-the-life-of-a-martyr_26129",
+   "commit": "9205f509ac16a1d5386292d1f721f5ba30655f7e",
+   "file": "26129-h/26129-h.htm",
+   "sha256": "0cfc19d3aaa603387e3e347304df3c02a6fb2904f682c10f3cb772fbcf0e7ddc",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "ends_with": "Luther's reformation brought liberty for Church and State, and to him we owe it that men like Hus can no longer be burned."
+  },
+  {
+   "id": "lee-journal",
+   "title": "Religious Experience and Journal of Mrs. Jarena Lee",
+   "short": "Jarena Lee",
+   "author": "Jarena Lee",
+   "year": "1849",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. A woman’s own account of her call to preach in the African Methodist Episcopal Church.",
+   "repo": "Religious-Experience-and-Journal-of-Mrs-Jarena-Lee-Giving-an-Account-of-Her-Call-to-Preach-th__66953",
+   "commit": "4f38f0b72135fb52f22a928f0a36a681a4ff8fcd",
+   "file": "66953-h/66953-h.htm",
+   "sha256": "8d3532107b5d3b60bf63f4e79764bb3a3f6967c9715756290bb7d94cc0e5da92",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2"
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "pierson-muller",
+   "title": "George Müller of Bristol, and His Witness to a Prayer-Hearing God",
+   "short": "George Müller",
+   "author": "Arthur T. Pierson",
+   "year": "1899",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. The life of the founder of the Bristol orphan houses.",
+   "repo": "George-M-ller-of-Bristol--13-And-His-Witness-to-a-Prayer-Hearing-God_26522",
+   "commit": "038be567cb03b0b9a88abc0fb15774976a424074",
+   "file": "26522-h/26522-h.htm",
+   "sha256": "2c8132e305b8525e22c0e907eb1357e98521289aa1764ed44293d3b9ca2802bb",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2",
+    "h3"
+   ]
+  },
+  {
+   "id": "bonar-mcheyne",
+   "title": "The Biography of Robert Murray M’Cheyne",
+   "short": "M’Cheyne",
+   "author": "Andrew A. Bonar",
+   "year": "1844",
+   "category": "Church history",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations are not included.",
+   "warning": "Church history, not Scripture. The memoir of a minister of the Church of Scotland.",
+   "repo": "The-Biography-of-Robert-Murray-M-Cheyne_15251",
+   "commit": "6c701c8266dafab2a2d12e6b36a1da8c77bf0268",
+   "file": "15251-h/15251-h.htm",
+   "sha256": "af8dd9700ef9f96810d029d75e91e2d7cd35de715ae7070af91984f34e5fc43b",
+   "format": "html",
+   "page_chars": 40000,
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "leave_out": [
+    [
+     "Table of Contents",
+     "CHAPTER I."
+    ],
+    [
+     "TRANSCRIBER'S NOTE:",
+     "[1] He says of him on another occasion, June 8, 1834: \"A man greatly beloved of whom the world was not worthy.\" \"An apostolic man.\" His own calm deep holiness, resembled in many respects Mr. Martin's daily walk."
+    ]
+   ]
   },
   {
    "id": "baxter-saints-rest",

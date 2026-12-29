@@ -90,6 +90,12 @@ def prepare(root):
         node.kids = kept
 
     walk(root)
+    for table in (x for x in every(root) if x.tag == "table"):  # columns of running text, not figures
+        cells = [x for x in every(table) if x.tag == "td"]
+        if any(sum(k.tag == "p" for k in elements(c)) > 1 for c in cells):
+            for x in every(table):
+                if x.tag in ("tr", "td"):
+                    x.tag = "div"  # each paragraph stays a paragraph, left column then right, row by row
     for row in every(root):  # a ledger row: the totals beside a column of sums stand on its last line, as they are shown
         cells = elements(row) if row.tag == "tr" else []
         tall = [c for c in cells if any(k.tag == "br" for k in elements(c))]

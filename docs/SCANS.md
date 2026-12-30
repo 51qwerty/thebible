@@ -19,7 +19,7 @@ For `fetch`, set `TESSDATA_BEST` to a folder holding `eng.traineddata` from
 - Leaves out running heads, page numbers, printer's signature marks, stamps and, where listed, the printed table of contents (its page images are still linked). Joins words broken at a line's end, and paragraphs broken at a page's end.
 - Puts footnotes after the paragraph they interrupt.
 
-Changes a person has checked against the image are listed in `config/scans.json` under `checked`, leaf by leaf.
+Changes made after comparing a line with its page image are listed in `config/scans.json` under `checked`, leaf by leaf.
 
 ## Layout settings for a book
 
@@ -34,6 +34,7 @@ A book with a `chapters` list (the leaf each chapter begins on, and its title fr
 | `margin_marks` | Leave out pencil strokes and specks standing off from the end of a line. |
 | `pictures` | Leaves with an engraving or handwriting, where lines the software hardly believes are left out. |
 | `lists` | Numbered and lettered outlines: each item its own paragraph. |
+| `footnotes` | `false` for a book with no footnotes, so that a list item at the foot of a page is not taken for one. |
 
 A raised footnote mark can make the software read one printed line as two; they are put together again.
 
@@ -77,7 +78,10 @@ The layout rules were developed on a single-column English book in clear print. 
 [Internet Archive scan](https://archive.org/details/howtostudybible00torrgoog), 117 page images, about 22,000 words.
 
 - Four pages (printed 33, 55, 66, 110): three wrong words (`Itis`, `andsee`, an italic word).
-- **The outlines are much weaker than the prose** (the lettered analyses in the chapters on book study and topical study). On printed page 42, checked line by line, item letters are often misread (`b` as `6`, `c` as `¢`) and one verse number is missing (`1: 12` reads `1:`). Check every reference in an outline against the image.
+- The outlines were much weaker than the prose. Before correction, four outline pages (printed 36, 42, 46, 75) had 36 errors: 18 of 45 item letters and numbers wrong, 6 numbers, 7 words, 3 tokens lost and 2 added. Only 14 of the 44 places in error carried `[?]`.
+- Corrected after comparing with the image, by an AI (`checked`): the outline pages, printed 21, 26, 29, 31, 32, 36 to 54 and 67 to 77. Words and marks printed wrongly in the book are kept ("arrange-men ot", "should should", "Annointed").
+- Four corrected pages looked at again (printed 44, 49, 68, 76): no wrong words, letters or numbers; two differences in the spacing after a colon. The same AI did both, and nobody else has checked the pages. A second engine (RapidOCR, not part of the build), compared on the letters and numbers of printed 36 to 54 and 67 to 77, showed no further error.
+- Not proofread: the other pages. Some still have misread item letters or abbreviations, for example `¢¢` on printed page 108 and `e¢. g.` on page 80.
 - `[?]` marks: 183.
 
 ## Books tried and held

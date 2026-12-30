@@ -328,7 +328,7 @@ def layout(leaf, b, pitch, width):
                 ln["small"] = True
     # footnotes: from the first line set apart from the text that opens with a note's mark and is followed by no gap
     foot = len(lines)
-    for i in range(1, len(lines)):
+    for i in range(1, len(lines) if b.get("footnotes", True) else 1):
         rest = lines[i:]
         size = statistics.fmean(ln["cw"] for ln in rest) / width  # notes are in smaller type
         apart = (lines[i]["gap"] or 0) > 1.2 * pitch and NOTE.match(lines[i]["text"]) and size < 0.95
@@ -375,8 +375,10 @@ def layout(leaf, b, pitch, width):
             # a list's item runs on in lines set further in, which go on in small letters
             if b.get("lists") and indented and ln["text"][0].islower() and not re.match(r"[a-z][,.)] ", ln["text"]):
                 indented = False
-            if b.get("lists") and re.match(r"(\S{1,2}[,)]|\d{1,2}\.) [A-Z“(]", ln["text"]):  # a list's next item
+            if b.get("lists") and re.match(r"(\S{1,2}[,)]|\d{1,2}\.|[a-n]\.) [A-Z“(]", ln["text"]):  # a list's next item
                 indented = True
+            if b.get("lists") and n and re.search(r"([,:]| R\.)$", lines[n - 1]["text"]) and len(ln["text"]) < 8:
+                indented = False  # the end of a reference, set on a line of its own
             add("p", ln, indented or (gap > 1.7 * pitch) or (n and lines[n - 1]["small"]))
     return out
 

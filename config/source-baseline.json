@@ -10,6 +10,10 @@
    "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },
   {
+   "id": "LIC-FORBIDDEN:content:manuscript/codex-sinaiticus-text",
+   "why": "CC BY-NC-SA 3.0 transcription of Codex Sinaiticus. The owner approved it on 2026-12-30, knowing it is non-commercial. It comes out if the project ever becomes commercial."
+  },
+  {
    "id": "LIC-FORBIDDEN:content:manuscript/kennicott-bible",
    "why": "Known condition, docs/MANUSCRIPTS.md: CC BY-NC 4.0 photographs (Cambridge, Bodleian). Kept until the project's commercial status is settled; owner to confirm. A new NC item still fails the check."
   },

@@ -89,6 +89,14 @@ export async function originalVerse(ref) {
   return Array.isArray(ch[ref.v - 1]) ? ch[ref.v - 1] : null;
 }
 
+// Word meanings, references and sentence trees for an original text (scripts/syntax.py), one chapter at a time.
+export const syntaxOf = (text, b) => itemsOf('syntax').find((i) => i.text === text && i.books.includes(b));
+export const getSyntax = (id, b, c) => getPacked(url('syntax', id, `${b}/${c}.json.gz`));
+
+// A primer that explains the terms a word is parsed with: { aorist: [paragraph, ...] } (scripts/grammar.py).
+export const grammarOf = (lang) => itemsOf('guide').find((i) => i.features?.grammar === lang);
+export const getTerms = (id) => getJSON(url('lookup', id, 'terms.json'));
+
 // ---- Strong's -------------------------------------------------------------------------------------------------
 const SH = 100;
 const shard = (n) => String(Math.floor((n - 1) / SH)).padStart(3, '0');
@@ -274,6 +282,8 @@ export async function getArticle(id, file, n) {
 
 // ---- reading guides and fuller lexicons -----------------------------------------------------------------------
 export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
+// Old words of the King James Version, by verse (scripts/oldwords.py): { 'Luke.2.49': [[words, heading, passages, meaning]] }.
+export const getOldWords = (id) => getJSON(url('lookup', id, 'oldwords.json'));
 export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));
 export async function getLexica(id, sid) {
   const p = parseStrongs(sid);

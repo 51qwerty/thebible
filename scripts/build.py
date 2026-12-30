@@ -24,6 +24,7 @@ import cleanup
 import grammar
 import originals
 import textnotes
+import oldwords
 import tags
 from convert import LIMIT
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
@@ -611,6 +612,9 @@ def build_guide(m):
     dump(OUT / "guide" / m["id"] / "index.json", guide, h)
     for part, data in parts.items():
         dump(OUT / "guide" / m["id"] / f"{part}.json", data, h)
+    if m["id"] == oldwords.GUIDE and (ROOT / "content" / "bible" / "kjv" / "text.json").exists():
+        dump(OUT / "lookup" / m["id"] / "oldwords.json", oldwords.build()[0], h)  # beside the guide: its folder holds only pages
+        return public(m, h=h.hexdigest()[:8], features={"oldwords": oldwords.TEXTS})
     return public(m, h=h.hexdigest()[:8])
 
 

@@ -37,6 +37,8 @@ The files are read from the pinned commits, not the release zips. The introducti
 - Verse numbers are the site's English (KJV) ones. Notes on 3 John 15 show at verse 14, and on Revelation 12:18 at 13:1.
 - Links to works that aren't on the site (unfoldingWord Translation Words) show as plain words. A few broken links in the source do too.
 
+- **A tapped word:** the note on the phrase that the word belongs to shows with the word (`site/js/ui/phrasenotes.js`): folded in the small popup, open in Word Study. `site/js/core/phrases.js` looks for the words a note quotes in the open Hebrew or Greek text, and picks the kinds of note that are shown there (figures of speech, idioms, links between clauses, pronouns). An English word is first matched to the original by computer, and the note says so. A note that quotes English instead of Hebrew is offered for the whole verse only.
+
 ## Faults in the source, kept as they are
 
 - One row of Genesis lacks a tab; its occurrence number and note are split apart.

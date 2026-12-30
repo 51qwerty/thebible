@@ -88,7 +88,7 @@ class TimelineTest(unittest.TestCase):
         by = {e["i"]: e for e in self.events}
         vulgate = self.one("translation", "Vulgate")
         self.assertEqual((vulgate["y"], vulgate["e"]), (382, 404))
-        kjv = self.one("translation", "King James Version")
+        kjv = by["t-king-james-version"]
         self.assertEqual((kjv["y"], kjv["e"]), (1607, 1611))
         self.assertIn("kjv", kjv["b"])
         self.assertTrue(any("Textus" in by[i]["t"] or "Greek" in by[i]["t"] or "Bishops" in by[i]["t"] for i in kjv["r"]))

@@ -1,0 +1,14 @@
+{
+ "Gal": {
+  "url": "https://edata.bham.ac.uk/1107/7/Galatians-transcriptions.zip",
+  "sha256": "0936872604212a85339cf3025c94e16e026f4b9e192b985b55d591a0fdda699e"
+ },
+ "Eph": {
+  "url": "https://edata.bham.ac.uk/1109/7/Ephesians-transcriptions.zip",
+  "sha256": "e631ea6a649579f3bb584d623938bee88f56862a908fa35b0907781cfd41dce9"
+ },
+ "2Thess": {
+  "url": "https://edata.bham.ac.uk/510/1/transcriptions.zip",
+  "sha256": "80a50bc0b1060a89c8bdf4df1cf7233c5a1549a6dc4f7a2f68e7f7b09087c42e"
+ }
+}

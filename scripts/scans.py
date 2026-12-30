@@ -180,13 +180,76 @@ MARK = re.compile(r"[*†‡§|%¥]")  # a footnote's mark, or what the software
 NOTE = re.compile(r"[*†‡§|%¥]|[\dTtfi]{1,2}\W{0,2} ?(?=[A-Z0-9])")  # the same, at the start of a note set apart
 
 
+def letters_of(text):
+    return re.sub(r"[^A-Z]", "", text.upper())
+
+
+def is_head(first, head):
+    """Whether a page's first line is this running head, allowing for letters the software mistook in it."""
+    line, head = letters_of(first), letters_of(head)
+    if not head or len(line) > 1.4 * len(head) + 4 or len(line) < 0.7 * len(head):
+        return False
+    same = sum(m.size for m in difflib.SequenceMatcher(None, head, line, autojunk=False).get_matching_blocks())
+    return same >= 0.75 * len(head)
+
+
+def printed_rule(line):
+    """A ruled line across the page, which the software writes as dashes and scraps of words."""
+    return any("———" in w["t"] or "———" in w.get("other", "") for w in line["words"]) \
+        and statistics.median(w["conf"] for w in line["words"]) < 60
+
+
+def without_margin_marks(line):
+    """The line without the strokes a reader pencilled beside it, which are not the book's."""
+    words = list(line["words"])
+
+    def apart(end):  # well clear of the word beside it, as a stroke in the margin is and a printed dash is not
+        a, b = (words[0], words[1]) if end == 0 else (words[-2], words[-1])
+        return b["x"] - a["x"] - a["w"] > 2 * line["cw"]
+
+    for end in (0, -1):
+        while len(words) > 1 and re.fullmatch(r"[-|\\/()]{1,2}", words[end]["t"]) and apart(end):
+            words.pop(end)
+        while words and words[end]["conf"] < 80 and re.fullmatch(r"[|\\/_~^{}<>\[\]=•«»]+", words[end]["t"]):
+            words.pop(end)
+    # and a speck read as a letter or two, standing off from the end of the line
+    if len(words) > 1 and words[-1]["conf"] < 60 and len(words[-1]["t"]) <= 2 \
+            and words[-1]["x"] - words[-2]["x"] - words[-2]["w"] > 3 * line["cw"]:
+        words.pop()
+    return line if len(words) == len(line["words"]) else line_of(words) if words else None
+
+
+def whole_lines(lines, pitch):
+    """A raised mark can make the software read one printed line as two, the later half first: put them together."""
+    out = []
+    for ln in lines:
+        prev = out[-1] if out else None
+        if prev and abs(ln["y"] - prev["y"]) < 0.4 * pitch and (ln["x"] >= prev["right"] or ln["right"] <= prev["x"]):
+            first, second = sorted((prev, ln), key=lambda part: part["x"])
+            out[-1] = line_of(first["words"] + second["words"])
+        else:
+            out.append(ln)
+    return out
+
+
 def furniture(lines, heads):
     """The page without its running head, page number and printer's signature mark."""
-    if lines:
+    # a speck or two read above the running head
+    while heads and len(lines) > 1 and not re.search(r"[A-Za-z]{3}", lines[0]["text"]) \
+            and len(lines[0]["text"]) <= 6 and statistics.median(w["conf"] for w in lines[0]["words"]) < 70:
+        lines = lines[1:]
+    for _ in range(2):  # the page number is sometimes read as a line of its own, above the head
+        if not lines:
+            break
         first = lines[0]["text"]
         # the running head, whatever the software made of the page number beside it
-        if re.fullmatch(r"[\divxl]{1,4}", first) or any(h in first.upper() and len(first) <= len(h) + 10 for h in heads):
+        if re.fullmatch(r"[\divxl]{1,4}", first) or any(h in first.upper() and len(first) <= len(h) + 10
+                                                      or is_head(first, h) for h in heads):
             lines = lines[1:]
+        else:
+            break
+        if not re.fullmatch(r"\d{1,3}", first):
+            break
     if lines and SIGNATURE.fullmatch(lines[-1]["text"]):
         lines = lines[:-1]
     return lines
@@ -217,15 +280,25 @@ def layout(leaf, b, pitch, width):
             new = checked[ln["text"]]
             lines[n] = {**ln, "text": new, "words": [{**ln["words"][0], "t": new, "conf": 100}] if new else []}
             lines[n]["words"] and lines[n]["words"][0].pop("other", None)
-    lines = [ln for ln in lines if ln["words"]]
+    lines = [ln for ln in lines if ln["words"] and not printed_rule(ln)]
+    if "chapters" in b:
+        lines = whole_lines(lines, pitch)
+    if b.get("margin_marks"):
+        lines = [ln for ln in map(without_margin_marks, lines) if ln]
     edge = sorted(ln["x"] for ln in lines if not noise(ln))
     edge = edge[len(edge) // 10] if edge else 0  # where the page's full lines begin
     # A short last line of a paragraph is often read without confidence: it stays where it follows on at the margin.
     lines = [ln for i, ln in enumerate(lines) if not noise(ln) or (
         i and abs(ln["x"] - edge) < 1.5 * width and ln["y"] - lines[i - 1]["y"] < 1.25 * pitch
         and re.search(r"[A-Za-z]{2}", ln["text"]))]
+    if leaf["leaf"] in b.get("pictures", ()):  # an engraving, in which the software sees scraps of words
+        lines = [ln for ln in lines if statistics.median(w["conf"] for w in ln["words"]) >= 65]
     heads = set() if leaf["leaf"] in b.get("no_running_head", ()) else {h.upper().strip(" .") for h in b.get("running_heads", [])}
     lines = furniture(lines, heads)
+    if "chapters" in b and len(lines) > 1:  # a signature's letter at the foot, set well in from the margin
+        foot = lines[-1]
+        if re.fullmatch(r"[A-Z]{1,2}\d?", foot["text"]) and foot["x"] > edge + 0.2 * max(ln["right"] - ln["x"] for ln in lines):
+            lines = lines[:-1]
     # a signature mark read badly: a few characters alone, set apart in the middle of the foot
     if len(lines) > 1 and len(lines[-1]["text"].replace(" ", "")) <= 4 and (lines[-1]["y"] - lines[-2]["y"] > 1.15 * pitch
                                                                   or max(w["conf"] for w in lines[-1]["words"]) < 75) \
@@ -249,9 +322,13 @@ def layout(leaf, b, pitch, width):
         letters = [c for c in ln["text"] if c.isalpha()]
         ln["caps"] = bool(letters) and sum(c.isupper() for c in letters) > 0.8 * len(letters)
         ln["centred"] = ln["indent"] > 0.07 * measure and ln["indent"] + length < 0.96 * measure
+    if "chapters" in b:  # a short line under small type, set as close, is in small type too
+        for prev, ln in zip(lines, lines[1:]):
+            if prev["small"] and not ln["small"] and len(ln["text"]) <= 15 and ln["gap"] < 0.9 * pitch:
+                ln["small"] = True
     # footnotes: from the first line set apart from the text that opens with a note's mark and is followed by no gap
     foot = len(lines)
-    for i in range(1, len(lines)):
+    for i in range(1, len(lines) if b.get("footnotes", True) else 1):
         rest = lines[i:]
         size = statistics.fmean(ln["cw"] for ln in rest) / width  # notes are in smaller type
         apart = (lines[i]["gap"] or 0) > 1.2 * pitch and NOTE.match(lines[i]["text"]) and size < 0.95
@@ -278,7 +355,7 @@ def layout(leaf, b, pitch, width):
         if re.fullmatch(r"CHAPTER [\w.,]{1,8}", ln["text"].replace(" [?]", "")) and ln["centred"]:
             add("head", ln, True)
             title = 1
-        elif title == 1 or (title == 2 and gap < 1.3 * pitch and not lines[n - 1]["text"].endswith(".")):
+        elif (title == 1 and ("chapters" not in b or ln["centred"] or ln["caps"])) or (title == 2 and gap < 1.3 * pitch and not lines[n - 1]["text"].endswith(".")):
             add("head", ln, False)
             title = 2
         elif n >= foot:
@@ -287,12 +364,22 @@ def layout(leaf, b, pitch, width):
         elif ln["small"]:
             title = 0
             add("small", ln, gap > 1.5 * pitch)
-        elif ln["centred"] and ln["caps"]:
+        elif ln["centred"] and ln["caps"] and not (b.get("lists") and (len(ln["text"]) < 10 or re.search(r"\d", ln["text"]))):
             title = 0
             add("head", ln, False)
         else:
             title = 0
-            add("p", ln, ln["indent"] > 0.025 * measure or (gap > 1.7 * pitch) or (n and lines[n - 1]["small"]))
+            indented = ln["indent"] > 0.025 * measure
+            if n and lines[n - 1]["text"] == b.get("drop_caps", {}).get(str(leaf["leaf"])):  # set in beside a large first letter
+                indented = False
+            # a list's item runs on in lines set further in, which go on in small letters
+            if b.get("lists") and indented and ln["text"][0].islower() and not re.match(r"[a-z][,.)] ", ln["text"]):
+                indented = False
+            if b.get("lists") and re.match(r"(\S{1,2}[,)]|\d{1,2}\.|[a-n]\.) [A-Z“(]", ln["text"]):  # a list's next item
+                indented = True
+            if b.get("lists") and n and re.search(r"([,:]| R\.)$", lines[n - 1]["text"]) and len(ln["text"]) < 8:
+                indented = False  # the end of a reference, set on a line of its own
+            add("p", ln, indented or (gap > 1.7 * pitch) or (n and lines[n - 1]["small"]))
     return out
 
 
@@ -356,7 +443,13 @@ def convert(b):
         chapters[-1]["blocks"] += notes_waiting
         notes_waiting.clear()
 
+    starts = {int(n): title for n, title in b.get("chapters", {}).items()}  # chapters by the page image they begin on
     for leaf, _, groups in pages:
+        begun = [n for n in starts if n <= leaf["leaf"]]
+        if begun:
+            close()
+            for n in sorted(begun):
+                chapters.append({"title": starts.pop(n), "words": [], "blocks": []})
         if leaf["leaf"] in b.get("image_only", ()):  # the printed table of contents: the site has its own list of chapters
             close()
             chapters[-1]["blocks"].append(["sp", [link(leaf, groups, b)]])
@@ -366,7 +459,7 @@ def convert(b):
         for n, (kind, lines) in enumerate(groups):
             text = joined(lines, vocabulary)
             first = lines[0]
-            if kind == "head" and re.match(r"CHAPTER\b", text):
+            if kind == "head" and re.match(r"CHAPTER\b", text) and "chapters" not in b:
                 close()
                 chapters.append({"title": "", "words": [], "blocks": []})
             if kind == "p":
@@ -401,7 +494,7 @@ def convert(b):
             chapters[-1]["blocks"] += here
             if kind == "head":
                 chapters[-1]["blocks"].append(["h", text])
-                if re.match(r"CHAPTER\b", text) or not chapters[-1]["title"]:
+                if "chapters" not in b and (re.match(r"CHAPTER\b", text) or not chapters[-1]["title"]):
                     chapters[-1]["title"] = text
             elif leaf["leaf"] in b.get("as_printed", ()) or sum(ln["short"] for ln in lines) > len(lines) / 3 or (
                     len(lines) > 2 and sum(not ln["text"][0].islower() for ln in lines) >= 0.85 * len(lines)):  # verse
@@ -409,6 +502,7 @@ def convert(b):
             else:  # a long quotation in smaller type
                 chapters[-1]["blocks"].append(["q", text])
     close()
+    chapters = [c for c in chapters if c["blocks"]]
     for c in chapters:
         c["title"] = b.get("titles", {}).get(c["title"], c["title"])[:140]
     return chapters

@@ -76,7 +76,9 @@ export default {
       || [p.title, p.group, ...(p.words || [])].some((t) => norm(t).includes(q)));
     const review = () => (item.caveat ? el('p', { class: 'basis', ...textAttrs() }, item.caveat) : null);
     const notice = () => (guide.notice ? el('p', { class: 'muted', ...textAttrs() }, ...rich(ctx, guide.notice)) : null);
-    const credit = () => el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, `${item.attribution || ''} ${item.license || ''}`));
+    const credit = () => el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, `${item.attribution || ''} ${item.license || ''}`),
+      // the timeline opens this book in place of the web copy, so the page itself links to where it came from
+      ...(item.id === 'book-great-events' && item.source_url ? [' · ', el('a', { href: item.source_url, target: '_blank', rel: 'noopener noreferrer' }, 'Project Gutenberg')] : []));
 
     function contents() {
       if (!guide) return;

@@ -90,6 +90,9 @@ export function parseYear(text, forms = []) {
   return own ? isoYear(n, own[1]) : null;
 }
 
+// The translations and printed texts that were made from an entry.
+export const madeFrom = (events, id) => events.filter((e) => e.r?.includes(id));
+
 // Events whose words hold every word of the search, in order of time.
 export function findEvents(events, query, fold) {
   const words = fold(query).split(/\s+/).filter(Boolean);

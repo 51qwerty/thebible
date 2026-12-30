@@ -1,5 +1,5 @@
 // Run: node tests/timeline.test.mjs
-import { tracksOf, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents } from '../site/js/core/timeline.js';
+import { tracksOf, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents, madeFrom } from '../site/js/core/timeline.js';
 
 let bad = 0;
 const ok = (cond, what) => { if (!cond) { bad++; console.log('FAIL', what); } };
@@ -16,6 +16,8 @@ for (const ppy of [0.15, 0.6, 2.5, 10, 80]) {
   const t = ticks(-5900, 1700, ppy);
   ok(t.every((y, i) => !i || (y - t[i - 1]) * ppy >= 50), `marks do not run into each other at ${ppy}`);
 }
+
+ok(madeFrom([{ i: 'x' }, { i: 'y', r: ['x'] }, { i: 'z', r: ['y'] }], 'x').map((e) => e.i).join() === 'y', 'what was made from an entry');
 
 const events = [
   { i: 'a', y: 0, p: 2, t: 'small' }, { i: 'b', y: 0, p: 0, t: 'great' }, { i: 'c', y: 1, p: 2, t: 'small too' },

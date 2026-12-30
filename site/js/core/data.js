@@ -304,3 +304,4 @@ export async function getPerson(id, n) {
 
 // ---- timeline (scripts/timeline.py) ------------------------------------------------------------------------------
 export const getTimeline = (id) => getPacked(url('timeline', id, 'events.json.gz'));
+export const getTimelineSources = (id) => getJSON(url('timeline', id, 'sources.json')); // { key: { name, item and head, or url } }

@@ -23,6 +23,7 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Walters Art Museum Gospel books and New Testaments, 14 manuscripts (Greek, Latin, Armenian, Arabic, Ethiopic) | 267 | CC0 (museum's current terms); 2011 TEI files say CC BY-NC-SA 3.0 | Passage in the catalogue's page description (OPenn TEI), `scripts/walters.py` |
 | Transcriptions of 130 early Greek New Testament manuscripts (text, not images) | none | CC BY-SA 4.0 | CNTR's verse references, `scripts/cntr.py` |
 | Codex Sinaiticus, Old Testament and Apocrypha, transcribed (text, not images) | none; linked to codexsinaiticus.org | CC BY-NC-SA 3.0 | The file's verse numbers, converted from Greek numbering, `scripts/sinaiticus.py` |
+| Transcriptions of 300 Greek manuscripts of Galatians, Ephesians and 2 Thessalonians (text, not images) | none; linked to the files on edata.bham.ac.uk | CC BY 4.0 | The files' verse references, `scripts/igntp.py` |
 | Codex Bezae, 1899 facsimile (Greek and Latin): Gospels and Acts | 829 | Public domain | Printed captions, read by eye, `scripts/facsimiles.py` |
 | Freer Minor Prophets and Genesis papyrus, 1927 facsimile | 126 | Public domain | Printed captions |
 | Alexandrinus, Genesis to Ruth, reduced facsimile | 317 | Public domain | Printed captions |
@@ -124,3 +125,12 @@ Five printed editions from the Internet Archive, imported by `scripts/facsimiles
 - Old Testament and Apocrypha only; the New Testament is already there from CNTR. Left out: Barnabas, Hermas, the editors' English description of the loose fragments, and everything in the margins.
 - Placement was compared with Brenton's Greek text on the site: about 96% of verses share their wording at the number given. The rest were looked at by sample: a different recension (Tobit), places where Brenton keeps another order (Jeremiah 49, Sirach 30 to 36), books it lacks text for (Proverbs 30), and verse divisions that differ by one (parts of 4 Maccabees, Wisdom 17).
 - The per-book links to codexsinaiticus.org have not been opened from the build machine: click some once.
+
+## Added 2026-12-30: Birmingham's transcriptions of Paul
+
+`python3 scripts/igntp.py fetch` and `import`; check with `python3 scripts/verify/igntp.py`, which reads the raw files a second way (51,862 verse readings: Greek letters, uncertain letters, supplied stretches, gaps and corrections all match). Manuscripts that read a verse exactly alike share one line.
+
+- Galatians, Ephesians and 2 Thessalonians. **Romans (record 1111, 144 more manuscripts) is not imported:** even grouped, its file is about 4 MB, over the 2.5 MB budget of `scripts/build.py`. It needs the reader to load readings a chapter at a time (an app change).
+- Left out: manuscripts already shown from CNTR for the same book; files whose own header says non-commercial use only, although the record is marked CC BY 4.0 (36 in Galatians, 6 in Ephesians; 9 more in Romans; ask before adding); the base texts.
+- Verse numbers are the files' own (Nestle-Aland).
+- Also on edata, not imported: Sahidic Coptic John, Codex Zacynthius (Luke), the Protevangelium of James. iohannes.com (John in Greek) reset connections from the build machine.

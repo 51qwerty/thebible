@@ -21,6 +21,8 @@ Volumes 1, 3, 4, 7, 9 and 10 come from GITenberg. No GITenberg copy of volumes 2
 
 `config/timeline.json` says which entries are shown first when there is little room (`first`), and which pages of the Library a world event leads to (`links`). No wording is ours. Each line names its entry by year and words, and each link names words its page must hold; the import stops if they no longer match.
 
+A world event that names an article of the Great Events ("See \"DAWN OF CIVILIZATION,\" i, 1.") opens that article in the Library (the book `great-events`, [BOOKS.md](BOOKS.md)), when the named title starts exactly one article's heading in that volume. Run `scripts/books.py import` before `scripts/timeline.py import`.
+
 ## Which years count as the Bible's
 
 The owner's rule (2026-12-29): years that can be worked out from the Bible's own numbers, from the birth of Jesus forward or backward, stand on the line "Bible". Every history or chronology has its own line, which the reader can show or hide.

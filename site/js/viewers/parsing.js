@@ -1,12 +1,29 @@
 // What the clicked word of a Hebrew or Greek text is, in words: its dictionary form and parsing.
 import { el } from '../core/dom.js';
-import { item, getLemmas, parseStrongs } from '../core/data.js';
+import { item, getLemmas, parseStrongs, grammarOf, getTerms } from '../core/data.js';
 import { decode, describe, describePart } from '../core/morph.js';
 import { translit } from '../core/translit.js';
-import { tr } from '../core/i18n.js';
+import { tr, textAttrs } from '../core/i18n.js';
 
 export const bareWord = (s) => String(s).replace(/^[^\p{L}]+|[^\p{L}\p{M}’]+$/gu, '');
 export const isOriginalWord = (w) => !!w.layer && item(w.layer)?.type === 'original';
+
+// The terms of a parsing, each with what a published primer says about it, folded; '' when none is on the site.
+async function termsBlock(d, lang) {
+  const book = grammarOf(lang);
+  const known = book && d ? await getTerms(book.id).catch(() => null) : null;
+  if (!known) return '';
+  const said = new Map(); // the same paragraphs once, under all the terms they are for
+  for (const p of d.parts) {
+    for (const term of [p.second, p.tense, p.voice, p.mood, p.case]) {
+      const key = known[term]?.join('\n');
+      if (key) said.set(key, [...(said.get(key) || []), tr(term)]);
+    }
+  }
+  return said.size ? el('details', { class: 'dict terms' }, el('summary', {}, tr('What these terms mean')),
+    ...[...said].flatMap(([text, terms]) => [el('p', {}, el('strong', {}, terms.join(', '))), ...text.split('\n').map((t) => el('p', textAttrs(), t))]),
+    el('p', { class: 'muted', ...textAttrs() }, `${book.name}. ${book.attribution || ''} ${book.caveat || ''}`)) : '';
+}
 
 // w: the 'word' event of a word in an original text; search(criteria) opens the concordance.
 export async function parsingBlock(w, search) {
@@ -38,6 +55,7 @@ export async function parsingBlock(w, search) {
       w.qere ? row(tr('Margin##reading in the margin of the Hebrew Bible'), el('span', { translate: 'no' }, w.qere)) : [],
       w.morph ? row(tr('Code##grammar code'), el('code', {}, w.morph)) : [],
     ].flat()),
+    await termsBlock(d, lang),
     lang !== 'he' && !id ? el('p', { class: 'muted' }, tr('This word has no Strong’s number in this edition, so no lexicon entry is shown. Its lemma can still be searched.')) : null,
     el('div', { class: 'row' },
       byLemma ? button(tr('Concordance of this lemma'), byLemma) : null,

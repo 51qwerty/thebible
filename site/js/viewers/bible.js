@@ -1,12 +1,14 @@
 import { el, fill, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
-import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor } from '../core/data.js';
+import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, syntaxOf, getSyntax } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import * as variants from '../core/variants.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
+import { meaning } from '../core/syntax.js';
+import { showOutline } from '../ui/wordlinks.js';
 import { htmlLang, isRtl, baseLang, mineFirst } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
@@ -229,6 +231,9 @@ export default {
       const xr = cfg.xref && xrefSet() ? await getXrefs(xrefSet(), p.b) : {};
       const gl = tokenRow ? await getGlosses(tokenRow.it.lang === 'he' ? 'H' : 'G') : {};
       const extras = await study.loadExtras(rows, p.b);
+      // published meanings of the words, where the text has them; the others are worked out from the English
+      const made = tokenRow && syntaxOf(tokenRow.id, p.b);
+      const said = made ? (await getSyntax(made.id, p.b, p.c).catch(() => null))?.w : null;
 
       const hl = store.highlights();
       const notes = store.notes();
@@ -263,12 +268,14 @@ export default {
           if (r === tokenRow && isTokens(v)) {
             const eng = live.find((x) => x !== tokenRow && !isOrig(x.it) && baseLang(x.it.lang) === 'en' && x.v[n - 1] != null);
             const cg = contextGlosses(v, gl, plain((eng ? eng.v : english)[n - 1] || ''));
+            const published = v.map((t, i) => meaning(said?.[n - 1]?.[i]));
             lines.append(el('div', { class: 'cells', lang: htmlLang(r.it), translate: 'yes', dir: isRtl(r.it.lang, r.it.script) ? 'rtl' : 'ltr' },
               ownTag,
               study.aramaicTag(v, r.it.lang),
               ...v.map((t, i) => el('button', { class: `cell${study.aramaicClass(t, r.it.lang)}`, type: 'button', title: study.cellTitle(t, r.it.lang), dataset: { l: r.id, s: t[2] || '', t: t[0], ...study.wordData(t) } },
                 el('span', { class: 'orig', translate: 'no' }, t[0]),
-                el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? tr('How this word is rendered in this verse') : tr('Dictionary meaning (no matching English word found in this verse)') }, cg[i].g),
+                published[i] ? el('span', { class: 'gl', title: tr('Published meaning, from {0}', made.short) }, published[i])
+                  : el('span', { class: cg[i].ctx ? 'gl' : 'gl lex', title: cg[i].ctx ? tr('How this word is rendered in this verse') : tr('Dictionary meaning (no matching English word found in this verse)') }, cg[i].g),
                 el('span', { class: 'sn' }, t[2] || '')))));
           } else {
             const line = el('p', { class: 'line', lang: htmlLang(r.it), dir: textDir(isRtl(r.it.lang, r.it.script)) });
@@ -285,7 +292,7 @@ export default {
         row.append(lines);
         out.push(row);
       }
-      if (live.length) out.push(...[study.signsLegend(live), credits(live.map((r) => r.it))].filter(Boolean));
+      if (live.length) out.push(...[study.signsLegend(live), credits([...live.map((r) => r.it), ...(said ? [made] : [])])].filter(Boolean));
       const section = el('section', { class: 'chapter', 'aria-label': `${bookOf(p.b)?.name || p.b} ${p.c}` }, ...out);
       views.set(section, { p, rows: live, natives: nat });
       selection.paint(section);
@@ -330,6 +337,8 @@ export default {
       for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(tr('Commentary: {0}', c.short || c.name), () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       // --- translators' and study notes (viewers/studynotes.js)
       for (const c of itemsOf('notes')) if (c.books?.includes(p.b)) add(c.short || c.name, () => { ctx.open(c.id); bus.emit('notesAt', { id: c.id, b: p.b, c: p.c, v: n }); });
+      const built = originalFor(p.b) && syntaxOf(originalFor(p.b).id, p.b);
+      if (built) add(tr('How this sentence is built'), () => showOutline(ctx.open, built, { b: p.b, c: p.c, v: n }));
       // --- sermons (viewers/sermons.js): the sermons on this verse, found from the passage index
       for (const c of itemsOf('sermon')) if (c.features?.by?.includes(p.b)) add(tr('Sermons on this verse: {0}', c.short || c.name), () => { ctx.open(c.id); bus.emit('sermonsAt', { id: c.id, b: p.b, c: p.c, v: n }); });
       // --- end sermons

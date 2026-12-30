@@ -6,6 +6,7 @@ import { define } from '../core/wordlookup.js';
 import { matchInVerse, MATCHED_NOTE } from '../core/versematch.js';
 import { entryNodes } from './holdlookup.js';
 import { phraseSlot, oldWordSlot } from './phrasenotes.js';
+import { linkSlot } from './wordlinks.js';
 import { tr, trx, textAttrs } from '../core/i18n.js';
 
 let tapped = null; // the word element that was just tapped (bible.js emits 'word' during the same click)
@@ -96,7 +97,8 @@ export async function showWordPop(w, study, go = null) {
   if (!parts.length) parts.push(el('p', { class: 'muted' }, tr('No quick meaning is stored for this word. The study view can still look for it.')));
   const leave = go && { open: (id) => { closeWordPop(); go.open(id); }, goto: (r) => { closeWordPop(); go.goto(r); }, small: true, moved: () => moved() };
   const moved = () => { if (my === seq) place(box, anchor); };
-  body.replaceChildren(...(leave ? [oldWordSlot(w, leave, moved), phraseSlot(w, leave, moved)] : []), ...parts);
+  const here = w.gloss ? parts.splice(0, 1) : []; // what it means in this verse comes first
+  body.replaceChildren(...here, ...(leave ? [oldWordSlot(w, leave, moved), linkSlot(w, leave, moved), phraseSlot(w, leave, moved)] : []), ...parts);
   place(box, anchor);
 }
 

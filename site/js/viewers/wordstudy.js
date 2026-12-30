@@ -12,6 +12,7 @@ import { runs, runNodes } from '../core/richtext.js';
 import { lexicaFor } from './lexica.js';
 import { createSearch } from './concordance.js';
 import { phraseSlot, oldWordSlot } from '../ui/phrasenotes.js';
+import { linkSlot } from '../ui/wordlinks.js';
 import { parsingBlock, isOriginalWord, bareWord } from './parsing.js';
 import { lexiconCitation, STYLES } from '../core/cite.js';
 import { tr, msgs, textAttrs, textPart, joined } from '../core/i18n.js';
@@ -159,7 +160,7 @@ function study(ctx) {
         baseLang(w.lang) === 'he' ? otherDictionaries(ctx, w, 'he') : []]);
       if (my !== seq) return;
       body.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, bareWord(w.text)), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null),
-        ...[w.gloss ? el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss) : null, block, phraseSlot(w, ctx), cards.length ? el('p', { class: 'basis' }, tr(sourceNote[carried(w.layer)])) : null].filter(Boolean),
+        ...[w.gloss ? el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss) : null, block, linkSlot(w, ctx), phraseSlot(w, ctx), cards.length ? el('p', { class: 'basis' }, tr(sourceNote[carried(w.layer)])) : null].filter(Boolean),
         ...cards, ...others);
       return;
     }
@@ -208,7 +209,7 @@ function study(ctx) {
 
     const out = [el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null)];
     if (w.gloss) out.push(el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss));
-    if (!w.typed) out.push(oldWordSlot(w, ctx), phraseSlot(w, ctx));
+    if (!w.typed) out.push(oldWordSlot(w, ctx), linkSlot(w, ctx), phraseSlot(w, ctx));
     if (inVerse) {
       out.push(el('p', { class: 'basis' }, tr(sourceNote.unmatched)), ...verseWords(ctx, inVerse, glosses, search));
       if (cards.length) out.push(el('details', { class: 'dict' }, el('summary', {}, tr('Not found in this verse: words the KJV sometimes renders this way')), ...cards));

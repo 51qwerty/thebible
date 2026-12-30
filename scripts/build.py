@@ -693,6 +693,23 @@ def build_timeline(m):
     return public(m, h=hashlib.sha1(gzip.decompress(data)).hexdigest()[:8], count=m["count"], volumes=m["volumes"], tracks=m["tracks"])
 
 
+# A book of transcriptions larger than this is written one file per chapter, and the item's "split" names the chapters.
+SPLIT_READINGS_KB = 2000
+
+
+def dump_readings(folder, book, data, h):
+    """Writes <book>.json, or <book>/<chapter>.json for a large book. Returns the chapters when it was split."""
+    if len(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")) <= SPLIT_READINGS_KB * 1024:
+        dump(folder / f"{book}.json", data, h)
+        return []
+    chapters = {}
+    for ref, readings in data.items():  # "chapter.verse"
+        chapters.setdefault(int(ref.split(".")[0]), {})[ref] = readings
+    for c, part in sorted(chapters.items()):
+        dump(folder / book / f"{c}.json", part, h)
+    return sorted(chapters)
+
+
 def build_manuscript(m):
     h, extra = hashlib.sha1(), {}
     f = m["_dir"] / "images.json"
@@ -701,9 +718,14 @@ def build_manuscript(m):
         extra["features"] = {"images": True}
     if (m["_dir"] / "readings").is_dir():  # transcriptions, one file per book (scripts/cntr.py)
         books = sorted((m["_dir"] / "readings").glob("*.json"))
+        split = {}
         for f in books:
-            dump(OUT / "manuscript" / m["id"] / "readings" / f.name, json.loads(f.read_text(encoding="utf-8")), h)
+            chapters = dump_readings(OUT / "manuscript" / m["id"] / "readings", f.stem, json.loads(f.read_text(encoding="utf-8")), h)
+            if chapters:
+                split[f.stem] = chapters
         extra.update(books=[f.stem for f in books], features={"readings": True})
+        if split:
+            extra["split"] = split
     if m.get("links"):
         extra["links"] = m["links"]
     return public(m, h=h.hexdigest()[:8], **extra)

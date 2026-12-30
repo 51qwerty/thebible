@@ -365,6 +365,38 @@ class PruneTest(Base):
                 self.push()
         self.assertFalse(self.kept & set(self.s3.objects))
 
+    def test_keep_leaves_the_old_archives_of_an_item(self):
+        self.prune("raw", keep_items=["sources/webster"], delete=True)
+        self.assertIn("raw/sources/webster/old.tar.gz", self.s3.objects)
+        before = dict(self.s3.objects)
+        for folders, keep in ((("prod", "raw"), ["sources/wiktionary"]), (("prod",), ["sources/webster"])):
+            with self.assertRaises(S.StageError):
+                self.prune(*folders, keep_items=keep, delete=True)
+        self.assertEqual(self.s3.objects, before)
+
+    def test_push_over_the_file_limit_only_when_asked_and_never_over_the_size(self):
+        for key in self.kept:
+            del self.s3.objects[key]
+        with mock.patch.object(S, "MAX_OBJECTS", 1):
+            with self.assertRaisesRegex(S.StageError, "file limit"):
+                self.push()
+            with mock.patch.object(S, "MAX_BYTES", 1), self.assertRaisesRegex(S.StageError, "size limit"):
+                self.push(over_file_limit=True)
+            self.push(over_file_limit=True)
+        self.assertLessEqual(self.kept, set(self.s3.objects))
+
+    def test_verify(self):
+        S.verify(self.s3, "b", S.read_lock(self.lock_path), log=self.msgs.append)
+        key = sorted(self.kept)[0]
+        good = self.s3.objects[key]
+        for broken in (good[:-1], good[:-1] + bytes([good[-1] ^ 1]), good + b"x", None):
+            if broken is None:
+                del self.s3.objects[key]
+            else:
+                self.s3.objects[key] = broken
+            with self.assertRaisesRegex(S.StageError, "do not prune"):
+                S.verify(self.s3, "b", S.read_lock(self.lock_path), log=self.msgs.append)
+
     def test_usage(self):
         tops = S.usage(self.s3, "b", log=self.msgs.append)
         self.assertEqual(sorted(tops), ["other/", "prod/", "raw/", "stage/"])

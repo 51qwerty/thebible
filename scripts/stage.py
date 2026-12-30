@@ -3,10 +3,11 @@
 
   stage.py lock  [--repack] [--dry-run]           write config/stage.lock.json from the local files
   stage.py check [--into DIR]                     do the local files match the lock file?
-  stage.py push  [--dry-run]                      upload the archives the bucket lacks
+  stage.py push  [--over-file-limit] [--dry-run]  upload the archives the bucket lacks
+  stage.py verify                                 download every locked pack and check its SHA-256 (nothing is kept)
   stage.py pull  [--into DIR] [--force] [--dry-run]   download, verify, unpack
   stage.py usage                                  what the bucket holds, by top folder
-  stage.py prune prod|stage|raw ... [--delete]    list (or delete) what is no longer used
+  stage.py prune prod|stage|raw ... [--keep ITEM] [--delete]   list (or delete) what is no longer used
 
 An item is each content/<type>/<id>/ and each folder directly under sources/; loose files directly under content/,
 content/<type>/ or sources/ are one item per folder. Items are grouped into packs, so that the bucket holds few objects:
@@ -14,7 +15,7 @@ the free plan allows 500 files and 5 GB. A pack is one deterministic tar.gz, sto
 An item stays in its pack, so a change uploads only that pack again. Files are packed and unpacked byte for byte.
 Only `prune --delete` ever deletes.
 
-push, pull, usage and prune take FILEBASE_ENDPOINT, FILEBASE_BUCKET, FILEBASE_ACCESS_KEY and FILEBASE_SECRET_KEY from the environment;
+push, pull, verify, usage and prune take FILEBASE_ENDPOINT, FILEBASE_BUCKET, FILEBASE_ACCESS_KEY and FILEBASE_SECRET_KEY from the environment;
 the keys are never printed. lock and check need neither a network nor boto3."""
 import argparse
 import gzip
@@ -370,7 +371,7 @@ def list_objects(client, bucket, prefix=""):
         token = r["NextContinuationToken"]
 
 
-def push(client, root, bucket, packs, dry_run=False, log=print):
+def push(client, root, bucket, packs, dry_run=False, log=print, over_file_limit=False):
     """Upload the locked packs that the bucket lacks. The local files must match the lock file."""
     problems = check(root, packs)
     if problems:
@@ -388,9 +389,14 @@ def push(client, root, bucket, packs, dry_run=False, log=print):
     if dry_run:
         for p in todo:
             log(f"  would upload {object_key(p)} ({mb(p['bytes'])}, {len(p['items'])} items)")
-    if todo and (count > MAX_OBJECTS or used > MAX_BYTES):
-        raise StageError("that is over the free plan's limit, so nothing was uploaded; see what can go with "
+    if todo and used > MAX_BYTES:
+        raise StageError("that is over the free plan's size limit, so nothing was uploaded; see what can go with "
                          "`stage.py usage` and `stage.py prune`")
+    if todo and count > MAX_OBJECTS:
+        if not over_file_limit:
+            raise StageError("that is over the free plan's file limit, so nothing was uploaded; see what can go with "
+                             "`stage.py usage` and `stage.py prune`, or try --over-file-limit")
+        log("over the file limit: trying anyway (--over-file-limit); the bucket may refuse an upload")
     if dry_run:
         log("dry run: nothing uploaded")
         return todo
@@ -414,6 +420,12 @@ def push(client, root, bucket, packs, dry_run=False, log=print):
 
 def download(client, bucket, entry, path):
     """Stream one pack to disk and check its size and SHA-256."""
+    with open(path, "wb") as f:
+        read_pack(client, bucket, entry, f)
+
+
+def read_pack(client, bucket, entry, out):
+    """Stream one pack into out and check its size and SHA-256."""
     key, h, size = object_key(entry), hashlib.sha256(), 0
     try:
         body = client.get_object(Bucket=bucket, Key=key)["Body"]
@@ -422,15 +434,38 @@ def download(client, bucket, entry, path):
         if code not in ("NoSuchKey", "404"):
             raise
         raise StageError(f"missing on the bucket: {key} (run `stage.py push` from a copy that has these files)") from e
-    with open(path, "wb") as f:
-        for chunk in iter(lambda: body.read(CHUNK), b""):
-            size += len(chunk)
-            if size > entry["bytes"]:
-                break
-            h.update(chunk)
-            f.write(chunk)
+    for chunk in iter(lambda: body.read(CHUNK), b""):
+        size += len(chunk)
+        if size > entry["bytes"]:
+            break
+        h.update(chunk)
+        out.write(chunk)
     if size != entry["bytes"] or h.hexdigest() != entry["archive_sha256"]:
         raise StageError(f"checksum mismatch: {key} is not the archive in the lock file; nothing was written into place")
+
+
+class Discard:
+    def write(self, data):
+        pass
+
+
+def verify(client, bucket, packs, log=print):
+    """Download every locked pack and check its size and SHA-256. Nothing is written to disk."""
+    bad = []
+    for n, p in enumerate(packs, 1):
+        try:
+            read_pack(client, bucket, p, Discard())
+        except StageError as e:
+            bad.append(str(e))
+            log(f"  {n} of {len(packs)}: FAILED {e}")
+        else:
+            log(f"  {n} of {len(packs)}: ok, {len(p['items'])} items ({mb(p['bytes'])})")
+    if bad:
+        raise StageError(f"{len(bad)} of {len(packs)} packs are missing or wrong on the bucket; do not prune raw/:\n  "
+                         + "\n  ".join(bad))
+    items = items_of(packs)
+    log(f"verified: all {len(packs)} packs are on the bucket and match the lock file "
+        f"({len(items)} items, {sum(e['files'] for e in items)} files)")
 
 
 def pull(client, bucket, packs, dest, force=False, dry_run=False, log=print):
@@ -508,17 +543,26 @@ def usage(client, bucket, log=print):
         tops[top] = (n + 1, total + size)
     for top, (n, total) in sorted(tops.items()):
         log(f"{top:16} {n:7} files  {mb(total):>12}")
+        if top == KEY_PREFIX:
+            for label, packed in (("packs", True), ("old, per item", False)):
+                sizes = [v for k, v in found.items() if k.startswith(KEY_PREFIX) and k.startswith(f"{KEY_PREFIX}packs/") == packed]
+                log(f"  {label:14} {len(sizes):7} files  {mb(sum(sizes)):>12}")
     log(f"{'total':16} {len(found):7} files  {mb(sum(found.values())):>12}   (free plan: {MAX_OBJECTS} files, {mb(MAX_BYTES)})")
     return tops
 
 
-def prune(client, bucket, folders, root, lock_path, delete=False, log=print, workers=8):
+def prune(client, bucket, folders, root, lock_path, delete=False, log=print, workers=8, keep_items=()):
     """What is no longer used below prod/, stage/ or raw/; deleted only with delete=True. Under raw/, whatever the lock
-    file names is kept, and the local files must match that lock file, so that everything deleted here can be replaced."""
+    file names is kept, and the local files must match that lock file, so that everything deleted here can be replaced.
+    keep_items also keeps the old per-item archives of those items (raw/<item>/...)."""
     unknown = sorted(set(folders) - set(PRUNABLE))
     if unknown or not folders:
         raise StageError(f"prune takes only {', '.join(PRUNABLE)}, not {', '.join(unknown) or 'nothing'}")
     keep = set()
+    if keep_items and "raw" not in folders:
+        raise StageError("--keep goes with raw")
+    for item in keep_items:
+        check_item_path(item)
     if "raw" in folders:
         packs = read_lock(lock_path)
         problems = check(root, packs)
@@ -528,6 +572,12 @@ def prune(client, bucket, folders, root, lock_path, delete=False, log=print, wor
     gone = {}
     for folder in dict.fromkeys(folders):
         found = list_objects(client, bucket, folder + "/")
+        if folder == "raw":
+            for item in keep_items:
+                mine = {k for k in found if k.rsplit("/", 1)[0] == KEY_PREFIX + item}
+                if not mine:
+                    raise StageError(f"--keep {item}: there is no old archive of it on the bucket, so nothing was deleted")
+                keep |= mine
         old = {k: v for k, v in found.items() if k.startswith(folder + "/") and k not in keep}
         log(f"{folder}/: {len(found)} files, {len(old)} not used ({mb(sum(old.values()))}), {len(found) - len(old)} kept")
         for k in sorted(old)[:5]:
@@ -571,9 +621,13 @@ def main(argv=None):
     p.add_argument("--into", help="write below this folder instead of the repository")
     p.add_argument("--force", action="store_true", help="overwrite local files that differ")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--over-file-limit", action="store_true", help="upload even past the file limit (never past the size)")
+    sub.add_parser("verify", parents=[common, bucket], help="download every locked pack and check it")
     sub.add_parser("usage", parents=[common, bucket], help="what the bucket holds, by top folder")
     p = sub.add_parser("prune", parents=[common, bucket], help="list or delete what is no longer used")
     p.add_argument("folders", nargs="+", choices=PRUNABLE)
+    p.add_argument("--keep", action="append", default=[], metavar="ITEM",
+                   help="with raw: also keep the old per-item archives of this item, such as sources/wiktionary")
     p.add_argument("--delete", action="store_true", help="really delete; without it the files are only listed")
     a = ap.parse_args(argv)
     root = Path(a.root)
@@ -582,7 +636,7 @@ def main(argv=None):
         if a.command == "lock":
             lock(root, lock_path, a.repack, a.dry_run)
             return
-        packs = read_lock(lock_path) if a.command in ("check", "push", "pull") else []
+        packs = read_lock(lock_path) if a.command in ("check", "push", "pull", "verify") else []
         if a.command == "check":
             problems = check(a.into or root, packs)
             if problems:
@@ -594,13 +648,15 @@ def main(argv=None):
         name, endpoint = a.bucket.strip(), a.endpoint.strip().rstrip("/")  # a pasted value often carries a space
         client = make_client(endpoint)
         if a.command == "push":
-            push(client, root, name, packs, a.dry_run)
+            push(client, root, name, packs, a.dry_run, over_file_limit=a.over_file_limit)
         elif a.command == "pull":
             pull(client, name, packs, a.into or root, a.force, a.dry_run)
+        elif a.command == "verify":
+            verify(client, name, packs)
         elif a.command == "usage":
             usage(client, name)
         else:
-            prune(client, name, a.folders, root, lock_path, a.delete)
+            prune(client, name, a.folders, root, lock_path, a.delete, keep_items=a.keep)
     except StageError as e:
         sys.exit(f"ERROR: {e}")
 

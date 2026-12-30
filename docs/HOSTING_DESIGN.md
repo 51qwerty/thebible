@@ -31,7 +31,7 @@ The interim setup (app on GitHub Pages, data in Filebase) is replaced by the Clo
 - **Object key:** `raw/packs/<archive sha256>.tar.gz`. The prefix `raw/` is separate from the interim `prod/` and `stage/`.
 - **Lock file** `config/stage.lock.json`, version 2: `packs` (`archive_sha256`, `bytes`) and `items`, one per item: `path`, `pack`, `files`, `size`, `tree_sha256` (hash over each file's name and content hash). Licence and source URL stay in the existing metadata, not copied here.
 - **Stable grouping:** an item stays in its pack, so a change uploads only that pack again. New items go into a pack that changes anyway or is still small, otherwise into new packs.
-- **Tool** `scripts/stage.py`: `lock` (write the lock file), `check` (do local files match it?), `push` (upload what the bucket lacks; refuses to pass 500 files or 5 GB), `pull` (download, verify, unpack; `--into` another folder), `usage` (what the bucket holds), `prune` (below), `--dry-run`. Endpoint, bucket and keys come from the `FILEBASE_*` variables.
+- **Tool** `scripts/stage.py`: `lock` (write the lock file), `check` (do local files match it?), `push` (upload what the bucket lacks; refuses to pass 500 files or 5 GB; `--over-file-limit` tries past the file count only), `verify` (download every locked pack and check its SHA-256), `pull` (download, verify, unpack; `--into` another folder), `usage` (what the bucket holds), `prune` (below), `--dry-run`. Endpoint, bucket and keys come from the `FILEBASE_*` variables.
 - **Left out:** only what `.gitignore` already ignores (`.DS_Store`, `__pycache__`, `*.pyc`). A symbolic link in an item is an error.
 - **Stable lock:** `check` compares file contents (`tree_sha256`), and `lock` keeps the hash of an unchanged pack. Compressed bytes, and so `archive_sha256`, can differ between zlib versions; if `push` cannot reproduce a locked archive it stops and asks for `lock --repack`.
 - **Unpacking:** refuses absolute paths, `..`, links and anything outside the pack's items. It does not overwrite local files that differ unless `--force`. All needed packs are verified before the first file is put in place. Local files the lock does not know are kept, and reported as a failure.
@@ -61,6 +61,8 @@ Each changed pack is uploaded under a new name and the old one stays, so the buc
     python3 scripts/stage.py prune prod stage --delete   # delete it; this cannot be undone
     python3 scripts/stage.py prune raw                   # list packs the lock file no longer names
     python3 scripts/stage.py prune raw --delete
+
+Run `verify` before `prune raw`. When the new packs do not fit beside the old per-item archives, `prune raw --keep sources/wiktionary --delete` first removes the old archives of files that are also in git and keeps the one that is not.
 
 `prune raw` keeps what the checked-out lock file names and runs only where the local files match it. It deletes packs that only an older commit or another branch names, so run it from the newest lock. `prod/` and `stage/` are the interim site copies, which nothing reads ([HOSTING.md](HOSTING.md)).
 

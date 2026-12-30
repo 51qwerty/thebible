@@ -14,6 +14,9 @@ Tracks, and where every date and word comes from:
     empire   the great empires, with the years Hurlbut's Bible Atlas gives them (in the Library).
     world    John Rudd's Chronology of Universal History, at the end of each volume of The Great Events by Famous Historians
              (1905), volumes 1 to 10: 5867 BC to AD 1608. Every entry, in the book's words.
+    manuscript, translation, edition
+             when manuscripts, translations and printed Hebrew and Greek texts were made, and what from
+             (scripts/timeline_texts.py, config/timeline-texts.json).
     church   the chapters and sections of church histories in the Library whose headings give a date (Schaff, Robertson).
 We add nothing to the wording. config/timeline.json holds what is ours: which entries are shown first when there is little
 room, and which pages of the Library an entry leads to. Each such line names the entry by its year and some of its words, and
@@ -27,6 +30,10 @@ content/timeline/history/events.json.gz
     counting starts), u 1 when the source marks it uncertain, n the source's footnote,
     v verses (runs), p rank (0 shown first, then 1, 2), s [volume, title of the article] of the Great Events,
     l links into the Library: {item, page} for a book, {item, w, b, c} for a background work (c: words of the division).
+    Manuscripts, translations and printed texts also have: a [[source, its words, first year, last year], ...], each dating (the
+    first is y and e), f [[source, its words], ...] what it was made from, r the ids of the
+    entries it was made from, b the manuscripts and Bibles of the site that show it, h the address of its page in a catalogue.
+    The sources are in meta.json, by the same keys.
     Years are numbered as ISO 8601 does: 0 is 1 BC.
 """
 import gzip
@@ -43,6 +50,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from canon import ORDER  # noqa: E402
 from places_routes import runs, theo  # noqa: E402
+import timeline_texts  # noqa: E402
 import timeline_ussher  # noqa: E402
 from versify import kjv_counts  # noqa: E402
 
@@ -59,7 +67,8 @@ def config():
 
 # The lines of the timeline from top to bottom, and which are shown until the reader chooses.
 TRACKS = [("bible", "Bible", 1), ("jones", "Jones (Theographic)", 1), ("ussher", "Ussher", 1), ("hales", "Hales", 0),
-          ("creation", "Other creation dates", 0), ("empire", "Empires", 1), ("world", "World history", 1), ("church", "Church history", 1)]
+          ("creation", "Other creation dates", 0), ("empire", "Empires", 1), ("world", "World history", 1), ("church", "Church history", 1),
+          ("manuscript", "Manuscripts", 1), ("translation", "Translations", 1), ("edition", "Printed Hebrew and Greek texts", 0)]
 
 
 def pinned(v):
@@ -82,7 +91,7 @@ def raw(v):
 def fetch():
     RAW.mkdir(parents=True, exist_ok=True)
     cfg = config()
-    for v in [*cfg["volumes"], cfg["ussher"], cfg["britannica"]]:
+    for v in [*cfg["volumes"], cfg["ussher"], cfg["britannica"], json.loads(timeline_texts.CONFIG.read_text(encoding="utf-8"))["schaff_herzog"]]:
         f = RAW / v["file"]
         if not f.exists():
             request = urllib.request.Request(v["url"], headers={"User-Agent": "static-bible-site/1.0"})
@@ -503,6 +512,9 @@ def build():
     count(events)
     events += empires(cfg) + world(cfg) + church(cfg) + creations(cfg) + ussher(cfg)
     curate(events, cfg)
+    texts, sources = timeline_texts.build(pinned)
+    events += texts
+    PROBLEMS.extend(f"timeline-texts.json: {x}" for x in timeline_texts.PROBLEMS)
     missed = article_links(events)
     print(f"  timeline: {len(missed)} entries name an article that was not matched")
     if PROBLEMS:
@@ -516,7 +528,7 @@ def build():
     number = {k: sum(e["k"] == k for e in events) for k in order}
     meta = {"id": "history", "type": "timeline", "name": "Timeline of the Bible and World History", "short": "Timeline", "order": 1,
             "count": len(events), "tracks": [{"id": k, "name": name, "on": on} for k, name, on in TRACKS], "volumes": {str(v["volume"]): f"https://www.gutenberg.org/ebooks/{v['ebook']}" for v in cfg["volumes"]},
-            **cfg["meta"]}
+            "sources": sources, **cfg["meta"]}
     (OUT / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"  timeline: {number}, {sum(len(e.get('v', [])) for e in events)} verse runs, {sum(len(e.get('l', [])) for e in events)} links, {len(data)} bytes")
     return events

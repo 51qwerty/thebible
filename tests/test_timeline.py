@@ -68,10 +68,33 @@ class TimelineTest(unittest.TestCase):
     def test_every_event_is_whole(self):
         self.assertEqual(len({e["i"] for e in self.events}), len(self.events))
         for e in self.events:
-            self.assertTrue(e["t"].strip() and e["k"] in ("bible", "jones", "ussher", "hales", "creation", "empire", "world", "church"), e)
+            self.assertTrue(e["t"].strip() and e["k"] in ("bible", "jones", "ussher", "hales", "creation", "empire", "world", "church", "manuscript", "translation", "edition"), e)
             self.assertGreaterEqual(e.get("e", e["y"]), e["y"], e)
             if e["k"] in ("bible", "jones"):
                 self.assertTrue(e["v"], e)
+
+    def test_words_that_give_a_date(self):
+        spec = importlib.util.spec_from_file_location("timeline_texts", ROOT / "scripts" / "timeline_texts.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        for words, years in {"350–375": (350, 375), "c. 150–75": (150, 175), "third century": (201, 300), "third century BC": (-299, -200),
+                             "late second century": (151, 200), "10th century, second third": (934, 967), "8th century, first half": (701, 750),
+                             "ninth or tenth century": (801, 1000), "25 BC to AD 50": (-24, 50), "Middle of second century BCE": (-174, -125),
+                             "Text dated June 4, 1594; miniatures added by 1596": (1594, 1596)}.items():
+            self.assertEqual(mod.years_of(words), years, words)
+        self.assertIsNone(mod.years_of("no date"))
+
+    def test_manuscripts_and_translations(self):
+        by = {e["i"]: e for e in self.events}
+        vulgate = self.one("translation", "Vulgate")
+        self.assertEqual((vulgate["y"], vulgate["e"]), (382, 404))
+        kjv = self.one("translation", "King James Version")
+        self.assertEqual((kjv["y"], kjv["e"]), (1607, 1611))
+        self.assertIn("kjv", kjv["b"])
+        self.assertTrue(any("Textus" in by[i]["t"] or "Greek" in by[i]["t"] or "Bishops" in by[i]["t"] for i in kjv["r"]))
+        for e in self.events:
+            if e["k"] in ("manuscript", "translation", "edition"):
+                self.assertTrue(all(a[1].strip() for a in e["a"]), e)
 
     def test_links_open_something(self):
         pages, books = {}, {}

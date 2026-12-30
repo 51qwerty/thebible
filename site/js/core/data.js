@@ -275,7 +275,7 @@ export async function getArticle(id, file, n) {
 // ---- reading guides and fuller lexicons -----------------------------------------------------------------------
 export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part}.json`));
 // Old words of the King James Version, by verse (scripts/oldwords.py): { 'Luke.2.49': [[words, heading, passages, meaning]] }.
-export const getOldWords = (id) => getJSON(url('guide', id, 'oldwords.json'));
+export const getOldWords = (id) => getJSON(url('lookup', id, 'oldwords.json'));
 export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));
 export async function getLexica(id, sid) {
   const p = parseStrongs(sid);

@@ -609,7 +609,7 @@ def build_guide(m):
     for part, data in parts.items():
         dump(OUT / "guide" / m["id"] / f"{part}.json", data, h)
     if m["id"] == oldwords.GUIDE and (ROOT / "content" / "bible" / "kjv" / "text.json").exists():
-        dump(OUT / "guide" / m["id"] / "oldwords.json", oldwords.build()[0], h)
+        dump(OUT / "lookup" / m["id"] / "oldwords.json", oldwords.build()[0], h)  # beside the guide: its folder holds only pages
         return public(m, h=h.hexdigest()[:8], features={"oldwords": oldwords.TEXTS})
     return public(m, h=h.hexdigest()[:8])
 

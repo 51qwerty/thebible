@@ -32,4 +32,4 @@ scripts/release.sh prod --ref <commit>   # roll back to an earlier commit that h
 ```
 
 ## The earlier setups
-The GitHub Pages copy (branch `gh-pages`) and the `prod/` and `stage/` data in the Filebase bucket are no longer updated. After the Cloudflare sites are checked: unpublish Pages (Settings > Pages), delete the `gh-pages` branch, and empty those two folders (they count against Filebase's 5 GB). Keep `raw/`, the staged source files. Readers' notes are stored per web address: ask them to use Export notes on the old address first.
+The GitHub Pages copy (branch `gh-pages`) and the `prod/` and `stage/` data in the Filebase bucket are no longer updated. After the Cloudflare sites are checked: unpublish Pages (Settings > Pages), delete the `gh-pages` branch, and empty those two folders (they count against Filebase's 5 GB). `python3 scripts/stage.py prune prod stage` lists them and `--delete` empties them ([HOSTING_DESIGN.md](HOSTING_DESIGN.md#making-room-on-the-bucket)). Keep `raw/`, the staged source files. Readers' notes are stored per web address: ask them to use Export notes on the old address first.

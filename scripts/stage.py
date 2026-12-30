@@ -5,12 +5,16 @@
   stage.py check [--into DIR]                     do the local files match the lock file?
   stage.py push  [--dry-run]                      upload the archives the bucket lacks
   stage.py pull  [--into DIR] [--force] [--dry-run]   download, verify, unpack
+  stage.py usage                                  what the bucket holds, by top folder
+  stage.py prune prod|stage|raw ... [--delete]    list (or delete) what is no longer used
 
 An item is each content/<type>/<id>/ and each folder directly under sources/; loose files directly under content/,
-content/<type>/ or sources/ are one item per folder. Each item is one deterministic tar.gz, stored as
-raw/<item path>/<sha256 of the archive>.tar.gz. Files are packed and unpacked byte for byte. Nothing is ever deleted.
+content/<type>/ or sources/ are one item per folder. Items are grouped into packs, so that the bucket holds few objects:
+the free plan allows 500 files and 5 GB. A pack is one deterministic tar.gz, stored as raw/packs/<sha256 of the archive>.tar.gz.
+An item stays in its pack, so a change uploads only that pack again. Files are packed and unpacked byte for byte.
+Only `prune --delete` ever deletes.
 
-push and pull take FILEBASE_ENDPOINT, FILEBASE_BUCKET, FILEBASE_ACCESS_KEY and FILEBASE_SECRET_KEY from the environment;
+push, pull, usage and prune take FILEBASE_ENDPOINT, FILEBASE_BUCKET, FILEBASE_ACCESS_KEY and FILEBASE_SECRET_KEY from the environment;
 the keys are never printed. lock and check need neither a network nor boto3."""
 import argparse
 import gzip
@@ -22,6 +26,7 @@ import sys
 import tarfile
 import tempfile
 import zlib
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,7 +37,12 @@ TMP_PREFIX = ".stage-tmp-"                 # pull's working folder inside the de
 JUNK_FILES = (".DS_Store",)                # what .gitignore already leaves out; never part of the raw files
 JUNK_DIRS = ("__pycache__",)
 CHUNK = 1 << 20
-FIELDS = {"path", "archive_sha256", "bytes", "files", "tree_sha256"}
+FIELDS = {"path", "pack", "files", "size", "tree_sha256"}
+PACK_FIELDS = {"archive_sha256", "bytes"}
+PACK_SIZE = 64_000_000                     # uncompressed bytes a pack is filled to; a larger item gets a pack to itself
+SMALL_PACK = PACK_SIZE // 8                # a pack this small takes new items, although it has to be uploaded again
+MAX_OBJECTS, MAX_BYTES = 500, 5_000_000_000    # Filebase's free plan, for the whole bucket
+PRUNABLE = ("prod", "stage", "raw")
 
 
 class StageError(Exception):
@@ -159,9 +169,19 @@ def pack(files, out_path):
     return out.sha.hexdigest(), out.size
 
 
-def unpack(archive, folder, loose):
+def item_of(name, items):
+    """The item among `items` that the archive member `name` belongs to, or None."""
+    parts = name.split("/")
+    for n in range(min(len(parts) - 1, 3), 0, -1):
+        item = "/".join(parts[:n])
+        if item in items:
+            return None if is_loose(item) and len(parts) > n + 1 else item
+    return None
+
+
+def unpack(archive, folder, items):
     """Unpack into the new folder `folder`: {name: sha256} of what was written. Only plain files with relative names that
-    stay inside the folder are accepted; anything else refuses the whole archive."""
+    stay inside one of the pack's items are accepted; anything else refuses the whole archive."""
     hashes = {}
     try:
         with tarfile.open(archive, mode="r|gz") as tar:
@@ -170,8 +190,8 @@ def unpack(archive, folder, loose):
                 parts = name.split("/")
                 if not m.isreg() or m.sparse is not None:
                     raise StageError(f"unsafe archive member {name!r}: only plain files are accepted (no links, folders or devices)")
-                if any(p in ("", ".", "..") or "\\" in p or "\0" in p for p in parts) or (loose and len(parts) > 1):
-                    raise StageError(f"unsafe archive member {name!r}: it would be written outside the item's folder")
+                if any(p in ("", ".", "..") or "\\" in p or "\0" in p for p in parts) or item_of(name, items) is None:
+                    raise StageError(f"unsafe archive member {name!r}: it would be written outside the pack's items")
                 if name in hashes:
                     raise StageError(f"unsafe archive member {name!r}: it appears twice")
                 target = folder.joinpath(*parts)
@@ -188,13 +208,29 @@ def unpack(archive, folder, loose):
 
 
 # ---- the lock file ----------------------------------------------------------------------------------------------------
+def is_hash(v):
+    return isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v) is not None
+
+
+def is_count(v):
+    return isinstance(v, int) and v >= 0
+
+
 def read_lock(path):
+    """The packs of the lock file: [{"archive_sha256", "bytes", "items": [item entry, ...]}]."""
     try:
         data = json.loads(Path(path).read_text("utf-8"))
-        items = data["items"]
-    except (OSError, ValueError, KeyError, TypeError) as e:
+        if data.get("version") != 2:
+            raise StageError(f"the lock file {path} has the old format (one archive per item); run `stage.py lock`")
+        listed, items = list(data["packs"]), list(data["items"])
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as e:
         raise StageError(f"cannot read the lock file {path}: {e}") from e
-    seen = set()
+    packs, seen = {}, set()
+    for p in listed:
+        if not isinstance(p, dict) or set(p) != PACK_FIELDS or not is_hash(p["archive_sha256"]) or not is_count(p["bytes"]) \
+                or not p["bytes"] or p["archive_sha256"] in packs:
+            raise StageError(f"bad pack in the lock file: {p!r}")
+        packs[p["archive_sha256"]] = {**p, "items": []}
     for e in items:
         if not isinstance(e, dict) or set(e) != FIELDS:
             raise StageError(f"lock file entry with the wrong fields: {e!r}")
@@ -202,59 +238,112 @@ def read_lock(path):
         if e["path"] in seen:
             raise StageError(f"{e['path']} is in the lock file twice")
         seen.add(e["path"])
-        if not all(isinstance(e[k], str) and re.fullmatch(r"[0-9a-f]{64}", e[k]) for k in ("archive_sha256", "tree_sha256")):
-            raise StageError(f"{e['path']}: a hash in the lock file is not a SHA-256")
-        if not all(isinstance(e[k], int) and e[k] > 0 for k in ("bytes", "files")):
-            raise StageError(f"{e['path']}: bytes and files must be positive numbers")
-    return items
+        if not is_hash(e["tree_sha256"]) or e["pack"] not in packs:
+            raise StageError(f"{e['path']}: its hash or its pack in the lock file is wrong")
+        if not is_count(e["files"]) or not e["files"] or not is_count(e["size"]):
+            raise StageError(f"{e['path']}: files and size must be numbers")
+        packs[e["pack"]]["items"].append(e)
+    if any(not p["items"] for p in packs.values()):
+        raise StageError("a pack in the lock file has no items")
+    return list(packs.values())
 
 
-def object_key(entry):
-    return f"{KEY_PREFIX}{entry['path']}/{entry['archive_sha256']}.tar.gz"
+def items_of(packs):
+    return sorted((e for p in packs for e in p["items"]), key=lambda e: e["path"])
+
+
+def object_key(pack_entry):
+    return f"{KEY_PREFIX}packs/{pack_entry['archive_sha256']}.tar.gz"
 
 
 def mb(n):
     return f"{n / 1e6:.1f} MB"
 
 
+def pack_files(root, items):
+    """The members of one pack: [(path from the root, file)]."""
+    return [(f"{i}/{name}", p) for i in items for name, p in item_files(root, i)]
+
+
+def group(sizes, trees, old):
+    """Which items go in which pack: a list of sets of item paths. An item stays in the pack it is in. New items go into
+    a pack that has to be uploaded again anyway (it changed, or it is small) when they fit, else into new packs."""
+    packs, open_ = [], []
+    for p in old:
+        members = {e["path"] for e in p["items"] if e["path"] in sizes}
+        if not members:
+            continue
+        packs.append(members)
+        changed = len(members) != len(p["items"]) or any(trees[e["path"]] != e["tree_sha256"] for e in p["items"])
+        total = sum(sizes[i] for i in members)
+        if changed or total < SMALL_PACK:
+            open_.append([members, total])
+    placed = set().union(*packs) if packs else set()
+    for item in sorted(set(sizes) - placed):
+        slot = next((s for s in open_ if s[1] + sizes[item] <= PACK_SIZE), None)
+        if slot is None:
+            slot = [set(), 0]
+            packs.append(slot[0])
+            open_.append(slot)
+        slot[0].add(item)
+        slot[1] += sizes[item]
+    return packs
+
+
 def lock(root, lock_path, repack=False, dry_run=False, log=print):
-    """Write the lock file. An item whose files have not changed keeps its entry, so a machine whose zlib compresses
+    """Write the lock file. A pack whose items have not changed keeps its entry, so a machine whose zlib compresses
     differently does not rewrite archive hashes for nothing (--repack packs everything again)."""
-    lock_path = Path(lock_path)
-    old = {e["path"]: e for e in read_lock(lock_path)} if lock_path.exists() else {}
-    items = find_items(root)
-    if not items:
+    lock_path, old = Path(lock_path), []
+    if lock_path.exists():
+        try:
+            old = read_lock(lock_path)
+        except StageError as e:
+            if "old format" not in str(e):
+                raise
+            log("the lock file has the old format: every item is grouped and packed anew")
+    paths = find_items(root)
+    if not paths:
         raise StageError(f"no files under content/ or sources/ in {root}; the lock file is left as it is")
-    entries = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for item in items:
-            files = item_files(root, item)
-            tree = tree_of(files)
-            prev = old.get(item)
-            if prev and prev["tree_sha256"] == tree and prev["files"] == len(files) and not repack:
-                entries.append(prev)
-                continue
-            digest, size = pack(files, Path(tmp) / "item.tar.gz")
-            entry = {"path": item, "archive_sha256": digest, "bytes": size, "files": len(files), "tree_sha256": tree}
-            entries.append(entry)
-            if entry != prev:
-                log(f"{'changed' if prev else 'new'}: {item} ({len(files)} files, {mb(size)})")
-    for item in sorted(set(old) - set(items)):
+    before = {e["path"]: e for e in items_of(old)}
+    items = {}
+    for item in paths:
+        files = item_files(root, item)
+        items[item] = {"path": item, "files": len(files), "size": sum(p.stat().st_size for _, p in files),
+                       "tree_sha256": tree_of(files)}
+        prev = before.get(item)
+        if not prev or prev["tree_sha256"] != items[item]["tree_sha256"]:
+            log(f"{'changed' if prev else 'new'}: {item} ({len(files)} files, {mb(items[item]['size'])})")
+    for item in sorted(set(before) - set(items)):
         log(f"removed from the lock file (no local files): {item}")
-    total = sum(e["bytes"] for e in entries)
-    log(f"{len(entries)} items, {sum(e['files'] for e in entries)} files, {mb(total)} of archives")
+    groups = group({i: e["size"] for i, e in items.items()}, {i: e["tree_sha256"] for i, e in items.items()}, old)
+    same = {frozenset((e["path"], e["tree_sha256"]) for e in p["items"]): p for p in old}
+    packs = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for members in sorted(groups, key=min):
+            prev = same.get(frozenset((i, items[i]["tree_sha256"]) for i in members))
+            if prev and not repack:
+                digest, size = prev["archive_sha256"], prev["bytes"]
+            else:
+                digest, size = pack(pack_files(root, members), Path(tmp) / "pack.tar.gz")
+            packs.append({"archive_sha256": digest, "bytes": size,
+                          "items": [{**items[i], "pack": digest} for i in sorted(members)]})
+    total = sum(p["bytes"] for p in packs)
+    log(f"{len(items)} items, {sum(e['files'] for e in items.values())} files, in {len(packs)} packs, {mb(total)} of archives")
     if dry_run:
         log("dry run: lock file not written")
     else:
-        lines = ",\n".join("  " + json.dumps(e, ensure_ascii=False, sort_keys=True) for e in entries)
+        def lines(rows):
+            return ",\n".join("  " + json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows)
         lock_path.parent.mkdir(parents=True, exist_ok=True)
-        lock_path.write_text('{"version": 1, "items": [\n' + lines + "\n]}\n", "utf-8", newline="\n")
-    return entries
+        heads = [{k: p[k] for k in sorted(PACK_FIELDS)} for p in packs]
+        lock_path.write_text('{"version": 2, "packs": [\n' + lines(heads) + '\n], "items": [\n' + lines(items_of(packs))
+                             + "\n]}\n", "utf-8", newline="\n")
+    return packs
 
 
-def check(base, entries):
+def check(base, packs):
     """What differs between the files below base and the lock file; [] when they match."""
-    problems = []
+    problems, entries = [], items_of(packs)
     for e in entries:
         files = item_files(base, e["path"])
         if not files:
@@ -267,11 +356,11 @@ def check(base, entries):
 
 
 # ---- the bucket -------------------------------------------------------------------------------------------------------
-def list_objects(client, bucket):
-    """{key: size} of everything under raw/."""
+def list_objects(client, bucket, prefix=""):
+    """{key: size} of everything below prefix."""
     out, token = {}, None
     while True:
-        args = {"Bucket": bucket, "Prefix": KEY_PREFIX}
+        args = {"Bucket": bucket, "Prefix": prefix}
         if token:
             args["ContinuationToken"] = token
         r = client.list_objects_v2(**args)
@@ -281,42 +370,50 @@ def list_objects(client, bucket):
         token = r["NextContinuationToken"]
 
 
-def push(client, root, bucket, entries, dry_run=False, log=print):
-    """Upload the locked archives that the bucket lacks. The local files must match the lock file."""
-    problems = check(root, entries)
+def push(client, root, bucket, packs, dry_run=False, log=print):
+    """Upload the locked packs that the bucket lacks. The local files must match the lock file."""
+    problems = check(root, packs)
     if problems:
         raise StageError("the local files do not match the lock file; run `stage.py lock` first:\n  " + "\n  ".join(problems))
     remote = list_objects(client, bucket)
-    wrong = [object_key(e) for e in entries if remote.get(object_key(e), e["bytes"]) != e["bytes"]]
+    wrong = [object_key(p) for p in packs if remote.get(object_key(p), p["bytes"]) != p["bytes"]]
     if wrong:
         raise StageError("objects on the bucket have the wrong size; they are never overwritten, so delete them by hand "
                          "and push again:\n  " + "\n  ".join(wrong))
-    todo = [e for e in entries if object_key(e) not in remote]
-    log(f"{len(entries)} items: {len(entries) - len(todo)} already on the bucket, {len(todo)} to upload ({mb(sum(e['bytes'] for e in todo))})")
+    todo = [p for p in packs if object_key(p) not in remote]
+    size = sum(p["bytes"] for p in todo)
+    log(f"{len(packs)} packs: {len(packs) - len(todo)} already on the bucket, {len(todo)} to upload ({mb(size)})")
+    count, used = len(remote) + len(todo), sum(remote.values()) + size
+    log(f"the bucket would then hold {count} of {MAX_OBJECTS} files and {mb(used)} of {mb(MAX_BYTES)}")
     if dry_run:
-        for e in todo:
-            log(f"  would upload {object_key(e)} ({mb(e['bytes'])})")
+        for p in todo:
+            log(f"  would upload {object_key(p)} ({mb(p['bytes'])}, {len(p['items'])} items)")
+    if todo and (count > MAX_OBJECTS or used > MAX_BYTES):
+        raise StageError("that is over the free plan's limit, so nothing was uploaded; see what can go with "
+                         "`stage.py usage` and `stage.py prune`")
+    if dry_run:
         log("dry run: nothing uploaded")
         return todo
     with tempfile.TemporaryDirectory() as tmp:
-        archive = Path(tmp) / "item.tar.gz"
-        for e in todo:
-            digest, size = pack(item_files(root, e["path"]), archive)  # one archive on disk at a time
-            if (digest, size) != (e["archive_sha256"], e["bytes"]):
-                raise StageError(f"{e['path']}: the archive packed here differs from the locked one (another zlib compresses "
+        archive = Path(tmp) / "pack.tar.gz"
+        for n, p in enumerate(todo, 1):
+            members = [e["path"] for e in p["items"]]
+            digest, packed = pack(pack_files(root, members), archive)  # one archive on disk at a time
+            if (digest, packed) != (p["archive_sha256"], p["bytes"]):
+                raise StageError(f"{members[0]}: its pack made here differs from the locked one (another zlib compresses "
                                  "differently). Run `stage.py lock --repack`, commit the lock file and push again.")
-            client.upload_file(str(archive), bucket, object_key(e), ExtraArgs={"ContentType": "application/gzip"})
-            log(f"  uploaded {e['path']} ({mb(size)})")
-    after = list_objects(client, bucket)
-    missing = [object_key(e) for e in entries if after.get(object_key(e)) != e["bytes"]]
+            client.upload_file(str(archive), bucket, object_key(p), ExtraArgs={"ContentType": "application/gzip"})
+            log(f"  uploaded {n} of {len(todo)}: {len(members)} items from {members[0]} ({mb(packed)})")
+    after = list_objects(client, bucket, KEY_PREFIX)
+    missing = [object_key(p) for p in packs if after.get(object_key(p)) != p["bytes"]]
     if missing:
         raise StageError("not on the bucket after the upload (or with the wrong size):\n  " + "\n  ".join(missing))
-    log("all locked archives are on the bucket")
+    log("all locked packs are on the bucket")
     return todo
 
 
 def download(client, bucket, entry, path):
-    """Stream one archive to disk and check its size and SHA-256."""
+    """Stream one pack to disk and check its size and SHA-256."""
     key, h, size = object_key(entry), hashlib.sha256(), 0
     try:
         body = client.get_object(Bucket=bucket, Key=key)["Body"]
@@ -336,45 +433,54 @@ def download(client, bucket, entry, path):
         raise StageError(f"checksum mismatch: {key} is not the archive in the lock file; nothing was written into place")
 
 
-def pull(client, bucket, entries, dest, force=False, dry_run=False, log=print):
-    """Fetch what dest lacks or has different. Every needed archive is downloaded and verified before the first file is
+def pull(client, bucket, packs, dest, force=False, dry_run=False, log=print):
+    """Fetch what dest lacks or has different. Every needed pack is downloaded and verified before the first file is
     moved into place. A local file that differs stops the pull unless force. Local files the lock does not know are left
     alone, but make the result a failure."""
     dest = Path(dest)
-    need = []
-    for e in entries:
+
+    def differs(e):
         files = item_files(dest, e["path"])
-        if len(files) != e["files"] or tree_of(files) != e["tree_sha256"]:
-            need.append(e)
-    log(f"{len(entries)} items: {len(entries) - len(need)} already match, {len(need)} to download ({mb(sum(e['bytes'] for e in need))})")
+        return len(files) != e["files"] or tree_of(files) != e["tree_sha256"]
+
+    wanted = {e["path"] for e in items_of(packs) if differs(e)}
+    need = [p for p in packs if any(e["path"] in wanted for e in p["items"])]
+    total = len(items_of(packs))
+    log(f"{total} items: {total - len(wanted)} already match; {len(need)} packs to download ({mb(sum(p['bytes'] for p in need))})")
     if dry_run:
-        for e in need:
-            log(f"  would download {object_key(e)} ({mb(e['bytes'])})")
+        for p in need:
+            log(f"  would download {object_key(p)} ({mb(p['bytes'])})")
         log("dry run: nothing downloaded or written")
         return need
     if need:
         dest.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix=TMP_PREFIX, dir=dest) as tmp:  # same file system, so a move is atomic
             moves, conflicts = [], []
-            for n, e in enumerate(need):
+            for n, p in enumerate(need):
                 archive, staged = Path(tmp) / f"{n}.tar.gz", Path(tmp) / str(n)
-                download(client, bucket, e, archive)
+                download(client, bucket, p, archive)
                 staged.mkdir()
-                hashes = unpack(archive, staged, is_loose(e["path"]))
+                members = {e["path"] for e in p["items"]}
+                hashes = unpack(archive, staged, members)
                 archive.unlink()
-                if len(hashes) != e["files"] or tree_hash(hashes) != e["tree_sha256"]:
-                    raise StageError(f"{e['path']}: the archive's files do not match the lock file; nothing was written into place")
-                for name, digest in sorted(hashes.items()):
-                    rel = f"{e['path']}/{name}"
+                by_item = {i: {} for i in members}
+                for name, digest in hashes.items():
+                    item = item_of(name, members)
+                    by_item[item][name[len(item) + 1:]] = digest
+                for e in p["items"]:
+                    got = by_item[e["path"]]
+                    if len(got) != e["files"] or tree_hash(got) != e["tree_sha256"]:
+                        raise StageError(f"{e['path']}: the archive's files do not match the lock file; nothing was written into place")
+                for rel, digest in sorted(hashes.items()):
                     target = no_links(dest, rel)
-                    if target.is_dir() or any(p.exists() and not p.is_dir() for p in target.parents):
+                    if target.is_dir() or any(q.exists() and not q.is_dir() for q in target.parents):
                         raise StageError(f"{target}: a folder is where a file belongs, or the reverse; nothing was written")
                     if target.exists():
                         if sha256_file(target) == digest:
                             continue
                         conflicts.append(rel)
-                    moves.append((staged / name, rel))
-                log(f"  verified {e['path']} ({e['files']} files)")
+                    moves.append((staged / rel, rel))
+                log(f"  verified {n + 1} of {len(need)} ({len(hashes)} files)")
             if conflicts and not force:
                 raise StageError(f"{len(conflicts)} local files differ from the staged ones; nothing was written (--force "
                                  "overwrites them):\n  " + "\n  ".join(conflicts[:20]))
@@ -383,12 +489,61 @@ def pull(client, bucket, entries, dest, force=False, dry_run=False, log=print):
                 target.parent.mkdir(parents=True, exist_ok=True)
                 os.replace(source, target)
             log(f"wrote {len(moves)} files ({len(conflicts)} overwritten)")
-    problems = check(dest, entries)
+    problems = check(dest, packs)
     if problems:
         raise StageError("the folder does not match the lock file (nothing is ever deleted; look at these yourself):\n  "
                          + "\n  ".join(problems))
     log("the files match the lock file")
     return need
+
+
+# ---- the bucket's limits ----------------------------------------------------------------------------------------------
+def usage(client, bucket, log=print):
+    """Objects and bytes by top folder."""
+    found = list_objects(client, bucket)
+    tops = {}
+    for key, size in found.items():
+        top = key.split("/")[0] + "/" if "/" in key else "(top level)"
+        n, total = tops.get(top, (0, 0))
+        tops[top] = (n + 1, total + size)
+    for top, (n, total) in sorted(tops.items()):
+        log(f"{top:16} {n:7} files  {mb(total):>12}")
+    log(f"{'total':16} {len(found):7} files  {mb(sum(found.values())):>12}   (free plan: {MAX_OBJECTS} files, {mb(MAX_BYTES)})")
+    return tops
+
+
+def prune(client, bucket, folders, root, lock_path, delete=False, log=print, workers=8):
+    """What is no longer used below prod/, stage/ or raw/; deleted only with delete=True. Under raw/, whatever the lock
+    file names is kept, and the local files must match that lock file, so that everything deleted here can be replaced."""
+    unknown = sorted(set(folders) - set(PRUNABLE))
+    if unknown or not folders:
+        raise StageError(f"prune takes only {', '.join(PRUNABLE)}, not {', '.join(unknown) or 'nothing'}")
+    keep = set()
+    if "raw" in folders:
+        packs = read_lock(lock_path)
+        problems = check(root, packs)
+        if problems:
+            raise StageError("raw/ is pruned only from a copy whose files match the lock file:\n  " + "\n  ".join(problems[:20]))
+        keep = {object_key(p) for p in packs}
+    gone = {}
+    for folder in dict.fromkeys(folders):
+        found = list_objects(client, bucket, folder + "/")
+        old = {k: v for k, v in found.items() if k.startswith(folder + "/") and k not in keep}
+        log(f"{folder}/: {len(found)} files, {len(old)} not used ({mb(sum(old.values()))}), {len(found) - len(old)} kept")
+        for k in sorted(old)[:5]:
+            log(f"  e.g. {k}")
+        gone.update(old)
+    if not delete:
+        log(f"nothing deleted; add --delete to delete these {len(gone)} files. This cannot be undone.")
+        return sorted(gone)
+    with ThreadPoolExecutor(workers) as ex:
+        for n, _ in enumerate(ex.map(lambda k: client.delete_object(Bucket=bucket, Key=k), sorted(gone)), 1):
+            if n % 500 == 0 or n == len(gone):
+                log(f"  deleted {n} of {len(gone)}")
+    left = set(gone) & set(list_objects(client, bucket))
+    if left:
+        raise StageError(f"{len(left)} files are still on the bucket; run the same command again")
+    return sorted(gone)
 
 
 def make_client(endpoint):
@@ -416,6 +571,10 @@ def main(argv=None):
     p.add_argument("--into", help="write below this folder instead of the repository")
     p.add_argument("--force", action="store_true", help="overwrite local files that differ")
     p.add_argument("--dry-run", action="store_true")
+    sub.add_parser("usage", parents=[common, bucket], help="what the bucket holds, by top folder")
+    p = sub.add_parser("prune", parents=[common, bucket], help="list or delete what is no longer used")
+    p.add_argument("folders", nargs="+", choices=PRUNABLE)
+    p.add_argument("--delete", action="store_true", help="really delete; without it the files are only listed")
     a = ap.parse_args(argv)
     root = Path(a.root)
     lock_path = Path(a.lock_file) if a.lock_file else root / LOCK
@@ -423,21 +582,25 @@ def main(argv=None):
         if a.command == "lock":
             lock(root, lock_path, a.repack, a.dry_run)
             return
-        entries = read_lock(lock_path)
+        packs = read_lock(lock_path) if a.command in ("check", "push", "pull") else []
         if a.command == "check":
-            problems = check(a.into or root, entries)
+            problems = check(a.into or root, packs)
             if problems:
                 raise StageError("\n  ".join(["the files do not match the lock file:"] + problems))
-            print(f"{len(entries)} items, {sum(e['files'] for e in entries)} files match the lock file")
+            print(f"{len(items_of(packs))} items, {sum(e['files'] for e in items_of(packs))} files match the lock file")
             return
         if not a.bucket or not a.endpoint:
             raise StageError("--bucket and --endpoint (or FILEBASE_BUCKET and FILEBASE_ENDPOINT) are required")
         name, endpoint = a.bucket.strip(), a.endpoint.strip().rstrip("/")  # a pasted value often carries a space
         client = make_client(endpoint)
         if a.command == "push":
-            push(client, root, name, entries, a.dry_run)
+            push(client, root, name, packs, a.dry_run)
+        elif a.command == "pull":
+            pull(client, name, packs, a.into or root, a.force, a.dry_run)
+        elif a.command == "usage":
+            usage(client, name)
         else:
-            pull(client, name, entries, a.into or root, a.force, a.dry_run)
+            prune(client, name, a.folders, root, lock_path, a.delete)
     except StageError as e:
         sys.exit(f"ERROR: {e}")
 

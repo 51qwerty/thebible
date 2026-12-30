@@ -93,13 +93,21 @@ export default {
       input, el('button', { class: 'btn', type: 'submit' }, tr('Open'))));
     if (item.caveat) host.append(el('p', { class: 'basis' }, item.caveat));
     host.append(entry, list, more);
+    // Another panel asks for an article by its headword: at once, or when the list has arrived.
+    function asked(t) {
+      if (t?.item !== item.id || t.done || !rows.length) return false;
+      t.done = true;
+      const n = rows.findIndex((r) => r[0] === t.head);
+      if (n >= 0) show(n);
+      return n >= 0;
+    }
     getArticleIndex(item.id).then((index) => {
       rows = index;
       keys = rows.map((r) => [fold(r[0]), fold(r[3])]);
       draw();
-      lookup(bus.last('word'));
+      if (!asked(bus.last('article:open'))) lookup(bus.last('word'));
     }, failed);
-    const un = bus.on('word', lookup);
-    return { refresh() {}, destroy: un };
+    const offs = [bus.on('word', lookup), bus.on('article:open', asked)];
+    return { refresh() {}, destroy() { offs.forEach((off) => off()); } };
   },
 };

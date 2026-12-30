@@ -1496,7 +1496,14 @@
   "{0} does not cover this book.": "{0} لا يشمل هذا السفر.",
   "The outline was made for another reading of this word.": "أُعدّ المخطط لقراءة أخرى لهذه الكلمة.",
   "There is no sentence outline for this verse.": "لا يوجد مخطط للجملة لهذه الآية.",
-  "What these terms mean": "معنى هذه المصطلحات"
+  "What these terms mean": "معنى هذه المصطلحات",
+  "Printed Hebrew and Greek texts": "النصوص العبرية واليونانية المطبوعة",
+  "When it was made": "متى أُنجز",
+  "What it was made from": "ما أُخذ عنه",
+  "Not known: the sources used here do not name the manuscripts or texts.": "غير معروف: المصادر المستخدمة هنا لا تذكر المخطوطات أو النصوص.",
+  "On this timeline:": "على هذا الخط الزمني:",
+  "Used for:": "استُخدم في:",
+  "The library’s own page with pictures": "صفحة المكتبة نفسها مع الصور"
  },
  "books": {
   "Gen": "التكوين",

@@ -1275,7 +1275,14 @@
   "{0} does not cover this book.": "{0}不包含此书卷。",
   "The outline was made for another reading of this word.": "此结构图依据该词的另一种读法。",
   "There is no sentence outline for this verse.": "此节没有句子结构图。",
-  "What these terms mean": "这些术语的含义"
+  "What these terms mean": "这些术语的含义",
+  "Printed Hebrew and Greek texts": "印刷版希伯来文和希腊文文本",
+  "When it was made": "完成的时间",
+  "What it was made from": "所依据的文本",
+  "Not known: the sources used here do not name the manuscripts or texts.": "不详：此处所用的资料没有说明是哪些抄本或文本。",
+  "On this timeline:": "在此时间线上：",
+  "Used for:": "用于：",
+  "The library’s own page with pictures": "收藏图书馆的页面（附图片）"
  },
  "books": {
   "Gen": "创世记",

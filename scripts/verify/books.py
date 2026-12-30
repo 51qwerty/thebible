@@ -102,7 +102,9 @@ def raw_text(b):
                     for x in pieces)
     t = re.sub(r"<b>Produced by\b.*?</b>", " ", t, flags=re.S)  # a credit line set in the header's own preformatted block
     for name in b.get("leave_out_classes", []):
-        t = re.sub(rf"<span[^>]*class=\s*[\"']{name}[\"'][^>]*>.*?</span>", "", t, flags=re.S)
+        t = re.sub(rf"<(span|div|small)\b[^>]*class=\s*[\"']{name}[\"'][^>]*>.*?</\1>", "", t, flags=re.S)
+    if b.get("braces"):
+        t = re.sub(r"\{(\d+|[ivxl]+)\}", " ", t)
     t = re.sub(r"</?(a|i|b|em|strong|span|small|big|sup|sub|u|font|abbr|cite|ins|del|tt|q)\b[^>]*>", "", t, flags=re.I)
     # a tag, with any ">" inside a quoted value
     t = re.sub(r"<[a-zA-Z/!?](?:=\s*\"[^\"]*\"|=\s*'[^']*'|[^>])*>", " ", t)

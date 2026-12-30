@@ -1,0 +1,20 @@
+{
+ "work": "robertson_at/word",
+ "work_url": "https://ccel.org/ccel/robertson_at/word",
+ "file_url": "https://ccel.org/ccel/robertson_at/word.xml",
+ "sha256": "d8d342b019b58875770dcf9de59d5b593c01254926c550cd83d6b7bf83ab6a45",
+ "bytes": 4737528,
+ "original_sha256": "50635eb23a646365fd1a2ee6a71869c9d7136b9a115d609b32214ee2fcd10643",
+ "original_bytes": 16294054,
+ "kept_divisions": [
+  "Title Page",
+  "Preface",
+  "Matthew",
+  "Mark",
+  "Luke",
+  "Acts"
+ ],
+ "rights": "Public Domain",
+ "tier": "A",
+ "date_fetched": "2026-12-29"
+}

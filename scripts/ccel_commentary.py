@@ -125,6 +125,11 @@ WORKS.update({
     },
 })
 
+# chosen by the owner 2026-12-29. Volumes 1 to 3 only: scripts/ccel_trim.py cuts the later volumes, which are still in copyright.
+WORKS["word-pictures"] = one(25, "robertson_at/word", "A. T. Robertson: Word Pictures (Matthew to Acts)", "Word Pictures",
+                             "A. T. Robertson", "Word Pictures in the New Testament, volumes 1 to 3", "1930",
+                             "A. T. Robertson's notes on the Greek words of Matthew, Mark, Luke and Acts (1930).")
+
 
 # Volumes without <scripCom>: where the passage is printed instead.
 HEADING_MARKS = {"bennett/expositor10"}  # the scripRef in a division's own heading

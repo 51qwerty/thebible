@@ -2982,6 +2982,288 @@
      "[1] He says of him on another occasion, June 8, 1834: \"A man greatly beloved of whom the world was not worthy.\" \"An apostolic man.\" His own calm deep holiness, resembled in many respects Mr. Martin's daily walk."
     ]
    ]
+  },
+  {
+   "id": "baxter-saints-rest",
+   "title": "The Saints’ Everlasting Rest (abridged by Benjamin Fawcett)",
+   "short": "Saints’ Rest",
+   "author": "Richard Baxter",
+   "category": "Christian classics",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/58135/pg58135-images.html",
+   "file": "pg58135-images.html",
+   "sha256": "2b519bf0d4905772b520bee0705030629189ea8578a1ec6fc9e621a24f591139",
+   "source_url": "https://www.gutenberg.org/ebooks/58135",
+   "origin": "Digital copy: Project Gutenberg eBook 58135.",
+   "sup": true,
+   "notice": "Benjamin Fawcett’s abridgment, not the whole of Baxter’s book, from the 1811 Charlestown printing as transcribed. Views are the author’s own.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "leave_out": [
+    [
+     "Transcriber's Note:",
+     "THE SAINT'S EVERLASTING REST;"
+    ]
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "baxter-directory",
+   "title": "A Christian Directory",
+   "short": "Christian Directory",
+   "author": "Richard Baxter",
+   "year": "1673",
+   "category": "Christian living",
+   "notice": "The four parts as transcribed from the 1846 London edition of Baxter’s Practical Works. Views are the author’s own.",
+   "split": [
+    "h1",
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000,
+   "format": "html",
+   "sup": true,
+   "warning": "Puritan counsel of the 1600s; some of it reflects the laws and customs of its time.",
+   "volumes": [
+    {
+     "label": "Part 1: Christian Ethics",
+     "url": "https://www.gutenberg.org/cache/epub/41633/pg41633-images.html",
+     "file": "pg41633-images.html",
+     "sha256": "3050a0195fdbb44771c51865f0af519441010db667bd0aa759791c9ecfb0d1fb",
+     "format": "html",
+     "leave_out": [
+      [
+       "Soli Deo Gloria Publications P.O. Box 451, Morgan, PA 15064 (412) 221-1901/FAX 221-1902 www.SDGbooks.com",
+       "with a preface, giving some account of the author, and of this edition of his practical works"
+      ],
+      [
+       "Soli Deo Gloria Publications ... for instruction in righteousness ...",
+       "A PREFACE,"
+      ],
+      [
+       "Transcriber's Notes:",
+       null
+      ]
+     ]
+    },
+    {
+     "label": "Part 2: Christian Economics",
+     "url": "https://www.gutenberg.org/cache/epub/43800/pg43800-images.html",
+     "file": "pg43800-images.html",
+     "sha256": "f7d3677e12aec26d62ff95be0244fff89d5b267c2415f39676c2dce88747d738",
+     "format": "html",
+     "leave_out": [
+      [
+       "Transcriber's Note:",
+       "PART II. CHRISTIAN ECONOMICS:"
+      ]
+     ]
+    },
+    {
+     "label": "Part 3: Christian Ecclesiastics",
+     "url": "https://www.gutenberg.org/cache/epub/44655/pg44655-images.html",
+     "file": "pg44655-images.html",
+     "sha256": "d5c3e1c0a8d5d6372c94c69a4db5e2c7e450197863cee864178450f3b650433b",
+     "format": "html",
+     "leave_out": [
+      [
+       "Transcriber's Note:",
+       null
+      ]
+     ]
+    },
+    {
+     "label": "Part 4: Christian Politics",
+     "url": "https://www.gutenberg.org/cache/epub/43967/pg43967-images.html",
+     "file": "pg43967-images.html",
+     "sha256": "5392a96597c5934b62dfabb5d20fb65cb9796d127db933a65aca10fa6247602b",
+     "format": "html",
+     "leave_out": [
+      [
+       "Transcriber's Note:",
+       "PART IV. CHRISTIAN POLITICS."
+      ]
+     ]
+    }
+   ],
+   "origin": "Digital copy: Project Gutenberg eBooks 41633, 43800, 44655 and 43967.",
+   "source_url": "https://www.gutenberg.org/ebooks/41633",
+   "cell_lines": true
+  },
+  {
+   "id": "charnock-attributes",
+   "title": "The Existence and Attributes of God",
+   "short": "Charnock",
+   "author": "Stephen Charnock",
+   "category": "Theology",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/53527/pg53527-images.html",
+   "file": "pg53527-images.html",
+   "sha256": "4026f1bcfa0bc717130090af0eb90c4f450b0f786328e67de98c50c074f0be6c",
+   "source_url": "https://www.gutenberg.org/ebooks/53527",
+   "origin": "Digital copy: Project Gutenberg eBook 53527.",
+   "sup": true,
+   "notice": "Both volumes, with William Symington’s life of the author and the index, from the transcription of a reprint of the 1853 Carter edition. The reprint publisher’s page is left out.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "sup_anchor": true,
+   "leave_out": [
+    [
+     "Baker Books",
+     "CONTENTS OF VOL. I"
+    ],
+    [
+     "Transcriber’s Notes.",
+     null
+    ]
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "lightfoot-colossians",
+   "title": "St. Paul’s Epistles to the Colossians and to Philemon",
+   "short": "Lightfoot: Colossians",
+   "author": "J. B. Lightfoot",
+   "year": "1875",
+   "category": "Bible history and study",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/50857/pg50857-images.html",
+   "file": "pg50857-images.html",
+   "sha256": "4b2162398e6ecc62013a71a0d7bd31b5368189f68beb3cc32d68c16a0893f2b8",
+   "source_url": "https://www.gutenberg.org/ebooks/50857",
+   "origin": "Digital copy: Project Gutenberg eBook 50857.",
+   "sup": true,
+   "notice": "The whole text of the printed book as transcribed, with its Greek text and notes. The transcriber moved each note to follow its text and the footnotes to the end.",
+   "split": [
+    "h2",
+    "h3"
+   ],
+   "page_chars": 40000,
+   "leave_out_classes": [
+    "pageno",
+    "hidev"
+   ],
+   "leave_out": [
+    [
+     "Transcriber’s Note:",
+     "THE EPISTLES OF ST PAUL."
+    ],
+    [
+     "Transcriber’s Note",
+     null
+    ]
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "machen-paul",
+   "title": "The Origin of Paul’s Religion",
+   "short": "Origin of Paul’s Religion",
+   "author": "J. Gresham Machen",
+   "year": "1921",
+   "category": "Theology",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/43503/pg43503-images.html",
+   "file": "pg43503-images.html",
+   "sha256": "63389d1c88c45206c0846d36f248a2e3ff117ad5b1e065f194e5fd65767c23a4",
+   "source_url": "https://www.gutenberg.org/ebooks/43503",
+   "origin": "Digital copy: Project Gutenberg eBook 43503.",
+   "sup": true,
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "leave_out": [
+    [
+     "Transcriber's note:",
+     null
+    ]
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "murray-holy-in-christ",
+   "title": "Holy in Christ",
+   "short": "Holy in Christ",
+   "author": "Andrew Murray",
+   "category": "Christian living",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/26990/pg26990-images.html",
+   "file": "pg26990-images.html",
+   "sha256": "ee1db3399e3dba03e35ead6aae28f9c7005935982c39a3e1c4b62ec1c5de3aab",
+   "source_url": "https://www.gutenberg.org/ebooks/26990",
+   "origin": "Digital copy: Project Gutenberg eBook 26990.",
+   "sup": true,
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "split": [
+    "h3"
+   ],
+   "page_chars": 40000,
+   "leave_out_classes": [
+    "pgmark",
+    "ns",
+    "toclink"
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "gordon-ministry-spirit",
+   "title": "The Ministry of the Spirit",
+   "short": "Ministry of the Spirit",
+   "author": "A. J. Gordon",
+   "year": "1894",
+   "category": "Theology",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/25395/pg25395-images.html",
+   "file": "pg25395-images.html",
+   "sha256": "409bce156681291f926bf9bdc12e1e2764657449586ca841aa982c3e090e48ff",
+   "source_url": "https://www.gutenberg.org/ebooks/25395",
+   "origin": "Digital copy: Project Gutenberg eBook 25395.",
+   "sup": true,
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "split": [
+    "h5"
+   ],
+   "page_chars": 40000,
+   "braces": true,
+   "leave_out": [
+    [
+     "Transcriber's note:",
+     "THE MINISTRY OF THE SPIRIT"
+    ]
+   ],
+   "cell_lines": true
+  },
+  {
+   "id": "meyer-john-baptist",
+   "title": "John the Baptist",
+   "short": "John the Baptist",
+   "author": "F. B. Meyer",
+   "category": "Bible history and study",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/25904/pg25904-images.html",
+   "file": "pg25904-images.html",
+   "sha256": "b68afdffceb48e91c3c7b994b96e9d24cb863af6e6d6ca3512c172298c39d667",
+   "source_url": "https://www.gutenberg.org/ebooks/25904",
+   "origin": "Digital copy: Project Gutenberg eBook 25904.",
+   "sup": true,
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "leave_out": [
+    [
+     "Transcriber's note:",
+     "JOHN THE BAPTIST"
+    ]
+   ],
+   "cell_lines": true
   }
  ]
 }

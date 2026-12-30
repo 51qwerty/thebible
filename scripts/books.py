@@ -268,9 +268,11 @@ def html_blocks(text, b):
     if b.get("tei"):
         part = tei(part)
     if b.get("sup_anchor"):  # a footnote's number is a link set as superscript by the style sheet, not by <sup>
-        part = re.sub(r'(<a\b[^<>]*?class="anchor"[^<>]*>)\s*(\d+)\s*</a>', r"\1<sup>\2</sup></a>", part)
+        part = re.sub(r'(<a\b[^<>]*?class="anchor(?: pginternal)?"[^<>]*>)\s*(\d+)\s*</a>', r"\1<sup>\2</sup></a>", part)
     if b.get("pageno"):  # printed page numbers, marked in a way of their own
         part = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", part)
+    if b.get("braces"):  # printed page numbers written as {99}
+        part = re.sub(r"\{(?:\d+|[ivxl]+)\}", "", part)
     if b.get("sup_class"):  # a footnote's number is a link set as superscript by the style sheet, marked by this class
         part = re.sub(rf'(<a\b[^<>]*?class="{b["sup_class"]}"[^<>]*>)\s*([^<]*?)\s*</a>', r"\1<sup>\2</sup></a>", part)
         page.sup = True
@@ -508,8 +510,9 @@ def convert(b):
     # the transcribers' own credit lines and notes added to the book are not part of it
     blocks = [x for x in blocks if not (x[0] != "table" and re.match(r"(E-text prepared|Produced by|Transcribed by|This eBook was produced)\b", x[1]))]
     for first, stop in b.get("leave_out", []):
-        i = next(i for i, x in enumerate(blocks) if x[1] == first)
-        j = next(j for j in range(i + 1, len(blocks)) if blocks[j][1] == stop) if stop else len(blocks)
+        said = [" ".join(x[1].split()) if isinstance(x[1], str) else None for x in blocks]  # printed lines count as spaces
+        i = said.index(first)
+        j = said.index(stop, i + 1) if stop else len(blocks)
         del blocks[i:j]
     if b.get("ends_with"):  # the last paragraph of the book, where the printing goes on with advertisements
         del blocks[max(i for i, x in enumerate(blocks) if x[1] == b["ends_with"]) + 1:]

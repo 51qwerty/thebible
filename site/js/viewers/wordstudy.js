@@ -11,6 +11,7 @@ import { matchInVerse, MATCHED_NOTE } from '../core/versematch.js';
 import { runs, runNodes } from '../core/richtext.js';
 import { lexicaFor } from './lexica.js';
 import { createSearch } from './concordance.js';
+import { phraseSlot, oldWordSlot } from '../ui/phrasenotes.js';
 import { parsingBlock, isOriginalWord, bareWord } from './parsing.js';
 import { lexiconCitation, STYLES } from '../core/cite.js';
 import { tr, msgs, textAttrs, textPart, joined } from '../core/i18n.js';
@@ -124,6 +125,7 @@ function study(ctx) {
       define(w.text, lang, w.next).then((found) => {
         if (my !== seq) return;
         second.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref))))),
+          oldWordSlot(w, ctx),
           ...(found.root ? [el('p', { class: 'muted' }, tr('A form of “{0}”.', found.root))] : []),
           ...(found.entries.length ? entryNodes(found.entries, 2000, ctx.goto) : [el('p', { class: 'muted' }, found.covered ? tr('No dictionary entry for this word.') : tr('There is no dictionary for this language yet.'))]));
       }).catch(() => {
@@ -157,7 +159,7 @@ function study(ctx) {
         baseLang(w.lang) === 'he' ? otherDictionaries(ctx, w, 'he') : []]);
       if (my !== seq) return;
       body.replaceChildren(el('header', { class: 'wh' }, el('h2', { translate: 'no' }, bareWord(w.text)), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null),
-        ...[w.gloss ? el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss) : null, block, cards.length ? el('p', { class: 'basis' }, tr(sourceNote[carried(w.layer)])) : null].filter(Boolean),
+        ...[w.gloss ? el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss) : null, block, phraseSlot(w, ctx), cards.length ? el('p', { class: 'basis' }, tr(sourceNote[carried(w.layer)])) : null].filter(Boolean),
         ...cards, ...others);
       return;
     }
@@ -206,6 +208,7 @@ function study(ctx) {
 
     const out = [el('header', { class: 'wh' }, el('h2', { translate: 'no' }, w.text), w.ref ? el('span', { class: 'muted' }, tr('in {0}', fmtRef(parseOsis(w.ref)))) : null)];
     if (w.gloss) out.push(el('p', {}, el('strong', {}, tr('In this verse: ')), w.gloss));
+    if (!w.typed) out.push(oldWordSlot(w, ctx), phraseSlot(w, ctx));
     if (inVerse) {
       out.push(el('p', { class: 'basis' }, tr(sourceNote.unmatched)), ...verseWords(ctx, inVerse, glosses, search));
       if (cards.length) out.push(el('details', { class: 'dict' }, el('summary', {}, tr('Not found in this verse: words the KJV sometimes renders this way')), ...cards));

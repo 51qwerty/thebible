@@ -1294,7 +1294,12 @@
   "Counted: {0} years after {1}.": "Calcul : {0} ans après {1}.",
   "Counted: {0} years before {1}.": "Calcul : {0} ans avant {1}.",
   "The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.": "La marge porte {0}, une coquille. L’année indiquée ici suit l’année du monde imprimée à côté, {1}.",
-  "The source has:": "La source porte :"
+  "The source has:": "La source porte :",
+  "Notes on the phrases of this verse": "Notes sur les expressions de ce verset",
+  "About this phrase:": "À propos de cette expression :",
+  "The note is on the Hebrew or Greek phrase shown. That the word you chose belongs to it is matched by computer, and can be wrong.": "La note porte sur l’expression hébraïque ou grecque affichée. Le lien avec le mot choisi est établi par ordinateur et peut être erroné.",
+  "All notes on this verse": "Toutes les notes sur ce verset",
+  "Old sense of this word:": "Ancien sens de ce mot :"
  },
  "books": {
   "Gen": "Genèse",

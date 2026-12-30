@@ -53,6 +53,10 @@ Share of the Greek words of Josephus (473,559 running words, 55,556 distinct) an
 
 The rest are mostly inflected forms of names and rare words that Wiktionary has no form entry for. No guessing by suffix was added: the site shows only what a source says.
 
+## Old words of the King James Version
+
+A tap on an old word in the King James Version shows its row of "Words Obsolete or Ambiguous" in the Oxford Helps. The build (`scripts/oldwords.py`) places each row at the verses it names, only where the word stands in the verse: 220 of the 231 rows, at 292 verses. `python3 scripts/oldwords.py` lists the other 11: most are for books outside this text, or name no verse. The table is not changed; four references that the digital copy misread are read correctly for the look-up only (`MISREAD`).
+
 ## The evaluation this came from
 
 Request (2026-12-16): in every text, a tapped word opens a dictionary in the text's language, and in works with a Greek or Hebrew side, the reader can also reach the original-language lexicon. This document is a plan only. Nothing here is built.

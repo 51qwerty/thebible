@@ -1471,7 +1471,12 @@
   "Counted: {0} years after {1}.": "الحساب: {0} سنة بعد {1}.",
   "Counted: {0} years before {1}.": "الحساب: {0} سنة قبل {1}.",
   "The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.": "في الهامش المطبوع {0}، وهو خطأ مطبعي. السنة هنا تتبع سنة العالم المطبوعة بجانبه، {1}.",
-  "The source has:": "في المصدر:"
+  "The source has:": "في المصدر:",
+  "Notes on the phrases of this verse": "ملاحظات على عبارات هذه الآية",
+  "About this phrase:": "عن هذه العبارة:",
+  "The note is on the Hebrew or Greek phrase shown. That the word you chose belongs to it is matched by computer, and can be wrong.": "الملاحظة عن العبارة العبرية أو اليونانية المعروضة. أما صلة الكلمة التي اخترتها بها فقد حددها الحاسوب، وقد تكون خاطئة.",
+  "All notes on this verse": "كل الملاحظات على هذه الآية",
+  "Old sense of this word:": "المعنى القديم لهذه الكلمة:"
  },
  "books": {
   "Gen": "التكوين",

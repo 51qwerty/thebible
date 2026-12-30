@@ -477,3 +477,9 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 .tlrows { list-style: none; padding: 0; } .tlrows li { margin: .3rem 0; } .tlrows .link { text-align: start; text-decoration: none; color: inherit; } .tlrows .link:hover { text-decoration: underline; }
 @media (max-width: 40rem) { .tlrows .link { min-height: 2.75rem; } }
 @media print { .tlview, .tllegend, .tlbar { display: none; } }
+
+/* the note on a tapped word's phrase, and the old sense of a King James word (site/js/ui/phrasenotes.js) */
+.phrase { border-top: 1px solid var(--rule); margin-top: .6rem; padding-top: .4rem; } .phrase[hidden] { display: none; }
+.ph-old { border-top: 0; margin-top: 0; padding-top: 0; }
+.wordpop:not(.holdpop) .wp-body { max-height: min(18rem, 45dvh); overflow: auto; overscroll-behavior: contain; }
+.wordpop .phrase { border: 0; margin: 0 0 .4rem; padding: 0; font-size: .92rem; } .wordpop .phrase summary { cursor: pointer; }

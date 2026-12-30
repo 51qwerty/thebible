@@ -1250,7 +1250,12 @@
   "Counted: {0} years after {1}.": "推算：{1}之后{0}年。",
   "Counted: {0} years before {1}.": "推算：{1}之前{0}年。",
   "The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.": "页边印作{0}，系误印。此处的年份依据旁边所印的创世纪年{1}。",
-  "The source has:": "来源原文："
+  "The source has:": "来源原文：",
+  "Notes on the phrases of this verse": "本节短语的注释",
+  "About this phrase:": "关于这个短语：",
+  "The note is on the Hebrew or Greek phrase shown. That the word you chose belongs to it is matched by computer, and can be wrong.": "注释针对所显示的希伯来文或希腊文短语。您所选的词是否属于该短语由计算机匹配，可能有误。",
+  "All notes on this verse": "本节的全部注释",
+  "Old sense of this word:": "这个词的古义："
  },
  "books": {
   "Gen": "创世记",

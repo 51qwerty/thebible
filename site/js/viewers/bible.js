@@ -422,6 +422,7 @@ export default {
         text: w.dataset.t || w.textContent, ref: w.closest('.verse').dataset.ref, layer: lid,
         lang: item(lid)?.lang, strongs: w.dataset.s ? w.dataset.s.split(' ') : null,
         gloss: w.querySelector('.gl:not(.lex)')?.textContent || null, // the meaning shown for this verse
+        at: [...w.closest('.line, .cells').querySelectorAll(WORDS)].indexOf(w), // which word of the verse it is
         ...study.wordDetail(w, item(lid)?.lang),
         keys, from,
       });

@@ -5,6 +5,7 @@ import { baseLang } from '../core/lang.js';
 import { define } from '../core/wordlookup.js';
 import { matchInVerse, MATCHED_NOTE } from '../core/versematch.js';
 import { entryNodes } from './holdlookup.js';
+import { phraseSlot, oldWordSlot } from './phrasenotes.js';
 import { tr, trx, textAttrs } from '../core/i18n.js';
 
 let tapped = null; // the word element that was just tapped (bible.js emits 'word' during the same click)
@@ -64,7 +65,8 @@ async function untagged(w) {
   } catch { return []; } // said as "nothing stored", with the study view still to try
 }
 
-export async function showWordPop(w, study) {
+// go: { open(item id), goto(reference) }, for the links of a phrase's note; without it no notes are shown.
+export async function showWordPop(w, study, go = null) {
   closeWordPop();
   const my = seq;
   const anchor = tapped;
@@ -92,7 +94,9 @@ export async function showWordPop(w, study) {
   if (!w.strongs?.length) parts.push(...await untagged(w));
   if (my !== seq) return;
   if (!parts.length) parts.push(el('p', { class: 'muted' }, tr('No quick meaning is stored for this word. The study view can still look for it.')));
-  body.replaceChildren(...parts);
+  const leave = go && { open: (id) => { closeWordPop(); go.open(id); }, goto: (r) => { closeWordPop(); go.goto(r); }, small: true, moved: () => moved() };
+  const moved = () => { if (my === seq) place(box, anchor); };
+  body.replaceChildren(...(leave ? [oldWordSlot(w, leave, moved), phraseSlot(w, leave, moved)] : []), ...parts);
   place(box, anchor);
 }
 

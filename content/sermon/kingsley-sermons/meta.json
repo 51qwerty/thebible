@@ -1,0 +1,17 @@
+{
+  "id": "kingsley-sermons",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Charles Kingsley: Sermons",
+  "short": "Kingsley",
+  "order": 42,
+  "description": "Three books of Charles Kingsley's parish sermons.",
+  "category": "Anglican",
+  "license": "Public domain",
+  "attribution": "Charles Kingsley, Twenty-Five Village Sermons; Town and Country Sermons; The Good News of God (1849 onward). Text from Project Gutenberg eBook #7954, #11536, #7051. Public domain: published before 1931; the author died in 1875.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/7954",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/7954",
+  "managed": "gutenberg"
+}

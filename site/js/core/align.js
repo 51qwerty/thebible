@@ -9,6 +9,8 @@ const wordsOf = (text) => (String(text).match(ENGLISH_WORD) || []).map((raw) => 
 // English words that only help another word along; in a usage list such as "be justified" they are not the rendering.
 const HELPERS = new Set('a an the and or of to in on at by for from with be is am are was were been being have has had do does did shall will should would may might can could not no that this it as up out self one'.split(' '));
 
+export const isHelper = (word) => HELPERS.has(String(word).toLowerCase());
+
 // Editorial notes inside a usage list, which are not renderings ("[as such unrepresented in English]").
 const USAGE_NOTE = /\[(?:as such unrepresented in english|doubtful\.?|defective plural)\]/g;
 

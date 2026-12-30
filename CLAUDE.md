@@ -23,6 +23,11 @@ A static Bible study site: plain ES-module JavaScript in `site/js`, inputs in `c
 - Never push to `main`, force-push, rewrite history, or move the `stage` and `prod` tags: moving a tag deploys the site.
 - The repository uses Git's SHA-256 object format. If a tool can't clone or fetch it, stop and report that; don't convert or re-create the repository.
 
+## Names
+
+- The owner's personal name never appears in a commit (author, message or files) or in a pull request (title, description or comments). Write "the owner" or "developer lead". Book names such as Josh (Joshua) in the text and code are not the owner's name and stay as they are.
+- Commit as `user.name=owner`; the e-mail stays as configured in the brief.
+
 ## Build and test
 
 Python 3.12 or later; the build needs no packages. The JavaScript tests need Node.

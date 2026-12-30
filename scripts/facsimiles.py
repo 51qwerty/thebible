@@ -44,7 +44,8 @@ NAMES = {"Gen": "Genesis", "Exod": "Exodus", "Lev": "Leviticus", "Num": "Numbers
          "1Thess": "1 Thessalonians", "2Thess": "2 Thessalonians", "1Tim": "1 Timothy", "2Tim": "2 Timothy", "Phlm": "Philemon",
          "Heb": "Hebrews", "Jdt": "Judith", "Wis": "Wisdom", "Sir": "Sirach", "Bar": "Baruch", "EpJer": "Letter of Jeremiah",
          "Sus": "Susanna", "Bel": "Bel and the Dragon", "1Macc": "1 Maccabees", "2Macc": "2 Maccabees", "3Macc": "3 Maccabees",
-         "4Macc": "4 Maccabees", "2Esd": "2 Esdras"}
+         "4Macc": "4 Maccabees", "2Esd": "2 Esdras", "Jas": "James", "1Pet": "1 Peter", "2Pet": "2 Peter", "1John": "1 John",
+         "2John": "2 John", "3John": "3 John", "Rev": "Revelation"}
 # The Greek orders Exodus 36-39 differently and numbers it to match, so such a caption cannot be tied to one English chapter.
 GREEK_ORDER = ("Exod", range(36, 40))
 ROMAN = r"[IVXLivxl]+"
@@ -74,15 +75,18 @@ def captions(text):
 def check(cap, counts):
     """Whether a caption names verses that exist (a few verses over the English count are allowed for the Greek)."""
     book, c, v, c2, v2 = cap
+    if not v:  # whole chapters
+        return 1 <= c <= c2 <= c + 3 and (book, c) in counts and (book, c2) in counts
     top = [counts[book, n] for n in range(1, sum(b == book for b, _ in counts) + 1)]
     return 1 <= c <= c2 <= len(top) and c2 - c <= 3 and 1 <= v <= top[c - 1] + 3 and 1 <= v2 <= top[c2 - 1] + 3 and (c, v) <= (c2, v2)
 
 
-REF = re.compile(r"(?:([1-4]?[A-Z][A-Za-z]+) )?(\d+)\.(\d+)(?:-(?:(\d+)\.)?(\d+))?")
+# c.v, c.v-v or c.v-c.v; or a chapter or chapters alone (c or c-c) where the page names no verses.
+REF = re.compile(r"(?:([1-4]?[A-Z][A-Za-z]+) )?(\d+)(?:\.(\d+)(?:-(?:(\d+)\.)?(\d+))?|-(\d+))?")
 
 
 def readings(lines, counts):
-    """{page number: captions} from the captions read by eye: "Book page c.v-c.v; page-page c.v-v, c.v-v; ...".
+    """{page number: captions} from the captions read by eye: "Book page c.v-c.v; page-page c.v-v, c.v-v; page c-c; ...".
 
     A book name holds until the next one. "23-24" gives both pages the same caption.
     """
@@ -97,8 +101,8 @@ def readings(lines, counts):
             r = REF.fullmatch(ref)
             if not r:
                 raise SystemExit(f"config/facsimiles.json: cannot read: {entry}")
-            book, c, v = r[1] or book, int(r[2]), int(r[3])
-            found.append((book, c, v, int(r[4] or c), int(r[5] or v)))
+            book, c, v = r[1] or book, int(r[2]), int(r[3] or 0)
+            found.append((book, c, v, int(r[4] or r[6] or c), int(r[5] or v)))
         if not all(check(c, counts) for c in found):
             raise SystemExit(f"config/facsimiles.json: no such verses: {entry}")
         for n in range(int(m[2]), int(m[3] or m[2]) + 1):
@@ -269,6 +273,28 @@ def scans(item):
             yield scan, n, page["image"], found
 
 
+def override(item, scan, n, row):
+    """A line of images.json with what "labels" and "notes" in the configuration say about its page.
+
+    "labels" replaces the caption of a page whose printed one does not run in order. "notes" adds to the captions of
+    a run of pages ("first-last").
+    """
+    label = item.get("labels", {}).get(scan, {}).get(str(n))
+    if label:
+        row["label"] = label
+    for pages, note in item.get("notes", {}).get(scan, {}).items():
+        first, last = map(int, pages.split("-"))
+        if first <= n <= last:
+            row["label"] += note
+    return row
+
+
+def rows(item):
+    """The lines of images.json for one item."""
+    out = [override(item, row[0], row[1], entry(*row)) for row in scans(item) if row[3]]
+    return out[::-1] if item.get("reverse") else out  # a book bound from right to left is scanned from its end
+
+
 def span(cap):
     book, c, v, c2, v2 = cap
     if not v:  # whole chapters
@@ -298,14 +324,14 @@ def entry(scan, n, image, found, about=False, near=None):
 def convert():
     """Write content/manuscript/<id>/ for every item: the pages that have a caption, in the order of the book."""
     for item in json.loads(CONFIG.read_text(encoding="utf-8"))["items"]:
-        rows = [entry(*row) for row in scans(item) if row[3]]
+        pages = rows(item)
         out = OUT / item["id"]
         shutil.rmtree(out, ignore_errors=True)
         out.mkdir(parents=True)
         meta = {"id": item["id"], "type": "manuscript", **item["meta"]}
         (out / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-        (out / "images.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-        print(f"{item['id']}: {len(rows)} pages, {len({r for row in rows for r in row['ref']})} chapters")
+        (out / "images.json").write_text(json.dumps(pages, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+        print(f"{item['id']}: {len(pages)} pages, {len({r for row in pages for r in row['ref']})} chapters")
 
 
 def get(url):

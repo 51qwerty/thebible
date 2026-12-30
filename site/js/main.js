@@ -735,7 +735,7 @@ function wire() {
   bus.on('word', (w) => {
     const lex = lexicon('strongs');
     // A tap on a word first gives a small plain meaning; "Study the Hebrew or Greek" opens the full view.
-    if (lex && !w.keys && !isPhone() && !S.panes.some((q) => q.item === lex.id)) { showWordPop(w, () => open(lex.id)); return; }
+    if (lex && !w.keys && !isPhone() && !S.panes.some((q) => q.item === lex.id)) { showWordPop(w, () => open(lex.id), { open, goto: (r) => setPassage(r) }); return; }
     const p = lex && open(lex.id); // opens it, or brings the open one into view
     if (p && w.keys) focusPane(p.uid, w.from);
   });

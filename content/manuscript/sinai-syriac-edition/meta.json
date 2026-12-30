@@ -1,0 +1,12 @@
+{
+ "id": "sinai-syriac-edition",
+ "type": "manuscript",
+ "name": "Sinai Syriac Gospels (printed edition, 1910)",
+ "short": "Sinai Syriac, printed",
+ "lang": "syr",
+ "order": 5.2,
+ "description": "A printed edition, not photographs of the manuscript: Agnes Smith Lewis's Syriac text of the palimpsest at Mount Sinai, one of the two oldest Syriac Gospel manuscripts, with notes on where the Curetonian manuscript differs.",
+ "license": "Public domain",
+ "attribution": "Agnes Smith Lewis, The Old Syriac Gospels (London, 1910). Scan: University of California Libraries, Internet Archive.",
+ "source_url": "https://archive.org/details/oldsyriacgospels00lewirich"
+}

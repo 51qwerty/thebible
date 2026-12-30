@@ -171,3 +171,29 @@ shown that way.
 
 Left out for now: Stoughton's *Ecclesiastical History of England* (only two of five volumes found in GITenberg) and
 missions outside the Near East (no suitable transcription picked yet).
+
+## Added 2026-12-29: missions and church history
+
+John G. Paton, volumes 2 and 3, joined volume 1, and 17 works were added under Church history. All are GITenberg copies of Project Gutenberg transcriptions, which Gutenberg's catalogue marks public domain in the USA. Every work was published before 1931. Status outside the US was not checked.
+
+Left out, as the digital edition's own or not part of the work (`leave_out` and `ends_with` in `config/books.json`):
+
+- transcribers' opening and closing notes;
+- in M'Cheyne, a modern reprint's preface and table of contents, whose rights were not checked;
+- in Dallmann's John Hus, the advertisements at the end.
+
+Page numbers in the text of Paton volume 1 are also gone now. Publishers' advertisements in Paton's volumes are kept. Mitchell's margin notes stand before their paragraphs (`margin_notes`).
+
+The text audit found no changed words. The differences recorded in `config/audit-baseline.tsv` are paragraph breaks (mostly verse, tables and contents lists) and the omissions above.
+
+## Added 2026-12-30: The Great Events by Famous Historians
+
+Volumes 1 to 10 of the set of 1905 (from the beginning to A.D. 1608), as one book in the category `World history`. The raw files are the ten the timeline already pins in `sources/timeline/` (GITenberg for volumes 1, 3, 4, 7, 9 and 10; Project Gutenberg for 2, 5, 6 and 8). Public domain (printed 1905). Volumes 11 onwards were not added.
+
+A page starts at each article; long articles are cut between paragraphs (`page_chars`). The title pages, contents and lists of each volume stand together on its first page. Pictures and printed page numbers are left out; captions, footnotes, chronologies and indexes are kept. `titles` in the config only changes how a title reads in the contents list, not the page. Stray `_` marks of italics that the digital copies of volumes 6 and 8 carry are kept. `scripts/verify/books.py` matches 7,357,411 letters and digits.
+
+The timeline's world events that name one of these articles open it (`article_links` in `scripts/timeline.py`): 342 of 352. The other 10 name a title or a volume that differs from the book's, and keep the link to Project Gutenberg.
+
+## Added 2026-12-30: Greek in a Nutshell
+
+- **Greek in a Nutshell** (James Strong, 1876): Project Gutenberg eBook 11130, listed under Books. `scripts/verify/books.py` matches 39,292 letters and digits. The text audit found no changed words; the differences in `config/audit-baseline.tsv` are mostly the reading lessons, shown line by line. Some of its paragraphs also explain the grammar terms of a Greek word (`docs/LANGUAGE_DATA.md`).

@@ -52,6 +52,12 @@ WORKS = {
         "author": "C. H. Spurgeon", "title": "Till He Come: Communion Meditations and Addresses", "year": "1894",
         "description": "C. H. Spurgeon's addresses and meditations at the communion table.",
     },
+    "spurgeon/proverbs": {
+        "id": "spurgeon-proverbs", "order": 6, "level": "div1", "name": "C. H. Spurgeon: Sermons on Proverbs", "short": "Spurgeon on Proverbs",
+        "category": "Baptist",
+        "author": "C. H. Spurgeon", "title": "Sermons on Proverbs", "year": "1800s",
+        "description": "CCEL's selection of C. H. Spurgeon's sermons on Proverbs. They also appear, from another edition, in the full Spurgeon set.",
+    },
 }
 
 NOT_SERMONS = re.compile(r"^(title page|prefac\w* note|preface|contents|table of contents|indexes|index of .*)$", re.I)

@@ -35,6 +35,7 @@ import json
 import re
 import sys
 import time
+import unicodedata
 import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
@@ -439,6 +440,51 @@ def curate(events, cfg):
         e["l"] = [link for link in (resolve(x, events) for x in row["to"]) if link]
 
 
+# "DAWN OF CIVILIZATION," i, 1: a chronology entry ends with an article's title, its volume in Roman figures and a page
+PLACE = re.compile(r"\b([ivx]+), ?[\dIl]+\.?\s*$")
+
+
+def heading(text):
+    text = unicodedata.normalize("NFKD", text.lower().replace("\u00e6", "ae").replace("\u0153", "oe"))
+    return re.sub(r"^the(?=[a-z])", "", re.sub(r"[^a-z]", "", text))  # "Foundation of Rome" is "The Foundation of Rome"
+
+
+def named(text):
+    """(volume, the letters of the title) that the end of an entry names, or (None, "")."""
+    m = PLACE.search(text)
+    if not m:
+        return None, ""
+    before = re.sub(r"(?:[\s,.\"'\u201d]|\b[Ss]ee\b)+$", "", text[:m.start()])
+    words = re.split(r"\b[Ss]ee\b|[\"\u201c]", before)[-1]
+    roman = {"i": 1, "ii": 2, "iii": 3, "iv": 4, "v": 5, "vi": 6, "vii": 7, "viii": 8, "ix": 9, "x": 10}
+    return roman.get(m[1]), heading(words)
+
+
+def article_links(events):
+    """A world entry that names an article of the Great Events also opens that article in the Library (book-great-events,
+    scripts/books.py), when exactly one of the articles of that volume has a heading that starts with the words named."""
+    pages = json.loads((ROOT / "content" / "guide" / "book-great-events" / "guide.json").read_text(encoding="utf-8"))["pages"]
+    start, seen = {}, set()
+    for p in pages:
+        m = re.match(r"Volume (\d+): (.*)", p["title"])
+        title = re.sub(r" \(\d+\)$", "", m[2])
+        if (m[1], title) not in seen:  # the first page of an article
+            seen.add((m[1], title))
+            heads = [v for k, v in p["blocks"][:8] if k == "h"]
+            start[p["id"]] = (int(m[1]), [heading(x) for x in [title, *heads]])
+    missed = []
+    for e in events:
+        if e["k"] != "world" or not e.get("s"):
+            continue
+        volume, words = named(e["t"])
+        found = [i for i, (v, heads) in start.items() if v == volume and len(words) > 5 and any(h.startswith(words) for h in heads)]
+        if len(found) == 1:
+            e.setdefault("l", []).append({"item": "book-great-events", "page": found[0]})
+        else:
+            missed.append(e["t"][-90:])
+    return missed
+
+
 def empires(cfg):
     """The great empires as Hurlbut's Bible Atlas dates them. The words that give each date are checked."""
     out = []
@@ -457,6 +503,8 @@ def build():
     count(events)
     events += empires(cfg) + world(cfg) + church(cfg) + creations(cfg) + ussher(cfg)
     curate(events, cfg)
+    missed = article_links(events)
+    print(f"  timeline: {len(missed)} entries name an article that was not matched")
     if PROBLEMS:
         sys.exit("config/timeline.json:\n  " + "\n  ".join(PROBLEMS))
     order = {k: n for n, k in enumerate(t[0] for t in TRACKS)}

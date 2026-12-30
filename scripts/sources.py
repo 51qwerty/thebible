@@ -577,7 +577,8 @@ def cmd_notices(a):
     books = [m for m in books if m.get("managed") == "gutenberg"]
     out += ["", "## Sermons from Project Gutenberg", "",
             "The HTML files are kept unchanged in `sources/gutenberg-sermons/`, pinned by SHA-256 in `config/gutenberg-sermons.json` "
-            "(`scripts/gutenberg_sermons.py`). Title pages, contents, prefaces, advertisements and Gutenberg's own header and licence "
+            "(`scripts/gutenberg_sermons.py`; the larger collections are pinned in `config/gutenberg-collections.json`, "
+            "`scripts/gutenberg_collections.py`). Title pages, contents, prefaces, advertisements and Gutenberg's own header and licence "
             "are left out; the sermons' wording is unchanged.", ""]
     out += [f"- **{m['name']}** (`{m['id']}`). {m['license']}. {m['attribution']} Source: {m['source_url']}" for m in books]
     books = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(CONTENT.glob("sermon/*/meta.json"))]

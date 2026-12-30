@@ -1,0 +1,12 @@
+{
+ "id": "claromontanus-edition",
+ "type": "manuscript",
+ "name": "Codex Claromontanus, Paul's letters (printed edition, 1852)",
+ "short": "Claromontanus, printed",
+ "lang": "grc",
+ "order": 5.5,
+ "description": "A printed edition, not photographs of the manuscript: Tischendorf's line by line transcription of a 6th century Greek and Latin copy of Paul's letters and Hebrews, Greek and Latin side by side.",
+ "license": "Public domain",
+ "attribution": "Constantin Tischendorf, Codex Claromontanus (Leipzig, 1852). Scan: National Central Library of Rome, Google Books, Internet Archive.",
+ "source_url": "https://archive.org/details/bub_gb_OrrpVnbAOfIC"
+}

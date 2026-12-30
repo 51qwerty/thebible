@@ -36,3 +36,6 @@ audit-report/
 
 # screenshots of failed browser checks (scripts/test_site.sh)
 /test-results/
+
+# MACULA Greek's files carry fields that are only published with permission (config/syntax.json); fetch: scripts/syntax.py
+/sources/macula-greek/*.tar.xz

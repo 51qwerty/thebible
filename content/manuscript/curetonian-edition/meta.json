@@ -1,0 +1,12 @@
+{
+ "id": "curetonian-edition",
+ "type": "manuscript",
+ "name": "Curetonian Syriac Gospels (printed edition, 1904)",
+ "short": "Curetonian, printed",
+ "lang": "syr",
+ "order": 5.3,
+ "description": "A printed edition, not photographs of the manuscript: F. C. Burkitt's Syriac text with his English translation on the facing page. Where the Curetonian manuscript is lost, as in nearly all of Mark, Burkitt prints the Sinai manuscript's text instead; the letters C and S in the margin show which.",
+ "license": "Public domain",
+ "attribution": "F. Crawford Burkitt, Evangelion da-Mepharreshe, volume 1 (Cambridge University Press, 1904). Scan: Internet Archive.",
+ "source_url": "https://archive.org/details/evangeliondameph0001fcra"
+}

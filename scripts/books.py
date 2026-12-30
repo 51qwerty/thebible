@@ -252,6 +252,15 @@ def tei(text):
     return re.sub(r'<span\s+class=\s*"tei\s+tei-noteref"><span\s[^>]*>([^<]*)</span></span>', r"<sup>\1</sup>", text)
 
 
+def margin_notes(part, name):
+    """Each <span class=name> inside a paragraph is moved to a small heading in front of that paragraph."""
+    note = re.compile(rf'(?s)<span class="{name}">(.*?)</span>')
+
+    def move(m):
+        return "".join(f"<h6>{x}</h6>" for x in note.findall(m[0])) + note.sub("", m[0])
+    return re.sub(r"(?s)<p\b[^>]*>.*?</p>", move, part)
+
+
 def html_blocks(text, b):
     page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()),
                 b.get("cell_paragraphs", False))
@@ -259,9 +268,18 @@ def html_blocks(text, b):
     if b.get("tei"):
         part = tei(part)
     if b.get("sup_anchor"):  # a footnote's number is a link set as superscript by the style sheet, not by <sup>
-        part = re.sub(r'(<a\b[^<>]*?class="anchor"[^<>]*>)\s*(\d+)\s*</a>', r"\1<sup>\2</sup></a>", part)
+        part = re.sub(r'(<a\b[^<>]*?class="anchor(?: pginternal)?"[^<>]*>)\s*(\d+)\s*</a>', r"\1<sup>\2</sup></a>", part)
     if b.get("pageno"):  # printed page numbers, marked in a way of their own
         part = re.sub(r"<span class='pageno'[^>]*>[^<]*</span>", "", part)
+    if b.get("braces"):  # printed page numbers written as {99}
+        part = re.sub(r"\{(?:\d+|[ivxl]+)\}", "", part)
+    if b.get("sup_class"):  # a footnote's number is a link set as superscript by the style sheet, marked by this class
+        part = re.sub(rf'(<a\b[^<>]*?class="{b["sup_class"]}"[^<>]*>)\s*([^<]*?)\s*</a>', r"\1<sup>\2</sup></a>", part)
+        page.sup = True
+    if b.get("head_class"):  # headings set as paragraphs of this class
+        part = re.sub(rf'(?s)<p class="{b["head_class"]}">(.*?)</p>', r"<h2>\1</h2>", part)
+    if b.get("margin_notes"):  # notes printed in the margin stand before their paragraph, not inside its sentences
+        part = margin_notes(part, b["margin_notes"])
     page.feed(part)
     page.close()
     page.flush()
@@ -280,6 +298,8 @@ def text_blocks(text, b):
         if not para.strip():
             continue
         plain = re.sub(r"_([^_]+)_", r"\1", para)  # _words_ are the transcriber's mark for italics
+        if b.get("italic_marks"):  # italics that run over several paragraphs leave a lone mark at each end
+            plain = plain.replace("_", "")
         joined = " ".join(plain.split())
         if b.get("no_spaces"):  # Japanese: a line break inside a sentence is not a space, and U+3000 is a character
             joined = re.sub(r"(?<=[^\x00-\x7f])\n(?=[^\x00-\x7f])", "", plain)
@@ -492,12 +512,24 @@ def convert(b):
     # the transcribers' own credit lines and notes added to the book are not part of it
     blocks = [x for x in blocks if not (x[0] != "table" and re.match(r"(E-text prepared|Produced by|Transcribed by|This eBook was produced)\b", x[1]))]
     for first, stop in b.get("leave_out", []):
-        i = next(i for i, x in enumerate(blocks) if x[1] == first)
-        j = next(j for j in range(i + 1, len(blocks)) if blocks[j][1] == stop) if stop else len(blocks)
+        said = [" ".join(x[1].split()) if isinstance(x[1], str) else None for x in blocks]  # printed lines count as spaces
+        i = said.index(first)
+        j = said.index(stop, i + 1) if stop else len(blocks)
         del blocks[i:j]
     if b.get("ends_with"):  # the last paragraph of the book, where the printing goes on with advertisements
         del blocks[max(i for i, x in enumerate(blocks) if x[1] == b["ends_with"]) + 1:]
-    return pages_of(blocks, b)
+    for x in blocks:  # headings that start a page although set smaller than the others (config "starts")
+        if x[1] in b.get("starts", ()):
+            x[0] = "h2"
+    pages = pages_of(blocks, b)
+    if b.get("front_until"):  # the title pages, contents and lists before this page stand together as one
+        n = next(i for i, p in enumerate(pages)
+                 if p["title"] == b["front_until"] or ["h", b["front_until"]] in p["blocks"])
+        front = [x for p in pages[:n] for x in p["blocks"]]
+        pages[:n] = [{"title": "Title page and contents", "words": [], "blocks": front}]
+    for p in pages:  # contents-list titles that the capitals of a heading do not give rightly (config "titles")
+        p["title"] = b.get("titles", {}).get(p["title"], p["title"])
+    return pages
 
 
 def guide_of(b, pages):

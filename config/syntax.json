@@ -1,0 +1,56 @@
+{
+ "macula-hebrew": {
+  "url": "https://github.com/Clear-Bible/macula-hebrew.git",
+  "commit": "47db250bd55d0d8577f2a94fba114ef16c35b23c",
+  "text": "wlc",
+  "files": {
+   "nodes.tar.xz": {
+    "path": "sources/Clear/skeleton/nodes/*.xml",
+    "files": 929,
+    "sha256": "ba6e2e54ccc9fde21e5e3ae62ebe673fd898ceadb934217dc1c66a0a9dd793fd"
+   },
+   "glosses.tar.xz": {
+    "path": "sources/Cherith/glosses/wlc-gloss.tsv",
+    "files": 1,
+    "sha256": "8f2209c80d0f2f85ecbc4a4da6f9a07c7ee80b9fb6578920a17defd3568cb138"
+   },
+   "annotations.tar.xz": {
+    "path": "sources/Clear/annotations/annotations.xml",
+    "files": 1,
+    "sha256": "1b3009f3ef4e61e63c528f153793c7877ae1710808bbabcb91c74f6ef72f0a08"
+   }
+  },
+  "meta": {
+   "name": "MACULA Hebrew: word meanings and sentence structure",
+   "short": "MACULA Hebrew",
+   "lang": "he",
+   "order": 1,
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "description": "For the words of the Hebrew Old Testament: a published English meaning in context, who a pronoun or verb refers to, and how each sentence is built.",
+   "attribution": "MACULA Hebrew Linguistic Datasets, © 2022-2024 Biblica, Inc, available at https://github.com/Clear-Bible/macula-hebrew/. Word meanings: Cherith Glosses for the Hebrew Old Testament, by Andi Wu, © 2022 Cherith Analytics (CC BY 4.0). Sentence trees: Westminster Hebrew Syntax without Morphology, © 1991-2018 The J. Alan Groves Center for Advanced Biblical Research (CC BY 4.0), developed further by Clear Bible. Changes here: only the parts named above are used, a word's data is shown only where MACULA has the same letters as this site's text, and steps of the tree with a single branch are joined."
+  }
+ },
+ "macula-greek": {
+  "url": "https://github.com/Clear-Bible/macula-greek.git",
+  "commit": "8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+  "text": "nestle1904",
+  "files": {
+   "nodes.tar.xz": {
+    "path": "Nestle1904/nodes/*.xml",
+    "files": 27,
+    "sha256": "a029408aded2e62dad60e77a549bb368b0c114007ac7430ce124b64d660ee0fb"
+   }
+  },
+  "meta": {
+   "name": "MACULA Greek: word meanings and sentence structure",
+   "short": "MACULA Greek",
+   "lang": "grc",
+   "order": 2,
+   "license": "CC BY 4.0",
+   "license_url": "https://creativecommons.org/licenses/by/4.0/",
+   "description": "For the words of the Greek New Testament (Nestle 1904): a published English meaning in context, who a pronoun or verb refers to, and how each sentence is built.",
+   "attribution": "MACULA Greek Linguistic Datasets, © 2022-2024 Biblica, Inc, available at https://github.com/Clear-Bible/macula-greek/. Word meanings: Berean Interlinear Bible (public domain). Sentence trees and references: Clear Bible. Changes here: only the parts named above are used, a word's data is shown only where MACULA has the same letters as this site's text, and steps of the tree with a single branch are joined."
+  }
+ }
+}

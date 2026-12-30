@@ -262,7 +262,8 @@ export default {
       }
       const web = (v, text) => { if (item.volumes?.[v]) links.push(el('li', {}, el('a', { href: item.volumes[v], target: '_blank', rel: 'noopener' }, text))); };
       const volume = e.k === 'world' ? +/^w(\d+)/.exec(e.i)[1] : null;
-      if (e.s) web(e.s, tr('The Great Events, volume {0}, which has an article on this (Project Gutenberg)', e.s));
+      // the web copy of the volume is offered only where the article itself is not in the Library
+      if (e.s && !e.l?.some((l) => l.item === 'book-great-events')) web(e.s, tr('The Great Events, volume {0}, which has an article on this (Project Gutenberg)', e.s));
       fill(detail,
         el('p', { class: 'tldate', dataset: { k: e.k } }, el('strong', {}, date(e)), ` · ${nameOf(e.k)}`, e.u ? ` · ${tr('Date uncertain')}` : null),
         el('p', { class: 'tltext', ...data() }, e.t),

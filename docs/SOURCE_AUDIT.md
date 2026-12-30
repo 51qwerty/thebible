@@ -6,7 +6,7 @@
 python3 scripts/build.py --strict
 python3 scripts/audit.py --jobs 3          # every work, about 6 minutes on 4 cores; 9 GB of memory
 python3 scripts/audit.py smith kjv         # some works
-python3 scripts/audit.py --changed origin/word_lookup   # what your commits can have changed
+python3 scripts/audit.py --changed origin/main   # what your commits can have changed
 ```
 
 Each run writes `audit-report/summary.tsv` and one file of findings per work. It exits 1 if any work is `FAIL`.
@@ -36,7 +36,7 @@ The diff of this file in a pull request is the list of works whose findings move
 
 ## On GitHub
 
-`.github/workflows/audit.yml` builds the site and runs the audit: on a pull request, for the works it changed (all of them if it changes a source or an audit rule), and on every push to `word_lookup`, for everything. The end of the run is copied to the job's summary. The "Run workflow" button appears only once the file is on the default branch.
+`.github/workflows/audit.yml` builds the site and runs the audit: on a pull request, for the works it changed (all of them if it changes a source or an audit rule), and on every push to `app` or `content`, for everything. The end of the run is copied to the job's summary. The "Run workflow" button appears only once the file is on the default branch.
 
 ## Adding a source
 

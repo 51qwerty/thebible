@@ -1,0 +1,16 @@
+{
+ "id": "macula-hebrew",
+ "type": "syntax",
+ "name": "MACULA Hebrew: word meanings and sentence structure",
+ "short": "MACULA Hebrew",
+ "lang": "he",
+ "order": 1,
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "description": "For the words of the Hebrew Old Testament: a published English meaning in context, who a pronoun or verb refers to, and how each sentence is built.",
+ "attribution": "MACULA Hebrew Linguistic Datasets, © 2022-2024 Biblica, Inc, available at https://github.com/Clear-Bible/macula-hebrew/. Word meanings: Cherith Glosses for the Hebrew Old Testament, by Andi Wu, © 2022 Cherith Analytics (CC BY 4.0). Sentence trees: Westminster Hebrew Syntax without Morphology, © 1991-2018 The J. Alan Groves Center for Advanced Biblical Research (CC BY 4.0), developed further by Clear Bible. Changes here: only the parts named above are used, a word's data is shown only where MACULA has the same letters as this site's text, and steps of the tree with a single branch are joined.",
+ "text": "wlc",
+ "source_url": "https://github.com/Clear-Bible/macula-hebrew/tree/47db250bd55d0d8577f2a94fba114ef16c35b23c",
+ "repo_url": "https://github.com/Clear-Bible/macula-hebrew",
+ "commit": "47db250bd55d0d8577f2a94fba114ef16c35b23c"
+}

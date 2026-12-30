@@ -21,6 +21,7 @@ from pathlib import Path
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import checks
 import cleanup
+import grammar
 import originals
 import textnotes
 import tags
@@ -34,7 +35,7 @@ from versify import kjv_counts, overrides_for, to_english
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 TEXT_TYPES = ("bible", "translation", "original")
-TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist", "people", "timeline")
+TYPES = TEXT_TYPES + ("crossrefs", "parallels", "commentary", "map", "manuscript", "lexicon", "lexica", "guide", "sermon", "background", "notes", "wordlist", "people", "timeline", "syntax")
 SHARD = 100
 TAG = re.compile(r"<[^>]+>")
 ERR, WARN = [], []
@@ -148,7 +149,7 @@ def public(m, **extra):
     keys = ("id", "type", "kind", "name", "short", "lang", "license", "source", "description", "order", "bounds",
             "license_url", "attribution", "source_url", "repo_url", "commit", "path", "coverage", "tagging", "note",
             "region", "script", "managed", "gloss_lang", "versification", "partial", "year", "translators", "share_alike", "machine_translation", "license_url_2", "caveat", "absent",
-            "help", "daily", "extra_source", "works", "book", "category", "volumes")
+            "help", "daily", "extra_source", "works", "book", "category", "volumes", "features")
     d = {k: m[k] for k in keys if k in m}
     d.update({k: m[k] for k in CREDIT_KEYS if m.get(k)})
     r = rights_for(m)
@@ -601,6 +602,9 @@ def build_lexica(m):
 def build_guide(m):
     """Pages to read (topics, creeds, daily readings): a contents list, and the pages in the files they name."""
     h, parts = hashlib.sha1(), collections.defaultdict(dict)
+    if m["id"] == grammar.GUIDE:  # not in the guide's own folder, which holds only pages
+        dump(OUT / "lookup" / m["id"] / "terms.json", grammar.build(), h)
+        m = {**m, "features": {"grammar": "grc"}}
     guide = json.loads((m["_dir"] / "guide.json").read_text(encoding="utf-8"))
     for page in guide["pages"]:
         parts[page["part"]][page["id"]] = page.pop("blocks")
@@ -628,6 +632,61 @@ def build_notes(m):
         if m.get("kind") == "verses":
             books.append(f.name[: -len(".json.gz")])
     return public(m, h=h.hexdigest()[:8], **({"books": [b for b in ORDER if b in books]} if books else {}))
+
+
+def build_syntax(m):
+    """Word meanings, references and sentence trees for one of the original texts (scripts/syntax.py), one gzipped file per
+    chapter in the numbers the site uses: {"w": [verse: words], "s": [[slices, tree]]}. A sentence that runs on into the next
+    chapter is in both files. The words are those of the text, moved to the English numbers in the same way (versify.py)."""
+    home = CONTENT / "original" / m["text"]
+    if not (home / "meta.json").exists():
+        WARN.append(f"syntax/{m['id']}: the text {m['text']} is not there, item skipped")
+        return None
+    text = json.loads((home / "meta.json").read_text(encoding="utf-8"))
+    scheme = text.get("versification")
+    books = {f.name.split(".")[0]: json.loads(gzip.decompress(f.read_bytes())) for f in m["_dir"].glob("*.json.gz")}
+    # every word of the text with its own address, sent through the conversion the text itself goes through
+    tags = {b: [[verse and [[t[0], (b, c, v, i)] for i, t in enumerate(verse)] for v, verse in enumerate(ch, 1)] for c, ch in enumerate(chapters, 1)]
+            for b, chapters in read_text(home / text.get("file", "text.json")).items() if b in books}
+    moved = to_english(tags, scheme, overrides_for(m["text"], tags))[0] if scheme else tags
+    moved = {b: [[[t[1] for t in verse or []] for verse in ch] for ch in moved[b]] for b in ORDER if b in moved}
+    new = {tag: (b, c, v, i) for b, chapters in moved.items() for c, ch in enumerate(chapters, 1)
+           for v, verse in enumerate(ch, 1) for i, tag in enumerate(verse)}
+
+    def target(b, t):
+        parts = t.split(".")
+        b2, c, v, i = new[(parts[0] if len(parts) == 4 else b, *map(int, parts[-3:]))]
+        return f"{c}.{v}.{i}" if b2 == b else f"{b2}.{c}.{v}.{i}"
+
+    def word(tag):
+        w = books[tag[0]]["w"][str(tag[1])][tag[2] - 1][tag[3]]
+        return w if not w or len(w) < 3 else [*w[:2], *([target(tag[0], t) for t in x] if x else 0 for x in w[2:])]
+
+    h, h_books = hashlib.sha1(), []
+    for b, chapters in moved.items():
+        trees = collections.defaultdict(list)
+        for rows in books[b]["s"].values():
+            for slices, tree in rows:
+                out = []
+                for c, v, first, n in slices:
+                    for i in range(first, first + n):
+                        _, c2, v2, i2 = new[(b, c, v, i)]
+                        if out and out[-1][:2] == [c2, v2] and sum(out[-1][2:]) == i2:
+                            out[-1][3] += 1
+                        else:
+                            out.append([c2, v2, i2, 1])
+                for c in {s[0] for s in out}:
+                    trees[c].append([out, tree])
+        for c, ch in enumerate(chapters, 1):
+            data = {"w": [[word(t) for t in verse] for verse in ch], "s": sorted(trees[c], key=lambda r: r[0][0][:3])}
+            blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            path = OUT / "syntax" / m["id"] / b / f"{c}.json.gz"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(gzip.compress(blob, 9, mtime=0))
+            ALL.update(blob)
+            h.update(blob)
+        h_books.append(b)
+    return public(m, h=h.hexdigest()[:8], books=h_books, text=m["text"])
 
 
 def build_map(m):
@@ -1157,6 +1216,8 @@ def main(argv=None):
             r = build_people(m)
         elif t == "timeline":
             r = build_timeline(m)
+        elif t == "syntax":
+            r = build_syntax(m)
         elif m.get("kind") == "articles":
             r = build_articles(m)
         elif words(m):

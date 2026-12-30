@@ -3434,6 +3434,25 @@
     }
    ],
    "cell_lines": true
+  },
+  {
+   "id": "strong-greek-nutshell",
+   "title": "Greek in a Nutshell",
+   "short": "Greek Nutshell",
+   "author": "James Strong",
+   "year": "1876",
+   "category": "How to study",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/11130/pg11130-images.html",
+   "file": "pg11130-images.html",
+   "sha256": "b5df949c3f5c6acede3f7a54fbd678f610a29337b6f5dc4d01b424932fdf7525",
+   "source_url": "https://www.gutenberg.org/ebooks/11130",
+   "origin": "Digital copy: Project Gutenberg eBook 11130.",
+   "notice": "An outline of Greek grammar with short reading lessons, by the author of Strong’s Concordance. The whole text of the printed book as transcribed.",
+   "warning": "A short outline of 1876. Later grammars describe the tenses and cases more fully.",
+   "split": [
+    "h2"
+   ]
   }
  ]
 }

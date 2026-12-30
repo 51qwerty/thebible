@@ -1,0 +1,16 @@
+{
+ "id": "macula-greek",
+ "type": "syntax",
+ "name": "MACULA Greek: word meanings and sentence structure",
+ "short": "MACULA Greek",
+ "lang": "grc",
+ "order": 2,
+ "license": "CC BY 4.0",
+ "license_url": "https://creativecommons.org/licenses/by/4.0/",
+ "description": "For the words of the Greek New Testament (Nestle 1904): a published English meaning in context, who a pronoun or verb refers to, and how each sentence is built.",
+ "attribution": "MACULA Greek Linguistic Datasets, © 2022-2024 Biblica, Inc, available at https://github.com/Clear-Bible/macula-greek/. Word meanings: Berean Interlinear Bible (public domain). Sentence trees and references: Clear Bible. Changes here: only the parts named above are used, a word's data is shown only where MACULA has the same letters as this site's text, and steps of the tree with a single branch are joined.",
+ "text": "nestle1904",
+ "source_url": "https://github.com/Clear-Bible/macula-greek/tree/8423afe47b9e8f24b7772e808af45c7159a6fe7e",
+ "repo_url": "https://github.com/Clear-Bible/macula-greek",
+ "commit": "8423afe47b9e8f24b7772e808af45c7159a6fe7e"
+}

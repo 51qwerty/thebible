@@ -1,0 +1,10 @@
+{
+ "guide": "book-strong-greek-nutshell",
+ "note": "Which numbered paragraphs of the book explain a term that the parsing of a Greek word uses. Only the numbers are chosen here; the words are the book's.",
+ "terms": {
+  "present": [46], "perfect": [46], "pluperfect": [46], "future": [46], "imperfect": [47], "aorist": [48], "second (strong) form": [45],
+  "active": [40], "middle": [40], "passive": [40], "middle or passive": [40], "middle deponent": [40], "passive deponent": [40], "middle or passive deponent": [40],
+  "indicative": [42], "imperative": [42, 43], "infinitive": [42, 43], "participle": [42], "subjunctive": [44], "optative": [44],
+  "nominative": [76], "genitive": [80, 86], "dative": [87, 92], "accusative": [93, 97]
+ }
+}

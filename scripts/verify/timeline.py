@@ -2,7 +2,9 @@
 """Read the timeline's sources again, on its own, and compare every event with content/timeline/history/.
 
 World history: the letters and digits of each printed chronology, in order. Every entry must follow the one before it, and
-what stands between two entries may only be a date, the era or a footnote."""
+what stands between two entries may only be a date, the era or a footnote.
+
+Manuscripts, translations and printed texts: texts()."""
 import gzip
 import html
 import json
@@ -46,6 +48,77 @@ def printed(path):
     end = re.search(r"END OF VOLUME|FOOTNOTES?:?\s*\n|\*\*\* ?END|End of (?:the )?Project Gutenberg", text, re.I)
     text = re.sub(r"\[Footnote[^\]]*\]|\[(?:\d+|[A-Z])\]", "", text[:end.start()])
     return signs(text), whole
+
+
+CENTURIES = "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth".split()
+
+
+def says(quote, year):
+    """Whether the words hold the year itself, its last two digits in a range (383-84), or its century."""
+    quote = re.sub(r"[۰-۹]", lambda m: str(int(m[0])), quote)
+    n = 1 - year if year < 1 else year
+    century = (n + 99) // 100
+    names = [rf"{century}(?:st|nd|rd|d|th)", *([CENTURIES[century - 1]] if century <= len(CENTURIES) else [])]
+    return bool(re.search(rf"(?<!\d){n}(?!\d)|\d[-–‑/]{n % 100:02}(?!\d)|\b(?:{'|'.join(names)})\b", quote, re.I))
+
+
+def texts(events):
+    """Manuscripts, translations and printed texts: the letters of every quotation stand together in the raw source, and hold
+    the years. Returns the differences, the number of quotations and of their letters and digits."""
+    cfg, bad = load(ROOT / "config" / "timeline-texts.json"), []
+    mine = [e for e in events if e["k"] in ("manuscript", "translation", "edition")]
+    ids, sources, letters, count = {e["i"]: e for e in mine}, load(OUT / "meta.json")["sources"], 0, 0
+
+    def plain(raw):
+        return signs(html.unescape(re.sub(r"<[^>]*>", "", raw)))
+
+    def raw_of(key):
+        s = cfg["sources"][key]
+        if "article" in s:
+            item, head = s["article"]
+            return signs(re.sub(r"\{[^|}]*\|", "", next(r[3] for r in load(ROOT / "content/lexicon" / item / "articles.json.gz") if r[0] == head)))
+        if "encyclopedia" in s:
+            raw = gzip.decompress((ROOT / "sources/timeline" / cfg["schaff_herzog"]["file"]).read_bytes()).decode()
+            return plain(re.sub(r"(?s)<note\b.*?</note>", "", raw))
+        if "iiif" in s:
+            return "".join(plain(f"{m['label']} {m['value']}") for m in load(ROOT / "sources/manuscripts" / s["iiif"])["metadata"])
+        return plain((ROOT / s["file"]).read_text(encoding="utf-8"))
+
+    raws = {}
+    tei = {k: [plain(f.read_text(encoding="utf-8")) for f in (ROOT / "sources" / folder).rglob("*.xml")] for k, folder in (("openn", "manuscripts/openn"), ("walters", "walters"))}
+    dates = "".join(m[0] for f in (ROOT / "sources/manuscripts/openn").glob("*.xml") for m in re.finditer(r"<origDate[^>]*>", f.read_text(encoding="utf-8")))
+    for e in mine:
+        for key, quote, *years in [*e["a"], *e.get("f", [])]:
+            count += 1
+            letters += len(signs(quote))
+            if key not in sources:
+                bad.append(f"{e['i']}: no source {key}")
+            if key == "copyright":
+                found = signs(quote) in signs(load(ROOT / "content/bible" / e["b"][0] / "meta.json")["attribution"])
+            elif key in tei:
+                a, _, z = quote.partition("-")
+                found = any(signs(quote) in t for t in tei[key]) or f'notBefore="{a:0>4}" notAfter="{z:0>4}"' in dates or f'when="{a:0>4}"' in dates
+            else:
+                raws.setdefault(key, raw_of(key))
+                found = signs(quote) in raws[key]
+            if not found:
+                bad.append(f"{e['i']}: not in {key}: {quote[:70]}")
+            for y in years:
+                if not says(quote, y) and not any(says(a[1], y) for a in e["a"]):  # a span may be told in two quotations
+                    bad.append(f"{e['i']}: {y} is not in the words: {quote[:120]}")
+        if [e["y"], e.get("e", e["y"])] != [e["a"][0][2], e["a"][0][-1]] or not all(a[2] <= a[-1] for a in e["a"]):
+            bad.append(f"{e['i']}: years")
+        for r in e.get("r", []):
+            if r not in ids or r == e["i"]:
+                bad.append(f"{e['i']}: made from {r}, which is not there")
+        for b in e.get("b", []):
+            if not any((ROOT / "content" / kind / b / "meta.json").exists() for kind in ("manuscript", "bible")):
+                bad.append(f"{e['i']}: the site has no {b}")
+    known = {b for e in mine for b in e.get("b", [])} | set(cfg["undated"])
+    for f in (ROOT / "content" / "bible").glob("*/meta.json"):
+        if load(f)["id"] not in known:
+            bad.append(f"the Bible {load(f)['id']} is neither on the line nor listed as undated")
+    return bad, count, letters
 
 
 def main():
@@ -176,11 +249,15 @@ def main():
             seen.add(x["i"])
             x = counted[x["c"]["f"]]
 
+    more, quotes, quoted = texts(events)
+    bad += more
+
     for line in bad[:30]:
         print(line)
     world = sum(e["k"] == "world" for e in events)
     print(f"timeline: {world} world entries ({letters} letters and digits), {len(mine)} Bible events ({refs} verse references), "
-          f"{len(church)} church headings, {len(ussher)} paragraphs of Ussher, {len(counted)} Bible years counted, {len(bad)} differences")
+          f"{len(church)} church headings, {len(ussher)} paragraphs of Ussher, {len(counted)} Bible years counted, "
+          f"{quotes} quotations on manuscripts, translations and printed texts ({quoted} letters and digits), {len(bad)} differences")
     return 1 if bad else 0
 
 

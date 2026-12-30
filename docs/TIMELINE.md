@@ -1,6 +1,6 @@
 # The timeline
 
-`content/timeline/history/` holds the events of the timeline: the Bible, the great empires, world history and church history. `scripts/timeline.py` makes it from published works; `config/timeline.json` pins them.
+`content/timeline/history/` holds the events of the timeline: the Bible, the great empires, world history, church history, and when manuscripts and translations were made. `scripts/timeline.py` makes it from published works; `config/timeline.json` pins them.
 
 ## Where each date comes from
 
@@ -14,6 +14,9 @@
 | Empires | Jesse L. Hurlbut, *Bible Atlas* (in the Library): the pages "The Great Oriental Empires" and "The Roman Empire", and the Chart of Bible History | 7 |
 | World | John Rudd, *Chronology of Universal History*, at the end of each volume of *The Great Events by Famous Historians* (1905), volumes 1 to 10: 5867 BC to AD 1608. Every entry, word for word | 2,674 |
 | Church | The headings with a date in Schaff's *History of the Christian Church* and Robertson's *Sketches of Church History* (in the Library) | 162 |
+| Manuscripts | Tyndale Open Bible Dictionary, International Standard Bible Encyclopedia (ISBE), New Schaff-Herzog Encyclopedia volume 2 (1908, CCEL), and the catalogues of the libraries that hold them | 178 |
+| Translations | The same three works, and the notices of the Bibles on the site | 204 |
+| Printed Hebrew and Greek texts | The same three works | 14 |
 
 Volumes 1, 3, 4, 7, 9 and 10 come from GITenberg. No GITenberg copy of volumes 2, 5, 6 and 8 was found, so those four files are Project Gutenberg's own (one request each).
 
@@ -22,6 +25,22 @@ Volumes 1, 3, 4, 7, 9 and 10 come from GITenberg. No GITenberg copy of volumes 2
 `config/timeline.json` says which entries are shown first when there is little room (`first`), and which pages of the Library a world event leads to (`links`). No wording is ours. Each line names its entry by year and words, and each link names words its page must hold; the import stops if they no longer match.
 
 A world event that names an article of the Great Events ("See \"DAWN OF CIVILIZATION,\" i, 1.") opens that article in the Library (the book `great-events`, [BOOKS.md](BOOKS.md)), when the named title starts exactly one article's heading in that volume. Run `scripts/books.py import` before `scripts/timeline.py import`.
+
+## Manuscripts, translations and printed texts
+
+`scripts/timeline_texts.py` makes these three lines; `config/timeline-texts.json` names the entries, and where in which source the words stand. An entry holds:
+
+- **Datings.** Each is a quotation with its source. The years are worked out from its words: "third century" is 201 to 300, "late second century" is 151 to 200, "c. 311-83" is 311 to 383. The first dating is the one drawn; the others stand beside it, so that sources that disagree are all shown.
+- **What it was made from,** again as a quotation. Where no source read here says, the page says that it is not known. The buttons to other entries are only made where the quotation names them.
+- **Links** to the manuscripts and Bibles the site has.
+
+Things to know:
+
+- Manuscripts the config does not name come from lists: the papyri of ISBE, the codices of Schaff-Herzog, and the OPenn and Walters catalogue files (TEI) of the manuscripts on the site. OPenn gives many dates only as two numbers (`notBefore`, `notAfter`); they are shown as "1100-1299".
+- For modern Bibles the date is often only the notice of copyright. The line then runs from its first year to its last, which is not when the translators worked.
+- 20 Bibles of the site and one Penn manuscript have no date in any source read here. They are listed under `undated` and `undated_manuscripts` and are not on the line. A new Bible without a date stops the import until it is given one or listed there.
+- Codex Sassoon, the Damascus Pentateuch, Freer Minor Prophets, Freer Psalms and the Sinai Syriac manuscript are on the site without a published date that could be quoted, so they are not on the line. The site's own descriptions are not a source.
+- ISBE (1915) and Schaff-Herzog (1908) are older than many finds; later scholars date some manuscripts otherwise.
 
 ## Which years count as the Bible's
 
@@ -42,7 +61,7 @@ A copy with modern wording is common on the web; it is in copyright and is not u
 
 ## Check
 
-`python3 scripts/verify/timeline.py` reads the raw files again with a separate reader (2026-12-28): 2,674 world entries, 213,251 letters and digits in the printed order with nothing left out between them; 501 Bible events with 18,659 verse references; 162 church headings; 1,044 paragraphs of Ussher with the year in their margin; 273 counted years, each leading back to a start; 0 differences. The dates themselves are the sources' and were not checked against other works.
+`python3 scripts/verify/timeline.py` reads the raw files again with a separate reader (2026-12-28): 2,674 world entries, 213,251 letters and digits in the printed order with nothing left out between them; 501 Bible events with 18,659 verse references; 162 church headings; 1,044 paragraphs of Ussher with the year in their margin; 273 counted years, each leading back to a start; 0 differences. On 2026-12-30: 557 quotations on manuscripts, translations and printed texts (35,196 letters and digits), each found in its raw source with its years; 0 differences. The articles of the Tyndale dictionary and ISBE were compared with the copies on the site (`content/lexicon`), not with the publishers' files. The dates themselves are the sources' and were not checked against other works.
 
 ## Where the sources disagree
 

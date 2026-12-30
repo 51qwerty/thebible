@@ -3266,6 +3266,176 @@
    "cell_lines": true
   },
   {
+   "id": "great-events",
+   "title": "The Great Events by Famous Historians",
+   "short": "Great Events",
+   "author": "Rossiter Johnson, editor-in-chief",
+   "year": "1905",
+   "category": "World history",
+   "format": "html",
+   "notice": "Volumes 1 to 10 of the set, from the beginning to A.D. 1608, as transcribed. Views are the authors’ own.",
+   "source_url": "https://www.gutenberg.org/ebooks/16352",
+   "origin": "Digital copies: Project Gutenberg eBooks 16352, 10114, 25712, 15345, 10151, 14260, 27562, 10103, 26337 and 19893.",
+   "page_chars": 40000,
+   "volumes": [
+    {
+     "label": "Volume 1",
+     "path": "timeline/great-events-01.htm.gz",
+     "file": "16352-h.htm",
+     "sha256": "f3e597b45af7799db40e1cd5a979e67c446f3bb6f31a6fecc26c623cd46f4a18",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "General Introduction",
+     "titles": {
+      "The Great Events": "General Introduction",
+      "End of Volume I": "End of Volume I: The Rosetta Stone"
+     }
+    },
+    {
+     "label": "Volume 2",
+     "path": "timeline/great-events-02.htm.gz",
+     "file": "10114-h.htm",
+     "sha256": "8b7bffd800b28a8f8ddf583f94cbd10d1116c8a8acd202c06bdc116c509d088c",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "An Outline Narrative",
+     "titles": {
+      "Caesar Conquers Gaul[68]": "Caesar Conquers Gaul"
+     }
+    },
+    {
+     "label": "Volume 3",
+     "path": "timeline/great-events-03.htm.gz",
+     "file": "25712-h.htm",
+     "sha256": "76cd634e2cbb820f1ba48ffc0ff18016b0b4a5bf190d07c48bf3022263332aee",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "An Outline Narrative"
+    },
+    {
+     "label": "Volume 4",
+     "path": "timeline/great-events-04.htm.gz",
+     "file": "15345-h.htm",
+     "sha256": "2e2bcd82ebbd1e8724c1a97ff7fa666d32dcf51247f210b3d1c80d62e5bc1b46",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "An Outline Narrative"
+    },
+    {
+     "label": "Volume 5",
+     "path": "timeline/great-events-05.htm.gz",
+     "file": "10151-h.htm",
+     "sha256": "f55209fccf388af1ef9b87d10031ac1fa9ee21c49929fa5409f1be333ba5ce19",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "An Outline Narrative",
+     "leave_out": [
+      [
+       "The Project Gutenberg eBook, The Great Events by Famous Historians, Volume 5, by Various, Edited by Rossiter Johnson",
+       "THE GREAT EVENTS BY FAMOUS HISTORIANS"
+      ]
+     ]
+    },
+    {
+     "label": "Volume 6",
+     "path": "timeline/great-events-06.htm.gz",
+     "file": "pg14260-images.html",
+     "sha256": "b38d2355de8d0e05ff509a5343cb36e42ce904d9cc8bee0e01b6e633b45c3627",
+     "format": "html",
+     "split": [
+      "h1",
+      "h2"
+     ],
+     "front_until": "An Outline Narrative",
+     "starts": [
+      "EDWARD I CONQUERS WALES"
+     ],
+     "titles": {
+      "The Golden Bull, \"hungary's Magna Charta,\" Signed": "The Golden Bull, \"Hungary's Magna Charta,\" Signed",
+      "The \"mad Parliament\"": "The \"Mad Parliament\"",
+      "Exploits and Death of William Wallace, the \"hero of Scotland\"": "Exploits and Death of William Wallace, the \"Hero of Scotland\""
+     }
+    },
+    {
+     "label": "Volume 7",
+     "path": "timeline/great-events-07.htm.gz",
+     "file": "27562-h.htm",
+     "sha256": "3c35cfaa879fee2fae49b2fb5291de349bbb50869530a49d52d46b6d91304148",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "An Outline Narrative",
+     "titles": {
+      "Dante Composes the \"divina Commedia\"": "Dante Composes the \"Divina Commedia\"",
+      "Jeanne D'arcs Victory at Orleans": "Jeanne d'Arcs Victory at Orleans",
+      "Trial and Execution of Jeanne D'arc": "Trial and Execution of Jeanne d'Arc"
+     },
+     "sup_class": "fnanchor"
+    },
+    {
+     "label": "Volume 8",
+     "path": "timeline/great-events-08.htm.gz",
+     "file": "pg10103-images.html",
+     "sha256": "a9662d34ea2a2dcfb909364a79f096e13deb57504cd9ad22c974ae3ca128c36f",
+     "format": "html",
+     "split": [
+      "h3"
+     ],
+     "front_until": "An Outline Narrative",
+     "titles": {
+      "John Hunyady Repulses the Turks[1]": "John Hunyady Repulses the Turks",
+      "Rebuilding of Rome by Nicholas V, the \"builder-Pope\"": "Rebuilding of Rome by Nicholas V, the \"Builder-Pope\"",
+      "Amerigo Vespucci in America A.d. 1499": "Amerigo Vespucci in America A.D. 1499"
+     }
+    },
+    {
+     "label": "Volume 9",
+     "path": "timeline/great-events-09.htm.gz",
+     "file": "26337-h.htm",
+     "sha256": "55622f5fd73251bf5ad7c854fd31d12a00b2c86dd1b6d40dae4b274d90a81c09",
+     "format": "html",
+     "split": [
+      "h2"
+     ],
+     "front_until": "An Outline Narrative",
+     "titles": {
+      "De Soto Discovers the Mississippi[52]": "De Soto Discovers the Mississippi"
+     }
+    },
+    {
+     "label": "Volume 10",
+     "path": "timeline/great-events-10.htm.gz",
+     "file": "19893-h.htm",
+     "sha256": "9075986df5a2b971282a89343f23fbaa1d73de805fe775f1e63850dbaf1050e4",
+     "format": "html",
+     "split": [
+      "h2",
+      "h3"
+     ],
+     "head_class": "head",
+     "front_until": "An Outline Narrative",
+     "titles": {
+      "Culmination of Dramatic Literature in \"hamlet\"": "Culmination of Dramatic Literature in \"Hamlet\"",
+      "Downfall of Irish Liberty \"flight of the Earls\"": "Downfall of Irish Liberty \"Flight of the Earls\"",
+      "Cervantes' \"don Quixote\" Reforms Literature": "Cervantes' \"Don Quixote\" Reforms Literature",
+      "Drake Captures Cartagena He \"singes the King of Spain's Beard\" at Cadiz": "Drake Captures Cartagena He \"Singes the King of Spain's Beard\" at Cadiz"
+     }
+    }
+   ],
+   "cell_lines": true
+  },
+  {
    "id": "strong-greek-nutshell",
    "title": "Greek in a Nutshell",
    "short": "Greek Nutshell",

@@ -276,6 +276,8 @@ def html_blocks(text, b):
     if b.get("sup_class"):  # a footnote's number is a link set as superscript by the style sheet, marked by this class
         part = re.sub(rf'(<a\b[^<>]*?class="{b["sup_class"]}"[^<>]*>)\s*([^<]*?)\s*</a>', r"\1<sup>\2</sup></a>", part)
         page.sup = True
+    if b.get("head_class"):  # headings set as paragraphs of this class
+        part = re.sub(rf'(?s)<p class="{b["head_class"]}">(.*?)</p>', r"<h2>\1</h2>", part)
     if b.get("margin_notes"):  # notes printed in the margin stand before their paragraph, not inside its sentences
         part = margin_notes(part, b["margin_notes"])
     page.feed(part)
@@ -516,7 +518,18 @@ def convert(b):
         del blocks[i:j]
     if b.get("ends_with"):  # the last paragraph of the book, where the printing goes on with advertisements
         del blocks[max(i for i, x in enumerate(blocks) if x[1] == b["ends_with"]) + 1:]
-    return pages_of(blocks, b)
+    for x in blocks:  # headings that start a page although set smaller than the others (config "starts")
+        if x[1] in b.get("starts", ()):
+            x[0] = "h2"
+    pages = pages_of(blocks, b)
+    if b.get("front_until"):  # the title pages, contents and lists before this page stand together as one
+        n = next(i for i, p in enumerate(pages)
+                 if p["title"] == b["front_until"] or ["h", b["front_until"]] in p["blocks"])
+        front = [x for p in pages[:n] for x in p["blocks"]]
+        pages[:n] = [{"title": "Title page and contents", "words": [], "blocks": front}]
+    for p in pages:  # contents-list titles that the capitals of a heading do not give rightly (config "titles")
+        p["title"] = b.get("titles", {}).get(p["title"], p["title"])
+    return pages
 
 
 def guide_of(b, pages):

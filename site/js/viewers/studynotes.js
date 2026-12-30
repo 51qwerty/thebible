@@ -11,7 +11,7 @@ import { tr, msgs, textAttrs } from '../core/i18n.js';
 const library = () => itemsOf('notes').find((i) => i.kind === 'articles');
 
 // Turns parsed Markdown into elements. `links` are the references a study note marks in italics: [[label, "Gen.1.3"]].
-function renderer(ctx, from, openArticle, articles, links = [], openTerm = null) {
+export function renderer(ctx, from, openArticle, articles, links = [], openTerm = null) {
   const queue = [...links];
   const button = (label, fn) => el('button', { class: 'link', type: 'button', onclick: fn }, ...label);
   const span = (node) => {
@@ -172,7 +172,7 @@ export default {
     const un = bus.on('notesAt', (x) => {
       if (x.id !== item.id) return;
       at = { b: x.b, c: x.c, v: x.v };
-      draw();
+      if (x.article) article(x.article); else draw();
     });
     draw();
     let last = JSON.stringify(ctx.passage());

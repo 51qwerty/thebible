@@ -49,7 +49,7 @@ const GROUPS = [
   ['topic', msg('Topical Study'), topical, true],
   ['help', msg('Creeds and Reading'), (i) => i.type === 'guide' && !i.book && !topical(i)],
   ['books', msg('Books'), (i) => !!i.book && !history(i) && !church(i)],
-  ['orig', msg('Hebrew and Greek'), ofType('original')],
+  ['orig', msg('Hebrew and Greek'), (i) => i.type === 'original' || i.type === 'syntax'],
   ['trans', msg('Older Translations'), ofType('translation')],
   ['geo', msg('Maps'), ofType('map')],
   ['who', msg('People and Family Trees'), ofType('people')],

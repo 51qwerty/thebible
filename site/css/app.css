@@ -477,3 +477,17 @@ details.signs { margin: 1rem 0 0; font-size: calc(.85rem * var(--size)); } detai
 .tlrows { list-style: none; padding: 0; } .tlrows li { margin: .3rem 0; } .tlrows .link { text-align: start; text-decoration: none; color: inherit; } .tlrows .link:hover { text-decoration: underline; }
 @media (max-width: 40rem) { .tlrows .link { min-height: 2.75rem; } }
 @media print { .tlview, .tllegend, .tlbar { display: none; } }
+
+/* the note on a tapped word's phrase, and the old sense of a King James word (site/js/ui/phrasenotes.js) */
+.phrase { border-top: 1px solid var(--rule); margin-top: .6rem; padding-top: .4rem; } .phrase[hidden] { display: none; }
+.ph-old { border-top: 0; margin-top: 0; padding-top: 0; }
+.wordpop:not(.holdpop) .wp-body { max-height: min(18rem, 45dvh); overflow: auto; overscroll-behavior: contain; }
+.wordpop .phrase { border: 0; margin: 0 0 .4rem; padding: 0; font-size: .92rem; } .wordpop .phrase summary { cursor: pointer; }
+
+/* how a sentence is built (viewers/outline.js) */
+.outline .clause { border: 1px solid var(--rule); border-radius: 6px; padding: .3rem .6rem; margin: .4rem 0; }
+.outline .part { display: grid; grid-template-columns: 6.5rem 1fr; gap: .2rem .6rem; align-items: start; padding: .2rem 0; }
+.outline .role { font-size: .8rem; color: var(--muted); padding-top: .35rem; }
+.outline .words { display: flex; flex-wrap: wrap; gap: .2rem .7rem; }
+.outline .ow { display: inline-flex; flex-direction: column; align-items: center; } .outline .ow.other { opacity: .7; border-bottom: 1px dotted; }
+@media (max-width: 56rem) { .outline .part { grid-template-columns: 1fr; gap: 0; } .outline .role:empty { display: none; } }

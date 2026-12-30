@@ -1,4 +1,5 @@
 """Offline tests for scripts/stage.py with an in-memory fake S3 client. Run: python3 -m unittest tests.test_stage -v"""
+import contextlib
 import copy
 import gzip
 import hashlib
@@ -400,6 +401,45 @@ class PruneTest(Base):
     def test_usage(self):
         tops = S.usage(self.s3, "b", log=self.msgs.append)
         self.assertEqual(sorted(tops), ["other/", "prod/", "raw/", "stage/"])
+
+
+class CommandLineTest(Base):
+    """Every command through main(), with its options, against the fake bucket."""
+
+    def run_main(self, *argv, bucket=True):
+        args = [*argv, "--root", str(self.root)] + (["--bucket", "b", "--endpoint", "https://example.invalid"] if bucket else [])
+        out = io.StringIO()
+        with mock.patch.object(S, "make_client", return_value=self.s3), contextlib.redirect_stdout(out):
+            S.main(args)
+        return out.getvalue()
+
+    def test_every_command(self):
+        self.run_main("lock", "--dry-run", bucket=False)
+        self.assertFalse(self.lock_path.exists())
+        self.run_main("lock", bucket=False)
+        self.run_main("lock", "--repack", bucket=False)
+        self.run_main("check", bucket=False)
+        self.run_main("check", "--into", str(self.root), bucket=False)
+        self.run_main("push", "--dry-run")
+        self.run_main("push", "--over-file-limit", "--dry-run")
+        self.assertEqual(self.s3.objects, {})
+        self.run_main("push")
+        self.run_main("push", "--over-file-limit")
+        self.assertTrue(self.s3.objects)
+        self.assertIn("verified", self.run_main("verify"))
+        self.assertIn("raw/", self.run_main("usage"))
+        self.run_main("pull", "--into", str(self.dest), "--dry-run")
+        self.run_main("pull", "--into", str(self.dest))
+        self.run_main("pull", "--into", str(self.dest), "--force")
+        self.assertEqual(contents(self.dest), FILES)
+        self.s3.objects.update({"prod/a": b"1", "raw/sources/webster/old.tar.gz": b"2"})
+        self.run_main("prune", "prod", "raw")
+        self.assertIn("prod/a", self.s3.objects)
+        self.run_main("prune", "prod", "raw", "--keep", "sources/webster", "--delete")
+        self.assertNotIn("prod/a", self.s3.objects)
+        self.assertIn("raw/sources/webster/old.tar.gz", self.s3.objects)
+        self.run_main("prune", "raw", "--delete")
+        self.assertNotIn("raw/sources/webster/old.tar.gz", self.s3.objects)
 
 
 class MaliciousArchiveTest(Base):

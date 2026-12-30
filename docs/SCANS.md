@@ -21,9 +21,25 @@ For `fetch`, set `TESSDATA_BEST` to a folder holding `eng.traineddata` from
 
 Changes a person has checked against the image are listed in `config/scans.json` under `checked`, leaf by leaf.
 
+## Layout settings for a book
+
+A book with a `chapters` list (the leaf each chapter begins on, and its title from the printed contents) also gets these rules, which the first book does not use:
+
+| setting | what it does |
+|---|---|
+| `running_heads`, `no_running_head` | Heads to leave out of the top of a page, with some allowance for misread letters; leaves that have none. |
+| `image_only` | Contents, chapter title pages and two-column lists of references: only the link to the image is shown. |
+| `as_printed` | Leaves kept line for line (title pages, chapter outlines). |
+| `drop_caps` | The corrected first line beside a large initial, so the next line is not taken for a new paragraph. |
+| `margin_marks` | Leave out pencil strokes and specks standing off from the end of a line. |
+| `pictures` | Leaves with an engraving or handwriting, where lines the software hardly believes are left out. |
+| `lists` | Numbered and lettered outlines: each item its own paragraph. |
+
+A raised footnote mark can make the software read one printed line as two; they are put together again.
+
 ## Adding a book
 
-Add it to `config/scans.json`: the Internet Archive identifier, the first and last leaf, `page_offset` (leaf minus printed page number), the running heads, and the warning and notice. Run `fetch` and `import`, read the result against a sample of images, and record the error rate below. Before choosing a book, check that no typed copy exists (CCEL, Project Gutenberg, Wikisource).
+Add it to `config/scans.json`: the Internet Archive identifier, the first and last leaf, `page_offset` (leaf minus printed page number), the chapters, the running heads, and the warning and notice. Run `fetch` and `import`, read the result against a sample of images, and record the error rate below. Before choosing a book, check that no typed copy exists (CCEL, Project Gutenberg, Wikisource).
 
 The layout rules were developed on a single-column English book in clear print. Two columns, Greek, Hebrew, tables and old long-s print are not handled.
 
@@ -38,3 +54,37 @@ The layout rules were developed on a single-column English book in clear print. 
 - Footnotes are weaker than the body: of 70 Bible references in footnotes found by a pattern, 14 have a chapter numeral that is not a numeral (`viil` for `viii`).
 - The whole book has not been proofread.
 - Corrected after comparing with the image (`checked`): chapter numerals, the title over chapter I, three chapter openings printed in small capitals, and stamp marks on two front pages. Other small capitals may still be misread.
+
+### James Stalker, *The Life of Jesus Christ* (second edition, 1880)
+
+[Internet Archive scan](https://archive.org/details/lifeofjesuschris03stal), 146 page images, about 47,000 words.
+
+- Four pages drawn at random (printed 32, 58, 67, 146), compared with their images by eye (about 1,900 words): two wrong words (`thé`, `autheritativeness`). The list of events on page 146 is complete but broken into uneven paragraphs.
+- `[?]` marks: 140.
+- Corrected after comparing with the image: chapter headings and the preface's title.
+
+### James Stalker, *Imago Christi* (New York, 1889)
+
+[Internet Archive scan](https://archive.org/details/imagochristiexam00stal), 327 page images, about 66,000 words.
+
+- Four pages (printed 59, 116, 139, 321): three wrong words or marks (`wz`, `yc`, a stray `~`).
+- `[?]` marks: 394.
+- Corrected after comparing with the image: chapter headings, section numerals, and the first line beside each chapter's large initial.
+- The two-column lists of passages that open each chapter are shown as page images only.
+
+### R. A. Torrey, *How to Study the Bible for Greatest Profit* (1896)
+
+[Internet Archive scan](https://archive.org/details/howtostudybible00torrgoog), 117 page images, about 22,000 words.
+
+- Four pages (printed 33, 55, 66, 110): three wrong words (`Itis`, `andsee`, an italic word).
+- **The outlines are much weaker than the prose** (the lettered analyses in the chapters on book study and topical study). On printed page 42, checked line by line, item letters are often misread (`b` as `6`, `c` as `¢`) and one verse number is missing (`1: 12` reads `1:`). Check every reference in an outline against the image.
+- `[?]` marks: 183.
+
+## Books tried and held
+
+Read on 2026-12-30 and left out, because their samples (four pages each, about 1,900 words) had about one wrong word in 170, clearly more than the first book's:
+
+- Horatius Bonar, *God's Way of Holiness* (1883): a reader's pencil underlining spoils words, and the Greek in the appendix is unreadable.
+- G. M. Mackie, *Bible Manners and Customs*: faint, uneven print; wrong chapter numerals in references; scraps from the engravings.
+
+A cleaner scan of either would be worth trying.

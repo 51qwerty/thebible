@@ -88,6 +88,541 @@
      "AvrnoucH this is but a small book, there": "ALTHOUGH this is but a small book, there"
     }
    }
+  },
+  {
+   "id": "stalker-life-of-jesus",
+   "title": "The Life of Jesus Christ",
+   "short": "Life of Jesus",
+   "author": "James Stalker",
+   "year": "1880",
+   "category": "Life of Jesus",
+   "archive_id": "lifeofjesuschris03stal",
+   "leaves": [
+    10,
+    155
+   ],
+   "page_offset": 3,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (Edinburgh: T. & T. Clark, second edition, 1880), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "front_title": "Preface and contents",
+   "chapters": {
+    "13": "Chapter I. The Birth, Infancy, and Youth of Jesus",
+    "29": "Chapter II. The Nation and the Time",
+    "48": "The Divisions of His Public Ministry",
+    "49": "Chapter III. The Year of Obscurity",
+    "55": "Chapter IV. The Year of Public Favour",
+    "87": "Chapter V. The Year of Opposition",
+    "105": "Chapter VI. The End",
+    "140": "Conclusion",
+    "142": "Hints for Teachers and Questions for Pupils"
+   },
+   "image_only": [
+    12
+   ],
+   "skip": [
+    11,
+    28,
+    47,
+    86,
+    155
+   ],
+   "as_printed": [
+    13,
+    29,
+    49,
+    55,
+    87,
+    105
+   ],
+   "running_heads": [
+    "THE LIFE OF JESUS CHRIST",
+    "BIRTH, INFANCY, AND YOUTH",
+    "THE NATION AND THE TIME",
+    "THE YEAR OF OBSCURITY",
+    "THE YEAR OF PUBLIC FAVOUR",
+    "THE YEAR OF OPPOSITION",
+    "THE END",
+    "HINTS AND QUESTIONS"
+   ],
+   "checked": {
+    "13": {
+     "CHAPTER IL": "CHAPTER I.",
+     "THE BIRTH, INFANCY, AND YOUTH OF $ESUS.": "THE BIRTH, INFANCY, AND YOUTH OF JESUS.",
+     "-": ""
+    },
+    "14": {
+     "CHAPTER: LIL": "CHAPTER I."
+    },
+    "29": {
+     "CHAPTER AL": "CHAPTER II."
+    },
+    "30": {
+     "CHAPTER IL": "CHAPTER II."
+    },
+    "49": {
+     "CHAPTER 11L": "CHAPTER III."
+    },
+    "50": {
+     "CHAPTER 111.": "CHAPTER III."
+    },
+    "55": {
+     "CHAPTER'IY,": "CHAPTER IV."
+    },
+    "56": {
+     "CHAPTER. 1V,": "CHAPTER IV."
+    },
+    "87": {
+     "CHAPTER.Y.": "CHAPTER V."
+    },
+    "88": {
+     "CHAPTER:V,": "CHAPTER V."
+    },
+    "105": {
+     "CHAPTER VT],": "CHAPTER VI."
+    },
+    "106": {
+     "CHAPTER VL": "CHAPTER VI."
+    },
+    "10": {
+     "PREFACE TQ THE SECOND EDITION.": "PREFACE TO THE SECOND EDITION."
+    },
+    "142": {
+     "HINTS FOR TEACHERS AND QUESTIONS FOR": "",
+     "PUPILS,": "HINTS FOR TEACHERS AND QUESTIONS FOR PUPILS."
+    }
+   },
+   "margin_marks": true,
+   "no_running_head": [
+    10,
+    13,
+    14,
+    29,
+    30,
+    49,
+    50,
+    55,
+    56,
+    87,
+    88,
+    105,
+    106,
+    140,
+    142
+   ]
+  },
+  {
+   "id": "stalker-imago-christi",
+   "title": "Imago Christi: The Example of Jesus Christ",
+   "short": "Imago Christi",
+   "author": "James Stalker",
+   "year": "1889",
+   "category": "Life of Jesus",
+   "archive_id": "imagochristiexam00stal",
+   "leaves": [
+    8,
+    334
+   ],
+   "page_offset": 3,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (New York: A. C. Armstrong & Son, 1889), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "front_title": "Introduction and preface",
+   "chapters": {
+    "16": "Chapter I. Introductory",
+    "38": "Chapter II. Christ in the Home",
+    "58": "Chapter III. Christ in the State",
+    "74": "Chapter IV. Christ in the Church",
+    "94": "Chapter V. Christ as a Friend",
+    "112": "Chapter VI. Christ in Society",
+    "128": "Chapter VII. Christ as a Man of Prayer",
+    "148": "Chapter VIII. Christ as a Student of Scripture",
+    "168": "Chapter IX. Christ as a Worker",
+    "186": "Chapter X. Christ as a Sufferer",
+    "204": "Chapter XI. Christ as a Philanthropist",
+    "224": "Chapter XII. Christ as a Winner of Souls",
+    "244": "Chapter XIII. Christ as a Preacher",
+    "264": "Chapter XIV. Christ as a Teacher",
+    "284": "Chapter XV. Christ as a Controversialist",
+    "302": "Chapter XVI. Christ as a Man of Feeling",
+    "318": "Chapter XVII. Christ as an Influence"
+   },
+   "image_only": [
+    14,
+    16,
+    38,
+    58,
+    74,
+    94,
+    112,
+    128,
+    148,
+    168,
+    186,
+    204,
+    224,
+    244,
+    264,
+    284,
+    302,
+    318,
+    39,
+    59,
+    75,
+    95,
+    113,
+    129,
+    149,
+    169,
+    187,
+    205,
+    225,
+    245,
+    265,
+    285,
+    303,
+    319
+   ],
+   "skip": [
+    15,
+    37,
+    93,
+    263,
+    317,
+    334
+   ],
+   "running_heads": [
+    "INTRODUCTION",
+    "PREFACE",
+    "CONTENTS",
+    "IMAGO CHRISTI",
+    "INTRODUCTORY",
+    "CHRIST IN THE HOME",
+    "CHRIST IN THE STATE",
+    "CHRIST IN THE CHURCH",
+    "CHRIST AS A FRIEND",
+    "CHRIST IN SOCIETY",
+    "CHRIST AS A MAN OF PRAYER",
+    "CHRIST AS A STUDENT OF SCRIPTURE",
+    "CHRIST AS A WORKER",
+    "CHRIST AS A SUFFERER",
+    "CHRIST AS A PHILANTHROPIST",
+    "CHRIST AS A WINNER OF SOULS",
+    "CHRIST AS A PREACHER",
+    "CHRIST AS A TEACHER",
+    "CHRIST AS A CONTROVERSIALIST",
+    "CHRIST AS A MAN OF FEELING",
+    "CHRIST AS AN INFLUENCE"
+   ],
+   "checked": {
+    "18": {
+     "CHAPTER .I": "CHAPTER I.",
+     "O religious book perhaps, outside the canon of": "NO religious book perhaps, outside the canon of",
+     "LL": "I."
+    },
+    "40": {
+     "CHAPTER 11,": "CHAPTER II.",
+     "HE institution of the family affords striking": "THE institution of the family affords striking",
+     "by": ""
+    },
+    "60": {
+     "CHAPTER 111": "CHAPTER III.",
+     "CHRIST 'IN THE STATH.": "CHRIST IN THE STATE.",
+     "N the mind of the average Christian of the": "IN the mind of the average Christian of the",
+     "¥": ""
+    },
+    "76": {
+     "CHAPTER 1V,": "CHAPTER IV.",
+     "CHRIST IN. THE CHURCH.": "CHRIST IN THE CHURCH.",
+     "N some respects the Church is a narrower body": "IN some respects the Church is a narrower body"
+    },
+    "96": {
+     "CHAPTER . V.": "CHAPTER V.",
+     "T has been advanced as an objection to the New": "IT has been advanced as an objection to the New",
+     "¥,": ""
+    },
+    "114": {
+     "CRAPTER VI,": "CHAPTER VI.",
+     "EYOND the narrow circle of those whom we": "BEYOND the narrow circle of those whom we",
+     "1,": "I."
+    },
+    "130": {
+     "CHAPTER: VIL": "CHAPTER VII.",
+     "GRE is surely a mystery in the prayers of": "THERE is surely a mystery in the prayers of",
+     "x:": ""
+    },
+    "150": {
+     "CHAPTER VI],": "CHAPTER VIII.",
+     "T is probable that Jesus knew three languages.": "IT is probable that Jesus knew three languages.",
+     "1": ""
+    },
+    "170": {
+     "CHAPTER IX.": "CHAPTER IX.",
+     "HERE are two ideals as to work—the one to": "THERE are two ideals as to work—the one to"
+    },
+    "188": {
+     "CHAPTER X,": "CHAPTER X.",
+     "ORK is but one half of life; suffering is": "WORK is but one half of life; suffering is",
+     "LL": ""
+    },
+    "206": {
+     "CHAPTER XI.": "CHAPTER XI.",
+     "HILANTHROPIST may be thought too light": "PHILANTHROPIST may be thought too light"
+    },
+    "226": {
+     "CHAPTER XII,": "CHAPTER XII.",
+     "HAVE heard that one of the diamond-fields": "I HAVE heard that one of the diamond-fields"
+    },
+    "246": {
+     "CHAPTER X11)": "CHAPTER XIII.",
+     "CHRIST AS ‘A PREACHER.": "CHRIST AS A PREACHER.",
+     "IF in the course of a lifetime, we have been": "IF, in the course of a lifetime, we have been",
+     "I": "I."
+    },
+    "266": {
+     "HAPTER XIV.": "CHAPTER XIV.",
+     "HE function of the teacher is a more limited": "THE function of the teacher is a more limited",
+     "1.": "I."
+    },
+    "286": {
+     "CHAPTER XV,": "CHAPTER XV.",
+     "“f \"HE ministers of the temple of truth, it has been": "“THE ministers of the temple of truth, it has been"
+    },
+    "304": {
+     "CHAPTER XVI,": "CHAPTER XVI.",
+     "O much learning has been expended in the present": "SO much learning has been expended in the present"
+    },
+    "320": {
+     "CHAPLIER-XVIL,": "CHAPTER XVII.",
+     "N the foregoing chapter we have seen the feelings": "IN the foregoing chapter we have seen the feelings"
+    },
+    "21": {
+     "11.": "II."
+    },
+    "27": {
+     "ITI.": "III."
+    },
+    "44": {
+     "IL": "II."
+    },
+    "48": {
+     "111,": "III."
+    },
+    "62": {
+     "11,": "II."
+    },
+    "65": {
+     "111.": "III."
+    },
+    "70": {
+     "WV,": "IV."
+    },
+    "77": {
+     "L": "I."
+    },
+    "98": {
+     "IL.": "II."
+    },
+    "100": {
+     "ITI.": "III."
+    },
+    "118": {
+     "IT.": "II."
+    },
+    "133": {
+     "11,": "II."
+    },
+    "137": {
+     "111.": "III."
+    },
+    "156": {
+     "11": "II."
+    },
+    "176": {
+     "ITI.": "III."
+    },
+    "190": {
+     "1.": "II."
+    },
+    "192": {
+     "LS": ""
+    },
+    "199": {
+     "ITI.": "III."
+    },
+    "209": {
+     "11.": "II."
+    },
+    "230": {
+     "11.": "II."
+    },
+    "233": {
+     "ITI.": "III."
+    },
+    "251": {
+     "111.": "III."
+    },
+    "292": {
+     "111.": "III."
+    }
+   },
+   "margin_marks": true,
+   "no_running_head": [
+    8,
+    10,
+    16,
+    18,
+    38,
+    40,
+    58,
+    60,
+    74,
+    76,
+    94,
+    96,
+    112,
+    114,
+    128,
+    130,
+    148,
+    150,
+    168,
+    170,
+    186,
+    188,
+    204,
+    206,
+    224,
+    226,
+    244,
+    246,
+    264,
+    266,
+    284,
+    286,
+    302,
+    304,
+    318,
+    320
+   ],
+   "drop_caps": {
+    "18": "NO religious book perhaps, outside the canon of",
+    "40": "THE institution of the family affords striking",
+    "60": "IN the mind of the average Christian of the",
+    "76": "IN some respects the Church is a narrower body",
+    "96": "IT has been advanced as an objection to the New",
+    "114": "BEYOND the narrow circle of those whom we",
+    "130": "THERE is surely a mystery in the prayers of",
+    "150": "IT is probable that Jesus knew three languages.",
+    "170": "THERE are two ideals as to work—the one to",
+    "188": "WORK is but one half of life; suffering is",
+    "206": "PHILANTHROPIST may be thought too light",
+    "226": "I HAVE heard that one of the diamond-fields",
+    "246": "IF, in the course of a lifetime, we have been",
+    "266": "THE function of the teacher is a more limited",
+    "286": "“THE ministers of the temple of truth, it has been",
+    "304": "SO much learning has been expended in the present",
+    "320": "IN the foregoing chapter we have seen the feelings"
+   }
+  },
+  {
+   "id": "torrey-how-to-study",
+   "title": "How to Study the Bible for Greatest Profit",
+   "short": "How to Study",
+   "author": "R. A. Torrey",
+   "year": "1896",
+   "category": "How to study",
+   "archive_id": "howtostudybible00torrgoog",
+   "leaves": [
+    9,
+    125
+   ],
+   "page_offset": 4,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (New York: Fleming H. Revell, 1896), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "front_title": "Preface and contents",
+   "chapters": {
+    "13": "Part I. The Methods of the Most Profitable Bible Study",
+    "15": "Chapter I. Introductory",
+    "18": "Chapter II. The Study of Individual Books",
+    "61": "Chapter III. Topical Study",
+    "83": "Chapter IV. Biographical Study",
+    "86": "Chapter V. Study of Types",
+    "89": "Chapter VI. The Books in Order",
+    "92": "Chapter VII. Practical Usefulness in Dealing with Men",
+    "97": "Part II. Fundamental Conditions of Profitable Bible Study",
+    "99": "Chapter I. The Fundamental Conditions",
+    "120": "Chapter II. Final Suggestions"
+   },
+   "image_only": [
+    11,
+    12
+   ],
+   "skip": [
+    14,
+    96,
+    98
+   ],
+   "lists": true,
+   "running_heads": [
+    "PREFACE",
+    "CONTENTS",
+    "HOW TO STUDY THE BIBLE",
+    "INTRODUCTORY CHAPTER",
+    "STUDY OF INDIVIDUAL BOOKS",
+    "TOPICAL STUDY",
+    "BIOGRAPHICAL STUDY",
+    "STUDY OF TYPES",
+    "STUDY IN CHRONOLOGICAL ORDER",
+    "FOR PRACTICAL USEFULNESS",
+    "FUNDAMENTAL CONDITIONS",
+    "FINAL SUGGESTIONS"
+   ],
+   "no_running_head": [
+    9,
+    13,
+    15,
+    18,
+    61,
+    83,
+    86,
+    89,
+    92,
+    97,
+    99,
+    120
+   ],
+   "checked": {
+    "15": {
+     "CHAPTER IL": "CHAPTER I.",
+     "INTRODUCTORY CHAPTER TO METHODS OF BIBLE": "INTRODUCTORY CHAPTER TO METHODS OF BIBLE STUDY.",
+     "STUDY.": ""
+    },
+    "18": {
+     "CHAPTER.": "CHAPTER II."
+    },
+    "61": {
+     "CHAPTER IIL": "CHAPTER III."
+    },
+    "97": {
+     "PART Il.": "PART II.",
+     "CE — a": ""
+    },
+    "13": {
+     "THE METHODS OF THE MOST PROF-": "THE METHODS OF THE MOST PROFITABLE BIBLE STUDY.",
+     "ITABLE BIBLE STUDY.": ""
+    },
+    "92": {
+     "THE STUDY OF THE BIBLE FOR PRACTICAL USEFUL-": "THE STUDY OF THE BIBLE FOR PRACTICAL USEFULNESS IN DEALING WITH MEN.",
+     "NESS IN DEALING WITH MEN.": ""
+    },
+    "99": {
+     "THE FUNDAMENTAL CONDITIONS OF THE MOST": "THE FUNDAMENTAL CONDITIONS OF THE MOST PROFITABLE BIBLE STUDY.",
+     "PROFITABLE BIBLE STUDY.": ""
+    }
+   },
+   "margin_marks": true,
+   "pictures": [
+    119
+   ]
   }
  ]
 }

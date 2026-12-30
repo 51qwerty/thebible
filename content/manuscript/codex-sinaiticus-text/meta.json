@@ -1,0 +1,248 @@
+{
+ "id": "codex-sinaiticus-text",
+ "type": "manuscript",
+ "lang": "grc",
+ "name": "Codex Sinaiticus (4th century): Old Testament, transcribed",
+ "short": "Sinaiticus OT",
+ "order": 0,
+ "description": "The Greek Old Testament of Codex Sinaiticus, with the books of the Apocrypha, as transcribed by the Codex Sinaiticus Project. Only the parts of the manuscript that survive are here. Its New Testament is under Early manuscripts, as 01. Besides the signs listed below: letters in round brackets are left out by an abbreviation, ϗ is the scribe's sign for καί, and correctors are named by the Project's letters (ca, cb2, S1 and so on).",
+ "license": "CC BY-NC-SA 3.0 (non-commercial use only)",
+ "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+ "share_alike": true,
+ "attribution": "Codex Sinaiticus by The Codex Sinaiticus Project (www.codexsinaiticus.org), transcription version 1.95, CC BY-NC-SA 3.0. Changed here: the markup is shown as editorial signs, verses are given English numbers, and page, column and line breaks and the margins are left out.",
+ "source_url": "https://github.com/itsee-birmingham/codex-sinaiticus",
+ "commit": "af1633b5102cbe6200e79053cc618ac447e1bb16",
+ "links": [
+  {
+   "name": "Genesis: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=1&chapter=21&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Gen"
+   ]
+  },
+  {
+   "name": "Leviticus: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=2&chapter=20&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Lev"
+   ]
+  },
+  {
+   "name": "Numbers: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=3&chapter=5&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Num"
+   ]
+  },
+  {
+   "name": "Deuteronomy: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=4&chapter=3&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Deut"
+   ]
+  },
+  {
+   "name": "Joshua: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=5&chapter=12&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Josh"
+   ]
+  },
+  {
+   "name": "Judges: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=6&chapter=2&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Judg"
+   ]
+  },
+  {
+   "name": "Ezra: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=8&chapter=9&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Ezra"
+   ]
+  },
+  {
+   "name": "Nehemiah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=8&chapter=11&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Neh"
+   ]
+  },
+  {
+   "name": "Esther: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=9&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Esth"
+   ]
+  },
+  {
+   "name": "Tobit: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=10&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Tob"
+   ]
+  },
+  {
+   "name": "Judith: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=11&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Jdt"
+   ]
+  },
+  {
+   "name": "1 Maccabees: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=12&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "1Macc"
+   ]
+  },
+  {
+   "name": "4 Maccabees: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=13&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "4Macc"
+   ]
+  },
+  {
+   "name": "Isaiah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=14&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Isa"
+   ]
+  },
+  {
+   "name": "Jeremiah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=15&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Jer"
+   ]
+  },
+  {
+   "name": "Lamentations: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=16&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Lam"
+   ]
+  },
+  {
+   "name": "Joel: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=17&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Joel"
+   ]
+  },
+  {
+   "name": "Obadiah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=18&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Obad"
+   ]
+  },
+  {
+   "name": "Jonah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=19&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Jonah"
+   ]
+  },
+  {
+   "name": "Nahum: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=20&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Nah"
+   ]
+  },
+  {
+   "name": "Habakkuk: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=21&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Hab"
+   ]
+  },
+  {
+   "name": "Zephaniah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=22&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Zeph"
+   ]
+  },
+  {
+   "name": "Haggai: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=23&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Hag"
+   ]
+  },
+  {
+   "name": "Zechariah: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=24&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Zech"
+   ]
+  },
+  {
+   "name": "Malachi: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=25&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Mal"
+   ]
+  },
+  {
+   "name": "Psalms: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=26&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Ps"
+   ]
+  },
+  {
+   "name": "Psalm 151: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=26&chapter=151&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Ps151"
+   ]
+  },
+  {
+   "name": "Proverbs: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=27&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Prov"
+   ]
+  },
+  {
+   "name": "Ecclesiastes: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=28&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Eccl"
+   ]
+  },
+  {
+   "name": "Song of Songs: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=29&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Song"
+   ]
+  },
+  {
+   "name": "Wisdom: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=30&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Wis"
+   ]
+  },
+  {
+   "name": "Sirach: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=31&chapter=0&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Sir"
+   ]
+  },
+  {
+   "name": "Job: photographs of the pages (codexsinaiticus.org)",
+   "url": "https://www.codexsinaiticus.org/en/manuscript.aspx?book=32&chapter=1&lid=en&side=r&zoomSlider=0",
+   "books": [
+    "Job"
+   ]
+  }
+ ]
+}

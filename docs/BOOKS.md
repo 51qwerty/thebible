@@ -185,3 +185,7 @@ Left out, as the digital edition's own or not part of the work (`leave_out` and 
 Page numbers in the text of Paton volume 1 are also gone now. Publishers' advertisements in Paton's volumes are kept. Mitchell's margin notes stand before their paragraphs (`margin_notes`).
 
 The text audit found no changed words. The differences recorded in `config/audit-baseline.tsv` are paragraph breaks (mostly verse, tables and contents lists) and the omissions above.
+
+## Added 2026-12-30
+
+- **Greek in a Nutshell** (James Strong, 1876): Project Gutenberg eBook 11130, listed under Books. `scripts/verify/books.py` matches 39,292 letters and digits. The text audit found no changed words; the differences in `config/audit-baseline.tsv` are mostly the reading lessons, shown line by line. Some of its paragraphs also explain the grammar terms of a Greek word (`docs/LANGUAGE_DATA.md`).

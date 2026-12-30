@@ -375,6 +375,8 @@ def shards(out, items):
         elif m["type"] == "timeline":
             if (out / "timeline" / i / "events.json.gz").read_bytes() != (m["_dir"] / "events.json.gz").read_bytes():
                 errors.append(f"{name}: events.json.gz differs from content/")
+        elif m["type"] == "syntax":
+            errors += syntax(out, i, r, name)
         elif r.get("features", {}).get("articles"):
             want = json.loads(gzip.decompress((m["_dir"] / m["file"]).read_bytes()))
             folder = out / "articles" / i
@@ -412,6 +414,24 @@ def shards(out, items):
     return errors
 
 
+def syntax(out, i, r, name):
+    """Every verse has as many words as in the text it belongs to, and every reference and tree names words that exist."""
+    errors = []
+    for b, chapters in read_shards(out / "text" / r["text"], r["books"]).items():
+        lengths = {(c, v): len(verse or []) for c, ch in enumerate(chapters, 1) for v, verse in enumerate(ch, 1)}
+        for c, ch in enumerate(chapters, 1):
+            d = json.loads(gzip.decompress((out / "syntax" / i / b / f"{c}.json.gz").read_bytes()))
+            if [len(v) for v in d["w"]] != [len(v or []) for v in ch]:
+                errors.append(f"{name}: {b} {c} does not have the words of {r['text']}")
+            for t in (t for v in d["w"] for w in v if w for x in w[2:] if x for t in x):
+                *other, tc, tv, ti = t.split(".")
+                if not other and int(ti) >= lengths.get((int(tc), int(tv)), 0):
+                    errors.append(f"{name}: {b} {c} names {t}, which is not there")
+            errors += [f"{name}: a sentence of {b} {c} runs past its verse" for slices, _ in d["s"]
+                       if any(s[2] + s[3] > lengths.get((s[0], s[1]), 0) for s in slices)]
+    return errors[:5]
+
+
 # ---- audits of the importers against the raw sources (scripts/verify/*.py), the cheap ones ---------------------------------
 def source_audits():
     """Errors from re-reading the raw files of Brenton, the Byzantine text, the Textus Receptus, the SBLGNT apparatus, Calvin
@@ -420,7 +440,7 @@ def source_audits():
     import importlib.util
     import io
     errors = []
-    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek", "tyndale", "ccel_daily", "people", "timeline"):
+    for name in ("brenton", "byz", "tr", "apparatus", "background", "notes", "commentaries", "ccel", "lxx_greek", "tyndale", "ccel_daily", "people", "timeline", "syntax"):
         spec = importlib.util.spec_from_file_location(f"audit_{name}", ROOT / "scripts" / "verify" / f"{name}.py")
         mod = importlib.util.module_from_spec(spec)
         buf = io.StringIO()

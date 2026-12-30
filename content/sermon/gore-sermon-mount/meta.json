@@ -1,0 +1,17 @@
+{
+  "id": "gore-sermon-mount",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Charles Gore: The Sermon on the Mount",
+  "short": "Gore",
+  "order": 46,
+  "description": "Charles Gore's exposition of Matthew 5 to 7.",
+  "category": "Anglican",
+  "license": "Public domain",
+  "attribution": "Charles Gore, The Sermon on the Mount: A Practical Exposition (1896). Text from Project Gutenberg eBook #57722. Public domain: published before 1931; the author died in 1932.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/57722",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/57722",
+  "managed": "gutenberg"
+}

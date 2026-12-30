@@ -1,0 +1,17 @@
+{
+  "id": "spurgeon-proverbs",
+  "type": "sermon",
+  "lang": "en",
+  "name": "C. H. Spurgeon: Sermons on Proverbs",
+  "short": "Spurgeon on Proverbs",
+  "order": 6,
+  "description": "CCEL's selection of C. H. Spurgeon's sermons on Proverbs. They also appear, from another edition, in the full Spurgeon set.",
+  "category": "Baptist",
+  "license": "Public domain, as stated by CCEL",
+  "attribution": "C. H. Spurgeon, Sermons on Proverbs (1800s). Text from the Christian Classics Ethereal Library, ccel.org/ccel/spurgeon/proverbs. Public domain.",
+  "via": "Christian Classics Ethereal Library",
+  "via_url": "https://ccel.org/ccel/spurgeon/proverbs",
+  "source": "Christian Classics Ethereal Library",
+  "source_url": "https://ccel.org/ccel/spurgeon/proverbs",
+  "managed": "ccel"
+}

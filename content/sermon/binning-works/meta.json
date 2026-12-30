@@ -1,0 +1,17 @@
+{
+  "id": "binning-works",
+  "type": "sermon",
+  "lang": "en",
+  "name": "Hugh Binning: Works",
+  "short": "Binning",
+  "order": 43,
+  "description": "Sermons, lectures on the catechism and treatises of Hugh Binning, edited by M. Leishman.",
+  "category": "Presbyterian (Church of Scotland)",
+  "license": "Public domain",
+  "attribution": "Hugh Binning, The Works of the Rev. Hugh Binning (17th century). Text from Project Gutenberg eBook #24238. Public domain: the author died in 1653; this edition was published before 1931.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/24238",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/24238",
+  "managed": "gutenberg"
+}

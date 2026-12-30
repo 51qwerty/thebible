@@ -1,0 +1,17 @@
+{
+  "id": "robertson-brighton",
+  "type": "sermon",
+  "lang": "en",
+  "name": "F. W. Robertson: Sermons Preached at Brighton, third series",
+  "short": "Robertson",
+  "order": 47,
+  "description": "Sermons preached by F. W. Robertson at Trinity Chapel, Brighton.",
+  "category": "Anglican",
+  "license": "Public domain",
+  "attribution": "Frederick W. Robertson, Sermons Preached at Brighton, third series (1884). Text from Project Gutenberg eBook #16645. Public domain: published before 1931; the author died in 1853.",
+  "via": "Project Gutenberg",
+  "via_url": "https://www.gutenberg.org/ebooks/16645",
+  "source": "Project Gutenberg",
+  "source_url": "https://www.gutenberg.org/ebooks/16645",
+  "managed": "gutenberg"
+}

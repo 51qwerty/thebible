@@ -1,0 +1,12 @@
+{
+ "id": "amiatinus-edition",
+ "type": "manuscript",
+ "name": "Codex Amiatinus, New Testament (printed edition, 1854)",
+ "short": "Amiatinus, printed",
+ "lang": "la",
+ "order": 5.6,
+ "description": "A printed edition, not photographs of the manuscript: Tischendorf's text of the New Testament from the Codex Amiatinus (about 700), the chief manuscript of the Latin Vulgate.",
+ "license": "Public domain",
+ "attribution": "Constantin Tischendorf, Codex Amiatinus: Novum Testamentum (Leipzig, 1854). Scan: Princeton Theological Seminary Library, Internet Archive.",
+ "source_url": "https://archive.org/details/codexamiatinusno00tsch"
+}

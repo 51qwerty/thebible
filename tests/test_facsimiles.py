@@ -21,6 +21,16 @@ class Captions(unittest.TestCase):
         self.assertEqual(got[23], got[24])
         self.assertEqual(got[25], [("Hos", 14, 7, 14, 9), ("Amos", 1, 1, 1, 5)])
 
+    def test_chapters_alone(self):
+        got = facsimiles.readings(["Matt 27-28 1-2; 29 3"], kjv_counts())
+        self.assertEqual(got[27], [("Matt", 1, 0, 2, 0)])
+        self.assertEqual(got[29], [("Matt", 3, 0, 3, 0)])
+
+    def test_labels_and_notes(self):
+        item = {"labels": {"s": {"2": "as printed"}}, "notes": {"s": {"1-2": " (Greek numbering)"}}}
+        self.assertEqual(facsimiles.override(item, "s", 2, {"label": "x"})["label"], "as printed (Greek numbering)")
+        self.assertEqual(facsimiles.override(item, "s", 3, {"label": "x"})["label"], "x")
+
     def test_bad_readings_stop(self):
         for line in ("Matt 1 29.1-2", "Matt 1 1.1-2; 1 1.3-4", "Matt one"):
             with self.assertRaises(SystemExit):
@@ -59,7 +69,7 @@ class Pages(unittest.TestCase):
 class Content(unittest.TestCase):
     def test_content_matches_importer(self):
         for item in json.loads(facsimiles.CONFIG.read_text(encoding="utf-8"))["items"]:
-            rows = [facsimiles.entry(*row) for row in facsimiles.scans(item) if row[3]]
+            rows = facsimiles.rows(item)
             have = json.loads((facsimiles.OUT / item["id"] / "images.json").read_text(encoding="utf-8"))
             self.assertEqual(rows, have, item["id"])
 

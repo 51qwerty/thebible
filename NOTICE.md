@@ -377,16 +377,20 @@ Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are 
 
 - **Codex Alexandrinus, Genesis to Ruth (facsimile).** Public domain. British Museum facsimile of the Codex Alexandrinus, Old Testament. Scan: University of Toronto, Internet Archive.
 - **Ambrosian Peshitta: the Syriac Old Testament (facsimile, 1876).** Public domain. Translatio Syra Pescitto Veteris Testamenti ex codice Ambrosiano, ed. A. M. Ceriani (Milan, 1876). Scan: Princeton Theological Seminary Library, Internet Archive.
+- **Codex Amiatinus, New Testament (printed edition, 1854).** Public domain. Constantin Tischendorf, Codex Amiatinus: Novum Testamentum (Leipzig, 1854). Scan: Princeton Theological Seminary Library, Internet Archive.
 - **Codex Bezae, Gospels and Acts (facsimile, 1899).** Public domain. Codex Bezae Cantabrigiensis, photographic facsimile (Cambridge University Press, 1899). Scan: Internet Archive.
 - **Greek uncials at the Bodleian: Luke, John and Acts.** CC BY-NC 4.0 (non-commercial use only). Photo: © Bodleian Libraries, University of Oxford, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
 - **Codex Boernerianus: Paul's letters in Greek and Latin (facsimile, 1909).** Public domain. Der Codex Boernerianus, photographic facsimile with a preface by A. Reichardt (Leipzig, 1909). Scan: University of Toronto, Internet Archive.
 - **Hebrew Bibles and Targums (British Library).** Public domain. British Library images and descriptions (CC0), from OPenn, University of Pennsylvania Libraries.
 - **Chester Beatty Biblical Papyri (2nd to 4th century).** CC BY 4.0. Images © The Trustees of the Chester Beatty Library, Dublin, CC BY 4.0.
+- **Codex Claromontanus, Paul's letters (printed edition, 1852).** Public domain. Constantin Tischendorf, Codex Claromontanus (Leipzig, 1852). Scan: National Central Library of Rome, Google Books, Internet Archive.
 - **Early Greek manuscripts, verse by verse (CNTR).** CC BY-SA 4.0. Transcriptions © Alan Bunning, Center for New Testament Restoration, CC BY-SA 4.0. Changed here: the transcription codes are shown as editorial signs, the rare ligature for μου is spelled out, and page, column and line breaks are left out.
 - **Codex Alexandrinus, New Testament (facsimile, 1909).** Public domain. British Museum facsimile (1909). Scan: Internet Archive.
 - **Codex Bezae (5th century): Gospels and Acts.** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Nn.2.41, CC BY-NC 4.0. Verse index: INTF New Testament Virtual Manuscript Room.
 - **Codex Sinaiticus (4th century): the whole New Testament.** Public domain. Codex Sinaiticus Petropolitanus, photographic facsimile by H. and K. Lake (1911). Scan: Internet Archive. Verse index: INTF New Testament Virtual Manuscript Room.
+- **Curetonian Syriac Gospels (printed edition, 1904).** Public domain. F. Crawford Burkitt, Evangelion da-Mepharreshe, volume 1 (Cambridge University Press, 1904). Scan: Internet Archive.
 - **Damascus Pentateuch (10th century), Torah.** Public domain. The National Library of Israel. "Ktiv" Project. From the Internet Archive.
+- **Codex Ephraemi, Old Testament leaves (printed edition, 1845).** Public domain. Constantin Tischendorf, Codex Ephraemi Syri rescriptus, Old Testament fragments (Leipzig, 1845). Scan: Getty Research Institute, Internet Archive.
 - **Freer Minor Prophets and Genesis (facsimile, 1927).** Public domain. Facsimile of the Washington manuscript of the Minor Prophets and the Berlin fragment of Genesis (1927). Scan: Internet Archive.
 - **Freer Psalms: the Washington manuscript of the Psalms (photographs, 1919).** Public domain. Photographs of the Washington manuscript of the Psalms in the Freer collection, by G. R. Swain (1919). Scan: Smithsonian Libraries, Internet Archive. Page contents: H. A. Sanders, The Washington Manuscript of the Psalms (1917).
 - **Cairo Genizah Bible fragments (University of Pennsylvania).** Public Domain Mark 1.0 (most pages); CC BY 4.0 (three files, University of Pennsylvania, 2020). Images and descriptions: University of Pennsylvania Libraries, OPenn. Most pages: free of known copyright restrictions (Public Domain Mark 1.0). Three files, 0002-82_313_25, 0002-85_126_13a and 0002-85_126_39: CC BY 4.0.
@@ -397,6 +401,7 @@ Shown from their holders' servers (`scripts/manuscripts.py`); their indexes are 
 - **Mark in Coptic and in Arabic (18th to 19th century).** Public domain. Images: University of Pennsylvania Libraries, OPenn. Descriptions © University of Pennsylvania Libraries, CC BY 4.0.
 - **Petersburg Codex of the Prophets, 916 (facsimile, 1876).** Public domain. Prophetarum posteriorum codex Babylonicus Petropolitanus, ed. H. Strack (St Petersburg, 1876). Photographs of the book: Nehemia Gordon, Internet Archive (Public Domain Mark).
 - **Codex Sassoon 1053 (about 900), Hebrew Bible.** Public domain. Photo by Ardon Bar-Hama. National Library of Israel copy, from the Internet Archive.
+- **Sinai Syriac Gospels (printed edition, 1910).** Public domain. Agnes Smith Lewis, The Old Syriac Gospels (London, 1910). Scan: University of California Libraries, Internet Archive.
 - **Buchanan Bible (Syriac, about the 12th century).** CC BY-NC 4.0 (non-commercial use only). Cambridge University Library, MS Oo.1.1,2, CC BY-NC 4.0.
 - **Gospel books and New Testaments at the Walters Art Museum.** CC0 1.0. The Walters Art Museum, Baltimore. Images and descriptions published on OPenn.
 - **Washington Codex of the Gospels (facsimile, 1912).** Public domain. Facsimile of the Washington manuscript of the four Gospels, Freer collection (1912). Scan: Internet Archive.

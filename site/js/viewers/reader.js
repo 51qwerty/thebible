@@ -104,6 +104,9 @@ export default {
       if (kind === 'pre') return el('pre', own, value);
       if (kind === 'table') return el('div', { class: 'scrollx', ...own }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, ...marked(c))))))));
       if (kind === 'h') return el('h3', own, value);
+      // A paragraph of a scanned book: its words, with a link to the page image wherever a printed page begins.
+      if (kind === 'sp') return el('p', own, ...value.map((v) => (typeof v === 'string' ? v
+        : el('a', { class: 'scanpage', href: v[1], target: '_blank', rel: 'noopener noreferrer' }, v[0]))));
       if (kind === 'q') return el('blockquote', own, ...marked(value));
       if (kind === 'refs') return refList(value, { layer: () => layer, onOpen: (r) => ctx.goto(r), page: 50 });
       if (kind === 'cite') return el('p', { class: 'cite' }, ...value.flatMap((r, i) => [i ? '; ' : '', passage(r)]));

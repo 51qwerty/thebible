@@ -1319,7 +1319,14 @@
   "{0} does not cover this book.": "{0} ne couvre pas ce livre.",
   "The outline was made for another reading of this word.": "Le schéma a été établi pour une autre leçon de ce mot.",
   "There is no sentence outline for this verse.": "Il n’y a pas de schéma de phrase pour ce verset.",
-  "What these terms mean": "Ce que signifient ces termes"
+  "What these terms mean": "Ce que signifient ces termes",
+  "Printed Hebrew and Greek texts": "Textes hébreux et grecs imprimés",
+  "When it was made": "Quand il a été fait",
+  "What it was made from": "À partir de quoi il a été fait",
+  "Not known: the sources used here do not name the manuscripts or texts.": "Inconnu : les sources utilisées ici ne nomment pas les manuscrits ni les textes.",
+  "On this timeline:": "Sur cette frise :",
+  "Used for:": "A servi à :",
+  "The library’s own page with pictures": "La page de la bibliothèque, avec des images"
  },
  "books": {
   "Gen": "Genèse",

@@ -1275,7 +1275,14 @@
   "{0} does not cover this book.": "{0}不包含此書卷。",
   "The outline was made for another reading of this word.": "此結構圖依據該詞的另一種讀法。",
   "There is no sentence outline for this verse.": "此節沒有句子結構圖。",
-  "What these terms mean": "這些術語的含義"
+  "What these terms mean": "這些術語的含義",
+  "Printed Hebrew and Greek texts": "印刷版希伯來文和希臘文文本",
+  "When it was made": "完成的時間",
+  "What it was made from": "所依據的文本",
+  "Not known: the sources used here do not name the manuscripts or texts.": "不詳：此處所用的資料沒有說明是哪些抄本或文本。",
+  "On this timeline:": "在此時間線上：",
+  "Used for:": "用於：",
+  "The library’s own page with pictures": "收藏圖書館的頁面（附圖片）"
  },
  "books": {
   "Gen": "創世記",

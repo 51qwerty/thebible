@@ -13,6 +13,7 @@
   "words": "Wiktionary word lists; the raw files are only on the owner's computer"
  },
  "not_checked": {
+  "guide/scan-alexander-family-worship": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
    "dict/lsj": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
    "lex/strongs": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",
    "dict/rae1914": "The site puts headwords, labels and references together from the source's parts, which this script cannot follow",

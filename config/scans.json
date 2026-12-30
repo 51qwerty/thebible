@@ -1,0 +1,93 @@
+{
+ "books": [
+  {
+   "id": "alexander-family-worship",
+   "title": "Thoughts on Family-Worship",
+   "short": "Family Worship",
+   "author": "James W. Alexander",
+   "year": "1847",
+   "category": "How to study",
+   "archive_id": "thoughtsonfamily00alex",
+   "leaves": [
+    6,
+    269
+   ],
+   "page_offset": 9,
+   "as_printed": [
+    6,
+    7,
+    8
+   ],
+   "image_only": [
+    14,
+    15,
+    16
+   ],
+   "skip": [
+    9,
+    17
+   ],
+   "no_running_head": [
+    6,
+    14,
+    18
+   ],
+   "running_heads": [
+    "FAMILY-WORSHIP",
+    "PREFACE",
+    "CONTENTS"
+   ],
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (Philadelphia: Presbyterian Board of Publication, 1847), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "checked": {
+    "39": {
+     "CHAPTER IL": "CHAPTER II."
+    },
+    "52": {
+     "CHAPTER IIL": "CHAPTER III."
+    },
+    "67": {
+     "CHAPTER 1V.": "CHAPTER IV.",
+     "- INFLUENCE OF FAMILY-WORSHIP ON CHILDREN.": "INFLUENCE OF FAMILY-WORSHIP ON CHILDREN."
+    },
+    "91": {
+     "CHAPTER VI": "CHAPTER VI."
+    },
+    "102": {
+     "CHAPTER VIL": "CHAPTER VII."
+    },
+    "116": {
+     "CHAPTER VIIL": "CHAPTER VIII."
+    },
+    "171": {
+     "CHAPTER XIIL": "CHAPTER XII."
+    },
+    "182": {
+     "CHAPTER XIIIL": "CHAPTER XIII."
+    },
+    "240": {
+     "CHAPTER XVII": "CHAPTER XVII."
+    },
+    "255": {
+     "CHAPTER XVIIL": "CHAPTER XVIII.",
+     "TaE fact that an observance so important": "THE fact that an observance so important"
+    },
+    "18": {
+     "PAMILY-WORSHTIP,": "FAMILY-WORSHIP.",
+     "CHAPTER 1.": "CHAPTER I.",
+     "FamiLy-Worsuip, as the name imports, is": "FAMILY-WORSHIP, as the name imports, is"
+    },
+    "7": {
+     "ASSN AAAANANAANNANAAOINONNAINN NINN WV INANANANNS": "",
+     "~~": ""
+    },
+    "8": {
+     "18,": ""
+    },
+    "10": {
+     "AvrnoucH this is but a small book, there": "ALTHOUGH this is but a small book, there"
+    }
+   }
+  }
+ ]
+}

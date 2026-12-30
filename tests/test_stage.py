@@ -1,4 +1,5 @@
 """Offline tests for scripts/stage.py with an in-memory fake S3 client. Run: python3 -m unittest tests.test_stage -v"""
+import copy
 import gzip
 import hashlib
 import io
@@ -8,6 +9,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parent.parent / "scripts"
@@ -35,6 +37,10 @@ class FakeS3:
     def upload_file(self, Filename, Bucket, Key, ExtraArgs=None):
         self.objects[Key] = Path(Filename).read_bytes()
         self.log.append(("PUT", Key))
+
+    def delete_object(self, Bucket, Key):
+        self.objects.pop(Key, None)
+        self.log.append(("DELETE", Key))
 
     def get_object(self, Bucket, Key):
         self.log.append(("GET", Key))
@@ -94,18 +100,21 @@ class Base(unittest.TestCase):
     def lock(self, **kw):
         return S.lock(self.root, self.lock_path, log=self.msgs.append, **kw)
 
+    def items(self):
+        return S.items_of(S.read_lock(self.lock_path))
+
     def push(self, **kw):
         return S.push(self.s3, self.root, "b", S.read_lock(self.lock_path), log=self.msgs.append, **kw)
 
-    def pull(self, entries=None, **kw):
-        return S.pull(self.s3, "b", entries or S.read_lock(self.lock_path), self.dest, log=self.msgs.append, **kw)
+    def pull(self, packs=None, **kw):
+        return S.pull(self.s3, "b", packs or S.read_lock(self.lock_path), self.dest, log=self.msgs.append, **kw)
 
 
 class LockTest(Base):
     def test_items(self):
-        self.assertEqual([e["path"] for e in self.lock()],
+        self.assertEqual([e["path"] for e in S.items_of(self.lock())],
                          ["content/bible", "content/bible/kjv", "content/map/starter", "sources", "sources/webster"])
-        self.assertEqual(S.read_lock(self.lock_path)[-1]["files"], 4)
+        self.assertEqual(self.items()[-1]["files"], 4)
 
     def test_deterministic_with_other_times_and_modes(self):
         self.lock()
@@ -160,8 +169,9 @@ class BucketTest(Base):
     def test_round_trip(self):
         self.push()
         self.assertTrue(all(k.startswith("raw/") and k.endswith(".tar.gz") for k in self.s3.objects))
-        for e in self.entries:
-            self.assertEqual(hashlib.sha256(self.s3.objects[S.object_key(e)]).hexdigest(), e["archive_sha256"])
+        self.assertEqual(len(self.s3.objects), 1)  # the items are small, so they share one pack
+        for p in self.entries:
+            self.assertEqual(hashlib.sha256(self.s3.objects[S.object_key(p)]).hexdigest(), p["archive_sha256"])
         self.pull()
         self.assertEqual(contents(self.dest), FILES)  # and no working folder left behind
 
@@ -206,6 +216,9 @@ class BucketTest(Base):
         self.assertEqual(self.s3.objects[key], b"half")
 
     def test_checksum_mismatch_writes_nothing(self):
+        with mock.patch.object(S, "PACK_SIZE", 1), mock.patch.object(S, "SMALL_PACK", 0):
+            self.lock_path.unlink()
+            self.entries = self.lock()
         self.push()
         key = S.object_key(self.entries[-1])  # the last one: the earlier items are already downloaded and verified
         data = bytearray(self.s3.objects[key])
@@ -225,8 +238,8 @@ class BucketTest(Base):
 
     def test_tree_hash_mismatch(self):
         self.push()
-        entries = [dict(e) for e in self.entries]
-        entries[0]["tree_sha256"] = "0" * 64
+        entries = copy.deepcopy(self.entries)
+        entries[0]["items"][0]["tree_sha256"] = "0" * 64
         with self.assertRaisesRegex(S.StageError, "do not match the lock"):
             self.pull(entries)
         self.assertEqual(contents(self.dest), {})
@@ -258,12 +271,143 @@ class BucketTest(Base):
         self.assertEqual(list(outside.iterdir()), [])
 
 
+class PackingTest(Base):
+    """Small packs (100 bytes), so that the few test files fill several."""
+
+    def setUp(self):
+        super().setUp()
+        for name, value in (("PACK_SIZE", 100), ("SMALL_PACK", 10)):
+            patch = mock.patch.object(S, name, value)
+            patch.start()
+            self.addCleanup(patch.stop)
+
+    def layout(self):
+        return {tuple(e["path"] for e in p["items"]): p["archive_sha256"] for p in S.read_lock(self.lock_path)}
+
+    def test_round_trip_over_several_packs(self):
+        self.assertGreater(len(self.lock()), 1)
+        self.push()
+        self.pull()
+        self.assertEqual(contents(self.dest), FILES)
+
+    def test_a_large_item_has_its_own_pack(self):
+        self.lock()
+        self.assertIn(("sources/webster",), self.layout())
+
+    def test_a_new_item_does_not_move_or_change_unchanged_packs(self):
+        self.lock()
+        before = self.layout()
+        write(self.root, {"content/bible/asv/text.json": b"x" * 40})
+        self.lock()
+        after = self.layout()
+        self.assertEqual({k: v for k, v in after.items() if k in before}, before)
+        self.assertEqual([k for k in after if k not in before], [("content/bible/asv",)])
+
+    def test_a_removed_item_leaves_its_pack(self):
+        self.lock()
+        (self.root / "content/map/starter/places.json").unlink()
+        self.lock()
+        self.assertEqual(S.check(self.root, S.read_lock(self.lock_path)), [])
+        self.push()
+        self.pull()
+        self.assertNotIn("content/map/starter/places.json", contents(self.dest))
+
+    def test_an_old_format_lock_file_is_replaced(self):
+        write(self.root, {S.LOCK: b'{"version": 1, "items": []}'})
+        with self.assertRaisesRegex(S.StageError, "old format"):
+            S.read_lock(self.lock_path)
+        self.lock()
+        self.assertEqual(S.check(self.root, S.read_lock(self.lock_path)), [])
+
+
+class PruneTest(Base):
+    def setUp(self):
+        super().setUp()
+        self.lock()
+        self.push()
+        self.kept = set(self.s3.objects)
+        self.old = {"prod/data/a.json": b"1", "stage/data/b.json": b"2", "raw/sources/webster/old.tar.gz": b"3"}
+        self.s3.objects.update(self.old)
+        self.s3.objects["other/mine"] = b"4"
+
+    def prune(self, *folders, **kw):
+        return S.prune(self.s3, "b", list(folders), self.root, self.lock_path, log=self.msgs.append, **kw)
+
+    def test_without_delete_it_only_lists(self):
+        before = dict(self.s3.objects)
+        self.assertEqual(self.prune("prod", "stage", "raw"), sorted(self.old))
+        self.assertEqual(self.s3.objects, before)
+
+    def test_delete_keeps_the_locked_packs_and_other_folders(self):
+        self.prune("prod", "stage", "raw", delete=True)
+        self.assertEqual(set(self.s3.objects), self.kept | {"other/mine"})
+
+    def test_only_the_named_folder(self):
+        self.prune("prod", delete=True)
+        self.assertNotIn("prod/data/a.json", self.s3.objects)
+        self.assertIn("stage/data/b.json", self.s3.objects)
+
+    def test_refusals(self):
+        before = dict(self.s3.objects)
+        for folders in ((), ("other",), ("",), ("prod", "raw/")):
+            with self.assertRaises(S.StageError):
+                self.prune(*folders, delete=True)
+        (self.root / "sources/NOTES").write_bytes(b"edited")
+        with self.assertRaisesRegex(S.StageError, "match the lock"):
+            self.prune("raw", delete=True)
+        self.assertEqual(self.s3.objects, before)
+
+    def test_push_stops_at_the_file_limit(self):
+        for key in self.kept:
+            del self.s3.objects[key]
+        with mock.patch.object(S, "MAX_OBJECTS", len(self.s3.objects)):
+            with self.assertRaisesRegex(S.StageError, "limit"):
+                self.push()
+        self.assertFalse(self.kept & set(self.s3.objects))
+
+    def test_keep_leaves_the_old_archives_of_an_item(self):
+        self.prune("raw", keep_items=["sources/webster"], delete=True)
+        self.assertIn("raw/sources/webster/old.tar.gz", self.s3.objects)
+        before = dict(self.s3.objects)
+        for folders, keep in ((("prod", "raw"), ["sources/wiktionary"]), (("prod",), ["sources/webster"])):
+            with self.assertRaises(S.StageError):
+                self.prune(*folders, keep_items=keep, delete=True)
+        self.assertEqual(self.s3.objects, before)
+
+    def test_push_over_the_file_limit_only_when_asked_and_never_over_the_size(self):
+        for key in self.kept:
+            del self.s3.objects[key]
+        with mock.patch.object(S, "MAX_OBJECTS", 1):
+            with self.assertRaisesRegex(S.StageError, "file limit"):
+                self.push()
+            with mock.patch.object(S, "MAX_BYTES", 1), self.assertRaisesRegex(S.StageError, "size limit"):
+                self.push(over_file_limit=True)
+            self.push(over_file_limit=True)
+        self.assertLessEqual(self.kept, set(self.s3.objects))
+
+    def test_verify(self):
+        S.verify(self.s3, "b", S.read_lock(self.lock_path), log=self.msgs.append)
+        key = sorted(self.kept)[0]
+        good = self.s3.objects[key]
+        for broken in (good[:-1], good[:-1] + bytes([good[-1] ^ 1]), good + b"x", None):
+            if broken is None:
+                del self.s3.objects[key]
+            else:
+                self.s3.objects[key] = broken
+            with self.assertRaisesRegex(S.StageError, "do not prune"):
+                S.verify(self.s3, "b", S.read_lock(self.lock_path), log=self.msgs.append)
+
+    def test_usage(self):
+        tops = S.usage(self.s3, "b", log=self.msgs.append)
+        self.assertEqual(sorted(tops), ["other/", "prod/", "raw/", "stage/"])
+
+
 class MaliciousArchiveTest(Base):
     """The archive's hash matches the lock file, so only the unpacking rules stand between it and the disk."""
 
     def attack(self, data, path="sources/evil"):
-        entry = {"path": path, "archive_sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "files": 1,
-                 "tree_sha256": "0" * 64}
+        item = {"path": path, "files": 1, "size": 1, "tree_sha256": "0" * 64}
+        entry = {"archive_sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data), "items": [item]}
         self.s3.objects[S.object_key(entry)] = data
         with self.assertRaises(S.StageError) as cm:
             self.pull([entry], force=True)
@@ -274,21 +418,24 @@ class MaliciousArchiveTest(Base):
     def test_names(self):
         for name in ("/tmp/escaped", "../escaped", "../../../escaped", "a/../../escaped", "a//b", "./a", "a\\..\\b"):
             with self.subTest(name):
-                self.assertIn("unsafe archive member", self.attack(archive([("ok", b"1"), (name, b"x")])))
+                self.assertIn("unsafe archive member", self.attack(archive([("sources/evil/ok", b"1"), (name, b"x")])))
+        for name in ("sources/evil/../escaped", "sources/other/x", "sources/x", "content/bible/kjv/x", "sources/evil"):
+            with self.subTest(name):
+                self.assertIn("unsafe archive member", self.attack(archive([(name, b"x")])))
 
     def test_links_folders_and_devices(self):
         for kind in (tarfile.SYMTYPE, tarfile.LNKTYPE, tarfile.DIRTYPE, tarfile.CHRTYPE, tarfile.FIFOTYPE):
-            info = tarfile.TarInfo("thing")
+            info = tarfile.TarInfo("sources/evil/thing")
             info.type, info.linkname = kind, "../../escaped"
             with self.subTest(kind):
                 self.assertIn("unsafe archive member", self.attack(archive([info])))
 
     def test_duplicate_and_file_as_folder(self):
-        self.assertIn("twice", self.attack(archive([("a", b"1"), ("a", b"2")])))
-        self.assertIn("cannot unpack", self.attack(archive([("a", b"1"), ("a/b", b"2")])))
+        self.assertIn("twice", self.attack(archive([("sources/evil/a", b"1"), ("sources/evil/a", b"2")])))
+        self.assertIn("cannot unpack", self.attack(archive([("sources/evil/a", b"1"), ("sources/evil/a/b", b"2")])))
 
     def test_loose_item_cannot_make_folders(self):
-        self.assertIn("unsafe archive member", self.attack(archive([("kjv/text.json", b"x")]), "content/bible"))
+        self.assertIn("unsafe archive member", self.attack(archive([("content/bible/kjv/text.json", b"x")]), "content/bible"))
 
     def test_not_an_archive(self):
         self.assertIn("cannot unpack", self.attack(b"not a gzip file"))

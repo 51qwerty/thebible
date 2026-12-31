@@ -15,15 +15,18 @@ is left out of the tags (the parsing code says the same), as is the number 0. Ve
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tempfile
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pinned  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "sources" / "textus-receptus"
 OUT = ROOT / "content" / "original" / "tr"
 URL = "https://github.com/byztxt/greektext-textus-receptus.git"
+COMMIT = "33af6e9361f8db0afd353714d05c75f44e5555b9"  # to take a newer one, read what changed upstream, then change this
 BOOKS = dict(zip("Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev".split(),
                  "MT MR LU JOH AC RO 1CO 2CO GA EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JO 2JO 3JO JUDE RE".split()))
 LETTERS = str.maketrans("abgdezhqiklmnxoprsvtufcyw", "αβγδεζηθικλμνξοπρσςτυφχψω")
@@ -34,14 +37,13 @@ WORD = re.compile(r"\[?[abgdezhqiklmnxoprsvtufcyw]+\]?")
 
 def fetch():
     with tempfile.TemporaryDirectory() as t:
-        subprocess.run(["git", "clone", "-q", "--depth", "1", URL, t], check=True)
-        commit = subprocess.run(["git", "-C", t, "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+        pinned.clone(URL, COMMIT, t)
         (RAW / "parsed").mkdir(parents=True, exist_ok=True)
         for name in ["README.md", *(f"parsed/{code}.UTR" for code in BOOKS.values())]:
             if (Path(t) / name).is_symlink():
                 sys.exit(f"{name} is a symbolic link")
             shutil.copyfile(Path(t) / name, RAW / name)
-        (RAW / "COMMIT").write_text(commit + "\n")
+        (RAW / "COMMIT").write_text(COMMIT + "\n")
 
 
 def verses(path):

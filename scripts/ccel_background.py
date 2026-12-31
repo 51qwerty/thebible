@@ -8,11 +8,13 @@ place for the chapter list and prints nothing, and ["table", ...], ["tr", ...], 
 The words and paragraphs are the file's, with its headings and footnotes. Left out: CCEL's own title pages and generated
 indexes, the file headers it keeps inside the body, and printed page numbers. A volume's own indexes are kept.
 """
+import collections
 import gzip
 import json
 import re
 
 import ccel
+import sword
 from ccel_commentary import DIV, own_division
 
 BOOK_SIZE = 300_000  # characters of text above which a division is cut at its own divisions
@@ -89,7 +91,7 @@ def squeeze(s):
     return re.sub(r"[^\S\u2003]+", " ", s or "")
 
 
-def nodes(e, out):
+def nodes(e, out, ref=None):
     """Append the nodes of element `e` (not its tail) to `out`."""
     if e.tag in SKIP:
         return
@@ -99,7 +101,7 @@ def nodes(e, out):
     if e.text:
         kids.append(squeeze(e.text))
     for c in e:
-        nodes(c, kids)
+        nodes(c, kids, ref)
         if c.tail:
             kids.append(squeeze(c.tail))
     merged = []
@@ -122,8 +124,31 @@ def nodes(e, out):
         if title:
             out.append(["t", title])
         out.extend(merged)
+    elif e.tag == "scripRef" and ref and kids:
+        to = ref(e.attrib.get("osisRef", ""), "".join(e.itertext()))
+        out.extend([["r", to, merged]] if to else merged)
     else:  # an element that only classifies or styles words
         out.extend(merged)
+
+
+def unlinked(ns):
+    """The nodes as they were before references were marked: each ["r", ...] replaced by its words."""
+    out = []
+    for n in ns:
+        if isinstance(n, str):
+            if out and isinstance(out[-1], str):
+                out[-1] = squeeze(out[-1] + n)
+            else:
+                out.append(n)
+        elif n[0] == "r":
+            for k in unlinked(n[2]):
+                if out and isinstance(out[-1], str) and isinstance(k, str):
+                    out[-1] = squeeze(out[-1] + k)
+                else:
+                    out.append(k)
+        else:
+            out.append([unlinked(x) if isinstance(x, list) else x for x in n] if n[0] != "t" else n)
+    return out
 
 
 def size(e):
@@ -138,7 +163,7 @@ def title_of(div):
     return t
 
 
-def cut(div, above):
+def cut(div, above, ref=None):
     """[(label, [node])] for a division: whole, or its own divisions when it is long. Text before the first of those
     is a part of its own, under the division's name."""
     title = title_of(div)
@@ -148,7 +173,7 @@ def cut(div, above):
     subs = [c for c in div if DIV.fullmatch(c.tag)]
     if size(div) <= BOOK_SIZE or not subs:
         out = []
-        nodes(div, out)
+        nodes(div, out, ref)
         if out and out[0][0] == "t":
             out.pop(0)
         return [(label, out)]
@@ -160,30 +185,30 @@ def cut(div, above):
         if DIV.fullmatch(c.tag):
             started = True
             if not own_division(c):
-                books.extend(cut(c, label))
+                books.extend(cut(c, label, ref))
             if (c.tail or "").strip():
                 books[-1][1].append(squeeze(c.tail))
             continue
         target = books[-1][1] if started else lead
-        nodes(c, target)
+        nodes(c, target, ref)
         if (c.tail or "").strip():
             target.append(squeeze(c.tail))
     if any(not isinstance(n, str) or n.strip() for n in lead):
-        if books and len(json.dumps(lead, ensure_ascii=False)) < 300:  # a heading or two: they open the first part
+        if books and len(json.dumps(unlinked(lead), ensure_ascii=False)) < 300:  # a heading or two: they open the first part
             books[0] = (books[0][0], lead + books[0][1])
         else:
             books.insert(0, (label or "Title Page", lead))
     return books
 
 
-def convert(data):
+def convert(data, ref=None):
     """([(label, [node])], head) of one volume."""
     root = ccel.parse(data)
     body = root.find("ThML.body")
     books = []
     for c in body:
         if DIV.fullmatch(c.tag) and not own_division(c):
-            books.extend(cut(c, ""))
+            books.extend(cut(c, "", ref))
     return books, ccel.head(root)
 
 
@@ -202,9 +227,9 @@ def import_series(spec_id):
             raise ccel.CcelError(f"{pin['work']}: tier {pin['tier']} without a recorded confirmation from CCEL (CCEL-00)")
     d = ccel.CONTENT / "background" / spec_id
     d.mkdir(parents=True, exist_ok=True)
-    works, total = [], 0
+    works, total, tally = [], 0, collections.Counter()
     for n, (work, pin) in enumerate(zip(spec["works"], pins), 1):
-        books, head = convert(ccel.raw(work))
+        books, head = convert(ccel.raw(work), ccel.quoting_linker(sword.kjv_counts(), tally))
         wid = work.split("/")[1]
         doc = {"work": wid, "lang": "en", "edition": head["title"], "source_url": pin["work_url"], "front": [],
                "books": [{"n": str(i), "label": label, "nodes": ns} for i, (label, ns) in enumerate(books, 1)]}
@@ -220,4 +245,4 @@ def import_series(spec_id):
             "attribution": f"{spec['author']}, {spec['title']} ({spec['years']}). Text from the {ccel.VIA}, {url.removeprefix('https://')}. Public domain.",
             "via": ccel.VIA, "via_url": url, "source": ccel.VIA, "source_url": url, "managed": "ccel", "works": works}
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"  {spec_id}: {len(works)} volumes, {total} books")
+    print(f"  {spec_id}: {len(works)} volumes, {total} books; references: {dict(sorted(tally.items()))}")

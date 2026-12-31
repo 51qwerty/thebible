@@ -8,7 +8,7 @@ import { isRtl } from '../core/lang.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
 import * as bus from '../core/bus.js';
-import { rich } from './markup.js';
+import { rich, bookText } from './markup.js';
 import { mineFirst } from '../core/lang.js';
 import { ownText } from '../ui/versions.js';
 import { tr, textAttrs } from '../core/i18n.js';
@@ -99,8 +99,8 @@ export default {
 
     const passage = (r) => el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(parseOsis(r)) }, fmtRef(parseOsis(r)));
     function block([kind, value]) {
-      // A book's words are printed as they are: an asterisk or a brace in them is not a mark of ours.
-      const marked = (text) => (item.book ? [text] : rich(ctx, text));
+      // A book's words are printed as they are: only the references the importer marked are read in them.
+      const marked = (text) => (item.book ? bookText(ctx, text) : rich(ctx, text));
       if (kind === 'pre') return el('pre', own, value);
       if (kind === 'table') return el('div', { class: 'scrollx', ...own }, el('table', {}, el('tbody', {}, ...value.map((row) => el('tr', {}, ...row.map((c) => el('td', {}, ...marked(c))))))));
       if (kind === 'h') return el('h3', own, value);

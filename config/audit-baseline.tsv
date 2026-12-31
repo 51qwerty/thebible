@@ -159,6 +159,9 @@ guide/book-dallmann-hus	paragraphs joined	2	9f7bcd072be399b3
 guide/book-dallmann-hus	source not shown	1699	-
 guide/book-davidson-canon	source not shown	16386	-
 guide/book-fagg-south-china	paragraph split	30	f2d1487d245810f9
+guide/book-flavel-token	different	67	21df6fbab8f9dd27
+guide/book-flavel-token	paragraph split	4	f3da6d719b5394df
+guide/book-flavel-token	source not shown	16453	-
 guide/book-gaebelein-lord-of-glory	paragraphs joined	2	9fb19e1c17c64be6
 guide/book-gordon-ministry-spirit	source not shown	730	-
 guide/book-grant-people-palestine	paragraphs joined	16	b2d4466b35f1b89b
@@ -201,18 +204,58 @@ guide/book-medley-church-empire	source not shown	3212	-
 guide/book-meyer-john-baptist	source not shown	268	-
 guide/book-mitchell-scottish-reformation	paragraphs joined	42	e443d97e4216628f
 guide/book-muller-answers-to-prayer	source not shown	144	-
+guide/book-obs-am	paragraph split	2	395e57a78bbe4cd3
+guide/book-obs-am	source not shown	32	-
+guide/book-obs-bn	different	2	f06fe5437e77003b
+guide/book-obs-bn	paragraphs joined	2	a30c554bebb7b394
+guide/book-obs-bn	source not shown	365	-
 guide/book-obs-en	paragraph split	2	529c38a68d21ccf0
 guide/book-obs-en	source not shown	60	-
 guide/book-obs-es	paragraph split	1	c510caa92bb569fa
 guide/book-obs-es	source not shown	30	-
+guide/book-obs-fa	paragraph split	1	c510caa92bb569fa
+guide/book-obs-fa	source not shown	30	-
+guide/book-obs-gu	different	2	c96f5c5808a877aa
+guide/book-obs-gu	paragraph split	1	fbb2b486621ddb42
+guide/book-obs-gu	source not shown	431	-
+guide/book-obs-ha	different	1	7eaceaf643b74801
+guide/book-obs-ha	source not shown	189	-
+guide/book-obs-hi	paragraph split	1	4b048e8a815befb2
+guide/book-obs-hi	source not shown	30	-
 guide/book-obs-hu	paragraph split	2	395e57a78bbe4cd3
 guide/book-obs-hu	source not shown	32	-
+guide/book-obs-id	paragraph split	2	529c38a68d21ccf0
+guide/book-obs-id	source not shown	60	-
+guide/book-obs-km	different	1	c7972fa0a19b9909
+guide/book-obs-km	paragraph split	50	2f46e4e2ef5afcd8
+guide/book-obs-km	source not shown	3306	-
+guide/book-obs-ml	different	2	a90e5f4aae7509a5
+guide/book-obs-ml	paragraph split	4	19081265267063f9
+guide/book-obs-ml	source not shown	529	-
+guide/book-obs-mr	paragraph split	1	716f6b35bb27634b
+guide/book-obs-mr	paragraphs joined	1	709697e9db8665bd
+guide/book-obs-mr	source not shown	1	-
+guide/book-obs-my	paragraph split	50	146eb433cd649886
+guide/book-obs-my	source not shown	3040	-
+guide/book-obs-ne	different	1	aa5dd9fab5344b09
+guide/book-obs-ne	paragraph split	50	a87b88401ce4ae14
+guide/book-obs-ne	source not shown	597	-
+guide/book-obs-pa	paragraph split	2	395e57a78bbe4cd3
+guide/book-obs-pa	paragraphs joined	1	7a9941cc82df47cf
+guide/book-obs-pa	source not shown	32	-
 guide/book-obs-ru	paragraph split	1	357bda381972ff19
 guide/book-obs-ru	source not shown	25	-
 guide/book-obs-sw	paragraph split	1	aac9fc37a13160b0
 guide/book-obs-sw	source not shown	16	-
+guide/book-obs-ta	paragraph split	2	395e57a78bbe4cd3
+guide/book-obs-ta	source not shown	32	-
+guide/book-obs-te	paragraph split	1	865d898475b5d8ee
+guide/book-obs-te	source not shown	34	-
 guide/book-obs-tl	paragraph split	2	395e57a78bbe4cd3
 guide/book-obs-tl	source not shown	32	-
+guide/book-obs-ur	different	2	f06fe5437e77003b
+guide/book-obs-ur	paragraph split	2	395e57a78bbe4cd3
+guide/book-obs-ur	source not shown	381	-
 guide/book-obs-vi	paragraph split	2	395e57a78bbe4cd3
 guide/book-obs-vi	source not shown	32	-
 guide/book-obs-zh	paragraphs joined	1	9181fcb74c0b9e36
@@ -255,6 +298,7 @@ guide/book-tidwell-book-by-book	source not shown	16063	-
 guide/book-tidwell-period-by-period	paragraph split	2	499abe104ddd386d
 guide/book-tidwell-period-by-period	paragraphs joined	47	f2cac190d4f505b2
 guide/book-tidwell-period-by-period	source not shown	18726	-
+guide/book-torrey-bring-men	source not shown	3634	-
 guide/book-torrey-succeed	source not shown	11931	-
 guide/book-underwood-korea	paragraphs joined	23	090245f29e813a93
 guide/book-underwood-korea	source not shown	71	-
@@ -268,6 +312,7 @@ guide/book-yonge-chosen-people	source not shown	257	-
 guide/book-yonge-patteson	paragraphs joined	1	ec60a3a8332a0ba0
 guide/book-yonge-patteson	source not shown	301	-
 guide/book-yonge-pioneers	paragraphs joined	43	bc5b0190b2c4dce6
+guide/ccel-anselm-basic-works	source not shown	4383	-
 guide/ccel-aquinas-summa	source not shown	39459	-
 guide/ccel-bavinck-revelation	source not shown	1115	-
 guide/ccel-baxter-unconverted	source not shown	3154	-
@@ -327,6 +372,10 @@ guide/ccel-meyer-homily	source not shown	4437	-
 guide/ccel-murray-school-of-prayer	source not shown	2964	-
 guide/ccel-oxford-helps	paragraph split	6	f6424d27f08acd42
 guide/ccel-oxford-helps	source not shown	100765	-
+guide/ccel-ramsay-bethlehem	paragraph split	3	7ebdf052c17e0ac0
+guide/ccel-ramsay-bethlehem	source not shown	4292	-
+guide/ccel-ramsay-paul	paragraph split	2	fd8d66163b654034
+guide/ccel-ramsay-paul	source not shown	9938	-
 guide/ccel-ryle-holiness	source not shown	6696	-
 guide/ccel-ryle-upper-room	source not shown	3665	-
 guide/ccel-schmid-theology	paragraph split	593	bea885a8f518fed9

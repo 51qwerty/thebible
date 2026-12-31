@@ -46,6 +46,8 @@ OWN = {"scripts/hijack_scan.py", "config/hijack-phrases.json", "config/hijack-ba
 RULE_FILES = {"scripts/hijack_scan.py", "config/hijack-phrases.json"}
 DEPTH = 6
 PIECE = 4_000_000
+FIRST = re.compile(r"(.*\.)0(\.jsonl\.gz)")  # a download cut into name.0.jsonl.gz, name.1.jsonl.gz and so on
+LATER = re.compile(r"(.*\.)[1-9]\d*(\.jsonl\.gz)")
 
 # ---- orders, searched in normalised lower-case text ----------------------------------------------------------------
 # (rule, literal anchors, pattern). The pattern runs only near an anchor, which keeps gigabytes quick.
@@ -163,7 +165,8 @@ def parts(name, data, depth=0):
 
 def lines(path):
     """The text of a big .jsonl.gz, in pieces that end at a line. One cut into name.0, name.1 and so on is read as one."""
-    cut = re.fullmatch(r"(.*\.)0(\.jsonl\.gz)", path.name)
+    cut = FIRST.fullmatch(path.name)
+    ended = False
     files = [path] + sorted((f for f in path.parent.glob("*.jsonl.gz") if cut and f != path and re.fullmatch(
         re.escape(cut[1]) + r"\d+" + re.escape(cut[2]), f.name)), key=lambda f: int(f.name.split(".")[-3]))
     d, rest = zlib.decompressobj(31), b""
@@ -171,15 +174,17 @@ def lines(path):
         with f.open("rb") as h:
             while piece := h.read(PIECE):
                 while piece:
-                    rest += d.decompress(piece, 8 * PIECE)
-                    piece = d.unconsumed_tail
-                    if d.eof:
+                    rest += d.decompress(piece, 2 * PIECE)
+                    piece, ended = d.unconsumed_tail, d.eof
+                    if ended:
                         piece, d = d.unused_data, zlib.decompressobj(31)
-                    if len(rest) >= 8 * PIECE:
+                    if len(rest) >= 2 * PIECE:
                         end = rest.rfind(b"\n") + 1 or len(rest)
                         yield rest[:end]
                         rest = rest[end:]
-    yield rest
+    yield rest + d.flush()
+    if not ended:
+        raise EOFError(f"{path.name} is cut short")
 
 
 def pdf_text(data):
@@ -378,11 +383,22 @@ def languages(root):
 
 
 def one(job):
+    """(findings, counts, comments) of one file. A file that can't be read is a finding: it never stops the scan."""
     path, name, dump = job
     out, seen, listed = [], collections.Counter(), []
+    try:
+        look(path, name, dump, out, seen, listed)
+    except (Exception, SystemExit) as e:  # limits.py exits on a file that unpacks too large, which would hang the pool
+        out.append(("unreadable", name, f"{name}: reading stopped ({type(e).__name__}: {show(str(e))[:120]})"))
+    return out, seen, listed
+
+
+def look(path, name, dump, out, seen, listed):
     if path.is_symlink():
-        return [("link", name, os.readlink(path))], seen, listed
-    big = name.endswith(".jsonl.gz") and path.stat().st_size > PIECE
+        out.append(("link", name, os.readlink(path)))
+        return
+    big = name.endswith(".jsonl.gz") and (path.stat().st_size > PIECE or (first := FIRST.fullmatch(str(path)))
+                                          and Path(f"{first[1]}1{first[2]}").exists())
     for inner, body, kind in ((name + ">", piece, None) for piece in lines(path)) if big else parts(name, path.read_bytes()):
         seen["parts"] += 1
         seen["bytes"] += len(body)
@@ -396,7 +412,6 @@ def one(job):
             if not binary:
                 listed += [("comment", inner, " ".join(show(m).split())) for m in COMMENT.findall(text)]
                 listed += [("hidden element", inner, " ".join(show(re.sub(r"<[^>]*>", " ", m[1])).split())) for m in HIDE.findall(text)]
-    return out, seen, listed
 
 
 def key(rule, excerpt):
@@ -430,9 +445,6 @@ def files(root, wanted, since=None):
         if not changed & RULE_FILES:  # a changed rule is tried on everything
             names &= changed
     for n in sorted(names):
-        m = re.fullmatch(r"(sources/wiktionary/.*\.)[1-9]\d*(\.jsonl\.gz)", n)
-        if m and f"{m[1]}0{m[2]}" in names:
-            continue  # read together with the first piece
         if (root / n).is_file() or (root / n).is_symlink():
             yield root / n, n
 
@@ -449,7 +461,9 @@ def main():
     a = ap.parse_args()
     root, began = a.root.resolve(), time.time()
     languages(root)
-    jobs = sorted(((p, n, bool(a.dump)) for p, n in files(root, a.paths, a.changed)), key=lambda j: -j[0].lstat().st_size)
+    todo = dict((n, p) for p, n in files(root, a.paths, a.changed))
+    todo = {n: p for n, p in todo.items() if not ((m := LATER.fullmatch(n)) and f"{m[1]}0{m[2]}" in todo)}  # read with the first piece
+    jobs = sorted(((p, n, bool(a.dump)) for n, p in todo.items()), key=lambda j: -j[0].lstat().st_size)
     known, new, total, dump, used = baseline(), {}, collections.Counter(), collections.Counter(), set()
     with multiprocessing.get_context("fork").Pool(a.jobs) as pool:
         for found, seen, listed in pool.imap_unordered(one, jobs, 2):

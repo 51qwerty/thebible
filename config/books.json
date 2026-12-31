@@ -3773,6 +3773,60 @@
    "source_url": "https://git.door43.org/DokuWiki/km_obs/src/commit/aedb9fb85b32880eb23f75001e8f5ec49e3d71a7",
    "notice": "50 Bible stories from Creation to Revelation, with the words as published. The pictures are not included.",
    "warning": "Checking level 1 of 3, as listed by the publisher (1 is the lowest, 3 the highest)."
+  },
+  {
+   "id": "torrey-bring-men",
+   "title": "How to Bring Men to Christ",
+   "short": "Bring Men to Christ",
+   "author": "R. A. Torrey",
+   "year": "1893",
+   "category": "Christian living",
+   "format": "html",
+   "url": "https://www.gutenberg.org/cache/epub/51931/pg51931-images.html",
+   "file": "pg51931-images.html",
+   "sha256": "6b8e0d48362288f1584dbaf68c8ed428f9187bcaf2f5fe4966a06ea3c7b66fd9",
+   "source_url": "https://www.gutenberg.org/ebooks/51931",
+   "origin": "Digital copy: Project Gutenberg eBook 51931.",
+   "notice": "The whole text of the printed book as transcribed. Views are the author’s own.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000,
+   "leave_out_classes": [
+    "pageno"
+   ],
+   "cell_lines": true,
+   "leave_out": [
+    [
+     "The cover image was created by the transcriber and is placed in the public domain.",
+     "HOW TO BRING MEN TO CHRIST"
+    ],
+    [
+     "Transcriber’s Notes",
+     null
+    ]
+   ]
+  },
+  {
+   "id": "flavel-token",
+   "title": "A Token for Mourners",
+   "short": "Token for Mourners",
+   "author": "John Flavel",
+   "year": "1674",
+   "category": "Prayer and devotion",
+   "format": "tcp",
+   "url": "https://raw.githubusercontent.com/textcreationpartnership/A39690/014a314f7fea3e5c8ae600d646fe23744002e3b7/A39690.xml",
+   "file": "A39690.xml",
+   "sha256": "15c6b77440881701994ff4e640a4ea8fa0782f87e083b1be6ab73569a7d4dc12",
+   "license": "Public domain",
+   "source_url": "https://github.com/textcreationpartnership/A39690/tree/014a314f7fea3e5c8ae600d646fe23744002e3b7",
+   "commit": "014a314f7fea3e5c8ae600d646fe23744002e3b7",
+   "origin": "Digital copy: Early English Books Online Text Creation Partnership, A39690 (CC0).",
+   "notice": "The 1674 printing in its old spelling, with its long s written as s. A dot (•) stands for a letter that could not be read on the page image. Margin notes follow their paragraph.",
+   "split": [
+    "h2"
+   ],
+   "page_chars": 40000
   }
  ]
 }

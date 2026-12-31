@@ -494,6 +494,54 @@ def pages_of(blocks, b):
     return out
 
 
+def tcp_blocks(text):
+    """A Text Creation Partnership TEI file (CC0): its paragraphs and headings as keyed, old spelling and all. A letter the
+    keyboarder could not read stays as the file's own mark, the long s is written s, and a margin note follows its
+    paragraph as "[n] text"."""
+    import xml.etree.ElementTree as ET
+    import calvin
+    if "publicdomain/zero/1.0" not in text or "<!DOCTYPE" in text:
+        sys.exit("TCP file with no CC0 statement, or with a document type declaration")
+    out, count = [], [0]
+
+    def paragraph(e, kind):
+        inner = []  # notes, numbered in the order met
+
+        def take(x):
+            for child in x:
+                if calvin.tag(child) == "note":
+                    count[0] += 1
+                    inner.append((count[0], child))
+                    mark = f"[{count[0]}]"
+                    child.tail = mark + (child.tail or "")
+                else:
+                    take(child)
+        take(e)
+        said = calvin.tidy(calvin.inline(e, [], False))
+        for part in said.split("\n\n"):
+            if part:
+                out.append([kind, part])
+        for n, note in inner:
+            note.tag, note.tail = "seg", None
+            said = calvin.tidy(calvin.inline(note, [], False)).replace("\n\n", " ")
+            out.append(["p", f"[{n}] {said}"])
+
+    def walk(e, depth):
+        for x in e:
+            name = calvin.tag(x)
+            if name == "div":
+                walk(x, depth + 1 if x.get("type") == "answer" else 2)
+            elif name == "head":
+                paragraph(x, f"h{depth}")
+            elif name in ("front", "body", "back", "group", "text"):
+                walk(x, depth)
+            elif name != "pb":
+                paragraph(x, "p")
+
+    walk(next(e for e in ET.fromstring(text.encode("utf-8")) if calvin.tag(e) == "text"), 2)
+    return out
+
+
 def convert(b):
     """The book as pages: [{"title", "words", "blocks"}]. Each volume starts its own pages."""
     if b.get("volumes"):
@@ -508,6 +556,8 @@ def convert(b):
     text = read(b)
     if b["format"] == "glossary":
         return glossary_pages(text, b)
+    if b["format"] == "tcp":
+        return pages_of(tcp_blocks(text), b)
     blocks = {"txt": text_blocks, "wikitext": wikitext_blocks}.get(b["format"], html_blocks)(text, b)
     # the transcribers' own credit lines and notes added to the book are not part of it
     blocks = [x for x in blocks if not (x[0] != "table" and re.match(r"(E-text prepared|Produced by|Transcribed by|This eBook was produced)\b", x[1]))]

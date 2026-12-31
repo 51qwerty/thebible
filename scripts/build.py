@@ -27,6 +27,7 @@ import textnotes
 import oldwords
 import tags
 from convert import LIMIT
+from limits import inflate
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from searchindex import build as search_index
 import xrefs_index
@@ -634,6 +635,10 @@ def build_notes(m):
         h.update(data)
         if m.get("kind") == "verses":
             books.append(f.name[: -len(".json.gz")])
+        elif f.name == "articles.json.gz":
+            # the headings alone, so that naming an article does not take every article's text
+            articles = json.loads(inflate(data, str(f), 31))
+            dump(folder / "titles.json", {k: {"title": a["title"]} for k, a in articles.items()}, h)
     return public(m, h=h.hexdigest()[:8], **({"books": [b for b in ORDER if b in books]} if books else {}))
 
 

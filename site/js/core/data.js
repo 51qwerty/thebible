@@ -89,6 +89,7 @@ export const getReadings = (id, b, c) => {
 // Translators' and study notes (scripts/studynotes.py): one gzipped file per book, and the articles they point to.
 export const getNotes = (id, b) => getPacked(url('notes', id, `${b}.json.gz`));
 export const getArticles = (id) => getPacked(url('notes', id, 'articles.json.gz'));
+export const getArticleTitles = (id) => getJSON(url('notes', id, 'titles.json')); // { key: { title } }
 
 // The Hebrew or Greek text that covers a book (OT -> Hebrew, NT -> Greek).
 export const originalFor = (b) => itemsOf('original').find((i) => i.books.includes(b));

@@ -294,8 +294,10 @@ export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part
 // Old words of the King James Version, by verse (scripts/oldwords.py): { 'Luke.2.49': [[words, heading, passages, meaning]] }.
 export const getOldWords = (id) => getJSON(url('lookup', id, 'oldwords.json'));
 export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));
+// An article with no Strong's number is "X1", "X2" ... in the book's order (scripts/build.py, build_lexica).
 export async function getLexica(id, sid) {
-  const p = parseStrongs(sid);
+  const x = /^X(\d+)$/.exec(sid);
+  const p = x ? { L: 'X', n: +x[1], id: sid } : parseStrongs(sid);
   if (!p) return null;
   try { return (await getJSON(url('lexica', id, `${p.L}/${shard(p.n)}.json`)))[p.id] || null; } catch (e) {
     if (String(e.message).startsWith('404')) return null; // no number in this range

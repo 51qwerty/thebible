@@ -147,7 +147,6 @@
   "Untitled handout": "未命名的讲义",
   "this is not a thebible export": "这不是 thebible 的导出文件",
   "[From imported file]": "[来自导入的文件]",
-  "Source: {0} Licence: {1}.": "来源：{0} 许可：{1}。",
   "Close": "关闭",
   "Law (Genesis to Deuteronomy)": "律法书（创世记至申命记）",
   "History (Joshua to Esther)": "历史书（约书亚记至以斯帖记）",
@@ -194,7 +193,6 @@
   "Tidy up the panels": "整理面板",
   "Start over? This closes every panel, forgets your place and recent passages, and goes back to the first screen and settings.\n\nYour notes and highlights are kept.": "重新开始吗？这会关闭所有面板，清除您的阅读位置和最近的经文，并恢复到最初的画面和设置。\n\n您的笔记和高亮会保留。",
   "Start over": "重新开始",
-  "Could not find “{0}”. Try a form like John 3:16.": "找不到“{0}”。请试用 约翰福音 3:16 这样的格式。",
   "Link to what you see copied": "已复制当前画面的链接",
   "Word": "词语",
   "Panel": "面板",
@@ -326,7 +324,6 @@
   "Bible Versions": "圣经译本",
   "Word Study": "词语研究",
   "Topical Study": "主题研读",
-  "Creeds and Reading": "信条与读物",
   "Hebrew and Greek": "希伯来文与希腊文",
   "Older Translations": "古代译本",
   "Maps": "地图",
@@ -530,8 +527,6 @@
   "Try again": "重试",
   "Remove highlight": "取消高亮",
   "Highlight": "高亮",
-  "Commentary: {0}": "注释：{0}",
-  "Sermons on this verse: {0}": "关于本节的讲道：{0}",
   "Places in this verse ({0})": "本节中的地方（{0}）",
   "Map of this chapter ({0} places)": {
    "other": "本章地图（{0} 个地方）"
@@ -539,7 +534,6 @@
   "Map of this book ({0} places)": {
    "other": "本卷书地图（{0} 个地方）"
   },
-  "Textual note: {0}": "经文校勘注：{0}",
   "Add a note": "添加笔记",
   "Copy verse": "复制本节",
   "Copy verse in all {0} texts": "复制本节的全部 {0} 个文本",
@@ -1282,7 +1276,19 @@
   "Not known: the sources used here do not name the manuscripts or texts.": "不详：此处所用的资料没有说明是哪些抄本或文本。",
   "On this timeline:": "在此时间线上：",
   "Used for:": "用于：",
-  "The library’s own page with pictures": "收藏图书馆的页面（附图片）"
+  "The library’s own page with pictures": "收藏图书馆的页面（附图片）",
+  "← Back": "← 返回",
+  "Find “{0}”": "查找“{0}”",
+  "That is not a passage. To go to one, try a form like John 3:16.": "这不是经文章节。要前往某处经文，请试试“约翰福音 3:16”这样的写法。",
+  "Search the Bible for “{0}”": "在圣经中搜索“{0}”",
+  "Topics": "主题",
+  "Dictionaries and topical books": "词典与主题书籍",
+  "In the Library": "书库中",
+  "Footnote from the Berean Standard Bible": "Berean Standard Bible 脚注",
+  "Creeds, Catechisms and Theology": "信经、要理问答与神学",
+  "Daily Readings": "每日读经",
+  "Sermons on this verse": "关于本节的讲道",
+  "Sermons on this chapter": "关于本章的讲道"
  },
  "books": {
   "Gen": "创世记",

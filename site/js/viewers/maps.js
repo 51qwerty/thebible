@@ -20,6 +20,22 @@ const s = (tag, a = {}, ...kids) => {
 const LIST = 80; // places listed at once; the rest are reached by searching or zooming
 const COLORS = { jesus: '#1b5e9e', paul1: '#b3261e', paul2: '#7b3fa0', paul3: '#1f7a3f', paul4: '#b7791f' };
 const names = (p) => [p.name, ...(p.alt || [])];
+
+// An SVG basemap is drawn as part of the map, not as a picture of one: inside an <image> its lines keep their width in
+// degrees, not on screen, so zooming in turns coasts and rivers into wide bands. Only its shapes are taken over (class
+// and path), and app.css colors them. Null when it cannot be read; the picture is then used as before.
+async function shapes(url) {
+  try {
+    const r = await fetch(url);
+    if (!r.ok) return null;
+    const doc = new DOMParser().parseFromString(await r.text(), 'image/svg+xml');
+    const view = doc.documentElement.getAttribute('viewBox')?.split(/\s+/).map(Number);
+    const parts = [...doc.querySelectorAll('rect[class], path[class]')];
+    if (!view || view.length !== 4 || !parts.length) return null;
+    return { w: view[2], h: view[3], parts: parts.map((x) => s(x.tagName, Object.fromEntries(['class', 'd', 'width', 'height', 'fill-rule']
+      .filter((k) => x.hasAttribute(k)).map((k) => [k, x.getAttribute(k)])))) };
+  } catch { return null; }
+}
 const usedId = (p) => p.ids?.find((x) => x.use); // the OpenBible identification the marker is drawn from
 const hint = (p) => {
   const u = usedId(p);
@@ -77,6 +93,7 @@ export default {
     let showRegions = false;
     const regions = new Map(); // OpenBible outline files already fetched
     let pending = null;
+    let base = null; // the basemap's shapes, once read
     const order = Object.fromEntries(books().map((b, i) => [b.id, i]));
     const byId = new Map();
     const scopeOf = () => foc?.scope || null;
@@ -170,7 +187,8 @@ export default {
       svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
       const shown = places.filter((p) => (!q || names(p).some((n) => n.toLowerCase().includes(q))) && (!here || inChapter(p)) && (!foc || foc.ids.has(p.id)));
       const parts = [];
-      if (it.basemapUrl) parts.push(s('image', { href: it.basemapUrl, x: 0, y: 0, width: full.w, height: full.h, preserveAspectRatio: 'none' }));
+      if (base) parts.push(base);
+      else if (it.basemapUrl && !it.basemapUrl.split('?')[0].endsWith('.svg')) parts.push(s('image', { href: it.basemapUrl, x: 0, y: 0, width: full.w, height: full.h, preserveAspectRatio: 'none' }));
       for (let lon = Math.ceil(W / 5) * 5; lon <= E; lon += 5) {
         parts.push(s('line', { x1: X(lon), y1: 0, x2: X(lon), y2: full.h, class: 'grat' }), s('text', { x: X(lon) + u * 0.3, y: full.h - u * 0.5, class: 'glab', 'font-size': u * 1.1 }, `${lon}°E`));
       }
@@ -286,6 +304,12 @@ export default {
       zoom(e.deltaY < 0 ? 0.8 : 1.25, vb.x + ((e.clientX - r.left) / r.width) * vb.w, vb.y + ((e.clientY - r.top) / r.height) * vb.h);
     }, { passive: false });
 
+    const basemap = it.basemapUrl?.split('?')[0].endsWith('.svg') ? shapes(it.basemapUrl) : Promise.resolve(null);
+    basemap.then((found) => {
+      if (found) base = s('g', { class: 'basemap', transform: `scale(${full.w / found.w} ${full.h / found.h})` }, ...found.parts);
+      else if (it.basemapUrl) base = s('image', { href: it.basemapUrl, x: 0, y: 0, width: full.w, height: full.h, preserveAspectRatio: 'none' });
+      if (places.length) draw();
+    });
     Promise.all([getPlaces(it.id), getJourneys(it.id)]).then(async ([d, j]) => {
       places = d.places || [];
       for (const p of places) byId.set(p.id, p);

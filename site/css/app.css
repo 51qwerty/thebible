@@ -112,6 +112,8 @@ body[data-side=left] .shell { grid-template-columns: 17.5rem minmax(0, 1fr); } b
 .gl { font-size: calc(.8rem * var(--size)); max-width: calc(7rem * var(--size)); text-align: center; line-height: 1.2; } .sn { font-size: calc(.7rem * var(--size)); color: var(--accent); }
 .menu { position: absolute; z-index: 40; min-width: 11rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 24px #0003; padding: .25rem; display: flex; flex-direction: column; }
 .menu { max-height: calc(100vh - 4.5rem); overflow-y: auto; overscroll-behavior: contain; } /* a long verse menu scrolls in itself */
+.menu hr { flex: none; width: 100%; margin: .25rem 0; border: 0; border-top: 1px solid var(--rule); }
+.menu button[hidden] { display: none; }
 .menu button { all: unset; padding: .4rem .7rem; cursor: pointer; border-radius: 6px; font-size: calc(.9rem * var(--size)); } .menu button:hover, .menu button:focus-visible { background: var(--bg); }
 .toast { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--surface); padding: .5rem 1rem; border-radius: 8px; z-index: 60; }
 
@@ -129,6 +131,10 @@ details.dict { margin-top: 1rem; border-top: 1px solid var(--rule); padding-top:
 .sugg { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin-bottom: .5rem; }
 textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
 .map { width: 100%; height: auto; aspect-ratio: 2.1 / 1; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); border: 1px solid var(--rule); border-radius: 8px; touch-action: none; cursor: grab; }
+/* The basemap's shapes (viewers/maps.js), in the colors scripts/basemap.py gives them; lines keep one width on screen. */
+.basemap .sea, .basemap .lake { fill: #cfe0ea; } .basemap .land { fill: #f1ecdd; stroke: #8a9a9e; } .basemap .lake { stroke: #6f93a8; } .basemap .river { fill: none; stroke: #6f93a8; }
+.basemap path { vector-effect: non-scaling-stroke; stroke-width: .8; stroke-linejoin: round; }
+@media (prefers-color-scheme: dark) { .basemap .sea, .basemap .lake { fill: #132433; } .basemap .land { fill: #2a2f2b; stroke: #59686c; } .basemap .lake { stroke: #4d7287; } .basemap .river { stroke: #4d7287; } }
 .grat { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; } .glab { fill: var(--muted); }
 .pt { cursor: pointer; outline: none; } .pt:focus-visible circle { stroke: var(--ink); stroke-width: 3; } .pt circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1; vector-effect: non-scaling-stroke; } .pt text { fill: var(--ink); paint-order: stroke; stroke: var(--surface); stroke-linejoin: round; } .pt.here circle { fill: var(--red); } .pt.sel circle { stroke: var(--ink); stroke-width: 2; }
 .plist { columns: 2; column-gap: 1rem; } .pinfo { margin: .6rem 0; }
@@ -212,6 +218,8 @@ details.credits summary { cursor: pointer; font-weight: 600; } details.credits p
 .cmp-opt { display: inline-flex; align-items: center; gap: .3rem; font-size: calc(.9rem * var(--size)); }
 .cmp-signs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .2rem .8rem; margin: .5rem 0; font-size: calc(.9rem * var(--size)); }
 .cmp-signs dt { font-family: var(--greek); } .cmp-signs dd { margin: 0; }
+dialog.footnote { max-width: min(34rem, 92vw); background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; }
+.verse.at-verse { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 6px; }
 /* search results */
 .summary { margin: 0; font-size: calc(.9rem * var(--size)); } .rhead p { margin: 0; }
 .results .row { margin: .4rem 0; }

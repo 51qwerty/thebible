@@ -4,7 +4,8 @@ import { isPhone } from '../core/phone.js';
 import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, syntaxOf, getSyntax } from '../core/data.js';
 import { books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
-import * as variants from '../core/variants.js';
+import { footnoteFor, showFootnote } from '../ui/footnote.js';
+import { sermonsOn } from './sermons.js';
 import { WORD, MAQAF, isTokens, plain, matcher, tokenRanges, quote, chapterOf } from '../core/text.js';
 import { contextGlosses } from '../core/align.js';
 import { meaning } from '../core/syntax.js';
@@ -58,7 +59,7 @@ function closeMenu(refocus) {
   if (refocus || had) btn.focus({ preventScroll: true });
 }
 function menuKeys(e) {
-  const all = [...menu.m.querySelectorAll('button')];
+  const all = [...menu.m.querySelectorAll('button:not([hidden])')];
   const i = all.indexOf(document.activeElement);
   const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: all.length - 1 }[e.key];
   if (to !== undefined) { e.preventDefault(); all[(to + all.length) % all.length].focus(); }
@@ -327,31 +328,28 @@ export default {
       const ref = `${p.b}.${p.c}.${n}`;
       bus.emit('focusVerse', { b: p.b, c: p.c, v: n });
       const m = el('div', { class: 'menu', role: 'menu', 'aria-label': tr('Verse {0}', n), onkeydown: menuKeys });
-      const add = (label, fn) => m.append(el('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(true); fn(); } }, label));
-      add(store.highlights()[ref] ? tr('Remove highlight') : tr('Highlight'), () => {
-        const on = store.toggleHighlight(ref);
-        btn.closest('.verse').classList.toggle('hl', on);
-        btn.setAttribute('aria-pressed', on);
-      });
-      if (xrefSet()) add(tr('Cross references'), () => ctx.open(xrefSet()));
-      for (const c of itemsOf('commentary')) if (c.books.includes(p.b)) add(tr('Commentary: {0}', c.short || c.name), () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); });
-      // --- translators' and study notes (viewers/studynotes.js)
-      for (const c of itemsOf('notes')) if (c.books?.includes(p.b)) add(c.short || c.name, () => { ctx.open(c.id); bus.emit('notesAt', { id: c.id, b: p.b, c: p.c, v: n }); });
-      const built = originalFor(p.b) && syntaxOf(originalFor(p.b).id, p.b);
-      if (built) add(tr('How this sentence is built'), () => showOutline(ctx.open, built, { b: p.b, c: p.c, v: n }));
-      // --- sermons (viewers/sermons.js): the sermons on this verse, found from the passage index
-      for (const c of itemsOf('sermon')) if (c.features?.by?.includes(p.b)) add(tr('Sermons on this verse: {0}', c.short || c.name), () => { ctx.open(c.id); bus.emit('sermonsAt', { id: c.id, b: p.b, c: p.c, v: n }); });
-      // --- end sermons
-      const here = placesInVerse(p.b, p.c, n);
-      if (here.length) add(tr('Places in this verse ({0})', here.length), () => showOnMap(ctx.open, here.map((x) => x.id), { b: p.b, c: p.c, v: n }));
-      const inCh = placesInChapter(p.b, p.c);
-      if (inCh.length) add(trn(inCh.length, 'Map of this chapter ({0} places)', 'Map of this chapter ({0} places)', inCh.length), () => showOnMap(ctx.open, inCh.map((x) => x.id), { b: p.b, c: p.c }, { b: p.b, c: p.c }));
-      const inBk = placesInBook(p.b);
-      if (inBk.length) add(trn(inBk.length, 'Map of this book ({0} places)', 'Map of this book ({0} places)', inBk.length), () => showOnMap(ctx.open, inBk.map((x) => x.id), { b: p.b }, { b: p.b }));
+      const item_ = (label, fn, props) => el('button', { type: 'button', role: 'menuitem', ...props, onclick: () => { closeMenu(true); fn(); } }, label);
+      const add = (label, fn) => m.append(item_(label, fn));
+      // further choices replace the menu's entries, with a way back
+      const opener = (label, shown, entries) => el('button', { type: 'button', role: 'menuitem', 'aria-haspopup': 'menu', onclick: (e) => { e.stopPropagation(); submenu(m, btn, label, entries()); } }, `${shown}…`);
+      const more = (label, entries) => m.append(opener(label, label, entries));
+      // One row for every work of a kind. `list` is [[label, fn], ...].
+      const group = (label, list) => { if (list.length) m.append(opener(label, `${label} (${num(list.length)})`, () => list)); };
+      // A row that is filled in once its data has arrived: it stays hidden if there turns out to be nothing.
+      const later = (load) => {
+        const slot = el('button', { type: 'button', role: 'menuitem', hidden: true });
+        m.append(slot);
+        load.then((made) => {
+          if (menu?.m !== m) return;
+          if (made) slot.replaceWith(made);
+          else slot.remove();
+          if (made?.isConnected) placeMenu(m, btn);
+        }, () => slot.remove());
+      };
+
+      // ---- what is done with the verse itself comes first
       // The pane's first text that has this verse, not the Hebrew or Greek added automatically for word-by-word view.
       const first = cfg.layers.map((id) => rows.find((r) => r.id === id)).find((r) => r?.v[n - 1] != null) || rows.find((r) => r.v[n - 1] != null);
-      for (const x of variants.at(p.b, p.c, n)) add(tr('Textual note: {0}', x.title), () => variants.show(x));
-      add(tr('Add a note'), () => { ctx.open('notes'); bus.emit('noteAt', { b: p.b, c: p.c, v: n, layer: first?.id }); });
       // A range chosen in the reference box or a link ("John 3:16-18") can be copied whole from any of its verses.
       const cur = ctx.passage();
       const range = cur.b === p.b && cur.c === p.c && cur.ve > cur.v && n >= cur.v && n <= cur.ve ? [cur.v, cur.ve] : null;
@@ -366,20 +364,48 @@ export default {
         const all = texts.filter((r) => quote(r.v, from, to));
         if (all.length > 1) add(tr(every, all.length, from, to), () => copy(quoted(all, from, to)));
       };
+      const picks = selection.entries({ p, rows, n, btn });
       copies(tr('Copy verse'), msg('Copy verse in all {0} texts'), n, n);
+      if (picks.share) add(...picks.share);
+      add(store.highlights()[ref] ? tr('Remove highlight') : tr('Highlight'), () => {
+        const on = store.toggleHighlight(ref);
+        btn.closest('.verse').classList.toggle('hl', on);
+        btn.setAttribute('aria-pressed', on);
+      });
+      add(...picks.bookmark);
+      add(tr('Add a note'), () => { ctx.open('notes'); bus.emit('noteAt', { b: p.b, c: p.c, v: n, layer: first?.id }); });
+      add(...picks.select);
       if (range) copies(tr('Copy verses {0}–{1}', ...range), msg('Copy verses {1}–{2} in all {0} texts'), ...range);
-      // further choices replace the menu's entries
-      const more = (label, entries) => m.append(el('button', { type: 'button', role: 'menuitem', 'aria-haspopup': 'menu', onclick: (e) => { e.stopPropagation(); submenu(m, btn, label, entries()); } }, `${label}…`));
+      add(tr('Copy link'), () => copy(ctx.link({ ...p, v: n, ve: undefined })));
+      if (range) add(tr('Copy link to verses {0}–{1}', range[0], range[1]), () => copy(ctx.link({ ...p, v: range[0], ve: range[1] })));
       if (first) {
         const cited = [first, ...texts.filter((r) => r !== first)];
         for (const [from, to] of [[n, n], range].filter(Boolean)) {
           more(from === to ? tr('Cite verse') : tr('Cite verses {0}–{1}', from, to), () => study.citeEntries({ p, from, to, texts: cited, natives, link: (r) => ctx.link(r) }));
         }
       }
+
+      // ---- then what the library has on it
+      m.append(el('hr', { role: 'separator' }));
+      if (xrefSet()) add(tr('Cross references'), () => ctx.open(xrefSet()));
+      // the Berean Standard Bible's own footnote, where it has one (ui/footnote.js)
+      later(footnoteFor(p.b, p.c, n).then((notes) => notes && item_(tr('Footnote from the Berean Standard Bible'), () => showFootnote(p.b, notes))));
+      group(tr('Commentary'), itemsOf('commentary').filter((c) => c.books.includes(p.b)).map((c) => [c.short || c.name, () => { ctx.open(c.id); bus.emit('commentaryAt', { id: c.id, b: p.b, c: p.c, v: n }); }]));
+      // --- translators' and study notes (viewers/studynotes.js)
+      group(tr('Notes'), itemsOf('notes').filter((c) => c.books?.includes(p.b)).map((c) => [c.short || c.name, () => { ctx.open(c.id); bus.emit('notesAt', { id: c.id, b: p.b, c: p.c, v: n }); }]));
+      // --- sermons (viewers/sermons.js): only the collections with a sermon on this verse, else on this chapter
+      const preached = itemsOf('sermon').filter((c) => c.features?.by?.includes(p.b));
+      if (preached.length) later(sermonRow(preached, { b: p.b, c: p.c, v: n }, opener));
+      // --- end sermons
+      const built = originalFor(p.b) && syntaxOf(originalFor(p.b).id, p.b);
+      if (built) add(tr('How this sentence is built'), () => showOutline(ctx.open, built, { b: p.b, c: p.c, v: n }));
       if (study.interlinearEntries({ p, verse: n, range, rows })) more(tr('Interlinear'), () => study.interlinearEntries({ p, verse: n, range, rows }));
-      add(tr('Copy link'), () => copy(ctx.link({ ...p, v: n, ve: undefined })));
-      if (range) add(tr('Copy link to verses {0}–{1}', range[0], range[1]), () => copy(ctx.link({ ...p, v: range[0], ve: range[1] })));
-      selection.menu(add, { p, rows, n, btn });
+      const here = placesInVerse(p.b, p.c, n);
+      if (here.length) add(tr('Places in this verse ({0})', here.length), () => showOnMap(ctx.open, here.map((x) => x.id), { b: p.b, c: p.c, v: n }));
+      const inCh = placesInChapter(p.b, p.c);
+      if (inCh.length) add(trn(inCh.length, 'Map of this chapter ({0} places)', 'Map of this chapter ({0} places)', inCh.length), () => showOnMap(ctx.open, inCh.map((x) => x.id), { b: p.b, c: p.c }, { b: p.b, c: p.c }));
+      const inBk = placesInBook(p.b);
+      if (inBk.length) add(trn(inBk.length, 'Map of this book ({0} places)', 'Map of this book ({0} places)', inBk.length), () => showOnMap(ctx.open, inBk.map((x) => x.id), { b: p.b }, { b: p.b }));
       // A screen reader takes the arrow keys for itself while reading, so the verse's words are offered here as well.
       const line = btn.closest('.verse').querySelector(WORDS)?.closest('.line, .cells');
       if (line) {
@@ -394,6 +420,13 @@ export default {
       m.querySelector('button').focus();
       setTimeout(() => { if (menu?.outside === outside) document.addEventListener('click', outside); });
     }
+    // Words looked for from the top box (ui/find.js).
+    const unSearch = bus.on('bibleSearch', ({ uid, q }) => {
+      if (uid !== pane.uid) return;
+      searchBar.hidden = false;
+      searchBar.querySelector('input').value = q;
+      runSearch(q, 'all');
+    });
     function placeMenu(m, btn) {
       const r = btn.getBoundingClientRect();
       // Below the verse number when there is room, else moved up to stay on the screen, beside the number.
@@ -405,10 +438,40 @@ export default {
       m.style.left = `${Math.max(8, Math.min(left + window.scrollX, window.innerWidth - m.offsetWidth - 8))}px`;
     }
     function submenu(m, btn, label, entries) {
+      const before = [...m.childNodes];
+      const name = m.getAttribute('aria-label');
+      const back = el('button', { type: 'button', role: 'menuitem', class: 'back', onclick: (e) => {
+        e.stopPropagation();
+        m.setAttribute('aria-label', name);
+        m.replaceChildren(...before);
+        placeMenu(m, btn);
+        m.querySelector('button')?.focus();
+      } }, tr('← Back'));
       m.setAttribute('aria-label', label);
-      m.replaceChildren(...entries.map(([text, fn]) => el('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(true); fn(); } }, text)));
+      m.replaceChildren(back, ...entries.map(([text, fn]) => el('button', { type: 'button', role: 'menuitem', onclick: () => { closeMenu(true); fn(); } }, text)));
       placeMenu(m, btn);
-      m.querySelector('button')?.focus();
+      (back.nextElementSibling || back).focus();
+    }
+    // The verse menu's row for sermons: one per verse, naming only the collections that have something to show.
+    async function sermonRow(collections, at, opener) {
+      const count = async (r) => (await Promise.all(mineFirst(collections).map(async (c) => {
+        const found = await sermonsOn(c, r).then((ids) => ids.length, () => null); // null: could not be loaded
+        return found === 0 ? null : { c, found };
+      }))).filter(Boolean);
+      let where = at;
+      let label = tr('Sermons on this verse');
+      let list = await count(where);
+      if (!list.length) {
+        where = { b: at.b, c: at.c };
+        label = tr('Sermons on this chapter');
+        list = await count(where);
+      }
+      if (!list.length) return null;
+      const total = list.reduce((sum, x) => sum + (x.found || 0), 0);
+      return opener(label, total ? `${label} (${num(total)})` : label, () => list.map(({ c, found }) => [
+        found ? `${c.short || c.name} (${num(found)})` : c.short || c.name,
+        () => { ctx.open(c.id); bus.emit('sermonsAt', { id: c.id, ...where }); },
+      ]));
     }
     function listWords(m, line, btn) {
       m.classList.add('words');
@@ -692,7 +755,7 @@ export default {
       refresh: () => render(),
       follow: () => scroller.follow(ctx.passage()),
       addLayer,
-      destroy() { closeMenu(); selection.destroy(); scroller.destroy(); },
+      destroy() { closeMenu(); unSearch(); selection.destroy(); scroller.destroy(); },
     };
   },
 };

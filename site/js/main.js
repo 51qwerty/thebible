@@ -15,6 +15,7 @@ import { NAMES } from './ui/books.js';
 import { defaultText, setDefault } from './ui/versions.js';
 import { bibleLanguages, detectLanguage, setReaderLang, readerLang, mineFirst, isMine, baseLang, parseTag, languageLabel, englishName, langName, setNameLanguage } from './core/lang.js';
 import { findTopic } from './viewers/reader.js';
+import { findPanel } from './ui/find.js';
 // phone bottom sheet for study tools, word popup, offline download, renumbering notice (app shell block)
 import { decorate as toolDecorate, showTool, closeTools, isTool, initTools } from './ui/tools.js';
 import { showWordPop } from './ui/wordpop.js';
@@ -515,6 +516,24 @@ function showBooks() {
   showSheet(tr('Books of the Bible'), goTo ? el('div', {}, goTo, books_) : books_);
 }
 
+// Words in the top box that are not a passage: offer what the site has on them (ui/find.js).
+async function showFound(typed) {
+  noteTop();
+  const done = (fn) => () => { closeOverlay(); settled(fn); };
+  showSheet(tr('Find “{0}”', typed), await findPanel(typed, {
+    bible: (q) => done(() => {
+      const uidv = readingPane()?.pane.uid || ensureReading(S.passage.b, true, S.passage.c);
+      if (!uidv) return;
+      flash(uidv);
+      bus.emit('bibleSearch', { uid: uidv, q });
+      if (isPhone()) bus.emit('bibleOptions');
+    }),
+    topic: (t) => done(() => { if (open(t.item)) bus.emit('guide:open', t); }),
+    entry: (d) => done(() => { if (open(d.item)) bus.emit('dictAt', d); }),
+    work: (id) => done(() => open(id)),
+  }));
+}
+
 // ---- chrome ------------------------------------------------------------------------------------------------
 function applySettings() {
   document.body.dataset.side = S.settings.side;
@@ -662,7 +681,7 @@ function wire() {
       findTopic(typed).then((t) => { // "worry", "grief": open that Bible topic
         if (t && open(t.item)) { bus.emit('guide:open', t); return; }
         $('#ref').setAttribute('aria-invalid', 'true');
-        toast(tr('Could not find “{0}”. Try a form like John 3:16.', typed));
+        if (typed) showFound(typed);
       });
     }
   });
@@ -689,7 +708,8 @@ function wire() {
     const dialog = e.target.closest?.('dialog');
     if (e.key === '/' && !dialog && !/input|textarea|select/i.test(e.target.tagName)) { e.preventDefault(); $('#ref').focus(); $('#ref').select(); }
     if (e.key === 'Escape') {
-      if (dialog) { e.preventDefault(); closeOverlay(); return; }
+      // a dialog that is not ours to close (a footnote) is left to the browser, which closes it
+      if (dialog) { if (overlay) { e.preventDefault(); closeOverlay(); } return; }
       // Hiding what holds the focus would drop it, so hand it back to the button that opens it.
       if ($('#settings-panel').contains(document.activeElement)) $('#setbtn').focus();
       else if ($('#library').contains(document.activeElement)) $('#libbtn').focus();

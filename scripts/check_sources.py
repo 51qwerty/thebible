@@ -192,13 +192,6 @@ def main():
                       + [m for _, m in metas], ensure_ascii=False)
     check_sources_dirs(r, blob, notice)
     check_site(r)
-    variants = ROOT / "site" / "variants" / "variants.json"
-    if variants.exists():
-        vm = read_json(variants).get("meta", {})
-        vkey = "site:variants"
-        vm = {"id": "variants", **vm, "name": vm.get("title", "variants")}
-        check_license(r, vkey, vm, "site/variants (Notes on major textual variants)")
-        check_credit(r, vkey, vm, "site/variants (Notes on major textual variants)")
 
     known = {}
     if BASELINE.exists():

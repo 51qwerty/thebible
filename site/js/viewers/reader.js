@@ -13,9 +13,13 @@ import { mineFirst } from '../core/lang.js';
 import { ownText } from '../ui/versions.js';
 import { tr, textAttrs } from '../core/i18n.js';
 
+// What a question is about: "what is baptism?" and "how to be saved" are asked about "baptism" and "saved".
+const ASKING = /^(help (with|for) |i am |i'm |feeling |(what|who) (does the bible say (about )?|is |are |was |were )(a |an |the )?|how (do i |can i |to )(be )?)/;
+export const subject = (text) => norm(text).trim().replace(/[?.!]+$/, '').replace(/\s+/g, ' ').replace(ASKING, '').trim();
+
 // The page of a guide that answers a word such as "worry" or "grief": { item, page } or null.
 export async function findTopic(text) {
-  const q = norm(text).trim().replace(/\s+/g, ' ').replace(/^(help (with|for) |i am |i'm |feeling )/, '');
+  const q = subject(text);
   if (!q) return null;
   // said first, and without waiting for anything to load
   const urgent = crisisPage(text);

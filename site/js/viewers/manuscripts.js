@@ -207,7 +207,7 @@ function card(ctx) {
     const p = ctx.passage();
     const chapter = `${p.b}.${p.c}`;
     const imgs = it.features?.images ? await getImages(it.id) : [];
-    const read = it.features?.readings ? await getReadings(it.id, p.b).catch(() => null) : undefined;
+    const read = it.features?.readings ? await getReadings(it.id, p.b, p.c).catch(() => null) : undefined;
     if (my !== seq || shown === chapter) return;
     shown = chapter;
     const on = (refs) => [].concat(refs || []).some((r) => r === chapter || r.startsWith(`${chapter}.`));

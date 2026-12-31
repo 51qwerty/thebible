@@ -232,6 +232,13 @@ def whole_lines(lines, pitch):
     return out
 
 
+def speck(ln):
+    """A spot read as text: all without confidence, or under four letters and digits and not a chapter's numeral."""
+    sure = statistics.fmean(w["conf"] for w in ln["words"])
+    return sure < 35 or (sure < 70 and sum(c.isalnum() for c in ln["text"]) < 4
+                         and not re.fullmatch(r"[IVXL]+\.?", ln["text"]))
+
+
 def furniture(lines, heads):
     """The page without its running head, page number and printer's signature mark."""
     # a speck or two read above the running head
@@ -281,6 +288,8 @@ def layout(leaf, b, pitch, width):
             lines[n] = {**ln, "text": new, "words": [{**ln["words"][0], "t": new, "conf": 100}] if new else []}
             lines[n]["words"] and lines[n]["words"][0].pop("other", None)
     lines = [ln for ln in lines if ln["words"] and not printed_rule(ln)]
+    if b.get("specks"):  # browned paper: the software reads its spots as a letter or two
+        lines = [ln for ln in lines if not speck(ln)]
     if "chapters" in b:
         lines = whole_lines(lines, pitch)
     if b.get("margin_marks"):
@@ -413,8 +422,15 @@ def joined(lines, vocabulary):
     return " ".join(words)
 
 
+def page_number(n, b):
+    """The number printed on image n, or 0 where the book gives it none. "plates" names the images of
+    leaves bound in outside the page numbering, so every number after them sits that much further along."""
+    plates = b.get("plates", ())
+    return 0 if n in plates else n - b["page_offset"] - sum(p < n for p in plates)
+
+
 def label(leaf, groups, b):
-    printed = leaf["leaf"] - b["page_offset"]
+    printed = page_number(leaf["leaf"], b)
     return f"Image of page {printed}" if printed > 0 else "Image of this page"
 
 
@@ -543,7 +559,7 @@ def review(book_id):
         for words in readings(leaf):
             for w in words:
                 if "other" in w:
-                    out.writerow([leaf["leaf"] - b["page_offset"], "[?]" if doubtful(w) else "", w["conf"], w["t"], w["other"],
+                    out.writerow([page_number(leaf["leaf"], b), "[?]" if doubtful(w) else "", w["conf"], w["t"], w["other"],
                                   " ".join(x["t"] for x in words), leaf["image"]])
 
 

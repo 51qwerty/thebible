@@ -33,6 +33,8 @@ A book with a `chapters` list (the leaf each chapter begins on, and its title fr
 | `drop_caps` | The corrected first line beside a large initial, so the next line is not taken for a new paragraph. |
 | `margin_marks` | Leave out pencil strokes and specks standing off from the end of a line. |
 | `pictures` | Leaves with an engraving or handwriting, where lines the software hardly believes are left out. |
+| `specks` | Browned paper: drop lines read without confidence that are only a letter or two. |
+| `plates` | Leaves bound in outside the page numbering. |
 | `lists` | Numbered and lettered outlines: each item its own paragraph. |
 | `footnotes` | `false` for a book with no footnotes, so that a list item at the foot of a page is not taken for one. |
 
@@ -84,6 +86,41 @@ The layout rules were developed on a single-column English book in clear print. 
 - Not proofread: the other pages. Some still have misread item letters or abbreviations, for example `¢¢` on printed page 108 and `e¢. g.` on page 80.
 - `[?]` marks: 183.
 
+### J. C. Ryle, *Old Paths* (second edition, 1878)
+
+[Internet Archive scan](https://archive.org/details/oldpathsbeingpla00ryle), 531 page images, about 186,000 words.
+
+- Three pages drawn at random (printed 97, 185, 505), compared with their images by an AI (about 1,400 words): four wrong words (`m` for `in`, `Sundng`, `wepentance`, `or retire,` for `ordinances,`) and one word left split.
+- `[?]` marks: 967.
+- Corrected after comparing with the image: chapter numerals and headings.
+
+### James Orr, *The Resurrection of Jesus* (a printing of about 1912)
+
+[Internet Archive scan](https://archive.org/details/resurrectionofje00orrj), 290 page images, about 65,000 words.
+
+- Three pages (printed 44, 57, 222), compared the same way (about 1,000 words): two wrong words (`involyéd`, `Lhrist`, both under a scratch or a stroke).
+- `[?]` marks: 1,336. Greek and the footnote marks are weak.
+- Corrected after comparing with the image: chapter numerals. The index is shown as page images only.
+
+### J. J. Blunt, *Undesigned Coincidences* (New York, 1851)
+
+[Internet Archive scan](https://archive.org/details/undesignedcoinci1851blun), 361 page images, about 114,000 words.
+
+- Four pages (printed 35, 127, 181, 249), compared the same way (about 1,700 words): six wrong words (`rroceED`, `Rehohoam`, `unon`, `Stechem`, `ber`, `ghall`) and a few stray quotation marks.
+- `[?]` marks: 1,422.
+- Corrected after comparing with the image: chapter numerals and some running heads read badly. Some chapter numerals stand in the text and not as headings.
+- The paper is browned, so this book uses `specks`, which drops marks read as a letter or two.
+- A 1847 printing (`undesignedcoinc03blungoog`) was read first and left: broken print gave about one wrong word in 40 on its worst page.
+
+### W. M. Ramsay, *The Bearing of Recent Discovery on the Trustworthiness of the New Testament* (1915)
+
+[Internet Archive scan](https://archive.org/details/cu31924029303760), 441 page images, about 131,000 words.
+
+- Three pages (printed 49, 279, 316), compared the same way (about 1,300 words): four wrong words or marks (`fi.` for `ff.`, `!` for a note mark, a lost apostrophe, stray stops).
+- `[?]` marks: 1,758. Greek is weak.
+- Plates are bound in outside the page numbering; `plates` names them so that later page numbers stay right.
+- The index, the map and the illustrations are not converted.
+
 ## Books tried and held
 
 Read on 2026-12-30 and left out, because their samples (four pages each, about 1,900 words) had about one wrong word in 170, clearly more than the first book's:
@@ -92,3 +129,11 @@ Read on 2026-12-30 and left out, because their samples (four pages each, about 1
 - G. M. Mackie, *Bible Manners and Customs*: faint, uneven print; wrong chapter numerals in references; scraps from the engravings.
 
 A cleaner scan of either would be worth trying.
+
+Read or sampled on 2026-12-31 and left out:
+
+- Newman Hall, *Come to Jesus* (an 1861 printing): about one wrong word in 75 to 170 on the pages checked.
+- Matthew Henry, *A Method for Prayer* (1834): wrong words and wrong verse numerals.
+- F. G. Kenyon, *Our Bible and the Ancient Manuscripts*: notes in the margin run into the text. It needs a layout rule first.
+- J. L. Hurlbut, *Story of the Bible*: pronunciation marks spoil the proper names.
+- Gesenius's Hebrew grammar, Trench's *Synonyms* and Burton's *Moods and Tenses*: full of Greek or Hebrew, which this method does not read.

@@ -75,8 +75,15 @@ export const getJourneys = (id) => getJSON(url('map', id, 'journeys.json')).catc
 export const getRegion = (id, file) => getJSON(url('map', id, `regions/${file}`)).catch(() => null); // OpenBible's own outline for a region
 export const getImages = (id) => (item(id)?.features?.images ? getJSON(url('manuscript', id, 'images.json')).catch(() => []) : Promise.resolve([]));
 
-// What each manuscript reads in the verses of book b ({ "c.v": [[siglum, text]] }; scripts/cntr.py).
-export const getReadings = (id, b) => (item(id)?.features?.readings && item(id).books.includes(b) ? getJSON(url('manuscript', id, `readings/${b}.json`)) : Promise.resolve({}));
+// What each manuscript reads in the verses of book b ({ "c.v": [[siglum, text]] }; scripts/cntr.py). A large book is
+// stored a chapter at a time (the item's split names its chapters; scripts/build.py).
+export const getReadings = (id, b, c) => {
+  const it = item(id);
+  if (!it?.features?.readings || !it.books.includes(b)) return Promise.resolve({});
+  const chapters = it.split?.[b];
+  if (chapters && !chapters.includes(c)) return Promise.resolve({});
+  return getJSON(url('manuscript', id, chapters ? `readings/${b}/${c}.json` : `readings/${b}.json`));
+};
 // Translators' and study notes (scripts/studynotes.py): one gzipped file per book, and the articles they point to.
 export const getNotes = (id, b) => getPacked(url('notes', id, `${b}.json.gz`));
 export const getArticles = (id) => getPacked(url('notes', id, 'articles.json.gz'));

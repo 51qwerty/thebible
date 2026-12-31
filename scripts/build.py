@@ -1247,10 +1247,10 @@ def main(argv=None):
     base = args.data_base.strip()
     if base and not re.match(r"^https://[^/\s]+/(\S*/)?$", base):
         sys.exit(f"--data-base must be an https address ending with /, got {base!r}")
-    if args.bundle and not ERR:  # after the checks, which read the files one by one
-        bundle(OUT, [r for _, r in built])
     joined = connections.build(OUT, CONTENT, ROOT / "sources", built)
     ALL.update(joined.encode())
+    if args.bundle and not ERR:  # last: the checks and connections.py read the files one by one
+        bundle(OUT, [r for _, r in built])
     dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "connections": joined, **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
     write_shell()
 

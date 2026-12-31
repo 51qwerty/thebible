@@ -55,10 +55,45 @@ def stories(b):
     return re.sub(r"\]\([^)\s]*\)", "]", re.sub(r"!?\[?Image\]\(https://cdn[^)]*\)|!\[[^\]]*\]\([^)]*\)", " ", t))
 
 
+def tcp(t):
+    """A TEI file's words: each block's own text, its margin notes counted where they stood and written after it."""
+    import xml.etree.ElementTree as ET
+    out, count = [], [0]
+
+    def words(e, notes):
+        tag = e.tag.rsplit("}", 1)[-1]
+        if tag == "note":
+            count[0] += 1
+            notes.append((count[0], e))
+            return f"[{count[0]}]"
+        if tag == "gap":
+            return e[0].text if len(e) else "\u3008\u25ca\u3009"
+        if tag == "g" and e.get("ref") == "char:EOLhyphen" or tag == "pb":
+            return ""
+        s = (e.text or "") + "".join(words(x, notes) + (x.tail or "") for x in e)
+        return f" {s} " if tag in ("p", "item", "l", "head", "q", "list", "closer", "signed", "trailer", "epigraph", "bibl", "label") else s
+
+    def walk(e):
+        for x in e:
+            tag = x.tag.rsplit("}", 1)[-1]
+            if tag in ("div", "front", "body", "back", "group", "text"):
+                walk(x)
+            elif tag != "pb":
+                notes = []
+                out.append(words(x, notes))
+                for n, note in notes:
+                    out.append(f"[{n}] " + (note.text or "") + "".join(words(c, []) + (c.tail or "") for c in note))
+
+    walk(next(e for e in ET.fromstring(t.encode("utf-8")) if e.tag.endswith("}text")))
+    return " ".join(out)
+
+
 def raw_text(b):
     if b["format"] == "obs":
         return stories(b)
     t = source(b).replace("\r", "")
+    if b["format"] == "tcp":
+        return tcp(t)
     if b["format"] == "wikitext":  # the section headings and paragraphs, under the label the config gives the page
         t = t[re.search(r"(?m)^=+ *\d", t).start():]
         t = re.sub(r"\{\{(PD|Pd|translation license|Translation license).*?\}\}", " ", t, flags=re.S)

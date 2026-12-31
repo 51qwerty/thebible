@@ -131,6 +131,16 @@ BOOKS = {
         category="Theology", skip=r"^forward$"),
     "ccel-bavinck-revelation": book("bavinck/revelation", 96, "Bavinck: The Philosophy of Revelation", "Philosophy of Revelation", "Herman Bavinck",
         "The Philosophy of Revelation", "1909", "Herman Bavinck, Reformed. The Stone Lectures for 1908-1909.", category="Theology"),
+    "ccel-anselm-basic-works": book("anselm/basic_works", 97, "Anselm: Proslogium, Monologium and Cur Deus Homo", "Anselm", "Anselm of Canterbury",
+        "Proslogium; Monologium; An Appendix in Behalf of the Fool; and Cur Deus Homo", "1903",
+        "Anselm of Canterbury (1033-1109). Cur Deus Homo asks why God became man. The Open Court edition: Sidney Norton Deane's translation of the first works, James Gardiner Vose's of Cur Deus Homo.",
+        category="Theology"),
+    "ccel-ramsay-paul": book("ramsay/paul_roman", 98, "Ramsay: St. Paul the Traveller and the Roman Citizen", "Paul the Traveller", "W. M. Ramsay",
+        "St. Paul the Traveller and the Roman Citizen", "1895", "W. M. Ramsay on the journeys of Paul in Acts (tenth edition, 1907).",
+        category="Bible history and study"),
+    "ccel-ramsay-bethlehem": book("ramsay/bethlehem", 99, "Ramsay: Was Christ Born in Bethlehem?", "Born in Bethlehem?", "W. M. Ramsay",
+        "Was Christ Born in Bethlehem? A Study on the Credibility of St. Luke", "1898", "W. M. Ramsay on Luke's account of the birth of Jesus.",
+        category="Bible history and study"),
 }
 
 

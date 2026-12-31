@@ -203,6 +203,8 @@ function openOptions() {
   app.openOverlay(closeOptions);
 }
 const $ = (s) => document.querySelector(s);
+// Something asked for the Bible's options (a search from the top box shows its results there).
+bus.on('bibleOptions', () => { if (isPhone() && !options) openOptions(); });
 function paintVersion() {
   const b = $('#verbtn');
   if (!b) return;

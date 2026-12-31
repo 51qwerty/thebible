@@ -89,7 +89,7 @@ Plan: [CONTENT_PLAN.md](CONTENT_PLAN.md).
 - Source files are staged in Filebase. The check workflow hasn't run.
 - Bundling (hosting phase C) is on hold.
 - Check the site on a real phone and desktop browser. Offline use and most new viewers haven't been tried.
-- People still need to review the topic lists, variant notes, Czech and Hungarian verse numbering, and sermon text.
+- People still need to review the topic lists, Czech and Hungarian verse numbering, and sermon text.
 
 The sections after this one record earlier work.
 

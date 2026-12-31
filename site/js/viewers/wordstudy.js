@@ -304,6 +304,10 @@ function dictionary(ctx) {
   });
   if (item.caveat) out.append(el('p', { class: 'basis' }, item.caveat));
   out.append(el('p', { class: 'muted' }, indexed ? tr('Search the headings above.') : tr('Type a word, or click a word in the text.')));
+  // An entry chosen elsewhere (the top box, ui/find.js).
+  const unAt = bus.on('dictAt', (d) => { if (d.item === item.id) choose(d.title, d.key); });
+  const waiting = bus.last('dictAt');
+  if (waiting?.item === item.id) choose(waiting.title, waiting.key);
   if (indexed) {
     dictionaryIndex(item.id).then((h) => {
       headings = h;
@@ -312,7 +316,7 @@ function dictionary(ctx) {
         ...(h.length <= 1000 ? [el('ul', { class: 'plist' }, ...h.map(([t, k]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t))))] : []));
     });
   }
-  return { refresh() {}, destroy: un };
+  return { refresh() {}, destroy: () => { un(); unAt(); } };
 }
 
 export default { mount: (ctx) => (ctx.item.kind === 'dictionary' ? dictionary(ctx) : study(ctx)) };

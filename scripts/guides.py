@@ -212,9 +212,9 @@ def build():
             "name": "Bible Topics: passages on common subjects", "short": "Topics", "order": 1, "help": True,
             "license": "Lists made for this site; topic votes CC BY 4.0",
             "license_url": "https://creativecommons.org/licenses/by/4.0/",
-            "description": "Passages for worry, grief, guilt, fear and other needs. Awaiting the owner’s pastoral review.",
+            "description": "Passages for worry, grief, guilt, fear and other needs.",
             "attribution": "Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0).",
-            "source_url": "https://www.openbible.info/topics/", "caveat": "Needs the owner’s pastoral review."}),
+            "source_url": "https://www.openbible.info/topics/"}),
         ("creeds", creed_guide, {
             "name": "Creeds and Confessions", "short": "Creeds", "order": 2, "license": "Public domain",
             "description": "The Apostles’, Nicene and Athanasian creeds, the Westminster Confession and Shorter Catechism, "

@@ -5,7 +5,8 @@
 
 The text is the file's own, paragraph for paragraph, with its headings, tables and footnotes (`[n] text` after the
 paragraph that holds them). Lines of verse stay on their own lines. CCEL's title pages and generated indexes are left
-out, and whatever else `skip` names. A book's words are shown plain (the reader marks nothing up in a book).
+out, and whatever else `skip` names. A book's words are shown plain, except that a
+Scripture reference CCEL marks becomes {Book.ch.v|the words printed} (ccel.quoting_linker), which the reader opens.
 A sermon collection is cut into sermons at the divisions `split` names; the rest of the front matter is left out.
 """
 import collections
@@ -15,6 +16,8 @@ import xml.etree.ElementTree as ET
 
 import ccel
 import ccel_guides
+import oldwords
+import sword
 from ccel_commentary import CCEL_OWN, DIV
 
 OWN = re.compile(CCEL_OWN.pattern + r"|^(cover page|contents|content page|colophon|advertisement|supplemental information)$", re.I)
@@ -163,7 +166,13 @@ class Plain(ccel_guides.Pages):
 
     def __init__(self, skip=None):
         super().__init__({}, collections.Counter())
-        self.ctx = ccel.Ctx()  # no links: a book prints its words as they are
+        self.tally = collections.Counter()
+        ref = ccel.quoting_linker(sword.kjv_counts(), self.tally)
+
+        def link(osis, label):
+            to = ref(osis, label)
+            return "{%s|%s}" % (to, label.replace("|", "/")) if to else None
+        self.ctx = ccel.Ctx(link)  # a book prints its words as they are; a reference in them can be opened
         self.skip = re.compile(skip, re.I) if skip else None
 
     def walk(self, e):
@@ -181,6 +190,10 @@ class Plain(ccel_guides.Pages):
                     self.add(["p", f"[{n}] {note}"])
                 return
         super().walk(e)
+
+
+def unlinked(text):
+    return re.sub(r"\{[^{}|]+\|([^{}]*)\}", r"\1", text)
 
 
 def plain(text):
@@ -214,6 +227,8 @@ def convert_book(spec_id, data):
         size += length
         seen[p["title"]] += 1
         title = p["title"] + (f" ({seen[p['title']]})" if seen[p["title"]] > 1 else "")
+        if spec_id == oldwords.GUIDE and p["title"] == oldwords.TITLE:  # a table the word look-up reads: left as plain words
+            blocks = [[k, [[unlinked(c) for c in row] for row in v] if k == "table" else unlinked(v)] for k, v in blocks]
         out.append({"id": f"{n:03d}", "title": title, "group": p["group"], "part": f"p{part:02d}", "blocks": blocks})
     return {"pages": out}, w.dropped
 

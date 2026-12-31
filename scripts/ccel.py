@@ -23,6 +23,7 @@ Pieces, each usable on its own:
     (site/js/core/credit.js prints them), and `notice_lines()` the CCEL section of NOTICE.md.
 """
 import argparse
+import collections
 import datetime
 import fcntl
 import gzip
@@ -417,6 +418,86 @@ def linker(counts, tally):
         tally["linked"] += 1
         return "{%s.%s%s%s|%s}" % (a[0], a[1], f".{verse}" if verse else "", end, label.replace("|", "/"))
     return link
+
+
+ROMAN = {"i": 1, "v": 5, "x": 10, "l": 50, "c": 100}
+ONE_CHAPTER = ("Obad", "Phlm", "2John", "3John", "Jude")
+
+
+def label_numbers(label):
+    """The numbers a printed reference shows, in order: arabic, or whole words that are roman numerals."""
+    out = []
+    for word in re.findall(r"[^\W\d_]+|\d+", label.lower()):
+        if word.isdigit():
+            out.append(int(word))
+        elif set(word) <= set(ROMAN):
+            n = last = 0
+            for ch in reversed(word):
+                n, last = (n - ROMAN[ch], last) if ROMAN[ch] < last else (n + ROMAN[ch], ROMAN[ch])
+            out.append(n)
+    return out
+
+
+# words that stand beside a bare verse number and name no chapter or book
+VERSE_WORDS = re.compile(r"(?i)\b(?:ib|ibid|ver|vers|verses?|vv?|and|ff?)\b\.?")
+
+
+def agrees(ref, label):
+    """Whether the words printed name the same place as CCEL's markup. CCEL's parser misread some of them
+    ("Ps. cxlviii. 8" marked as Psalm 48:8), and a reader must not be sent somewhere the book does not say."""
+    a = ref.split("-")[0].split(".")
+    chapter, verse = int(a[1]), int(a[2]) if len(a) == 3 else 0
+    label = re.sub(r"\[[^\]]*\]", " ", label)  # "Ps. xxx. [xxix.] 2": the other numbering, in brackets
+    nums = label_numbers(label)
+    if (chapter, verse) in zip(nums, nums[1:]):
+        return True
+    if nums == [chapter]:  # "Gen. xxiv.": the chapter alone
+        return True
+    if not verse:
+        return chapter in nums
+    if a[0] in ONE_CHAPTER and verse in nums:  # "Jude 9"
+        return True
+    # "ver. 5", "Ib. 20-23", "8": the verse alone, after a reference that named the chapter
+    rest = VERSE_WORDS.sub(" ", label)
+    return not re.search(r"[^\W\d_]", rest) and label_numbers(rest)[:1] == [verse]
+
+
+def quoting_linker(counts, tally):
+    """linker() for the books and the Fathers, whose words are only quoted: a reference is linked only where the words
+    agree with the markup, and a reference in Vulgate numbering goes to the verse's English number. Returns a function
+    (osisRef, label) -> "Book.ch.v" or None."""
+    import versify
+    link, vul = linker(counts, collections.Counter()), versify.table("vul")
+
+    def ref(osis, label):
+        found = link(osis, label) if osis.strip() else None
+        if not found:
+            tally["left as text: no such verse in the verse table"] += 1
+            return None
+        target = found[1:].split("|")[0]
+        if not agrees(target, label):
+            tally["left as text: the words and the markup disagree"] += 1
+            return None
+        first = osis.strip().split()[0]
+        scheme = first.split(":")[0]
+        a = target.split("-")[0].split(".")
+        if scheme.endswith(".lxx") and a[0] in ("Ps", "Jer"):
+            tally["left as text: Septuagint numbering"] += 1
+            return None
+        if scheme.endswith(".vul") and len(a) == 2 and a[0] == "Ps":  # a whole psalm: where its second verse is now
+            to = vul.get((a[0], int(a[1]), 2))
+            target = f"Ps.{to[1]}" if to else target
+        elif scheme.endswith(".vul") and len(a) == 3:
+            key = (a[0], int(a[1]), int(a[2]))
+            to = vul.get(key, key)
+            if to != key:  # a range is cut to its first verse
+                if to[2] > counts.get(to[:2], 0):
+                    tally["left as text: no such verse in the verse table"] += 1
+                    return None
+                target = f"{to[0]}.{to[1]}" + (f".{to[2]}" if to[2] else "")
+        tally["linked"] += 1
+        return target
+    return ref
 
 
 # ---- works ---------------------------------------------------------------------------------------------------

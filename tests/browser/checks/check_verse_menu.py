@@ -47,7 +47,7 @@ def words(site):
     site.go_to("what is baptism?")
     found = site.page.locator("dialog .found")
     expect(found).to_be_visible()
-    expect(found.get_by_role("button", name=re.compile(r"Easton|Nave|Torrey|Smith|ISBE")).first).to_be_visible()
+    expect(found.get_by_role("button", name=re.compile(r"Easton|Nave|Torrey|Smith")).first).to_be_visible()
     found.get_by_role("button", name="Search the Bible for “baptism”").click()
     expect(site.pane("bible").locator(".results .summary")).to_contain_text("baptism")
 

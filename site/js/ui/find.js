@@ -6,7 +6,7 @@ import { subject } from '../viewers/reader.js';
 import { tr } from '../core/i18n.js';
 
 // The topical books and Bible dictionaries looked in, those that answer a subject first.
-const BOOKS = ['nave', 'torrey', 'easton', 'smith', 'isbe'];
+const BOOKS = ['nave', 'torrey', 'easton', 'smith'];
 const LIMIT = 8;
 
 const words = (s) => norm(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);

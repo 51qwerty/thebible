@@ -34,7 +34,7 @@ scripts/test_site.sh --list                      # what is checked
 scripts/test_site.sh local                       # site/ in this folder, after scripts/build.py
 ```
 
-The setup is for Debian or Ubuntu and keeps everything in `~/.cache/thebible-test`. Node is only needed for the JavaScript tests and the few Python tests that run them; without it they are reported as not run.
+The setup is for Debian or Ubuntu and keeps everything in `~/.cache/thebible-test`, the browser's temporary files too (unless `TMPDIR` is already set). Node is only needed for the JavaScript tests and the few Python tests that run them; without it they are reported as not run.
 
 Leave the folder alone while it runs: if it is switched or updated meanwhile, the result is INCOMPLETE and the run should be repeated.
 

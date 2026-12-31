@@ -21,5 +21,9 @@ if [ "${1:-}" = setup ]; then
   exit 0
 fi
 
+# The browser keeps shared memory in the temporary folder. Where /tmp is a small RAM disk, a check that loads many pages
+# fills it, scripts fail to load (net::ERR_INSUFFICIENT_RESOURCES) and the page stays on "Loading…". So use the disk.
+if [ -z "${TMPDIR:-}" ] && mkdir -p "$home/tmp" 2>/dev/null; then export TMPDIR="$home/tmp"; fi
+
 [ -x "$py" ] || py=python3 # the other tests still run; the browser checks are reported as not run
 exec "$py" "$root/tests/browser/run.py" "$@"

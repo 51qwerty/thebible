@@ -21,6 +21,10 @@ class AuditTest(unittest.TestCase):
         n = run("In the beginning God created.", "The *earth* was void.")
         self.assertEqual((n["same words"], n["DIFFERENT"], n["spacing"], n["paragraphs joined"], n["paragraph split"]), (2, 0, 0, 0, 0))
 
+    def test_a_marked_reference_reads_as_its_own_words(self):
+        nodes = [["p", ["See ", ["r", "Luke.24.16", ["xxiv. ", ["i", ["16"]]]], "."]]]
+        self.assertEqual("".join(s for k, s in audit.pieces(nodes) if k == "text"), "See xxiv. 16.")
+
     def test_a_changed_word_is_reported(self):
         self.assertEqual(run("In the beginning God made.")["DIFFERENT"], 1)
 

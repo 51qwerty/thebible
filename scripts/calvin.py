@@ -501,6 +501,70 @@ def harmony(div, books, faults):
             entries.sort(key=lambda e: (e.get("kind") not in ("intro", "preface"), e.get("vs", 0), e.get("ve", 0)))
 
 
+# ---- the printed subject tables ------------------------------------------------------------------------------------
+# The volumes whose table of matters points to chapter and verse (in A16078 it is the last, for the Gospel of John).
+# The Harmony's table and Jeremiah's contents point to pages, which the site does not have.
+TABLES = {"A17638", "A17640", "A16078", "A17642", "A17643"}
+CHAPTER = r"cha(?:p(?:ter)?)?\b[.,]?\s*"
+VERSE = r"(?:vers?e?\b[.,]?\s*)?"
+# A reference as printed: "7. 3", "60. 6, 7, 10", "8. 37. & 39", "chap. 4. ver. 1. 16". A leaf number ("fol. 33")
+# is not in the pattern, so it ends the run and stays unlinked.
+RUN = re.compile(rf"(?<![\w.])(?:{CHAPTER})?\d{{1,3}}(?:(?:\s*[.,]\s*|\s+)(?:(?:&|and\b)\s*)?(?:{CHAPTER})?{VERSE}\d{{1,3}})+(?!\d)")
+TOKEN = re.compile(rf"(?P<joint>&|and\b|,)|(?P<chapter>{CHAPTER})?{VERSE}(?P<n>\d{{1,3}})")
+
+
+def link_run(run, book, counts):
+    """The run with each reference made a link: the printed characters stay. A number the book has no verse for is
+    left as text."""
+    found = list(TOKEN.finditer(run))
+    spans, chapter, named, i, comma = [], None, False, 0, False
+    while i < len(found):
+        m = found[i]
+        if m["joint"]:
+            comma = m["joint"] == ","
+            i += 1
+            continue
+        after = found[i + 1] if i + 1 < len(found) else None
+        start = m.start("n")
+        if m["chapter"]:  # "cha. 4." names the chapter; what follows are its verses
+            chapter, named = int(m["n"]), True
+            if not after or after["joint"]:
+                i += 1
+                continue
+            m, i = after, i + 1
+        elif not named and not comma and after and not after["joint"]:  # chapter and verse
+            chapter, m, i = int(m["n"]), after, i + 1
+        v = int(m["n"])
+        if chapter and v <= counts.get((book, chapter), 0):
+            spans.append((start, m.end("n"), f"{book}.{chapter}.{v}"))
+        i, comma = i + 1, False
+    for a, z, ref in reversed(spans):
+        run = f"{run[:a]}{{{ref}|{run[a:z]}}}{run[z:]}"
+    return run
+
+
+def table(div, book):
+    """The printed table as one entry: its headings and its lines, each a paragraph."""
+    counts, out = kjv_counts(), []
+
+    def walk_table(e):
+        name = tag(e)
+        if name in ("pb", "milestone"):
+            return
+        if name in ("div", "list"):
+            for x in e:
+                walk_table(x)
+            return
+        text, notes = block(e)
+        if name == "item":
+            text = RUN.sub(lambda m: link_run(m.group(0), book, counts), text)
+        if text:
+            out.append(with_notes(text, notes))
+
+    walk_table(div)
+    return {"kind": "intro", "title": "After the commentary: Table of matters", "text": "\n\n".join(out)}
+
+
 # ---- volumes -------------------------------------------------------------------------------------------------------
 def front_entries(text_element, title_prefix=""):
     front = text_element.find(TEI + "front")
@@ -518,6 +582,7 @@ def front_entries(text_element, title_prefix=""):
 def volume(tcp, book, faults):
     """{book: {chapter: [entry]}} of one TCP file."""
     root = load(tcp).find(TEI + "text")
+    index = [d for d in root.iter(TEI + "div") if d.get("type") == "index"][-1] if tcp in TABLES else None
     texts = list(root.iter(TEI + "text"))[1:] if root.find(TEI + "group") is not None else [root]
     out = {}
     if tcp == "A16078":
@@ -536,6 +601,7 @@ def volume(tcp, book, faults):
                         walk(x, books["John"])
                 else:
                     sys.exit(f"{tcp}: unknown division {d.get('type')}")
+        intros["John"].append(table(index, "John"))
         return {b: books[b].finish(intros[b]) for b in books}
     if tcp == "A17683":
         texts = texts[:1]  # the second text is Augustin Marlorat on 2 and 3 John, not Calvin
@@ -578,6 +644,8 @@ def volume(tcp, book, faults):
                 if tag(x) == "div" and x.get("type") == "part" and tcp == "A17648":
                     b.chapter(4)
                 walk(x, b)
+    if index is not None:
+        intro.append(table(index, book))
     out[book] = b.finish(intro)
     return out
 

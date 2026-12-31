@@ -6,6 +6,7 @@
           | {"kind": "preface" | "intro", "title", "text"}        front matter, kept with chapter 1
 Paragraphs in "text" are separated by a blank line; *words* are emphasis.
 """
+import html
 import re
 from pathlib import Path
 
@@ -16,15 +17,32 @@ VERSE_NUMBER = re.compile(r"^>\s*\*\*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\*\*", re.M
 
 
 def _body(path):
-    """A markdown file without its front matter, its "# Title" line and the quoted Bible verses."""
+    """A markdown file without its front matter, its "# Title" line """
     s = path.read_text(encoding="utf-8")
     if s.startswith("---\n"):
         s = s.split("\n---\n", 1)[1]
     return re.sub(r"^# .*$", "", s, flags=re.M)
 
 
+def _quoted(block):
+    """The passage Henry comments on, quoted above his comment: each of its lines a paragraph of its own, without the
+    quotation mark and the bold of the verse numbers. A line that does not end in a break runs on into the next."""
+    out, run = [], []
+    for line in block.group(0).split("\n"):
+        body = line[1:].lstrip(" ")
+        text = body.rstrip().removesuffix("\\")
+        run.append(text)
+        if body.endswith(("  ", "\\")) or not text.strip():
+            out.append(" ".join(run))
+            run = []
+    out.append(" ".join(run))
+    # the file writes the angle brackets around an epistle's closing note as &lt; and &gt;
+    text = html.unescape("\n\n".join(re.sub(r"\*\*([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\*\*", r"\1", x) for x in out))
+    return f"\n\n{text}\n\n"
+
+
 def _clean(s):
-    s = re.sub(r"^>.*$", "", s, flags=re.M)  # the verse text: the reader already shows it
+    s = re.sub(r"^>.*(?:\n>.*)*", _quoted, s, flags=re.M)
     s = re.sub(r"\\(.)", r"\1", s)  # "I\." -> "I."
     return "\n\n".join(p for p in (" ".join(x.split()) for x in re.split(r"\n\s*\n", s)) if p)
 

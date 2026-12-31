@@ -65,6 +65,12 @@ def raw_schaff(text):
             notes = [(n, html.unescape(re.sub(r"<[^>]+>", "", t)).replace("*", "\u2217")) for n, t in re.findall(r'<note\b[^>]*\bn="([^"]*)"[^>]*>(.*?)</note>', seg, re.S)]
             seg = re.sub(r"<note\b.*?</note>", "", seg, flags=re.S)
             out.append((sword.title_case(re.sub(r"[\s,.;:]+$", "", word)), html.unescape(re.sub(r"<[^>]+>", "", seg)).replace("*", "\u2217"), refs, notes))
+    # The appendix after Z is one entry under its printed heading; a page that is only a picture is marked "[image ...]".
+    appendix = re.search(r'<div1\b[^>]*\btitle="APPENDIX"[^>]*>\s*<h1\b[^>]*>APPENDIX</h1>(.*?)</div1>', body, re.S)
+    if appendix:
+        plain_text = html.unescape(re.sub(r"<[^>]+>", "", appendix.group(1))).replace("*", "\u2217")
+        refs = re.findall(r'<scripRef\b[^>]*\bosisRef="([^"]*)"', appendix.group(1))
+        out.append(("Appendix", re.sub(r"\[image [-\d, ]+\]", "", plain_text), refs, []))
     return out
 
 

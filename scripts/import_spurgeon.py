@@ -13,7 +13,8 @@ Source: https://github.com/lyteword/chspurgeon-sermons, commit e119f87bf728b36b0
 What convert does to the text, and nothing else (the full list is in docs/SOURCES.md as well):
   N1  the front matter (--- ... ---) and the "# Sermon N | Title" line are read into fields (id, number, title)
   N2  a block is the lines between blank lines. A block whose lines begin with ">" is a quotation ("q"): the ">" and
-      one following space are removed and the lines kept, joined with "\\n"
+      one following space are removed and the lines kept, joined with "\\n". Where only the later lines of a block
+      have the mark (a verse of poetry whose first line lacks it), it is removed from them too: it is never printed text
   N3  "##" or "###" begins a heading ("h", level, text); every other block is a paragraph ("p")
   N4  white space at the end of a line is removed (the markdown hard break, two spaces) and runs of blank lines count as one
   N5  the quotation at the head of the sermon is split into the text as printed ("quote") and its last line, the
@@ -101,8 +102,12 @@ def front_matter(raw):
     return dict(re.findall(r'^(\w+):\s*"?(.*?)"?\s*$', m.group(1), re.M)), raw[m.end():]
 
 
+# A verse line the file ran into the paragraph before it (sermon 3316), quotation mark and all: the mark is taken out.
+RUN_ON = ("> The sinner is a sacred thing,", "The sinner is a sacred thing,")
+
+
 def parse_file(path):
-    raw = path.read_text(encoding="utf-8")
+    raw = path.read_text(encoding="utf-8").replace(*RUN_ON)
     fm, body = front_matter(raw)
     bl = blocks_of(body)
     head = bl.pop(0)
@@ -118,7 +123,7 @@ def parse_file(path):
         elif re.match(r"#{2,6} ", lines[0]) and len(lines) == 1:
             out.append(["h", len(lines[0]) - len(lines[0].lstrip("#")), lines[0].lstrip("#").strip()])
         else:
-            out.append(["p", "\n".join(lines)])
+            out.append(["p", "\n".join(re.sub(r"^> ?", "", l) for l in lines)])
     rec = {"id": sid, "n": number, "title": title, "vol": int(path.parent.name.split("-")[1]), "src": path.relative_to(RAW).as_posix()}
     # N5: a quotation straight after the title line is the text of the sermon, its last line the reference
     quote = ref = None
@@ -203,11 +208,13 @@ def render(rec):
 
 def canonical(raw):
     """The raw file's body with only N1 and N4 applied, written independently of parse_file."""
-    body = raw.split("\n---\n", 1)[1]
+    body = raw.replace(*RUN_ON).split("\n---\n", 1)[1]
     body = re.sub(r"^# Sermon .* \| .*\n", "", body.lstrip("\n"), count=1)
     lines = [l.rstrip() for l in body.split("\n")]
     text = "\n".join(lines).strip("\n")
-    return re.sub(r"\n{2,}", "\n\n", text)  # "\n\n" + whitespace-only lines were stripped above
+    blocks = re.sub(r"\n{2,}", "\n\n", text).split("\n\n")
+    # N2: in a block that does not begin with the quotation mark, a later line's mark is markup all the same
+    return "\n\n".join(b if b.startswith(">") else b.replace("\n> ", "\n").replace("\n>", "\n") for b in blocks)  # "\n\n" + whitespace-only lines were stripped above
 
 
 def words(s):

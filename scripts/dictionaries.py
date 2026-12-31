@@ -42,15 +42,40 @@ def paragraphs(text):
     return "\n".join(out)
 
 
+def italics(text):
+    return re.sub(r"_([^_]+)_", lambda g: "*" + " ".join(g.group(1).split()) + "*", text)
+
+
+def front_matter(section):
+    """A preface or the key to the signs: a paragraph is a run of lines up to a blank one, and a row of the table of
+    abbreviations stays a line, an em space between its columns. The printed rules of asterisks are left out."""
+    out = []
+    for block in re.split(r"\n\s*\n", section):
+        lines = [x.strip() for x in block.split("\n") if x.strip() and not re.fullmatch(r"[\s*]+", x)]
+        if not lines:
+            continue
+        table = lines[0].startswith("_Abrev._")
+        # "∗" for the printed asterisk, which would otherwise read as the start of italics
+        rows = [italics(x).replace("* O asterisco", "\u2217 O asterisco") for x in (lines if table else [" ".join(lines)])]
+        out += [re.sub(r" {2,}", "\u2003", x) if table else " ".join(x.split()) for x in rows]
+    return "\n".join(out)
+
+
 def figueiredo():
     text = dictfetch.read("figueiredo.txt").decode("utf-8-sig").replace("\r", "")
-    text = text[text.index("\n*A*,^1"):text.index("\nNotas:\n")]
-    appendix = text.index("\nAPPENSO GEOGRÁPHICO\n")  # its preface belongs to no entry; its list of names has entries
+    key = text.index("\nCHAVE DE SINAES E ABREVIATURAS\n")
+    letter_a = text.index("\n\nA\n\n", key)  # the heading under which the dictionary starts
+    yield "CHAVE DE SINAES E ABREVIATURAS", front_matter(text[key:letter_a].split("\n", 2)[2]), ""
+    text = text[letter_a + len("\n\nA\n\n"):text.index("\nNotas:\n")]
+    appendix = text.index("\nAPPENSO GEOGRÁPHICO\n")  # its preface is an entry of its own; its list of names has entries
     heads = list(re.finditer(r"(?m)^(?:\* )?\*([^*\n]+)\*,(?:\^\d+)?", text))
     for m, after in zip(heads, heads[1:] + [None]):
         end = after.start() if after else len(text)
-        body = text[m.end(): appendix if m.start() < appendix < end else end]
-        body = re.sub(r"_([^_]+)_", lambda g: "*" + " ".join(g.group(1).split()) + "*", body).strip(" \n")
+        if m.start() < appendix < end:
+            preface = re.sub(r"\n+A\s*$", "", text[appendix:end].rstrip())  # less the letter heading of its names
+            yield "APPENSO GEOGRÁPHICO", front_matter(preface.split("\n", 2)[2]), ""
+            end = appendix
+        body = italics(text[m.end():end]).strip(" \n")
         body = paragraphs(body)
         pos = "v" if re.search(r"\*v\.", body[:80]) else ""
         yield m.group(1).strip(), body, pos

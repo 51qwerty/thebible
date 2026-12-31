@@ -129,8 +129,10 @@ SUPERSCRIPT = str.maketrans("0123456789abcdefghijklmnoprstuvwxyz", "⁰¹²³⁴
 class Page(HTMLParser):
     """[kind, text] blocks of a page of HTML: h<n>, p, q, pre, and ["table", [[cell, ...], ...]]."""
 
-    def __init__(self, sup=False, cell_lines=False, leave_out_classes=(), cell_paragraphs=False):
+    def __init__(self, sup=False, cell_lines=False, leave_out_classes=(), cell_paragraphs=False, br_lines=False):
         super().__init__(convert_charrefs=True)
+        self.br_lines = br_lines  # config/books.json: a <br> ends a printed line (verse, index), outside tables
+        self.centred = False  # in a centred title or caption, whose wrapped lines stay together
         self.cell_paragraphs = cell_paragraphs  # a paragraph inside a table cell starts a new line of the cell
         self.sup, self.cell_lines, self.raised = sup, cell_lines, 0  # config/books.json options of the same names
         self.left_out = set(leave_out_classes)  # the digital edition's own links, marked by class
@@ -174,6 +176,8 @@ class Page(HTMLParser):
             return
         if tag == "sup" and self.sup:
             self.raised += 1
+        elif tag == "br" and self.br_lines and self.table is None and not self.pre and self.kind == "p" and not self.centred:
+            self.flush()
         elif tag == "br":
             self.text.append("\n" if self.pre else "\x00" if self.cell_lines else " ")
         elif self.table is not None:
@@ -198,6 +202,8 @@ class Page(HTMLParser):
             self.kind, self.pre = "pre", self.pre + 1
         elif tag in BREAKS:
             self.flush()
+            if tag == "p":
+                self.centred = bool({"center", "figcenter"} & set(classes))
             if tag == "blockquote":
                 self.quote += 1
 
@@ -263,7 +269,7 @@ def margin_notes(part, name):
 
 def html_blocks(text, b):
     page = Page(b.get("sup", False), b.get("cell_lines", False), b.get("leave_out_classes", ()),
-                b.get("cell_paragraphs", False))
+                b.get("cell_paragraphs", False), b.get("br_lines", False))
     part = body(text, b)
     if b.get("tei"):
         part = tei(part)

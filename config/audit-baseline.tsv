@@ -51,9 +51,9 @@ commentary/bullinger-revelation	paragraph split	10	8048720afed8fd5b
 commentary/bullinger-revelation	paragraphs joined	85	9e05b986eda79b09
 commentary/bullinger-revelation	source not shown	15098	-
 commentary/calvin	different	1	548efa682562c3cf
-commentary/calvin	paragraph split	836	476d4091329a5048
+commentary/calvin	paragraph split	841	7696da3236df5a12
 commentary/calvin	paragraphs joined	3	f66c42fb508ef000
-commentary/calvin	source not shown	442428	-
+commentary/calvin	source not shown	217620	-
 commentary/calvin-cts	different	1	bd3689c0f99c4305
 commentary/calvin-cts	paragraph split	1623	637d9b32750755cd
 commentary/calvin-cts	paragraphs joined	16920	7f42a96122dedf61
@@ -94,7 +94,7 @@ commentary/mcgarvey-gospels	paragraphs joined	2	98dfcaa2e4dba6a2
 commentary/mcgarvey-gospels	source not shown	15974	-
 commentary/meyer-hebrews	source not shown	2182	-
 commentary/mhenry	paragraphs joined	21	73bfadfe5cab75a2
-commentary/mhenry	source not shown	3439971	-
+commentary/mhenry	source not shown	12948	-
 commentary/pnt	paragraph split	112	c31f9dea5c691262
 commentary/pnt	paragraphs joined	482	b0bf80ef82b29e6e
 commentary/pnt	source not shown	63665	-
@@ -115,9 +115,9 @@ commentary/word-pictures	source not shown	1420	-
 dict/biblica-terms	source not shown	107080	-
 dict/easton	source not shown	136473	-
 dict/figueiredo	different	3	359b8d44580bf3ef
-dict/figueiredo	paragraph split	404863	20e550893ef58f21
+dict/figueiredo	paragraph split	405192	405da60a453b7a68
 dict/figueiredo	paragraphs joined	5	4cd82778cf091c80
-dict/figueiredo	source not shown	279788	-
+dict/figueiredo	source not shown	250923	-
 dict/hitchcock	source not shown	19034	-
 dict/nave	source not shown	40806	-
 dict/radak	paragraph split	23	c099f10d339bd6aa
@@ -125,7 +125,7 @@ dict/radak	paragraphs joined	1	ffff975a807a5917
 dict/radak	source not shown	701739	-
 dict/schaff	paragraph split	22	1984e9788e6fd046
 dict/schaff	paragraphs joined	46	295a3edbf2ef3f18
-dict/schaff	source not shown	127394	-
+dict/schaff	source not shown	124917	-
 dict/swe1917	different	11	1e52759a1c063bb8
 dict/swe1917	paragraph split	319	4a0134f4ba76e40f
 dict/torrey	paragraphs joined	1	b630048ca0b4ae4d
@@ -142,7 +142,7 @@ guide/book-barrows-companion	paragraph split	1431	583badd61c221f78
 guide/book-barrows-companion	paragraphs joined	149	b0d6cf509dcebe90
 guide/book-barrows-companion	source not shown	16181	-
 guide/book-barton-archaeology	paragraph split	1	8fa7adbd6bbd633f
-guide/book-barton-archaeology	paragraphs joined	197	0c653835db435acf
+guide/book-barton-archaeology	paragraphs joined	138	df28627eae9c507d
 guide/book-barton-archaeology	source not shown	16197	-
 guide/book-baxter-directory	source not shown	3097	-
 guide/book-baxter-saints-rest	source not shown	154	-
@@ -397,20 +397,20 @@ guide/ccel-watson-commandments	source not shown	13855	-
 guide/ccel-watson-divinity	source not shown	9972	-
 guide/ccel-westcott-hebrews	paragraph split	1	fe69df804de17d61
 guide/ccel-westcott-hebrews	source not shown	1956	-
-guide/creeds	different	23	94214968078ae477
+guide/creeds	different	23	c739be64e4b94221
 guide/creeds	source not shown	966949	-
 guide/daily-light	paragraph split	732	9ef461febdcf8cc4
 guide/daily-light	paragraphs joined	2644	8b22c620eceeccc9
 guide/daily-light	source not shown	41702	-
 guide/spurgeon-morning-evening	source not shown	24377	-
 lexica/abbott-smith	different	1	6878abf5f5a3852b
-lexica/abbott-smith	paragraph split	11112	9b68100e6fce27a9
-lexica/abbott-smith	paragraphs joined	1	2ab4129642c68536
-lexica/abbott-smith	source not shown	115704	-
+lexica/abbott-smith	paragraph split	11538	33c4c42f31494310
+lexica/abbott-smith	paragraphs joined	6	c71d9714181360f9
+lexica/abbott-smith	source not shown	27018	-
 lexica/bdb	different	35	2bfeaad28068d297
-lexica/bdb	paragraph split	45	e89421f6da2544b6
-lexica/bdb	paragraphs joined	13429	2635dee17af43f0e
-lexica/bdb	source not shown	96814	-
+lexica/bdb	paragraph split	66	66ad698b9610b797
+lexica/bdb	paragraphs joined	13824	6a834408e9cb5317
+lexica/bdb	source not shown	1239	-
 lexica/dodson	source not shown	113997	-
 notes/biblica-notes	paragraph split	1	bbf21c57812af4d6
 notes/biblica-notes	source not shown	612751	-
@@ -418,8 +418,8 @@ notes/tyndale-articles	paragraph split	79	edd02b3a85f35a5c
 notes/tyndale-articles	source not shown	14436	-
 notes/tyndale-notes	source not shown	215382	-
 notes/uw-academy	different	10	dfe3063dc2fe2678
-notes/uw-academy	paragraph split	846	48d318605fb11202
-notes/uw-academy	source not shown	52230	-
+notes/uw-academy	paragraph split	332	e04b286c424720fa
+notes/uw-academy	source not shown	51597	-
 notes/uw-notes	different	1	f93f02c57ab5179a
 notes/uw-notes	paragraph split	8146	a52c2aaf410620d7
 notes/uw-notes	source not shown	6216325	-
@@ -470,9 +470,10 @@ sermon/shedd-natural-man	source not shown	39121	-
 sermon/south-sermons	paragraph split	89	5a92156321109c25
 sermon/south-sermons	paragraphs joined	59	f649f3706fcf720c
 sermon/south-sermons	source not shown	565117	-
-sermon/spurgeon	different	3	fbcc17856bbd971e
-sermon/spurgeon	paragraph split	28097	5c927accf91d9889
-sermon/spurgeon	source not shown	161882	-
+sermon/spurgeon	different	1	d32f990eb28f4dbf
+sermon/spurgeon	paragraph split	79	3e9e6bb9037c9a63
+sermon/spurgeon	paragraphs joined	3	d922eafb972b7860
+sermon/spurgeon	source not shown	131814	-
 sermon/spurgeon-communion	paragraph split	435	0d132383875d28e1
 sermon/spurgeon-communion	source not shown	7715	-
 sermon/spurgeon-farmers	source not shown	2258	-

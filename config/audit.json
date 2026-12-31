@@ -347,7 +347,8 @@
     "sources/tcp-calvin/*.xml"
    ],
    "site_text": [
-    "^Introduction$",
+    "^After the commentary: Table of matters$",
+      "^Introduction$",
     "^The harmony's text: ",
     "^\\*?(Matt|Mark|Luke|John) \\d[\\d:,; -]*\\*?$",
     "^Harmony of (Matt|Mark|Luke|John) [\\d:,; -]+((Matt|Mark|Luke|John) [\\d:,; -]+)*$",

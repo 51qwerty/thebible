@@ -594,6 +594,12 @@ def build_lexica(m):
         first = text.split("\n", 1)[0]
         word = re.search(script, first)
         rows.append([key, word.group(0) if word else first.replace("*", "")])
+    # articles and appendices with no Strong's number: "X1", "X2" ... in the book's order, listed after the numbered ones
+    others = m["_dir"] / "others.json.gz"
+    if others.exists():
+        for n, (head, text) in enumerate(json.loads(gzip.decompress(others.read_bytes())), 1):
+            shards[("X", (n - 1) // 100)][f"X{n}"] = text
+            rows.append([f"X{n}", head])
     dump(OUT / "lexica" / m["id"] / "_index.json", sorted(rows, key=lambda r: (r[0][0], int(r[0][1:]))), h)
     for (letter, n), data in sorted(shards.items()):
         dump(OUT / "lexica" / m["id"] / letter / f"{n:03d}.json", data, h)

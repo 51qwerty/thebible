@@ -333,9 +333,9 @@ def read_wiki(data):
 
 def unmarkdown(s):
     s = re.sub(r"<br\s*/?>", PARA, s)
-    s = re.sub(r"<[^>]+>", "", s)
+    s = re.sub(r"(?<!<)</?[A-Za-z!][^>]*>(?!>)", "", s)  # tags only: "<<A printed note.>>" is text
     s = re.sub(r"!?\[([^\]]*)\]\([^)]*\)", r"\1", s)
-    s = re.sub(r"(?m)^[ \t]*(#{1,6}|>+|[-+](?=\s))[ \t]*", "", s)
+    s = re.sub(rf"(?m)^({PARA}?)[ \t]*(#{{1,6}}|>+|[-+](?=\s))[ \t]*", r"\1", s)  # also after a broken line
     s = re.sub(r"(?<![\w_])_(?=[^_\s])(.+?)(?<=[^_\s])_(?![\w_])", r"\1", s)
     return html.unescape(re.sub(r"\\([\\`*_{}\[\]()#+\-.!>])", r"\1", s))
 

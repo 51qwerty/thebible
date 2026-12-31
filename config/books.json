@@ -152,6 +152,7 @@
    "commit": "b35df991a834e244de8df456348e0f16eae32641",
    "file": "43070-h/43070-h.htm",
    "sha256": "6d720e85c2902a907968ed49ffea2f10b3b17a71b2fa13712d992919eeaecfcd",
+   "br_lines": true,
    "notice": "The whole text of the printed book as transcribed. Views are the author’s own. Illustrations in the printed book are not included.",
    "warning": "Published 1916; this is the second edition (1917). Later discoveries may have changed its conclusions."
   },

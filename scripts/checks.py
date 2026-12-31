@@ -348,6 +348,13 @@ def shards(out, items):
         elif m["type"] == "notes":
             want = {f.name: f.read_bytes() for f in m["_dir"].glob("*.json.gz")}
             have = {f: (out / "notes" / i / f).read_bytes() for f in _files(out / "notes" / i)}
+            titles = have.pop("titles.json", None)  # built from the articles, for the works that have them
+            if "articles.json.gz" in want:
+                articles = json.loads(gzip.decompress(want["articles.json.gz"]))
+                if titles is None or json.loads(titles) != {k: {"title": a["title"]} for k, a in articles.items()}:
+                    errors.append(f"{name}: titles.json does not give the articles' titles")
+            elif titles is not None:
+                errors.append(f"{name}: titles.json without articles")
             if have != want:
                 errors.append(f"{name}: the files differ from content/: {sorted(set(want) ^ set(have))[:5]}")
         elif m["type"] == "sermon":

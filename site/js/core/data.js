@@ -27,6 +27,8 @@ function getJSON(url) {
 
 export async function loadManifest() { M = await getJSON('data/manifest.json'); BASE = typeof M.dataBase === 'string' ? M.dataBase : ''; return M; }
 export const manifest = () => M;
+// What joins one part of the site to another (scripts/connections.py): null where the build has nothing.
+export const getJoined = (name) => (M.connections ? getPacked(dataUrl(`data/connections/${name}.json.gz?v=${M.connections}`)).catch(() => null) : Promise.resolve(null));
 useItems((id) => M?.items.find((i) => i.id === id));
 export const item = (id) => M.items.find((i) => i.id === id);
 export const itemsOf = (...types) => M.items.filter((i) => types.includes(i.type));
@@ -87,6 +89,7 @@ export const getReadings = (id, b, c) => {
 // Translators' and study notes (scripts/studynotes.py): one gzipped file per book, and the articles they point to.
 export const getNotes = (id, b) => getPacked(url('notes', id, `${b}.json.gz`));
 export const getArticles = (id) => getPacked(url('notes', id, 'articles.json.gz'));
+export const getArticleTitles = (id) => getJSON(url('notes', id, 'titles.json')); // { key: { title } }
 
 // The Hebrew or Greek text that covers a book (OT -> Hebrew, NT -> Greek).
 export const originalFor = (b) => itemsOf('original').find((i) => i.books.includes(b));
@@ -292,8 +295,10 @@ export const getGuide = (id, part = 'index') => getJSON(url('guide', id, `${part
 // Old words of the King James Version, by verse (scripts/oldwords.py): { 'Luke.2.49': [[words, heading, passages, meaning]] }.
 export const getOldWords = (id) => getJSON(url('lookup', id, 'oldwords.json'));
 export const getLexicaIndex = (id) => getJSON(url('lexica', id, '_index.json'));
+// An article with no Strong's number is "X1", "X2" ... in the book's order (scripts/build.py, build_lexica).
 export async function getLexica(id, sid) {
-  const p = parseStrongs(sid);
+  const x = /^X(\d+)$/.exec(sid);
+  const p = x ? { L: 'X', n: +x[1], id: sid } : parseStrongs(sid);
   if (!p) return null;
   try { return (await getJSON(url('lexica', id, `${p.L}/${shard(p.n)}.json`)))[p.id] || null; } catch (e) {
     if (String(e.message).startsWith('404')) return null; // no number in this range

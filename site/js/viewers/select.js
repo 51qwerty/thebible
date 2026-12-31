@@ -128,15 +128,17 @@ export function createSelection({ host, ctx, layers, viewOf }) {
       if (active?.owner === me) choose(p, rows, n); else start(p, rows, n);
       return true;
     },
-    // Entries for the verse menu.
-    menu(add, { p, rows, n, btn }) {
+    // Entries for the verse menu, each as [label, what it does]; bible.js puts them in its order.
+    entries({ p, rows, n, btn }) {
       const ref = `${p.b}.${p.c}.${n}`;
-      add(store.bookmarks()[ref] ? tr('Remove bookmark') : tr('Bookmark##the button that adds one'), () => {
-        btn.closest('.verse').classList.toggle('marked', store.toggleBookmark(ref));
-      });
       const list = own(rows).filter((r) => r.v[n - 1] != null);
-      if (list.length) add(tr('Share verse'), () => share(fmtRef({ ...p, v: n }), `${quoted(p, list.slice(0, 1), n, n)}\n${ctx.link({ ...p, v: n, ve: undefined })}`));
-      add(tr('Select verses'), () => start(p, rows, n));
+      return {
+        bookmark: [store.bookmarks()[ref] ? tr('Remove bookmark') : tr('Bookmark##the button that adds one'), () => {
+          btn.closest('.verse').classList.toggle('marked', store.toggleBookmark(ref));
+        }],
+        share: list.length ? [tr('Share verse'), () => share(fmtRef({ ...p, v: n }), `${quoted(p, list.slice(0, 1), n, n)}\n${ctx.link({ ...p, v: n, ve: undefined })}`)] : null,
+        select: [tr('Select verses'), () => start(p, rows, n)],
+      };
     },
     // The button by the chapter heading: the verses marked in the reference, else the whole chapter.
     shareChapter(node) {

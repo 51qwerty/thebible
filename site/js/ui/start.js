@@ -2,12 +2,13 @@
 import { el } from '../core/dom.js';
 import { tr } from '../core/i18n.js';
 
-export function start({ version, onGospel, onFind, onBigger, onSmaller, onHelp, onPlan, onTopics, onDaily, onSermons, onMaps }) {
+export function start({ version, onGospel, onFind, onBigger, onSmaller, onHelp, onPlan, onTopics, onDaily, onSermons, onMaps, onNew }) {
   const btn = (label, fn, name) => el('button', { class: 'btn', type: 'button', 'aria-label': name, onclick: fn }, label);
   const choice = (action, text) => el('li', {}, action, el('span', { class: 'muted' }, text));
   return el('section', { class: 'welcome start', 'aria-labelledby': 'start-h' },
     el('h2', { id: 'start-h' }, tr('Welcome. Where would you like to begin?')),
     el('ul', {},
+      onNew ? choice(btn(tr('New to the Bible?'), onNew), tr('Where to start.')) : null,
       version ? choice(btn(tr('Read a Gospel'), onGospel), tr('The life of Jesus as John tells it, in the {0}.', version.name)) : null,
       choice(btn(tr('Find a passage'), onFind), tr('Choose a book and chapter.')),
       onPlan ? choice(btn(tr('Follow a reading plan'), onPlan), tr('A little each day.')) : null,

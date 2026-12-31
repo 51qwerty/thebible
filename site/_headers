@@ -4,3 +4,15 @@
   Content-Security-Policy: frame-ancestors 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+
+# Data files are asked for as name?v=<hash of their content>, so a browser need not check them again. Kept to a day, not
+# for good: the "not found" answer under /data/ gets this header too, as one might during a deploy. The two lists that
+# keep one address are the exception. ("! Name" drops what an earlier rule set; without it the values are joined.)
+/data/*
+  Cache-Control: public, max-age=86400
+/data/manifest.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
+/data/shell.json
+  ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate

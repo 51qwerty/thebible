@@ -1,6 +1,6 @@
 import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
-import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero, getBook, getBackground } from './core/data.js';
+import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero, getBook, getBackground, getGuide } from './core/data.js';
 import { setBooks, setBookNames, books, parseRef, fmtRef, step, validChapter } from './core/refs.js';
 import { load, save, hasSaved, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
 import { sameChapter, samePassage, remember, topVerse, scrollToVerse } from './core/place.js';
@@ -15,6 +15,7 @@ import { NAMES } from './ui/books.js';
 import { defaultText, setDefault } from './ui/versions.js';
 import { bibleLanguages, detectLanguage, setReaderLang, readerLang, mineFirst, isMine, baseLang, parseTag, languageLabel, englishName, langName, setNameLanguage } from './core/lang.js';
 import { findTopic } from './viewers/reader.js';
+import { findPanel } from './ui/find.js';
 // phone bottom sheet for study tools, word popup, offline download, renumbering notice (app shell block)
 import { decorate as toolDecorate, showTool, closeTools, isTool, initTools } from './ui/tools.js';
 import { showWordPop } from './ui/wordpop.js';
@@ -143,7 +144,7 @@ const restoreTop = (at) => {
 // ---- passage -----------------------------------------------------------------------------------------------
 // A reference tapped in a study pane shows a Bible, which on a phone may be far off screen, and offers the way back.
 let back = null; // { uid, passage }
-const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'builtin', 'people', 'timeline']; // builtin: links in My notes
+const STUDY = ['lexicon', 'crossrefs', 'map', 'guide', 'background', 'builtin', 'people', 'timeline']; // builtin: links in My notes
 
 function dropBack() {
   back = null;
@@ -472,6 +473,7 @@ function welcome() {
       if (uidv) focusPane(uidv);
     },
     onFind: showBooks,
+    onNew: dataItem('find-help') ? showNewReader : null,
     onSmaller: () => resize(-0.1),
     onBigger: () => resize(0.1),
     onHelp: showHelp,
@@ -481,6 +483,23 @@ function welcome() {
     onSermons: opener(dataItem('spurgeon')),
     onMaps: opener(itemsOf('map')[0]),
   }));
+}
+
+// "New to the Bible?": the topic page "Coming to Christ", John, Open Bible Stories and the gospel books of the Library.
+async function showNewReader() {
+  const done = (fn) => () => { closeOverlay(); settled(fn); };
+  const help = itemsOf('guide').find((i) => i.help);
+  const topic = help && (await getGuide(help.id).catch(() => null))?.pages.find((p) => p.title === 'Coming to Christ');
+  const all = itemsOf('guide').filter((i) => i.id.startsWith('book-obs-'));
+  const stories = mineFirst(all).find(isMine) || all.find((i) => i.id === 'book-obs-en');
+  const gospel = ['ccel-spurgeon-all-of-grace', 'book-spurgeon-wicket-gate', 'ccel-bonar-way-of-peace', 'ccel-baxter-unconverted'].map((id) => itemsOf('guide').find((i) => i.id === id)).filter(Boolean);
+  const row = (label, fn) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: done(fn) }, label));
+  noteTop();
+  showSheet(tr('New to the Bible?'), el('ul', { class: 'plist' },
+    topic ? row(topic.title, () => { if (open(help.id)) bus.emit('guide:open', { item: help.id, page: topic.id }); }) : null,
+    row(tr('Read a Gospel'), () => { const uidv = setPassage({ b: 'John', c: 1 }) || readingPane()?.pane.uid; if (uidv) focusPane(uidv); }),
+    stories ? row(stories.name, () => open(stories.id)) : null,
+    ...gospel.map((i) => row(i.name, () => open(i.id)))));
 }
 
 // ---- dialogs -----------------------------------------------------------------------------------------------
@@ -513,6 +532,25 @@ function showBooks() {
     },
   });
   showSheet(tr('Books of the Bible'), goTo ? el('div', {}, goTo, books_) : books_);
+}
+
+// Words in the top box that are not a passage: offer what the site has on them (ui/find.js).
+async function showFound(typed) {
+  noteTop();
+  const done = (fn) => () => { closeOverlay(); settled(fn); };
+  showSheet(tr('Find “{0}”', typed), await findPanel(typed, {
+    bible: (q) => done(() => {
+      const uidv = readingPane()?.pane.uid || ensureReading(S.passage.b, true, S.passage.c);
+      if (!uidv) return;
+      flash(uidv);
+      bus.emit('bibleSearch', { uid: uidv, q });
+      if (isPhone()) bus.emit('bibleOptions');
+    }),
+    topic: (t) => done(() => { if (open(t.item)) bus.emit('guide:open', t); }),
+    passage: (r) => done(() => setPassage(r)),
+    entry: (d) => done(() => { if (open(d.item)) bus.emit('dictAt', d); }),
+    work: (id) => done(() => open(id)),
+  }));
 }
 
 // ---- chrome ------------------------------------------------------------------------------------------------
@@ -662,7 +700,7 @@ function wire() {
       findTopic(typed).then((t) => { // "worry", "grief": open that Bible topic
         if (t && open(t.item)) { bus.emit('guide:open', t); return; }
         $('#ref').setAttribute('aria-invalid', 'true');
-        toast(tr('Could not find “{0}”. Try a form like John 3:16.', typed));
+        if (typed) showFound(typed);
       });
     }
   });
@@ -689,7 +727,8 @@ function wire() {
     const dialog = e.target.closest?.('dialog');
     if (e.key === '/' && !dialog && !/input|textarea|select/i.test(e.target.tagName)) { e.preventDefault(); $('#ref').focus(); $('#ref').select(); }
     if (e.key === 'Escape') {
-      if (dialog) { e.preventDefault(); closeOverlay(); return; }
+      // a dialog that is not ours to close (a footnote) is left to the browser, which closes it
+      if (dialog) { if (overlay) { e.preventDefault(); closeOverlay(); } return; }
       // Hiding what holds the focus would drop it, so hand it back to the button that opens it.
       if ($('#settings-panel').contains(document.activeElement)) $('#setbtn').focus();
       else if ($('#library').contains(document.activeElement)) $('#libbtn').focus();

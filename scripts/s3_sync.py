@@ -65,7 +65,7 @@ def cache_control(key):
         return IMMUTABLE
     if key.startswith("icons/"):
         return STATIC
-    return NO_CACHE  # scripts, styles, variants/: not versioned by name, so always revalidate
+    return NO_CACHE  # scripts and styles: not versioned by name, so always revalidate
 
 
 # ---- Planning -------------------------------------------------------------------------------------------------------

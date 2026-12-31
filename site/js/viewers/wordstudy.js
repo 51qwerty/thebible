@@ -4,10 +4,10 @@ import { isPhone } from '../core/phone.js';
 import { define } from '../core/wordlookup.js';
 import { entryNodes } from '../ui/holdlookup.js';
 import * as bus from '../core/bus.js';
-import { item, itemsOf, getStrongs, getGlosses, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, wordDicts, lookupWord, wordPrefix, manifest, lexicon } from '../core/data.js';
+import { item, itemsOf, getStrongs, parseStrongs, reverse, originalVerse, getDictionary, dictionaryPrefix, dictionaryIndex, wordDicts, lookupWord, wordPrefix, manifest, lexicon } from '../core/data.js';
 import { baseLang, isRtl, langName } from '../core/lang.js';
 import { parseOsis, fmtRef, bookOf } from '../core/refs.js';
-import { matchInVerse, MATCHED_NOTE } from '../core/versematch.js';
+import { matchInVerse, verseGlosses, MATCHED_NOTE } from '../core/versematch.js';
 import { runs, runNodes } from '../core/richtext.js';
 import { lexicaFor } from './lexica.js';
 import { createSearch } from './concordance.js';
@@ -179,7 +179,7 @@ function study(ctx) {
       const nodes = [head(), ...(found.length ? found : [el('p', { class: 'muted' }, verse ? none : `${none} ${tr('Open the Hebrew or Greek text, or search a Strong’s number above.')}`)])];
       if (!verse) { body.replaceChildren(...nodes); return; }
       // This word is not linked to the original, so offer the verse's own Hebrew or Greek words. Nothing is matched.
-      const words = Object.assign({}, ...(await Promise.all(['H', 'G'].map(getGlosses))));
+      const words = await verseGlosses(verse.flatMap(idsOf));
       if (my !== seq) return;
       const original = [el('p', { class: 'basis' }, tr('This word is not linked to the Hebrew or Greek. Choose from the verse’s own words.')), ...verseWords(ctx, verse, words, search)];
       // A phone shows the two sides one tap apart, and its other side is the dictionary.
@@ -304,6 +304,10 @@ function dictionary(ctx) {
   });
   if (item.caveat) out.append(el('p', { class: 'basis' }, item.caveat));
   out.append(el('p', { class: 'muted' }, indexed ? tr('Search the headings above.') : tr('Type a word, or click a word in the text.')));
+  // An entry chosen elsewhere (the top box, ui/find.js).
+  const unAt = bus.on('dictAt', (d) => { if (d.item === item.id) choose(d.title, d.key); });
+  const waiting = bus.last('dictAt');
+  if (waiting?.item === item.id) choose(waiting.title, waiting.key);
   if (indexed) {
     dictionaryIndex(item.id).then((h) => {
       headings = h;
@@ -312,7 +316,7 @@ function dictionary(ctx) {
         ...(h.length <= 1000 ? [el('ul', { class: 'plist' }, ...h.map(([t, k]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => choose(t, k) }, t))))] : []));
     });
   }
-  return { refresh() {}, destroy: un };
+  return { refresh() {}, destroy: () => { un(); unAt(); } };
 }
 
 export default { mount: (ctx) => (ctx.item.kind === 'dictionary' ? dictionary(ctx) : study(ctx)) };

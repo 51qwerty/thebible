@@ -7,6 +7,7 @@ const NAMES = {
   arb: 'Standard Arabic', apc: 'Levantine Arabic', arz: 'Egyptian Arabic', pes: 'Iranian Persian', prs: 'Dari', glk: 'Gilaki', mzn: 'Mazanderani',
   pbt: 'Southern Pashto', sdh: 'Southern Kurdish', lki: 'Laki', ckb: 'Central Kurdish (Sorani)', kmr: 'Northern Kurdish (Kurmanji)', jrb: 'Judeo-Arabic',
   swh: 'Swahili', zlm: 'Malay', cmn: 'Mandarin Chinese', yue: 'Cantonese', lzh: 'Literary Chinese', hbo: 'Ancient Hebrew', grc: 'Ancient Greek',
+  enm: 'Middle English', hil: 'Hiligaynon', hne: 'Chhattisgarhi', ki: 'Kikuyu', luo: 'Luo', nd: 'North Ndebele', syr: 'Syriac', yom: 'Yombe',
   cu: 'Church Slavonic', chu: 'Church Slavonic', syc: 'Classical Syriac', ara: 'Arabic', fas: 'Persian', heb: 'Hebrew', und: 'Other',
 };
 const LOCALES = [typeof navigator !== 'undefined' && navigator.language, 'en'].filter(Boolean);
@@ -87,9 +88,9 @@ export const isMine = (i) => !!i?.lang && baseLang(i.lang) === parseTag(reader).
 export const mineFirst = (items) => (reader === 'en' ? items : [...items].sort((a, b) => isMine(b) - isMine(a)));
 // A language in its own words, then in English: "Deutsch (German)".
 export function languageLabel(tag) {
-  const en = dnEn?.of(tag) || englishName(tag);
+  const en = ask(dnEn, tag) || englishName(tag); // Intl answers with the code itself for a name it lacks
   let own = null;
-  try { own = new Intl.DisplayNames([tag], { type: 'language' }).of(tag); } catch { /* old browser */ }
+  try { own = new Intl.DisplayNames([tag], { type: 'language', fallback: 'none' }).of(tag); } catch { /* old browser */ }
   const name = en === tag ? englishName(tag) : en;
   return own && own !== name && own.toLowerCase() !== tag.toLowerCase() ? `${own} (${name})` : name;
 }

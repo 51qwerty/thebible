@@ -1,4 +1,7 @@
 import { el } from '../core/dom.js';
+import * as bus from '../core/bus.js';
+import { getSigla, own } from '../ui/connections.js';
+import { eraYear } from '../core/people.js';
 import { item, itemsOf, getChapter, getImages, getReadings } from '../core/data.js';
 import { bookOf } from '../core/refs.js';
 import { MAQAF, isTokens, plain } from '../core/text.js';
@@ -171,6 +174,44 @@ function card(ctx) {
   let seq = 0;
   let shown = '';
 
+  // The verse chosen in the reference, a link or a verse's menu, if it is in the chapter on screen.
+  function chosen(p) {
+    if (p.v) return p.v;
+    const f = bus.last('focusVerse');
+    return f && f.b === p.b && f.c === p.c ? f.v : null;
+  }
+  // Mark that verse's readings and bring them to the top of the panel.
+  function mark(v) {
+    let target = null;
+    for (const row of out.querySelectorAll('.verse[data-v]')) {
+      const on = +row.dataset.v === v;
+      row.classList.toggle('at-verse', on);
+      if (on) target = row;
+    }
+    // After the panel itself has been brought into view; on a phone it may still be growing.
+    if (target) setTimeout(() => {
+      if (!target.isConnected) return;
+      if (host.scrollHeight > host.clientHeight + 1) host.scrollTop += target.getBoundingClientRect().top - host.getBoundingClientRect().top;
+      else target.scrollIntoView({ block: 'nearest' });
+    }, 350);
+  }
+
+  // Under the transcriptions: the name and date the timeline gives for each manuscript shown, where it has one.
+  function named(data, verses) {
+    const box = el('details', { class: 'entry sigla', hidden: true }, el('summary', {}, tr('Names and dates of these manuscripts')));
+    getSigla().then((sigla) => {
+      const here = [...new Set(verses.flatMap((k) => data[k].map(([siglum]) => siglum)))].filter((s) => sigla?.[s]);
+      if (!here.length) return;
+      const year = (y) => { const [n, bc] = eraYear(y); return bc ? tr('{0} BC', n) : tr('AD {0}', n); };
+      box.append(el('dl', { class: 'cmp-signs' }, ...here.flatMap((s) => {
+        const [name, y, end, source] = sigla[s];
+        return [el('dt', {}, s), el('dd', {}, own(name), ` · ${end ? `${year(y)} – ${year(end)}` : year(y)}`, source ? el('span', { class: 'muted' }, ' · ', tr('Source:'), ' ', own(source)) : null)];
+      })));
+      box.hidden = false;
+    });
+    return box;
+  }
+
   function figure(i) {
     return el('figure', {},
       el('a', { href: i.url, target: '_blank', rel: 'noopener noreferrer' }, el('img', { src: i.thumb || i.url, alt: i.label || it.name, loading: 'lazy', referrerpolicy: 'no-referrer' })),
@@ -197,7 +238,8 @@ function card(ctx) {
     return [
       el('details', { class: 'entry' }, el('summary', {}, tr('What the signs mean')),
         el('dl', { class: 'cmp-signs' }, ...SIGNS_MS.flatMap(([sign, meaning]) => [el('dt', {}, tr(sign)), el('dd', {}, tr(meaning))]))),
-      ...verses.map((k) => el('div', { class: 'verse' }, el('span', { class: 'num' }, k.split('.')[1]),
+      named(data, verses),
+      ...verses.map((k) => el('div', { class: 'verse', dataset: { v: k.split('.')[1] } }, el('span', { class: 'num' }, k.split('.')[1]),
         el('div', { class: 'lines' }, ...data[k].map(([siglum, text]) => el('p', { class: 'line', lang: 'grc', dir: textDir(false) }, el('span', { class: 'tag' }, siglum), text))))),
     ];
   }
@@ -208,7 +250,8 @@ function card(ctx) {
     const chapter = `${p.b}.${p.c}`;
     const imgs = it.features?.images ? await getImages(it.id) : [];
     const read = it.features?.readings ? await getReadings(it.id, p.b, p.c).catch(() => null) : undefined;
-    if (my !== seq || shown === chapter) return;
+    if (my !== seq) return;
+    if (shown === chapter) { mark(chosen(p)); return; }
     shown = chapter;
     const on = (refs) => [].concat(refs || []).some((r) => r === chapter || r.startsWith(`${chapter}.`));
     const here = imgs.filter((i) => !i.ref || on(i.ref));
@@ -234,9 +277,14 @@ function card(ctx) {
         it.source_url ? [' · ', external(it.source_url, tr('Source'))] : ''),
     ].filter(Boolean));
     host.scrollTop = 0;
+    mark(chosen(p));
   }
   draw();
-  return { refresh: draw, destroy() {} };
+  const un = bus.on('focusVerse', (r) => {
+    const p = ctx.passage();
+    if (ctx.pane.linked && r.b === p.b && r.c === p.c) mark(r.v);
+  });
+  return { refresh: draw, destroy: un };
 }
 
 export default { mount: (ctx) => (ctx.item.id === 'collate' ? collate(ctx) : card(ctx)) };

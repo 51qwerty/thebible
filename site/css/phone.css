@@ -49,12 +49,14 @@
   body.is-phone .pane.min .pbody { display: block; }
   body.is-phone .pbody { overscroll-behavior: contain; padding: .6rem .8rem 1rem; }
   body.is-phone .pane.active:not(.primary) > .pbar { max-height: 45%; overflow: auto; }
-  /* in half the screen the search fields give their room to the text; full height has them */
+  /* in half the screen most search fields give their room to the text; full height has them */
   body.is-phone[data-study=split] .pane.active.t-lexicon > .pbar:has([data-v=word][aria-pressed=true]) { display: none; }
   /* a second Bible in a tab is for reading; its options are there at full height */
   body.is-phone[data-study=split] .pane.active:not(.primary):not(.tool) > .pbar { display: none; }
   body.is-phone.side-by-side .pane.active:not(.primary) > .pbar { max-height: 35%; }
-  body.is-phone[data-study=split]:not(.side-by-side) .pane.active:not(.primary) > .pbar .searchbar { display: none; }
+  body.is-phone[data-study=split]:not(.side-by-side) .pane.active:not(.primary):not(.t-guide):not(.t-sermon):not(.t-map):not(.t-lexicon) > .pbar .searchbar { display: none; }
+  /* topics, sermons, maps and dictionaries are searched from their field, so it stays; the map's other controls wait */
+  body.is-phone[data-study=split]:not(.side-by-side) .pane.active.t-map:not(.primary) > .pbar .searchbar > :not(input[type=search]) { display: none; }
 
   body.is-phone .studybar:not([hidden]) { display: flex; flex-direction: column; position: absolute; left: 0; right: 0; bottom: calc(var(--study) - 3.75rem); height: 3.75rem; z-index: 3;
     background: var(--surface); border-top: 2px solid var(--accent); border-bottom: 1px solid var(--rule); box-shadow: 0 -4px 14px #0002; }

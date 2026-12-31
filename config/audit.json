@@ -10,6 +10,7 @@
   "timeline": "events, dates and verse references; scripts/verify/timeline.py compares them with the sources",
   "syntax": "word meanings, references and sentence trees; scripts/verify/syntax.py compares them with the source",
   "manuscript": "image records",
+  "connections": "an index of what cites each verse (scripts/connections.py): titles of works audited in their own folders",
   "words": "Wiktionary word lists; the raw files are only on the owner's computer"
  },
  "not_checked": {

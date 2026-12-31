@@ -11,6 +11,8 @@ import { tr, textAttrs } from '../core/i18n.js';
 // Matching ignores accents, breathings, vowel points and case.
 const fold = (s) => String(s).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const PAGE = 100;
+// "X12" is only our key for an article that has no Strong's number: it is not shown.
+const strongsNumber = (sid) => (sid.startsWith('X') ? '' : sid);
 
 export default {
   mount(ctx) {
@@ -32,7 +34,7 @@ export default {
       try { text = await getLexica(item.id, sid); } catch { if (my === seq) entry.replaceChildren(el('p', { class: 'muted' }, tr('{0} could not be loaded.', item.name))); return; }
       if (my !== seq) return;
       entry.replaceChildren(text
-        ? el('article', { class: 'entry' }, el('p', { class: 'sn' }, sid), ...text.split('\n').map((t, i) => el(i ? 'p' : 'h3', i ? textAttrs() : { lang: item.lang, dir }, ...rich(ctx, t))),
+        ? el('article', { class: 'entry' }, strongsNumber(sid) ? el('p', { class: 'sn' }, sid) : '', ...text.split('\n').map((t, i) => el(i ? 'p' : 'h3', i ? textAttrs() : { lang: item.lang, dir }, ...rich(ctx, t))),
           el('p', { class: 'muted', ...textAttrs() }, ...creditNodes(item, [item.attribution, item.license, item.description].filter(Boolean).join(' · '))))
         : el('p', { class: 'muted' }, tr('No entry for {0}.', sid)));
       host.scrollTop = 0;
@@ -41,7 +43,7 @@ export default {
       const next = found.slice(shown, shown + PAGE);
       shown += next.length;
       list.append(...next.map(([sid, head]) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => show(sid) },
-        el('span', { class: 'orig', lang: item.lang, dir }, head), ' ', el('span', { class: 'sn' }, sid)))));
+        el('span', { class: 'orig', lang: item.lang, dir }, head), ' ', el('span', { class: 'sn' }, strongsNumber(sid))))));
       more.hidden = shown >= found.length;
     }
     function draw() {

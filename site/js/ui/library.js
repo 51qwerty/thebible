@@ -39,6 +39,9 @@ const APOCRYPHA = [
     note: msg('Found in many Latin Bible manuscripts and in the Wycliffe Bible. It is not one of the books of the New Testament.'),
     books: ['EpLao'] },
 ];
+// Creeds, confessions, catechisms and theology stand together, whether they were imported as a guide or as a book.
+const CATECHISMS = new Set(['book-baltimore-catechism-1', 'book-baltimore-catechism-2', 'book-luther-catechism-ja']);
+const doctrine = (i) => (i.type === 'guide' && !i.book && !i.daily && !topical(i)) || CATECHISMS.has(i.id) || i.category === 'Theology';
 const APART = new Set(APOCRYPHA.flatMap((g) => g.items || []));
 const apart = (i) => APART.has(i.id);
 // Ancient histories are imported like books (scripts/books.py) and listed with the background texts.
@@ -47,8 +50,9 @@ const GROUPS = [
   ['bible', msg('Bible Versions'), ofType('bible'), true],
   ['word', msg('Word Study'), wordStudy, true],
   ['topic', msg('Topical Study'), topical, true],
-  ['help', msg('Creeds and Reading'), (i) => i.type === 'guide' && !i.book && !topical(i)],
-  ['books', msg('Books'), (i) => !!i.book && !history(i) && !church(i)],
+  ['help', msg('Creeds, Catechisms and Theology'), doctrine],
+  ['daily', msg('Daily Readings'), (i) => i.type === 'guide' && !i.book && !!i.daily],
+  ['books', msg('Books'), (i) => !!i.book && !history(i) && !church(i) && !doctrine(i)],
   ['orig', msg('Hebrew and Greek'), (i) => i.type === 'original' || i.type === 'syntax'],
   ['trans', msg('Older Translations'), ofType('translation')],
   ['geo', msg('Maps'), ofType('map')],
@@ -192,13 +196,17 @@ export function buildLibrary(root, app) {
       closed ? null : el('ul', {}, ...parts));
   }
 
+  // Everything a work can be found by: its names, language, license, description, author or credit, subject and volumes.
+  const sought = (i) => [i.name, i.short, i.lang || '', langName(i.lang), i.license || '', i.description || '', i.attribution || '', i.category || '',
+    ...[...(i.works || []), ...(i.volumes || [])].map((w) => (typeof w === 'string' ? w : [w.name, w.title].filter(Boolean).join(' ')))].join(' ').toLowerCase();
+
   function draw() {
     const all = [...manifest().items, ...Object.values(BUILTIN)];
     // The list is rebuilt, so note which entry has the focus and give it back afterwards.
     const held = list.contains(document.activeElement) ? document.activeElement.dataset.k : null;
     const groups = GROUPS.map(([key, title, member, grouped]) => {
       if (key === 'apoc') return apocrypha(title, all);
-      const its = all.filter((i) => member(i) && (!filter || `${i.name} ${i.short} ${i.lang || ''} ${langName(i.lang)} ${i.license || ''} ${i.description || ''}`.toLowerCase().includes(filter)));
+      const its = all.filter((i) => member(i) && (!filter || sought(i).includes(filter)));
       if (!its.length) return null; // an empty group tells the reader nothing
       const closed = (app.S.settings.collapsed[key] ?? true) && !filter; // every section starts minimized until opened
       return el('section', { class: 'group' },

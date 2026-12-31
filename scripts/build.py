@@ -20,6 +20,7 @@ from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import checks
+import connections
 import cleanup
 import grammar
 import originals
@@ -27,6 +28,7 @@ import textnotes
 import oldwords
 import tags
 from convert import LIMIT
+from limits import inflate
 from lang_rules import ES_CLOSED, ES_FORMS, candidates, fold, hebrew_roots, old_spelling
 from searchindex import build as search_index
 import xrefs_index
@@ -613,6 +615,8 @@ def build_guide(m):
         dump(OUT / "lookup" / m["id"] / "terms.json", grammar.build(), h)
         m = {**m, "features": {"grammar": "grc"}}
     guide = json.loads((m["_dir"] / "guide.json").read_text(encoding="utf-8"))
+    if m["id"].startswith("book-obs-") and (CONTENT / "guide" / "book-obs-en" / "guide.json").exists():
+        connections.story_links(guide["pages"], json.loads((CONTENT / "guide" / "book-obs-en" / "guide.json").read_text(encoding="utf-8"))["pages"])
     for page in guide["pages"]:
         parts[page["part"]][page["id"]] = page.pop("blocks")
     dump(OUT / "guide" / m["id"] / "index.json", guide, h)
@@ -641,6 +645,10 @@ def build_notes(m):
         h.update(data)
         if m.get("kind") == "verses":
             books.append(f.name[: -len(".json.gz")])
+        elif f.name == "articles.json.gz":
+            # the headings alone, so that naming an article does not take every article's text
+            articles = json.loads(inflate(data, str(f), 31))
+            dump(folder / "titles.json", {k: {"title": a["title"]} for k, a in articles.items()}, h)
     return public(m, h=h.hexdigest()[:8], **({"books": [b for b in ORDER if b in books]} if books else {}))
 
 
@@ -1308,9 +1316,11 @@ def main(argv=None):
     base = args.data_base.strip()
     if base and not re.match(r"^https://[^/\s]+/(\S*/)?$", base):
         sys.exit(f"--data-base must be an https address ending with /, got {base!r}")
-    if args.bundle and not ERR:  # after the checks, which read the files one by one
+    joined = connections.build(OUT, CONTENT, ROOT / "sources", built)
+    ALL.update(joined.encode())
+    if args.bundle and not ERR:  # last: the checks and connections.py read the files one by one
         bundle(OUT, [r for _, r in built])
-    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
+    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "connections": joined, **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
     write_shell()
 
     files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []

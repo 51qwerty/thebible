@@ -1,3 +1,4 @@
+import * as bus from '../core/bus.js';
 // The who's who (scripts/people.py): find a person, see their family tree and the verses that name them.
 // Names, other names, places and groups are the source's (Theographic Bible Metadata) and are not translated.
 import { el, norm, fill } from '../core/dom.js';
@@ -191,6 +192,7 @@ export default {
       host.scrollTop = 0;
     }
 
+    const un = bus.on('person:show', (t) => { if (t.item !== item.id || !rows) return; const n = rows.findIndex((r) => r[1] === t.person); if (n >= 0) show(n); });
     getPeopleIndex(item.id).then((index) => {
       rows = index;
       shared = sharedNames(rows);
@@ -198,6 +200,6 @@ export default {
       at = null;
       if (n < 0) showList(); else show(n);
     }, failed);
-    return { refresh() { if (rows && here.checked && at == null) showList(); }, destroy() { seq++; } };
+    return { refresh() { if (rows && here.checked && at == null) showList(); }, destroy() { seq++; un(); } };
   },
 };

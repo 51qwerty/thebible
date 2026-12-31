@@ -10,7 +10,9 @@ import { quoteButton, workCredit } from '../ui/quote.js';
 
 // *words* in a commentary are emphasis (which may hold references); {Gen.1.1|Gen 1:1} is a reference.
 const inline = (ctx, text) => text.split(/\*([^*]+)\*/).flatMap((s, i) => (i % 2 ? [el('em', {}, ...rich(ctx, s))] : rich(ctx, s)));
-const paragraphs = (ctx, text) => text.split(/\n\n+/).map((t) => el('p', textAttrs(), ...inline(ctx, t)));
+// A paragraph that opens with a raised verse number is Scripture quoted by the work: the browser must not translate it.
+const attrsFor = (t) => (/^[⁰¹²³⁴⁵⁶⁷⁸⁹]/.test(t) ? { ...textAttrs(), translate: 'no' } : textAttrs());
+const paragraphs = (ctx, text) => text.split(/\n\n+/).map((t) => el('p', attrsFor(t), ...inline(ctx, t)));
 const verses = (e) => (e.vs ? (e.ve && e.ve !== e.vs ? tr('Verses {0}–{1}', e.vs, e.ve) : tr('Verse {0}', e.vs)) : '');
 
 // The volumes of a work that comment on a book (meta.json "volumes"), each with its own page at the source.

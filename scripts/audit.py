@@ -624,6 +624,8 @@ def displayed(site, kind, item):
                     yield from paragraphs(f"{key} {field}", value) if isinstance(value, str) else ()
     elif kind == "notes":
         for f in files(site / kind / item):
+            if f.name == "titles.json":
+                continue  # the articles' own headings again; scripts/checks.py holds them to content/
             d = load(f)
             if "c" in d and "front" in d:
                 for n in d["front"] + [n for chapter in d["c"].values() for n in chapter]:

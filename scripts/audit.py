@@ -537,6 +537,9 @@ def pieces(nodes):
         name = node[0] if node and isinstance(node[0], str) else None
         if name == "t" and len(node) == 2 and isinstance(node[1], str):
             continue  # a division of the printed work, to jump to: it prints nothing
+        if name == "r" and len(node) == 3 and isinstance(node[2], list):
+            yield from pieces(node[2])  # a Scripture reference: ["r", where it leads, the source's own words]
+            continue
         element = name in ELEMENTS and (len(node) == 1 or name in ("m", "gap") or isinstance(node[-1], list))
         if not element:
             yield from pieces(node)

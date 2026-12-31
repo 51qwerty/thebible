@@ -23,6 +23,8 @@ _spec = importlib.util.spec_from_file_location("verify_ccel", ROOT / "scripts" /
 verify_ccel = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(verify_ccel)
 
+# a reference the importer marked: the words printed are what is compared
+LINKED = re.compile(r"\{(?:[1-3])?[A-Za-z]+\.\d+(?:\.\d+(?:-\d+)?)?\|([^{}]*)\}")
 SPACES = re.compile("\u2003|&emsp;|&#8195;|&#x2003;")
 
 
@@ -78,7 +80,7 @@ def check(spec_id, spec, kind):
     if kind == "book":
         for page in json.loads((d / "guide.json").read_text(encoding="utf-8"))["pages"]:
             for what, value in page["blocks"]:
-                texts += [c for row in value for c in row] if what == "table" else [value]
+                texts += [LINKED.sub(r"\1", c) for row in value for c in row] if what == "table" else [LINKED.sub(r"\1", value)]
     else:
         for f in sorted(d.glob("vol-*.json")):
             for s in json.loads(f.read_text(encoding="utf-8"))["sermons"]:

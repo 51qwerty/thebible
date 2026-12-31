@@ -48,19 +48,18 @@ def page_refs(blocks):
 
 
 def father_refs(nodes, state):
-    """(reference, the title of the division it stands in) for each marked reference, in order."""
+    """(reference, the title of the division it stands in) for each marked reference, in order. A node is a string, or
+    [kind, ..., children] (scripts/import_background.py)."""
     for n in nodes:
         if not isinstance(n, list) or not n:
-            continue
-        if isinstance(n[0], list):  # a node's children
-            yield from father_refs(n, state)
             continue
         if n[0] == "t":
             state["title"] = n[1]
             continue
         if n[0] == "r":
             yield n[1], state["title"]
-        yield from father_refs([x for x in n[1:] if isinstance(x, list)], state)
+        if isinstance(n[-1], list):
+            yield from father_refs(n[-1], state)
 
 
 def cited(content, built):

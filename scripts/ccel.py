@@ -438,7 +438,7 @@ WORKS = {
         "note": "Public domain: first published in 1869 (this printing 1874), and the file at CCEL says Public Domain. CCEL's title page is not included.",
     },
     "schaff/dictionarybible": {
-        "id": "schaff", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 7, "index": True, "parser": "schaff",
+        "id": "schaff", "type": "lexicon", "kind": "dictionary", "lang": "en", "order": 7, "index": True, "parser": "schaff", "appendix": "APPENDIX",
         "name": "Schaff's Dictionary of the Bible", "short": "Schaff", "author": "Philip Schaff", "title": "A Dictionary of the Bible", "year": 1880,
         "description": "Philip Schaff's one-volume Dictionary of the Bible (American Sunday-School Union, about 1880), without its pictures and maps.",
         "note": "Public domain: the print source is the American Sunday-School Union edition, c1880 by the file's own statement (its preface to the "
@@ -554,11 +554,19 @@ def _split_list(lst):
     return out
 
 
+# What CCEL's file holds where a page of the appendix is only a picture.
+SCAN_MARK = re.compile(r"\[image [-\d, ]+\]$")
+
+
 def entries_schaff(work, data, ctx):
     import sword
     out, orphans = [], 0
     for div in parse(data).iter("div1"):
         title = div.attrib.get("title", "")
+        if title == WORKS.get(work, {}).get("appendix"):  # the chronological and other tables printed after Z: one entry under its printed heading
+            text = [p for c in list(div)[1:] for p in blocks(c, ctx) if not SCAN_MARK.match(p)]
+            out.append({"word": "Appendix", "definition": text})
+            continue
         if not LETTER_DIV.match(title):
             continue
         current = None

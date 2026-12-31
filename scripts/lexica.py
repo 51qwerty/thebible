@@ -1,6 +1,8 @@
 """Fuller Hebrew and Greek lexicons, keyed by Strong's number, shown under the Strong's entry. See extras.py.
 
 content/lexica/<id>/entries.json.gz is {"H430": text}; *words* are emphasis and {Gen.1.1|label} is a reference.
+content/lexica/<id>/others.json.gz, where a lexicon has them, is [[headword, text]] in the book's order: the articles and
+appendices that have no Strong's number, so that every part of the book can be opened.
 """
 import collections
 import csv
@@ -84,7 +86,13 @@ def bdb():
         text = "\n".join(filter(None, (lines(walk(articles[i], rule)) for i in ids)))
         if text:
             out[key] = text
-    return out
+    numbered = {i for ids in wanted.values() for i in ids}
+    others = []
+    for i, e in articles.items():
+        text = "" if i in numbered else lines(walk(e, rule))
+        if text:
+            others.append([" ".join((e.findtext(BDB_NS + "w") or text.split("\n", 1)[0].replace("*", "")).split()), text])
+    return out, others
 
 
 # ---- Abbott-Smith --------------------------------------------------------------------------------------------------
@@ -105,18 +113,35 @@ def abbott_smith():
             return f"\n{inner}"
         return inner
 
-    out = {}
-    for e in ET.fromstring(extras.read("lexica/abbott-smith.tei.xml.gz")).iter(TEI_NS + "entry"):
-        m = re.fullmatch(r"[^|]+\|G0*(\d+)", e.get("n", ""))
-        if not m:
+    def appendix(tag, e, inner):
+        if tag in ("entry", "p", "head", "item", "row"):
+            return f"\n{inner}\n"
+        if tag in ("lb", "cell"):
+            return f"{inner} "
+        return rule(tag, e, inner)
+
+    out, others = {}, []
+    root = ET.fromstring(extras.read("lexica/abbott-smith.tei.xml.gz"))
+    back = root.find(f".//{TEI_NS}back")
+    in_back = set(back.iter(TEI_NS + "entry"))
+    for e in root.iter(TEI_NS + "entry"):
+        if e in in_back:
             continue
+        m = re.fullmatch(r"[^|]+\|G0*(\d+)", e.get("n", ""))
         text = lines(walk(e, rule))
+        if not m:
+            if text:
+                others.append([e.get("n", "").split("|")[0] or text.split("\n", 1)[0].replace("*", ""), text])
+            continue
         times = e.findtext(f"{TEI_NS}note[@type='occurrencesNT']")
         if times and times.strip().isdigit():
             text += f"\nTimes in the New Testament: {times.strip()}."
         key = f"G{int(m.group(1))}"
         out[key] = f"{out[key]}\n{text}" if key in out else text
-    return out
+    for div in back.findall(TEI_NS + "div"):
+        heads = [" ".join(walk(h, appendix).split()) for h in div.findall(TEI_NS + "head")]
+        others.append([" ".join(heads), lines(walk(div, appendix))])
+    return out, others
 
 
 # ---- Dodson --------------------------------------------------------------------------------------------------------
@@ -132,7 +157,7 @@ def dodson():
         key = f"G{int(row[0])}"
         if text:
             out[key] = f"{out[key]}\n{text}" if key in out else text
-    return out
+    return out, []
 
 
 ITEMS = {
@@ -161,7 +186,9 @@ ITEMS = {
 
 def build():
     for item_id, (convert, meta) in ITEMS.items():
-        entries = convert()
-        extras.write("lexica", item_id, {"meta.json": {"id": item_id, "type": "lexica", **meta},
-                                         "entries.json.gz": entries})
-        print(f"  {item_id}: {len(entries)} Strong's numbers")
+        entries, others = convert()
+        files = {"meta.json": {"id": item_id, "type": "lexica", **meta}, "entries.json.gz": entries}
+        if others:
+            files["others.json.gz"] = others
+        extras.write("lexica", item_id, files)
+        print(f"  {item_id}: {len(entries)} Strong's numbers, {len(others)} articles without one")

@@ -75,8 +75,12 @@ USED_BY = {
 }
 
 
+# The lines the site writes itself on a creed's page open with this, so that none is read as part of the creed.
+SITE_NOTE = "*Note from this site, not part of the creed:*"
+
+
 def used_by(pid):
-    return ["p", f"*Used by:* {USED_BY[pid]}"]
+    return ["p", f"{SITE_NOTE} Used by: {USED_BY[pid]}"]
 
 
 def creed(name):
@@ -91,8 +95,8 @@ def creeds():
     counts = kjv_counts()
     pages = [page("apostles", "Apostles’ Creed", "Creeds", "creeds",
                   [used_by("apostles")] + [["p", p] for p in apostles()]
-                  + [["p", "*Catholic* here means the whole Christian church. “Quick” means living."],
-                     ["p", "Wording from the Book of Common Prayer of the Scottish Episcopal Church (1912)."]])]
+                  + [["p", f"{SITE_NOTE} “Catholic” here means the whole Christian church. “Quick” means living."],
+                     ["p", f"{SITE_NOTE} Wording from the Book of Common Prayer of the Scottish Episcopal Church (1912)."]])]
     pages.append(page("nicene", "Nicene Creed (381)", "Creeds", "creeds", [used_by("nicene")] + paragraphs(creed("nicene_creed")["Content"])))
     pages.append(page("athanasian", "Athanasian Creed", "Creeds", "creeds", [used_by("athanasian")] + paragraphs(creed("athanasian_creed")["Content"])))
     dropped = 0

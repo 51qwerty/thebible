@@ -18,13 +18,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 CONTENT = ROOT / "content" / "commentary"
-# The parts before a volume's body that are imported. Title pages, verses in praise of the book, contents tables and
-# everything after the body are not.
+# The parts outside a volume's body that are imported: those below, and the table of matters of the volumes in TABLES.
+# Title pages, verses in praise of the book, contents tables and the other indexes are not.
 KEPT_FRONT = "argument|preface|authors_letter|dedication|translators_dedication|to_the_reader|translator_to_the_reader"
+TABLES = {"A17638", "A17640", "A16078", "A17642", "A17643"}  # their tables point to chapter and verse
 BLOCKS = r"p|item|row|l|head|q|epigraph|list|table|lg|closer|signed|trailer|salute|opener|byline|dateline|div|argument|body|front|text|group"
 
 
 def squash(s):
+    s = re.sub(r"\{\w+\.\d+\.\d+\|([^{}]*)\}", r"\1", s)  # the site's links, around the printed numbers
     return re.sub(r"[\s*∗]+", "", s.replace("ſ", "s")).replace("{", "(").replace("}", ")")
 
 
@@ -46,15 +48,29 @@ def cut(xml, tag, keep=lambda attrs: False):
     return "".join(out)
 
 
+def printed_table(xml):
+    """The last <div type="index"> of a file, whole."""
+    start = [m.start() for m in re.finditer(r'<div\b[^>]*\btype="index"', xml)][-1]
+    depth = 0
+    for m in re.finditer(r"<(/?)div\b[^>]*?(/?)>", xml[start:]):
+        depth += 0 if m[2] else -1 if m[1] else 1
+        if not depth:
+            return xml[start:start + m.end()]
+    raise ValueError("unclosed index")
+
+
 def passages(tcp, xml, blocks=BLOCKS):
     """(passages of running text, margin notes) of a TCP file."""
     xml = xml[xml.index("</teiHeader>") + len("</teiHeader>"):]
     if tcp == "A17683":  # the second text is another author's work
         parts = re.split(r"(?=<text\b)", xml)
         xml = "".join(parts[:3])
+    table = printed_table(xml) if tcp in TABLES else ""
     xml = cut(xml, "back")
     xml = re.sub(r"<front\b.*?</front>", lambda m: "".join(
         d for d in top_divs(m[0]) if re.match(rf'<div[^>]*type="(?:{KEPT_FRONT})"', d)), xml, flags=re.S)
+    if table and table not in xml:
+        xml += table
     xml = re.sub(r'<g ref="char:EOLhyphen"\s*/>', "", xml)
     xml = re.sub(r"<gap\b[^>]*/>", "〈◊〉", xml)
     xml = re.sub(r"<gap\b[^>]*>\s*(?:<desc>(.*?)</desc>)?\s*</gap>", lambda m: m[1] or "", xml, flags=re.S)

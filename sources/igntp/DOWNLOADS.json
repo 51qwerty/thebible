@@ -1,4 +1,8 @@
 {
+ "Rom": {
+  "url": "https://edata.bham.ac.uk/1111/5/Romans-transcriptions.zip",
+  "sha256": "0ad29f5a4c09be3da4bbc4e3400441aa949c3ef653dca2364bcaec0ad12a43a5"
+ },
  "Gal": {
   "url": "https://edata.bham.ac.uk/1107/7/Galatians-transcriptions.zip",
   "sha256": "0936872604212a85339cf3025c94e16e026f4b9e192b985b55d591a0fdda699e"

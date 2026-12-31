@@ -2,15 +2,22 @@
  "id": "igntp-transcriptions",
  "type": "manuscript",
  "lang": "grc",
- "name": "Greek manuscripts of Galatians, Ephesians and 2 Thessalonians, verse by verse",
+ "name": "Greek manuscripts of Romans, Galatians, Ephesians and 2 Thessalonians, verse by verse",
  "short": "Paul mss",
  "order": 1,
- "description": "What 273 more Greek manuscripts read, most of them later than those under Early manuscripts, as transcribed for the International Greek New Testament Project and the University of Birmingham. P numbers are papyri, numbers beginning with 0 are uncials, L numbers are lectionaries. Manuscripts that read a verse exactly alike share one line. Besides the signs listed below: braces mark words the transcriber counts as surplus, and round brackets letters left out by an abbreviation.",
+ "description": "What 300 more Greek manuscripts read, most of them later than those under Early manuscripts, as transcribed for the International Greek New Testament Project and the University of Birmingham. P numbers are papyri, numbers beginning with 0 are uncials, L numbers are lectionaries. Manuscripts that read a verse exactly alike share one line. Besides the signs listed below: braces mark words the transcriber counts as surplus, and round brackets letters left out by an abbreviation.",
  "license": "CC BY 4.0",
  "license_url": "https://creativecommons.org/licenses/by/4.0/",
  "attribution": "Transcriptions by the International Greek New Testament Project, the ERC CATENA Project and G. Edwards, published by the University of Birmingham (edata.bham.ac.uk), CC BY 4.0; some began as transcriptions of the Institut für Neutestamentliche Textforschung. Changed here: the markup is shown as editorial signs, and page, column and line breaks, titles, margins and notes are left out.",
- "source_url": "https://edata.bham.ac.uk/1107/",
+ "source_url": "https://edata.bham.ac.uk/1111/",
  "links": [
+  {
+   "name": "The transcription files (University of Birmingham)",
+   "url": "https://edata.bham.ac.uk/1111/",
+   "books": [
+    "Rom"
+   ]
+  },
   {
    "name": "The transcription files (University of Birmingham)",
    "url": "https://edata.bham.ac.uk/1107/",

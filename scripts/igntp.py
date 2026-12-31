@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Import the University of Birmingham's transcriptions of Greek manuscripts of Galatians, Ephesians and
-2 Thessalonians (International Greek New Testament Project and others).
+"""Import the University of Birmingham's transcriptions of Greek manuscripts of Romans, Galatians, Ephesians
+and 2 Thessalonians (International Greek New Testament Project and others).
 
   python3 scripts/igntp.py fetch     download the datasets and pack their XML files into sources/igntp/
   python3 scripts/igntp.py import    write content/manuscript/igntp-transcriptions/ from it (no network)
@@ -12,8 +12,6 @@ printed base text each set was compared against.
 What is shown is the text of each verse with the usual editorial signs. No letter is added, dropped or changed. Manuscripts that
 read a verse exactly alike share one line, with all their numbers on it.
 
-Romans (record 1111) is not imported: its file is larger than the site's size limit (scripts/build.py) as long as the
-reader loads a book's readings in one file.
 Left out: page, column and line breaks, titles and closing lines, running heads, chapter numbers, marks in the margin,
 commentary and the transcribers' notes.
 """
@@ -37,6 +35,7 @@ CNTR = ROOT / "content" / "manuscript" / "cntr-transcriptions" / "readings"
 SITE = "https://edata.bham.ac.uk"
 # book: (record, file in the record)
 SETS = {
+    "Rom": (1111, "1111/5/Romans-transcriptions.zip"),
     "Gal": (1107, "1107/7/Galatians-transcriptions.zip"),
     "Eph": (1109, "1109/7/Ephesians-transcriptions.zip"),
     "2Thess": (510, "510/1/transcriptions.zip"),
@@ -257,7 +256,7 @@ def convert():
               f"{' '.join(counts['in CNTR']) or 'none'}; non-commercial {' '.join(counts['non-commercial']) or 'none'}")
     meta = {
         "id": "igntp-transcriptions", "type": "manuscript", "lang": "grc",
-        "name": "Greek manuscripts of Galatians, Ephesians and 2 Thessalonians, verse by verse", "short": "Paul mss",
+        "name": "Greek manuscripts of Romans, Galatians, Ephesians and 2 Thessalonians, verse by verse", "short": "Paul mss",
         "order": 1,
         "description": f"What {len(sigla)} more Greek manuscripts read, most of them later than those under Early manuscripts, as "
                        "transcribed for the International Greek New Testament Project and the University of Birmingham. P numbers are "
@@ -269,7 +268,7 @@ def convert():
                        "published by the University of Birmingham (edata.bham.ac.uk), CC BY 4.0; some began as transcriptions of the "
                        "Institut für Neutestamentliche Textforschung. Changed here: the markup is shown as editorial signs, and page, "
                        "column and line breaks, titles, margins and notes are left out.",
-        "source_url": f"{SITE}/{SETS['Gal'][0]}/",
+        "source_url": f"{SITE}/{SETS['Rom'][0]}/",
         "links": [{"name": "The transcription files (University of Birmingham)", "url": f"{SITE}/{number}/", "books": [book]}
                   for book, (number, _) in SETS.items()],
     }

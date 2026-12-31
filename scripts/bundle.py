@@ -4,7 +4,8 @@ A Cloudflare Worker holds at most 20,000 files. For every data/<dir>/<id>/ folde
 for byte, into data/<dir>/<id>/_b/NNN.json (plain JSON members) or NNN.bin (gzipped members), and writes
 data/<dir>/<id>/_bundles.json:  {"b": [[name, hash]], "f": {original path: [bundle, offset, length]}}.
 site/js/core/bundles.js reads it, so the app keeps asking for the original paths. Files that are large already, or have no
-neighbour to share a bundle with, stay where they are and are not listed.
+neighbour to share a bundle with, stay where they are and are not listed. So does everything a word lookup reads
+(LOOKUPS below).
 
 The targets are on-disk bytes. A reader downloads a whole bundle to read one member, so they are kept moderate: plain JSON
 is compressed in transit, gzipped members are not.
@@ -15,6 +16,9 @@ import re
 
 PLAIN_TARGET, PACKED_TARGET = 600_000, 256_000
 KINDS = (".json.gz", ".json", ".geojson")
+# What a tap on a word reads stays one file each, so that a reader downloads that entry and not its neighbours too.
+# The Wiktionary word lists (words/) are bundled all the same: unbundled they would pass the file limit.
+LOOKUPS = {"lex", "lexica", "dict", "syntax"}
 
 
 def _natural(rel):
@@ -74,6 +78,8 @@ def bundle(out, items):
     for item in items:
         dirs, h = [], hashlib.sha1(str(item.get("h")).encode())
         for folder in sorted(out.glob(f"*/{item['id']}")):
+            if folder.parent.name in LOOKUPS:
+                continue
             index = bundle_folder(folder)
             if index:
                 dirs.append(folder.parent.name)

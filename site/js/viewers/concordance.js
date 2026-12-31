@@ -130,8 +130,26 @@ export function createSearch(ctx) {
     }
     const hits = []; // { b, c, v, verse, at: [word indexes] }
     const failed = [];
-    for (let i = 0; i < wanted.length; i += 6) {
-      const batch = await Promise.all(wanted.slice(i, i + 6).map(async (b) => [b, await getBook(it.id, b)]));
+    // The first verses are listed as soon as a book has them; the counts need every book, and follow. The first book is
+    // read alone, so that nothing else shares its download.
+    const status = el('p', { class: 'muted', role: 'status' }, tr('Searching…'));
+    const list = el('ul', { class: 'hits' });
+    out.replaceChildren(status, list);
+    const native = await getNative(it.id);
+    let drawn = 0; // verses put in the list
+    let drawing = Promise.resolve();
+    const draw = () => {
+      const next = hits.slice(drawn, PAGE);
+      drawn += next.length;
+      if (!next.length) return;
+      drawing = drawing.then(async () => {
+        const rows = await Promise.all(next.map((h) => row(it, native, h)));
+        if (my === seq) list.append(...rows);
+      });
+    };
+    for (let i = 0; i < wanted.length; i += i ? 6 : 1) {
+      const n = i ? 6 : 1;
+      const batch = await Promise.all(wanted.slice(i, i + n).map(async (b) => [b, await getBook(it.id, b)]));
       if (my !== seq) return undefined;
       for (const [b, book] of batch) {
         if (!book) { failed.push(b); continue; }
@@ -142,9 +160,12 @@ export function createSearch(ctx) {
           });
         }
       }
-      say(tr('Searching… {0} of {1} books', Math.min(i + 6, wanted.length), wanted.length));
+      status.textContent = tr('Searching… {0} of {1} books', Math.min(i + n, wanted.length), wanted.length);
+      draw();
     }
-    return report(my, it, hits, { lemmas, failed, label: describeQuery(q, near) });
+    await drawing;
+    if (my !== seq) return undefined;
+    return report(my, it, hits, { lemmas, failed, label: describeQuery(q, near), list, drawn });
   }
 
   function describeQuery(q, near) {
@@ -184,7 +205,28 @@ export function createSearch(ctx) {
     return true;
   }
 
-  async function report(my, it, hits, { lemmas, failed, label }) {
+  function marked(text, spans, attrs) {
+    const node = el('span', attrs);
+    let end = 0;
+    for (const [a, z] of spans) { node.append(text.slice(end, a), el('mark', {}, text.slice(a, z))); end = z; }
+    node.append(text.slice(end));
+    return node;
+  }
+  async function row(it, native, h) {
+    const trans = item(transPick.value);
+    const [book, tn] = await Promise.all([trans ? getBook(trans.id, h.b) : null, trans ? getNative(trans.id) : {}]);
+    const s = plain(chapterOf(book, h.c)?.[h.v - 1]);
+    // only the text the renderings were read from can have them marked
+    const at = trans?.id === RENDER_TEXT && h.words ? new Set(h.words.filter(Boolean).map((w) => w.at)) : new Set();
+    const spans = [...s.matchAll(ENGLISH_WORD)].flatMap((m, i) => (at.has(i) ? [[m.index, m.index + m[0].length]] : []));
+    const own = ownNumbers(tn, h.b, h.c, h.v);
+    return el('li', {},
+      el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b: h.b, c: h.c, v: h.v }) }, numbered(native, h)),
+      ' ', marked(plain(h.verse), tokenRanges(h.verse, ((set) => (t) => set.has(t))(new Set(h.at.map((i) => h.verse[i])))), { class: 'rt orig-line', translate: 'no', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' }),
+      el('span', { class: 'hit' }, el('span', { class: 'tag' }, trans ? `${trans.short}${own ? ` ${own}` : ''}` : ''), s ? marked(s, spans, { class: 'rt', translate: 'no', lang: htmlLang(trans), dir: textDir(isRtl(trans.lang, trans.script)) }) : el('span', { class: 'muted' }, tr('(not in this text)'))),
+      el('span', { class: 'hit muted' }, ...h.at.flatMap((i, k) => [k ? '; ' : '', el('span', { translate: 'no' }, h.verse[i][0].replace(/^[^\p{L}]+|[^\p{L}\p{M}’]+$/gu, '')), `: ${describe(h.verse[i][3], it.lang)}`])));
+  }
+  async function report(my, it, hits, { lemmas, failed, label, list, drawn }) {
     const total = hits.reduce((n, h) => n + h.at.length, 0);
     const where = scope.selectedOptions[0]?.textContent || '';
     const summary = el('p', { class: 'summary', role: 'status', tabindex: -1 },
@@ -194,14 +236,13 @@ export function createSearch(ctx) {
     const byBook = el('div', {});
     const byWord = el('div', {}, el('p', { class: 'muted' }, tr('Working out English renderings…')));
     const tools = el('div', { class: 'row' });
-    const list = el('ul', { class: 'hits' });
     const more = el('div', { class: 'row' });
     out.replaceChildren(summary, warn, byBook, byWord, tools, list, more);
     const native = await getNative(it.id);
     if (my !== seq) return;
 
     const only = { b: '', w: '' };
-    let shown = 0;
+    let shown = drawn; // the rows already in the list, from the search
     let groups = null; // rendering key -> { label, n }
     const keyOf = (w) => (w ? w.w.toLowerCase().replace(/(’s|'s)$/, '') : NONE);
     // the hits under the chosen book and rendering, each with only the matched words that belong
@@ -212,34 +253,16 @@ export function createSearch(ctx) {
       return keep.length ? [{ ...h, at: keep.map((k) => h.at[k]), words: keep.map((k) => h.words[k]) }] : [];
     });
 
-    function marked(text, spans, attrs) {
-      const node = el('span', attrs);
-      let end = 0;
-      for (const [a, z] of spans) { node.append(text.slice(end, a), el('mark', {}, text.slice(a, z))); end = z; }
-      node.append(text.slice(end));
-      return node;
-    }
-    async function row(h) {
-      const trans = item(transPick.value);
-      const [book, tn] = await Promise.all([trans ? getBook(trans.id, h.b) : null, trans ? getNative(trans.id) : {}]);
-      const s = plain(chapterOf(book, h.c)?.[h.v - 1]);
-      // only the text the renderings were read from can have them marked
-      const at = trans?.id === RENDER_TEXT && h.words ? new Set(h.words.filter(Boolean).map((w) => w.at)) : new Set();
-      const spans = [...s.matchAll(ENGLISH_WORD)].flatMap((m, i) => (at.has(i) ? [[m.index, m.index + m[0].length]] : []));
-      const own = ownNumbers(tn, h.b, h.c, h.v);
-      return el('li', {},
-        el('button', { class: 'link', type: 'button', onclick: () => ctx.goto({ b: h.b, c: h.c, v: h.v }) }, numbered(native, h)),
-        ' ', marked(plain(h.verse), tokenRanges(h.verse, ((set) => (t) => set.has(t))(new Set(h.at.map((i) => h.verse[i])))), { class: 'rt orig-line', translate: 'no', lang: htmlLang(it), dir: isRtl(it.lang, it.script) ? 'rtl' : 'ltr' }),
-        el('span', { class: 'hit' }, el('span', { class: 'tag' }, trans ? `${trans.short}${own ? ` ${own}` : ''}` : ''), s ? marked(s, spans, { class: 'rt', translate: 'no', lang: htmlLang(trans), dir: textDir(isRtl(trans.lang, trans.script)) }) : el('span', { class: 'muted' }, tr('(not in this text)'))),
-        el('span', { class: 'hit muted' }, ...h.at.flatMap((i, k) => [k ? '; ' : '', el('span', { translate: 'no' }, h.verse[i][0].replace(/^[^\p{L}]+|[^\p{L}\p{M}’]+$/gu, '')), `: ${describe(h.verse[i][3], it.lang)}`])));
-    }
     async function page() {
       const all = chosen();
       const next = all.slice(shown, shown + PAGE);
       shown += next.length;
-      const rows = await Promise.all(next.map(row));
+      const rows = await Promise.all(next.map((h) => row(it, native, h)));
       if (my !== seq) return;
       list.append(...rows);
+      foot(all);
+    }
+    function foot(all) {
       more.replaceChildren(...(all.length > shown ? [el('button', { class: 'btn', type: 'button', onclick: page }, tr('Show {0} more of {1} verses', count(Math.min(PAGE, all.length - shown)), count(all.length - shown)))] : []));
     }
     function redraw() {
@@ -297,7 +320,7 @@ export function createSearch(ctx) {
 
     paintCounts();
     paintTools();
-    page();
+    foot(chosen()); // the search has already listed the first verses
     summary.focus({ preventScroll: true });
     if (!(await renderings(it, hits)) || my !== seq) { byWord.replaceChildren(); return; }
     groups = new Map();

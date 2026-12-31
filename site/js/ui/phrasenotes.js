@@ -1,7 +1,7 @@
 // What a tapped word's phrase means: the translators' note on the phrase it belongs to, and the old sense of a word of the
 // King James Version. Both are published works that the library holds; nothing here is written by the site.
 import { el } from '../core/dom.js';
-import { item, itemsOf, getChapter, getNotes, getArticles, getOldWords, originalFor } from '../core/data.js';
+import { item, itemsOf, getChapter, getNotes, getArticleTitles, getOldWords, originalFor } from '../core/data.js';
 import { baseLang } from '../core/lang.js';
 import { isTokens } from '../core/text.js';
 import { parseOsis } from '../core/refs.js';
@@ -42,7 +42,7 @@ async function phrase(w, go) {
   const all = (label) => el('p', {}, el('button', { class: 'link', type: 'button', onclick: () => open() }, label));
   if (!best) return entries.some((x) => rank(x.entry) === 1) ? [all(tr('Notes on the phrases of this verse'))] : [];
   const lib = itemsOf('notes').find((i) => i.kind === 'articles');
-  const articles = lib ? await getArticles(lib.id).catch(() => null) : null;
+  const articles = lib ? await getArticleTitles(lib.id).catch(() => null) : null; // a link here needs only the heading
   const key = articleOf(best.entry);
   const title = articles?.[key]?.title;
   const r = renderer({ goto: go.goto }, { b: ref.b, c: best.chapter }, (article) => open({ article }), articles, best.entry.l);

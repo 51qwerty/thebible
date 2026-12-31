@@ -1,6 +1,6 @@
 import { $, el, iconButton, copy, toast } from './core/dom.js';
 import * as bus from './core/bus.js';
-import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero, getBook, getBackground } from './core/data.js';
+import { loadManifest, item as dataItem, itemsOf, lexicon, isText, hasZero, getBook, getBackground, getGuide } from './core/data.js';
 import { setBooks, setBookNames, books, parseRef, fmtRef, step, validChapter } from './core/refs.js';
 import { load, save, hasSaved, toHash, fromHash, KEY as WS_KEY } from './core/state.js';
 import { sameChapter, samePassage, remember, topVerse, scrollToVerse } from './core/place.js';
@@ -473,6 +473,7 @@ function welcome() {
       if (uidv) focusPane(uidv);
     },
     onFind: showBooks,
+    onNew: dataItem('find-help') ? showNewReader : null,
     onSmaller: () => resize(-0.1),
     onBigger: () => resize(0.1),
     onHelp: showHelp,
@@ -482,6 +483,23 @@ function welcome() {
     onSermons: opener(dataItem('spurgeon')),
     onMaps: opener(itemsOf('map')[0]),
   }));
+}
+
+// "New to the Bible?": the topic page "Coming to Christ", John, Open Bible Stories and the gospel books of the Library.
+async function showNewReader() {
+  const done = (fn) => () => { closeOverlay(); settled(fn); };
+  const help = itemsOf('guide').find((i) => i.help);
+  const topic = help && (await getGuide(help.id).catch(() => null))?.pages.find((p) => p.title === 'Coming to Christ');
+  const all = itemsOf('guide').filter((i) => i.id.startsWith('book-obs-'));
+  const stories = mineFirst(all).find(isMine) || all.find((i) => i.id === 'book-obs-en');
+  const gospel = ['ccel-spurgeon-all-of-grace', 'book-spurgeon-wicket-gate', 'ccel-bonar-way-of-peace', 'ccel-baxter-unconverted'].map((id) => itemsOf('guide').find((i) => i.id === id)).filter(Boolean);
+  const row = (label, fn) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: done(fn) }, label));
+  noteTop();
+  showSheet(tr('New to the Bible?'), el('ul', { class: 'plist' },
+    topic ? row(topic.title, () => { if (open(help.id)) bus.emit('guide:open', { item: help.id, page: topic.id }); }) : null,
+    row(tr('Read a Gospel'), () => { const uidv = setPassage({ b: 'John', c: 1 }) || readingPane()?.pane.uid; if (uidv) focusPane(uidv); }),
+    stories ? row(stories.name, () => open(stories.id)) : null,
+    ...gospel.map((i) => row(i.name, () => open(i.id)))));
 }
 
 // ---- dialogs -----------------------------------------------------------------------------------------------
@@ -529,6 +547,7 @@ async function showFound(typed) {
       if (isPhone()) bus.emit('bibleOptions');
     }),
     topic: (t) => done(() => { if (open(t.item)) bus.emit('guide:open', t); }),
+    passage: (r) => done(() => setPassage(r)),
     entry: (d) => done(() => { if (open(d.item)) bus.emit('dictAt', d); }),
     work: (id) => done(() => open(id)),
   }));

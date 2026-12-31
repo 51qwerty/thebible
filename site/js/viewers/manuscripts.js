@@ -1,5 +1,7 @@
 import { el } from '../core/dom.js';
 import * as bus from '../core/bus.js';
+import { getSigla, own } from '../ui/connections.js';
+import { eraYear } from '../core/people.js';
 import { item, itemsOf, getChapter, getImages, getReadings } from '../core/data.js';
 import { bookOf } from '../core/refs.js';
 import { MAQAF, isTokens, plain } from '../core/text.js';
@@ -194,6 +196,22 @@ function card(ctx) {
     }, 350);
   }
 
+  // Under the transcriptions: the name and date the timeline gives for each manuscript shown, where it has one.
+  function named(data, verses) {
+    const box = el('details', { class: 'entry sigla', hidden: true }, el('summary', {}, tr('Names and dates of these manuscripts')));
+    getSigla().then((sigla) => {
+      const here = [...new Set(verses.flatMap((k) => data[k].map(([siglum]) => siglum)))].filter((s) => sigla?.[s]);
+      if (!here.length) return;
+      const year = (y) => { const [n, bc] = eraYear(y); return bc ? tr('{0} BC', n) : tr('AD {0}', n); };
+      box.append(el('dl', { class: 'cmp-signs' }, ...here.flatMap((s) => {
+        const [name, y, end, source] = sigla[s];
+        return [el('dt', {}, s), el('dd', {}, own(name), ` · ${end ? `${year(y)} – ${year(end)}` : year(y)}`, source ? el('span', { class: 'muted' }, ' · ', tr('Source:'), ' ', own(source)) : null)];
+      })));
+      box.hidden = false;
+    });
+    return box;
+  }
+
   function figure(i) {
     return el('figure', {},
       el('a', { href: i.url, target: '_blank', rel: 'noopener noreferrer' }, el('img', { src: i.thumb || i.url, alt: i.label || it.name, loading: 'lazy', referrerpolicy: 'no-referrer' })),
@@ -220,6 +238,7 @@ function card(ctx) {
     return [
       el('details', { class: 'entry' }, el('summary', {}, tr('What the signs mean')),
         el('dl', { class: 'cmp-signs' }, ...SIGNS_MS.flatMap(([sign, meaning]) => [el('dt', {}, tr(sign)), el('dd', {}, tr(meaning))]))),
+      named(data, verses),
       ...verses.map((k) => el('div', { class: 'verse', dataset: { v: k.split('.')[1] } }, el('span', { class: 'num' }, k.split('.')[1]),
         el('div', { class: 'lines' }, ...data[k].map(([siglum, text]) => el('p', { class: 'line', lang: 'grc', dir: textDir(false) }, el('span', { class: 'tag' }, siglum), text))))),
     ];

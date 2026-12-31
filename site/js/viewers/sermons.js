@@ -37,6 +37,12 @@ export async function sermonsOn(it, r) {
   return [...new Set(entries.filter(([, c, v, ec, ve]) => c * 1000 + v <= qe && (ec * 1000 + (ve || 999)) >= qs).map((e) => e[0]))];
 }
 
+// [id, title, passage as printed] of each of these sermons, in the collection's order.
+export async function sermonTitles(it, ids) {
+  const want = new Set(ids);
+  return (await file(it, 'index.json.gz')).list.filter((r) => want.has(r[0])).map((r) => [r[0], r[1], r[3] || '']);
+}
+
 // Markdown the edition keeps in the text: *emphasis*, **strong**, and a backslash before a character.
 const inline = (s) => s.split(/(\*{1,2}[^*\n]+\*{1,2})/).map((t) => {
   const m = /^(\*{1,2})([^*]+)\1$/.exec(t);
@@ -148,7 +154,11 @@ export default {
     const here = () => { const p = ctx.passage(); limit({ b: p.b, c: p.c, ...(p.v ? { v: p.v, ...(p.ve ? { ve: p.ve } : {}) } : {}) }); };
 
     const un = bus.on('sermonsAt', (r) => { if (r.id === it.id) { followBox.checked = follow = false; limit({ b: r.b, c: r.c, ...(r.v ? { v: r.v } : {}) }); } });
+    // a sermon chosen in another list (ui/connections.js); it may have been chosen before this panel existed
+    const wanted = (t) => { if (t && !t.done && t.id === it.id) { t.done = true; read(t.sermon); } };
+    const unRead = bus.on('sermonRead', wanted);
     list();
-    return { refresh: () => { if (follow) here(); }, destroy: un };
+    wanted(bus.last('sermonRead'));
+    return { refresh: () => { if (follow) here(); }, destroy: () => { un(); unRead(); } };
   },
 };

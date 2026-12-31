@@ -354,6 +354,8 @@ export default {
       reveal();
     }
 
+    const unShow = bus.on('timeline:show', (t) => { const e = t.item === item.id && byId?.get(t.id); if (e) select(e, true); });
+
     getTimeline(item.id).then(async (rows) => {
       if (rows.some((e) => e.a)) sources = await getTimelineSources(item.id).catch(() => ({}));
       if (gone) return;
@@ -378,7 +380,7 @@ export default {
         markChapter();
         for (const n of nodes.values()) if (n.dataset.id) n.classList.toggle('here', here.has(byId.get(n.dataset.id)));
       },
-      destroy() { gone = true; clearTimeout(saving); cancelAnimationFrame(frame); sizes.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', drop); },
+      destroy() { gone = true; unShow(); clearTimeout(saving); cancelAnimationFrame(frame); sizes.disconnect(); window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', drop); },
     };
   },
 };

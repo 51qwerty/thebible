@@ -20,6 +20,7 @@ from pathlib import Path
 
 from canon import APOCRYPHA, NAMES, OT, ORDER
 import checks
+import connections
 import cleanup
 import originals
 import textnotes
@@ -603,6 +604,8 @@ def build_guide(m):
     """Pages to read (topics, creeds, daily readings): a contents list, and the pages in the files they name."""
     h, parts = hashlib.sha1(), collections.defaultdict(dict)
     guide = json.loads((m["_dir"] / "guide.json").read_text(encoding="utf-8"))
+    if m["id"].startswith("book-obs-") and (CONTENT / "guide" / "book-obs-en" / "guide.json").exists():
+        connections.story_links(guide["pages"], json.loads((CONTENT / "guide" / "book-obs-en" / "guide.json").read_text(encoding="utf-8"))["pages"])
     for page in guide["pages"]:
         parts[page["part"]][page["id"]] = page.pop("blocks")
     dump(OUT / "guide" / m["id"] / "index.json", guide, h)
@@ -1241,7 +1244,9 @@ def main(argv=None):
         sys.exit(f"--data-base must be an https address ending with /, got {base!r}")
     if args.bundle and not ERR:  # after the checks, which read the files one by one
         bundle(OUT, [r for _, r in built])
-    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
+    joined = connections.build(OUT, CONTENT, ROOT / "sources", built)
+    ALL.update(joined.encode())
+    dump(OUT / "manifest.json", {"build": ALL.hexdigest()[:8], "connections": joined, **({"dataBase": base} if base else {}), "books": books, "items": [r for _, r in built]})
     write_shell()
 
     files = sorted(((p.stat().st_size, p) for p in OUT.rglob("*") if p.is_file()), reverse=True) if OUT.exists() else []

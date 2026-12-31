@@ -165,8 +165,10 @@ export default {
       }
     }
     // Another panel (the timeline) opens a book of a work, and a division of it: { item, w, b, c }.
-    const un = bus.on('background:open', (t) => { if (t.item === it.id) { Object.assign(at, { w: t.w, l: 'en', b: t.b }); load(t.c); } });
-    load();
+    // It may have been asked for before this panel existed.
+    const wanted = (t) => { if (!t || t.done || t.item !== it.id) return false; t.done = true; Object.assign(at, { w: t.w, l: 'en', b: t.b }); load(t.c); return true; };
+    const un = bus.on('background:open', wanted);
+    if (!wanted(bus.last('background:open'))) load();
     return { refresh() {}, destroy: () => { seq++; un(); } };
   },
 };

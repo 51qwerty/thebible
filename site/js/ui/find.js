@@ -1,9 +1,10 @@
 // What the top box offers when the words typed are not a passage: a search of the Bible, the topic pages, dictionary and
 // topical entries, and works in the Library whose name matches. Only titles the site already has are listed.
 import { el, norm } from '../core/dom.js';
-import { manifest, itemsOf, item, getGuide, getDictionary, dictionaryIndex } from '../core/data.js';
+import { manifest, itemsOf, item, getGuide, getDictionary, dictionaryIndex, getJoined } from '../core/data.js';
 import { subject } from '../viewers/reader.js';
 import { tr } from '../core/i18n.js';
+import { fmtRef, parseOsis } from '../core/refs.js';
 
 // The topical books and Bible dictionaries looked in, those that answer a subject first.
 const BOOKS = ['nave', 'torrey', 'easton', 'smith'];
@@ -30,7 +31,7 @@ async function topics(q) {
 }
 
 // { item, title, key } for each book that has an entry under these words.
-async function entries(q) {
+export async function entries(q) {
   const found = await Promise.all(BOOKS.map(async (id) => {
     const it = item(id);
     if (!it) return null;
@@ -49,10 +50,16 @@ async function entries(q) {
 
 const works = (q) => manifest().items.filter((i) => (i.book || i.type === 'guide' || i.type === 'background') && fits(i.name, q)).slice(0, LIMIT);
 
-// `on` gives what each choice does: on.bible(q), on.topic(t), on.entry(e) and on.work(id) each return a click handler.
+// The Berean Standard Bible's section headings that hold every word.
+async function headed(q) {
+  if (words(q).join('').length < 4) return [];
+  return ((await getJoined('headings')) || []).filter(([heading]) => fits(heading, q)).slice(0, LIMIT);
+}
+
+// `on` gives what each choice does: on.bible(q), on.topic(t), on.entry(e), on.passage(ref) and on.work(id) each return a click handler.
 export async function findPanel(typed, on) {
   const q = subject(typed) || norm(typed).trim();
-  const [pages, found] = await Promise.all([topics(q), entries(q)]);
+  const [pages, found, stories] = await Promise.all([topics(q), entries(q), headed(q)]);
   const books = works(q);
   const row = (label, fn) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: fn }, label));
   const part = (title, rows) => (rows.length ? el('section', {}, el('h3', {}, title), el('ul', { class: 'plist' }, ...rows)) : null);
@@ -61,6 +68,7 @@ export async function findPanel(typed, on) {
     el('p', {}, el('button', { class: 'btn', type: 'button', onclick: on.bible(q) }, tr('Search the Bible for “{0}”', q))),
     ...[
       part(tr('Topics'), pages.map((t) => row(t.title, on.topic(t)))),
+      part(tr('Stories and sections'), stories.map(([heading, at]) => row(`${heading} · ${fmtRef(parseOsis(at))}`, on.passage(parseOsis(at))))),
       part(tr('Dictionaries and topical books'), found.map((d) => row(`${d.title} · ${item(d.item).short || item(d.item).name}`, on.entry(d)))),
       part(tr('In the Library'), books.map((i) => row(i.name, on.work(i.id)))),
     ].filter(Boolean));

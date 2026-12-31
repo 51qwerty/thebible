@@ -27,6 +27,8 @@ function getJSON(url) {
 
 export async function loadManifest() { M = await getJSON('data/manifest.json'); BASE = typeof M.dataBase === 'string' ? M.dataBase : ''; return M; }
 export const manifest = () => M;
+// What joins one part of the site to another (scripts/connections.py): null where the build has nothing.
+export const getJoined = (name) => (M.connections ? getPacked(dataUrl(`data/connections/${name}.json.gz?v=${M.connections}`)).catch(() => null) : Promise.resolve(null));
 useItems((id) => M?.items.find((i) => i.id === id));
 export const item = (id) => M.items.find((i) => i.id === id);
 export const itemsOf = (...types) => M.items.filter((i) => types.includes(i.type));

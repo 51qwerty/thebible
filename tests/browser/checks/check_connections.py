@@ -44,15 +44,23 @@ def sermons(site):
     expect(site.pane("sermon").locator("article.sermon h2")).to_be_visible()
 
 
-@check("A verse leads to its people, its events and its manuscripts")
-def verse(site):
+@check("A verse offers its manuscripts")
+def verse_manuscripts(site):
     box = menu(site, "John.3.16")
     expect(item(box, r"^Manuscripts \(\d+\)")).to_be_visible()
-    box = menu(site, "Gen.12.1")
+
+
+@check("A verse leads to the people in it")
+def verse_people(site):
+    box = menu(site, "Gen.12.4")
     item(box, r"^People in this verse \(\d+\)").click()
     box.get_by_role("menuitem").nth(1).click()
     site.study_full()
-    expect(site.pane("people").locator("h2")).to_be_visible()
+    expect(site.pane("people").locator("h3", has_text="Family tree")).to_be_visible()
+
+
+@check("A verse leads to its events on the timeline")
+def verse_events(site):
     box = menu(site, "Gen.12.4")
     item(box, r"^On the timeline \(\d+\)").click()
     box.get_by_role("menuitem").nth(1).click()
@@ -74,7 +82,7 @@ def sigla(site):
 def story(site):
     site.open("#John.3.16&o=kjv")
     site.go_to("prodigal son")
-    site.page.locator("dialog .found button", has_text="Prodigal Son").first.click()
+    site.page.locator("dialog .found button", has_text="The Parable of the Prodigal Son").first.click()
     expect(site.verse("Luke.15.11")).to_be_visible()
 
 
@@ -83,8 +91,8 @@ def obs(site):
     site.open("#John.3.16&o=book-obs-es")
     site.study_full()
     pane = site.pane("guide")
-    pane.get_by_role("button", name=re.compile("Next|Siguiente")).click()
-    pane.get_by_role("button", name=re.compile("Next|Siguiente")).click()
+    for _ in range(3):  # the title page, the introduction, the first story
+        pane.get_by_role("button", name=re.compile("Next|Siguiente")).click()
     pane.get_by_role("button", name=re.compile(r"1-2$")).click()
     expect(site.verse("Gen.1.1")).to_be_visible()
 

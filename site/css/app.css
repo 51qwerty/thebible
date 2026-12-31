@@ -341,6 +341,10 @@ body:has(#back) .selbar { bottom: 4.5rem; }
 .field input, .field select { min-width: 0; max-width: 100%; }
 .wsearch summary { cursor: pointer; font-size: calc(.9rem * var(--size)); }
 .found .hits li { border-top: 1px solid var(--rule); padding-top: .4rem; }
+/* lists of places that cite or retell: one column, titles read from the start of the line */
+dialog.joined { max-width: min(36rem, 92vw); max-height: 85vh; overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--rule); border-radius: 10px; }
+dialog.joined .plist { columns: 1; } dialog.joined li { margin: .5rem 0; line-height: 1.4; }
+dialog.joined .link, .found .link { text-align: start; }
 .orig-line { font-size: calc(1.15rem * var(--size)); } .orig-line[lang=he] { font-family: var(--hebrew); display: block; } .orig-line[lang=grc] { font-family: var(--greek); }
 .arc { display: inline-block; font: 600 calc(.68rem * var(--size)) var(--sans); color: var(--muted); border: 1px dashed var(--muted); border-radius: 4px; padding: 0 .3rem; margin-inline-end: .4rem; align-self: center; direction: ltr; unicode-bidi: isolate; }
 .cell.aramaic { border-style: dashed; }

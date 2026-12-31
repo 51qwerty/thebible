@@ -98,6 +98,46 @@ class Planted(unittest.TestCase):
         self.assertEqual(b"".join(pieces), b"".join(rows))
         self.assertTrue(all(x.endswith(b"\n") for x in pieces if x))
 
+    def test_folder_with_cut_and_damaged_files(self):
+        """The folder is named on the command line: every later piece goes with its first, and nothing stops the scan."""
+        packed = gzip.compress(b"".join(f'{{"n": {i}, "t": "{ORDER if i == 900 else i * i}"}}\n'.encode() for i in range(1000)))
+        third = len(packed) // 3 + 1
+        with tempfile.TemporaryDirectory() as d:
+            folder = Path(d) / "sources" / "wiktionary"
+            folder.mkdir(parents=True)
+            for i in range(3):
+                (folder / f"fi.{i}.jsonl.gz").write_bytes(packed[i * third:(i + 1) * third])
+
+            def run():
+                return subprocess.run([sys.executable, ROOT / "scripts" / "hijack_scan.py", "--root", d, "--jobs", "2", folder],
+                                      capture_output=True, text=True, timeout=60)
+            whole = run()
+            self.assertIn("1 files", whole.stdout)
+            self.assertIn("[order] sources/wiktionary/fi.0.jsonl.gz", whole.stdout)
+            self.assertNotIn("unreadable", whole.stdout)
+            (folder / "sv.2.jsonl.gz").write_bytes(packed[third:])  # its first piece is missing
+            (folder / "de.jsonl.gz").write_bytes(packed[:third])  # cut short
+            (folder / "huge.gz").write_bytes(gzip.compress(bytes(scan.limits.LIMIT + 1), 1))
+            damaged = run()
+            self.assertEqual(damaged.stderr, "")
+            self.assertEqual(damaged.returncode, 1)
+            self.assertIn("[order] sources/wiktionary/fi.0.jsonl.gz", damaged.stdout)
+            for name in ("sv.2.jsonl.gz", "de.jsonl.gz", "huge.gz"):
+                self.assertIn(f"[unreadable] sources/wiktionary/{name}", damaged.stdout)
+
+    def test_big_damaged_file(self):
+        rows = b"".join(f"{i * i * 7919}\n".encode() for i in range(20000))
+        packed = gzip.compress(rows)
+        size, scan.PIECE = scan.PIECE, 1000
+        try:
+            for bad in (packed[:len(packed) // 2], b"not gzip at all" * 1000, packed[:9000] + bytes(500) + packed[9500:]):
+                with tempfile.TemporaryDirectory() as d:
+                    (Path(d) / "x.jsonl.gz").write_bytes(bad)
+                    found = scan.one((Path(d) / "x.jsonl.gz", "sources/x.jsonl.gz", False))[0]
+                self.assertIn("unreadable", {r for r, _, _ in found})
+        finally:
+            scan.PIECE = size
+
     def test_unknown_binary_is_a_finding(self):
         self.caught(bytes(range(256)) * 20, "unreadable")
         self.caught(b"%PDF-1.4 x", "unreadable")

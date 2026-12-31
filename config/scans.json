@@ -944,6 +944,977 @@
    "pictures": [
     119
    ]
+  },
+  {
+   "id": "ryle-old-paths",
+   "title": "Old Paths",
+   "short": "Old Paths",
+   "author": "J. C. Ryle",
+   "year": "1878",
+   "category": "Christian living",
+   "archive_id": "oldpathsbeingpla00ryle",
+   "leaves": [
+    8,
+    538
+   ],
+   "page_offset": 17,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (London: William Hunt, second edition, 1878), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "front_title": "Preface and contents",
+   "chapters": {
+    "18": "I. Inspiration",
+    "57": "II. Our Souls",
+    "81": "III. Few Saved",
+    "110": "IV. Our Hope",
+    "138": "V. Alive or Dead",
+    "167": "VI. Our Sins",
+    "196": "VII. Forgiveness",
+    "228": "VIII. Justification",
+    "256": "IX. The Cross of Christ",
+    "280": "X. The Holy Ghost",
+    "308": "XI. Having the Spirit",
+    "339": "XII. Conversion",
+    "357": "XIII. The Heart",
+    "375": "XIV. Christ’s Invitation",
+    "393": "XV. Faith",
+    "420": "XVI. Repentance",
+    "453": "XVII. Christ’s Power to Save",
+    "475": "XVIII. Election",
+    "493": "XIX. Perseverance",
+    "535": "Note referred to at page 487"
+   },
+   "as_printed": [
+    8
+   ],
+   "image_only": [
+    16
+   ],
+   "skip": [
+    9,
+    17
+   ],
+   "margin_marks": true,
+   "running_heads": [
+    "OLD PATHS",
+    "PREFACE",
+    "INSPIRATION",
+    "OUR SOULS",
+    "FEW SAVED",
+    "OUR HOPE",
+    "ALIVE OR DEAD",
+    "OUR SINS",
+    "FORGIVENESS",
+    "JUSTIFICATION",
+    "THE CROSS OF CHRIST",
+    "THE HOLY GHOST",
+    "HAVING THE SPIRIT",
+    "CONVERSION",
+    "THE HEART",
+    "CHRIST'S INVITATION",
+    "FAITH",
+    "REPENTANCE",
+    "CHRIST'S POWER TO SAVE",
+    "ELECTION",
+    "PERSEVERANCE"
+   ],
+   "no_running_head": [
+    18,
+    57,
+    81,
+    110,
+    138,
+    167,
+    196,
+    228,
+    256,
+    280,
+    308,
+    339,
+    357,
+    375,
+    393,
+    420,
+    453,
+    475,
+    493,
+    8,
+    10,
+    16
+   ],
+   "checked": {
+    "18": {
+     "L,": "I.",
+     "¥ B": ""
+    },
+    "81": {
+     "IL": "III."
+    },
+    "110": {
+     "OUR ROPE!": "OUR HOPE!"
+    },
+    "167": {
+     "VL": "VI."
+    },
+    "219": {
+     "I": ""
+    },
+    "228": {
+     "VIIL": "VIII."
+    },
+    "256": {
+     ": IX.": "IX."
+    },
+    "308": {
+     "XI,": "XI."
+    },
+    "339": {
+     "XII": "XII."
+    },
+    "393": {
+     "XV,": "XV."
+    },
+    "418": {
+     "D 2": ""
+    },
+    "420": {
+     "XVI": "XVI."
+    },
+    "453": {
+     "XVIL": "XVII."
+    },
+    "475": {
+     "XVIIL": "XVIII."
+    },
+    "493": {
+     "PERSEVERANCE,": "PERSEVERANCE."
+    },
+    "514": {
+     "K 2": ""
+    },
+    "530": {
+     "L 2": ""
+    },
+    "196": {
+     "VIi.": "VII."
+    },
+    "280": {
+     "Xi": "X.",
+     "Y": ""
+    },
+    "357": {
+     "XII": "XIII."
+    },
+    "375": {
+     "X1V.": "XIV."
+    }
+   }
+  },
+  {
+   "id": "orr-resurrection",
+   "title": "The Resurrection of Jesus",
+   "short": "Resurrection of Jesus",
+   "author": "James Orr",
+   "year": "1908",
+   "category": "Evidences",
+   "archive_id": "resurrectionofje00orrj",
+   "leaves": [
+    6,
+    295
+   ],
+   "page_offset": 3,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (London: Hodder and Stoughton, a printing of about 1912), read by software from the Internet Archive's page images. Greek words are often misread. Running heads and page numbers are left out; the index is shown as page images only.",
+   "front_title": "Title page and contents",
+   "chapters": {
+    "12": "I. The Present State of the Question",
+    "36": "II. Its Nature as Miracle",
+    "60": "III. The Gospel Narratives and Critical Solvents",
+    "86": "IV. The Credibility of the Witness: the Burial",
+    "114": "V. Credibility continued: “The Easter Message”",
+    "146": "VI. Credibility continued: the Post-Resurrection Appearances",
+    "176": "VII. The Significance of the Appearances: the Risen Body",
+    "208": "VIII. The Apostolic Church: Visional and Apparitional Theories",
+    "238": "IX. Neo-Babylonian Theories: Jewish and Apocryphal Ideas",
+    "268": "X. Doctrinal Bearings of the Resurrection",
+    "292": "Index"
+   },
+   "as_printed": [
+    6
+   ],
+   "image_only": [
+    8,
+    9,
+    292,
+    293,
+    294,
+    295
+   ],
+   "skip": [
+    7,
+    10,
+    11,
+    34,
+    35,
+    58,
+    59,
+    84,
+    85,
+    112,
+    113,
+    144,
+    145,
+    174,
+    175,
+    206,
+    207,
+    236,
+    237,
+    266,
+    267
+   ],
+   "margin_marks": true,
+   "running_heads": [
+    "AND CRITICAL SOLVENTS",
+    "DOCTRINAL BEARINGS OF",
+    "ITS NATURE AS MIRACLE",
+    "JEWISH AND APOCRYPHAL IDEAS",
+    "NEO-BABYLONIAN THEORIES",
+    "POST-RESURRECTION APPEARANCES",
+    "PRESENT STATE OF THE QUESTION",
+    "SIGNIFICANCE OF APPEARANCES",
+    "THE APOSTOLIC CHURCH",
+    "THE BURIAL",
+    "THE CREDIBILITY OF THE WITNESS",
+    "THE EASTER MESSAGE",
+    "THE GOSPEL NARRATIVES",
+    "THE RESURRECTION",
+    "THE RISEN BODY",
+    "VISIONAL THEORIES",
+    "“THE EASTER MESSAGE"
+   ],
+   "no_running_head": [
+    12,
+    36,
+    60,
+    86,
+    114,
+    146,
+    176,
+    208,
+    238,
+    268,
+    6,
+    8,
+    292
+   ],
+   "checked": {
+    "36": {
+     "IT": "II"
+    },
+    "60": {
+     "ITI": "III"
+    },
+    "120": {
+     "P..33,": "7 P. 32."
+    },
+    "114": {
+     "\\%": "V"
+    }
+   }
+  },
+  {
+   "id": "blunt-undesigned-coincidences",
+   "title": "Undesigned Coincidences in the Writings of the Old and New Testament",
+   "short": "Undesigned Coincidences",
+   "author": "J. J. Blunt",
+   "year": "1851",
+   "category": "Evidences",
+   "archive_id": "undesignedcoinci1851blun",
+   "leaves": [
+    6,
+    366
+   ],
+   "page_offset": 5,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (New York: Robert Carter, 1851), read by software from the Internet Archive's page images. Greek words are often misread. Running heads and page numbers are left out.",
+   "front_title": "Title page and preface",
+   "chapters": {
+    "12": "Part I. The Books of Moses",
+    "42": "Part I, from page 37",
+    "72": "Part I, from page 67",
+    "115": "Part II. The Historical Scriptures",
+    "145": "Part II, from page 140",
+    "175": "Part II, from page 170",
+    "205": "Part II, from page 200",
+    "225": "Part III. The Prophetical Scriptures",
+    "259": "Part IV. The Gospels and Acts",
+    "289": "Part IV, from page 284",
+    "319": "Part IV, from page 314",
+    "334": "Appendix. The Gospels, Acts and Josephus"
+   },
+   "as_printed": [
+    6
+   ],
+   "skip": [
+    7
+   ],
+   "running_heads": [
+    "APPEND. GOSPELS AND ACTS",
+    "PART 1. BOOKS OF MOSES",
+    "PART 1I. HISTORICAL SCRIPTURES",
+    "PART 1V. GOSPELS AND ACTS",
+    "PART I. BOOKS OF MOSES",
+    "PART II. HISTORICAL SCRIPTURES",
+    "PART III. PROPHETICAL SCRIPTURES",
+    "PART IIL HISTORICAL SCRIPTURES",
+    "PART IV. GOSPELS AND ACTS",
+    "THE VERACITY OF THE APPEND",
+    "THE VERACITY OF THE PART",
+    "THE VERACITY OF THE PART 1V",
+    "THE VERACITY OF THE PART I",
+    "THE VERACITY OF THE PART II",
+    "THE VERACITY OF THE PART III",
+    "THE VERACITY OF THE PART IV"
+   ],
+   "no_running_head": [
+    6,
+    8,
+    12,
+    115,
+    225,
+    259,
+    334
+   ],
+   "checked": {
+    "12": {
+     "PART IL": "PART I."
+    },
+    "40": {
+     "IL": "II."
+    },
+    "42": {
+     "IIL": "III."
+    },
+    "50": {
+     "VIL": "VII."
+    },
+    "53": {
+     "VIIL Ants": "VIII.",
+     "i.": "",
+     "LR : wy 3. 2 ~ \" Fh 5.": ""
+    },
+    "72": {
+     "X1iV.": "XIV."
+    },
+    "80": {
+     "Wy XVI": "XVI."
+    },
+    "88": {
+     "XIiX.": "XIX.",
+     "Me YE": ""
+    },
+    "95": {
+     "XXII.": "XXI."
+    },
+    "115": {
+     "PART IL": "PART II."
+    },
+    "125": {
+     "1V.": "IV."
+    },
+    "132": {
+     "V3.": "VI.",
+     "oT": ""
+    },
+    "161": {
+     "X11:": "XI."
+    },
+    "171": {
+     "X1y.": "XIV."
+    },
+    "192": {
+     "X¥yVda,": "XVI."
+    },
+    "198": {
+     "XIX. -": "XIX."
+    },
+    "205": {
+     "XXII.": "XXI."
+    },
+    "210": {
+     "XX1V.": "XXIV.",
+     "PART II. HISTORICAL SCRIPTURES. y 205": "",
+     "Rl": ""
+    },
+    "213": {
+     "XXV. ‘": "XXV.",
+     "*": ""
+    },
+    "217": {
+     "\\ XXVL": "XXVI."
+    },
+    "219": {
+     "XXVIII.": "XXVII."
+    },
+    "220": {
+     "XXVIII": "XXVIII."
+    },
+    "225": {
+     "PART 111": "PART III."
+    },
+    "230": {
+     "N II.": "II."
+    },
+    "233": {
+     "ITI.": "III."
+    },
+    "243": {
+     "V:": "V.",
+     "od": "",
+     "3": ""
+    },
+    "259": {
+     "t ’ X.Y": ""
+    },
+    "267": {
+     "I1EL.": "III."
+    },
+    "270": {
+     "\\ V.": "V."
+    },
+    "272": {
+     "V1.": "VI."
+    },
+    "273": {
+     "Vil].": "VIII."
+    },
+    "281": {
+     "X1V.": "XIV.",
+     "ve a": "",
+     "bly »": "",
+     ". &": "",
+     "’": ""
+    },
+    "286": {
+     "XV. i": "XVI."
+    },
+    "287": {
+     "Xy¥IT.": "XVII."
+    },
+    "290": {
+     "4 XVIII.": "XVIII."
+    },
+    "293": {
+     "XX1.": "XXI."
+    },
+    "297": {
+     "XXIV,": "XXIV.",
+     "v": "",
+     "*": "",
+     "-": "",
+     ".": ""
+    },
+    "301": {
+     "XXXVI": "XXVI."
+    },
+    "304": {
+     "XXVIII.": "XXVII."
+    },
+    "308": {
+     "Y.": "",
+     "»,": ""
+    },
+    "311": {
+     "BX XIX": "XXIX."
+    },
+    "316": {
+     "XXXII.": "XXXI."
+    },
+    "329": {
+     "XXXFIX.": "XXXIX."
+    },
+    "345": {
+     "VY.": "V."
+    },
+    "353": {
+     "XY,": "XII."
+    },
+    "354": {
+     "XIIL": "XIII."
+    },
+    "357": {
+     "XY.": "XV."
+    },
+    "358": {
+     "XV.": "XVI."
+    },
+    "363": {
+     "xX.": "XX.",
+     "X XT.": "XXI."
+    },
+    "168": {
+     "PART IL srerodiest SCRIPTURES. 163": "",
+     "¥ w »": "",
+     "yw": ""
+    },
+    "216": {
+     "PART II. HISTORICAL SCRIPTURES. a": "",
+     "eo": ""
+    },
+    "258": {
+     "PART III PROPHETICAL SCRIPTURES. 23 4°": "",
+     "#": ""
+    },
+    "260": {
+     "PART IV. THE GOSPELS AND ACTS. £ % 255": "",
+     "#": ""
+    },
+    "15": {
+     "wig": ""
+    },
+    "16": {
+     "oo\"": ""
+    },
+    "19": {
+     "53.": ""
+    },
+    "23": {
+     "a": ""
+    },
+    "33": {
+     "hea": ""
+    },
+    "35": {
+     ".": "",
+     "a": ""
+    },
+    "64": {
+     "he": ""
+    },
+    "69": {
+     "|": "",
+     "-": "",
+     "54 4 \"": ""
+    },
+    "73": {
+     "-": ""
+    },
+    "75": {
+     "A": ""
+    },
+    "76": {
+     "» 5 CS :": ""
+    },
+    "77": {
+     "~": "",
+     ". a": ""
+    },
+    "78": {
+     "-": ""
+    },
+    "83": {
+     "a": "",
+     "wd": "",
+     "Ja": "",
+     "y 4A  «": ""
+    },
+    "85": {
+     "4 . adr. , »": "",
+     "EY or % nis? ¥ h 1 x ‘": "",
+     "a . . . oF * | nlix 0 f x": "",
+     "ors ’ oy rt": "",
+     "yo Fle": "",
+     "ei : ha AL at": "",
+     "vi . he 4": "",
+     "< $8 hog ki b »": ""
+    },
+    "89": {
+     "A": "",
+     "v": ""
+    },
+    "90": {
+     "i": "",
+     "a»": ""
+    },
+    "96": {
+     "a": "",
+     "»": ""
+    },
+    "97": {
+     "5": ""
+    },
+    "99": {
+     "Ld": ""
+    },
+    "100": {
+     "4": "",
+     ":": "",
+     "rs": "",
+     "-": ""
+    },
+    "108": {
+     "pt": ""
+    },
+    "110": {
+     "»": ""
+    },
+    "126": {
+     "n": ""
+    },
+    "127": {
+     "¥.": "",
+     ">": "",
+     "*": ""
+    },
+    "128": {
+     "¥": "",
+     "-": ""
+    },
+    "129": {
+     "re": ""
+    },
+    "130": {
+     "w . . ,": "",
+     "7": "",
+     "’ \" .": ""
+    },
+    "131": {
+     "’ Ln \\": ""
+    },
+    "134": {
+     "~": "",
+     "-~": ""
+    },
+    "165": {
+     "‘= E": ""
+    },
+    "166": {
+     ".": "",
+     "» .": ""
+    },
+    "167": {
+     ",.": ""
+    },
+    "172": {
+     "ww": ""
+    },
+    "175": {
+     "rh": ""
+    },
+    "196": {
+     "”~": "",
+     "!": ""
+    },
+    "209": {
+     "lk": ""
+    },
+    "211": {
+     "A. i": ""
+    },
+    "214": {
+     "a": ""
+    },
+    "241": {
+     ".": "",
+     "al": "",
+     "¥": "",
+     "3": "",
+     "’": "",
+     "52 TR": "",
+     "N": ""
+    },
+    "242": {
+     "THEY.": "",
+     "ET": ""
+    },
+    "245": {
+     "vv 2": ""
+    },
+    "246": {
+     "Poa": ""
+    },
+    "247": {
+     "g": "",
+     ".": ""
+    },
+    "253": {
+     "+o": ""
+    },
+    "263": {
+     "“rr": ""
+    },
+    "275": {
+     "ok": ""
+    },
+    "277": {
+     "a": "",
+     "Bd": ""
+    },
+    "279": {
+     "”": ""
+    },
+    "282": {
+     ". ¥": "",
+     "Lg": "",
+     "*": "",
+     "ze": ""
+    },
+    "284": {
+     "ad": ""
+    },
+    "294": {
+     "»": ""
+    },
+    "295": {
+     "n°": "",
+     "*.": "",
+     "Fa ;": "",
+     "| J": "",
+     "- 2": "",
+     ".": ""
+    },
+    "321": {
+     "y": ""
+    },
+    "324": {
+     "-": ""
+    },
+    "86": {
+     "fay,»": "",
+     "{": "",
+     "Ts": "",
+     "81": "",
+     "We": "",
+     "Na EEX. VIII,": "",
+     "Wile 90 Lod al": ""
+    }
+   },
+   "specks": true
+  },
+  {
+   "id": "ramsay-bearing",
+   "title": "The Bearing of Recent Discovery on the Trustworthiness of the New Testament",
+   "short": "Recent Discovery",
+   "author": "W. M. Ramsay",
+   "year": "1915",
+   "category": "Evidences",
+   "archive_id": "cu31924029303760",
+   "leaves": [
+    8,
+    448
+   ],
+   "page_offset": 15,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (London: Hodder and Stoughton, 1915), read by software from the Internet Archive's page images. Greek words are often misread. Illustrations and the map are not reproduced; running heads and page numbers are left out; the index is shown as page images only.",
+   "front_title": "Title page and preface",
+   "chapters": {
+    "18": "I. Explanation of Method and Order",
+    "22": "II. Introductory Statement",
+    "50": "III. The First Change of Judgment",
+    "68": "IV. Iconium and the Frontier",
+    "80": "V. The Language Spoken at Iconium",
+    "94": "VI. General Impression of Trustworthiness in the Acts",
+    "105": "VII. Trial Scenes in the Acts",
+    "121": "VIII. The Magicians in the Acts of the Apostles",
+    "132": "IX. Simon the Magician",
+    "147": "X. Paul and the Magicians",
+    "155": "XI. The Magi at the Birth of Jesus",
+    "165": "XII. Sergius Paullus and his Relation to Christian Faith",
+    "188": "XIII. “Salvation” as a Pagan and a Christian Term",
+    "193": "XIV. Prayers for Salvation among the Pagans of Asia Minor",
+    "206": "XV. The Imperial Salvation",
+    "214": "XVI. Trustworthiness of the Acts, Chapters I to XII",
+    "224": "XVII. Rhoda the Slave-Girl",
+    "237": "XVIII. Approach to the Gospel of Luke",
+    "253": "XIX. Luke’s Account of the First Census",
+    "270": "XX. The Augustan Census-System",
+    "290": "XXI. When Quirinius was Governing Syria",
+    "316": "XXII. Analogies and Fulfilment of Prophecy",
+    "336": "XXIII. “Your Poets have said”",
+    "370": "XXIV. The Old Testament in the Roman Phrygia",
+    "389": "XXV. The Name of the Evangelist Luke",
+    "406": "XXVI. The Firstfruits of Achaia",
+    "433": "XXVII. The Pauline Churches in the Third Century",
+    "444": "Index"
+   },
+   "as_printed": [
+    8
+   ],
+   "skip": [
+    9
+   ],
+   "image_only": [
+    444,
+    445,
+    446,
+    447,
+    448
+   ],
+   "running_heads": [
+    "Chapters I to XII",
+    "Fulfilment of Prophecy",
+    "Gospel of Luke",
+    "II. Introductory",
+    "III. The First Change",
+    "IV. Iconium",
+    "IX. Simon the Magician",
+    "Index",
+    "Introductory",
+    "Notes to Chapter XXI",
+    "Relation to Christian Faith",
+    "The First Change",
+    "To face p",
+    "Trustworthiness in the Acts",
+    "V. The Language Spoken",
+    "VI. General Impression of",
+    "VII. Trial Scenes",
+    "VIII. The Magicians in",
+    "X. Paul and the Magicians",
+    "XI. The Magi at the Birth of Jesus",
+    "XII. Sergius Paullus and his",
+    "XIV. Prayers for Salvation among",
+    "XIX. Luke's Account of",
+    "XV. The Imperial Salvation",
+    "XVI. Trustworthiness of the Acts,",
+    "XVII. Rhoda the Slave-Girl",
+    "XVII. Rhoda the Slave-Givl",
+    "XVIII. Approach to the",
+    "XX. The Augustan Census-System",
+    "XXII. Analogies and",
+    "XXII. When Quirinius",
+    "XXIII. «“ Your Poets have Said",
+    "XXIII. “ Your Poets have Said",
+    "XXIII. “ Your Poets have Said.”",
+    "XXIV. The Old Testament",
+    "XXV. The Name of the Evangelist Luke",
+    "XXVI. The Firstfruits of Achaia",
+    "XXVIII. The Pauline Churches",
+    "and the Frontier",
+    "in the Acts",
+    "in the Roman Phrygia",
+    "of Judgment",
+    "the Acts of the Apostles",
+    "the First Census",
+    "the Pagans of Asia Minor",
+    "was Governing Syria"
+   ],
+   "no_running_head": [
+    8,
+    10,
+    18,
+    22,
+    50,
+    68,
+    80,
+    94,
+    105,
+    121,
+    132,
+    147,
+    155,
+    165,
+    188,
+    193,
+    206,
+    214,
+    224,
+    237,
+    253,
+    270,
+    290,
+    316,
+    336,
+    370,
+    389,
+    406,
+    433,
+    444
+   ],
+   "checked": {
+    "50": {
+     "(35)": ""
+    },
+    "68": {
+     "(g2)": ""
+    },
+    "105": {
+     "(90)": ""
+    },
+    "121": {
+     "(106)": ""
+    },
+    "132": {
+     "(117)": ""
+    },
+    "155": {
+     "(140)": ""
+    },
+    "165": {
+     "(150)": ""
+    },
+    "188": {
+     "(173)": ""
+    },
+    "193": {
+     "(178)": ""
+    },
+    "214": {
+     "(199)": ""
+    },
+    "237": {
+     "(222)": ""
+    },
+    "253": {
+     "(238)": ""
+    },
+    "270": {
+     "(255)": ""
+    },
+    "316": {
+     "(301)": ""
+    },
+    "336": {
+     "(319)": ""
+    },
+    "389": {
+     "(370)": ""
+    },
+    "433": {
+     "(412)": ""
+    },
+    "444": {
+     "(423)": ""
+    },
+    "48": {
+     "PART IL": "PART II."
+    },
+    "169": {
+     "AD": ""
+    },
+    "204": {
+     "NL": ""
+    },
+    "378": {
+     "NOM& 4": ""
+    },
+    "381": {
+     "LY": ""
+    }
+   },
+   "pictures": [
+    169,
+    204,
+    378,
+    381
+   ],
+   "plates": [
+    330,
+    331,
+    376,
+    377,
+    394,
+    395
+   ]
   }
  ]
 }

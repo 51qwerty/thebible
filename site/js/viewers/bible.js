@@ -2,7 +2,7 @@ import { el, fill, iconButton, MIME, copy } from '../core/dom.js';
 import * as bus from '../core/bus.js';
 import { isPhone } from '../core/phone.js';
 import { item, itemsOf, isText, hasBook, hasZero, getChapter, getBook, getRed, getNative, getXrefs, getGlosses, getConcordance, parseStrongs, originalFor, syntaxOf, getSyntax } from '../core/data.js';
-import { books, bookOf, step } from '../core/refs.js';
+import { fmtRef, books, bookOf, step } from '../core/refs.js';
 import { store } from '../core/store.js';
 import { footnoteFor, showFootnote } from '../ui/footnote.js';
 import { sermonsOn } from './sermons.js';
@@ -14,6 +14,7 @@ import { htmlLang, isRtl, baseLang, mineFirst } from '../core/lang.js';
 import { createScroller } from './scroller.js';
 import { createSelection } from './select.js';
 import * as study from './bible-study.js';
+import { showList, showCited, citedIn, sermonSections, peopleIn, eventsOn, manuscriptsOf } from '../ui/connections.js';
 import { loadPlaces, placesInVerse, placesInChapter, placesInBook, showOnMap } from '../core/placeindex.js';
 import { tr, trn, msg, msgs, num, textAttrs, textDir } from '../core/i18n.js';
 
@@ -396,7 +397,15 @@ export default {
       // --- sermons (viewers/sermons.js): only the collections with a sermon on this verse, else on this chapter
       const preached = itemsOf('sermon').filter((c) => c.features?.by?.includes(p.b));
       if (preached.length) later(sermonRow(preached, { b: p.b, c: p.c, v: n }, opener));
+      // every collection's sermons in one list (ui/connections.js)
+      if (preached.length > 1) later(sermonSections(ctx.open, [{ b: p.b, c: p.c, v: n }]).then((found) => found.length > 1 && item_(tr('All sermons on this verse, one list ({0})', num(found.reduce((sum, [, rows]) => sum + rows.length, 0))), () => showList(tr('Sermons on {0}', fmtRef({ b: p.b, c: p.c, v: n })), found))));
       // --- end sermons
+      later(citedIn(p.b, p.c, n).then((hits) => hits && item_(tr('Cited in ({0})', num(hits.length)), () => showCited(ctx.open, { b: p.b, c: p.c, v: n }, hits))));
+      later(peopleIn(p.b, p.c, n).then((x) => x && opener(tr('People in this verse'), `${tr('People in this verse')} (${num(x.found.length)})`, () => x.found.map(([name, id]) => [name, () => { ctx.open(x.it.id, { person: id }); bus.emit('person:show', { item: x.it.id, person: id }); }]))));
+      later(eventsOn(p.b, p.c, n).then((x) => x && opener(tr('On the timeline'), `${tr('On the timeline')} (${num(x.found.length)})`, () => x.found.map((e) => [e.t, () => { ctx.open(x.it.id, { at: { id: e.i, y: e.y } }); bus.emit('timeline:show', { item: x.it.id, id: e.i }); }]))));
+      later(manuscriptsOf(p.b, p.c, n).then((x) => x && opener(tr('Manuscripts'), `${tr('Manuscripts')} (${num(x.verse.length + x.chapter.length)})`, () => [
+        ...x.verse.map((id) => [item(id).short || item(id).name, () => ctx.open(id)]),
+        ...x.chapter.map((id) => [tr('{0} (pages of this chapter)', item(id).short || item(id).name), () => ctx.open(id)])])));
       const built = originalFor(p.b) && syntaxOf(originalFor(p.b).id, p.b);
       if (built) add(tr('How this sentence is built'), () => showOutline(ctx.open, built, { b: p.b, c: p.c, v: n }));
       if (study.interlinearEntries({ p, verse: n, range, rows })) more(tr('Interlinear'), () => study.interlinearEntries({ p, verse: n, range, rows }));

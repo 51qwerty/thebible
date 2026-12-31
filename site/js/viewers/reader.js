@@ -3,7 +3,7 @@
 import { creditNodes } from '../core/credit.js';
 import { el, norm } from '../core/dom.js';
 import { crisisPage } from '../core/crisis.js';
-import { itemsOf, getGuide } from '../core/data.js';
+import { item as itemOf, itemsOf, getGuide } from '../core/data.js';
 import { isRtl } from '../core/lang.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
 import { refList } from '../ui/reflist.js';
@@ -11,7 +11,9 @@ import * as bus from '../core/bus.js';
 import { rich, bookText } from './markup.js';
 import { mineFirst } from '../core/lang.js';
 import { ownText } from '../ui/versions.js';
-import { tr, textAttrs } from '../core/i18n.js';
+import { tr, num, textAttrs } from '../core/i18n.js';
+import { showList, sermonSections } from '../ui/connections.js';
+import { entries } from '../ui/find.js';
 
 // What a question is about: "what is baptism?" and "how to be saved" are asked about "baptism" and "saved".
 const ASKING = /^(help (with|for) |i am |i'm |feeling |(what|who) (does the bible say (about )?|is |are |was |were )(a |an |the )?|how (do i |can i |to )(be )?)/;
@@ -117,6 +119,28 @@ export default {
       return el('p', own, ...marked(value));
     }
 
+    // What else the site has on a topic page: the sermons on its passages, and dictionary and topical-book entries.
+    function related(meta, blocks) {
+      const box = el('section', { class: 'related' });
+      const refs = blocks.filter(([k]) => k === 'refs' || k === 'cite').flatMap(([, v]) => v).filter((r) => typeof r === 'string').map(parseOsis);
+      const my = seq;
+      Promise.all([sermonSections(ctx.open, refs), findEntries(meta)]).then(([sermons, found]) => {
+        if (my !== seq || (!sermons.length && !found.length)) return;
+        box.append(el('h3', {}, tr('More on this')),
+          sermons.length ? el('button', { class: 'btn', type: 'button', onclick: () => showList(tr('Sermons on these passages'), sermons) }, tr('Sermons on these passages ({0})', num(sermons.reduce((n, [, rows]) => n + rows.length, 0)))) : '',
+          el('ul', { class: 'plist' }, ...found.map((d) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => { ctx.open(d.item); bus.emit('dictAt', d); } }, `${d.title} · ${itemOf(d.item).short || itemOf(d.item).name}`)))));
+      }, () => {});
+      return box;
+    }
+    // The books' entries under the page's title, else under one of its own search words.
+    async function findEntries(meta) {
+      for (const q of [meta.title, ...(meta.words || [])].map((t) => norm(t))) {
+        const found = await entries(q);
+        if (found.length) return found;
+      }
+      return [];
+    }
+
     async function show(id) {
       const meta = guide?.pages.find((p) => p.id === id);
       if (!meta) return;
@@ -131,7 +155,7 @@ export default {
       out.replaceChildren(...[el('h2', own, meta.title), el('p', { class: 'muted', ...own }, meta.group), review(),
         // Daily Light's readings are made only of verses of Scripture, so the browser must not translate them.
         ...blocks.map((b) => { const node = block(b); if (item.daily && b[0] === 'p') node.setAttribute('translate', 'no'); return node; }),
-        item.help ? notice() : null, credit()].filter(Boolean));
+        item.help ? related(meta, blocks) : null, item.help ? notice() : null, credit()].filter(Boolean));
       host.scrollTop = 0;
     }
 

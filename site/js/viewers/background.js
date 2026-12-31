@@ -5,6 +5,7 @@
 import { creditNodes } from '../core/credit.js';
 import * as bus from '../core/bus.js';
 import { el } from '../core/dom.js';
+import { refButton } from './markup.js';
 import { getBackground } from '../core/data.js';
 import { tr, msgs, textAttrs, textPart, textDir } from '../core/i18n.js';
 
@@ -72,6 +73,7 @@ export function render(nodes, state, depth = 0) {
         onclick: (e) => { body.hidden = !body.hidden; e.currentTarget.setAttribute('aria-expanded', String(!body.hidden)); } }, '†'), body);
     }
     if (kind === 'del') return el('span', { class: 'bgdel', title: tr('Marked by the editor as not original') }, '[', ...kids(), ']');
+    if (kind === 'r') return state.goto ? refButton(state, n[1], ...kids()) : el('span', {}, ...kids()); // a Scripture reference
     if (kind === 'i') return el('em', {}, ...kids());
     if (kind === 'b') return el('b', {}, ...kids()); // thick type that means something (Charles's emended words)
     if (kind === 'sup') return el('sup', {}, ...kids());
@@ -137,7 +139,7 @@ export default {
         const data = await getBackground(it.id, `${w.id}.${at.l}.${at.b}`);
         if (my !== seq) return;
         const nodes = [...data.front, ...data.nodes];
-        const state = { chapters: [], chapter: '', byChapter: hasChapters(nodes) };
+        const state = { chapters: [], chapter: '', byChapter: hasChapters(nodes), goto: (r) => ctx.goto(r) };
         const text = el('div', { lang: at.l, dir: textDir(false), class: 'bgtext' }, ...render(nodes, state));
         chapters = state.chapters;
         fill(work, index.works.map((x) => [x.id, x.title]), w.id);

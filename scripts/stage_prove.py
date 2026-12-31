@@ -3,7 +3,7 @@
 
   flock /tmp/thebible-build.lock python3 scripts/stage_prove.py [--work NEW_OR_EMPTY_FOLDER]
 
-1. push the locked archives into a local folder that stands in for the bucket, and push again (nothing to upload);
+1. push the locked packs into a local folder that stands in for the bucket, and push again (nothing to upload);
 2. pull them into an empty tree and compare every file of content/ and sources/ with the original, byte for byte;
 3. build (--strict) the original tree, recording every file of the repository the build opens, and build the pulled
    tree (with copies of scripts/, config/ and site/); compare the two outputs byte for byte.
@@ -119,7 +119,7 @@ def main():
     build([sys.executable, str(tree / "scripts" / "build.py"), "--strict", "--out", str(work / "data-pulled")], "the pulled tree")
     compare(work / "data-original", work / "data-pulled", "build output")
 
-    locked = {f"{e['path']}/{name}" for e in entries for name, _ in stage.item_files(ROOT, e["path"])}
+    locked = {f"{e['path']}/{name}" for e in stage.items_of(entries) for name, _ in stage.item_files(ROOT, e["path"])}
     opened = [n for n in json.loads(record.read_text()) if (ROOT / n).is_file()]
     inside = [n for n in opened if n.split("/")[0] in stage.TOPS]
     missed = [n for n in inside if n not in locked]

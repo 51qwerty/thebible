@@ -1,15 +1,16 @@
 // The timeline (scripts/timeline.py): events of the Bible on one line of time, with the empires, world history and church
 // history of the same years beside them. The line "Bible" holds the years counted from the Bible's own numbers; every
-// chronology (Jones, Ussher, Hales ...) has a line of its own. The words and dates are the sources' and are not translated.
+// chronology (Jones, Ussher, Hales ...) has a line of its own, and so have manuscripts, translations and printed texts. The words and dates are the sources' and are not translated.
 import { el, norm, fill } from '../core/dom.js';
-import { getTimeline, item as itemOf } from '../core/data.js';
+import { getTimeline, getTimelineSources, item as itemOf } from '../core/data.js';
 import { parseOsis, fmtRef } from '../core/refs.js';
-import { ZOOMS, tracksOf, eraYear, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents } from '../core/timeline.js';
+import { ZOOMS, tracksOf, eraYear, extent, ticks, layout, inChapter, nearChapter, parseYear, findEvents, madeFrom } from '../core/timeline.js';
 import * as bus from '../core/bus.js';
 import { tr, trn, trx, msgs, num, textAttrs } from '../core/i18n.js';
 
-const NAMES = msgs({ bible: 'Bible', empire: 'Empires', world: 'World history', church: 'Church history', creation: 'Other creation dates' });
-const LANES = { bible: 5, jones: 3, ussher: 3, hales: 1, creation: 3, empire: 2, world: 4, church: 3 };
+const NAMES = msgs({ bible: 'Bible', empire: 'Empires', world: 'World history', church: 'Church history', creation: 'Other creation dates',
+  manuscript: 'Manuscripts', translation: 'Translations', edition: 'Printed Hebrew and Greek texts' });
+const LANES = { bible: 5, jones: 3, ussher: 3, hales: 1, creation: 3, empire: 2, world: 4, church: 3, manuscript: 3, translation: 3 };
 const SOURCES = { bible: 'Theographic Bible Metadata', jones: 'Theographic Bible Metadata, after Floyd Nolen Jones, The Chronology of the Old Testament',
   ussher: 'James Ussher, The Annals of the World, London 1658', easton: 'M. G. Easton, Illustrated Bible Dictionary, “Chronology”',
   britannica: 'Encyclopædia Britannica, 11th edition, “Chronology”', empire: 'Jesse L. Hurlbut, Bible Atlas', world: 'John Rudd, The Great Events by Famous Historians', church: '' };
@@ -28,6 +29,7 @@ export default {
     const isOn = (k) => at.on[k] ?? !!tracks.find((x) => x.id === k)?.on;
     const nameOf = (k) => (NAMES[k] ? tr(NAMES[k]) : tracks.find((x) => x.id === k)?.name ?? k); // a chronology's name is not translated
     let events = null;
+    let sources = {}; // the works that date the manuscripts and translations
     let byId = new Map();
     let range = [0, 0];
     let here = new Set(); // events told in the chapter being read
@@ -247,6 +249,24 @@ export default {
         return [i ? '; ' : null, el('button', { class: 'link', type: 'button', onclick: () => ctx.goto(r) }, fmtRef(r))];
       }));
     }
+    // A manuscript, translation or printed text: every date with the words and the work that give it, and what it was made from.
+    function quoted([key, words, y, end]) {
+      const s = sources[key];
+      const name = s && el('span', data(), s.name);
+      const work = s?.item && itemOf(s.item) ? el('button', { class: 'link', type: 'button', onclick: () => { ctx.open(s.item); bus.emit('article:open', { item: s.item, head: s.head }); } }, name)
+        : s?.url ? el('a', { href: s.url, target: '_blank', rel: 'noopener' }, name) : name;
+      return el('li', {}, y == null ? null : el('strong', {}, span({ y, e: end }), ' '), el('q', { ...data(), dir: 'auto' }, words), work ? el('div', { class: 'muted' }, tr('Source:'), ' ', work) : null);
+    }
+    function made(e) {
+      if (!e.a) return [];
+      const others = (label, some) => (some.length ? el('p', { class: 'chips' }, el('span', { class: 'muted' }, label), ...some.map((x) =>
+        el('button', { class: 'btn', type: 'button', onclick: () => select(x, true) }, el('span', data(), x.t)))) : null);
+      return [el('h3', {}, tr('When it was made')), el('ul', { class: 'tlquotes' }, ...e.a.map(quoted)),
+        e.k === 'manuscript' && !e.f ? null : el('h3', {}, tr('What it was made from')),
+        e.f ? el('ul', { class: 'tlquotes' }, ...e.f.map(quoted)) : e.k === 'manuscript' ? null : el('p', {}, tr('Not known: the sources used here do not name the manuscripts or texts.')),
+        others(tr('On this timeline:'), (e.r || []).map((i) => byId.get(i)).filter(Boolean)),
+        others(tr('Used for:'), madeFrom(events, e.i))];
+    }
     function showDetail(e, scroll = true) {
       const same = events.filter((x) => x.k === e.k);
       const n = same.indexOf(e);
@@ -260,6 +280,8 @@ export default {
         if (l.w) add(name, () => { ctx.open(it.id, { at: { w: l.w, l: 'en', b: l.b } }); bus.emit('background:open', l); });
         else add(name, () => { ctx.open(it.id); bus.emit('guide:open', l); });
       }
+      for (const id of e.b || []) if (itemOf(id)) add(el('span', data(), itemOf(id).name), () => ctx.open(id));
+      if (e.h) links.push(el('li', {}, el('a', { href: e.h, target: '_blank', rel: 'noopener' }, tr('The library’s own page with pictures'))));
       const web = (v, text) => { if (item.volumes?.[v]) links.push(el('li', {}, el('a', { href: item.volumes[v], target: '_blank', rel: 'noopener' }, text))); };
       const volume = e.k === 'world' ? +/^w(\d+)/.exec(e.i)[1] : null;
       // the web copy of the volume is offered only where the article itself is not in the Library
@@ -268,6 +290,7 @@ export default {
         el('p', { class: 'tldate', dataset: { k: e.k } }, el('strong', {}, date(e)), ` · ${nameOf(e.k)}`, e.u ? ` · ${tr('Date uncertain')}` : null),
         el('p', { class: 'tltext', ...data() }, e.t),
         counted(e),
+        ...made(e),
         e.w ? el('p', { class: 'muted' }, tr('The margin prints {0}, a misprint. The year here follows the year of the world beside it, {1}.', e.m, e.w))
           : e.m ? el('p', { class: 'muted' }, tr('The source has:'), ' ', el('span', data(), e.m)) : null,
         e.n ? el('p', { class: 'muted', ...data() }, e.n) : null,
@@ -282,7 +305,7 @@ export default {
     }
 
     // ---- lists of events
-    const chronology = (e) => !NAMES[e.k] || e.k === 'creation'; // lines of one colour: the name says which
+    const chronology = (e) => !NAMES[e.k] || e.k === 'creation' || e.k === 'edition'; // lines of one colour: the name says which
     const row = (e, inside) => el('li', {}, el('button', { class: 'link', type: 'button', onclick: () => select(e, inside) }, el('span', { class: 'tldot', dataset: { k: e.k } }), date(e), ' ', el('span', data(), e.t), chronology(e) ? el('span', { class: 'muted' }, ` · ${nameOf(e.k)}`) : null));
     function showMore(some) {
       fill(detail, el('p', {}, el('strong', {}, trn(some.length, '{0} more event here', '{0} more events here', num(some.length)))), el('ul', { class: 'tlrows' }, ...some.map((e) => row(e, true))));
@@ -331,7 +354,8 @@ export default {
       reveal();
     }
 
-    getTimeline(item.id).then((rows) => {
+    getTimeline(item.id).then(async (rows) => {
+      if (rows.some((e) => e.a)) sources = await getTimelineSources(item.id).catch(() => ({}));
       if (gone) return;
       events = rows;
       byId = new Map(rows.map((e) => [e.i, e]));

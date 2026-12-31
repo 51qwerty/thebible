@@ -22,6 +22,8 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Mark in Coptic and in Arabic (18th to 19th century), Penn | 2 | Public domain | Catalogue summary; first page only |
 | Walters Art Museum Gospel books and New Testaments, 14 manuscripts (Greek, Latin, Armenian, Arabic, Ethiopic) | 267 | CC0 (museum's current terms); 2011 TEI files say CC BY-NC-SA 3.0 | Passage in the catalogue's page description (OPenn TEI), `scripts/walters.py` |
 | Transcriptions of 130 early Greek New Testament manuscripts (text, not images) | none | CC BY-SA 4.0 | CNTR's verse references, `scripts/cntr.py` |
+| Codex Sinaiticus, Old Testament and Apocrypha, transcribed (text, not images) | none; linked to codexsinaiticus.org | CC BY-NC-SA 3.0 | The file's verse numbers, converted from Greek numbering, `scripts/sinaiticus.py` |
+| Transcriptions of 300 Greek manuscripts of Galatians, Ephesians and 2 Thessalonians (text, not images) | none; linked to the files on edata.bham.ac.uk | CC BY 4.0 | The files' verse references, `scripts/igntp.py` |
 | Codex Bezae, 1899 facsimile (Greek and Latin): Gospels and Acts | 829 | Public domain | Printed captions, read by eye, `scripts/facsimiles.py` |
 | Freer Minor Prophets and Genesis papyrus, 1927 facsimile | 126 | Public domain | Printed captions |
 | Alexandrinus, Genesis to Ruth, reduced facsimile | 317 | Public domain | Printed captions |
@@ -33,7 +35,7 @@ Two rounds by a research agent, 2026-12-14. Licences quoted below were read by t
 | Codex Boernerianus (9th century), Greek and Latin Pauline letters, 1909 facsimile | 198 | Public domain | Pencilled notes; chapters only |
 | Freer Psalms, 1917 photographs | 218 | Public domain | Sanders's study of the pages; chapters only |
 
-The CC BY-NC items (Kennicott, Bezae, Nash, the Bodleian and Cambridge ones) must come out if the project ever becomes commercial.
+The CC BY-NC items (Kennicott, Bezae, Nash, the Sinaiticus transcription, the Bodleian and Cambridge ones) must come out if the project ever becomes commercial.
 
 **Kennicott matching.** `config/kennicott-anchors.json` records what was read at the top of the first column of 177 pages, including every page of Psalms. The pages between are placed by the length of the Hebrew text; their captions say "about" and give chapters only. Decorative and blank pages are skipped. On pages not used as anchors the error was at most 0.13 of a page in 24 prose-and-mixed pages plus 5 poetry pages, with one exception (a Psalm 12 page, 0.58), which is why every Psalms page is now read. Neighbouring pages are offered where a chapter could spill onto them. The readings were made once, by Claude from the images, and matched to the text by script; no Hebrew reader has checked them.
 
@@ -115,3 +117,20 @@ Five printed editions from the Internet Archive, imported by `scripts/facsimiles
 - **Ephraemi.** Job, Proverbs, Ecclesiastes, Song of Songs, Wisdom and Sirach, with gaps. Numbering is the edition's Greek numbering; where Proverbs runs out of order the caption says so, and Sirach 30 to 33 pages are marked "Greek numbering". Page 159 of the scan prints XVII for XLVII. **The New Testament volume (1843) was not found on the Internet Archive as page images** (one upload is a .chm file) and is not included.
 - **Curetonian.** The volume the research list linked (`evangeliondameph0000unse`) is volume 2, the introduction and notes; volume 1 has the text. Burkitt prints the Sinai text where the Curetonian is lost (preface: "When C fails us, as in the whole of S. Mark, S is placed in the text"), so Mark pages before 16:17 are captioned as Sinai text. In other books only the margin letters C and S show which manuscript a passage is from.
 
+
+## Added 2026-12-30: the Sinaiticus transcription
+
+`python3 scripts/sinaiticus.py fetch` and `import`; check with `python3 scripts/verify/sinaiticus.py`, which reads the raw file a second way (13,589 verse readings: letters, uncertain letters, supplied stretches, gaps, corrections and words all match).
+
+- Old Testament and Apocrypha only; the New Testament is already there from CNTR. Left out: Barnabas, Hermas, the editors' English description of the loose fragments, and everything in the margins.
+- Placement was compared with Brenton's Greek text on the site: about 96% of verses share their wording at the number given. The rest were looked at by sample: a different recension (Tobit), places where Brenton keeps another order (Jeremiah 49, Sirach 30 to 36), books it lacks text for (Proverbs 30), and verse divisions that differ by one (parts of 4 Maccabees, Wisdom 17).
+- The per-book links to codexsinaiticus.org have not been opened from the build machine: click some once.
+
+## Added 2026-12-30: Birmingham's transcriptions of Paul
+
+`python3 scripts/igntp.py fetch` and `import`; check with `python3 scripts/verify/igntp.py`, which reads the raw files a second way (51,862 verse readings: Greek letters, uncertain letters, supplied stretches, gaps and corrections all match). Manuscripts that read a verse exactly alike share one line.
+
+- Galatians, Ephesians and 2 Thessalonians. **Romans (record 1111, 144 more manuscripts) is not imported:** even grouped, its file is about 4 MB, over the 2.5 MB budget of `scripts/build.py`. It needs the reader to load readings a chapter at a time (an app change).
+- Left out: manuscripts already shown from CNTR for the same book; files whose own header says non-commercial use only, although the record is marked CC BY 4.0 (36 in Galatians, 6 in Ephesians; 9 more in Romans; ask before adding); the base texts.
+- Verse numbers are the files' own (Nestle-Aland).
+- Also on edata, not imported: Sahidic Coptic John, Codex Zacynthius (Luke), the Protevangelium of James. iohannes.com (John in Greek) reset connections from the build machine.

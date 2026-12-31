@@ -743,13 +743,15 @@ def build_people(m):
 
 
 def build_timeline(m):
-    """timeline/<id>/events.json.gz: the timeline's events (scripts/timeline.py), copied byte for byte."""
+    """timeline/<id>/events.json.gz: the timeline's events (scripts/timeline.py), copied byte for byte, and sources.json: the works that the manuscripts and translations quote."""
     data = (m["_dir"] / "events.json.gz").read_bytes()
     folder = OUT / "timeline" / m["id"]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "events.json.gz").write_bytes(data)
     ALL.update(gzip.decompress(data))
-    return public(m, h=hashlib.sha1(gzip.decompress(data)).hexdigest()[:8], count=m["count"], volumes=m["volumes"], tracks=m["tracks"])
+    h = hashlib.sha1(gzip.decompress(data))
+    dump(folder / "sources.json", m["sources"], h)
+    return public(m, h=h.hexdigest()[:8], count=m["count"], volumes=m["volumes"], tracks=m["tracks"])
 
 
 def build_manuscript(m):

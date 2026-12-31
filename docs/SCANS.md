@@ -1,0 +1,94 @@
+# Books read from page images
+
+Some public-domain books exist only as page images. The owner allowed reading them into text by software on 2026-12-30 (an exception, for scans only, to the rule that text matches its source word for word), if the site says how accurate the text is and links each page to its image.
+
+```bash
+python3 scripts/scans.py fetch      # needs Tesseract 5 and tessdata_best; writes sources/scans/<id>.json.gz
+python3 scripts/scans.py import     # writes content/guide/scan-<id>/ (standard library only)
+python3 scripts/scans.py review <id> > review.tsv   # every doubtful word, with its page image
+```
+
+For `fetch`, set `TESSDATA_BEST` to a folder holding `eng.traineddata` from
+<https://raw.githubusercontent.com/tesseract-ocr/tessdata_best/4.1.0/eng.traineddata>
+(SHA-256 `8280aed0782fe27257a68ea10fe7ef324ca0f8d85bd2fd145d1c2b560bcb66ba`).
+
+## What the software does
+
+- Reads each page twice: with Tesseract's most accurate English model and with its packaged fast model.
+- Shows the first reading. Nothing is respelled. A word the two readings dispute and the first was unsure of is followed by `[?]`. One exception: this print's "i" is often read as "1" ("1s"); where the fast model read the same word with the letter, that is shown.
+- Leaves out running heads, page numbers, printer's signature marks, stamps and, where listed, the printed table of contents (its page images are still linked). Joins words broken at a line's end, and paragraphs broken at a page's end.
+- Puts footnotes after the paragraph they interrupt.
+
+Changes made after comparing a line with its page image are listed in `config/scans.json` under `checked`, leaf by leaf.
+
+## Layout settings for a book
+
+A book with a `chapters` list (the leaf each chapter begins on, and its title from the printed contents) also gets these rules, which the first book does not use:
+
+| setting | what it does |
+|---|---|
+| `running_heads`, `no_running_head` | Heads to leave out of the top of a page, with some allowance for misread letters; leaves that have none. |
+| `image_only` | Contents, chapter title pages and two-column lists of references: only the link to the image is shown. |
+| `as_printed` | Leaves kept line for line (title pages, chapter outlines). |
+| `drop_caps` | The corrected first line beside a large initial, so the next line is not taken for a new paragraph. |
+| `margin_marks` | Leave out pencil strokes and specks standing off from the end of a line. |
+| `pictures` | Leaves with an engraving or handwriting, where lines the software hardly believes are left out. |
+| `lists` | Numbered and lettered outlines: each item its own paragraph. |
+| `footnotes` | `false` for a book with no footnotes, so that a list item at the foot of a page is not taken for one. |
+
+A raised footnote mark can make the software read one printed line as two; they are put together again.
+
+## Adding a book
+
+Add it to `config/scans.json`: the Internet Archive identifier, the first and last leaf, `page_offset` (leaf minus printed page number), the chapters, the running heads, and the warning and notice. Run `fetch` and `import`, read the result against a sample of images, and record the error rate below. Before choosing a book, check that no typed copy exists (CCEL, Project Gutenberg, Wikisource).
+
+The layout rules were developed on a single-column English book in clear print. Two columns, Greek, Hebrew, tables and old long-s print are not handled.
+
+## Books
+
+### James W. Alexander, *Thoughts on Family-Worship* (1847)
+
+[Internet Archive scan](https://archive.org/details/thoughtsonfamily00alex), 264 page images, about 50,000 words.
+
+- Five pages drawn at random from the body (1,003 words), compared with their images by eye: the body text had no wrong words; a footnote had one wrong numeral and one wrong mark, and there were three stray symbols.
+- `[?]` marks: 266.
+- Footnotes are weaker than the body: of 70 Bible references in footnotes found by a pattern, 14 have a chapter numeral that is not a numeral (`viil` for `viii`).
+- The whole book has not been proofread.
+- Corrected after comparing with the image (`checked`): chapter numerals, the title over chapter I, three chapter openings printed in small capitals, and stamp marks on two front pages. Other small capitals may still be misread.
+
+### James Stalker, *The Life of Jesus Christ* (second edition, 1880)
+
+[Internet Archive scan](https://archive.org/details/lifeofjesuschris03stal), 146 page images, about 47,000 words.
+
+- Four pages drawn at random (printed 32, 58, 67, 146), compared with their images by eye (about 1,900 words): two wrong words (`thé`, `autheritativeness`). The list of events on page 146 is complete but broken into uneven paragraphs.
+- `[?]` marks: 140.
+- Corrected after comparing with the image: chapter headings and the preface's title.
+
+### James Stalker, *Imago Christi* (New York, 1889)
+
+[Internet Archive scan](https://archive.org/details/imagochristiexam00stal), 327 page images, about 66,000 words.
+
+- Four pages (printed 59, 116, 139, 321): three wrong words or marks (`wz`, `yc`, a stray `~`).
+- `[?]` marks: 394.
+- Corrected after comparing with the image: chapter headings, section numerals, and the first line beside each chapter's large initial.
+- The two-column lists of passages that open each chapter are shown as page images only.
+
+### R. A. Torrey, *How to Study the Bible for Greatest Profit* (1896)
+
+[Internet Archive scan](https://archive.org/details/howtostudybible00torrgoog), 117 page images, about 22,000 words.
+
+- Four pages (printed 33, 55, 66, 110): three wrong words (`Itis`, `andsee`, an italic word).
+- The outlines were much weaker than the prose. Before correction, four outline pages (printed 36, 42, 46, 75) had 36 errors: 18 of 45 item letters and numbers wrong, 6 numbers, 7 words, 3 tokens lost and 2 added. Only 14 of the 44 places in error carried `[?]`.
+- Corrected after comparing with the image, by an AI (`checked`): the outline pages, printed 21, 26, 29, 31, 32, 36 to 54 and 67 to 77. Words and marks printed wrongly in the book are kept ("arrange-men ot", "should should", "Annointed").
+- Four corrected pages looked at again (printed 44, 49, 68, 76): no wrong words, letters or numbers; two differences in the spacing after a colon. The same AI did both, and nobody else has checked the pages. A second engine (RapidOCR, not part of the build), compared on the letters and numbers of printed 36 to 54 and 67 to 77, showed no further error.
+- Not proofread: the other pages. Some still have misread item letters or abbreviations, for example `¢¢` on printed page 108 and `e¢. g.` on page 80.
+- `[?]` marks: 183.
+
+## Books tried and held
+
+Read on 2026-12-30 and left out, because their samples (four pages each, about 1,900 words) had about one wrong word in 170, clearly more than the first book's:
+
+- Horatius Bonar, *God's Way of Holiness* (1883): a reader's pencil underlining spoils words, and the Greek in the appendix is unreadable.
+- G. M. Mackie, *Bible Manners and Customs*: faint, uneven print; wrong chapter numerals in references; scraps from the engravings.
+
+A cleaner scan of either would be worth trying.

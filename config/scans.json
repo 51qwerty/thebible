@@ -1,0 +1,949 @@
+{
+ "books": [
+  {
+   "id": "alexander-family-worship",
+   "title": "Thoughts on Family-Worship",
+   "short": "Family Worship",
+   "author": "James W. Alexander",
+   "year": "1847",
+   "category": "How to study",
+   "archive_id": "thoughtsonfamily00alex",
+   "leaves": [
+    6,
+    269
+   ],
+   "page_offset": 9,
+   "as_printed": [
+    6,
+    7,
+    8
+   ],
+   "image_only": [
+    14,
+    15,
+    16
+   ],
+   "skip": [
+    9,
+    17
+   ],
+   "no_running_head": [
+    6,
+    14,
+    18
+   ],
+   "running_heads": [
+    "FAMILY-WORSHIP",
+    "PREFACE",
+    "CONTENTS"
+   ],
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (Philadelphia: Presbyterian Board of Publication, 1847), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "checked": {
+    "39": {
+     "CHAPTER IL": "CHAPTER II."
+    },
+    "52": {
+     "CHAPTER IIL": "CHAPTER III."
+    },
+    "67": {
+     "CHAPTER 1V.": "CHAPTER IV.",
+     "- INFLUENCE OF FAMILY-WORSHIP ON CHILDREN.": "INFLUENCE OF FAMILY-WORSHIP ON CHILDREN."
+    },
+    "91": {
+     "CHAPTER VI": "CHAPTER VI."
+    },
+    "102": {
+     "CHAPTER VIL": "CHAPTER VII."
+    },
+    "116": {
+     "CHAPTER VIIL": "CHAPTER VIII."
+    },
+    "171": {
+     "CHAPTER XIIL": "CHAPTER XII."
+    },
+    "182": {
+     "CHAPTER XIIIL": "CHAPTER XIII."
+    },
+    "240": {
+     "CHAPTER XVII": "CHAPTER XVII."
+    },
+    "255": {
+     "CHAPTER XVIIL": "CHAPTER XVIII.",
+     "TaE fact that an observance so important": "THE fact that an observance so important"
+    },
+    "18": {
+     "PAMILY-WORSHTIP,": "FAMILY-WORSHIP.",
+     "CHAPTER 1.": "CHAPTER I.",
+     "FamiLy-Worsuip, as the name imports, is": "FAMILY-WORSHIP, as the name imports, is"
+    },
+    "7": {
+     "ASSN AAAANANAANNANAAOINONNAINN NINN WV INANANANNS": "",
+     "~~": ""
+    },
+    "8": {
+     "18,": ""
+    },
+    "10": {
+     "AvrnoucH this is but a small book, there": "ALTHOUGH this is but a small book, there"
+    }
+   }
+  },
+  {
+   "id": "stalker-life-of-jesus",
+   "title": "The Life of Jesus Christ",
+   "short": "Life of Jesus",
+   "author": "James Stalker",
+   "year": "1880",
+   "category": "Life of Jesus",
+   "archive_id": "lifeofjesuschris03stal",
+   "leaves": [
+    10,
+    155
+   ],
+   "page_offset": 3,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (Edinburgh: T. & T. Clark, second edition, 1880), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "front_title": "Preface and contents",
+   "chapters": {
+    "13": "Chapter I. The Birth, Infancy, and Youth of Jesus",
+    "29": "Chapter II. The Nation and the Time",
+    "48": "The Divisions of His Public Ministry",
+    "49": "Chapter III. The Year of Obscurity",
+    "55": "Chapter IV. The Year of Public Favour",
+    "87": "Chapter V. The Year of Opposition",
+    "105": "Chapter VI. The End",
+    "140": "Conclusion",
+    "142": "Hints for Teachers and Questions for Pupils"
+   },
+   "image_only": [
+    12
+   ],
+   "skip": [
+    11,
+    28,
+    47,
+    86,
+    155
+   ],
+   "as_printed": [
+    13,
+    29,
+    49,
+    55,
+    87,
+    105
+   ],
+   "running_heads": [
+    "THE LIFE OF JESUS CHRIST",
+    "BIRTH, INFANCY, AND YOUTH",
+    "THE NATION AND THE TIME",
+    "THE YEAR OF OBSCURITY",
+    "THE YEAR OF PUBLIC FAVOUR",
+    "THE YEAR OF OPPOSITION",
+    "THE END",
+    "HINTS AND QUESTIONS"
+   ],
+   "checked": {
+    "13": {
+     "CHAPTER IL": "CHAPTER I.",
+     "THE BIRTH, INFANCY, AND YOUTH OF $ESUS.": "THE BIRTH, INFANCY, AND YOUTH OF JESUS.",
+     "-": ""
+    },
+    "14": {
+     "CHAPTER: LIL": "CHAPTER I."
+    },
+    "29": {
+     "CHAPTER AL": "CHAPTER II."
+    },
+    "30": {
+     "CHAPTER IL": "CHAPTER II."
+    },
+    "49": {
+     "CHAPTER 11L": "CHAPTER III."
+    },
+    "50": {
+     "CHAPTER 111.": "CHAPTER III."
+    },
+    "55": {
+     "CHAPTER'IY,": "CHAPTER IV."
+    },
+    "56": {
+     "CHAPTER. 1V,": "CHAPTER IV."
+    },
+    "87": {
+     "CHAPTER.Y.": "CHAPTER V."
+    },
+    "88": {
+     "CHAPTER:V,": "CHAPTER V."
+    },
+    "105": {
+     "CHAPTER VT],": "CHAPTER VI."
+    },
+    "106": {
+     "CHAPTER VL": "CHAPTER VI."
+    },
+    "10": {
+     "PREFACE TQ THE SECOND EDITION.": "PREFACE TO THE SECOND EDITION."
+    },
+    "142": {
+     "HINTS FOR TEACHERS AND QUESTIONS FOR": "",
+     "PUPILS,": "HINTS FOR TEACHERS AND QUESTIONS FOR PUPILS."
+    }
+   },
+   "margin_marks": true,
+   "no_running_head": [
+    10,
+    13,
+    14,
+    29,
+    30,
+    49,
+    50,
+    55,
+    56,
+    87,
+    88,
+    105,
+    106,
+    140,
+    142
+   ]
+  },
+  {
+   "id": "stalker-imago-christi",
+   "title": "Imago Christi: The Example of Jesus Christ",
+   "short": "Imago Christi",
+   "author": "James Stalker",
+   "year": "1889",
+   "category": "Life of Jesus",
+   "archive_id": "imagochristiexam00stal",
+   "leaves": [
+    8,
+    334
+   ],
+   "page_offset": 3,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (New York: A. C. Armstrong & Son, 1889), read by software from the Internet Archive's page images. Running heads and page numbers are left out.",
+   "front_title": "Introduction and preface",
+   "chapters": {
+    "16": "Chapter I. Introductory",
+    "38": "Chapter II. Christ in the Home",
+    "58": "Chapter III. Christ in the State",
+    "74": "Chapter IV. Christ in the Church",
+    "94": "Chapter V. Christ as a Friend",
+    "112": "Chapter VI. Christ in Society",
+    "128": "Chapter VII. Christ as a Man of Prayer",
+    "148": "Chapter VIII. Christ as a Student of Scripture",
+    "168": "Chapter IX. Christ as a Worker",
+    "186": "Chapter X. Christ as a Sufferer",
+    "204": "Chapter XI. Christ as a Philanthropist",
+    "224": "Chapter XII. Christ as a Winner of Souls",
+    "244": "Chapter XIII. Christ as a Preacher",
+    "264": "Chapter XIV. Christ as a Teacher",
+    "284": "Chapter XV. Christ as a Controversialist",
+    "302": "Chapter XVI. Christ as a Man of Feeling",
+    "318": "Chapter XVII. Christ as an Influence"
+   },
+   "image_only": [
+    14,
+    16,
+    38,
+    58,
+    74,
+    94,
+    112,
+    128,
+    148,
+    168,
+    186,
+    204,
+    224,
+    244,
+    264,
+    284,
+    302,
+    318,
+    39,
+    59,
+    75,
+    95,
+    113,
+    129,
+    149,
+    169,
+    187,
+    205,
+    225,
+    245,
+    265,
+    285,
+    303,
+    319
+   ],
+   "skip": [
+    15,
+    37,
+    93,
+    263,
+    317,
+    334
+   ],
+   "running_heads": [
+    "INTRODUCTION",
+    "PREFACE",
+    "CONTENTS",
+    "IMAGO CHRISTI",
+    "INTRODUCTORY",
+    "CHRIST IN THE HOME",
+    "CHRIST IN THE STATE",
+    "CHRIST IN THE CHURCH",
+    "CHRIST AS A FRIEND",
+    "CHRIST IN SOCIETY",
+    "CHRIST AS A MAN OF PRAYER",
+    "CHRIST AS A STUDENT OF SCRIPTURE",
+    "CHRIST AS A WORKER",
+    "CHRIST AS A SUFFERER",
+    "CHRIST AS A PHILANTHROPIST",
+    "CHRIST AS A WINNER OF SOULS",
+    "CHRIST AS A PREACHER",
+    "CHRIST AS A TEACHER",
+    "CHRIST AS A CONTROVERSIALIST",
+    "CHRIST AS A MAN OF FEELING",
+    "CHRIST AS AN INFLUENCE"
+   ],
+   "checked": {
+    "18": {
+     "CHAPTER .I": "CHAPTER I.",
+     "O religious book perhaps, outside the canon of": "NO religious book perhaps, outside the canon of",
+     "LL": "I."
+    },
+    "40": {
+     "CHAPTER 11,": "CHAPTER II.",
+     "HE institution of the family affords striking": "THE institution of the family affords striking",
+     "by": ""
+    },
+    "60": {
+     "CHAPTER 111": "CHAPTER III.",
+     "CHRIST 'IN THE STATH.": "CHRIST IN THE STATE.",
+     "N the mind of the average Christian of the": "IN the mind of the average Christian of the",
+     "¥": ""
+    },
+    "76": {
+     "CHAPTER 1V,": "CHAPTER IV.",
+     "CHRIST IN. THE CHURCH.": "CHRIST IN THE CHURCH.",
+     "N some respects the Church is a narrower body": "IN some respects the Church is a narrower body"
+    },
+    "96": {
+     "CHAPTER . V.": "CHAPTER V.",
+     "T has been advanced as an objection to the New": "IT has been advanced as an objection to the New",
+     "¥,": ""
+    },
+    "114": {
+     "CRAPTER VI,": "CHAPTER VI.",
+     "EYOND the narrow circle of those whom we": "BEYOND the narrow circle of those whom we",
+     "1,": "I."
+    },
+    "130": {
+     "CHAPTER: VIL": "CHAPTER VII.",
+     "GRE is surely a mystery in the prayers of": "THERE is surely a mystery in the prayers of",
+     "x:": ""
+    },
+    "150": {
+     "CHAPTER VI],": "CHAPTER VIII.",
+     "T is probable that Jesus knew three languages.": "IT is probable that Jesus knew three languages.",
+     "1": ""
+    },
+    "170": {
+     "CHAPTER IX.": "CHAPTER IX.",
+     "HERE are two ideals as to work—the one to": "THERE are two ideals as to work—the one to"
+    },
+    "188": {
+     "CHAPTER X,": "CHAPTER X.",
+     "ORK is but one half of life; suffering is": "WORK is but one half of life; suffering is",
+     "LL": ""
+    },
+    "206": {
+     "CHAPTER XI.": "CHAPTER XI.",
+     "HILANTHROPIST may be thought too light": "PHILANTHROPIST may be thought too light"
+    },
+    "226": {
+     "CHAPTER XII,": "CHAPTER XII.",
+     "HAVE heard that one of the diamond-fields": "I HAVE heard that one of the diamond-fields"
+    },
+    "246": {
+     "CHAPTER X11)": "CHAPTER XIII.",
+     "CHRIST AS ‘A PREACHER.": "CHRIST AS A PREACHER.",
+     "IF in the course of a lifetime, we have been": "IF, in the course of a lifetime, we have been",
+     "I": "I."
+    },
+    "266": {
+     "HAPTER XIV.": "CHAPTER XIV.",
+     "HE function of the teacher is a more limited": "THE function of the teacher is a more limited",
+     "1.": "I."
+    },
+    "286": {
+     "CHAPTER XV,": "CHAPTER XV.",
+     "“f \"HE ministers of the temple of truth, it has been": "“THE ministers of the temple of truth, it has been"
+    },
+    "304": {
+     "CHAPTER XVI,": "CHAPTER XVI.",
+     "O much learning has been expended in the present": "SO much learning has been expended in the present"
+    },
+    "320": {
+     "CHAPLIER-XVIL,": "CHAPTER XVII.",
+     "N the foregoing chapter we have seen the feelings": "IN the foregoing chapter we have seen the feelings"
+    },
+    "21": {
+     "11.": "II."
+    },
+    "27": {
+     "ITI.": "III."
+    },
+    "44": {
+     "IL": "II."
+    },
+    "48": {
+     "111,": "III."
+    },
+    "62": {
+     "11,": "II."
+    },
+    "65": {
+     "111.": "III."
+    },
+    "70": {
+     "WV,": "IV."
+    },
+    "77": {
+     "L": "I."
+    },
+    "98": {
+     "IL.": "II."
+    },
+    "100": {
+     "ITI.": "III."
+    },
+    "118": {
+     "IT.": "II."
+    },
+    "133": {
+     "11,": "II."
+    },
+    "137": {
+     "111.": "III."
+    },
+    "156": {
+     "11": "II."
+    },
+    "176": {
+     "ITI.": "III."
+    },
+    "190": {
+     "1.": "II."
+    },
+    "192": {
+     "LS": ""
+    },
+    "199": {
+     "ITI.": "III."
+    },
+    "209": {
+     "11.": "II."
+    },
+    "230": {
+     "11.": "II."
+    },
+    "233": {
+     "ITI.": "III."
+    },
+    "251": {
+     "111.": "III."
+    },
+    "292": {
+     "111.": "III."
+    }
+   },
+   "margin_marks": true,
+   "no_running_head": [
+    8,
+    10,
+    16,
+    18,
+    38,
+    40,
+    58,
+    60,
+    74,
+    76,
+    94,
+    96,
+    112,
+    114,
+    128,
+    130,
+    148,
+    150,
+    168,
+    170,
+    186,
+    188,
+    204,
+    206,
+    224,
+    226,
+    244,
+    246,
+    264,
+    266,
+    284,
+    286,
+    302,
+    304,
+    318,
+    320
+   ],
+   "drop_caps": {
+    "18": "NO religious book perhaps, outside the canon of",
+    "40": "THE institution of the family affords striking",
+    "60": "IN the mind of the average Christian of the",
+    "76": "IN some respects the Church is a narrower body",
+    "96": "IT has been advanced as an objection to the New",
+    "114": "BEYOND the narrow circle of those whom we",
+    "130": "THERE is surely a mystery in the prayers of",
+    "150": "IT is probable that Jesus knew three languages.",
+    "170": "THERE are two ideals as to work—the one to",
+    "188": "WORK is but one half of life; suffering is",
+    "206": "PHILANTHROPIST may be thought too light",
+    "226": "I HAVE heard that one of the diamond-fields",
+    "246": "IF, in the course of a lifetime, we have been",
+    "266": "THE function of the teacher is a more limited",
+    "286": "“THE ministers of the temple of truth, it has been",
+    "304": "SO much learning has been expended in the present",
+    "320": "IN the foregoing chapter we have seen the feelings"
+   }
+  },
+  {
+   "id": "torrey-how-to-study",
+   "title": "How to Study the Bible for Greatest Profit",
+   "short": "How to Study",
+   "author": "R. A. Torrey",
+   "year": "1896",
+   "category": "How to study",
+   "archive_id": "howtostudybible00torrgoog",
+   "leaves": [
+    9,
+    125
+   ],
+   "page_offset": 4,
+   "warning": "This text was read from page images by software and may contain errors, especially in the numbered and lettered outlines: item letters, chapter and verse numbers. Not every error is marked. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "The text of the printed book (New York: Fleming H. Revell, 1896), read by software from the Internet Archive's page images. Running heads and page numbers are left out. The outline pages have been compared with their images by an AI; the rest has not been proofread.",
+   "front_title": "Preface and contents",
+   "chapters": {
+    "13": "Part I. The Methods of the Most Profitable Bible Study",
+    "15": "Chapter I. Introductory",
+    "18": "Chapter II. The Study of Individual Books",
+    "61": "Chapter III. Topical Study",
+    "83": "Chapter IV. Biographical Study",
+    "86": "Chapter V. Study of Types",
+    "89": "Chapter VI. The Books in Order",
+    "92": "Chapter VII. Practical Usefulness in Dealing with Men",
+    "97": "Part II. Fundamental Conditions of Profitable Bible Study",
+    "99": "Chapter I. The Fundamental Conditions",
+    "120": "Chapter II. Final Suggestions"
+   },
+   "image_only": [
+    11,
+    12
+   ],
+   "skip": [
+    14,
+    96,
+    98
+   ],
+   "footnotes": false,
+   "lists": true,
+   "running_heads": [
+    "PREFACE",
+    "CONTENTS",
+    "HOW TO STUDY THE BIBLE",
+    "INTRODUCTORY CHAPTER",
+    "STUDY OF INDIVIDUAL BOOKS",
+    "TOPICAL STUDY",
+    "BIOGRAPHICAL STUDY",
+    "STUDY OF TYPES",
+    "STUDY IN CHRONOLOGICAL ORDER",
+    "FOR PRACTICAL USEFULNESS",
+    "FUNDAMENTAL CONDITIONS",
+    "FINAL SUGGESTIONS"
+   ],
+   "no_running_head": [
+    9,
+    13,
+    15,
+    18,
+    61,
+    83,
+    86,
+    89,
+    92,
+    97,
+    99,
+    120
+   ],
+   "checked": {
+    "25": {
+     "7. Chap. ii: 18:-1ii: 7. The duty of various": "7. Chap. ii: 18:—iii: 7. The duty of various",
+     "6. Chap. iii: 1-6. The duty of wives toward": "b. Chap. iii: 1-6. The duty of wives toward",
+     "¢. Chap. iii: 7. The duty of husbands to-": "c. Chap. iii: 7. The duty of husbands to-"
+    },
+    "30": {
+     "¢. The third step in ascertaining the correct": "c. The third step in ascertaining the correct",
+     "tion of parallel passages, 7. e., passages that": "tion of parallel passages, i. e., passages that"
+    },
+    "33": {
+     "near at hand, e. ¢., Solomon, and a more remote": "near at hand, e. g., Solomon, and a more remote",
+     "2. Weare not through with a verse when we": "2. We are not through with a verse when we",
+     "teaches, Ist, . 2d, ; 3d, , etc. At": "teaches, 1st, ——; 2d, ——; 3d, ——, etc. At"
+    },
+    "35": {
+     "6. Annointed One.": "b. Annointed One.",
+     "¢. Fulfiller of the Messianic predictions of": "c. Fulfiller of the Messianic predictions of",
+     "dispersion in Pontus, z. e., Paul's old field of": "dispersion in Pontus, i. e., Paul's old field of",
+     "(NOTE— Te question whether speaking of the": "(NOTE—The question whether speaking of the",
+     "taken up and answered tn the introduction to the": "taken up and answered in the introduction to the",
+     "¢, sanctified of the Spirit.": "c, sanctified of the Spirit.",
+     "J, subjects of multiplied grace.": "f, subjects of multiplied grace.",
+     "£» possessors of multiplied peace,": "g, possessors of multiplied peace,"
+    },
+    "36": {
+     "vs. §.": "vs. 5.",
+     "bd. To what are they elect?": "b. To what are they elect?",
+     "8. Jesus Christ cleanses from guilt by His": "b. Jesus Christ cleanses from guilt by His",
+     "¢. The Spirit sanctifies.": "c. The Spirit sanctifies.",
+     "(r1.) It is by His blood and not by His ex-": "(11.) It is by His blood and not by His ex-"
+    },
+    "40": {
+     "I.—H1s PRIVILEGES.": "I.—HIS PRIVILEGES.",
+     "b, He is elect or chosen of God, I:": "b, He is elect or chosen of God, 1: 1.",
+     "¢, He is chosen of God, according to His": "c, He is chosen of God, according to His",
+     "d, He is chosen unto obedience, I: 2.": "d, He is chosen unto obedience, 1: 2.",
+     "/, He is chosen in sanctification of the Spirit,": "f, He is chosen in sanctification of the Spirit,",
+     "I: 2.": "1: 2.",
+     "2. dis Calling.": "2. His Calling.",
+     "God, I: 15.": "God, 1: 15."
+    },
+    "41": {
+     "light, 2: o.": "light, 2: 9.",
+     "¢, In whom called:": "c, In whom called:",
+     "6, unto a living hope, 1: 3.": "b, unto a living hope, 1: 3.",
+     "¢, unto an inheritance incorruptible, unde": "c, unto an inheritance incorruptible, unde-",
+     "heaven, I: 4.": "heaven, 1: 4.",
+     "Christ, 1: 109.": "Christ, 1: 19.",
+     "¢, from his vain manner of life, handed down": "c, from his vain manner of life, handed down"
+    },
+    "42": {
+     "6, He is guarded unto a salvation ready, or": "b, He is guarded unto a salvation ready, or",
+     "time, I: §.": "time, 1: 5.",
+     "¢, God careth for him, 5: 7.": "c, God careth for him, 5: 7.",
+     "/, None can harm him if he is zealous of": "f, None can harm him if he is zealous of",
+     "(1) . His present joy.": "(1) His present joy.",
+     "(NOTE—Tis present joy cannot be hindered": "(NOTE—This present joy cannot be hindered"
+    },
+    "43": {
+     "Jold temptations, 1: 6.)": "fold temptations, 1: 6.)",
+     "5, In what he rejoices:": "b, In what he rejoices:",
+     "¢, In what he shall rejoice.": "c, In what he shall rejoice.",
+     "6, In whom is his hope.": "b, In whom is his hope.",
+     "¢, The foundation of his hope.": "c, The foundation of his hope.",
+     "I: 3-21.": "1: 3-21."
+    },
+    "44": {
+     "(1) Has been redeemed, I: 18-19.": "(1) Has been redeemed, 1: 18-19.",
+     "(2) Has been healed, 2:24.": "(2) Has been healed, 2: 24.",
+     "the Believer, as Noal by the flood, has": "the Believer, as Noah by the flood, has",
+     "his soul, 1: 0.": "his soul, 1: 9.",
+     "¢, A growing salvation, through feeding on": "c, A growing salvation, through feeding on",
+     "be revealed in the last time, 1:5.": "be revealed in the last time, 1: 5.",
+     "a, God as his Father, I: 17.": "a, God as his Father, 1: 17.",
+     "¢, A living hope, 1: 3.": "c, A living hope, 1: 3.",
+     "heritance reserved in heaven, I: 4.": "heritance reserved in heaven, 1: 4.",
+     "e, Multiplied grace and peace, I: 2.": "e, Multiplied grace and peace, 1: 2.",
+     "7, Spiritual milk without guile for his food,": "f, Spiritual milk without guile for his food,",
+     "NoTE—By baptism, after a true likeness,": "NOTE—By baptism, after a true likeness,"
+    },
+    "45": {
+     "12. What Believers Ave.": "12. What Believers Are.",
+     "4, A royal priesthood, 2: 9.": "b, A royal priesthood, 2: 9.",
+     "¢, A holy priesthood, 2: 5.": "c, A holy priesthood, 2: 5.",
+     "¢, A people for God’s own possession, 2: 9,": "e, A people for God’s own possession, 2: 9,",
+     "J, Living stones, 2: 5.": "f, Living stones, 2: 5.",
+     "£, The House of God, 4: 17.": "g, The House of God, 4: 17.",
+     "k, A spiritual House, 2: 5.": "h, A spiritual House, 2: 5.",
+     "z, The flock of God, 5: 2.": "i, The flock of God, 5: 2.",
+     "7, Children of obedience, 1: 14, R. V.": "j, Children of obedience, 1: 14, R. V.",
+     "#, Partakers of, or partners in, Christ’s suf-": "k, Partakers of, or partners in, Christ’s suf-",
+     "J, Partakers of, or partners in, the glory to": "l, Partakers of, or partners in, the glory to",
+     "be revealed, §: I.": "be revealed, 5: 1.",
+     "m, Sojourners or strangers, I: I.": "m, Sojourners or strangers, 1: 1.",
+     "- n, Foreigners on earth: he has no civil rights": "n, Foreigners on earth: he has no civil rights",
+     "try, 2: I.": "try, 2: 1.",
+     "2» A Christian: representative of Christ, 4:": "p, A Christian: representative of Christ, 4:"
+    },
+    "46": {
+     "6, He may live unto righteousness, 2: 24.": "b, He may live unto righteousness, 2: 24.",
+     "- live unto righteousness, 2: 24.": "live unto righteousness, 2: 24.",
+     "¢, He may follow in Christ’s steps, 2: 21.": "c, He may follow in Christ’s steps, 2: 21.",
+     "d, He may cease from sin, 4: I.": "d, He may cease from sin, 4: 1.",
+     "¢, He may cease from living to the lusts of": "e, He may cease from living to the lusts of",
+     "/, He may live unto the will of God, 4: 2.": "f, He may live unto the will of God, 4: 2.",
+     "NOTE—1% is through suffering in the flesh that": "NOTE—It is through suffering in the flesh that",
+     "a. The ministry © of the Prophets was in his": "a. The ministry of the Prophets was in his",
+     "behalf, 1:": "behalf, 1: 12.",
+     "6, The preciousness of Jesus is for him, 2: 7": "b, The preciousness of Jesus is for him, 2: 7,",
+     "Holy Ghost, 1: 12": "Holy Ghost, 1: 12.",
+     "6, Grace is to be brought unto him at the": "b, Grace is to be brought unto him at the",
+     "revelation of Jesus Christ, I: 3, com.": "revelation of Jesus Christ, 1: 3, com.",
+     "¢, Has tasted that the Lord is gracious, 2: 3.": "c, Has tasted that the Lord is gracious, 2: 3.",
+     "I. The fact of the Believer's sufferings and": "1. The fact of the Believer's sufferings and"
+    },
+    "47": {
+     "6, He suffers for righteousness’ sake, 3: 14.": "b, He suffers for righteousness’ sake, 3: 14.",
+     "¢, He suffers for well doing, 3: 17; 2: 20.": "c, He suffers for well doing, 3: 17; 2: 20.",
+     "1:6.": "1: 6.",
+     "Jf, He is put to grief in manifold temptations,": "f, He is put to grief in manifold temptations,",
+     "I: 6.": "1: 6.",
+     "#2, His good manner of life is reviled, 3: 16.": "h, His good manner of life is reviled, 3: 16.",
+     "7, He is spoken evil of because of his sepa-": "i, He is spoken evil of because of his sepa-",
+     "7, He is reproached for the name of Christ,": "j, He is reproached for the name of Christ,",
+     "#, He is subjected to fiery trials, 4: 12.": "k, He is subjected to fiery trials, 4: 12.",
+     "5, Judgment must begin at the House of": "b, Judgment must begin at the House of"
+    },
+    "48": {
+     "¢, Blessed is the believer who does suffer for": "c, Blessed is the believer who does suffer for",
+     "§: 10-12,": "5: 10-12.",
+     "/, The believer's grief is for a little while, 1:": "f, The believer's grief is for a little while, 1:",
+     "#, Suffering for a little while will be followed": "h, Suffering for a little while will be followed",
+     "tf, The suffering endured for a little while is": "i, The suffering endured for a little while is",
+     "7, The fiery trial is for a test, 4: 12.": "j, The fiery trial is for a test, 4: 12.",
+     "#, The faith thus proved is more precious": "k, The faith thus proved is more precious",
+     "than gold, 1: 7. |": "than gold, 1: 7.",
+     "J, Faith proven by manifold temptations will": "l, Faith proven by manifold temptations will",
+     "I: 7.": "1: 7."
+    },
+    "49": {
+     "2, Through suffering in the flesh we cease": "p, Through suffering in the flesh we cease",
+     "from sin, 4: I.": "from sin, 4: 1.",
+     "¢, Those who speak evil of us shall give": "q, Those who speak evil of us shall give",
+     "* 7, Sufferings are being shared by fellow be-": "r, Sufferings are being shared by fellow be-",
+     "lievers, 5: 0.": "lievers, 5: 9.",
+     "¢z, Christ suffered for sins once (or once for": "t, Christ suffered for sins once (or once for",
+     "trial as a strange thing, 4: 12,": "trial as a strange thing, 4: 12.",
+     " g": ""
+    },
+    "50": {
+     "6, The believer should should expect fiery": "b, The believer should should expect fiery",
+     "¢, When the believer suffers as a Christian": "c, When the believer suffers as a Christian",
+     "¢, When the believer suffers fiery trials he": "e, When the believer suffers fiery trials he",
+     "£, When the believer suffers, he should in": "g, When the believer suffers, he should in",
+     "ator, 4: 10.": "ator, 4: 19."
+    },
+    "51": {
+     "3:7": "3: 7.",
+     "ers. §:IS.": "ers. 5:15.",
+     "holy,” 1: 16, R. V,": "holy,” 1: 16, R. V.",
+     "6, Be like Him who called him, 1: 15-16.": "b, Be like Him who called him, 1: 15-16."
+    },
+    "52": {
+     "¢, Be sober, (or of a calm, collected,": "c, Be sober, (or of a calm, collected,",
+     "/. Be watchful, 5:8.": "f. Be watchful, 5:8.",
+     "£. Be steadfast in the faith, 5:9.": "g. Be steadfast in the faith, 5:9.",
+     "/. Be subject to every ordinance of man.": "h. Be subject to every ordinance of man.",
+     "(4) Because this is God's will, 2: 135.": "(4) Because this is God's will, 2: 15.",
+     "z. Be like minded, 3: 8.": "i. Be like minded, 3: 8.",
+     "J. Be sympathetic, 3: 8.": "j. Be sympathetic, 3: 8.",
+     "#. Be tenderhearted, 3:8.": "k. Be tenderhearted, 3:8.",
+     "/. Be humble minded, 3: 8.": "l. Be humble minded, 3: 8.",
+     "nm. Be ready.": "m. Be ready."
+    },
+    "53": {
+     "ignorance, I: 14.": "ignorance, 1: 14.",
+     "6, The believer should not render evil for": "b, The believer should not render evil for",
+     "evil, 3: 0.": "evil, 3: 9.",
+     "¢, The believer should not render reviling": "c, The believer should not render reviling",
+     "d, The believer should not fear the world’ S": "d, The believer should not fear the world’s",
+     "¢, The believer should not live his remain-": "e, The believer should not live his remain-",
+     "5, Pass the time of his sojourning here in": "b, Pass the time of his sojourning here in",
+     "¢, Abstain from fleshly lusts that war against": "c, Abstain from fleshly lusts that war against",
+     "life, 2: 13.": "life, 2: 15.",
+     "«, Let his conscience be governed by the": "e, Let his conscience be governed by the",
+     "of men, 2:10.": "of men, 2: 19.",
+     "/, Sanctify Christ in his heart as Lord, 3:": "f, Sanctify Christ in his heart as Lord, 3:",
+     "£, Live his remaining time in the flesh to the": "g, Live his remaining time in the flesh to the"
+    },
+    "54": {
+     "k, Put away": "h, Put away",
+     "(3) Hpypocrisies, 2: 1,": "(3) Hypocrisies, 2 : 1,",
+     "(4) Envies, 2: I.": "(4) Envies, 2: 1.",
+     "(5) All evil speaking, 2: I.": "(5) All evil speaking, 2 : 1.",
+     "£. Come unto the Lord as unto a living stone,": "i. Come unto the Lord as unto a living stone,",
+     "7, Show forth the excellencies of him who": "j, Show forth the excellencies of him who",
+     "%, Arm himself with the mind of Christ : 7. e.": "k, Arm himself with the mind of Christ : i. e.",
+     "to suffer in the flesh, 4: I.": "to suffer in the flesh, 4 : 1.",
+     "J, Cast all his care upon God because he": "l, Cast all his care upon God because he",
+     "m, Stand fast in the true grace of God, §:": "m, Stand fast in the true grace of God, 5 :",
+     "n, Withstand the devil, 5:0.": "n, Withstand the devil, 5:9.",
+     "God, 5 : 5s.": "God, 5 : 5.",
+     "5-6. |": "5-6.",
+     "2, Glorify God when he suffers as a Christ-": "p, Glorify God when he suffers as a Christ-",
+     "g, See to it that he does not suffer as a thief": "q, See to it that he does not suffer as a thief"
+    },
+    "55": {
+     "7, Rejoice in fiery trial, 4 : 13.": "r, Rejoice in fiery trial, 4 : 13.",
+     "Love, 2: 17; I: 22; 4: 8.": "Love, 2: 17; 1: 22; 4: 8.",
+     "other, 7. e.,": "other, i. e.,",
+     "Ist, Be one another's slaves.": "1st, Be one another's slaves.",
+     "God among the brethrenas a good": "God among the brethren as a good",
+     "God, 4: I0.": "God, 4: 10.",
+     ". Salute one another with a holy kiss,": "Salute one another with a holy kiss,"
+    },
+    "56": {
+     "NOTE—Te especial duties of believing hus-": "NOTE—The especial duties of believing hus-",
+     "bands and wives, toward ome another,": "bands and wives, toward one another,",
+     "Z, Long for the sincere milk of the word,": "t, Long for the sincere milk of the word,",
+     "#, Gird up the loins of his mind, I: 13.": "u, Gird up the loins of his mind, 1: 13.",
+     "NoTEs—1st. The reason why he should": "NOTES—1st. The reason why he should"
+    },
+    "57": {
+     "VI1I.—THE BELIEVER'S CHARACTERISTICS.": "VI.—THE BELIEVER'S CHARACTERISTICS.",
+     "1. His faith and hope isin God, I: 21.": "1. His faith and hope is in God, 1: 21.",
+     "truth, I: 22.": "truth, 1: 22.",
+     "I: 22.": "1: 22.",
+     "riot, (lives a separated life), 4: 4. |": "riot, (lives a separated life), 4: 4.",
+     "II. Refrains his tongue from evil. 3: 10.": "11. Refrains his tongue from evil. 3: 10.",
+     "12. Turns away from evil, 3: II.": "12. Turns away from evil, 3: 11.",
+     "14. Seeks peace, 3: II.": "14. Seeks peace, 3: 11.",
+     "15. Pursues peace, 3: II.": "15. Pursues peace, 3: 11."
+    },
+    "58": {
+     "for this warfare, 4: I.": "for this warfare, 4: 1.",
+     "study of the day is justat this point. There is ob-": "study of the day is just at this point. There is ob-"
+    },
+    "71": {
+     "synonymous expression * His son,” “ My": "synonymous expression “ His son,” “ My",
+     "five times. It is evidentthat the statement,": "five times. It is evident that the statement,",
+     "of Himself as “ one,’ * a beloved Son.”": "of Himself as “ one,” “ a beloved Son.”",
+     "¢c. Rev. 1:17.": "c. Rev. 1:17."
+    },
+    "72": {
+     "¢. Acts iii: 14.": "e. Acts iii: 14.",
+     "J. Mal iii: 1; Luke ii: 11; Acts ix: 17; Jno.": "f. Mal. iii: 1; Luke ii: 11; Acts ix: 17; Jno.",
+     "word translated “ Lord’ is used in the": "word translated “ Lord” is used in the",
+     "£. Acts x: 36.": "g. Acts x: 36.",
+     "“Tord of all.”": "“ Lord of all.”",
+     "A. I Cor. 11: 8.": "h. I Cor. ii: 8.",
+     "itis “the Lord of Hosts” who is the": "it is “the Lord of Hosts” who is the"
+    },
+    "73": {
+     "7. Heb. 1: 8.": "j. Heb. i: 8.",
+     "#. Matt. 1: 23.": "k. Matt. i: 23.",
+     "/, Tit. 2: 13, R. V.": "l, Tit. 2: 13, R. V.",
+     ".some of them over and over again, the": "some of them over and over again, the",
+     "| disease, it is subject to His word.": "disease, it is subject to His word."
+    },
+    "74": {
+     "Christ is far above a// principality and": "Christ is far above all principality and",
+     "angelic world are under Him,": "angelic world are under Him.",
+     "The Son of God upholds 2// things by": "The Son of God upholds all things by",
+     "5, Omniscience.": "b, Omniscience.",
+     "(1) Jno. 4: 16-10.": "(1) Jno. 4: 16-19.",
+     "25; (Acts I: 24.)": "25; (Acts 1: 24.)",
+     "of the children of men.”’)": "of the children of men.”)"
+    },
+    "75": {
+     "NoTE—Many, if not all, of these items of": "NOTE—Many, if not all, of these items of",
+     "NoTE— There was, as we shall see when we": "NOTE—There was, as we shall see when we"
+    },
+    "76": {
+     "¢, Omnipresence.": "c, Omnipresence.",
+     "The Son of man wad'in heaven while": "The Son of man was in heaven while",
+     "NOTE—Tis text is doubtful. (See R. V.": "NOTE—This text is doubtful. (See R. V.",
+     "9: 6; Jno. 17: § (Jno. 6: 62; Jno.": "9: 6; Jno. 17: 5 (Jno. 6: 62; Jno."
+    },
+    "77": {
+     "is, but always is ¢/ie same.": "is, but always is the same.",
+     "J. Phil. 2: 6.": "f. Phil. 2: 6.",
+     "NOTE—\" Morphe” translated “ form” means": "NOTE—“ Morphe” translated “ form” means",
+     "“the form by whick a person or thing": "“ the form by which a person or thing",
+     "g Col. 2:9.": "g. Col. 2: 9."
+    },
+    "78": {
+     "¢, The forgiveness of sin.": "c, The forgiveness of sin.",
+     "NOTE—FHe taught that sins were sins": "NOTE—He taught that sins were sins",
+     "¢, Transformation of bodies. Phil. 3: 21,": "e, Transformation of bodies. Phil. 3: 21,",
+     "glorious body. v": "glorious body.",
+     "J, Judgment. II Tim. 4:1, R. V.": "f, Judgment. II Tim. 4:1, R. V."
+    },
+    "79": {
+     "NoTE—/esus Himself emphasized the Divine": "NOTE—Jesus Himself emphasized the Divine",
+     "£, The bestowal of eternal life.": "g, The bestowal of eternal life.",
+     "Jesus Christ is- the bestower of eternal life.": "Jesus Christ is the bestower of eternal life.",
+     "Statements which in the O. T. are made dis-": "4. Statements which in the O. T. are made dis-",
+     "tinctly of Jehovak God taken in the N. T. to": "tinctly of Jehovah God taken in the N. T. to",
+     "a, Ps. 102: 24-27, comp. Heb. I: 10-12.": "a, Ps. 102: 24-27, comp. Heb. 1: 10-12.",
+     "¢, Jer. 11: 20; 17, 10, comp. Rev. II: 23.": "c, Jer. 11: 20; 17, 10, comp. Rev. 11: 23.",
+     "f/f, Is. 8: 13-14, comp. 1 Pet. 2: 7-8.": "f, Is. 8: 13-14, comp. 1 Pet. 2: 7-8.",
+     "£ Is. 8: 12-13, comp. 1 Pet. 3: 14-15, R. V.": "g, Is. 8: 12-13, comp. 1 Pet. 3: 14-15, R. V.",
+     "/, Num. 21: 6-7, comp. 1 Cor. 10, 9. (See": "h, Num. 21: 6-7, comp. 1 Cor. 10, 9. (See",
+     "z, Ps. 23:1; Is. 40: 10-11, comp. Jno. 10: II.": "i, Ps. 23:1; Is. 40: 10-11, comp. Jno. 10: 11.",
+     "Js Ez. 34: 11; 12: 16, comp. Luke 19: 10.": "j, Ez. 34: 11; 12: 16, comp. Luke 19: 10.",
+     "except when the. context clearly indicates": "except when the context clearly indicates"
+    },
+    "80": {
+     "Christ, z. e., in N. T. thought and doctrine": "Christ, i. e., in N. T. thought and doctrine",
+     "trine. |": "trine.",
+     "The way tn which the name of God the": "5. The way in which the name of God the",
+     "Matt. 28: 10.": "Matt. 28: 19.",
+     "Jas. I: 1.": "Jas. 1: 1.",
+     "Jno. 14:23, “ we,” z. e., God the Father and I.": "Jno. 14:23, “ we,” i. e., God the Father and I.",
+     "Rev. 7: I0.": "Rev. 7: 10."
+    },
+    "81": {
+     "¢, Ps. 45: 11; Jno. 5: 23; comp. Rev. 5: 8,": "c, Ps. 45: 11; Jno. 5: 23; comp. Rev. 5: 8,",
+     "d, Heb. 1: 6; Phil, 2: 10, 11. (Corap. Is.": "d, Heb. 1: 6; Phil, 2: 10, 11. (Comp. Is."
+    },
+    "15": {
+     "CHAPTER IL": "CHAPTER I.",
+     "INTRODUCTORY CHAPTER TO METHODS OF BIBLE": "INTRODUCTORY CHAPTER TO METHODS OF BIBLE STUDY.",
+     "STUDY.": ""
+    },
+    "18": {
+     "CHAPTER.": "CHAPTER II."
+    },
+    "61": {
+     "CHAPTER IIL": "CHAPTER III."
+    },
+    "97": {
+     "PART Il.": "PART II.",
+     "CE — a": ""
+    },
+    "13": {
+     "THE METHODS OF THE MOST PROF-": "THE METHODS OF THE MOST PROFITABLE BIBLE STUDY.",
+     "ITABLE BIBLE STUDY.": ""
+    },
+    "92": {
+     "THE STUDY OF THE BIBLE FOR PRACTICAL USEFUL-": "THE STUDY OF THE BIBLE FOR PRACTICAL USEFULNESS IN DEALING WITH MEN.",
+     "NESS IN DEALING WITH MEN.": ""
+    },
+    "99": {
+     "THE FUNDAMENTAL CONDITIONS OF THE MOST": "THE FUNDAMENTAL CONDITIONS OF THE MOST PROFITABLE BIBLE STUDY.",
+     "PROFITABLE BIBLE STUDY.": ""
+    }
+   },
+   "margin_marks": true,
+   "pictures": [
+    119
+   ]
+  }
+ ]
+}

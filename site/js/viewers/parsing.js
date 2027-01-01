@@ -45,7 +45,7 @@ async function grammarBooks(d, lang, lemma, read) {
     return g.pages.filter((page) => wanted.has(page.id)).map((page) => el('li', {},
       el('button', { class: 'link', type: 'button', onclick: () => read(book.id, page.id) }, `${book.short}: `, el('span', { translate: 'no' }, page.title))));
   });
-  return rows.length ? el('details', { class: 'dict grammar-books' }, el('summary', {}, tr('Read in a grammar')), el('ul', { class: 'plist' }, ...rows)) : '';
+  return rows.length ? el('details', { class: 'dict grammar-books' }, el('summary', {}, tr('Read in a grammar')), el('ul', {}, ...rows)) : '';
 }
 
 // w: the 'word' event of a word in an original text; search(criteria) opens the concordance, read(id, page) a book.

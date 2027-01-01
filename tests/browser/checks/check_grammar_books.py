@@ -26,4 +26,4 @@ def trench(site):
 
 @check("A Hebrew verb's parsing lists the sections of Gesenius on its stem")
 def gesenius(site):
-    expect(parsing(site, "Gen.1.1", "wlc", "בָּרָ")).to_contain_text("Gesenius: § 43.")
+    expect(parsing(site, "Gen.1.1", "wlc", "H1254")).to_contain_text("Gesenius: § 43.")

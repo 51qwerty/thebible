@@ -3552,24 +3552,4238 @@
    ],
    "page_offset": 5,
    "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
-   "notice": "TODO",
+   "notice": "The text of the printed book (New York: Nelson & Phillips, 1874, in a printing dated 1875), read by software from the Internet Archive's page images. The numbers of the 893 notes follow the book's numbering, and the Bible references under them were checked against the King James Version and the images. References inside the notes are often misread, above all a 3 as an 8. The list of engravings and the indexes are shown as page images only, and the engravings and their captions are on the linked page images.",
    "front_title": "Title page, preface and authorities",
-   "chapters": [
-    [
-     18,
-     "Genesis"
-    ]
-   ],
+   "chapters": {
+    "18": "Genesis",
+    "65": "Exodus",
+    "91": "Leviticus",
+    "103": "Numbers",
+    "107": "Deuteronomy",
+    "123": "Joshua, Judges and Ruth",
+    "136": "Samuel",
+    "155": "Kings",
+    "191": "Chronicles to Esther",
+    "212": "Job and Psalms",
+    "239": "Proverbs to the Song of Solomon",
+    "253": "Isaiah",
+    "285": "Jeremiah and Lamentations",
+    "300": "Ezekiel and Daniel",
+    "323": "The Minor Prophets",
+    "337": "Matthew",
+    "404": "Mark and Luke",
+    "429": "John",
+    "445": "Acts",
+    "462": "Romans to Corinthians",
+    "469": "Galatians to Revelation",
+    "480": "Indexes"
+   },
    "footnotes": false,
    "psm": 6,
    "skip": [
+    33,
+    161,
+    205,
+    249,
+    264,
     306,
-    307
+    307,
+    385,
+    388,
+    415,
+    441,
+    446
    ],
    "plates": [
     306,
     307
-   ]
+   ],
+   "checked": {
+    "479": {
+     "892, —TEMPLE-WATCHMEN. .": "892.—TEMPLE-WATCHMEN."
+    },
+    "478": {
+     "891. —PALM-BRANCHES.": "891.—PALM-BRANCHES.",
+     "890,—THE CH@ENIX.": "890.—THE CHŒNIX.",
+     "VIL, 9. Clothed with white robes, and palms in their hands.": "VII, 9. Clothed with white robes, and palms in their hands.",
+     ": REVELATION,": "REVELATION."
+    },
+    "477": {
+     "S89, 1.OVE-FEASTS.": "889.—LOVE-FEASTS.",
+     "S88, —INK—PENS.": "888.—INK—PENS.",
+     "18. I had many things to write, but I will not with ink and": "13. I had many things to write, but I will not with ink and",
+     "ITI. JOHN. : |": "III. JOHN.",
+     "& JUDE.": "JUDE."
+    },
+    "476": {
+     "887, — THE CHIEF SHEPHERD.": "887.—THE CHIEF SHEPHERD."
+    },
+    "475": {
+     "886.—~ADORNMENTS OF THE HEAD.": "886.—ADORNMENTS OF THE HEAD.",
+     "III, 8. Whose adorning, let it not be that outward adorning": "III, 3. Whose adorning, let it not be that outward adorning",
+     "1 PETER. :": "I. PETER."
+    },
+    "474": {
+     "$85.—-TRAVELING MERCHANTS.": "885.—TRAVELING MERCHANTS.",
+     "IV,18. Go to now, ye that say, To-day or to-morrow we will": "IV, 13. Go to now, ye that say, To-day or to-morrow we will",
+     ". JAMES.": "JAMES."
+    },
+    "473": {
+     "S84,—THE RACE. |": "884.—THE RACE."
+    },
+    "472": {
+     "88:3. —SAWING ASUNDER. :": "883.—SAWING ASUNDER.",
+     "S82. —THE GOLDEN CENSER.": "882.—THE GOLDEN CENSER.",
+     "IX, 8, 4. After the second wail, the tabernacle which is called": "IX, 3, 4. After the second wail, the tabernacle which is called",
+     "XI, 87.~They ware sawn asunder.": "XI, 37.—They were sawn asunder."
+    },
+    "471": {
+     "S8].—THE CLOAK,": "881.—THE CLOAK.",
+     "S80.—MURAL INSCRIPTIONS.": "880.—MURAL INSCRIPTIONS.",
+     "879.—OBLIGATIONS OF LAW,": "879.—OBLIGATIONS OF LAW.",
+     "IV, 18. The cloak that I left at Troas with Carpus, when thou": "IV, 13. The cloak that I left at Troas with Carpus, when thou"
+    },
+    "470": {
+     "878, —SINGLENESS OF AIM.": "878.—SINGLENESS OF AIM.",
+     "877.—ROMAN MILITARY DISCIPLINE. y": "877.—ROMAN MILITARY DISCIPLINE.",
+     "IV, 8. With other my fellow-laborers, whose names are in the": "IV, 3. With other my fellow-laborers, whose names are in the",
+     "II, 8. Thou therefore endure hardness, as a good soldier of": "II, 3. Thou therefore endure hardness, as a good soldier of",
+     "1... TIMOTHY.": "I. TIMOTHY."
+    },
+    "468": {
+     "87l.—WALL-WINDOW—BASKET.": "871.—WALL-WINDOW—BASKET.",
+     "XI, 838. Through a window in a basket was I let down by": "XI, 33. Through a window in a basket was I let down by"
+    },
+    "467": {
+     "870.— ROMAN MILITARY TRIUMPHS. ;": "870.—ROMAN MILITARY TRIUMPHS."
+    },
+    "466": {
+     "8S69.—ENEMIES UNDER THE FEET.": "869.—ENEMIES UNDER THE FEET.",
+     ". 868,—MODE OF RECKONING TIME.": "868.—MODE OF RECKONING TIME."
+    },
+    "465": {
+     "867.-—GLASS.": "867.—GLASS."
+    },
+    "464": {
+     "864. —TEMPERANCE—CHAPLETS.": "864.—TEMPERANCE—CHAPLETS."
+    },
+    "463": {
+     "| 862.—THE KISS.": "862.—THE KISS.",
+     "1V,9. For I think that God hath set forth us the apostles last,": "IV, 9. For I think that God hath set forth us the apostles last,",
+     "XYI1, 16. Salute one another with a holy kiss.": "XVI, 16. Salute one another with a holy kiss."
+    },
+    "462": {
+     "| S61.—ADOPTION.": "861.—ADOPTION.",
+     "860. CAPITAL PUNISHMENT.": "860.—CAPITAL PUNISHMENT.",
+     "$59.—SHIPS NAMED.": "859.—SHIPS NAMED.",
+     "858, —DOUBLE RUDDERS.": "858.—DOUBLE RUDDERS.",
+     "XXVIIL 11. A ship of Alexandria, which had wintered in the": "XXVIII, 11. A ship of Alexandria, which had wintered in the",
+     "VIIL, 15. Ye have received the Spirit of adoption, whereby we": "VIII, 15. Ye have received the Spirit of adoption, whereby we"
+    },
+    "461": {
+     "85%7.—ANCHORS, HOW USED.": "857.—ANCHORS, HOW USED.",
+     "850.—THE SKIFF.": "855.—THE SKIFF.",
+     "So4.—THE HAND STRETCHED FORTH.": "854.—THE HAND STRETCHED FORTH.",
+     "XXVL 1. Then Paul stretched forth the hand, and answered": "XXVI, 1. Then Paul stretched forth the hand, and answered",
+     "XXVIL, 16. We had much work to come by the boat.": "XXVII, 16. We had much work to come by the boat.",
+     "XXVIL, 17. Which when they had taken up, they used helps,": "XXVII, 17. Which when they had taken up, they used helps,",
+     "XXVIII, 29. They cast four anchors out of the stern.": "XXVII, 29. They cast four anchors out of the stern."
+    },
+    "460": {
+     "853. —APPEAL—ROMAN COUNCILORS.": "853.—APPEAL—ROMAN COUNCILORS.",
+     "832.— POSITION OF TEACHER AND SCHOLAR.": "852.—POSITION OF TEACHER AND SCHOLAR."
+    },
+    "458": {
+     "831.—VOWS—NAZARITES.": "851.—VOWS—NAZARITES."
+    },
+    "457": {
+     "S$49,— THE ASIARCH A. |": "849.—THE ASIARCHÆ.",
+     "XIX, 85. When the town-clerk had appeased the people, he": "XIX, 35. When the town-clerk had appeased the people, he",
+     "XIX, 3l. Certain of the chief of Asia, which were his friends,": "XIX, 31. Certain of the chief of Asia, which were his friends,"
+    },
+    "456": {
+     "Si8, THE THEATER AT EPHESUS.": "848.—THE THEATER AT EPHESUS."
+    },
+    "455": {
+     "8$4%7.—THE TEMPLE OF DIANA. |": "847.—THE TEMPLE OF DIANA.",
+     "8$46.—SHRINES OF DIANA.": "846.—SHRINES OF DIANA.",
+     "845.—EPHESIAN LETTERS. .": "845.—EPHESIAN LETTERS."
+    },
+    "454": {
+     "S44.,—TRADES LEARNED.": "844.—TRADES LEARNED.",
+     "S43. —-EPICUREANS—STOICS.": "843.—EPICUREANS—STOICS.",
+     "XVIII, 8. Because he was of the same craft, he abode with": "XVIII, 3. Because he was of the same craft, he abode with"
+    },
+    "453": {
+     "8€42.—DEBATES IN THE MARKET PLACE.": "842.—DEBATES IN THE MARKET PLACE.",
+     "S41.—ROMAN CITIZENS NOT TO BE BEATEN.": "841.—ROMAN CITIZENS NOT TO BE BEATEN.",
+     ": S$40.—RESPONSIBILITY OF JAILERS.": "840.—RESPONSIBILITY OF JAILERS.",
+     "XVL 27. He drew out his sword, and would have killed him-": "XVI, 27. He drew out his sword, and would have killed him-",
+     "XVI, 87. They have beaten us openly uncondemned, being": "XVI, 37. They have beaten us openly uncondemned, being"
+    },
+    "452": {
+     "839.— STOCKS.": "839.—STOCKS.",
+     "S38. —PLACLES OF PRAYER.": "838.—PLACES OF PRAYER.",
+     "XVI, 18. We wentout of the city by a river side, where prayer": "XVI, 13. We wentout of the city by a river side, where prayer"
+    },
+    "451": {
+     "836.— JUPITER AND MERCURY. : :": "836.—JUPITER AND MERCURY.",
+     "XIV, 18. Then the priest of Jupiter, which was before their .": "XIV, 13. Then the priest of Jupiter, which was before their ."
+    },
+    "450": {
+     "834,—THE LAW AND THE PROPHETS—RULERS OF THE": "834.—THE LAW AND THE PROPHETS—RULERS OF THE"
+    },
+    "449": {
+     "833. —KNOCKER—STREET-DOOR. : :": "833.—KNOCKER—STREET-DOOR.",
+     "831.—PRISONERS CHAINED. | ol": "831.—PRISONERS CHAINED.",
+     "8$30.—THE MILITARY NIGHT-WATCH.": "830.—THE MILITARY NIGHT-WATCH.",
+     "XII, 18. As Peter knocked at the door of the gate, a damsel": "XII, 13. As Peter knocked at the door of the gate, a damsel"
+    },
+    "448": {
+     "829.,— PRAYER ON THE HOUSETOP.": "829.—PRAYER ON THE HOUSETOP.",
+     "828, COMPLIMENTARY NAMES.": "828.—COMPLIMENTARY NAMES.",
+     "82%7.—READING ALOUD.": "827.—READING ALOUD.",
+     "826.— TIME FOR BURIAL.": "826.—TIME FOR BURIAL."
+    },
+    "445": {
+     "825.— TIME FOR EATING.": "825.—TIME FOR EATING.",
+     "8$24.—A SABBATH DAY'S JOURNEY.": "824.—A SABBATH DAY'S JOURNEY."
+    },
+    "444": {
+     "822, — PREPARATION FOR BURIAL.": "822.—PREPARATION FOR BURIAL."
+    },
+    "443": {
+     "|{21.—THE TUNIC.": "821.—THE TUNIC.",
+     "S19.-—- CHARCOAL.": "819.—CHARCOAL.",
+     "SIS.— FEMALE DOOR-KEEPERS.": "818.—FEMALE DOOR-KEEPERS.",
+     "XVIILl, 18. Made a fire of coals, for it was cold; and they": "XVIII, 18. Made a fire of coals, for it was cold; and they"
+    },
+    "442": {
+     "S17.— LANTERNS.": "817.—LANTERNS.",
+     "S16.— PLACE FOR GARDENS.": "816.—PLACE FOR GARDENS.",
+     "XVIII, 8. Judas then, having received a band of men and": "XVIII, 3. Judas then, having received a band of men and"
+    },
+    "439": {
+     "S15.—THE “SOP.”": "815.—THE “SOP.”",
+     "S$14.—POSITION AT TABLE.": "814.—POSITION AT TABLE.",
+     "S13.—NEED OF FEET-WASHING.": "813.—NEED OF FEET-WASHING.",
+     "S12.—THE POUND.": "812.—THE POUND."
+    },
+    "438": {
+     "S11.—WEEPING AT THE GRAVE.": "811.—WEEPING AT THE GRAVE.",
+     "810.— FORMAL CONDOLENCE.": "810.—FORMAL CONDOLENCE.",
+     "809.— THE FURLONG.": "809.—THE FURLONG.",
+     "S08, RABBINICAL NOTIONS OF SOUL AND BODY.": "808.—RABBINICAL NOTIONS OF SOUL AND BODY.",
+     "XI, 81. She goeth unto the grave to weep there,": "XI, 31. She goeth unto the grave to weep there,"
+    },
+    "437": {
+     "8S07.—DOUBLE NAMES.": "807.—DOUBLE NAMES."
+    },
+    "436": {
+     "- 806.— THE HOURS OF THE DAY,": "806.—THE HOURS OF THE DAY.",
+     "8$05,— THE FEAST OF DEDICATION": "805.—THE FEAST OF DEDICATION",
+     "XL 9. Are there not twelve hours in the day?": "XI, 9. Are there not twelve hours in the day?"
+    },
+    "435": {
+     "S04. — SHEPHERD AND SHEEP.": "804.—SHEPHERD AND SHEEP.",
+     "803.— THE SHEEP-FOLD.": "803.—THE SHEEP-FOLD.",
+     "X,8-5. He calleth his own sheep by name, and leadeth": "X, 3-5. He calleth his own sheep by name, and leadeth"
+    },
+    "434": {
+     "802, ~-EXCOMMUNICATION., |": "802.—EXCOMMUNICATION.",
+     "801.— PERIOD OF MATURITY.": "801.—PERIOD OF MATURITY."
+    },
+    "433": {
+     "8$00.— JEWISH HATRED OF SAMARITANS. |": "800.—JEWISH HATRED OF SAMARITANS.",
+     "VIII, 86. If the Son therefore shall make you free, ye shall": "VIII, 36. If the Son therefore shall make you free, ye shall",
+     "VIIL 48. Say we not well that thou art a Samaritan and hast": "VIII, 48. Say we not well that thou art a Samaritan and hast"
+    },
+    "432": {
+     "“98, —CEREMONIES AT THE FEAST OF TABERNACLES.": "798.—CEREMONIES AT THE FEAST OF TABERNACLES.",
+     "VIL 87. In the last day, that great day of the feast, Jesus stood": "VII, 37. In the last day, that great day of the feast, Jesus stood"
+    },
+    "431": {
+     "YOY. —SEALING,": "797.—SEALING.",
+     "Y96.—CONTEMPT FOR WOMEN,": "796.—CONTEMPT FOR WOMEN.",
+     "IV, 21. Upon this came his disciples, and marveled that he": "IV, 27. Upon this came his disciples, and marveled that he"
+    },
+    "430": {
+     "795. —~DRAWING WATER.": "795.—DRAWING WATER.",
+     "Y94,— THE “FRIEND OF THE BRIDEGROOM.”": "794.—THE “FRIEND OF THE BRIDEGROOM.”"
+    },
+    "429": {
+     "“93.—THE “GOVERNOR OF THE FEAST.”": "793.—THE “GOVERNOR OF THE FEAST.”",
+     "Y92.—THE FIRKIN.": "792.—THE FIRKIN.",
+     "vY91—THE SHOE-LATCHET.": "791.—THE SHOE-LATCHET.",
+     "790.— PRIESTLY BENEDICTION.": "790.—PRIESTLY BENEDICTION.",
+     "L 27. Whose shoe’s latchet I am not worthy to unloose.": "I, 27. Whose shoe’s latchet I am not worthy to unloose.",
+     "JO H.N,": "JOHN."
+    },
+    "428": {
+     "789,—DIVISION OF JEWISH SCRIPTURES.": "789.—DIVISION OF JEWISH SCRIPTURES.",
+     "“88, —GAME OF BLINDFOLDING.": "788.—GAME OF BLINDFOLDING.",
+     "“8¢7.—TEMPLE CAPTAINS.": "787.—TEMPLE CAPTAINS.",
+     "vY86,—ORNAMENTS OF THE TEMPLE.": "786.—ORNAMENTS OF THE TEMPLE.",
+     "XXIV, 4. In the law of Moses, and in the prophets, and in the": "XXIV, 44. In the law of Moses, and in the prophets, and in the"
+    },
+    "427": {
+     "v85.— THE “POUND.”": "785.—THE “POUND.”",
+     "vS4,—SMITING THE BREAST.": "784.—SMITING THE BREAST.",
+     "Y8S3. —SEMI-WEEKLY FASTS.": "783.—SEMI-WEEKLY FASTS.",
+     "XVIII, 18. The publican standing afar off, would not lift up so": "XVIII, 13. The publican standing afar off, would not lift up so"
+    },
+    "426": {
+     "782,—DISPOSITION OF CRUMBS.": "782.—DISPOSITION OF CRUMBS.",
+     "; YS1.—THE STEWARD.": "781.—THE STEWARD.",
+     "vS0,—FEEDING THE SWINE.": "780.—FEEDING THE SWINE."
+    },
+    "425": {
+     ": 979. —DIVISION OF PROPERTY.": "779.—DIVISION OF PROPERTY.",
+     "YYS,—ARRANGEMENT OF GUESTS.": "778.—ARRANGEMENT OF GUESTS."
+    },
+    "424": {
+     "¥7¢.— PLACE OF HONOR AT FEASTS.": "777.—PLACE OF HONOR AT FEASTS.",
+     "9{5.— TREES IN VINEYARDS.": "775.—TREES IN VINEYARDS.",
+     "| X1V,1. He went into the house of one of the chief Pharisees": "XIV, 1. He went into the house of one of the chief Pharisees"
+    },
+    "423": {
+     "“Y4.—MONEY-BAGS. :": "774.—MONEY-BAGS.",
+     "Y7{3.—NEGLECTED TOMBS.": "773.—NEGLECTED TOMBS.",
+     "¥72.—FAMILY BEDROOM.": "772.—FAMILY BEDROOM.",
+     "“71.—NIGHT-TRAVELING.": "771.—NIGHT-TRAVELING.",
+     "XL 5,6. Which of you shall have a friend, and shall go unto": "XI, 5, 6. Which of you shall have a friend, and shall go unto",
+     "XII, 38. Provide yourselves bags which wax not old, a treasure": "XII, 33. Provide yourselves bags which wax not old, a treasure"
+    },
+    "422": {
+     "k “70,—USE OF OIL AND WINE.": "770.—USE OF OIL AND WINE.",
+     ": \"68, —FORMAL VISITING.": "768.—FORMAL VISITING.",
+     "767.— FORMAL SALUTATIONS.": "767.—FORMAL SALUTATIONS."
+    },
+    "421": {
+     "966,—GUIDING THE PLOW.": "766.—GUIDING THE PLOW.",
+     "¥65.—KISSING THE FEET.": "765.—KISSING THE FEET.",
+     "VII, 88. Stood at his feet behind him . . . and kissed his feet.": "VII, 38. Stood at his feet behind him . . . and kissed his feet.",
+     "1X, 62. No man, having put his hand to the plow, and looking": "IX, 62. No man, having put his hand to the plow, and looking"
+    },
+    "420": {
+     ": | 762.—SYNAGOGUE BUILDING.": "762.—SYNAGOGUE BUILDING.",
+     "Y61.— FOUNDATIONS.": "761.—FOUNDATIONS."
+    },
+    "419": {
+     "760,— THE “BOSOM.”": "760.—THE “BOSOM.”"
+    },
+    "418": {
+     "799,—TAX-GATHERING.": "759.—TAX-GATHERING.",
+     "\"98, —NIGHT-FISHING.": "758.—NIGHT-FISHING."
+    },
+    "417": {
+     "¥56.—BOOKS OF PROPHECY.": "756.—BOOKS OF PROPHECY.",
+     "¥55.— PUBLIC SCRIPTURE-READING.": "755.—PUBLIC SCRIPTURE-READING.",
+     "E %5%7.— THE CHAZAN—POSTURE OF TEACHERS.": "757.—THE CHAZAN—POSTURE OF TEACHERS."
+    },
+    "416": {
+     "“54.—DOCTORS AND DISCIPLES.": "754.—DOCTORS AND DISCIPLES.",
+     "Y93.— THE FIRST DAY'S JOURNEY.": "753.—THE FIRST DAY'S JOURNEY.",
+     "¥52.—“ THE CONSOLATION.” :": "752.—“ THE CONSOLATION.”",
+     "IT, 25. The same man was just and devout, waiting for the": "II, 25. The same man was just and devout, waiting for the",
+     "II, 4, 45. But they, supposing him to have been in the company,": "II, 44, 45. But they, supposing him to have been in the company,"
+    },
+    "412": {
+     "¥351.—SWADDLING-CLOTHES—MANGER—INN.": "751.—SWADDLING-CLOTHES—MANGER—INN."
+    },
+    "411": {
+     "“50.—WRITING-TABLETS.": "750.—WRITING-TABLETS."
+    },
+    "410": {
+     "“49,—NAMING THE CHILD. y": "749.—NAMING THE CHILD.",
+     "| “48,—WIVES OF PRIESTS.": "748.—WIVES OF PRIESTS.",
+     "“47 —COUNSELOR.": "747.—COUNSELOR.",
+     "LUKE. :": "LUKE."
+    },
+    "409": {
+     "“46.—MODE OF EATING.": "746.—MODE OF EATING.",
+     "745.— THE “UPPER ROOM.”": "745.—THE “UPPER ROOM.”",
+     "~ 744.—AN EXCEPTIONAL CUSTOM—PITCHER.": "744.—AN EXCEPTIONAL CUSTOM—PITCHER.",
+     "XIV,18. There shall meet you a man bearing # pitcher of": "XIV, 13. There shall meet you a man bearing # pitcher of",
+     "X1V, 14,15. Where.is the guest-chamber, where 1 shall eat the": "XIV, 14, 15. Where.is the guest-chamber, where 1 shall eat the"
+    },
+    "408": {
+     ": “43. —NIGHT-WATCHES.": "743.—NIGHT-WATCHES.",
+     "| Y42,—MITE—FARTHING.": "742.—MITE—FARTHING.",
+     "“41, —STANDING DURING PRAYER.": "741.—STANDING DURING PRAYER.",
+     "XIII, 85. Watch ye therefore: for ye know not when the": "XIII, 35. Watch ye therefore: for ye know not when the"
+    },
+    "407": {
+     "7 40.—CORBAN.": "740.—CORBAN.",
+     "VII, 8. For the Pharisees, and all the Jews, except they wash": "VII, 3. For the Pharisees, and all the Jews, except they wash"
+    },
+    "406": {
+     "¥38,—TOMBS FOR DWELLINGS.": "738.—TOMBS FOR DWELLINGS.",
+     "Y3%7.—BOAT-CUSHION.": "737.—BOAT-CUSHION.",
+     "“1V, 88. He was in the hinder part of the ship, asleep on a pillow,": "IV, 38. He was in the hinder part of the ship, asleep on a pillow,",
+     "V,2,8. When he was come out of the ship, immediately there": "V, 2, 3. When he was come out of the ship, immediately there"
+    },
+    "404": {
+     "“36.— THE ROOF BROKEN UP.": "736.—THE ROOF BROKEN UP.",
+     "Y35.—SEALING THE SEPULCHER.": "735.—SEALING THE SEPULCHER."
+    },
+    "403": {
+     "“34.—THE “DOOR” OF THE SEPULCHER.": "734.—THE “DOOR” OF THE SEPULCHER.",
+     "Y33.—THE VAIL OF THE TEMPLE. :": "733.—THE VAIL OF THE TEMPLE.",
+     "XXVIII 51. Behold, the wail of the temple was rent in twain": "XXVII, 51. Behold, the wail of the temple was rent in twain"
+    },
+    "402": {
+     "¥32.— THE TABLET ON THE CROSS.": "732.—THE TABLET ON THE CROSS.",
+     "Y31.— THE GUARD.": "731.—THE GUARD.",
+     "XXVIII, 87. Set up over his head his accusation written, THIS": "XXVII, 37. Set up over his head his accusation written, THIS"
+    },
+    "400": {
+     "¥29.—STUPEFYING POTION.": "729.—STUPEFYING POTION.",
+     "v28,—PLACE OF CAPITAL PUNISHMENT. |": "728.—PLACE OF CAPITAL PUNISHMENT.",
+     "XXVII, 84. They gave him vinegar to drink mingled with": "XXVII, 34. They gave him vinegar to drink mingled with",
+     "XXVIII, 88. When they were come unto a place called Gol-": "XXVII, 33. When they were come unto a place called Gol-"
+    },
+    "399": {
+     "vY27.—EXECUTIONS OUTSIDE THE WALLS.": "727.—EXECUTIONS OUTSIDE THE WALLS.",
+     "¥26.— THE ROBE.": "726.—THE ROBE.",
+     "¥25.—THE ROMAN COHORT.": "725.—THE ROMAN COHORT.",
+     "XXVII, 81. After that they had mocked him, they took the robe": "XXVII, 31. After that they had mocked him, they took the robe",
+     "XXVIII, 27. Then the soldiers of the governor took Jesus into": "XXVII, 27. Then the soldiers of the governor took Jesus into"
+    },
+    "398": {
+     "¥24.,—SCOURGING.": "724.—SCOURGING.",
+     "“23.— THE PRISONER RELEASED.": "723.—THE PRISONER RELEASED.",
+     "v22.— POSITION OF THE ACCUSED.": "722.—POSITION OF THE ACCUSED.",
+     "~ XXVIII, 15. Now at that feast the governor was wont to re-": "XXVII, 15. Now at that feast the governor was wont to re-",
+     "XXVIII, 26. When he had scourged Jesus, he delivered him": "XXVII, 26. When he had scourged Jesus, he delivered him"
+    },
+    "397": {
+     "“21.— THE PORCH. :": "721.—THE PORCH.",
+     "v20.—PETER IN THE PALACE. |": "720.—PETER IN THE PALACE.",
+     "XXVI, 711. When he was gone out into the porch. See also Mark": "XXVI, 71. When he was gone out into the porch. See also Mark"
+    },
+    "396": {
+     "“19.—SPITTING—BUFFETING.": "719.—SPITTING—BUFFETING.",
+     "XXV], 67. Then did they spit in his face, and buffeted him;": "XXVI, 67. Then did they spit in his face, and buffeted him;"
+    },
+    "394": {
+     ": : “18,—THE SANHEDRIM.": "718.—THE SANHEDRIM."
+    },
+    "393": {
+     "“19.—CHIEF PRIESTS—ELDERS.": "717.—CHIEF PRIESTS—ELDERS."
+    },
+    "392": {
+     "716.— PASSOVER CEREMONIES IN CHRIST'S TIME.": "716.—PASSOVER CEREMONIES IN CHRIST'S TIME.",
+     "XXVL 20. Now when the even was come, he sat down with": "XXVI, 20. Now when the even was come, he sat down with",
+     "XXVIL 19. The disciples did as Jesus had appointed them; and": "XXVI, 19. The disciples did as Jesus had appointed them; and"
+    },
+    "391": {
+     "“14.—PASSOVER GUESTS.": "714.—PASSOVER GUESTS.",
+     "v“13.—PIECES OF SILVER.": "713.—PIECES OF SILVER."
+    },
+    "386": {
+     "“12, —ALABASTRA—OINTMENTS—RECLINING AT MEALS.": "712.—ALABASTRA—OINTMENTS—RECLINING AT MEALS.",
+     "Y11.—THE ACQUITTED AND THE CONVICTED.": "711.—THE ACQUITTED AND THE CONVICTED.",
+     "Y10.— SHEEP AND GOATS.": "710.—SHEEP AND GOATS.",
+     "Y09,—THE CLOSED DOOR.": "709.—THE CLOSED DOOR.",
+     "XXYV, 32. He shall separate them one from another, as a shep-": "XXV, 32. He shall separate them one from another, as a shep-",
+     "XXYV,33. He shall set the sheep on his right hand, but the goats": "XXV, 33. He shall set the sheep on his right hand, but the goats"
+    },
+    "383": {
+     "708, — TORCHES.": "708.—TORCHES.",
+     "Y07.— MARRIAGE PROCESSION.": "707.—MARRIAGE PROCESSION.",
+     "XXV, 8, 4, They that were foolish took their lamps, and took": "XXV, 3, 4. They that were foolish took their lamps, and took"
+    },
+    "382": {
+     "Y06.— THE MILL,": "706.—THE MILL."
+    },
+    "381": {
+     "705.—GETTING DOWN FROM THE HOUSE-TOP. *": "705.—GETTING DOWN FROM THE HOUSE-TOP.",
+     "XXIV, i7. Let him which is on the housetop not come down": "XXIV, 17. Let him which is on the housetop not come down"
+    },
+    "378": {
+     "Y04.—HEROD'S TEMPLE": "704.—HEROD'S TEMPLE"
+    },
+    "377": {
+     "702. —WHITEWASHED TOMBS.": "702.—WHITEWASHED TOMBS.",
+     "Y01.—WINE-STRAINING.": "701.—WINE-STRAINING."
+    },
+    "375": {
+     "698, —PLACES OF HONOR. |": "698.—PLACES OF HONOR."
+    },
+    "374": {
+     "6979.—PHYLACTERIES.": "697.—PHYLACTERIES."
+    },
+    "372": {
+     "; 695.— THE SADDUCEES.": "695.—THE SADDUCEES.",
+     "694.— THE HERODIANS.": "694.—THE HERODIANS."
+    },
+    "371": {
+     "693.— THE PHARISEES.": "693.—THE PHARISEES."
+    },
+    "370": {
+     "692,—HOST AND GUESTS.": "692.—HOST AND GUESTS.",
+     "XXII, 8. Sent forth his servants to call them that were bidden": "XXII, 3. Sent forth his servants to call them that were bidden"
+    },
+    "367": {
+     "689.,— THE CHILDREN’S SONG.": "689.—THE CHILDREN’S SONG.",
+     "XX]. 33. There was a certain householder, which planted a": "XXI, 33. There was a certain householder, which planted a"
+    },
+    "366": {
+     "688.— THE TEMPLE MARKET.": "688.—THE TEMPLE MARKET."
+    },
+    "365": {
+     "687.—GARMENTS AND BRANCHES STREWN. |": "687.—GARMENTS AND BRANCHES STREWN."
+    },
+    "364": {
+     "684.--THE MARKET-PLACE,": "684.—THE MARKET-PLACE.",
+     "683.— THE DENARIUS.": "683.—THE DENARIUS.",
+     "XX, 22 When he had agreed with the laborers for a penny a": "XX, 2. When he had agreed with the laborers for a penny a"
+    },
+    "363": {
+     "682, —HIRING LABORERS. :": "682.—HIRING LABORERS."
+    },
+    "362": {
+     "630.—BENEDICTIONS ON CHILDREN.": "680.—BENEDICTIONS ON CHILDREN.",
+     "679.— TORMENTORS.": "679.—TORMENTORS.",
+     "678.,— “TWO OR THREE.”": "678.—“TWO OR THREE.”",
+     "XVIII, 84. His lord was wroth, and delivered him to the tor-": "XVIII, 34. His lord was wroth, and delivered him to the tor-",
+     "XIX, 18. Then were there brought unto him little children, that": "XIX, 13. Then were there brought unto him little children, that"
+    },
+    "361": {
+     "676, —MILLSTONE —DROWNING.": "676.—MILLSTONE —DROWNING.",
+     "675.— THE STATER.": "675.—THE STATER.",
+     "6794.— THE TEMPLE-TAX.": "674.—THE TEMPLE-TAX."
+    },
+    "360": {
+     "672.— TRADITION.": "672.—TRADITION.",
+     "XV,8. Why do ye also transgress the commandment of God": "XV, 3. Why do ye also transgress the commandment of God"
+    },
+    "359": {
+     "670.— THANKS AT MEALS.": "670.—THANKS AT MEALS.",
+     "- 669.—EXTRAVAGANT PROMISES.": "669.—EXTRAVAGANT PROMISES.",
+     "X1V,19. He took the five loaves, and the two fishes, and look-": "XIV, 19. He took the five loaves, and the two fishes, and look-"
+    },
+    "358": {
+     "668, —FISHING NETS.": "668.—FISHING NETS."
+    },
+    "357": {
+     "666. —LEAVEN.": "666.—LEAVEN.",
+     "665. —WICKEDNESS AT NIGHT.": "665.—WICKEDNESS AT NIGHT.",
+     "664.— THE WAY-SIDE.": "664.—THE WAY-SIDE.",
+     "663.—GOING FORTH TO SOW. .": "663.—GOING FORTH TO SOW.",
+     "XIII, 83. The kingdom of heaven is like unto leaven. See also": "XIII, 33. The kingdom of heaven is like unto leaven. See also"
+    },
+    "356": {
+     "662, —FISHING-BOATS.": "662.—FISHING-BOATS.",
+     "661.— TESTIMONY GIVEN STANDING.": "661.—TESTIMONY GIVEN STANDING.",
+     ": 660.— FREE CORN FOR THE HUNGRY.": "660.—FREE CORN FOR THE HUNGRY."
+    },
+    "355": {
+     "658,— THE ASSARIUS.": "658.—THE ASSARIUS.",
+     "X, 20. Are not two sparrows sold for a farthing ? |": "X, 29. Are not two sparrows sold for a farthing ? |"
+    },
+    "353": {
+     "650.— HEATHEN DUST.": "655.—HEATHEN DUST."
+    },
+    "352": {
+     "653.— THE PURSE.": "653.—THE PURSE."
+    },
+    "351": {
+     "651.—SKIN-BOTTLES. .": "651.—SKIN-BOTTLES."
+    },
+    "350": {
+     "| 650.— USE OF THE TERM CHILDREN.": "650.—USE OF THE TERM CHILDREN."
+    },
+    "349": {
+     "649.— THE BED,": "649.—THE BED.",
+     "I1X,6. Arise, take up thy bed, and go unto thine house. Bee 1": "IX, 6. Arise, take up thy bed, and go unto thine house. Bee 1"
+    },
+    "348": {
+     "648, — THE SCRIBES.": "648.—THE SCRIBES.",
+     "VI, 80. The grass of the field, which to-day is, and to-morrow": "VI, 30. The grass of the field, which to-day is, and to-morrow"
+    },
+    "346": {
+     "644.— THE TWO HANDS.": "644.—THE TWO HANDS.",
+     "VI, 8. When thou doest alms, let not thy left hand know what": "VI, 3. When thou doest alms, let not thy left hand know what"
+    },
+    "345": {
+     "642,—COMPULSORY HELP.": "642.—COMPULSORY HELP.",
+     "‘V, 84. I say unto you, Swear not at all.": "V, 34. I say unto you, Swear not at all."
+    },
+    "344": {
+     "639.— JOT AND TITTLE.": "639.—JOT AND TITTLE."
+    },
+    "343": {
+     "638S.—LAMP—BUSHEL—LAMP-STAND.": "638.—LAMP—BUSHEL—LAMP-STAND."
+    },
+    "342": {
+     "637. —SAVORLESS SALT.": "637.—SAVORLESS SALT."
+    },
+    "341": {
+     "636.— THE SYNAGOGUE.": "636.—THE SYNAGOGUE.",
+     "635.— THE PINNACLE OF THE TEMPLE. |": "635.—THE PINNACLE OF THE TEMPLE."
+    },
+    "340": {
+     "| 634. —WINNOWING GRAIN.": "634.—WINNOWING GRAIN.",
+     "632. —ROUGH GARMENTS—LOCUST FOOD.": "632.—ROUGH GARMENTS—LOCUST FOOD.",
+     "II[,4. The same John had his raiment of camel’s halr,": "III, 4. The same John had his raiment of camel’s halr,",
+     "111, 11. He that cometh after me is mightier than I, whose": "III, 11. He that cometh after me is mightier than I, whose"
+    },
+    "339": {
+     "631.— THE STAR OF THE KING. :": "631.—THE STAR OF THE KING."
+    },
+    "337": {
+     "630. — THE MAGI": "630.—THE MAGI",
+     "1,18. Mary was espoused to Joseph.": "I, 18. Mary was espoused to Joseph.",
+     "MATTHEW. :": "MATTHEW."
+    },
+    "336": {
+     "628, —TREATMENT OF ENEMIES.": "628.—TREATMENT OF ENEMIES.",
+     "62%7.— THE BOOK OF REMEMBRANCE.": "627.—THE BOOK OF REMEMBRANCE.",
+     "| 626.—FULLING.": "626.—FULLING.",
+     "IV, 8. And ye shall tread down the wicked ; for they shall": "IV, 3. And ye shall tread down the wicked ; for they shall"
+    },
+    "335": {
+     "| | 624.—SEPARATION OF THE SEXES.": "624.—SEPARATION OF THE SEXES."
+    },
+    "334": {
+     "623. —HEAVY STONES. ;": "623.—HEAVY STONES.",
+     "622.— THE MONTH SEBAT.": "622.—THE MONTH SEBAT.",
+     "621.— THE CHEMARIM.": "621.—THE CHEMARIM.",
+     "~ XII 8. And in that day will I make Jerusalem a burdensome": "XII, 3. And in that day will I make Jerusalem a burdensome"
+    },
+    "333": {
+     "620.— THE NAKED BOW.": "620.—THE NAKED BOW.",
+     "619.—SILENCE. ;": "619.—SILENCE.",
+     "618.— THE USE OF WOOD IN WALLS.": "618.—THE USE OF WOOD IN WALLS."
+    },
+    "332": {
+     "616. —TEMPERING CLAY.": "616.—TEMPERING CLAY.",
+     "1,16. They sacrifice unto their net, and burn incense unto": "I, 16. They sacrifice unto their net, and burn incense unto"
+    },
+    "330": {
+     "613. SITTING IN THE SHADE.": "613.—SITTING IN THE SHADE.",
+     "NAHUM,": "NAHUM."
+    },
+    "329": {
+     "612. —THE COVERED LIP.": "612.—THE COVERED LIP.",
+     "MICA H.": "MICAH."
+    },
+    "326": {
+     "603. — DAMASK COVERING. :": "603.—DAMASK COVERING.",
+     "IIL, 12. So shall the children of Israel be taken out that dwell": "III, 12. So shall the children of Israel be taken out that dwell"
+    },
+    "325": {
+     "602. —IDOLATROUS CUSTOMS.": "602.—IDOLATROUS CUSTOMS.",
+     "601.—WORTHLESSNESS. :": "601.—WORTHLESSNESS.",
+     "600.— THE CHIMNEY.": "600.—THE CHIMNEY.",
+     "XIII, 8. As the smoke out of the chimney.": "XIII, 3. As the smoke out of the chimney."
+    },
+    "324": {
+     "999.,— THE YOKE. |": "599.—THE YOKE.",
+     "2098, —SNARES FOR BIRDS. :": "598.—SNARES FOR BIRDS."
+    },
+    "323": {
+     "09%7.—DIVINATION BY RODS. | :": "597.—DIVINATION BY RODS."
+    },
+    "322": {
+     "996.—COURT ETIQUETTE—IRREVERSIBLE EDICTS.": "596.—COURT ETIQUETTE—IRREVERSIBLE EDICTS."
+    },
+    "321": {
+     "295.—PRAYER.": "595.—PRAYER.",
+     "294.— THE USE OF METAL.": "594.—THE USE OF METAL.",
+     "8093.— VARIOUS GARMENTS. |": "593.—VARIOUS GARMENTS.",
+     "111,21. Then these men were bound in their coats, their": "III, 21. Then these men were bound in their coats, their"
+    },
+    "320": {
+     "292,—“ MIGHTY MEN.”": "592.—“ MIGHTY MEN.”",
+     "II[, 6. And whoso falleth not down and worshipeth shall": "III, 6. And whoso falleth not down and worshipeth shall",
+     "ITI, 20. He commanded the most mighty men that were in": "III, 20. He commanded the most mighty men that were in"
+    },
+    "318": {
+     "989, —PUNISHMENT OF CRIMINALS.": "589.—PUNISHMENT OF CRIMINALS.",
+     "IIL, 5. The sound of the eornet, flute, harp, sackbut, psaltery,": "III, 5. The sound of the eornet, flute, harp, sackbut, psaltery,",
+     "ILL5. Ye shall be cut in pieces, and your houses shall be": "II, 5. Ye shall be cut in pieces, and your houses shall be"
+    },
+    "317": {
+     "588, BABYLONIAN MODE OF LIVING. E": "588.—BABYLONIAN MODE OF LIVING.",
+     "28%, — TEMPLE TREASURES.": "587.—TEMPLE TREASURES.",
+     "28%6,—THE COR.": "586.—THE COR."
+    },
+    "316": {
+     "| 985,— THE MANEH.": "585.—THE MANEH.",
+     "o84.— THE BATH.": "584.—THE BATH.",
+     "| 083. —WRITING ON RODS.": "583.—WRITING ON RODS."
+    },
+    "315": {
+     "082, —WEAPONS BURIED.": "582.—WEAPONS BURIED.",
+     "o8E.—MUTILATIONS. |": "581.—MUTILATIONS.",
+     "280.—MURAL SCULPTURES.": "580.—MURAL SCULPTURES."
+    },
+    "314": {
+     "-379,—ASSYRIAN GARMENTS.": "579.—ASSYRIAN GARMENTS."
+    },
+    "312": {
+     "5%S.—THREE MODES OF DIVINATION.": "578.—THREE MODES OF DIVINATION."
+    },
+    "311": {
+     "2%97.—SMITING THE HANDS.": "577.—SMITING THE HANDS.",
+     "ppetl 876,—SCEPTERS.": "576.—SCEPTERS.",
+     "275, —PITFALLS.": "575.—PITFALLS.",
+     "| 274.—BABES SALTED. |": "574.—BABES SALTED."
+    },
+    "309": {
+     "| 573.—PILLOWS—KERCHIEFS.": "573.—PILLOWS—KERCHIEFS.",
+     "272.—UNSTABLE WALLS.": "572.—UNSTABLE WALLS."
+    },
+    "308": {
+     "~~ 571.—MARKS OF CONSECRATION.": "571.—MARKS OF CONSECRATION.",
+     "3790,—THE INKHORN.": "570.—THE INKHORN.",
+     "1X, 4. Set a mark upon the foreheads of the men that sigh": "IX, 4. Set a mark upon the foreheads of the men that sigh"
+    },
+    "305": {
+     "569. — TWIGS USED IN HEATHEN WORSHIP.": "569.—TWIGS USED IN HEATHEN WORSHIP.",
+     "568.—POSTURE IN WORSHIP. :": "568.—POSTURE IN WORSHIP."
+    },
+    "304": {
+     "20679.—TAMMUZ.": "567.—TAMMUZ.",
+     "966. —CHAMBERS OF IMAGERY.": "566.—CHAMBERS OF IMAGERY."
+    },
+    "300": {
+     "963.—WRITING ON BOTH SIDES. :": "563.—WRITING ON BOTH SIDES.",
+     "862,—HANGING BY THE HAND.": "562.—HANGING BY THE HAND."
+    },
+    "299": {
+     "261.—BATTLE-AXES.": "561.—BATTLE-AXES."
+    },
+    "298": {
+     "260.—SIGN OF SUBMISSION. |": "560.—SIGN OF SUBMISSION.",
+     "559.—BEL. :": "559.—BEL."
+    },
+    "297": {
+     ": 258. —POURING WINE.": "558.—POURING WINE."
+    },
+    "296": {
+     "93%7.— THE GOD AMMON.": "557.—THE GOD AMMON.",
+     "226. —HEAVY AXES.": "556.—HEAVY AXES."
+    },
+    "295": {
+     "255,—SPEARS—SCALE ARMOR.": "555.—SPEARS—SCALE ARMOR.",
+     "554.—BURIED TREASURES. :": "554.—BURIED TREASURES."
+    },
+    "294": {
+     ": 9233.—THE HEARTH.": "553.—THE HEARTH.",
+     "| 992.—INK.": "552.—INK."
+    },
+    "293": {
+     "951.—CUTTING THE COVENANT. aad": "551.—CUTTING THE COVENANT."
+    },
+    "292": {
+     "230.—EVIDENCES OF PURCHASE.": "550.—EVIDENCES OF PURCHASE.",
+     "249.,—SMITING THE THIGH.": "549.—SMITING THE THIGH.",
+     "| 548.,—CEILINGS.": "548.—CEILINGS."
+    },
+    "291": {
+     "54%. —TIDINGS OF A NEW-BORN SON.": "547.—TIDINGS OF A NEW-BORN SON.",
+     "246.—BOTTLES BROKEN.": "546.—BOTTLES BROKEN.",
+     "245. —EARTHEN BOTTLES.": "545.—EARTHEN BOTTLES."
+    },
+    "290": {
+     ">44.—THE POTTER.": "544.—THE POTTER.",
+     "o43.—WRITING ON THE GROUND.": "543.—WRITING ON THE GROUND."
+    },
+    "289": {
+     "242.—ADZE.": "542.—ADZE.",
+     "X, 8. For one cutteth a tree out of the forest, the work of the": "X, 3. For one cutteth a tree out of the forest, the work of the"
+    },
+    "288": {
+     "o41,—MOURNING WOMEN.": "541.—MOURNING WOMEN.",
+     "5490.— LODGINGS.": "540.—LODGINGS."
+    },
+    "287": {
+     "239.—MIRTH AT MARRIAGES.": "539.—MIRTH AT MARRIAGES.",
+     "538, —BELLOWS.": "538.—BELLOWS.",
+     "Vil, 34. Then will I cause to cease from the cities of Judah,": "VII, 34. Then will I cause to cease from the cities of Judah,"
+    },
+    "286": {
+     ": 9037.—HANDS ON THE HEAD.": "537.—HANDS ON THE HEAD.",
+     "11, 37. Thou shalt go forth from him, and thine hands upon": "II, 37. Thou shalt go forth from him, and thine hands upon"
+    },
+    "285": {
+     "236.—CISTERNS.": "536.—CISTERNS."
+    },
+    "284": {
+     "8535.—IDOLATROUS FEASTS.": "535.—IDOLATROUS FEASTS.",
+     "5234.—REPETITION.,": "534.—REPETITION.",
+     "233.—WEDDING JEWELRY.": "533.—WEDDING JEWELRY.",
+     "332.—A DIADEM FOR ASHES.": "532.—A DIADEM FOR ASHES.",
+     "LX], 8. To appoint unto them that mourn in Zion, to give": "LXI, 3. To appoint unto them that mourn in Zion, to give"
+    },
+    "283": {
+     "d31.— THE OPEN GATES,": "531.—THE OPEN GATES.",
+     "F LX, 11. Therefore thy gates shall be open continually; they": "LX, 11. Therefore thy gates shall be open continually; they"
+    },
+    "282": {
+     "230.—PIGEON HOUSES.": "530.—PIGEON HOUSES.",
+     "929,—MODE OF CARRYING CHILDREN,": "529.—MODE OF CARRYING CHILDREN.",
+     "928, —THE ARM AN EMBLEM OF POWER.": "528.—THE ARM AN EMBLEM OF POWER."
+    },
+    "281": {
+     "227. —STONE-WORSHIP. Lb": "527.—STONE-WORSHIP."
+    },
+    "280": {
+     "826,—~INVITATION TO BUY.": "526.—INVITATION TO BUY.",
+     "LIL, 15. So shall he sprinkle many nations.": "LII, 15. So shall he sprinkle many nations."
+    },
+    "279": {
+     "324,—PREPARING FOR WAR. |": "524.—PREPARING FOR WAR."
+    },
+    "278": {
+     "223.—-DUST SHAKEN OFF.": "523.—DUST SHAKEN OFF.",
+     "- 922,—MODES OF CARRYING CHILDREN.": "522.—MODES OF CARRYING CHILDREN."
+    },
+    "277": {
+     "221.— PICTURES ON THE HANDS.": "521.—PICTURES ON THE HANDS."
+    },
+    "276": {
+     "; 220.—ASTROLOGERS.": "520.—ASTROLOGERS.",
+     "219,—MODE OF CARRYING IDOLS.": "519.—MODE OF CARRYING IDOLS.",
+     "XLVII, 18. Let now the astrologers, the star-gazers, the monthly": "XLVII, 13. Let now the astrologers, the star-gazers, the monthly"
+    },
+    "275": {
+     "218,—NEBO.": "518.—NEBO.",
+     "2179.—EYES SEALED.": "517.—EYES SEALED."
+    },
+    "274": {
+     "o15.—A BATH BY POURING.": "515.—A BATH BY POURING.",
+     "| 514.—LAMP-WICKS. |": "514.—LAMP-WICKS.",
+     "XLIL 8. A bruised reed shall he not break, and the smoking": "XLII, 3. A bruised reed shall he not break, and the smoking",
+     "XLIV, 8. I will pour water upon him that is thirsty, and": "XLIV, 3. I will pour water upon him that is thirsty, and"
+    },
+    "273": {
+     "213.—PREPARING THE WAY OF THE KING.": "513.—PREPARING THE WAY OF THE KING.",
+     "XL, 38, 4. The voice of him that erieth in the wilderness, Pre-": "XL, 3, 4. The voice of him that erieth in the wilderness, Pre-"
+    },
+    "272": {
+     "212.—PRISONERS BRIDLED.": "512.—PRISONERS BRIDLED."
+    },
+    "271": {
+     "o11,—PARCHMENT ROLLS.": "511.—PARCHMENT ROLLS.",
+     "910.—SOWING.": "510.—SOWING.",
+     "909.,—SPIRIT-VOICES.": "509.—SPIRIT-VOICES."
+    },
+    "269": {
+     "2908, —THRESHING.": "508.—THRESHING.",
+     "| 507.—FUEL GATHERED BY WOMEN.": "507.—FUEL GATHERED BY WOMEN.",
+     "206.—FILTERED WINE.": "506.—FILTERED WINE.",
+     "| 505.—RESERVED FOR TRIUMPH.": "505.—RESERVED FOR TRIUMPH.",
+     "XXVIl, 11. When the boughs thereof are withered, they shall": "XXVII, 11. When the boughs thereof are withered, they shall",
+     "XXYV, 6. A feast of wines on the lees, of fat things full of mar-": "XXV, 6. A feast of wines on the lees, of fat things full of mar-"
+    },
+    "268": {
+     "204.—GRAPE-GLEANING. :": "504.—GRAPE-GLEANING.",
+     "203.—WOODEN PLEGS.": "503.—WOODEN PEGS.",
+     "XXIV, 18. As the gleaning grapes when the vintage is done.": "XXIV, 13. As the gleaning grapes when the vintage is done.",
+     "XXl11, 28. I will fasten him as a nail in a sure place, and he": "XXII, 23. I will fasten him as a nail in a sure place, and he"
+    },
+    "267": {
+     "202.— KEYS, HOW CARRIED.": "502.—KEYS, HOW CARRIED."
+    },
+    "266": {
+     "501.—ROCK-SEPULCHERS. :": "501.—ROCK-SEPULCHERS."
+    },
+    "263": {
+     "200.—QUIVERS—SHIELD-CASES.": "500.—QUIVERS—SHIELD-CASES.",
+     "498, —SHIELDS OILED.": "498.—SHIELDS OILED."
+    },
+    "262": {
+     "499.—EGYPTIAN FISHING.": "497.—EGYPTIAN FISHING."
+    },
+    "261": {
+     "495.—SINGING AT WORK. : |": "495.—SINGING AT WORK.",
+     "494,—BALDNESS A SIGN OF MOURNING.": "494.—BALDNESS A SIGN OF MOURNING.",
+     "493.— THE MATTOCK.": "493.—THE MATTOCK.",
+     "i VIL 25. On all hills that shall be digged with the mattock.": "VII, 25. On all hills that shall be digged with the mattock."
+    },
+    "260": {
+     "491.—-ATTENTION CALLED.": "491.—ATTENTION CALLED."
+    },
+    "259": {
+     "490,—SITTING ON THE GROUND.": "490.—SITTING ON THE GROUND.",
+     "489, —HAIR-DRESSING— GIRDLE.": "489.—HAIR-DRESSING— GIRDLE.",
+     "II], 24. Instead of well-set hair, baldness, and instead of a": "III, 24. Instead of well-set hair, baldness, and instead of a"
+    },
+    "258": {
+     "A88,—VARIOUS ARTICLES OF ATTIRE.": "488.—VARIOUS ARTICLES OF ATTIRE.",
+     "IIT, 23. The glasses, and the fine linen, and the hoods, and": "III, 23. The glasses, and the fine linen, and the hoods, and"
+    },
+    "257": {
+     "A87.—APPAREL.": "487.—APPAREL."
+    },
+    "255": {
+     "484,—CAULS—TIRES.": "484.—CAULS—TIRES."
+    },
+    "254": {
+     "f 483,—DANCING-GIRLS—ANKLETS. .": "483.—DANCING-GIRLS—ANKLETS.",
+     "482, —PLOWSHARES.": "482.—PLOWSHARES.",
+     "481.—LODGE IN A GARDEN. |": "481.—LODGE IN A GARDEN."
+    },
+    "253": {
+     "480,—TREATMENT OF WOUNDS.": "480.—TREATMENT OF WOUNDS.",
+     "499,—CITY WATCHMEN.": "479.—CITY WATCHMEN."
+    },
+    "252": {
+     "4Y8,—THE ROYAL LITTER.": "478.—THE ROYAL LITTER.",
+     "497.—USE OF RAISINS.": "477.—USE OF RAISINS."
+    },
+    "251": {
+     "A496,—JEWELS—NECKLACES.": "476.—JEWELS—NECKLACES.",
+     "4795, —SHEPHERDS' NOONING.": "475.—SHEPHERDS' NOONING."
+    },
+    "247": {
+     "493.—BREAD ON THE WATERS.": "473.—BREAD ON THE WATERS.",
+     "~~ XL 1. Cast thy bread upon the waters: for thou shalt find it": "XI, 1. Cast thy bread upon the waters: for thou shalt find it",
+     "L5. I am black, but comely, O ye daughters of Jerusalem,": "I, 5. I am black, but comely, O ye daughters of Jerusalem,",
+     "THE SONG OF. SOLOMON.": "THE SONG OF SOLOMON."
+    },
+    "246": {
+     "4%92.—WHITE GARMENTS.": "472.—WHITE GARMENTS."
+    },
+    "244": {
+     "468,—THE NUMBER SEVEN.": "468.—THE NUMBER SEVEN.",
+     ": 467,—HINGES.": "467.—HINGES."
+    },
+    "243": {
+     "465,—BEAUTIFUL WORK IN METAL.": "465.—BEAUTIFUL WORK IN METAL.",
+     ": 464. —DWELLING ON THE HOUSE-TOP.": "464.—DWELLING ON THE HOUSE-TOP.",
+     "XXL 9. It is better to dwell in a corner of the house-top than": "XXI, 9. It is better to dwell in a corner of the house-top than"
+    },
+    "242": {
+     "463.— THE LOT.": "463.—THE LOT."
+    },
+    "241": {
+     "462.—LOW DOORWAYS. :": "462.—LOW DOORWAYS."
+    },
+    "239": {
+     "458, —TALKING BY SIGNS. ; :": "458.—TALKING BY SIGNS.",
+     " 45%,—EXTERNAL APPLICATIONS.": "457.—EXTERNAL APPLICATIONS.",
+     "VI, 18. He speaketh with his feet, he teacheth with his fingers.": "VI, 13. He speaketh with his feet, he teacheth with his fingers.",
+     "THE: PROVERBS.": "THE PROVERBS."
+    },
+    "238": {
+     "455.—ORGANS. .": "455.—ORGANS."
+    },
+    "237": {
+     "454.—CARYATIDES. ;": "454.—CARYATIDES.",
+     "CXLIL 5. Let the righteous smite me; it shall be a kindness:": "CXLI, 5. Let the righteous smite me; it shall be a kindness:"
+    },
+    "236": {
+     "492,—GRASS ON HOUSETOPS.": "452.—GRASS ON HOUSETOPS.",
+     ": 451.— WATCHFUL SERVANTS.": "451.—WATCHFUL SERVANTS.",
+     "CXXIIL 2. Behold, as the eyes of servants look unto the hand -": "CXXIII, 2. Behold, as the eyes of servants look unto the hand -"
+    },
+    "235": {
+     "449,—OFFERINGS FOR THE DEAD.": "449.—OFFERINGS FOR THE DEAD.",
+     "A448,—CALF-WORSHIP.": "448.—CALF-WORSHIP."
+    },
+    "234": {
+     "44% .— TRUMPETS.": "447.—TRUMPETS.",
+     "446,—GREEN OIL.": "446.—GREEN OIL.",
+     "~ XCIIL 10. 1 shall be anointed with fresh oil": "XCII, 10. I shall be anointed with fresh oil"
+    },
+    "231": {
+     "442,—LEATHER TABLES. .": "442.—LEATHER TABLES.",
+     "441.— THORNS FOR FUEL. -": "441.—THORNS FOR FUEL.",
+     "LVIIL 6. Break their teeth, O God, in their mouth: break out -": "LVIII, 6. Break their teeth, O God, in their mouth: break out -",
+     "LVIIL, 9. Before your pots can feel the thorns, he shall take": "LVIII, 9. Before your pots can feel the thorns, he shall take"
+    },
+    "229": {
+     "438,—BOTTLED TEARS.": "438.—BOTTLED TEARS.",
+     "LVIIL 4, 5. They are like the deaf adder that stoppeth her ear;": "LVIII, 4, 5. They are like the deaf adder that stoppeth her ear;"
+    },
+    "228": {
+     "43%.—USE OF HYSSOP.": "437.—USE OF HYSSOP.",
+     "LL, 7. Purge me with hyssop and I shall be clean.": "LI, 7. Purge me with hyssop and I shall be clean."
+    },
+    "227": {
+     "434,—THE SERVANT'S EARS.": "434.—THE SERVANT'S EARS.",
+     "433.— POSTURE OF THE FACE IN PRAYER.": "433.—POSTURE OF THE FACE IN PRAYER."
+    },
+    "226": {
+     ": 432.— THE PSALTERY.": "432.—THE PSALTERY."
+    },
+    "225": {
+     "430,—CATARACTA.": "430.—CATARACTA."
+    },
+    "224": {
+     "428,—WAITING FOR BOOTY.": "428.—WAITING FOR BOOTY."
+    },
+    "223": {
+     "429,—KISSING AN ACT OF HOMAGE.": "427.—KISSING AN ACT OF HOMAGE."
+    },
+    "222": {
+     "A426.—IRRIGATION OF GARDENS.": "426.—IRRIGATION OF GARDENS.",
+     "1,8. He shall be like a tree planted by the rivers of water,": "I, 3. He shall be like a tree planted by the rivers of water,",
+     "; PSALMS.": "PSALMS."
+    },
+    "221": {
+     "425,—POETIC NAMES.": "425.—POETIC NAMES.",
+     "424.,— PRESENTS TO THE AFFLICTED. |": "424.—PRESENTS TO THE AFFLICTED.",
+     "X11], 14. He called the name of the first, Jemima; and the": "XLII, 14. He called the name of the first, Jemima; and the"
+    },
+    "220": {
+     "422,—FISH-SPEARS.": "422.—FISH-SPEARS."
+    },
+    "219": {
+     "420,—IMPRESSIONS OF SEALS.": "420.—IMPRESSIONS OF SEALS.",
+     "419.— EATING ALONE.": "419.—EATING ALONE.",
+     "418,—STONE OIL-PRESSES.": "418.—STONE OIL-PRESSES.",
+     "XXXVIIIL, 14. It is turned as clay to the seal.": "XXXVIII, 14. It is turned as clay to the seal."
+    },
+    "218": {
+     "| 417. —RAIMENT AS WEALTH. |": "417.—RAIMENT AS WEALTH.",
+     "| 416.—WORMS FEEDING ON THE BODY.": "416.—WORMS FEEDING ON THE BODY.",
+     "XXVIII, 16. Though he heap up silver as the dust, and prepare": "XXVII, 16. Though he heap up silver as the dust, and prepare"
+    },
+    "216": {
+     "414,—BOOKS—TABLETS—MONUMENTS.": "414.—BOOKS—TABLETS—MONUMENTS."
+    },
+    "214": {
+     "409,—ROBBERS.": "409.—ROBBERS."
+    },
+    "213": {
+     "409.,—PRIMITIVE MAIL-CARRIERS.": "407.—PRIMITIVE MAIL-CARRIERS.",
+     ": 406,.—SHADOWS.": "406.—SHADOWS."
+    },
+    "212": {
+     "402,— PASTORAL WEALTH.": "402.—PASTORAL WEALTH.",
+     "A401.,— THE FEAST OF PURIM.": "401.—THE FEAST OF PURIM.",
+     "I,8. His substance also was seven thousand sheep, and three": "I, 3. His substance also was seven thousand sheep, and three",
+     "J O B.": "JOB."
+    },
+    "211": {
+     "399.— THE FACE COVERED.": "399.—THE FACE COVERED.",
+     "398,—SIGN OF ROYAL DISPLEASURE.": "398.—SIGN OF ROYAL DISPLEASURE.",
+     "VIIL, 9. In the third month, that is, the month Sivan.": "VIII, 9. In the third month, that is, the month Sivan."
+    },
+    "209": {
+     "394.— THE PERSIAN QUEEN.": "394.—THE PERSIAN QUEEN.",
+     "393.—TEBETH. ;": "393.—TEBETH."
+    },
+    "208": {
+     "| 390.—FEASTS FOR THE WOMEN.": "390.—FEASTS FOR THE WOMEN."
+    },
+    "207": {
+     "389, —DRINKING CUSTOMS.": "389.—DRINKING CUSTOMS."
+    },
+    "206": {
+     "388, _CURTAINS—COUCHES.": "388.—CURTAINS—COUCHES."
+    },
+    "203": {
+     "387%.,—THE COURT OF THE HOUSE.": "387.—THE COURT OF THE HOUSE."
+    },
+    "202": {
+     "386.—PLUCKING THE HAIR. :": "386.—PLUCKING THE HAIR.",
+     "X, 84. We cast the lots among the priests, the Levites, and": "X, 34. We cast the lots among the priests, the Levites, and"
+    },
+    "201": {
+     "384, —SENDING PORTIONS.": "384.—SENDING PORTIONS.",
+     "382. —ELUL. ; :": "382.—ELUL.",
+     "VIIl, 10. Go your way, eat the fat, and drink the sweet, and": "VIII, 10. Go your way, eat the fat, and drink the sweet, and"
+    },
+    "199": {
+     "398, —THE ROYAL BUTLER.": "378.—THE ROYAL BUTLER.",
+     "397.—CHISLEU.": "377.—CHISLEU."
+    },
+    "198": {
+     "3795.—THE TEMPLE OF ZERUBBABEL.": "375.—THE TEMPLE OF ZERUBBABEL.",
+     "VL 8, 4. Let the house be builded, the place where they of-": "VI, 3, 4. Let the house be builded, the place where they of-"
+    },
+    "197": {
+     "394,—MONEY TABLETS,": "374.—MONEY TABLETS.",
+     "373.—THE PERSIAN DARIC,": "373.—THE PERSIAN DARIC.",
+     "392.—NETHINIM.": "372.—NETHINIM.",
+     "EZRA. |": "EZRA."
+    },
+    "196": {
+     "391.—CHANGE OF NAME.": "371.—CHANGE OF NAME."
+    },
+    "195": {
+     "369.— TOWERS. ‘": "369.—TOWERS."
+    },
+    "194": {
+     "368. —-DEATH BY BEING THROWN FROM A ROCK.": "368.—DEATH BY BEING THROWN FROM A ROCK."
+    },
+    "192": {
+     "366,—FORTIFIED CITIES.": "366.—FORTIFIED CITIES.",
+     "XVI 386. All the people said, Amen, and praised the Lord.": "XVI, 36. All the people said, Amen, and praised the Lord.",
+     "XXYV, 5. All these were the sons of Heman the king’s seer in": "XXV, 5. All these were the sons of Heman the king’s seer in"
+    },
+    "191": {
+     "362.— TIDINGS CARRIED TO IDOLS.": "362.—TIDINGS CARRIED TO IDOLS.",
+     "361. MARRIAGE OF SLAVE TO MASTER'S DAUGHTER.": "361.—MARRIAGE OF SLAVE TO MASTER'S DAUGHTER.",
+     "1. CHRONICLES,": "I. CHRONICLES."
+    },
+    "189": {
+     "~~ 359.—GRAVE-STONES.": "359.—GRAVE-STONES."
+    },
+    "188": {
+     "357.— ROYAL TREASURES.": "357.—ROYAL TREASURES.",
+     "356. —SUN-DIALS.": "356.—SUN-DIALS.",
+     "XX, 18. Hezekiah hearkened unto them, and showed them": "XX, 13. Hezekiah hearkened unto them, and showed them"
+    },
+    "187": {
+     "304.-—CAPTIVE GODS.": "354.—CAPTIVE GODS.",
+     "XIX, 87. As he was worshiping in the house of Nisroch his": "XIX, 37. As he was worshiping in the house of Nisroch his"
+    },
+    "185": {
+     "301.—SUCCOTH-BENOTH—HEATHEN GODS.": "351.—SUCCOTH-BENOTH—HEATHEN GODS.",
+     "XVII 80, 31. The men of Babylon made Succoth-benoth, and": "XVII, 30, 31. The men of Babylon made Succoth-benoth, and"
+    },
+    "184": {
+     "3900.— HEBREW MODE OF BURIAL.": "350.—HEBREW MODE OF BURIAL."
+    },
+    "183": {
+     "34% .-~THE KING'S PLACE. :": "347.—THE KING'S PLACE.",
+     "GaP gl A SNE Zo) 348,—BOW AND ARROWS.": "348.—BOW AND ARROWS.",
+     "30": "",
+     "i IN ea XIII, 15. Elisha said unto him,": "XIII, 15. Elisha said unto him,"
+    },
+    "182": {
+     ": 345.—STORAGE FOR BEDS.": "345.—STORAGE FOR BEDS."
+    },
+    "180": {
+     "341,—O0OIL VESSEL.": "341.—OIL VESSEL.",
+     "| 1X,1. Gird up thy loins, and take this box of oil in thine": "IX, 1. Gird up thy loins, and take this box of oil in thine"
+    },
+    "179": {
+     "339.— MARKET AT THE GATE.": "339.—MARKET AT THE GATE.",
+     "338,—THE CAB.": "338.—THE CAB."
+    },
+    "178": {
+     "336.— FORMAL SALUTATION.": "336.—FORMAL SALUTATION.",
+     "335.— TIMES OF PUBLIC INSTRUCTION.": "335.—TIMES OF PUBLIC INSTRUCTION."
+    },
+    "177": {
+     "334.— LADIES RIDING.": "334.—LADIES RIDING."
+    },
+    "176": {
+     "333. —ALIYAH—STOOL.": "333.—ALIYAH—STOOL.",
+     "- 332. VESSEL FOR OIL.": "332.—VESSEL FOR OIL.",
+     "331.— RIGHTS OF CREDITORS.": "331.—RIGHTS OF CREDITORS.",
+     "1V, 10. Let us make a little chamber, I pray thee, on the wall;": "IV, 10. Let us make a little chamber, I pray thee, on the wall;"
+    },
+    "175": {
+     "330.— HUMAN SACRIFICES.": "330.—HUMAN SACRIFICES.",
+     "ITI, 27. Then he took his eldest son, that should have reigned": "III, 27. Then he took his eldest son, that should have reigned"
+    },
+    "174": {
+     "399.— WASHING HANDS.": "329.—WASHING HANDS.",
+     "328,—BALDNESS.": "328.—BALDNESS."
+    },
+    "173": {
+     "326,—SCHOOLS OF THE PROPHETS. :": "326.—SCHOOLS OF THE PROPHETS.",
+     "325.— THE DIVAN.": "325.—THE DIVAN.",
+     "II, 83. And the sons of the prophets that were at Bethel came": "II, 3. And the sons of the prophets that were at Bethel came"
+    },
+    "172": {
+     "324.— THE FLY-GOD.": "324.—THE FLY-GOD."
+    },
+    "170": {
+     "321.— TOKEN OF ABASEMENT.": "321.—TOKEN OF ABASEMENT.",
+     "319.— PAVILIONS.": "319.—PAVILIONS.",
+     "XX, 82. So they girded sackcloth on their loins, and put ropes": "XX, 32. So they girded sackcloth on their loins, and put ropes"
+    },
+    "169": {
+     "318,—MILITARY GIRDLES.": "318.—MILITARY GIRDLES."
+    },
+    "168": {
+     "31%7.—PLOWING.": "317.—PLOWING.",
+     ": 316.—COVERING THE FACE.": "316.—COVERING THE FACE."
+    },
+    "165": {
+     "311.—HOUR OF EVENING SACRIFICE. |": "311.—HOUR OF EVENING SACRIFICE.",
+     "309. —THE HABITS OF A HEATHEN GOD.": "309.—THE HABITS OF A HEATHEN GOD.",
+     "308,— THE MEAL JAR. .": "308.—THE MEAL JAR.",
+     "XVIII, 86. It came to pass at the time of the offering of the": "XVIII, 36. It came to pass at the time of the offering of the"
+    },
+    "164": {
+     "30%.—STICKS FOR FUEL.": "307.—STICKS FOR FUEL.",
+     "306.—A MONSTROUS IDOL. |": "306.—A MONSTROUS IDOL.",
+     "XIV, 8. Take with thee ten loaves, and cracknels, and a cruse": "XIV, 3. Take with thee ten loaves, and cracknels, and a cruse"
+    },
+    "162": {
+     "301.— LARGE GOLDEN SHIELDS.": "301.—LARGE GOLDEN SHIELDS.",
+     "299.— THE MONTH ETHANIM.": "299.—THE MONTH ETHANIM.",
+     "VIIL 2. All the men of Israel assembled themselves unto king": "VIII, 2. All the men of Israel assembled themselves unto king"
+    },
+    "159": {
+     "298, —SAWS,": "298.—SAWS.",
+     "297. THE MONTH BUL.": "297.—THE MONTH BUL.",
+     "YI, 87. In the fourth year was the foundation of the house of": "VI, 37. In the fourth year was the foundation of the house of",
+     "VL 88. In the eleventh year, in the month Bul, which is the": "VI, 38. In the eleventh year, in the month Bul, which is the"
+    },
+    "156": {
+     "~ 295.—SOLOMON’'S TEMPLE.": "295.—SOLOMON’'S TEMPLE."
+    },
+    "155": {
+     "291.— THE ASYLUM.": "291.—THE ASYLUM.",
+     "| 290. — THE PIPE.": "290.—THE PIPE.",
+     "1. KINGS.": "I. KINGS."
+    },
+    "154": {
+     "289, CIRCLING NETS.": "289.—CIRCLING NETS.",
+     "288, —TOUCHING THE BEARD.": "288.—TOUCHING THE BEARD.",
+     "28%.—CHERETHITES AND PELETHITES,": "287.—CHERETHITES AND PELETHITES."
+    },
+    "153": {
+     "286.—FERRY-BOATS. |": "286.—FERRY-BOATS.",
+     "i 285.— LAMENTATIONS OVER THE DEAD. ;": "285.—LAMENTATIONS OVER THE DEAD."
+    },
+    "152": {
+     "| 284,—THE CHAMBER OVER THE GATE.": "284.—THE CHAMBER OVER THE GATE.",
+     "283. —WATCHMAN—PORTER.": "283.—WATCHMAN—PORTER.",
+     ": 282.— DOUBLE GATES.": "282.—DOUBLE GATES."
+    },
+    "151": {
+     "281.— CISTERN IN THE COURT-YARD.": "281.—CISTERN IN THE COURT-YARD.",
+     "XV], 18. As David and his men went by the way, Shimei": "XVI, 13. As David and his men went by the way, Shimei"
+    },
+    "150": {
+     "299.—EARTH ON THE HEAD.": "279.—EARTH ON THE HEAD.",
+     "278,—COVERING THE HEAD.": "278.—COVERING THE HEAD.",
+     "297. —FASTING FOR BEREAVEMENT.": "277.—FASTING FOR BEREAVEMENT.",
+     "XV, 80. David went up by the ascent of mount Olivet, and": "XV, 30. David went up by the ascent of mount Olivet, and"
+    },
+    "149": {
+     ": ‘ 296.—ANIMALS PETTED.": "276.—ANIMALS PETTED.",
+     "294.—SPRING, THE SEASON FOR WAR.": "274.—SPRING, THE SEASON FOR WAR."
+    },
+    "148": {
+     "293.—THE BEARD CUT OFF.": "273.—THE BEARD CUT OFF.",
+     "292.—THE SISTRUM.": "272.—THE SISTRUM.",
+     "2%71.—STORING AND GRINDING GRAIN.": "271.—STORING AND GRINDING GRAIN."
+    },
+    "147": {
+     "290.—PRISONERS FETTERED.": "270.—PRISONERS FETTERED.",
+     ": 268.—RECESS IN GATEWAY. |": "268.—RECESS IN GATEWAY.",
+     "111, 34. Thy hands were not bound, nor thy feet put into fetters, |": "III, 34. Thy hands were not bound, nor thy feet put into fetters, |",
+     "11. SAMUEL,": "II. SAMUEL."
+    },
+    "145": {
+     "265.—HOUSES OF THE DEAD. x": "265.—HOUSES OF THE DEAD.",
+     "264.— THE SPEAKER MENTIONED FIRST.": "264.—THE SPEAKER MENTIONED FIRST.",
+     "263.— VALUABLES WRAPPED IN CLOTHES.": "263.—VALUABLES WRAPPED IN CLOTHES.",
+     "XX1Vv, 12. The lord judge between me and. thee, andthe": "XXIV, 12. The lord judge between me and. thee, andthe"
+    },
+    "144": {
+     "261.— USE OF THE TERM NAKED.": "261.—USE OF THE TERM NAKED.",
+     "259.—RESPONSIVE SINGING. |": "259.—RESPONSIVE SINGING.",
+     "XX, 80. Saul’s anger was kindled against Jonathan, and he": "XX, 30. Saul’s anger was kindled against Jonathan, and he"
+    },
+    "143": {
+     "258,—JOY IN VICTORY—SHALISHIM.": "258.—JOY IN VICTORY—SHALISHIM."
+    },
+    "141": {
+     "2560.— THE SWORD.": "255.—THE SWORD.",
+     "254.—CHEESE—PLEDGE. y |": "254.—CHEESE—PLEDGE.",
+     "XVII, 89. David girded his sword upon his armor, and he as-": "XVII, 39. David girded his sword upon his armor, and he as-",
+     "XVIL 40. He took his staff in his hand, and chose him five": "XVII, 40. He took his staff in his hand, and chose him five"
+    },
+    "137": {
+     "200.—TALISMANIC IMAGES.": "250.—TALISMANIC IMAGES."
+    },
+    "136": {
+     "- 249.—THE HORN.": "249.—THE HORN.",
+     "| 248,—THE SEAT OF JUDGMENT.": "248.—THE SEAT OF JUDGMENT.",
+     "24%.—THE SIGN OF THE SHOE.": "247.—THE SIGN OF THE SHOE.",
+     "1,9. Now Eli the priest sat upon a seat by a post of the tem-": "I, 9. Now Eli the priest sat upon a seat by a post of the tem-",
+     ". I. SAMUEL.": "I. SAMUEL."
+    },
+    "134": {
+     "| 243.,—THE TIME FOR WINNOWING.": "243.—THE TIME FOR WINNOWING.",
+     "242,—RUDE THRESHING. |": "242.—RUDE THRESHING.",
+     "III, 77 When Boaz had eaten and drunk, and his heart was": "III, 7. When Boaz had eaten and drunk, and his heart was"
+    },
+    "132": {
+     "239. —GLEANING.": "239.—GLEANING.",
+     "Tsk 238.—THE MIDDLE PILLARS.": "238.—THE MIDDLE PILLARS."
+    },
+    "129": {
+     "230.— TORCHES.": "230.—TORCHES.",
+     "229,—EMBROIDERED GARMENTS.": "229.—EMBROIDERED GARMENTS.",
+     "VY, 80. To Sisera a prey of divers colors, a prey of divers": "V, 30. To Sisera a prey of divers colors, a prey of divers"
+    },
+    "128": {
+     "228, — WINDOWS.": "228.—WINDOWS.",
+     "227.—-AMBUSH NEAR WATER.": "227.—AMBUSH NEAR WATER.",
+     "~ 226.—WHITE ASSES.": "226.—WHITE ASSES.",
+     ": NN. 11. They that are delivered from the noise of archers in": "V, 11. They that are delivered from the noise of archers in"
+    },
+    "127": {
+     "225.—0X-GOADS.": "225.—OX-GOADS.",
+     "224.— KEYS.": "224.—KEYS.",
+     "223.—L.OCKS.": "223.—LOCKS.",
+     "111, 25. Behold, he opened not the doors of the, parlor: there-": "III, 25. Behold, he opened not the doors of the, parlor: there-",
+     "III, 81. Shamgar the son of Anath, which slew of the Philis-": "III, 31. Shamgar the son of Anath, which slew of the Philis-"
+    },
+    "125": {
+     "222.,—BAALIM—ASHEROTH.": "222.—BAALIM—ASHEROTH."
+    },
+    "123": {
+     "218.—RENT BOTTLES. :": "218.—RENT BOTTLES.",
+     "216. KNIVES. :": "216.—KNIVES."
+    },
+    "122": {
+     "2014,—THE EVERLASTING ARMS.": "214.—THE EVERLASTING ARMS.",
+     "XXXII, 24. Let him be acceptable to his brethren, and let him": "XXXIII, 24. Let him be acceptable to his brethren, and let him"
+    },
+    "121": {
+     "211.— PLASTERED MONUMENTS.": "211.—PLASTERED MONUMENTS.",
+     "XXVIII, 2, 3. Thou shalt set thee up great stones, and plaster": "XXVII, 2, 3. Thou shalt set thee up great stones, and plaster"
+    },
+    "120": {
+     "210.— FUNERAL FEASTS.": "210.—FUNERAL FEASTS.",
+     "209. — WEIGHTS.": "209.—WEIGHTS.",
+     "208, —BAREFOOT.": "208.—BAREFOOT.",
+     "XXYV, 13. Thou shalt not have in thy bag divers weights, a": "XXV, 13. Thou shalt not have in thy bag divers weights, a"
+    },
+    "119": {
+     "2079.—THRESHING BY OXEN.": "207.—THRESHING BY OXEN.",
+     "206,—OLIVE GATHERING.": "206.—OLIVE GATHERING."
+    },
+    "118": {
+     "205.— THE OUTER GARMENT.": "205.—THE OUTER GARMENT.",
+     "XXIV, 12,18. If the man be poor, thou shalt not sleep with his": "XXIV, 12, 13. If the man be poor, thou shalt not sleep with his"
+    },
+    "117": {
+     "203.—MIXED CLOTH. | :": "203.—MIXED CLOTH.",
+     "202.—MINGLED SEED. |": "202.—MINGLED SEED."
+    },
+    "116": {
+     "201. —BATTLEMENTS, .": "201.—BATTLEMENTS."
+    },
+    "115": {
+     "199.—THE GATE A PLACE OF JUSTICE, i": "199.—THE GATE A PLACE OF JUSTICE.",
+     "198. —-DEDICATION OF HOUSES.": "198.—DEDICATION OF HOUSES.",
+     "199.—LANDMARKS. a": "197.—LANDMARKS.",
+     "xx, 5. What man is there that hath built 2 new house and": "XX, 5. What man is there that hath built 2 new house and"
+    },
+    "114": {
+     "| 196.—AXES.": "196.—AXES."
+    },
+    "110": {
+     "190.— PORTAL INSCRIPTIONS.": "190.—PORTAL INSCRIPTIONS."
+    },
+    "108": {
+     "188, —BEDSTEADS.": "188.—BEDSTEADS."
+    },
+    "107": {
+     "18%7.—STONE CITIES.": "187.—STONE CITIES.",
+     "- 186,—CAMPING-GROUNDS. :": "186.—CAMPING-GROUNDS.",
+     "XXYV, 3. Israel joined himself unto Baal-peor. |": "XXV, 3. Israel joined himself unto Baal-peor. |",
+     "II, 28. The Avim which dwelt in Hazerim.": "II, 23. The Avim which dwelt in Hazerim."
+    },
+    "106": {
+     "IsS4.—BAAL.": "184.—BAAL.",
+     "183. —CHEMOSH.": "183.—CHEMOSH.",
+     "XX], 29. Woe to thee, Moab! thou art undone, O people of": "XXI, 29. Woe to thee, Moab! thou art undone, O people of"
+    },
+    "104": {
+     "180.— THE STAFF OF INHERITANCE.": "180.—THE STAFF OF INHERITANCE.",
+     "1799.—FULLNESS OF FOOD.": "179.—FULLNESS OF FOOD."
+    },
+    "103": {
+     "19S, —THE LEVITES.": "178.—THE LEVITES.",
+     "IT1, 6. Bring the tribe of Levi near, and present them before": "III, 6. Bring the tribe of Levi near, and present them before"
+    },
+    "102": {
+     "-196,—THE TITHING ROD.": "176.—THE TITHING ROD.",
+     ". 1%4.—HIGH PLACES—SUN-IMAGES.": "174.—HIGH PLACES—SUN-IMAGES.",
+     "XXVIL 30. 1 will destroy your high places, and cut down your": "XXVI, 30. I will destroy your high places, and cut down your"
+    },
+    "101": {
+     "193.—STONE IDOLS.": "173.—STONE IDOLS.",
+     "1%92.— THE YEAR OF JUBILEE.": "172.—THE YEAR OF JUBILEE.",
+     "171.— THE SABBATICAL YEAR.": "171.—THE SABBATICAL YEAR.",
+     ": XXYV, 100 Ye shall hallow the fiftieth year, and proclaim liberty": "XXV, 10. Ye shall hallow the fiftieth year, and proclaim liberty"
+    },
+    "100": {
+     "190.— THE FEAST OF TRUMPETS.": "170.—THE FEAST OF TRUMPETS.",
+     "169.-—DRINK-OFFERINGS.": "169.—DRINK-OFFERINGS.",
+     "168,—FORBIDDEN FOOD.": "168.—FORBIDDEN FOOD."
+    },
+    "99": {
+     "| 169.— THE HIN.": "167.—THE HIN.",
+     "166.— MEMORIAL CUTTINGS—TATTOOING.": "166.—MEMORIAL CUTTINGS—TATTOOING.",
+     "XIX, 86. A just hin.": "XIX, 36. A just hin."
+    },
+    "98": {
+     "1653. —IDOLATROUS USE OF HAIR.": "165.—IDOLATROUS USE OF HAIR.",
+     "164.— FRUIT OF YOUNG TREES FORBIDDEN,": "164.—FRUIT OF YOUNG TREES FORBIDDEN."
+    },
+    "97": {
+     "| 163.—MOLECH. =": "163.—MOLECH.",
+     "162. —GOAT-WORSHIP.": "162.—GOAT-WORSHIP."
+    },
+    "96": {
+     "161.— THE GREAT DAY OF ATONEMENT.": "161.—THE GREAT DAY OF ATONEMENT.",
+     "160.— THE VICTIM'S HEAD.": "160.—THE VICTIM'S HEAD.",
+     "XVI, %l. Both his hands upon the head of the live goat.": "XVI, 21. Both his hands upon the head of the live goat."
+    },
+    "95": {
+     "158. —RANGES.": "158.—RANGES.",
+     "169.— EARTHENWARE UNCLEAN. :": "157.—EARTHENWARE UNCLEAN.",
+     "| X1,35. Whether it be oven, or ranges for pots, they shall :": "XI, 35. Whether it be oven, or ranges for pots, they shall :"
+    },
+    "94": {
+     "156.— THE PEACE-OFFERING.": "156.—THE PEACE-OFFERING."
+    },
+    "93": {
+     "154.— THE TRESPASS-OFFERING. :": "154.—THE TRESPASS-OFFERING."
+    },
+    "92": {
+     ": 151.—THE BURNT-OFFERING.": "151.—THE BURNT-OFFERING."
+    },
+    "91": {
+     "149.— FORBIDDEN OFFERINGS.": "149.—FORBIDDEN OFFERINGS.",
+     "LLEVITICUS, :": "LEVITICUS."
+    },
+    "89": {
+     "148, —PRIESTLY GARMENTS.": "148.—PRIESTLY GARMENTS.",
+     "XL, 18. Thou shalt put upon Aaron the holy garments.": "XL, 13. Thou shalt put upon Aaron the holy garments."
+    },
+    "88": {
+     "14%.— THE OUTER COURT.": "147.—THE OUTER COURT.",
+     "| 146.—THE BRAZEN LAVER.": "146.—THE BRAZEN LAVER."
+    },
+    "86": {
+     "144.— THE GOLDEN ALTAR OF INCENSE.": "144.—THE GOLDEN ALTAR OF INCENSE.",
+     "XI, 5.0 Thou shalt set the altar of gold for the incense before": "XL, 5. Thou shalt set the altar of gold for the incense before"
+    },
+    "85": {
+     "143.—- THE TABLE OF SHOW-BREAD—THE GOLDEN": "143.—THE TABLE OF SHOW-BREAD—THE GOLDEN",
+     "CANDLESTICK,": "CANDLESTICK."
+    },
+    "81": {
+     "140, —TALENTS.": "140.—TALENTS."
+    },
+    "80": {
+     "; 139.—MIRRORS.": "139.—MIRRORS.",
+     "138. — CALF WORSHIP.": "138.—CALF WORSHIP.",
+     "XXXVIIL 8. He made the laver of brass, and the foot of it of": "XXXVIII, 8. He made the laver of brass, and the foot of it of"
+    },
+    "79": {
+     "13%. —METALLIC IDOLS.": "137.—METALLIC IDOLS.",
+     "XXVIII 20. Pure oil-olive beaten for the light. .": "XXVII, 20. Pure oil-olive beaten for the light. ."
+    },
+    "78": {
+     "| 134.—THE CUBIT.": "134.—THE CUBIT.",
+     "1383.—FORBIDDEN SEETHING.": "133.—FORBIDDEN SEETHING."
+    },
+    "76": {
+     "131.-FEAST OF HARVEST—FEAST OF TABERNACLES.": "131.—FEAST OF TABERNACLES.",
+     "XXIIL 16. The feast of harvest, the first-fruits of thy labors,": "XXIII, 16. The feast of harvest, the first-fruits of thy labors,"
+    },
+    "75": {
+     "130.— THE PASSOVER.": "130.—THE PASSOVER."
+    },
+    "74": {
+     "129.— PREPARATION FOR FESTIVALS.": "129.—PREPARATION FOR FESTIVALS.",
+     ", 128.—BEASTS TO BE HELPED.": "128.—BEASTS TO BE HELPED.",
+     "XXII, 5. If thou see the ass of him that hateth thee lying": "XXIII, 5. If thou see the ass of him that hateth thee lying"
+    },
+    "72": {
+     ". 123.—DANCING.": "123.—DANCING."
+    },
+    "71": {
+     "120.—“ THIRD MEN.” .": "120.—“ THIRD MEN.”"
+    },
+    "70": {
+     "119.—EGYPTIAN CHARIOTS. |": "119.—EGYPTIAN CHARIOTS.",
+     "118,—DOUGH—KNEADING-TROUGHS.": "118.—DOUGH—KNEADING-TROUGHS.",
+     "XII, 84. The people took their dough before it was leavened,": "XII, 34. The people took their dough before it was leavened,"
+    },
+    "69": {
+     "119.—SHOES WITHIN DOORS.": "117.—SHOES WITHIN DOORS.",
+     "116.— THE OUTSTRETCHED HAND.": "116.—THE OUTSTRETCHED HAND.",
+     "i14.—NILE WATER. :": "114.—NILE WATER.",
+     "VIi1, 21. The fish that was in the river died; andithe river": "VII, 21. The fish that was in the river died; andithe river"
+    },
+    "68": {
+     "112,—RECEPTACLES FOR NILE WATER.": "112.—RECEPTACLES FOR NILE WATER.",
+     "VIL, 19. ...upon the waters of Egypt, upon their streams,": "VII, 19. upon the waters of Egypt, upon their streams,",
+     "VIL 19. That there may be blood throughout all the land of": "VII, 19. That there may be blood throughout all the land of",
+     "~ VIL 20. All the waters that were in the river were turnec": "VII, 20. All the waters that were in the river were turnec",
+     "¥, 11. Go ye, get you straw where ye can find it: yet not": "V, 11. Go ye, get you straw where ye can find it: yet not"
+    },
+    "67": {
+     "108. — JEWELRY AT RELIGIOUS FEASTS. |": "108.—JEWELRY AT RELIGIOUS FEASTS."
+    },
+    "66": {
+     "1079.,—SHOES REMOVED.": "107.—SHOES REMOVED.",
+     "106.— VARIED PASTURE GROUNDS.": "106.—VARIED PASTURE GROUNDS.",
+     "Illy. Put off ‘thy shoes from off thy feet; for the place": "III, 5. Put off ‘thy shoes from off thy feet; for the place"
+    },
+    "65": {
+     "105.—AN EXCEPTIONAL MARRIAGE CUSTOM. |": "105.—AN EXCEPTIONAL MARRIAGE CUSTOM.",
+     "E04.—BATHING IN THE NILE.": "104.—BATHING IN THE NILE.",
+     "103. —ARK—USE OF BITUMEN. |": "103.—ARK—USE OF BITUMEN.",
+     "IT, 21. He gave Moses Zipporah his daughter.": "II, 21. He gave Moses Zipporah his daughter."
+    },
+    "64": {
+     "101,.—THRESHING-FLOORS.": "101.—THRESHING-FLOORS.",
+     "100.— LARGE FUNERALS.": "100.—LARGE FUNERALS."
+    },
+    "63": {
+     "99, —WHY JOSEPH COULD NOT SEE THE KING.": "99.—WHY JOSEPH COULD NOT SEE THE KING."
+    },
+    "61": {
+     "| 98, —EMBALMING—MOURNING.": "98.—EMBALMING—MOURNING.",
+     "9%.—MILK HIGHLY ESTEEMED.": "97.—MILK HIGHLY ESTEEMED.",
+     "96.— TOKEN OF TRIUMPH. :": "96.—TOKEN OF TRIUMPH.",
+     "X1.1X,12. His teeth white with milk,": "XLIX, 12. His teeth white with milk,",
+     "i L, 2.8. Joseph commanded his servants the physicians to em-": "L, 2, 3. Joseph commanded his servants the physicians to em-"
+    },
+    "60": {
+     "94,—EYES CLOSED.": "94.—EYES CLOSED.",
+     "XLVI, 84. Every shepherd is an abomination unto the": "XLVI, 34. Every shepherd is an abomination unto the"
+    },
+    "59": {
+     ": 92.—EGYPTIAN WAGONS.": "92.—EGYPTIAN WAGONS.",
+     "91.— LOUD WEEPING.": "91.—LOUD WEEPING."
+    },
+    "57": {
+     "90.— THE DIVINING CUP.": "90.—THE DIVINING CUP.",
+     "89. —THE BOWL. :": "89.—THE BOWL.",
+     "88, —MODE OF DISTRIBUTING FOOD. |": "88.—MODE OF DISTRIBUTING FOOD.",
+     "XLIIL 83. They sat before him, the first-born according to his": "XLIII, 33. They sat before him, the first-born according to his"
+    },
+    "55": {
+     "8$4.—FORM OF SALUTATION.": "84.—FORM OF SALUTATION.",
+     "83.—-EGYPTIAN DINNERS. |": "83.—EGYPTIAN DINNERS.",
+     "XLII, 16. Bring these men home, and slay, and make ready ;": "XLIII, 16. Bring these men home, and slay, and make ready ;"
+    },
+    "52": {
+     "¥9.—SIGNETS—ROBES—NECKLACES.": "79.—SIGNETS—ROBES—NECKLACES.",
+     "¥“S,—ELEVATION OF SLAVES.": "78.—ELEVATION OF SLAVES."
+    },
+    "51": {
+     "\"6, EGYPTIAN MAGICIANS,": "76.—EGYPTIAN MAGICIANS.",
+     ". “5.—BIRTHDAY FEAST.": "75.—BIRTHDAY FEAST.",
+     "Y4.—BURDENS ON THE HEAD.": "74.—BURDENS ON THE HEAD."
+    },
+    "50": {
+     ": 73.—USE OF WINE.": "73.—USE OF WINE.",
+     ": v2.—PRISONS,": "72.—PRISONS.",
+     "%1.—CAPTAIN OF THE GUARD.": "71.—CAPTAIN OF THE GUARD.",
+     "XXXVII, 86. The Midianites sold him into Egypt unto Potiphar,": "XXXVII, 36. The Midianites sold him into Egypt unto Potiphar,",
+     "XL,8. He put them in ward in the house of the captain of the": "XL, 3. He put them in ward in the house of the captain of the"
+    },
+    "49": {
+     "* 70,—MOURNING.": "70.—MOURNING."
+    },
+    "48": {
+     "68.,—CISTERNS.": "68.—CISTERNS."
+    },
+    "46": {
+     "65.—KESITAH, |": "65.—KESITAH.",
+     "64.— PRESENTS.": "64.—PRESENTS.",
+     "XXXII, 10. Jacob said, Nay, I pray thee, if now I have found": "XXXIII, 10. Jacob said, Nay, I pray thee, if now I have found"
+    },
+    "45": {
+     "63.—COVENANT STONES. :": "63.—COVENANT STONES."
+    },
+    "43": {
+     "60,—TERAPHIM.": "60.—TERAPHIM.",
+     "XXIX, 82. She called his name Reuben; for she said, Surely": "XXIX, 32. She called his name Reuben; for she said, Surely"
+    },
+    "42": {
+     "28, —THE ELDER FIRST.": "58.—THE ELDER FIRST.",
+     "26.—BRIDES BOUGHT.": "56.—BRIDES BOUGHT.",
+     "35.—RELATIVES PREFERRED.": "55.—RELATIVES PREFERRED.",
+     "o4.—WEAK EYES.": "54.—WEAK EYES."
+    },
+    "41": {
+     "903. —MEN KISSING.": "53.—MEN KISSING.",
+     "21,—WELLS OPENED.": "51.—WELLS OPENED.",
+     "XXIX, 8. Thither were all the flocks gathered: and they rolled": "XXIX, 3. Thither were all the flocks gathered: and they rolled"
+    },
+    "40": {
+     "90.—WELL-STONES.": "50.—WELL-STONES."
+    },
+    "39": {
+     ". 48,—SLEEPING OUT OF DOORS.": "48.—SLEEPING OUT OF DOORS.",
+     "A46.—SEASONED FOOD.": "46.—SEASONED FOOD.",
+     "45,—COVENANT FEASTS.": "45.—COVENANT FEASTS.",
+     "XXVIL 80,31. He made them a feast, and they did eat and drink.": "XXVI, 30, 31. He made them a feast, and they did eat and drink.",
+     "XXVIIL 8, 4. Go out to the field, and take me some venison ;": "XXVII, 3, 4. Go out to the field, and take me some venison ;",
+     "XXVIIL, 41. The days of mourning for my father are at hand.": "XXVII, 41. The days of mourning for my father are at hand."
+    },
+    "38": {
+     "44,—STRIFE AT WELLS.": "44.—STRIFE AT WELLS.",
+     "43.— CUSTOMS CONCERNING WELLS.": "43.—CUSTOMS CONCERNING WELLS.",
+     "XXYV, 84. Jacob gave Esau bread and pottage of lentiles; and": "XXV, 34. Jacob gave Esau bread and pottage of lentiles; and"
+    },
+    "37": {
+     "40,—WOMAN’'S TENT — MARRIAGE.": "40.—WOMAN’'S TENT — MARRIAGE.",
+     ": 39.—THE VAIL.": "39.—THE VAIL.",
+     "XXV, 81,33. Jacob said, Sell me this day thy birthright.... And": "XXV, 31, 33. Jacob said, Sell me this day thy birthright.... And",
+     "XXI1V, 65. The servant had said, It is my master: therefore she": "XXIV, 65. The servant had said, It is my master: therefore she"
+    },
+    "36": {
+     "38, —UPLIFTED EYES — MARK OF RESPECT.": "38.—UPLIFTED EYES — MARK OF RESPECT.",
+     "39.—THE NURSE,": "37.—THE NURSE.",
+     "XXIV, 84. Rebekah lifted up her eyes, and when she saw Isaac,": "XXIV, 64. Rebekah lifted up her eyes, and when she saw Isaac,"
+    },
+    "34": {
+     "39.—NOSE-JEWELS—BRACELETS.": "35.—NOSE-JEWELS—BRACELETS.",
+     "24.— TROUGHS.": "34.—TROUGHS.",
+     "33.— HOW WELLS ARE USED.": "33.—HOW WELLS ARE USED.",
+     "32,—PITCHERS.": "32.—PITCHERS."
+    },
+    "31": {
+     "31.—WELLS. |": "31.—WELLS.",
+     "XX1V, 4. Thou shalt go unto my country, and to my kindred,": "XXIV, 4. Thou shalt go unto my country, and to my kindred,"
+    },
+    "30": {
+     "29,—CHIEF SERVANT—MODE OF SWEARING.": "29.—CHIEF SERVANT—MODE OF SWEARING.",
+     "28, CAVE SEPULCHERS,": "28.—CAVE SEPULCHERS.",
+     "XXIV, 2,8. Abraham said unto his eldest servant... Put, I": "XXIV, 2, 3. Abraham said unto his eldest servant... Put, I"
+    },
+    "29": {
+     "27.—TRANSFER OF PROPERTY, ,": "27.—TRANSFER OF PROPERTY."
+    },
+    "28": {
+     "26.— HOW MONEY WAS USED.": "26.—HOW MONEY WAS USED.",
+     "XXIIT, 16. Abraham hearkened unto Ephron; and Abraham": "XXIII, 16. Abraham hearkened unto Ephron; and Abraham"
+    },
+    "27": {
+     "23.—CEREMONIAL MOURNING. .": "23.—CEREMONIAL MOURNING.",
+     "21.— EARLY RISING—SADDLES.": "21.—EARLY RISING—SADDLES.",
+     "XX11,5. 1 and the lad will go... and come again.": "XXII, 5. 1 and the lad will go... and come again."
+    },
+    "26": {
+     "20. —BURDEN ON SHOULDER.": "20.—BURDEN ON SHOULDER.",
+     ": 19.—WEANING-FEAST.": "19.—WEANING-FEAST.",
+     "1S. —CAVE-DWELLINGS.": "18.—CAVE-DWELLINGS."
+    },
+    "25": {
+     "17.—LOOKING BEHIND. :": "17.—LOOKING BEHIND.",
+     "16. —TOWN-QUARTERS.": "16.—TOWN-QUARTERS.",
+     "X1X, 4. But before they lay down, the men of the city, even": "XIX, 4. But before they lay down, the men of the city, even"
+    },
+    "24": {
+     "14.— TENT PARTITION.": "14.—TENT PARTITION.",
+     ": 13.—BUTTER—FEASTS.": "13.—BUTTER—FEASTS.",
+     "; 12.—HOSTS—FLESH-FOOD.": "12.—HOSTS—FLESH-FOOD.",
+     ": XVIIL 8. And he took butter, and milk, and the calf which he": "XVIII, 8. And he took butter, and milk, and the calf which he"
+    },
+    "23": {
+     ". 11.—BREAD-MAKING.": "11.—BREAD-MAKING."
+    },
+    "21": {
+     "8, —TENT DOOR—TIME OF REST.": "8.—TENT DOOR—TIME OF REST.",
+     "Y.——RELIGION OF NAMES.": "7.—RELIGION OF NAMES."
+    },
+    "20": {
+     "9.—UPLIFTED HAND.": "5.—UPLIFTED HAND.",
+     "4,—USE OF THE TERM BROTHER.": "4.—USE OF THE TERM BROTHER."
+    },
+    "109": {
+     "189. —ZABAISM. | pail": "189.—ZABAISM."
+    },
+    "210": {
+     "En a 396.— FEASTING WITH THE KING.": "396.—FEASTING WITH THE KING."
+    },
+    "245": {
+     "469.—1L.EAKY ROOFS.": "469.—LEAKY ROOFS."
+    },
+    "327": {
+     "604.— PALACES. labs": "604.—PALACES.",
+     "V,20. Ye have borne the tabernacle of your Moloch and": "V, 26. Ye have borne the tabernacle of your Moloch and"
+    },
+    "53": {
+     "XLI, 48. He made him to ride in the second chariot which": "XLI, 43. He made him to ride in the second chariot which"
+    },
+    "56": {
+     "XLIII, 82. They set on for him by himself, and for thern": "XLIII, 32. They set on for him by himself, and for thern"
+    },
+    "73": {
+     "XVI, 8. When we sat by the flesh-pots, and when we did": "XVI, 3. When we sat by the flesh-pots, and when we did"
+    },
+    "84": {
+     "XL, 8. Thou shalt put therein the ark of the testimony, and": "XL, 3. Thou shalt put therein the ark of the testimony, and"
+    },
+    "124": {
+     "L 6. They pursued after him, and caught him, and cut off": "I, 6. They pursued after him, and caught him, and cut off"
+    },
+    "131": {
+     "XV], 23. The lords of the Philistines gathered them together": "XVI, 23. The lords of the Philistines gathered them together"
+    },
+    "140": {
+     "XVIL, 7. The staff of his spear was like a weaver’s beam;": "XVII, 7. The staff of his spear was like a weaver’s beam;"
+    },
+    "186": {
+     "XVIII, 82. A land of corn and wine, a land of bread and": "XVIII, 32. A land of corn and wine, a land of bread and"
+    },
+    "215": {
+     "XVII], 5, 6. Yea, the light of the wicked shall be put out, and": "XVIII, 5, 6. Yea, the light of the wicked shall be put out, and"
+    },
+    "232": {
+     "LXXXVIIL 4. I am counted with them that go down into the.": "LXXXVIII, 4. I am counted with them that go down into the."
+    },
+    "233": {
+     "~~ XCI 8. Surely he shall deliver thee from the snare of the": "XCI, 3. Surely he shall deliver thee from the snare of the"
+    },
+    "240": {
+     "VIL 16. I have decked my bed with coverings of tapestry,": "VII, 16. I have decked my bed with coverings of tapestry,"
+    },
+    "331": {
+     "11, 3. The shield of his mighty men is made red, the valiant": "II, 3. The shield of his mighty men is made red, the valiant"
+    },
+    "401": {
+     "XXVII, 85. They crucified him, and parted his garments, cast- |": "XXVII, 35. They crucified him, and parted his garments, cast- |"
+    },
+    "469": {
+     "\" VL, 17. 1 bear in my body the marks of the Lord Jesus. ;": "VI, 17. 1 bear in my body the marks of the Lord Jesus. ;",
+     "IIT, 24. The law was our schoolmaster to bring us unto Christ.": "III, 24. The law was our schoolmaster to bring us unto Christ."
+    },
+    "135": {
+     "A III, 15. Also he said, Bring the wail": "III, 15. Also he said, Bring the wail"
+    },
+    "354": {
+     "X, 2. What ye hear in the ear, that preach ye upon the house-": "X, 27. What ye hear in the ear, that preach ye upon the house-"
+    }
+   },
+   "chapter_at": {
+    "91": "LEVITICUS.",
+    "107": "DEUTERONOMY.",
+    "136": "I. SAMUEL.",
+    "155": "I. KINGS.",
+    "212": "JOB.",
+    "239": "THE PROVERBS.",
+    "253": "ISAIAH.",
+    "285": "JEREMIAH.",
+    "300": "EZEKIEL.",
+    "404": "MARK.",
+    "429": "JOHN.",
+    "445": "THE ACTS",
+    "462": "ROMANS."
+   },
+   "numbered_heads": true,
+   "image_only": [
+    7,
+    15,
+    16,
+    17,
+    32,
+    160,
+    204,
+    248,
+    384,
+    389,
+    414,
+    440,
+    447,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524
+   ],
+   "running_heads": [
+    "BIBLE MANNERS AND CUSTOMS",
+    "LIST OF AUTHORITIES",
+    "PREFACE"
+   ],
+   "no_running_head": [
+    7,
+    8,
+    9,
+    10,
+    12,
+    18,
+    480
+   ],
+   "as_printed": [
+    8,
+    9
+   ],
+   "figures": {
+    "19": [
+     [
+      201,
+      1590,
+      1223,
+      2458
+     ],
+     [
+      402,
+      2488,
+      1026,
+      2543
+     ]
+    ],
+    "20": [
+     [
+      2230,
+      1010,
+      2395,
+      1299
+     ],
+     [
+      2136,
+      1348,
+      2472,
+      1403
+     ]
+    ],
+    "22": [
+     [
+      940,
+      723,
+      2495,
+      2454
+     ],
+     [
+      1226,
+      2479,
+      1827,
+      2533
+     ]
+    ],
+    "25": [
+     [
+      208,
+      989,
+      1173,
+      1865
+     ]
+    ],
+    "28": [
+     [
+      647,
+      2334,
+      2472,
+      3947
+     ],
+     [
+      1064,
+      3948,
+      1635,
+      4008
+     ]
+    ],
+    "29": [
+     [
+      222,
+      971,
+      1501,
+      1934
+     ],
+     [
+      380,
+      1994,
+      831,
+      2051
+     ],
+     [
+      1514,
+      2088,
+      1529,
+      2105
+     ]
+    ],
+    "34": [
+     [
+      1429,
+      3207,
+      1973,
+      3877
+     ],
+     [
+      913,
+      3267,
+      1339,
+      3808
+     ],
+     [
+      2064,
+      3278,
+      2450,
+      3700
+     ]
+    ],
+    "35": [
+     [
+      1383,
+      2177,
+      2346,
+      2528
+     ],
+     [
+      323,
+      2183,
+      1270,
+      3112
+     ],
+     [
+      1378,
+      2583,
+      2321,
+      3122
+     ],
+     [
+      1485,
+      2585,
+      1784,
+      2623
+     ],
+     [
+      457,
+      3130,
+      1128,
+      3189
+     ]
+    ],
+    "43": [
+     [
+      839,
+      2639,
+      1209,
+      3897
+     ],
+     [
+      233,
+      2651,
+      643,
+      3902
+     ]
+    ],
+    "45": [
+     [
+      200,
+      1890,
+      2039,
+      2571
+     ],
+     [
+      926,
+      2599,
+      1030,
+      2624
+     ],
+     [
+      794,
+      2648,
+      1475,
+      2702
+     ]
+    ],
+    "47": [
+     [
+      753,
+      996,
+      964,
+      1206
+     ]
+    ],
+    "49": [
+     [
+      372,
+      490,
+      2287,
+      2198
+     ],
+     [
+      1143,
+      2233,
+      1532,
+      2310
+     ]
+    ],
+    "52": [
+     [
+      759,
+      617,
+      2502,
+      1436
+     ],
+     [
+      1120,
+      1418,
+      1137,
+      1433
+     ]
+    ],
+    "53": [
+     [
+      231,
+      654,
+      932,
+      1047
+     ],
+     [
+      202,
+      1216,
+      592,
+      1682
+     ],
+     [
+      687,
+      1295,
+      952,
+      1664
+     ],
+     [
+      322,
+      1818,
+      844,
+      2346
+     ],
+     [
+      261,
+      2376,
+      923,
+      2437
+     ]
+    ],
+    "54": [
+     [
+      411,
+      1263,
+      2300,
+      2453
+     ],
+     [
+      1004,
+      2481,
+      1674,
+      2535
+     ]
+    ],
+    "56": [
+     [
+      896,
+      1336,
+      2494,
+      3090
+     ],
+     [
+      1225,
+      3170,
+      1475,
+      3226
+     ]
+    ],
+    "58": [
+     [
+      274,
+      929,
+      2446,
+      2028
+     ],
+     [
+      279,
+      2220,
+      2410,
+      2597
+     ],
+     [
+      939,
+      2645,
+      1752,
+      2727
+     ]
+    ],
+    "62": [
+     [
+      285,
+      2168,
+      2458,
+      3395
+     ],
+     [
+      844,
+      3410,
+      1886,
+      3462
+     ]
+    ],
+    "64": [
+     [
+      247,
+      958,
+      2464,
+      1418
+     ],
+     [
+      709,
+      1461,
+      1961,
+      1516
+     ],
+     [
+      573,
+      1493,
+      588,
+      1508
+     ]
+    ],
+    "66": [
+     [
+      823,
+      1846,
+      2418,
+      3538
+     ],
+     [
+      1690,
+      3520,
+      2028,
+      3612
+     ],
+     [
+      1350,
+      3585,
+      1976,
+      3638
+     ]
+    ],
+    "67": [
+     [
+      198,
+      2836,
+      682,
+      3535
+     ],
+     [
+      181,
+      3565,
+      756,
+      3620
+     ]
+    ],
+    "70": [
+     [
+      817,
+      1563,
+      2484,
+      3212
+     ],
+     [
+      1281,
+      3252,
+      1924,
+      3306
+     ]
+    ],
+    "71": [
+     [
+      225,
+      664,
+      1590,
+      1765
+     ],
+     [
+      489,
+      1789,
+      1299,
+      1851
+     ]
+    ],
+    "80": [
+     [
+      1457,
+      1522,
+      2464,
+      2340
+     ],
+     [
+      1484,
+      2351,
+      2454,
+      2378
+     ]
+    ],
+    "82": [
+     [
+      411,
+      1403,
+      2295,
+      3279
+     ],
+     [
+      785,
+      3307,
+      1966,
+      3370
+     ]
+    ],
+    "83": [
+     [
+      206,
+      981,
+      919,
+      2597
+     ],
+     [
+      189,
+      2616,
+      924,
+      2671
+     ]
+    ],
+    "85": [
+     [
+      239,
+      2877,
+      1177,
+      3744
+     ],
+     [
+      363,
+      3776,
+      1115,
+      3830
+     ]
+    ],
+    "86": [
+     [
+      187,
+      450,
+      842,
+      1363
+     ],
+     [
+      1289,
+      2105,
+      2452,
+      3253
+     ],
+     [
+      159,
+      1381,
+      880,
+      1438
+     ]
+    ],
+    "87": [
+     [
+      201,
+      1672,
+      1777,
+      2292
+     ],
+     [
+      251,
+      2311,
+      1724,
+      2376
+     ]
+    ],
+    "90": [
+     [
+      1095,
+      619,
+      2490,
+      2993
+     ],
+     [
+      1299,
+      2994,
+      2291,
+      3052
+     ]
+    ],
+    "94": [
+     [
+      1350,
+      1190,
+      2458,
+      2155
+     ]
+    ],
+    "103": [
+     [
+      229,
+      1248,
+      1338,
+      2456
+     ],
+     [
+      420,
+      2515,
+      1134,
+      2571
+     ]
+    ],
+    "104": [
+     [
+      1654,
+      2931,
+      2436,
+      3976
+     ]
+    ],
+    "109": [
+     [
+      224,
+      429,
+      1342,
+      1236
+     ],
+     [
+      216,
+      1395,
+      1408,
+      1920
+     ],
+     [
+      447,
+      1954,
+      1170,
+      2011
+     ],
+     [
+      199,
+      2011,
+      214,
+      2025
+     ]
+    ],
+    "114": [
+     [
+      1287,
+      2447,
+      2500,
+      3757
+     ],
+     [
+      1609,
+      3782,
+      2128,
+      3840
+     ]
+    ],
+    "118": [
+     [
+      1105,
+      1364,
+      2473,
+      2840
+     ],
+     [
+      1469,
+      2880,
+      2045,
+      2935
+     ],
+     [
+      1321,
+      2912,
+      1335,
+      2926
+     ]
+    ],
+    "119": [
+     [
+      217,
+      3073,
+      2421,
+      3725
+     ],
+     [
+      845,
+      3744,
+      1825,
+      3799
+     ]
+    ],
+    "122": [
+     [
+      1037,
+      2418,
+      2440,
+      2875
+     ],
+     [
+      1312,
+      2980,
+      2044,
+      3041
+     ]
+    ],
+    "124": [
+     [
+      1350,
+      1604,
+      2440,
+      2919
+     ]
+    ],
+    "126": [
+     [
+      1854,
+      2372,
+      2492,
+      3433
+     ]
+    ],
+    "127": [
+     [
+      224,
+      2708,
+      1302,
+      3396
+     ],
+     [
+      241,
+      3449,
+      1311,
+      3527
+     ]
+    ],
+    "130": [
+     [
+      2128,
+      855,
+      2441,
+      1506
+     ],
+     [
+      1716,
+      857,
+      2065,
+      1507
+     ],
+     [
+      1336,
+      858,
+      1661,
+      1494
+     ]
+    ],
+    "131": [
+     [
+      215,
+      2730,
+      962,
+      3448
+     ]
+    ],
+    "135": [
+     [
+      210,
+      2567,
+      1108,
+      3916
+     ],
+     [
+      215,
+      3950,
+      1109,
+      4053
+     ]
+    ],
+    "137": [
+     [
+      1436,
+      2796,
+      1781,
+      3774
+     ],
+     [
+      863,
+      2816,
+      1178,
+      3289
+     ],
+     [
+      203,
+      2817,
+      680,
+      3488
+     ]
+    ],
+    "138": [
+     [
+      1459,
+      1480,
+      2470,
+      2462
+     ],
+     [
+      184,
+      2636,
+      1229,
+      3910
+     ],
+     [
+      1655,
+      2497,
+      2277,
+      2558
+     ],
+     [
+      377,
+      3917,
+      1008,
+      4002
+     ],
+     [
+      1212,
+      4002,
+      1228,
+      4016
+     ]
+    ],
+    "139": [
+     [
+      196,
+      2975,
+      657,
+      3672
+     ],
+     [
+      253,
+      3693,
+      622,
+      3783
+     ]
+    ],
+    "140": [
+     [
+      1601,
+      2281,
+      2477,
+      3375
+     ],
+     [
+      169,
+      2459,
+      995,
+      3794
+     ],
+     [
+      210,
+      3816,
+      988,
+      3878
+     ]
+    ],
+    "142": [
+     [
+      1690,
+      1405,
+      2459,
+      2493
+     ],
+     [
+      1690,
+      2525,
+      2331,
+      2578
+     ]
+    ],
+    "147": [
+     [
+      427,
+      1075,
+      826,
+      1269
+     ],
+     [
+      917,
+      1244,
+      1064,
+      1772
+     ],
+     [
+      221,
+      1250,
+      339,
+      1776
+     ],
+     [
+      419,
+      1401,
+      823,
+      1615
+     ]
+    ],
+    "148": [
+     [
+      2134,
+      2057,
+      2473,
+      3304
+     ],
+     [
+      2085,
+      3331,
+      2456,
+      3389
+     ]
+    ],
+    "167": [
+     [
+      492,
+      2239,
+      2239,
+      3706
+     ],
+     [
+      806,
+      3736,
+      1449,
+      3792
+     ]
+    ],
+    "169": [
+     [
+      1259,
+      1939,
+      1749,
+      2413
+     ],
+     [
+      193,
+      1966,
+      650,
+      2436
+     ],
+     [
+      732,
+      1983,
+      1191,
+      3030
+     ],
+     [
+      1270,
+      2554,
+      1719,
+      3003
+     ],
+     [
+      242,
+      2583,
+      681,
+      3014
+     ]
+    ],
+    "171": [
+     [
+      229,
+      1487,
+      1028,
+      2003
+     ],
+     [
+      1255,
+      1514,
+      1914,
+      1964
+     ],
+     [
+      1415,
+      2873,
+      2451,
+      3659
+     ],
+     [
+      1615,
+      3672,
+      2249,
+      3735
+     ]
+    ],
+    "172": [
+     [
+      1125,
+      1506,
+      2480,
+      3259
+     ]
+    ],
+    "173": [
+     [
+      348,
+      1233,
+      2339,
+      2541
+     ],
+     [
+      509,
+      2588,
+      2155,
+      2651
+     ]
+    ],
+    "175": [
+     [
+      223,
+      676,
+      1800,
+      1917
+     ]
+    ],
+    "176": [
+     [
+      2299,
+      1729,
+      2489,
+      2470
+     ],
+     [
+      1801,
+      1982,
+      2201,
+      2522
+     ]
+    ],
+    "180": [
+     [
+      1920,
+      3298,
+      2408,
+      3550
+     ]
+    ],
+    "181": [
+     [
+      229,
+      637,
+      1277,
+      1358
+     ]
+    ],
+    "183": [
+     [
+      274,
+      1987,
+      1235,
+      3904
+     ]
+    ],
+    "190": [
+     [
+      1514,
+      806,
+      2438,
+      1984
+     ],
+     [
+      230,
+      2946,
+      1739,
+      3390
+     ],
+     [
+      1500,
+      1959,
+      1572,
+      2059
+     ],
+     [
+      1605,
+      2029,
+      2337,
+      2084
+     ],
+     [
+      487,
+      3424,
+      1481,
+      3478
+     ]
+    ],
+    "193": [
+     [
+      225,
+      647,
+      933,
+      1272
+     ],
+     [
+      980,
+      768,
+      1870,
+      1217
+     ],
+     [
+      1378,
+      1276,
+      1415,
+      1297
+     ]
+    ],
+    "195": [
+     [
+      207,
+      1097,
+      1783,
+      2880
+     ],
+     [
+      613,
+      2901,
+      1381,
+      2956
+     ]
+    ],
+    "197": [
+     [
+      239,
+      1978,
+      616,
+      2451
+     ],
+     [
+      746,
+      1981,
+      1131,
+      2462
+     ]
+    ],
+    "199": [
+     [
+      237,
+      1413,
+      965,
+      2857
+     ]
+    ],
+    "203": [
+     [
+      198,
+      1841,
+      1150,
+      2693
+     ],
+     [
+      271,
+      2728,
+      1068,
+      2784
+     ]
+    ],
+    "215": [
+     [
+      246,
+      793,
+      587,
+      1679
+     ]
+    ],
+    "219": [
+     [
+      410,
+      897,
+      2203,
+      1844
+     ],
+     [
+      982,
+      1930,
+      1691,
+      1986
+     ]
+    ],
+    "220": [
+     [
+      1762,
+      642,
+      2420,
+      1391
+     ]
+    ],
+    "222": [
+     [
+      374,
+      1338,
+      2318,
+      3102
+     ],
+     [
+      987,
+      3154,
+      1681,
+      3208
+     ]
+    ],
+    "224": [
+     [
+      1723,
+      2887,
+      2501,
+      3665
+     ],
+     [
+      1738,
+      3668,
+      2409,
+      3726
+     ]
+    ],
+    "226": [
+     [
+      1677,
+      2443,
+      2438,
+      3120
+     ]
+    ],
+    "227": [
+     [
+      205,
+      712,
+      1255,
+      2291
+     ],
+     [
+      184,
+      2309,
+      1278,
+      2365
+     ],
+     [
+      539,
+      2379,
+      907,
+      2445
+     ]
+    ],
+    "230": [
+     [
+      871,
+      772,
+      2460,
+      2286
+     ],
+     [
+      1259,
+      2418,
+      2126,
+      2473
+     ]
+    ],
+    "233": [
+     [
+      376,
+      2361,
+      2309,
+      3121
+     ],
+     [
+      903,
+      3145,
+      1772,
+      3222
+     ]
+    ],
+    "235": [
+     [
+      1192,
+      2345,
+      2452,
+      3414
+     ],
+     [
+      1279,
+      3464,
+      2386,
+      3534
+     ]
+    ],
+    "239": [
+     [
+      188,
+      610,
+      1353,
+      2034
+     ],
+     [
+      249,
+      2137,
+      1339,
+      2204
+     ],
+     [
+      630,
+      2209,
+      958,
+      2276
+     ]
+    ],
+    "243": [
+     [
+      389,
+      737,
+      878,
+      1344
+     ]
+    ],
+    "245": [
+     [
+      196,
+      2708,
+      991,
+      3800
+     ],
+     [
+      294,
+      3845,
+      926,
+      3900
+     ]
+    ],
+    "251": [
+     [
+      201,
+      2751,
+      1205,
+      3932
+     ],
+     [
+      1493,
+      2849,
+      2474,
+      3690
+     ],
+     [
+      1466,
+      3737,
+      2328,
+      3913
+     ]
+    ],
+    "252": [
+     [
+      974,
+      2882,
+      2485,
+      3899
+     ],
+     [
+      1095,
+      3940,
+      2343,
+      4002
+     ]
+    ],
+    "255": [
+     [
+      790,
+      804,
+      1002,
+      1415
+     ],
+     [
+      231,
+      858,
+      701,
+      1435
+     ],
+     [
+      661,
+      1518,
+      1107,
+      1900
+     ],
+     [
+      215,
+      1543,
+      608,
+      1909
+     ],
+     [
+      1675,
+      2865,
+      2008,
+      3350
+     ],
+     [
+      2166,
+      2868,
+      2477,
+      3400
+     ],
+     [
+      1178,
+      2889,
+      1526,
+      3372
+     ]
+    ],
+    "257": [
+     [
+      202,
+      637,
+      2499,
+      1829
+     ],
+     [
+      614,
+      1866,
+      1325,
+      1921
+     ]
+    ],
+    "258": [
+     [
+      1532,
+      2563,
+      2394,
+      3937
+     ]
+    ],
+    "259": [
+     [
+      1651,
+      1151,
+      2471,
+      2201
+     ],
+     [
+      1619,
+      2217,
+      2500,
+      2271
+     ],
+     [
+      1780,
+      2287,
+      2336,
+      2348
+     ]
+    ],
+    "262": [
+     [
+      355,
+      1047,
+      2266,
+      1844
+     ],
+     [
+      948,
+      1909,
+      1658,
+      1963
+     ]
+    ],
+    "265": [
+     [
+      310,
+      553,
+      2378,
+      2116
+     ],
+     [
+      380,
+      2443,
+      2370,
+      3936
+     ],
+     [
+      913,
+      2156,
+      1371,
+      2210
+     ],
+     [
+      1652,
+      3969,
+      1672,
+      3993
+     ]
+    ],
+    "268": [
+     [
+      1548,
+      607,
+      2349,
+      1985
+     ],
+     [
+      1623,
+      2041,
+      2380,
+      2096
+     ],
+     [
+      1852,
+      2110,
+      2134,
+      2164
+     ],
+     [
+      1502,
+      2190,
+      1717,
+      2253
+     ]
+    ],
+    "270": [
+     [
+      832,
+      1998,
+      2445,
+      2707
+     ],
+     [
+      951,
+      2723,
+      2332,
+      2778
+     ]
+    ],
+    "272": [
+     [
+      1635,
+      627,
+      2438,
+      1834
+     ]
+    ],
+    "273": [
+     [
+      347,
+      633,
+      2454,
+      1580
+     ],
+     [
+      1082,
+      1609,
+      1615,
+      1662
+     ]
+    ],
+    "276": [
+     [
+      1942,
+      634,
+      2481,
+      2233
+     ],
+     [
+      1928,
+      2265,
+      2239,
+      2317
+     ],
+     [
+      1939,
+      2332,
+      2455,
+      2386
+     ],
+     [
+      2076,
+      2402,
+      2313,
+      2453
+     ]
+    ],
+    "278": [
+     [
+      1568,
+      2321,
+      2483,
+      3230
+     ]
+    ],
+    "279": [
+     [
+      186,
+      1956,
+      1470,
+      3650
+     ]
+    ],
+    "280": [
+     [
+      2109,
+      910,
+      2471,
+      2263
+     ],
+     [
+      2100,
+      2313,
+      2487,
+      2365
+     ]
+    ],
+    "282": [
+     [
+      1466,
+      955,
+      2384,
+      2243
+     ]
+    ],
+    "283": [
+     [
+      199,
+      1119,
+      1764,
+      2342
+     ],
+     [
+      570,
+      2368,
+      1435,
+      2424
+     ]
+    ],
+    "286": [
+     [
+      1465,
+      2836,
+      2446,
+      3919
+     ],
+     [
+      1651,
+      3889,
+      1898,
+      3912
+     ],
+     [
+      1551,
+      3954,
+      2283,
+      4012
+     ]
+    ],
+    "287": [
+     [
+      237,
+      1408,
+      1418,
+      2263
+     ],
+     [
+      451,
+      2268,
+      1154,
+      2322
+     ]
+    ],
+    "290": [
+     [
+      1516,
+      2752,
+      2436,
+      3949
+     ],
+     [
+      1641,
+      3959,
+      2310,
+      4018
+     ]
+    ],
+    "292": [
+     [
+      1146,
+      996,
+      2399,
+      2253
+     ],
+     [
+      1251,
+      2309,
+      2256,
+      2369
+     ]
+    ],
+    "297": [
+     [
+      245,
+      647,
+      1173,
+      2003
+     ],
+     [
+      523,
+      2025,
+      846,
+      2101
+     ],
+     [
+      962,
+      2120,
+      980,
+      2137
+     ]
+    ],
+    "299": [
+     [
+      408,
+      603,
+      2202,
+      1879
+     ],
+     [
+      628,
+      2918,
+      1102,
+      3925
+     ],
+     [
+      178,
+      2939,
+      587,
+      3928
+     ],
+     [
+      1098,
+      1931,
+      1565,
+      2013
+     ],
+     [
+      1735,
+      1981,
+      1751,
+      1996
+     ]
+    ],
+    "301": [
+     [
+      294,
+      2033,
+      1197,
+      3624
+     ],
+     [
+      1460,
+      2061,
+      2384,
+      3606
+     ]
+    ],
+    "302": [
+     [
+      1027,
+      2548,
+      2497,
+      3924
+     ],
+     [
+      1091,
+      3953,
+      2346,
+      4027
+     ]
+    ],
+    "303": [
+     [
+      1271,
+      1725,
+      2439,
+      2627
+     ],
+     [
+      251,
+      1821,
+      1207,
+      2628
+     ]
+    ],
+    "308": [
+     [
+      192,
+      1418,
+      1839,
+      1912
+     ],
+     [
+      850,
+      1928,
+      1238,
+      2010
+     ]
+    ],
+    "314": [
+     [
+      1329,
+      2338,
+      2480,
+      3926
+     ],
+     [
+      1441,
+      3957,
+      2300,
+      4015
+     ]
+    ],
+    "318": [
+     [
+      1949,
+      3035,
+      2422,
+      3861
+     ]
+    ],
+    "319": [
+     [
+      253,
+      1159,
+      1527,
+      3092
+     ],
+     [
+      371,
+      3126,
+      1425,
+      3186
+     ]
+    ],
+    "330": [
+     [
+      191,
+      2295,
+      2456,
+      3930
+     ],
+     [
+      899,
+      3948,
+      1763,
+      4006
+     ]
+    ],
+    "331": [
+     [
+      206,
+      2250,
+      2447,
+      3424
+     ],
+     [
+      483,
+      3446,
+      2196,
+      3515
+     ]
+    ],
+    "335": [
+     [
+      259,
+      1704,
+      2449,
+      3297
+     ],
+     [
+      230,
+      3312,
+      2533,
+      3385
+     ]
+    ],
+    "336": [
+     [
+      829,
+      935,
+      2421,
+      1769
+     ],
+     [
+      1016,
+      1778,
+      2203,
+      1839
+     ]
+    ],
+    "338": [
+     [
+      1633,
+      613,
+      2418,
+      2070
+     ],
+     [
+      1657,
+      2050,
+      1703,
+      2074
+     ]
+    ],
+    "343": [
+     [
+      241,
+      1285,
+      1790,
+      2334
+     ],
+     [
+      2154,
+      2913,
+      2484,
+      3864
+     ]
+    ],
+    "350": [
+     [
+      399,
+      554,
+      2272,
+      1952
+     ],
+     [
+      1000,
+      1971,
+      1664,
+      2029
+     ]
+    ],
+    "351": [
+     [
+      191,
+      1879,
+      1063,
+      2485
+     ],
+     [
+      1508,
+      2593,
+      2478,
+      3763
+     ],
+     [
+      270,
+      2507,
+      1036,
+      2568
+     ],
+     [
+      1532,
+      3765,
+      2424,
+      3823
+     ]
+    ],
+    "353": [
+     [
+      218,
+      470,
+      949,
+      1246
+     ],
+     [
+      296,
+      1289,
+      866,
+      1344
+     ]
+    ],
+    "355": [
+     [
+      219,
+      1647,
+      1423,
+      2154
+     ],
+     [
+      596,
+      2184,
+      1014,
+      2238
+     ]
+    ],
+    "364": [
+     [
+      229,
+      935,
+      1448,
+      1420
+     ]
+    ],
+    "366": [
+     [
+      1237,
+      2971,
+      2477,
+      3467
+     ],
+     [
+      1293,
+      3519,
+      1811,
+      3576
+     ],
+     [
+      1667,
+      3592,
+      1988,
+      3646
+     ]
+    ],
+    "369": [
+     [
+      377,
+      1360,
+      2376,
+      2481
+     ],
+     [
+      446,
+      2522,
+      920,
+      2575
+     ]
+    ],
+    "374": [
+     [
+      975,
+      2544,
+      2440,
+      3296
+     ],
+     [
+      1101,
+      3323,
+      2328,
+      3383
+     ]
+    ],
+    "378": [
+     [
+      394,
+      830,
+      2278,
+      2147
+     ],
+     [
+      1070,
+      2205,
+      1599,
+      2277
+     ]
+    ],
+    "379": [
+     [
+      330,
+      378,
+      2340,
+      2196
+     ],
+     [
+      796,
+      2233,
+      1891,
+      2291
+     ]
+    ],
+    "382": [
+     [
+      1564,
+      1980,
+      2464,
+      2392
+     ]
+    ],
+    "383": [
+     [
+      204,
+      617,
+      1185,
+      1568
+     ],
+     [
+      220,
+      1603,
+      1167,
+      1661
+     ],
+     [
+      246,
+      1674,
+      1123,
+      1730
+     ]
+    ],
+    "387": [
+     [
+      1002,
+      1163,
+      2494,
+      1854
+     ],
+     [
+      1483,
+      1921,
+      1948,
+      1978
+     ]
+    ],
+    "397": [
+     [
+      247,
+      465,
+      1176,
+      2039
+     ],
+     [
+      238,
+      2077,
+      1201,
+      2133
+     ],
+     [
+      414,
+      2148,
+      1031,
+      2203
+     ]
+    ],
+    "401": [
+     [
+      2259,
+      1936,
+      2485,
+      2252
+     ]
+    ],
+    "403": [
+     [
+      1783,
+      2856,
+      2487,
+      3592
+     ],
+     [
+      1788,
+      3605,
+      2470,
+      3664
+     ]
+    ],
+    "412": [
+     [
+      1309,
+      629,
+      2478,
+      1334
+     ],
+     [
+      1840,
+      1452,
+      2458,
+      1543
+     ],
+     [
+      1578,
+      1541,
+      2229,
+      1596
+     ]
+    ],
+    "413": [
+     [
+      193,
+      3391,
+      1447,
+      3724
+     ],
+     [
+      364,
+      3727,
+      1275,
+      3796
+     ]
+    ],
+    "431": [
+     [
+      441,
+      643,
+      2191,
+      2161
+     ],
+     [
+      939,
+      2200,
+      1786,
+      2258
+     ]
+    ],
+    "435": [
+     [
+      367,
+      1538,
+      2325,
+      2697
+     ],
+     [
+      1104,
+      2679,
+      1578,
+      2752
+     ],
+     [
+      2107,
+      2746,
+      2123,
+      2762
+     ]
+    ],
+    "442": [
+     [
+      2105,
+      2919,
+      2459,
+      3904
+     ],
+     [
+      2061,
+      3933,
+      2471,
+      4021
+     ]
+    ],
+    "449": [
+     [
+      230,
+      2922,
+      1295,
+      3406
+     ],
+     [
+      587,
+      3451,
+      961,
+      3533
+     ]
+    ],
+    "452": [
+     [
+      297,
+      2965,
+      1892,
+      3505
+     ],
+     [
+      1494,
+      3478,
+      1605,
+      3544
+     ],
+     [
+      775,
+      3579,
+      1331,
+      3634
+     ]
+    ],
+    "458": [
+     [
+      1779,
+      431,
+      2443,
+      2324
+     ]
+    ],
+    "466": [
+     [
+      1322,
+      2317,
+      2493,
+      3926
+     ],
+     [
+      1505,
+      3924,
+      2278,
+      4014
+     ]
+    ],
+    "473": [
+     [
+      367,
+      2360,
+      2304,
+      3361
+     ],
+     [
+      1002,
+      3366,
+      1690,
+      3423
+     ],
+     [
+      726,
+      3425,
+      742,
+      3442
+     ]
+    ],
+    "476": [
+     [
+      1806,
+      618,
+      2406,
+      1613
+     ],
+     [
+      146,
+      664,
+      985,
+      1786
+     ],
+     [
+      1817,
+      1693,
+      1871,
+      1789
+     ],
+     [
+      159,
+      1812,
+      970,
+      1870
+     ],
+     [
+      439,
+      1871,
+      686,
+      1955
+     ]
+    ],
+    "9": [
+     [
+      0,
+      0,
+      2681,
+      1834
+     ],
+     [
+      0,
+      2389,
+      2681,
+      4267
+     ]
+    ],
+    "10": [
+     [
+      0,
+      0,
+      246,
+      4534
+     ],
+     [
+      0,
+      0,
+      2896,
+      521
+     ],
+     [
+      1737,
+      0,
+      2896,
+      906
+     ],
+     [
+      0,
+      4216,
+      2896,
+      4534
+     ]
+    ]
+   },
+   "pictures": [
+    19,
+    20,
+    22,
+    25,
+    28,
+    29,
+    34,
+    35,
+    43,
+    45,
+    47,
+    49,
+    52,
+    53,
+    54,
+    56,
+    58,
+    62,
+    64,
+    66,
+    67,
+    70,
+    71,
+    80,
+    82,
+    83,
+    85,
+    86,
+    87,
+    90,
+    94,
+    103,
+    104,
+    109,
+    114,
+    118,
+    119,
+    122,
+    124,
+    126,
+    127,
+    130,
+    131,
+    135,
+    137,
+    138,
+    139,
+    140,
+    142,
+    147,
+    148,
+    167,
+    169,
+    171,
+    172,
+    173,
+    175,
+    176,
+    180,
+    181,
+    183,
+    190,
+    193,
+    195,
+    197,
+    199,
+    203,
+    215,
+    219,
+    220,
+    222,
+    224,
+    226,
+    227,
+    230,
+    233,
+    235,
+    239,
+    243,
+    245,
+    251,
+    252,
+    255,
+    257,
+    258,
+    259,
+    262,
+    265,
+    268,
+    270,
+    272,
+    273,
+    276,
+    278,
+    279,
+    280,
+    282,
+    283,
+    286,
+    287,
+    290,
+    292,
+    297,
+    299,
+    301,
+    302,
+    303,
+    308,
+    314,
+    318,
+    319,
+    330,
+    331,
+    335,
+    336,
+    338,
+    343,
+    350,
+    351,
+    353,
+    355,
+    364,
+    366,
+    369,
+    374,
+    378,
+    379,
+    382,
+    383,
+    387,
+    397,
+    401,
+    403,
+    412,
+    413,
+    431,
+    435,
+    442,
+    449,
+    452,
+    458,
+    466,
+    473,
+    476
+   ],
+   "margin_marks": true
   }
  ]
 }

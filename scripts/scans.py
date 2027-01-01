@@ -300,11 +300,36 @@ def without_sidenotes(lines, notes):
     return out
 
 
+def without_figures(lines, boxes):
+    """The lines without what the software read out of an engraving or its caption.
+
+    "figures" in the config lists, by leaf, the boxes [left, top, right, bottom] that the engravings and their
+    captions fill on the page image. A line set beside one at the left is given back the margin."""
+    margin = sorted(line[0]["x"] for line in lines)[len(lines) // 10] if lines else 0
+    out = []
+    for line in lines:
+        kept, beside = [], None
+        for w in line:
+            x, y = w["x"] + w["w"] / 2, w["y"] + w["h"] / 2
+            if any(l - 8 <= x <= r + 8 and t - 8 <= y <= bottom + 8 for l, t, r, bottom in boxes):
+                continue
+            kept.append(w)
+        if kept:
+            y = statistics.median(w["y"] + w["h"] / 2 for w in kept)
+            beside = [r for l, t, r, bottom in boxes if t <= y <= bottom and l < margin + 300 and kept[0]["x"] >= r - 8]
+            if beside and kept[0]["x"] < max(beside) + 90:
+                kept[0] = {**kept[0], "x": margin, "w": kept[0]["w"] + kept[0]["x"] - margin}
+            out.append(kept)
+    return out
+
+
 def layout(leaf, b, pitch, width):
     """The page as [(kind, [line, ...])] in reading order: p, note, small (verse or quotation) or head."""
     lines = readings(leaf)
     if str(leaf["leaf"]) in b.get("sidenotes", {}):
         lines = without_sidenotes(lines, b["sidenotes"][str(leaf["leaf"])])
+    if str(leaf["leaf"]) in b.get("figures", {}):
+        lines = without_figures(lines, b["figures"][str(leaf["leaf"])])
     lines = [line_of(w) for w in lines]
     # lines somebody has compared with the page image (config "checked"): the only changes to what the software read
     checked = b.get("checked", {}).get(str(leaf["leaf"]), {})
@@ -388,7 +413,10 @@ def layout(leaf, b, pitch, width):
 
     for n, ln in enumerate(lines):
         gap = ln["gap"] or 0
-        if re.fullmatch(r"CHAPTER [\w.,]{1,8}", ln["text"].replace(" [?]", "")) and ln["centred"]:
+        if b.get("numbered_heads") and re.match(r"\d{1,3}\.—", ln["text"]):  # a numbered note's heading
+            add("head", ln, True)
+            title = 0
+        elif re.fullmatch(r"CHAPTER [\w.,]{1,8}", ln["text"].replace(" [?]", "")) and ln["centred"]:
             add("head", ln, True)
             title = 1
         elif (title == 1 and ("chapters" not in b or ln["centred"] or ln["caps"])) or (title == 2 and gap < 1.3 * pitch and not lines[n - 1]["text"].endswith(".")):
@@ -487,7 +515,11 @@ def convert(b):
         notes_waiting.clear()
 
     starts = {int(n): title for n, title in b.get("chapters", {}).items()}  # chapters by the page image they begin on
+    # a chapter that begins part way down a page: {page image: the heading it begins at}
+    within = {int(n): heading for n, heading in b.get("chapter_at", {}).items()}
     for leaf, _, groups in pages:
+        inside = within.get(leaf["leaf"])
+        later = starts.pop(leaf["leaf"], None) if inside else None
         begun = [n for n in starts if n <= leaf["leaf"]]
         if begun:
             close()
@@ -516,6 +548,10 @@ def convert(b):
                 if kind == "p" and not (open_para and not marked and first["indent"] <= 0.025 * (first["right"] - first["x"])):
                     close()
                 chapters[-1]["blocks"] += beside
+            if kind == "head" and later and text.startswith(inside):
+                close()
+                chapters.append({"title": later, "words": [], "blocks": []})
+                later = None
             if kind == "head" and re.match(r"CHAPTER\b", text) and "chapters" not in b:
                 close()
                 chapters.append({"title": "", "words": [], "blocks": []})

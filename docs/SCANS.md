@@ -36,6 +36,10 @@ A book with a `chapters` list (the leaf each chapter begins on, and its title fr
 | `specks` | Browned paper: drop lines read without confidence that are only a letter or two. |
 | `sidenotes` | Notes cut into the margin: box and text of each. |
 | `drop` | Patterns of whole lines to leave out (signatures, stray heads). |
+| `figures` | Boxes of engravings and captions, whose words are left out. |
+| `numbered_heads` | A line beginning with a number, full stop and dash starts a heading. |
+| `chapter_at` | Chapters that begin part way down a page: leaf and the heading they begin at. |
+| `psm` | Tesseract's page layout mode for `fetch` (4 unless given). |
 | `plates` | Leaves bound in outside the page numbering. |
 | `lists` | Numbered and lettered outlines: each item its own paragraph. |
 | `footnotes` | `false` for a book with no footnotes, so that a list item at the foot of a page is not taken for one. |
@@ -132,6 +136,18 @@ The layout rules were developed on a single-column English book in clear print. 
 - The notes cut into the margin (`sidenotes`) were each read from the image by an AI and stand as headings before their paragraph. Each entry is the box the note fills on the image and its words.
 - Corrected after comparing with the image: chapter headings and the lines beside large initials.
 - Plates, the table of contents, the table of translations and the index are shown as page images only.
+
+### James M. Freeman, *Hand-Book of Bible Manners and Customs* (1874)
+
+[Internet Archive scan](https://archive.org/details/handbookofbible00free) (a printing dated 1875), 506 page images read.
+
+- Four pages (printed 144, 197, 330, 391), compared with their images by an AI: about 12 wrong words or marks in about 2,700 words.
+- `[?]` marks: 2474.
+- Read with `psm` 6. With Tesseract's usual setting, some headings under a ruled line were not read at all.
+- The 893 note headings: misread numbers were set from the book's own numbering (`checked`), and titles were cleaned of scraps.
+- The Bible reference under each heading was compared with the King James text. Where they differed and the misreading was not a known one (3 read as 8), an AI read the page image. References inside the notes were not checked.
+- `figures` holds the boxes of the engravings and their captions, found by a one-off image script and looked over by an AI; what was read inside them is left out. The captions are not in the text.
+- The list of engravings, the indexes and the full-page engravings are shown as page images only. Two images that repeat pages under a library slip, and blank stamped pages, are skipped.
 
 ## Books tried and held
 

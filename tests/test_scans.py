@@ -45,9 +45,12 @@ class Books(unittest.TestCase):
                         shown += letters("".join(v for v in value if isinstance(v, str)) if kind == "sp" else value)
                 read = collections.Counter()
                 for leaf in scans.raw(b)["leaves"]:
-                    if leaf["leaf"] in b.get("image_only", ()):  # shown as its page image
+                    if leaf["leaf"] in b.get("image_only", ()) or leaf["leaf"] in b.get("skip", ()):  # no text shown
                         continue
-                    for words in scans.readings(leaf):
+                    lines = scans.readings(leaf)
+                    if str(leaf["leaf"]) in b.get("figures", {}):  # engravings and their captions: on the page image
+                        lines = scans.without_figures(lines, b["figures"][str(leaf["leaf"])])
+                    for words in lines:
                         read += letters("".join(w["t"] for w in words))
                 added = shown - read  # only from lines and margin notes read against the image
                 checked = letters("".join(v for leaf in b.get("checked", {}).values() for v in leaf.values()))

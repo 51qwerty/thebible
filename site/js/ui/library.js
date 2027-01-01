@@ -198,7 +198,8 @@ export function buildLibrary(root, app) {
 
   // Everything a work can be found by: its names, language, license, description, author or credit, subject and volumes.
   const sought = (i) => [i.name, i.short, i.lang || '', langName(i.lang), i.license || '', i.description || '', i.attribution || '', i.category || '',
-    ...[...(i.works || []), ...(i.volumes || [])].map((w) => (typeof w === 'string' ? w : [w.name, w.title].filter(Boolean).join(' ')))].join(' ').toLowerCase();
+    ...[i.works, i.volumes].flatMap((x) => (Array.isArray(x) ? x : [])) // the timeline's volumes are {number: address}
+      .map((w) => (typeof w === 'string' ? w : [w.name, w.title].filter(Boolean).join(' ')))].join(' ').toLowerCase();
 
   function draw() {
     const all = [...manifest().items, ...Object.values(BUILTIN)];

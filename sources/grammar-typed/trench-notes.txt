@@ -1,0 +1,5 @@
+p016 πόλεμος uncertain; p017 l3 "i. 14" may be "i. 1. 14"; p027 l6 two hasty->too hasty
+p037 l32 Haeres->Hæres; p038 l31 causâ->caussâ; p039 l17 insbesondere->inbesondere; p042 l17 Hephaestion->Hephæstion
+p049 l36 poenasque->pœnasque; p057 l23 præterrnissa->prætermissa
+p066 l32 gogá->gogâ; p068 l17 ossis->osseis; p069 l28 "i[?] is is"->it is
+p150 l14 two lines joined, ae->æ on l20,22; p151 l9 praetermissionis->prætermissionis

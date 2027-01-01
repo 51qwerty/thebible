@@ -1,0 +1,57 @@
+§ 2 s] History of the Hebrew Language 15
+and the syllabic Syriac verse, is accentual. The number of unstressed
+syllables between the beats (ictus) is, however, not arbitrary, but the scheme
+of the verse is based on an irregular anapaest which may undergo rhythmical
+modifications (e.g. resolving the ictus into two syllables, or lengthening the
+arsis so as to give a double accent) and contraction, e.g. of the first two
+syllables. The foot always concludes with the ictus, so that toneless endings,
+due to change of pronunciation or corruption of the text, are to be dis-
+regarded, although as a rule the ictus coincides with the Hebrew word-
+accent. The metrical scheme consists of combinations of feet in series (of 2,
+3 or 4), and of these again in periods—double threes, very frequently, double
+fours in narrative, fives in Lamentations (see above) and very often else-
+where, and sevens. Sievers regards the last two metres as catalectic double
+threes and fours. Connected sections do not always maintain the same
+metre throughout, but often exhibit a mixture of metres.
+¶ It can no longer be doubted that in the analysis of purely poetical
+passages, this system often finds ready confirmation and leads to textual and
+literary results, such as the elimination of glosses. There are, however,
+various difficulties in carrying out the scheme consistently and extending it
+to the prophetical writings and still more to narrative: (1) not infrequently
+the required number of feet is only obtained by sacrificing the clearly
+marked parallelism, or the grammatical connexion (e.g. of the construct
+state with its genitive), and sometimes even by means of doubtful emenda-
+tions; (2) the whole system assumes a correct transmission of the text and
+its pronunciation, for neither of which is there the least guarantee. To sum
+up, our conclusion at present is that for poetry proper some assured and
+final results have been already obtained, and others may be expected,
+from the principles laid down by Sievers, although, considering the way in
+which the text has been transmitted, a faultless arrangement of metres can-
+not be expected. Convincing proof of the consistent use of the same metrical
+schemes in the prophets, and a fortiori in narrative, can hardly be brought
+forward.
+¶ The great work of D. H. Müller, Die Propheten in ihrer ursprüngl. Form (2 vols.,
+Vienna, 1896; cf. his Strophenbau u. Responsion, ibid. 1898, and Komposition u.
+Strophenbau, ibid. 1907), is a study of the most important monuments of
+early Semitic poetry from the point of view of strophic structure and the
+use of the refrain, i.e. the repetition of the same or similar phrases or words
+in corresponding positions in different strophes.
+¶ The arrangement of certain poetical passages in verse-form required by
+early scribal rules (Ex 15^1–19; Dt 32^1–43; Ju 5; 1 S 2^1–10; 2 S 22, 23^1–7; ψ
+18, 136; Pr. 31^10–31; 1 Ch 16^8–36: cf. also Jo 12^9–24; Ec 3^2–8; Est 9^7–10) has
+nothing to do with the question of metre in the above sense.
+¶ Words are used in poetry, for which others are customary in prose, e.g. s
+אֱנוֹשׁ man = אָדָם; אֹרַח path = דֶּרֶךְ; מִלָּה word = דָּבָר; חָזָה to see = רָאָה; אָתָה
+to come = בּוֹא.
+¶ To the poetic meanings of words belongs the use of certain poetic epithets as
+substantives; thus, for example, אביר (only in constr. st. אֲבִיר) the strong one
+for God; אַבִּיר the strong one for bull, horse; לְבָנָה alba for luna; צַר enemy for
+אֹיֵב.
+¶ Of word-forms, we may note, e.g. the longer forms of prepositions of place
+(§ 103 n) עֲלֵי = עַל, אֱלֵי = אֶל, עֲדֵי = עַד; the endings —ִי, וֹ in the noun (§ 90);
+the pronominal suffixes מוֹ, —ָ֫מוֹ, —ֵ֫מוֹ for ם, —ָם, —ֵם (§ 58); the plural
+ending —ִין for —ִים (§ 87 e). To the syntax belongs the far more sparing
+use of the article, of the relative pronoun, of the accusative particle אֵת; the
+construct state even before prepositions; the shortened imperfect with the
+same meaning as the ordinary form (§ 109 i); the wider governing power of
+prepositions; and in general a forcible brevity of expression.

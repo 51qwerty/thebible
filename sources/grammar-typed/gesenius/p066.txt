@@ -1,0 +1,46 @@
+42   The Individual Sounds and Characters   [§ 8 d–g
+¶ d The names of the vowels are mostly taken from the form and action of the
+mouth in producing the various sounds, as פַּ֫תַח opening; צֵ֫רִי a wide parting
+(of the mouth), also שֶׁ֫בֶר (=ĭ) breaking, parting (cf. the Arab. kasr); חִ֫ירֶק
+(also חֵרֶק) narrow opening; חוֹ֫לֶם closing, according to others fullness, i. e. of
+the mouth (also מְלֹא פוּם^1 fullness of the mouth). קָ֫מֶץ^2 also denotes a slighter,
+as שׁוּרֶק and קִבּוּץ (also קבוץ פוּם) a firmer, compression or contraction of
+the mouth. S^egôl (סְגוֹל bunch of grapes) takes its name from its form. So
+שָׁלֹשׁ נְקֻדּוֹת (three points) is another name for Qibbûṣ.
+¶ e Moreover the names were mostly so formed (but only later), that the
+sound of each vowel is heard in the first syllable (קָמֶץ for קֹמֶץ, פַּתַח for
+פַּתֶח, צֵרִי for צְרִי); in order to carry this out consistently some even write
+Sägôl, Qomeṣ-ḥaṭûf, Qübbûṣ.
+¶ f 2. As the above examples show, the vowel sign stands regularly
+under the consonant, after which it is to be pronounced, רָ rā, רַ ră,
+רֵ rē, רֻ rŭ, &c. The Pathaḥ called furtivum (§ 22 f) alone forms an
+exception to this rule, being pronounced before the consonant, רוּחַ rû^aḥ
+(wind, spirit). The Ḥōlĕm (without wāw) stands on the left above the
+consonant; רֹ rō (but לֹ=lō). If א, as a vowel letter, follows a conso-
+nant which is to be pronounced with ō, the point is placed over its
+right arm, thus בֹּא, רֹאשׁ; but e.g. בֹּאָם, since א here begins a syllable.
+¶ g No dot is used for the Ḥolem when ō (of course without wāw) is pro-
+nounced after śin or before šin. Hence שׂנֵא śônē (hating), נְשׂא n^eśō (to bear),
+משֶׁה môšè (not מֹשֶׁה); but שֹׁמֵר šômēr (a watchman). When ō precedes the
+śin, the dot is placed over its right arm, e.g. יִרְפֹּשׂ yirpōś (he treads with the
+feet), הַנֹּֽשְׂאִים hannôś^e’im (those who carry).
+¶ In the sign וֹ, the ו may also be a consonant. The וֹ is then either to be
+read ōw (necessarily so when a consonant otherwise without a vowel precedes,
+e. g. לֹוֶה lôwè, lending) or wō, when a vowel already precedes the ו, e. g. עָוֹן
+‘āwôn (iniquity) for עָווֹן. In more exact printing, a distinction is at least
+made between וֺ (wo) and וֹ (i. e. either ô or, when another vowel follows the
+wāw, ôw^3).
+---
+Babylonian punctuation (see § 8 g, note 1) has only one sign for it and tone-
+bearing Pathaḥ; see also Gaster, ‘Die Unterschiedslosigkeit zwischen Pathach
+u. Segol,’ in ZAW. 1894, p. 60 ff.
+^1 On the erroneous use of the term melo pum, only in Germany, for šûreq
+(hence also pronounced melu pum to indicate û), see E. Nestle, ZDMG. 1904,
+p. 597 ff.; Bacher, ibid., p. 799 ff., Melopum; Simonsen, ibid., p. 807 ff.
+^2 The usual spelling קָמֶץ and פַּתַח takes the words certainly rightly as
+Hebrew substantives; according to De Lagarde (Gött. gel. Anz. 1886, p. 873,
+and so previously Luzzatto), קָמֵץ and פָּתַח are rather Aram. participles, like
+Dageš, &c., and consequently to be transliterated Qâmēṣ and Pâthaḥ.
+^3 Since 1846 we have become acquainted with a system of vocalization different
+in many respects from the common method. The vowel signs, all except וּ,
+are there placed above the consonants, and differ almost throughout in form,

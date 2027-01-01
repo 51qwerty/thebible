@@ -1007,6 +1007,7 @@
 {"text": "The outline was made for another reading of this word.", "in": ["js/viewers/outline.js"]},
 {"text": "There is no sentence outline for this verse.", "in": ["js/viewers/outline.js"]},
 {"text": "What these terms mean", "in": ["js/viewers/parsing.js"]},
+{"text": "Read in a grammar", "in": ["js/viewers/parsing.js"]},
 {"text": "no parsing recorded", "in": ["js/viewers/parsing.js"]},
 {"text": "not recorded for this word", "in": ["js/viewers/parsing.js"]},
 {"text": "Margin##reading in the margin of the Hebrew Bible", "in": ["js/viewers/parsing.js"]},

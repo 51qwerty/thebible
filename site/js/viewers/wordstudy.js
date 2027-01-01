@@ -155,7 +155,8 @@ function study(ctx) {
 
     // A word of the Hebrew or Greek itself: its parsing, then the lexicon entry for its number. Nothing is guessed.
     if (isOriginalWord(w)) {
-      const [block, cards, others] = await Promise.all([parsingBlock(w, search),
+      const read = (id, page) => { ctx.open(id); bus.emit('guide:open', { item: id, page }); };
+      const [block, cards, others] = await Promise.all([parsingBlock(w, search, read),
         Promise.all((w.strongs || []).map((id) => entryCard(ctx, id, search))),
         baseLang(w.lang) === 'he' ? otherDictionaries(ctx, w, 'he') : []]);
       if (my !== seq) return;

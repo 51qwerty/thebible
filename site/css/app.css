@@ -175,7 +175,7 @@ textarea { width: 100%; resize: vertical; margin: .3rem 0 .8rem; }
 details.credits { margin: 1.25rem 0 .5rem; padding-top: .6rem; border-top: 1px solid var(--rule); font-size: calc(.82rem * var(--size)); color: var(--muted); }
 details.credits summary { cursor: pointer; font-weight: 600; } details.credits p { margin: .35rem 0; } details.credits .attr, .src .attr { display: block; font-size: calc(.8rem * var(--size)); }
 .srcs h2 { font: 600 calc(1rem * var(--size)) var(--sans); margin: 1.4rem 0 .4rem; padding-bottom: .25rem; border-bottom: 1px solid var(--rule); }
-.src { padding: .6rem .4rem; border-radius: 8px; } .src.on { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); outline: 2px solid var(--accent); }
+.src { padding: .6rem .4rem; border-radius: 8px; overflow-wrap: anywhere; } .src.on { background: color-mix(in srgb, var(--accent) 10%, var(--surface)); outline: 2px solid var(--accent); }
 .src h3 { margin: 0 0 .2rem; font: 600 calc(1rem * var(--size)) var(--sans); } .src h3 .muted { font-weight: 400; } .src p { margin: .25rem 0; font-size: calc(.9rem * var(--size)); } .src code { font-size: calc(.8rem * var(--size)); }
 .src .attr { color: var(--muted); }
 

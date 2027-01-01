@@ -3537,6 +3537,39 @@
     "326": "“HE that seeketh, findeth.” Certainly, though every indi-",
     "10": "IN this edition the body of the work remains unaltered,"
    }
+  },
+  {
+   "id": "freeman-manners",
+   "title": "Hand-Book of Bible Manners and Customs",
+   "short": "Bible Manners and Customs",
+   "author": "James M. Freeman",
+   "year": "1874",
+   "category": "Bible history and study",
+   "archive_id": "handbookofbible00free",
+   "leaves": [
+    7,
+    524
+   ],
+   "page_offset": 5,
+   "warning": "This text was read from page images by software and has not been proofread, so it may contain errors. A [?] follows a word the software was unsure of. Each page has a link to its image: check the image before quoting.",
+   "notice": "TODO",
+   "front_title": "Title page, preface and authorities",
+   "chapters": [
+    [
+     18,
+     "Genesis"
+    ]
+   ],
+   "footnotes": false,
+   "psm": 6,
+   "skip": [
+    306,
+    307
+   ],
+   "plates": [
+    306,
+    307
+   ]
   }
  ]
 }

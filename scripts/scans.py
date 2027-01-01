@@ -67,9 +67,9 @@ def get(address, limit=IMAGE_LIMIT):
 
 
 # ---- reading the page images ----------------------------------------------------------------------------------------
-def tesseract(image, models=None):
+def tesseract(image, models=None, psm=4):
     """The words Tesseract finds, as lines: [[text, confidence, left, top, width, height], ...]."""
-    command = ["tesseract", str(image), "stdout", "--psm", "4", "-l", "eng"]
+    command = ["tesseract", str(image), "stdout", "--psm", str(psm), "-l", "eng"]
     if models:
         command += ["--tessdata-dir", str(models)]
     out = subprocess.run(command + ["-c", "tessedit_create_tsv=1"], capture_output=True, check=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"}).stdout
@@ -103,9 +103,11 @@ def fetch():
                 part.write_bytes(get(addresses[n]))
                 part.replace(f)
             return {"leaf": n, "image": addresses[n], "sha256": hashlib.sha256(f.read_bytes()).hexdigest(),
-                    "lines": tesseract(f, best), "second": [w[0] for line in tesseract(f) for w in line]}
+                    "lines": tesseract(f, best, psm),
+                    "second": [w[0] for line in tesseract(f, psm=psm) for w in line]}
 
         first, last = b["leaves"]
+        psm = b.get("psm", 4)  # 6 reads the page as one block: 4 can miss a heading under a rule
         with concurrent.futures.ThreadPoolExecutor(os.cpu_count() or 1) as pool:
             leaves = list(pool.map(leaf, range(first, last + 1)))
         raw = {"archive_id": b["archive_id"], "engine": version, "model_sha256": BEST_SHA256, "leaves": leaves}

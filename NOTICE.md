@@ -431,6 +431,8 @@ Files are kept in `sources/tcp-calvin/` (`scripts/calvin.py`) and `sources/sefar
 
 Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `sources/topics/` and `sources/creeds/`, with their licence files, and pinned by SHA-256 in `config/extras.json` (`scripts/extras.py`). They are converted and reformatted here; the places data is also shortened. The translators' and study notes are kept in `sources/unfoldingword-*` and `sources/tyndale-notes*`, pinned by commit in `config/notes.json` (`scripts/studynotes.py`). Books are kept in `sources/books/`, pinned in `config/books.json` (`scripts/books.py`).
 
+The grammar books read as page images keep only their lists of images, in `sources/grammar-books/` (`scripts/grammar_books.py`).
+
 - **Abbott-Smith: Manual Greek Lexicon of the New Testament.** Public domain. G. Abbott-Smith. Digital edition: translatable-exegetical-tools/Abbott-Smith. Source: https://github.com/translatable-exegetical-tools/Abbott-Smith at `8c00cb244761`.
 - **Brown-Driver-Briggs Hebrew Lexicon.** [Public domain text; digital edition CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Open Scriptures Hebrew Bible Project (BDB; the printed lexicon is in the public domain). Source: https://github.com/openscriptures/HebrewLexicon at `21c9add13bc7`.
 - **Dodson Greek Lexicon.** [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). John Jeffrey Dodson. Digital edition: biblicalhumanities/Dodson-Greek-Lexicon. Source: https://github.com/biblicalhumanities/Dodson-Greek-Lexicon at `74f70358d4ac`.
@@ -642,6 +644,9 @@ Originals are kept, compressed, in `sources/lexica/`, `sources/places/`, `source
 - **Creeds and Confessions.** Public domain. Historic texts. Digital copy: NonlinearFruit/Creeds.json Apostles’ Creed: Scottish Book of Common Prayer (1912), Project Gutenberg. Source: https://github.com/NonlinearFruit/Creeds.json at `2ae21a4c5387`.
 - **Daily Light on the Daily Path.** Public domain. Samuel Bagster and family. Digital text: bf.org, by way of CrossWire's Daily module. Source: https://crosswire.org/ftpmirror/pub/sword/packages/rawzip/Daily.zip
 - **Bible Topics: passages on common subjects.** [Lists made for this site; topic votes CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Passages chosen for this site, starting from topic votes at OpenBible.info (CC BY 4.0). Source: https://www.openbible.info/topics/
+- **Syntax of the Moods and Tenses in New Testament Greek (1898).** Public domain. Ernest De Witt Burton. Page images at the Internet Archive. Source: https://archive.org/details/syntaxofmoodsten0000edew
+- **Gesenius' Hebrew Grammar (1910).** Public domain. Wilhelm Gesenius, edited by E. Kautzsch, revised by A. E. Cowley. Page images at the Internet Archive. Source: https://archive.org/details/geseniushebrewgr00geseuoft
+- **Synonyms of the New Testament (1880).** Public domain. Richard Chenevix Trench. Page images at the Internet Archive. Source: https://archive.org/details/in.ernet.dli.2015.20778
 - **Thoughts on Family-Worship (1847).** Public domain. James W. Alexander. Read by software from page images at the Internet Archive. Source: https://archive.org/details/thoughtsonfamily00alex
 - **Undesigned Coincidences in the Writings of the Old and New Testament (1851).** Public domain. J. J. Blunt. Read by software from page images at the Internet Archive. Source: https://archive.org/details/undesignedcoinci1851blun
 - **The Resurrection of Jesus (1908).** Public domain. James Orr. Read by software from page images at the Internet Archive. Source: https://archive.org/details/resurrectionofje00orrj

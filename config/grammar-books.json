@@ -1,0 +1,3080 @@
+{
+ "note": "Grammar books that are read as page images. Headings and page numbers are typed from each book's printed table of contents; which sections explain a parsing term is the only choice made here. Leaf numbers count from 0 in the archive.org IIIF manifest; leaf = printed page + page_offset.",
+ "books": [
+  {
+   "id": "gesenius",
+   "archive_id": "geseniushebrewgr00geseuoft",
+   "short": "Gesenius",
+   "lang": "he",
+   "page_offset": 23,
+   "name": "Gesenius' Hebrew Grammar (1910)",
+   "author": "Wilhelm Gesenius, edited by E. Kautzsch, revised by A. E. Cowley",
+   "year": "1910",
+   "edition": "Second English edition, Oxford, Clarendon Press; a later lithographic reprint",
+   "terms": {
+    "Qal": [
+     "s043"
+    ],
+    "Niphal": [
+     "s051"
+    ],
+    "Piel": [
+     "s052"
+    ],
+    "Pual": [
+     "s052"
+    ],
+    "Qal passive": [
+     "s052"
+    ],
+    "Hiphil": [
+     "s053"
+    ],
+    "Hophal": [
+     "s053"
+    ],
+    "Hithpael": [
+     "s054"
+    ],
+    "Polel": [
+     "s055"
+    ],
+    "Polal": [
+     "s055"
+    ],
+    "Hithpolel": [
+     "s055"
+    ],
+    "Poel": [
+     "s055"
+    ],
+    "Poal": [
+     "s055"
+    ],
+    "Pilpel": [
+     "s055"
+    ],
+    "Polpal": [
+     "s055"
+    ],
+    "Hithpalpel": [
+     "s055"
+    ],
+    "perfect": [
+     "s044",
+     "s106"
+    ],
+    "imperfect": [
+     "s047",
+     "s107"
+    ],
+    "sequential perfect": [
+     "s049",
+     "s112"
+    ],
+    "sequential imperfect": [
+     "s049",
+     "s111"
+    ],
+    "cohortative": [
+     "s048",
+     "s108"
+    ],
+    "jussive": [
+     "s048",
+     "s109"
+    ],
+    "imperative": [
+     "s046",
+     "s110"
+    ],
+    "participle": [
+     "s050",
+     "s116"
+    ],
+    "passive participle": [
+     "s050",
+     "s116"
+    ],
+    "infinitive absolute": [
+     "s045",
+     "s113"
+    ],
+    "infinitive construct": [
+     "s045",
+     "s114"
+    ],
+    "construct state": [
+     "s089",
+     "s128"
+    ],
+    "dual": [
+     "s088"
+    ],
+    "definite article": [
+     "s035",
+     "s126"
+    ]
+   },
+   "sections": [
+    [
+     "s001",
+     "§ 1. The Semitic Languages in General",
+     "Introduction",
+     1
+    ],
+    [
+     "s002",
+     "§ 2. Sketch of the History of the Hebrew Language",
+     "Introduction",
+     8
+    ],
+    [
+     "s003",
+     "§ 3. Grammatical Treatment of the Hebrew Language",
+     "Introduction",
+     17
+    ],
+    [
+     "s004",
+     "§ 4. Division and Arrangement of the Grammar",
+     "Introduction",
+     22
+    ],
+    [
+     "s005",
+     "§ 5. The Consonants: their Forms and Names",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     24
+    ],
+    [
+     "s006",
+     "§ 6. Pronunciation and Division of Consonants",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     31
+    ],
+    [
+     "s007",
+     "§ 7. The Vowels in General, Vowel Letters and Vowel Signs",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     35
+    ],
+    [
+     "s008",
+     "§ 8. The Vowel Signs in particular",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     39
+    ],
+    [
+     "s009",
+     "§ 9. Character of the several Vowels",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     45
+    ],
+    [
+     "s010",
+     "§ 10. The Half Vowels and the Syllable Divider (Šᵉwâ)",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     51
+    ],
+    [
+     "s011",
+     "§ 11. Other Signs which affect the Reading",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     54
+    ],
+    [
+     "s012",
+     "§ 12. Dageš in general, and Dageš forte in particular",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     55
+    ],
+    [
+     "s013",
+     "§ 13. Dageš lene",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     56
+    ],
+    [
+     "s014",
+     "§ 14. Mappîq and Rāphè",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     56
+    ],
+    [
+     "s015",
+     "§ 15. The Accents",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     57
+    ],
+    [
+     "s016",
+     "§ 16. Of Maqqēph and Mèthĕg",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     63
+    ],
+    [
+     "s017",
+     "§ 17. Of the Qᵉrê and Kᵉthîbh. Masora marginalis and finalis",
+     "First Part: The Sounds and Characters. The Individual Sounds and Characters",
+     65
+    ],
+    [
+     "s018",
+     "§ 18. In general",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     68
+    ],
+    [
+     "s019",
+     "§ 19. Changes of Consonants",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     68
+    ],
+    [
+     "s020",
+     "§ 20. The Strengthening (Sharpening) of Consonants",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     70
+    ],
+    [
+     "s021",
+     "§ 21. The Aspiration of the Tenues",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     75
+    ],
+    [
+     "s022",
+     "§ 22. Peculiarities of the Gutturals",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     76
+    ],
+    [
+     "s023",
+     "§ 23. The Feebleness of the Gutturals א and ה",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     79
+    ],
+    [
+     "s024",
+     "§ 24. Changes of the Weak Letters ו and י",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     82
+    ],
+    [
+     "s025",
+     "§ 25. Unchangeable Vowels",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     84
+    ],
+    [
+     "s026",
+     "§ 26. Syllable-formation and its Influence on the Quantity of Vowels",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     85
+    ],
+    [
+     "s027",
+     "§ 27. The Change of the Vowels, especially as regards Quantity",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     88
+    ],
+    [
+     "s028",
+     "§ 28. The Rise of New Vowels and Syllables",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     92
+    ],
+    [
+     "s029",
+     "§ 29. The Tone, its Changes, and the Pause",
+     "First Part: Peculiarities and Changes of Letters: the Syllable and the Tone",
+     94
+    ],
+    [
+     "s030",
+     "§ 30. Stems and Roots; Biliteral, Triliteral, and Quadriliteral",
+     "Second Part: Etymology, or the Parts of Speech",
+     99
+    ],
+    [
+     "s031",
+     "§ 31. Grammatical Structure",
+     "Second Part: Etymology, or the Parts of Speech",
+     103
+    ],
+    [
+     "s032",
+     "§ 32. The Personal Pronoun. The Separate Pronoun",
+     "Second Part: The Pronoun",
+     105
+    ],
+    [
+     "s033",
+     "§ 33. Pronominal Suffixes",
+     "Second Part: The Pronoun",
+     108
+    ],
+    [
+     "s034",
+     "§ 34. The Demonstrative Pronoun",
+     "Second Part: The Pronoun",
+     109
+    ],
+    [
+     "s035",
+     "§ 35. The Article",
+     "Second Part: The Pronoun",
+     110
+    ],
+    [
+     "s036",
+     "§ 36. The Relative Pronoun",
+     "Second Part: The Pronoun",
+     112
+    ],
+    [
+     "s037",
+     "§ 37. The Interrogative and Indefinite Pronouns",
+     "Second Part: The Pronoun",
+     113
+    ],
+    [
+     "s038",
+     "§ 38. General View",
+     "Second Part: The Verb",
+     114
+    ],
+    [
+     "s039",
+     "§ 39. Ground-form and Derived Stems",
+     "Second Part: The Verb",
+     114
+    ],
+    [
+     "s040",
+     "§ 40. Tenses. Moods. Flexion",
+     "Second Part: The Verb",
+     117
+    ],
+    [
+     "s041",
+     "§ 41. Variations from the Ordinary Form of the Strong Verb",
+     "Second Part: The Verb",
+     118
+    ],
+    [
+     "s042",
+     "§ 42. In general",
+     "Second Part: The Strong Verb",
+     118
+    ],
+    [
+     "s043",
+     "§ 43. Its Form and Meaning",
+     "Second Part: The Strong Verb",
+     118
+    ],
+    [
+     "s044",
+     "§ 44. Flexion of the Perfect of Qal",
+     "Second Part: The Strong Verb",
+     119
+    ],
+    [
+     "s045",
+     "§ 45. The Infinitive",
+     "Second Part: The Strong Verb",
+     122
+    ],
+    [
+     "s046",
+     "§ 46. The Imperative",
+     "Second Part: The Strong Verb",
+     124
+    ],
+    [
+     "s047",
+     "§ 47. The Imperfect and its Inflexion",
+     "Second Part: The Strong Verb",
+     125
+    ],
+    [
+     "s048",
+     "§ 48. Shortening and Lengthening of the Imperfect and Imperative. The Jussive and Cohortative",
+     "Second Part: The Strong Verb",
+     129
+    ],
+    [
+     "s049",
+     "§ 49. The Perfect and Imperfect with Wāw Consecutive",
+     "Second Part: The Strong Verb",
+     132
+    ],
+    [
+     "s050",
+     "§ 50. The Participle",
+     "Second Part: The Strong Verb",
+     136
+    ],
+    [
+     "s051",
+     "§ 51. Niphʿal",
+     "Second Part: Derived Conjugations",
+     137
+    ],
+    [
+     "s052",
+     "§ 52. Piʿēl and Puʿal",
+     "Second Part: Derived Conjugations",
+     139
+    ],
+    [
+     "s053",
+     "§ 53. Hiphʿîl and Hophʿal",
+     "Second Part: Derived Conjugations",
+     144
+    ],
+    [
+     "s054",
+     "§ 54. Hithpaʿēl",
+     "Second Part: Derived Conjugations",
+     149
+    ],
+    [
+     "s055",
+     "§ 55. Less Common Conjugations",
+     "Second Part: Derived Conjugations",
+     151
+    ],
+    [
+     "s056",
+     "§ 56. Quadriliterals",
+     "Second Part: Derived Conjugations",
+     153
+    ],
+    [
+     "s057",
+     "§ 57. In general",
+     "Second Part: Strong Verb with Pronominal Suffixes",
+     154
+    ],
+    [
+     "s058",
+     "§ 58. The Pronominal Suffixes of the Verb",
+     "Second Part: Strong Verb with Pronominal Suffixes",
+     155
+    ],
+    [
+     "s059",
+     "§ 59. The Perfect with Pronominal Suffixes",
+     "Second Part: Strong Verb with Pronominal Suffixes",
+     158
+    ],
+    [
+     "s060",
+     "§ 60. Imperfect with Pronominal Suffixes",
+     "Second Part: Strong Verb with Pronominal Suffixes",
+     160
+    ],
+    [
+     "s061",
+     "§ 61. Infinitive, Imperative and Participle with Pronominal Suffixes",
+     "Second Part: Strong Verb with Pronominal Suffixes",
+     162
+    ],
+    [
+     "s062",
+     "§ 62. In general",
+     "Second Part: Verbs with Gutturals",
+     164
+    ],
+    [
+     "s063",
+     "§ 63. Verbs First Guttural",
+     "Second Part: Verbs with Gutturals",
+     165
+    ],
+    [
+     "s064",
+     "§ 64. Verbs Middle Guttural",
+     "Second Part: Verbs with Gutturals",
+     169
+    ],
+    [
+     "s065",
+     "§ 65. Verbs Third Guttural",
+     "Second Part: Verbs with Gutturals",
+     171
+    ],
+    [
+     "s066",
+     "§ 66. Verbs Primae Radicalis Nûn (פ״ן)",
+     "Second Part: The Weak Verb",
+     173
+    ],
+    [
+     "s067",
+     "§ 67. Verbs ע״ע",
+     "Second Part: The Weak Verb",
+     175
+    ],
+    [
+     "s068",
+     "§ 68. Verbs פ״א",
+     "Second Part: The Weak Verb",
+     184
+    ],
+    [
+     "s069",
+     "§ 69. Verbs פ״י. First Class, or Verbs originally פ״ו",
+     "Second Part: The Weak Verb",
+     186
+    ],
+    [
+     "s070",
+     "§ 70. Verbs פ״י. Second Class, or Verbs properly פ״י",
+     "Second Part: The Weak Verb",
+     192
+    ],
+    [
+     "s071",
+     "§ 71. Verbs פ״י. Third Class, or Verbs with Yôdh assimilated",
+     "Second Part: The Weak Verb",
+     193
+    ],
+    [
+     "s072",
+     "§ 72. Verbs ע״ו",
+     "Second Part: The Weak Verb",
+     194
+    ],
+    [
+     "s073",
+     "§ 73. Verbs middle i (vulgo ע״י)",
+     "Second Part: The Weak Verb",
+     202
+    ],
+    [
+     "s074",
+     "§ 74. Verbs ל״א",
+     "Second Part: The Weak Verb",
+     205
+    ],
+    [
+     "s075",
+     "§ 75. Verbs ל״ה",
+     "Second Part: The Weak Verb",
+     207
+    ],
+    [
+     "s076",
+     "§ 76. Verbs Doubly Weak",
+     "Second Part: The Weak Verb",
+     217
+    ],
+    [
+     "s077",
+     "§ 77. Relation of the Weak Verbs to one another",
+     "Second Part: The Weak Verb",
+     219
+    ],
+    [
+     "s078",
+     "§ 78. Verba Defectiva",
+     "Second Part: The Weak Verb",
+     219
+    ],
+    [
+     "s079",
+     "§ 79. General View",
+     "Second Part: The Noun",
+     221
+    ],
+    [
+     "s080",
+     "§ 80. The Indication of Gender in Nouns",
+     "Second Part: The Noun",
+     222
+    ],
+    [
+     "s081",
+     "§ 81. Derivation of Nouns",
+     "Second Part: The Noun",
+     225
+    ],
+    [
+     "s082",
+     "§ 82. Primitive Nouns",
+     "Second Part: The Noun",
+     225
+    ],
+    [
+     "s083",
+     "§ 83. Verbal Nouns in General",
+     "Second Part: The Noun",
+     226
+    ],
+    [
+     "s084a",
+     "§ 84a. Nouns derived from the Simple Stem",
+     "Second Part: The Noun",
+     227
+    ],
+    [
+     "s084b",
+     "§ 84b. Formation of Nouns from the Intensive Stem",
+     "Second Part: The Noun",
+     233
+    ],
+    [
+     "s085",
+     "§ 85. Nouns with Preformatives and Afformatives",
+     "Second Part: The Noun",
+     235
+    ],
+    [
+     "s086",
+     "§ 86. Denominative Nouns",
+     "Second Part: The Noun",
+     239
+    ],
+    [
+     "s087",
+     "§ 87. Of the Plural",
+     "Second Part: The Noun",
+     241
+    ],
+    [
+     "s088",
+     "§ 88. Of the Dual",
+     "Second Part: The Noun",
+     244
+    ],
+    [
+     "s089",
+     "§ 89. The Genitive and the Construct State",
+     "Second Part: The Noun",
+     247
+    ],
+    [
+     "s090",
+     "§ 90. Real and supposed Remains of Early Case-endings",
+     "Second Part: The Noun",
+     248
+    ],
+    [
+     "s091",
+     "§ 91. The Noun with Pronominal Suffixes",
+     "Second Part: The Noun",
+     254
+    ],
+    [
+     "s092",
+     "§ 92. Vowel Changes in the Noun",
+     "Second Part: The Noun",
+     260
+    ],
+    [
+     "s093",
+     "§ 93. Paradigms of Masculine Nouns",
+     "Second Part: The Noun",
+     262
+    ],
+    [
+     "s094",
+     "§ 94. Formation of Feminine Nouns",
+     "Second Part: The Noun",
+     275
+    ],
+    [
+     "s095",
+     "§ 95. Paradigms of Feminine Nouns",
+     "Second Part: The Noun",
+     276
+    ],
+    [
+     "s096",
+     "§ 96. Nouns of Peculiar Formation",
+     "Second Part: The Noun",
+     281
+    ],
+    [
+     "s097",
+     "§ 97. Numerals. (a) Cardinal Numbers",
+     "Second Part: The Noun",
+     286
+    ],
+    [
+     "s098",
+     "§ 98. Numerals. (b) Ordinal Numbers",
+     "Second Part: The Noun",
+     292
+    ],
+    [
+     "s099",
+     "§ 99. General View",
+     "Second Part: The Particles",
+     293
+    ],
+    [
+     "s100",
+     "§ 100. Adverbs",
+     "Second Part: The Particles",
+     294
+    ],
+    [
+     "s101",
+     "§ 101. Prepositions",
+     "Second Part: The Particles",
+     297
+    ],
+    [
+     "s102",
+     "§ 102. Prefixed Prepositions",
+     "Second Part: The Particles",
+     298
+    ],
+    [
+     "s103",
+     "§ 103. Prepositions with Pronominal Suffixes and in the Plural Form",
+     "Second Part: The Particles",
+     300
+    ],
+    [
+     "s104",
+     "§ 104. Conjunctions",
+     "Second Part: The Particles",
+     305
+    ],
+    [
+     "s105",
+     "§ 105. Interjections",
+     "Second Part: The Particles",
+     307
+    ],
+    [
+     "s106",
+     "§ 106. Use of the Perfect",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     309
+    ],
+    [
+     "s107",
+     "§ 107. Use of the Imperfect",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     313
+    ],
+    [
+     "s108",
+     "§ 108. Use of the Cohortative",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     319
+    ],
+    [
+     "s109",
+     "§ 109. Use of the Jussive",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     321
+    ],
+    [
+     "s110",
+     "§ 110. The Imperative",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     324
+    ],
+    [
+     "s111",
+     "§ 111. The Imperfect with Wāw Consecutive",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     326
+    ],
+    [
+     "s112",
+     "§ 112. The Perfect with Wāw Consecutive",
+     "Third Part: Syntax. Use of the Tenses and Moods",
+     330
+    ],
+    [
+     "s113",
+     "§ 113. The Infinitive Absolute",
+     "Third Part: The Infinitive and Participle",
+     339
+    ],
+    [
+     "s114",
+     "§ 114. The Infinitive Construct",
+     "Third Part: The Infinitive and Participle",
+     347
+    ],
+    [
+     "s115",
+     "§ 115. Construction of the Infinitive Construct with Subject and Object",
+     "Third Part: The Infinitive and Participle",
+     352
+    ],
+    [
+     "s116",
+     "§ 116. The Participles",
+     "Third Part: The Infinitive and Participle",
+     355
+    ],
+    [
+     "s117",
+     "§ 117. The Direct Subordination of the Noun to the Verb as Accusative of the Object. The Double Accusative",
+     "Third Part: The Government of the Verb",
+     362
+    ],
+    [
+     "s118",
+     "§ 118. The Looser Subordination of the Accusative to the Verb",
+     "Third Part: The Government of the Verb",
+     372
+    ],
+    [
+     "s119",
+     "§ 119. The Subordination of Nouns to the Verb by means of Prepositions",
+     "Third Part: The Government of the Verb",
+     377
+    ],
+    [
+     "s120",
+     "§ 120. Verbal Ideas under the Government of a Verb. Co-ordination of Complementary Verbal Ideas",
+     "Third Part: The Government of the Verb",
+     385
+    ],
+    [
+     "s121",
+     "§ 121. Construction of Passive Verbs",
+     "Third Part: The Government of the Verb",
+     387
+    ],
+    [
+     "s122",
+     "§ 122. Indication of the Gender of the Noun",
+     "Third Part: Syntax of the Noun",
+     389
+    ],
+    [
+     "s123",
+     "§ 123. The Representation of Plural Ideas by means of Collectives, and by the Repetition of Words",
+     "Third Part: Syntax of the Noun",
+     394
+    ],
+    [
+     "s124",
+     "§ 124. The Various Uses of the Plural-Form",
+     "Third Part: Syntax of the Noun",
+     396
+    ],
+    [
+     "s125",
+     "§ 125. Determination of Nouns in general. Determination of Proper Names",
+     "Third Part: Syntax of the Noun",
+     401
+    ],
+    [
+     "s126",
+     "§ 126. Determination by means of the Article",
+     "Third Part: Syntax of the Noun",
+     404
+    ],
+    [
+     "s127",
+     "§ 127. The Noun determined by a following Determinate Genitive",
+     "Third Part: Syntax of the Noun",
+     410
+    ],
+    [
+     "s128",
+     "§ 128. The Indication of the Genitive Relation by means of the Construct State",
+     "Third Part: Syntax of the Noun",
+     414
+    ],
+    [
+     "s129",
+     "§ 129. Expression of the Genitive by Circumlocution",
+     "Third Part: Syntax of the Noun",
+     419
+    ],
+    [
+     "s130",
+     "§ 130. Wider Use of the Construct State",
+     "Third Part: Syntax of the Noun",
+     421
+    ],
+    [
+     "s131",
+     "§ 131. Apposition",
+     "Third Part: Syntax of the Noun",
+     423
+    ],
+    [
+     "s132",
+     "§ 132. Connexion of the Substantive with the Adjective",
+     "Third Part: Syntax of the Noun",
+     427
+    ],
+    [
+     "s133",
+     "§ 133. The Comparison of Adjectives. (Periphrastic expression of the Comparative and Superlative)",
+     "Third Part: Syntax of the Noun",
+     429
+    ],
+    [
+     "s134",
+     "§ 134. Syntax of the Numerals",
+     "Third Part: Syntax of the Noun",
+     432
+    ],
+    [
+     "s135",
+     "§ 135. The Personal Pronoun",
+     "Third Part: Syntax of the Pronoun",
+     437
+    ],
+    [
+     "s136",
+     "§ 136. The Demonstrative Pronoun",
+     "Third Part: Syntax of the Pronoun",
+     442
+    ],
+    [
+     "s137",
+     "§ 137. The Interrogative Pronoun",
+     "Third Part: Syntax of the Pronoun",
+     443
+    ],
+    [
+     "s138",
+     "§ 138. The Relative Pronoun",
+     "Third Part: Syntax of the Pronoun",
+     444
+    ],
+    [
+     "s139",
+     "§ 139. Expression of Pronominal Ideas by means of Substantives",
+     "Third Part: Syntax of the Pronoun",
+     447
+    ],
+    [
+     "s140",
+     "§ 140. Noun-clauses, Verbal-clauses, and the Compound Sentence",
+     "Third Part: The Sentence in General",
+     450
+    ],
+    [
+     "s141",
+     "§ 141. The Noun-clause",
+     "Third Part: The Sentence in General",
+     451
+    ],
+    [
+     "s142",
+     "§ 142. The Verbal-clause",
+     "Third Part: The Sentence in General",
+     455
+    ],
+    [
+     "s143",
+     "§ 143. The Compound Sentence",
+     "Third Part: The Sentence in General",
+     457
+    ],
+    [
+     "s144",
+     "§ 144. Peculiarities in the Representation of the Subject (especially in the Verbal-clause)",
+     "Third Part: The Sentence in General",
+     459
+    ],
+    [
+     "s145",
+     "§ 145. Agreement between the Members of a Sentence, especially between Subject and Predicate, in respect of Gender and Number",
+     "Third Part: The Sentence in General",
+     462
+    ],
+    [
+     "s146",
+     "§ 146. Construction of Compound Subjects",
+     "Third Part: The Sentence in General",
+     467
+    ],
+    [
+     "s147",
+     "§ 147. Incomplete Sentences",
+     "Third Part: The Sentence in General",
+     469
+    ],
+    [
+     "s148",
+     "§ 148. Exclamations",
+     "Third Part: Special Kinds of Sentences",
+     471
+    ],
+    [
+     "s149",
+     "§ 149. Sentences which express an Oath or Asseveration",
+     "Third Part: Special Kinds of Sentences",
+     471
+    ],
+    [
+     "s150",
+     "§ 150. Interrogative Sentences",
+     "Third Part: Special Kinds of Sentences",
+     473
+    ],
+    [
+     "s151",
+     "§ 151. Desiderative Sentences",
+     "Third Part: Special Kinds of Sentences",
+     476
+    ],
+    [
+     "s152",
+     "§ 152. Negative Sentences",
+     "Third Part: Special Kinds of Sentences",
+     478
+    ],
+    [
+     "s153",
+     "§ 153. Restrictive and Intensive Clauses",
+     "Third Part: Special Kinds of Sentences",
+     483
+    ],
+    [
+     "s154",
+     "§ 154. Sentences connected by Wāw",
+     "Third Part: Special Kinds of Sentences",
+     484
+    ],
+    [
+     "s155",
+     "§ 155. Relative Clauses",
+     "Third Part: Special Kinds of Sentences",
+     485
+    ],
+    [
+     "s156",
+     "§ 156. Circumstantial Clauses",
+     "Third Part: Special Kinds of Sentences",
+     489
+    ],
+    [
+     "s157",
+     "§ 157. Object-clauses (Oratio Obliqua)",
+     "Third Part: Special Kinds of Sentences",
+     491
+    ],
+    [
+     "s158",
+     "§ 158. Causal Clauses",
+     "Third Part: Special Kinds of Sentences",
+     492
+    ],
+    [
+     "s159",
+     "§ 159. Conditional Sentences",
+     "Third Part: Special Kinds of Sentences",
+     493
+    ],
+    [
+     "s160",
+     "§ 160. Concessive Clauses",
+     "Third Part: Special Kinds of Sentences",
+     498
+    ],
+    [
+     "s161",
+     "§ 161. Comparative Clauses",
+     "Third Part: Special Kinds of Sentences",
+     499
+    ],
+    [
+     "s162",
+     "§ 162. Disjunctive Sentences",
+     "Third Part: Special Kinds of Sentences",
+     500
+    ],
+    [
+     "s163",
+     "§ 163. Adversative and Exceptive Clauses",
+     "Third Part: Special Kinds of Sentences",
+     500
+    ],
+    [
+     "s164",
+     "§ 164. Temporal Clauses",
+     "Third Part: Special Kinds of Sentences",
+     501
+    ],
+    [
+     "s165",
+     "§ 165. Final Clauses",
+     "Third Part: Special Kinds of Sentences",
+     503
+    ],
+    [
+     "s166",
+     "§ 166. Consecutive Clauses",
+     "Third Part: Special Kinds of Sentences",
+     504
+    ],
+    [
+     "s167",
+     "§ 167. Aposiopesis, Anacoluthon, Involved Series of Sentences",
+     "Third Part: Special Kinds of Sentences",
+     505
+    ],
+    [
+     "paradigms",
+     "Paradigms",
+     "Paradigms and Indexes",
+     507
+    ],
+    [
+     "index-subjects",
+     "Index of Subjects",
+     "Paradigms and Indexes",
+     533
+    ],
+    [
+     "index-hebrew",
+     "Index of Hebrew Words",
+     "Paradigms and Indexes",
+     544
+    ],
+    [
+     "index-passages",
+     "Index of Passages",
+     "Paradigms and Indexes",
+     565
+    ]
+   ],
+   "front_leaves": [
+    4,
+    24
+   ],
+   "last_page": 598,
+   "manifest_sha256": "162628765108f9032b758a0dea051b8f8242f76643b6130a0a2bfe328e5c2d6c"
+  },
+  {
+   "id": "burton",
+   "archive_id": "syntaxofmoodsten0000edew",
+   "short": "Burton",
+   "lang": "grc",
+   "page_offset": 25,
+   "name": "Syntax of the Moods and Tenses in New Testament Greek (1898)",
+   "author": "Ernest De Witt Burton",
+   "year": "1898",
+   "edition": "Third edition, Edinburgh, T. & T. Clark; a later impression",
+   "terms": {
+    "present": [
+     "s008"
+    ],
+    "imperfect": [
+     "s021"
+    ],
+    "aorist": [
+     "s035"
+    ],
+    "future": [
+     "s058"
+    ],
+    "perfect": [
+     "s074"
+    ],
+    "pluperfect": [
+     "s089"
+    ],
+    "indicative": [
+     "s157"
+    ],
+    "subjunctive": [
+     "s160"
+    ],
+    "optative": [
+     "s174"
+    ],
+    "imperative": [
+     "s180"
+    ],
+    "infinitive": [
+     "s361"
+    ],
+    "participle": [
+     "s418"
+    ],
+    "present participle": [
+     "s119"
+    ],
+    "aorist participle": [
+     "s132"
+    ],
+    "future participle": [
+     "s152"
+    ],
+    "perfect participle": [
+     "s154"
+    ]
+   },
+   "sections": [
+    [
+     "s001",
+     "Introductory",
+     "Introductory",
+     1
+    ],
+    [
+     "s005",
+     "Two-fold Function of the Tenses; General Definition of the Tenses of the Indicative",
+     "The Tenses of the Indicative Mood",
+     6
+    ],
+    [
+     "s008",
+     "The Present Indicative",
+     "The Tenses of the Indicative Mood",
+     7
+    ],
+    [
+     "s021",
+     "The Imperfect Indicative",
+     "The Tenses of the Indicative Mood",
+     12
+    ],
+    [
+     "s035",
+     "The Aorist Indicative",
+     "The Tenses of the Indicative Mood",
+     16
+    ],
+    [
+     "s058",
+     "The Future Indicative",
+     "The Tenses of the Indicative Mood",
+     31
+    ],
+    [
+     "s074",
+     "The Perfect Indicative",
+     "The Tenses of the Indicative Mood",
+     37
+    ],
+    [
+     "s089",
+     "The Pluperfect",
+     "The Tenses of the Indicative Mood",
+     44
+    ],
+    [
+     "s093",
+     "The Future Perfect",
+     "The Tenses of the Indicative Mood",
+     45
+    ],
+    [
+     "s095",
+     "Tenses of the Dependent Moods",
+     "Tenses of the Dependent Moods",
+     46
+    ],
+    [
+     "s115",
+     "Tenses of the Participle: General Principles",
+     "Tenses of the Participle",
+     53
+    ],
+    [
+     "s119",
+     "The Present Participle",
+     "Tenses of the Participle",
+     54
+    ],
+    [
+     "s132",
+     "The Aorist Participle",
+     "Tenses of the Participle",
+     59
+    ],
+    [
+     "s152",
+     "The Future Participle",
+     "Tenses of the Participle",
+     70
+    ],
+    [
+     "s154",
+     "The Perfect Participle",
+     "Tenses of the Participle",
+     71
+    ],
+    [
+     "s157",
+     "The Indicative Mood",
+     "Moods in Principal Clauses",
+     73
+    ],
+    [
+     "s160",
+     "The Subjunctive Mood",
+     "Moods in Principal Clauses",
+     74
+    ],
+    [
+     "s174",
+     "The Optative Mood",
+     "Moods in Principal Clauses",
+     79
+    ],
+    [
+     "s180",
+     "The Imperative Mood",
+     "Moods in Principal Clauses",
+     80
+    ],
+    [
+     "s185",
+     "Subordinate Clauses Classified; Moods in Clauses Introduced by Final Particles",
+     "Finite Moods in Subordinate Clauses",
+     81
+    ],
+    [
+     "s228",
+     "Moods in Clauses of Cause",
+     "Finite Moods in Subordinate Clauses",
+     97
+    ],
+    [
+     "s234",
+     "Moods in Clauses of Result",
+     "Finite Moods in Subordinate Clauses",
+     99
+    ],
+    [
+     "s238",
+     "Moods in Conditional Sentences",
+     "Finite Moods in Subordinate Clauses",
+     100
+    ],
+    [
+     "s278",
+     "Moods in Concessive Sentences",
+     "Finite Moods in Subordinate Clauses",
+     112
+    ],
+    [
+     "s289",
+     "Moods in Relative Clauses",
+     "Finite Moods in Subordinate Clauses",
+     116
+    ],
+    [
+     "s334",
+     "Moods in Indirect Discourse",
+     "Finite Moods in Subordinate Clauses",
+     130
+    ],
+    [
+     "s357",
+     "Construction after καὶ ἐγένετο",
+     "Finite Moods in Subordinate Clauses",
+     142
+    ],
+    [
+     "s361",
+     "The Infinitive",
+     "The Infinitive",
+     143
+    ],
+    [
+     "s418",
+     "The Participle",
+     "The Participle",
+     163
+    ],
+    [
+     "s464",
+     "The Use of Negatives with Verbs",
+     "The Use of Negatives with Verbs",
+     178
+    ],
+    [
+     "indexes",
+     "Indexes of Subjects, Greek Words, and Passages referred to",
+     "Indexes",
+     187
+    ]
+   ],
+   "front_leaves": [
+    4,
+    26
+   ],
+   "last_page": 215,
+   "manifest_sha256": "681fc1986de0b6ec53b0da0eb3f0a5d861124d7b24a9951d8672803d22a19c66"
+  },
+  {
+   "id": "trench",
+   "archive_id": "in.ernet.dli.2015.20778",
+   "short": "Trench",
+   "lang": "grc",
+   "page_offset": 32,
+   "name": "Synonyms of the New Testament (1880)",
+   "author": "Richard Chenevix Trench",
+   "year": "1880",
+   "edition": "Ninth edition, London, Macmillan",
+   "terms": {},
+   "words": {
+    "Ἐκκλησία": [
+     "s001"
+    ],
+    "συναγωγή": [
+     "s001"
+    ],
+    "πανήγυρις": [
+     "s001"
+    ],
+    "θειότης": [
+     "s002"
+    ],
+    "θεότης": [
+     "s002"
+    ],
+    "ἱερόν": [
+     "s003"
+    ],
+    "ναός": [
+     "s003"
+    ],
+    "ἐπιτιμάω": [
+     "s004"
+    ],
+    "ἐλέγχω": [
+     "s004"
+    ],
+    "αἰτία": [
+     "s004"
+    ],
+    "ἔλεγχος": [
+     "s004"
+    ],
+    "ἀνάθημα": [
+     "s005"
+    ],
+    "ἀνάθεμα": [
+     "s005"
+    ],
+    "προφητεύω": [
+     "s006"
+    ],
+    "μαντεύομαι": [
+     "s006"
+    ],
+    "τιμωρία": [
+     "s007"
+    ],
+    "κόλασις": [
+     "s007"
+    ],
+    "ἀληθής": [
+     "s008"
+    ],
+    "ἀληθινός": [
+     "s008"
+    ],
+    "θεράπων": [
+     "s009"
+    ],
+    "δοῦλος": [
+     "s009"
+    ],
+    "διάκονος": [
+     "s009"
+    ],
+    "οἰκέτης": [
+     "s009"
+    ],
+    "ὑπηρέτης": [
+     "s009"
+    ],
+    "δειλία": [
+     "s010"
+    ],
+    "φόβος": [
+     "s010"
+    ],
+    "εὐλάβεια": [
+     "s010"
+    ],
+    "κακία": [
+     "s011"
+    ],
+    "κακοήθεια": [
+     "s011"
+    ],
+    "ἀγαπάω": [
+     "s012"
+    ],
+    "φιλέω": [
+     "s012"
+    ],
+    "θάλασσα": [
+     "s013"
+    ],
+    "πέλαγος": [
+     "s013"
+    ],
+    "σκληρός": [
+     "s014"
+    ],
+    "αὐστηρός": [
+     "s014"
+    ],
+    "εἰκών": [
+     "s015"
+    ],
+    "ὁμοίωσις": [
+     "s015"
+    ],
+    "ὁμοίωμα": [
+     "s015"
+    ],
+    "ἀσωτία": [
+     "s016"
+    ],
+    "ἀσέλγεια": [
+     "s016"
+    ],
+    "θιγγάνω": [
+     "s017"
+    ],
+    "ἅπτομαι": [
+     "s017"
+    ],
+    "ψηλαφάω": [
+     "s017"
+    ],
+    "παλιγγενεσία": [
+     "s018"
+    ],
+    "ἀνακαίνωσις": [
+     "s018"
+    ],
+    "αἰσχύνη": [
+     "s019"
+    ],
+    "αἰδώς": [
+     "s019",
+     "s020"
+    ],
+    "ἐντροπή": [
+     "s019"
+    ],
+    "σωφροσύνη": [
+     "s020"
+    ],
+    "σύρω": [
+     "s021"
+    ],
+    "ἑλκύω": [
+     "s021"
+    ],
+    "ὁλόκληρος": [
+     "s022"
+    ],
+    "τέλειος": [
+     "s022"
+    ],
+    "ἄρτιος": [
+     "s022"
+    ],
+    "στέφανος": [
+     "s023"
+    ],
+    "διάδημα": [
+     "s023"
+    ],
+    "πλεονεξία": [
+     "s024"
+    ],
+    "φιλαργυρία": [
+     "s024"
+    ],
+    "βόσκω": [
+     "s025"
+    ],
+    "ποιμαίνω": [
+     "s025"
+    ],
+    "ζῆλος": [
+     "s026"
+    ],
+    "φθόνος": [
+     "s026"
+    ],
+    "ζωή": [
+     "s027"
+    ],
+    "βίος": [
+     "s027"
+    ],
+    "κύριος": [
+     "s028"
+    ],
+    "δεσπότης": [
+     "s028"
+    ],
+    "ἀλαζών": [
+     "s029"
+    ],
+    "ὑπερήφανος": [
+     "s029"
+    ],
+    "ὑβριστής": [
+     "s029"
+    ],
+    "ἀντίχριστος": [
+     "s030"
+    ],
+    "ψευδόχριστος": [
+     "s030"
+    ],
+    "μολύνω": [
+     "s031"
+    ],
+    "μιαίνω": [
+     "s031"
+    ],
+    "παιδεία": [
+     "s032"
+    ],
+    "νουθεσία": [
+     "s032"
+    ],
+    "ἄφεσις": [
+     "s033"
+    ],
+    "πάρεσις": [
+     "s033"
+    ],
+    "μωρολογία": [
+     "s034"
+    ],
+    "αἰσχρολογία": [
+     "s034"
+    ],
+    "εὐτραπελία": [
+     "s034"
+    ],
+    "λατρεύω": [
+     "s035"
+    ],
+    "λειτουργέω": [
+     "s035"
+    ],
+    "πένης": [
+     "s036"
+    ],
+    "πτωχός": [
+     "s036"
+    ],
+    "θυμός": [
+     "s037"
+    ],
+    "ὀργή": [
+     "s037"
+    ],
+    "παροργισμός": [
+     "s037"
+    ],
+    "ἔλαιον": [
+     "s038"
+    ],
+    "μύρον": [
+     "s038"
+    ],
+    "χρίω": [
+     "s038"
+    ],
+    "ἀλείφω": [
+     "s038"
+    ],
+    "Ἑβραῖος": [
+     "s039"
+    ],
+    "Ἰουδαῖος": [
+     "s039"
+    ],
+    "Ἰσραηλίτης": [
+     "s039"
+    ],
+    "αἰτέω": [
+     "s040"
+    ],
+    "ἐρωτάω": [
+     "s040"
+    ],
+    "ἀνάπαυσις": [
+     "s041"
+    ],
+    "ἄνεσις": [
+     "s041"
+    ],
+    "ταπεινοφροσύνη": [
+     "s042"
+    ],
+    "πραότης": [
+     "s042",
+     "s043",
+     "s107"
+    ],
+    "ἐπιείκεια": [
+     "s043"
+    ],
+    "κλέπτης": [
+     "s044"
+    ],
+    "λῃστής": [
+     "s044"
+    ],
+    "πλύνω": [
+     "s045"
+    ],
+    "νίπτω": [
+     "s045"
+    ],
+    "λούω": [
+     "s045"
+    ],
+    "φῶς": [
+     "s046"
+    ],
+    "φέγγος": [
+     "s046"
+    ],
+    "φωστήρ": [
+     "s046"
+    ],
+    "λύχνος": [
+     "s046"
+    ],
+    "λαμπάς": [
+     "s046"
+    ],
+    "χάρις": [
+     "s047"
+    ],
+    "ἔλεος": [
+     "s047",
+     "s107"
+    ],
+    "θεοσεβής": [
+     "s048"
+    ],
+    "εὐσεβής": [
+     "s048"
+    ],
+    "εὐλαβής": [
+     "s048"
+    ],
+    "θρῆσκος": [
+     "s048"
+    ],
+    "δεισιδαίμων": [
+     "s048"
+    ],
+    "κενός": [
+     "s049"
+    ],
+    "μάταιος": [
+     "s049"
+    ],
+    "ἱμάτιον": [
+     "s050"
+    ],
+    "χιτών": [
+     "s050"
+    ],
+    "ἱματισμός": [
+     "s050"
+    ],
+    "χλαμύς": [
+     "s050"
+    ],
+    "στολή": [
+     "s050"
+    ],
+    "ποδήρης": [
+     "s050"
+    ],
+    "εὐχή": [
+     "s051"
+    ],
+    "προσευχή": [
+     "s051"
+    ],
+    "δέησις": [
+     "s051"
+    ],
+    "ἔντευξις": [
+     "s051"
+    ],
+    "εὐχαριστία": [
+     "s051"
+    ],
+    "αἴτημα": [
+     "s051"
+    ],
+    "ἱκετηρία": [
+     "s051"
+    ],
+    "ἀσύνθετος": [
+     "s052"
+    ],
+    "ἄσπονδος": [
+     "s052"
+    ],
+    "μακροθυμία": [
+     "s053",
+     "s107"
+    ],
+    "ὑπομονή": [
+     "s053"
+    ],
+    "ἀνοχή": [
+     "s053"
+    ],
+    "στρηνιάω": [
+     "s054"
+    ],
+    "τρυφάω": [
+     "s054"
+    ],
+    "σπαταλάω": [
+     "s054"
+    ],
+    "θλῖψις": [
+     "s055"
+    ],
+    "στενοχωρία": [
+     "s055"
+    ],
+    "ἁπλοῦς": [
+     "s056"
+    ],
+    "ἀκέραιος": [
+     "s056"
+    ],
+    "ἄκακος": [
+     "s056"
+    ],
+    "ἄδολος": [
+     "s056"
+    ],
+    "χρόνος": [
+     "s057"
+    ],
+    "καιρός": [
+     "s057"
+    ],
+    "φέρω": [
+     "s058"
+    ],
+    "φορέω": [
+     "s058"
+    ],
+    "κόσμος": [
+     "s059"
+    ],
+    "αἰών": [
+     "s059"
+    ],
+    "νέος": [
+     "s060"
+    ],
+    "καινός": [
+     "s060"
+    ],
+    "μέθη": [
+     "s061"
+    ],
+    "πότος": [
+     "s061"
+    ],
+    "οἰνοφλυγία": [
+     "s061"
+    ],
+    "κῶμος": [
+     "s061"
+    ],
+    "κραιπάλη": [
+     "s061"
+    ],
+    "καπηλεύω": [
+     "s062"
+    ],
+    "δολόω": [
+     "s062"
+    ],
+    "ἀγαθωσύνη": [
+     "s063"
+    ],
+    "χρηστότης": [
+     "s063"
+    ],
+    "δίκτυον": [
+     "s064"
+    ],
+    "ἀμφίβληστρον": [
+     "s064"
+    ],
+    "σαγήνη": [
+     "s064"
+    ],
+    "λυπέομαι": [
+     "s065"
+    ],
+    "πενθέω": [
+     "s065"
+    ],
+    "θρηνέω": [
+     "s065"
+    ],
+    "κόπτω": [
+     "s065"
+    ],
+    "ἁμαρτία": [
+     "s066"
+    ],
+    "ἁμάρτημα": [
+     "s066"
+    ],
+    "ἀσέβεια": [
+     "s066"
+    ],
+    "παρακοή": [
+     "s066"
+    ],
+    "ἀνομία": [
+     "s066"
+    ],
+    "παρανομία": [
+     "s066"
+    ],
+    "παράβασις": [
+     "s066"
+    ],
+    "παράπτωμα": [
+     "s066"
+    ],
+    "ἀγνόημα": [
+     "s066"
+    ],
+    "ἥττημα": [
+     "s066"
+    ],
+    "ἀρχαῖος": [
+     "s067"
+    ],
+    "παλαιός": [
+     "s067"
+    ],
+    "ἄφθαρτος": [
+     "s068"
+    ],
+    "ἀμάραντος": [
+     "s068"
+    ],
+    "ἀμαράντινος": [
+     "s068"
+    ],
+    "μετανοέω": [
+     "s069"
+    ],
+    "μεταμέλομαι": [
+     "s069"
+    ],
+    "μορφή": [
+     "s070"
+    ],
+    "σχῆμα": [
+     "s070"
+    ],
+    "ἰδέα": [
+     "s070"
+    ],
+    "ψυχικός": [
+     "s071"
+    ],
+    "σαρκικός": [
+     "s071",
+     "s072"
+    ],
+    "σάρκινος": [
+     "s072"
+    ],
+    "πνοή": [
+     "s073"
+    ],
+    "πνεῦμα": [
+     "s073"
+    ],
+    "ἄνεμος": [
+     "s073"
+    ],
+    "λαῖλαψ": [
+     "s073"
+    ],
+    "θύελλα": [
+     "s073"
+    ],
+    "δοκιμάζω": [
+     "s074"
+    ],
+    "πειράζω": [
+     "s074"
+    ],
+    "σοφία": [
+     "s075"
+    ],
+    "φρόνησις": [
+     "s075"
+    ],
+    "γνῶσις": [
+     "s075"
+    ],
+    "ἐπίγνωσις": [
+     "s075"
+    ],
+    "λαλέω": [
+     "s076"
+    ],
+    "λέγω": [
+     "s076"
+    ],
+    "λαλιά": [
+     "s076"
+    ],
+    "λόγος": [
+     "s076",
+     "s089",
+     "s090"
+    ],
+    "ἀπολύτρωσις": [
+     "s077"
+    ],
+    "καταλλαγή": [
+     "s077"
+    ],
+    "ἱλασμός": [
+     "s077"
+    ],
+    "ψαλμός": [
+     "s078"
+    ],
+    "ὕμνος": [
+     "s078"
+    ],
+    "ᾠδή": [
+     "s078"
+    ],
+    "ἀγράμματος": [
+     "s079"
+    ],
+    "ἰδιώτης": [
+     "s079"
+    ],
+    "δοκέω": [
+     "s080"
+    ],
+    "φαίνομαι": [
+     "s080"
+    ],
+    "ζῶον": [
+     "s081"
+    ],
+    "θηρίον": [
+     "s081"
+    ],
+    "ὑπέρ": [
+     "s082"
+    ],
+    "ἀντί": [
+     "s082"
+    ],
+    "φονεύς": [
+     "s083"
+    ],
+    "ἀνθρωποκτόνος": [
+     "s083"
+    ],
+    "σικάριος": [
+     "s083"
+    ],
+    "κακός": [
+     "s084"
+    ],
+    "πονηρός": [
+     "s084"
+    ],
+    "φαῦλος": [
+     "s084"
+    ],
+    "εἰλικρινής": [
+     "s085"
+    ],
+    "καθαρός": [
+     "s085"
+    ],
+    "πόλεμος": [
+     "s086"
+    ],
+    "μάχη": [
+     "s086"
+    ],
+    "πάθος": [
+     "s087"
+    ],
+    "ἐπιθυμία": [
+     "s087"
+    ],
+    "ὁρμή": [
+     "s087"
+    ],
+    "ὄρεξις": [
+     "s087"
+    ],
+    "ἱερός": [
+     "s088"
+    ],
+    "ὅσιος": [
+     "s088"
+    ],
+    "ἅγιος": [
+     "s088"
+    ],
+    "ἁγνός": [
+     "s088"
+    ],
+    "φωνή": [
+     "s089"
+    ],
+    "μῦθος": [
+     "s090"
+    ],
+    "τέρας": [
+     "s091"
+    ],
+    "σημεῖον": [
+     "s091"
+    ],
+    "δύναμις": [
+     "s091"
+    ],
+    "μεγαλεῖον": [
+     "s091"
+    ],
+    "ἔνδοξον": [
+     "s091"
+    ],
+    "παράδοξον": [
+     "s091"
+    ],
+    "θαυμάσιον": [
+     "s091"
+    ],
+    "κόσμιος": [
+     "s092"
+    ],
+    "σεμνός": [
+     "s092"
+    ],
+    "ἱεροπρεπής": [
+     "s092"
+    ],
+    "αὐθάδης": [
+     "s093"
+    ],
+    "φίλαυτος": [
+     "s093"
+    ],
+    "ἀποκάλυψις": [
+     "s094"
+    ],
+    "ἐπιφάνεια": [
+     "s094"
+    ],
+    "φανέρωσις": [
+     "s094"
+    ],
+    "ἄλλος": [
+     "s095"
+    ],
+    "ἕτερος": [
+     "s095"
+    ],
+    "ποιέω": [
+     "s096"
+    ],
+    "πράσσω": [
+     "s096"
+    ],
+    "βωμός": [
+     "s097"
+    ],
+    "θυσιαστήριον": [
+     "s097"
+    ],
+    "λαός": [
+     "s098"
+    ],
+    "ἔθνος": [
+     "s098"
+    ],
+    "δῆμος": [
+     "s098"
+    ],
+    "ὄχλος": [
+     "s098"
+    ],
+    "βαπτισμός": [
+     "s099"
+    ],
+    "βάπτισμα": [
+     "s099"
+    ],
+    "σκότος": [
+     "s100"
+    ],
+    "γνόφος": [
+     "s100"
+    ],
+    "ζόφος": [
+     "s100"
+    ],
+    "ἀχλύς": [
+     "s100"
+    ],
+    "βέβηλος": [
+     "s101"
+    ],
+    "κοινός": [
+     "s101"
+    ],
+    "μόχθος": [
+     "s102"
+    ],
+    "πόνος": [
+     "s102"
+    ],
+    "κόπος": [
+     "s102"
+    ],
+    "ἄμωμος": [
+     "s103"
+    ],
+    "ἄμεμπτος": [
+     "s103"
+    ],
+    "ἀνέγκλητος": [
+     "s103"
+    ],
+    "ἀνεπίληπτος": [
+     "s103"
+    ],
+    "βραδύς": [
+     "s104"
+    ],
+    "νωθρός": [
+     "s104"
+    ],
+    "ἀργός": [
+     "s104"
+    ],
+    "δημιουργός": [
+     "s105"
+    ],
+    "τεχνίτης": [
+     "s105"
+    ],
+    "ἀστεῖος": [
+     "s106"
+    ],
+    "ὡραῖος": [
+     "s106"
+    ],
+    "καλός": [
+     "s106"
+    ],
+    "ἐλπίς": [
+     "s107"
+    ],
+    "πίστις": [
+     "s107"
+    ],
+    "πρεσβύτης": [
+     "s107"
+    ],
+    "γέρων": [
+     "s107"
+    ],
+    "φρέαρ": [
+     "s107"
+    ],
+    "πηγή": [
+     "s107"
+    ],
+    "σχίσμα": [
+     "s107"
+    ],
+    "αἵρεσις": [
+     "s107"
+    ],
+    "ἀνάμνησις": [
+     "s107"
+    ],
+    "ὑπόμνησις": [
+     "s107"
+    ],
+    "φόρος": [
+     "s107"
+    ],
+    "τέλος": [
+     "s107"
+    ],
+    "τύπος": [
+     "s107"
+    ],
+    "ἀλληγορούμενον": [
+     "s107"
+    ],
+    "λοιδορέω": [
+     "s107"
+    ],
+    "βλασφημέω": [
+     "s107"
+    ],
+    "ὀφείλει": [
+     "s107"
+    ],
+    "δεῖ": [
+     "s107"
+    ],
+    "πραΰς": [
+     "s107"
+    ],
+    "ἡσύχιος": [
+     "s107"
+    ],
+    "τεθεμελιωμένος": [
+     "s107"
+    ],
+    "ἑδραῖος": [
+     "s107"
+    ],
+    "θνητός": [
+     "s107"
+    ],
+    "νεκρός": [
+     "s107"
+    ],
+    "οἰκτιρμός": [
+     "s107"
+    ],
+    "ψιθυριστής": [
+     "s107"
+    ],
+    "καταλάλος": [
+     "s107"
+    ],
+    "ἄχρηστος": [
+     "s107"
+    ],
+    "ἀχρεῖος": [
+     "s107"
+    ],
+    "νομικός": [
+     "s107"
+    ],
+    "νομοδιδάσκαλος": [
+     "s107"
+    ],
+    "γραμματεύς": [
+     "s107"
+    ]
+   },
+   "sections": [
+    [
+     "s001",
+     "§ i. Ἐκκλησία, συναγωγή, πανήγυρις",
+     "Contents",
+     1
+    ],
+    [
+     "s002",
+     "§ ii. θειότης, θεότης",
+     "Contents",
+     7
+    ],
+    [
+     "s003",
+     "§ iii. ἱερόν, ναός",
+     "Contents",
+     10
+    ],
+    [
+     "s004",
+     "§ iv. ἐπιτιμάω, ἐλέγχω (αἰτία, ἔλεγχος)",
+     "Contents",
+     13
+    ],
+    [
+     "s005",
+     "§ v. ἀνάθημα, ἀνάθεμα",
+     "Contents",
+     15
+    ],
+    [
+     "s006",
+     "§ vi. προφητεύω, μαντεύομαι",
+     "Contents",
+     19
+    ],
+    [
+     "s007",
+     "§ vii. τιμωρία, κόλασις",
+     "Contents",
+     24
+    ],
+    [
+     "s008",
+     "§ viii. ἀληθής, ἀληθινός",
+     "Contents",
+     26
+    ],
+    [
+     "s009",
+     "§ ix. θεράπων, δοῦλος, διάκονος, οἰκέτης, ὑπηρέτης",
+     "Contents",
+     30
+    ],
+    [
+     "s010",
+     "§ x. δειλία, φόβος, εὐλάβεια",
+     "Contents",
+     34
+    ],
+    [
+     "s011",
+     "§ xi. κακία, κακοήθεια",
+     "Contents",
+     37
+    ],
+    [
+     "s012",
+     "§ xii. ἀγαπάω, φιλέω",
+     "Contents",
+     41
+    ],
+    [
+     "s013",
+     "§ xiii. θάλασσα, πέλαγος",
+     "Contents",
+     45
+    ],
+    [
+     "s014",
+     "§ xiv. σκληρός, αὐστηρός",
+     "Contents",
+     46
+    ],
+    [
+     "s015",
+     "§ xv. εἰκών, ὁμοίωσις, ὁμοίωμα",
+     "Contents",
+     49
+    ],
+    [
+     "s016",
+     "§ xvi. ἀσωτία, ἀσέλγεια",
+     "Contents",
+     53
+    ],
+    [
+     "s017",
+     "§ xvii. θιγγάνω, ἅπτομαι, ψηλαφάω",
+     "Contents",
+     58
+    ],
+    [
+     "s018",
+     "§ xviii. παλιγγενεσία, ἀνακαίνωσις",
+     "Contents",
+     60
+    ],
+    [
+     "s019",
+     "§ xix. αἰσχύνη, αἰδώς, ἐντροπή",
+     "Contents",
+     66
+    ],
+    [
+     "s020",
+     "§ xx. αἰδώς, σωφροσύνη",
+     "Contents",
+     69
+    ],
+    [
+     "s021",
+     "§ xxi. σύρω, ἑλκύω",
+     "Contents",
+     72
+    ],
+    [
+     "s022",
+     "§ xxii. ὁλόκληρος, τέλειος, ἄρτιος",
+     "Contents",
+     74
+    ],
+    [
+     "s023",
+     "§ xxiii. στέφανος, διάδημα",
+     "Contents",
+     78
+    ],
+    [
+     "s024",
+     "§ xxiv. πλεονεξία, φιλαργυρία",
+     "Contents",
+     81
+    ],
+    [
+     "s025",
+     "§ xxv. βόσκω, ποιμαίνω",
+     "Contents",
+     84
+    ],
+    [
+     "s026",
+     "§ xxvi. ζῆλος, φθόνος",
+     "Contents",
+     86
+    ],
+    [
+     "s027",
+     "§ xxvii. ζωή, βίος",
+     "Contents",
+     91
+    ],
+    [
+     "s028",
+     "§ xxviii. κύριος, δεσπότης",
+     "Contents",
+     96
+    ],
+    [
+     "s029",
+     "§ xxix. ἀλαζών, ὑπερήφανος, ὑβριστής",
+     "Contents",
+     98
+    ],
+    [
+     "s030",
+     "§ xxx. ἀντίχριστος, ψευδόχριστος",
+     "Contents",
+     105
+    ],
+    [
+     "s031",
+     "§ xxxi. μολύνω, μιαίνω",
+     "Contents",
+     110
+    ],
+    [
+     "s032",
+     "§ xxxii. παιδεία, νουθεσία",
+     "Contents",
+     111
+    ],
+    [
+     "s033",
+     "§ xxxiii. ἄφεσις, πάρεσις",
+     "Contents",
+     114
+    ],
+    [
+     "s034",
+     "§ xxxiv. μωρολογία, αἰσχρολογία, εὐτραπελία",
+     "Contents",
+     120
+    ],
+    [
+     "s035",
+     "§ xxxv. λατρεύω, λειτουργέω",
+     "Contents",
+     125
+    ],
+    [
+     "s036",
+     "§ xxxvi. πένης, πτωχός",
+     "Contents",
+     128
+    ],
+    [
+     "s037",
+     "§ xxxvii. θυμός, ὀργή, παροργισμός",
+     "Contents",
+     130
+    ],
+    [
+     "s038",
+     "§ xxxviii. ἔλαιον, μύρον (χρίω, ἀλείφω)",
+     "Contents",
+     135
+    ],
+    [
+     "s039",
+     "§ xxxix. Ἑβραῖος, Ἰουδαῖος, Ἰσραηλίτης",
+     "Contents",
+     137
+    ],
+    [
+     "s040",
+     "§ xl. αἰτέω, ἐρωτάω",
+     "Contents",
+     143
+    ],
+    [
+     "s041",
+     "§ xli. ἀνάπαυσις, ἄνεσις",
+     "Contents",
+     146
+    ],
+    [
+     "s042",
+     "§ xlii. ταπεινοφροσύνη, πραότης",
+     "Contents",
+     148
+    ],
+    [
+     "s043",
+     "§ xliii. πραότης, ἐπιείκεια",
+     "Contents",
+     153
+    ],
+    [
+     "s044",
+     "§ xliv. κλέπτης, λῃστής",
+     "Contents",
+     157
+    ],
+    [
+     "s045",
+     "§ xlv. πλύνω, νίπτω, λούω",
+     "Contents",
+     160
+    ],
+    [
+     "s046",
+     "§ xlvi. φῶς, φέγγος, φωστήρ, λύχνος, λαμπάς",
+     "Contents",
+     163
+    ],
+    [
+     "s047",
+     "§ xlvii. χάρις, ἔλεος",
+     "Contents",
+     166
+    ],
+    [
+     "s048",
+     "§ xlviii. θεοσεβής, εὐσεβής, εὐλαβής, θρῆσκος, δεισιδαίμων",
+     "Contents",
+     172
+    ],
+    [
+     "s049",
+     "§ xlix. κενός, μάταιος",
+     "Contents",
+     180
+    ],
+    [
+     "s050",
+     "§ l. ἱμάτιον, χιτών, ἱματισμός, χλαμύς, στολή, ποδήρης",
+     "Contents",
+     184
+    ],
+    [
+     "s051",
+     "§ li. εὐχή, προσευχή, δέησις, ἔντευξις, εὐχαριστία, αἴτημα, ἱκετηρία",
+     "Contents",
+     188
+    ],
+    [
+     "s052",
+     "§ lii. ἀσύνθετος, ἄσπονδος",
+     "Contents",
+     193
+    ],
+    [
+     "s053",
+     "§ liii. μακροθυμία, ὑπομονή, ἀνοχή",
+     "Contents",
+     195
+    ],
+    [
+     "s054",
+     "§ liv. στρηνιάω, τρυφάω, σπαταλάω",
+     "Contents",
+     200
+    ],
+    [
+     "s055",
+     "§ lv. θλῖψις, στενοχωρία",
+     "Contents",
+     202
+    ],
+    [
+     "s056",
+     "§ lvi. ἁπλοῦς, ἀκέραιος, ἄκακος, ἄδολος",
+     "Contents",
+     204
+    ],
+    [
+     "s057",
+     "§ lvii. χρόνος, καιρός",
+     "Contents",
+     209
+    ],
+    [
+     "s058",
+     "§ lviii. φέρω, φορέω",
+     "Contents",
+     212
+    ],
+    [
+     "s059",
+     "§ lix. κόσμος, αἰών",
+     "Contents",
+     213
+    ],
+    [
+     "s060",
+     "§ lx. νέος, καινός",
+     "Contents",
+     219
+    ],
+    [
+     "s061",
+     "§ lxi. μέθη, πότος, οἰνοφλυγία, κῶμος, κραιπάλη",
+     "Contents",
+     225
+    ],
+    [
+     "s062",
+     "§ lxii. καπηλεύω, δολόω",
+     "Contents",
+     228
+    ],
+    [
+     "s063",
+     "§ lxiii. ἀγαθωσύνη, χρηστότης",
+     "Contents",
+     231
+    ],
+    [
+     "s064",
+     "§ lxiv. δίκτυον, ἀμφίβληστρον, σαγήνη",
+     "Contents",
+     235
+    ],
+    [
+     "s065",
+     "§ lxv. λυπέομαι, πενθέω, θρηνέω, κόπτω",
+     "Contents",
+     237
+    ],
+    [
+     "s066",
+     "§ lxvi. ἁμαρτία, ἁμάρτημα, ἀσέβεια, παρακοή, ἀνομία, παρανομία, παράβασις, παράπτωμα, ἀγνόημα, ἥττημα",
+     "Contents",
+     239
+    ],
+    [
+     "s067",
+     "§ lxvii. ἀρχαῖος, παλαιός",
+     "Contents",
+     249
+    ],
+    [
+     "s068",
+     "§ lxviii. ἄφθαρτος, ἀμάραντος, ἀμαράντινος",
+     "Contents",
+     253
+    ],
+    [
+     "s069",
+     "§ lxix. μετανοέω, μεταμέλομαι",
+     "Contents",
+     255
+    ],
+    [
+     "s070",
+     "§ lxx. μορφή, σχῆμα, ἰδέα",
+     "Contents",
+     261
+    ],
+    [
+     "s071",
+     "§ lxxi. ψυχικός, σαρκικός",
+     "Contents",
+     267
+    ],
+    [
+     "s072",
+     "§ lxxii. σαρκικός, σάρκινος",
+     "Contents",
+     272
+    ],
+    [
+     "s073",
+     "§ lxxiii. πνοή, πνεῦμα, ἄνεμος, λαῖλαψ, θύελλα",
+     "Contents",
+     275
+    ],
+    [
+     "s074",
+     "§ lxxiv. δοκιμάζω, πειράζω",
+     "Contents",
+     278
+    ],
+    [
+     "s075",
+     "§ lxxv. σοφία, φρόνησις, γνῶσις, ἐπίγνωσις",
+     "Contents",
+     281
+    ],
+    [
+     "s076",
+     "§ lxxvi. λαλέω, λέγω (λαλιά, λόγος)",
+     "Contents",
+     286
+    ],
+    [
+     "s077",
+     "§ lxxvii. ἀπολύτρωσις, καταλλαγή, ἱλασμός",
+     "Contents",
+     289
+    ],
+    [
+     "s078",
+     "§ lxxviii. ψαλμός, ὕμνος, ᾠδή",
+     "Contents",
+     295
+    ],
+    [
+     "s079",
+     "§ lxxix. ἀγράμματος, ἰδιώτης",
+     "Contents",
+     301
+    ],
+    [
+     "s080",
+     "§ lxxx. δοκέω, φαίνομαι",
+     "Contents",
+     304
+    ],
+    [
+     "s081",
+     "§ lxxxi. ζῶον, θηρίον",
+     "Contents",
+     308
+    ],
+    [
+     "s082",
+     "§ lxxxii. ὑπέρ, ἀντί",
+     "Contents",
+     310
+    ],
+    [
+     "s083",
+     "§ lxxxiii. φονεύς, ἀνθρωποκτόνος, σικάριος",
+     "Contents",
+     313
+    ],
+    [
+     "s084",
+     "§ lxxxiv. κακός, πονηρός, φαῦλος",
+     "Contents",
+     315
+    ],
+    [
+     "s085",
+     "§ lxxxv. εἰλικρινής, καθαρός",
+     "Contents",
+     318
+    ],
+    [
+     "s086",
+     "§ lxxxvi. πόλεμος, μάχη",
+     "Contents",
+     322
+    ],
+    [
+     "s087",
+     "§ lxxxvii. πάθος, ἐπιθυμία, ὁρμή, ὄρεξις",
+     "Contents",
+     323
+    ],
+    [
+     "s088",
+     "§ lxxxviii. ἱερός, ὅσιος, ἅγιος, ἁγνός",
+     "Contents",
+     327
+    ],
+    [
+     "s089",
+     "§ lxxxix. φωνή, λόγος",
+     "Contents",
+     334
+    ],
+    [
+     "s090",
+     "§ xc. λόγος, μῦθος",
+     "Contents",
+     337
+    ],
+    [
+     "s091",
+     "§ xci. τέρας, σημεῖον, δύναμις, μεγαλεῖον, ἔνδοξον, παράδοξον, θαυμάσιον",
+     "Contents",
+     339
+    ],
+    [
+     "s092",
+     "§ xcii. κόσμιος, σεμνός, ἱεροπρεπής",
+     "Contents",
+     344
+    ],
+    [
+     "s093",
+     "§ xciii. αὐθάδης, φίλαυτος",
+     "Contents",
+     349
+    ],
+    [
+     "s094",
+     "§ xciv. ἀποκάλυψις, ἐπιφάνεια, φανέρωσις",
+     "Contents",
+     353
+    ],
+    [
+     "s095",
+     "§ xcv. ἄλλος, ἕτερος",
+     "Contents",
+     357
+    ],
+    [
+     "s096",
+     "§ xcvi. ποιέω, πράσσω",
+     "Contents",
+     361
+    ],
+    [
+     "s097",
+     "§ xcvii. βωμός, θυσιαστήριον",
+     "Contents",
+     364
+    ],
+    [
+     "s098",
+     "§ xcviii. λαός, ἔθνος, δῆμος, ὄχλος",
+     "Contents",
+     367
+    ],
+    [
+     "s099",
+     "§ xcix. βαπτισμός, βάπτισμα",
+     "Contents",
+     369
+    ],
+    [
+     "s100",
+     "§ c. σκότος, γνόφος, ζόφος, ἀχλύς",
+     "Contents",
+     372
+    ],
+    [
+     "s101",
+     "§ ci. βέβηλος, κοινός",
+     "Contents",
+     374
+    ],
+    [
+     "s102",
+     "§ cii. μόχθος, πόνος, κόπος",
+     "Contents",
+     377
+    ],
+    [
+     "s103",
+     "§ ciii. ἄμωμος, ἄμεμπτος, ἀνέγκλητος, ἀνεπίληπτος",
+     "Contents",
+     379
+    ],
+    [
+     "s104",
+     "§ civ. βραδύς, νωθρός, ἀργός",
+     "Contents",
+     382
+    ],
+    [
+     "s105",
+     "§ cv. δημιουργός, τεχνίτης",
+     "Contents",
+     384
+    ],
+    [
+     "s106",
+     "§ cvi. ἀστεῖος, ὡραῖος, καλός",
+     "Contents",
+     387
+    ],
+    [
+     "s107",
+     "§ cvii. 1. ἐλπίς, πίστις. 2. πρεσβύτης, γέρων. 3. φρέαρ, πηγή. 4. σχίσμα, αἵρεσις. 5. μακροθυμία, πραότης. 6. ἀνάμνησις, ὑπόμνησις. 7. φόρος, τέλος. 8. τύπος, ἀλληγορούμενον. 9. λοιδορέω, βλασφημέω. 10. ὀφείλει, δεῖ. 11. πραΰς, ἡσύχιος. 12. τεθεμελιωμένος, ἑδραῖος. 13. θνητός, νεκρός. 14. ἔλεος, οἰκτιρμός. 15. ψιθυριστής, καταλάλος. 16. ἄχρηστος, ἀχρεῖος. 17. νομικός, νομοδιδάσκαλος, γραμματεύς",
+     "Contents",
+     390
+    ],
+    [
+     "indexes",
+     "Index of Synonyms; Index of Other Words",
+     "Contents",
+     395
+    ]
+   ],
+   "front_leaves": [
+    3,
+    33
+   ],
+   "last_page": 405,
+   "lemmas": {
+    "ἱερός": "ἱερόν",
+    "ἅπτω": "ἅπτομαι",
+    "ἕλκω": "ἑλκύω",
+    "πραΰτης": "πραότης",
+    "λυπέω": "λυπέομαι",
+    "εἰδέα": "ἰδέα",
+    "φαίνω": "φαίνομαι",
+    "μεγαλεῖος": "μεγαλεῖον",
+    "ἔνδοξος": "ἔνδοξον",
+    "παράδοξος": "παράδοξον",
+    "θαυμάσιος": "θαυμάσιον",
+    "ἀνεπίλημπτος": "ἀνεπίληπτος",
+    "ἀλληγορέω": "ἀλληγορούμενον",
+    "ὀφείλω": "ὀφείλει",
+    "θεμελιόω": "τεθεμελιωμένος"
+   },
+   "manifest_sha256": "35650c8c0b60ab1d891f1cc94183a68365b50f0fb993e244ef6775ac7d3eb91e"
+  }
+ ]
+}

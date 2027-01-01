@@ -291,7 +291,7 @@ Only tier A works (the file says "Public Domain"). Raw files are in `sources/cce
 
 **Held back:**
 
-- **Schaff, *Creeds of Christendom*:** CCEL's text mentions events of 1928 and 1929, so it is the 1931 revision, which enters the US public domain on 2027-01-01. Add it after that date.
+- **Schaff, *Creeds of Christendom*:** CCEL's text mentions events of 1928 and 1929, so it is the 1931 revision, which entered the US public domain on 2027-01-01. Added that day, all three volumes, with *Word Pictures* volume 4.
 - **Edersheim and the other study books (CCEL-08):** waiting for the owner to confirm editions.
 - **Nave, Catena Aurea, Expositor's Bible, MacLaren (CCEL-09 to CCEL-11):** tier B, waiting for CCEL's written confirmation.
 - The credit wording is still the proposal above (CCEL-00).
@@ -359,7 +359,7 @@ Two importer faults were fixed on the way: words before a first block inside an 
 
 Not added:
 
-- Schaff, *Creeds of Christendom*: in US copyright until 2027-01-01.
+- Schaff, *Creeds of Christendom*: in US copyright until 2027-01-01 (added that day).
 - Jowett, *The School of Calvary*: the file is a 1969 revision.
 - Harnack, *The Origin of the New Testament*: public domain, held for the owner because of the author's views.
 - Not looked at yet: other CCEL preachers and writers (for example Manton, Charnock, Tillotson, Manning).

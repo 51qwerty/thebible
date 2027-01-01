@@ -6,9 +6,11 @@ Reads the raw XML with its own reader (scripts/verify/ccel.py's), not the import
 footnote outside the divisions left out must stand in content/, and nothing else may. Sermon collections leave out
 front matter, so the check is that everything in content/ is in the file and that only the left-out divisions are missing.
 """
+import base64
 import collections
 import gzip
 import hashlib
+import html
 import importlib.util
 import json
 import re
@@ -25,6 +27,9 @@ _spec.loader.exec_module(verify_ccel)
 
 # a reference the importer marked: the words printed are what is compared
 LINKED = re.compile(r"\{(?:[1-3])?[A-Za-z]+\.\d+(?:\.\d+(?:-\d+)?)?\|([^{}]*)\}")
+# a book with pictures and raised letters (ccel_books "pictures"): its marks, taken off before the words are compared
+PICTURE = re.compile(r"\{img\|data:image/png;base64,([A-Za-z0-9+/]+=*)\}")
+RAISED = re.compile(r"\{([\^_])\|([^{}]*)\}")
 SPACES = re.compile("\u2003|&emsp;|&#8195;|&#x2003;")
 
 
@@ -56,9 +61,35 @@ def key(s):
     return "".join(s.replace("\u2022", "").replace("\u2217", "*").split())
 
 
+def unmark(text):
+    return RAISED.sub(r"\2", PICTURE.sub("", text))
+
+
+def check_marks(spec, texts, xml):
+    """Every picture, raised and lowered letter of the kept divisions is in the pages, and no other. Footnotes stand after
+    their paragraph, so the order differs and the counts of each picture and each raised word are compared."""
+    folder = ROOT / "sources" / "ccel" / (spec["work"].replace("/", "--") + "-pictures")
+    # two files can hold the same picture: compare what is drawn, not the file's name
+    want = collections.Counter((folder / src.rsplit("/", 1)[-1]).read_bytes() for src in re.findall(r'<img\b[^>]*?\bsrc="([^"]+)"', xml))
+    got = collections.Counter(base64.b64decode(m) for t in texts for m in PICTURE.findall(t))
+    plain = lambda t: "".join(html.unescape(re.sub(r"<[^>]+>", "", t)).split()).replace("*", "").replace("\u2217", "")  # noqa: E731
+    errs = [] if want == got else [f"pictures: {sum(want.values())} in the file, {sum(got.values())} in the pages"]
+    counts = [f"{sum(want.values())} pictures"]
+    for tag, mark in (("sup", "^"), ("sub", "_")):
+        a = collections.Counter(plain(x) for x in re.findall(rf"<{tag}\b[^>]*(?<!/)>(.*?)</{tag}>", xml, re.S))
+        b = collections.Counter(plain(x) for t in texts for m, x in RAISED.findall(PICTURE.sub("", t)) if m == mark)
+        a.pop("", None)
+        b.pop("", None)
+        counts.append(f"{sum(a.values())} {tag}")
+        if a != b:
+            errs.append(f"{tag}: differ, only in the file {list((a - b).items())[:8]}, only in the pages {list((b - a).items())[:8]}")
+    print(f"  marks: {', '.join(counts)}")
+    return errs
+
+
 def check(spec_id, spec, kind):
     import ccel_books
-    errs, raws, notes, pins = [], [], [], []
+    errs, raws, notes, pins, xml = [], [], [], [], ""
     titles = ccel_books.OWN.pattern + (f"|{spec['skip']}" if spec.get("skip") else "")
     for work in spec.get("works") or [spec["work"]]:
         slug = work.replace("/", "--")
@@ -66,7 +97,9 @@ def check(spec_id, spec, kind):
         data = gzip.decompress((ROOT / "sources" / "ccel" / f"{slug}.xml.gz").read_bytes())
         if hashlib.sha256(data).hexdigest() != pin["sha256"]:
             errs.append(f"{work}: raw file differs from the pinned SHA-256")
-        r, n = verify_ccel.raw_paragraphs(cut(SPACES.sub(" ", EMPTY_NOTE.sub("", data.decode("utf-8"))), re.compile(titles, re.I)))
+        kept = cut(SPACES.sub(" ", EMPTY_NOTE.sub("", data.decode("utf-8"))), re.compile(titles, re.I))
+        xml += kept[kept.find("<ThML.body"):]
+        r, n = verify_ccel.raw_paragraphs(kept)
         raws += r
         notes += n
         pins.append(pin)
@@ -85,6 +118,9 @@ def check(spec_id, spec, kind):
         for f in sorted(d.glob("vol-*.json")):
             for s in json.loads(f.read_text(encoding="utf-8"))["sermons"]:
                 texts += [b[-1].replace("*", "") for b in s["blocks"]]
+    if spec.get("pictures"):
+        errs += check_marks(spec, texts, xml)
+        texts = [unmark(t) for t in texts]
     got = collections.Counter(key(p) for t in texts for p in re.split("\n\n|\u2003", t) if key(p))
     want = collections.Counter(key(p.replace("*", "")) for p in raws if key(p))
     whole, raw_whole = "".join(key(t) for t in texts), "".join(want.elements())

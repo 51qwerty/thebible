@@ -321,6 +321,9 @@ class Ctx:
 
     def __init__(self, link=None):
         self.link, self.notes, self.refs, self.depth = link, [], 0, 0
+        # For a book whose pictures and raised letters carry meaning (Swete): {picture address: data: URI}. Then inline()
+        # writes {img|uri}, {^|raised} and {_|lowered}, which the reader's bookText() draws.
+        self.pictures = None
 
 
 def emphasis(el, ctx):
@@ -347,7 +350,8 @@ def inline(el, ctx, strip=True):
     def walk(e):
         out.append(text(e.text))
         for c in e:
-            if c.tag == "scripRef":
+            marked = ctx.pictures is not None and any(x.tag in ("img", "sup", "sub") for x in c.iter())
+            if c.tag == "scripRef" and not marked:  # a link's words are plain text: one with a raised letter is not linked
                 raw = text("".join(c.itertext()))
                 label = raw.strip()
                 ctx.refs += 1
@@ -362,6 +366,13 @@ def inline(el, ctx, strip=True):
                 ctx.notes[at] = inline(c, ctx)
             elif c.tag == "br":
                 out.append("\n")
+            elif c.tag == "img" and ctx.pictures is not None:
+                out.append("{img|%s}" % ctx.pictures[c.get("src", "")])  # a picture the book lacks stops the import
+            elif c.tag in ("sup", "sub") and ctx.pictures is not None:
+                raw = inline(c, ctx, strip=False)
+                mark = "^" if c.tag == "sup" else "_"
+                lead, tail = raw[:len(raw) - len(raw.lstrip())], raw[len(raw.rstrip()):]
+                out.append(lead + "{%s|%s}" % (mark, raw.strip()) + tail if raw.strip() else raw)
             elif c.tag in SKIP and not (c.tag == "added" and restored(c)):
                 pass
             else:
@@ -590,7 +601,14 @@ def blocks(e, ctx):
         if is_block(c):
             out.extend(blocks(c, ctx))
         else:
-            text = inline(c, ctx)
+            if ctx.pictures is not None and c.tag in ("img", "sup", "sub"):  # inline() reads inside an element, not the element
+                holder = ET.Element("x")
+                holder.append(c)
+                rest, holder[0].tail = c.tail, None
+                text = inline(holder, ctx)
+                c.tail = rest
+            else:
+                text = inline(c, ctx)
             if text:
                 out.append(text)
         tail = (c.tail or "").strip()

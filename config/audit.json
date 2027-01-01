@@ -1617,6 +1617,8 @@
   "guide/ccel-gordon-talks-jesus": {"sources": ["sources/ccel/gordon--talksjesus.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
   "guide/ccel-gordon-talks-power": {"sources": ["sources/ccel/gordon--talkspower.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
   "guide/ccel-westcott-hebrews": {"sources": ["sources/ccel/westcott--epistlehebrews.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
+  "guide/ccel-bruce-training-twelve": {"sources": ["sources/ccel/bruce--twelve.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
+  "guide/ccel-swete-greek-ot": {"sources": ["sources/ccel/swete--greekot.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
   "guide/ccel-denney-death-of-christ": {"sources": ["sources/ccel/denney--christ_death.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
   "guide/ccel-bavinck-revelation": {"sources": ["sources/ccel/bavinck--revelation.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},
   "commentary/word-pictures": {"sources": ["sources/ccel/robertson_at--word.xml.gz"], "site_prefix": ["\\[\\d+\\]"]},

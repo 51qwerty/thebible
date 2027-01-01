@@ -28,7 +28,7 @@ def _text(x):
 
 
 def load(tid):
-    d = ROOT / "content" / "bible" / tid
+    d = next((ROOT / "content").glob(f"*/{tid}/meta.json"), ROOT / "content" / "bible" / tid / "meta.json").parent  # a Bible or a translation
     meta = json.loads((d / "meta.json").read_text(encoding="utf-8"))
     return meta, read_text(d / meta.get("file", "text.json"))
 

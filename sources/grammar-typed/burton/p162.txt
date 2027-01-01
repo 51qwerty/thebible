@@ -1,0 +1,33 @@
+136 THE MOODS.
+appeared that in certain cases the mood of the Greek verb is
+changed when it is indirectly quoted. Now it is evident that
+in order to translate the Greek sentence containing a clause of
+indirect discourse into English correctly and intelligently, we
+must ascertain what English usage is in respect to the tenses
+and moods of the verbs of indirect discourse ; otherwise we
+have no principle by which to determine what English tense
+and mood properly represent a given Greek tense and mood
+in indirect discourse. Furthermore, since Greek usage has
+been expressed in terms of the relation between the original
+utterance and the quotation, it will be expedient to state Eng-
+lish usage in the same way. An example will illustrate at the
+same time the necessity of formulating the law and of formu-
+lating it in terms of relation to the direct form.
+(1) He has seen a vision.          (2) ὀπτασίαν ἑώρακεν.
+(3) They said that he had seen a vision.  (4) εἶπον ὅτι ὀπτασίαν ἑώρακεν.
+¶ The sentences marked (1) and (2) express the same idea
+and employ corresponding tenses. The sentences marked (3)
+and (4) represent respectively the indirect quotation of (1)
+and (2) after a verb of past time, and express therefore the
+same meaning. They do not, however, employ corresponding
+tenses, the Greek using a Perfect, the English a Pluperfect.
+It is evident therefore that the principle of indirect discourse
+is not the same in English as in Greek, and that we cannot
+translate (4) into (3) by the same principle of equivalence of
+tenses which we employ in direct assertions. To translate
+(4) we must first restore (2) by the Greek law of indirect dis-
+course, then translate (2) into (1), and finally by the English
+law of indirect discourse construct (3) from (1) and the trans-
+lation of the Greek εἶπον. This process requires the formula-
+tion of the law of indirect discourse for English as well as for
+Greek.

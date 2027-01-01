@@ -1,0 +1,35 @@
+MOODS IN INDIRECT DISCOURSE. 137
+¶ 352. English usage in indirect discourse is illustrated in the
+following examples :
+Direct form . . . . . . . . . . I see the city.
+Indirect, after present tense . . . He says that he sees the city.
+“ “ future “ . . . He will say that he sees the city.
+“ “ past “ . . . He said that he saw the city.
+Direct form . . . . . . . . . . I saw the city.
+Indirect, after present tense . . . He says that he saw the city.
+“ “ future “ . . . He will say that he saw the city.
+“ “ past “ . . . He said that he had seen the city.
+Direct form . . . . . . . . . . I shall see the city.
+Indirect, after present tense . . . He says that he shall see the city.
+“ “ future “ . . . He will say that he shall see the city.
+“ “ past “ . . . He said that he should see the city.
+Direct form . . . . . . . . . . I may see the city.
+Indirect, after present tense . . . He says that he may see the city.
+“ “ future “ . . . He will say that he may see the city.
+“ “ past “ . . . He said that he might see the city.
+¶ From these examples we may deduce the following rule for
+indirect discourse in English :
+¶ (a) After verbs of present or future time, the mood and tense
+of the direct discourse are retained in the indirect discourse.
+¶ (b) After verbs of past time, the mood of the direct dis-
+course is retained, but the tense is changed to that tense which
+is past relatively to the time of the direct discourse.
+¶ Thus, see becomes saw ; saw becomes had seen ; shall see becomes
+should see (the change of mood here is only apparent) ; may see
+becomes might see, etc.
+¶ Rem. In questions and in conditional clauses a Present Indicative of
+the direct form may become a Past Subjunctive in indirect quotation after
+a verb of past time. See Luke 3 : 15 ; Acts 10 : 18 ; 20 : 17, E.V.
+¶ 353. Comparing this with the Greek rule, we may deduce
+the following principles for the translation into English of
+clauses of indirect discourse in Greek :

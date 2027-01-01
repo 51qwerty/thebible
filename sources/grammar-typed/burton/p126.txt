@@ -1,0 +1,31 @@
+100 THE MOODS.
+¶ REM. With John 3 : 16, which is the only clear instance in the New
+Testament of ὥστε with the Indicative so closely joined to what precedes
+as to constitute a subordinate clause, is usually reckoned also Gal. 2 : 13.
+¶ 237. The clause introduced by ὥστε is sometimes so dis-
+joined from the antecedent sentence expressing the causal fact
+that it becomes an independent sentence.  In such cases ὥστε
+has the meaning therefore, or accordingly, and the verb intro-
+duced by it may be in any form capable of standing in a prin-
+cipal clause.  HA. 927, a ; G. 1454.
+Mark 2 : 28 ; ὥστε κύριός ἐστιν ὁ υἱὸς τοῦ ἀνθρώπου καὶ τοῦ σαββάτου, so
+that the Son of man is lord even of the sabbath.
+1 Cor. 5 : 8 ; ὥστε ἑορτάζωμεν, wherefore let us keep the feast.
+1 Thess. 4 : 18 ; ὥστε παρακαλεῖτε ἀλλήλους ἐν τοῖς λόγοις τούτοις,
+wherefore comfort one another with these words.
+MOODS IN CONDITIONAL SENTENCES.
+¶ 238. A conditional sentence consists of a subordinate clause
+which states a supposition, and a principal clause which states
+a conclusion conditioned on the fulfilment of the supposition
+stated in the subordinate clause.  The conditional clause is
+called the protasis.  The principal clause is called the apodosis.
+¶ 239. Suppositions are either particular or general.  When
+the protasis supposes a certain definite event and the apodosis
+conditions its assertion on the occurrence of this event, the
+supposition is particular.  When the protasis supposes any
+occurrence of an act of a certain class, and the apodosis states
+what is or was wont to take place in any instance of an act of
+the class supposed in the protasis, the supposition is general.
+Thus in the sentence, If he believes this act to be wrong, he will not
+do it, the supposition is particular.  But in the sentence, If [in any in-
+stance] he believes an act to be wrong, he does not [is not wont to] do it,

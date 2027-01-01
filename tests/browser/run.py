@@ -185,11 +185,12 @@ def one_check(browser, base, spec, size):
     context.set_default_timeout(TIMEOUT_MS)
     context.add_init_script(NO_STAGE_BADGE)
     page = context.new_page()
-    faults = []
+    faults, unloaded = [], []
     origin = "{0.scheme}://{0.netloc}".format(urlsplit(base))
     page.on("pageerror", lambda error: faults.append(f"script error: {error}"))
     page.on("console", lambda m: m.type == "error" and not m.text.startswith("Failed to load resource") and faults.append(f"console error: {m.text}"))
     page.on("response", lambda r: r.status >= 400 and r.url.startswith(origin) and "build-info.json" not in r.url and faults.append(f"HTTP {r.status}: {r.url}"))
+    page.on("requestfailed", lambda r: r.url.startswith(origin) and unloaded.append(f"request failed: {r.failure} {r.url}"))
     try:
         spec["fn"](Site(page, base, size))
         faults += page.evaluate(EVERY_PAGE)
@@ -197,6 +198,8 @@ def one_check(browser, base, spec, size):
         text = re.sub(r"\x1b\[[0-9;]*m", "", str(error)).strip()
         faults.insert(0, shorten(text) or type(error).__name__)
     if faults:
+        # Only explains a failure: leaving a page cancels requests (ERR_ABORTED), which is not a fault by itself.
+        faults[1:1] = [u for u in unloaded if "ERR_ABORTED" not in u][:3]
         RESULTS.mkdir(exist_ok=True)
         shot = RESULTS / f"{spec['id']}-{size}.png"
         try:

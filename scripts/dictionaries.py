@@ -316,6 +316,16 @@ WORKS = {
 }
 
 
+# The page a reader is sent to for each original: the pinned file in dictfetch.FILES, or the work's own page
+SOURCE_URL = {
+    "rae1914": "https://archive.org/details/diccionariodelal0000unse_q9u2",
+    "figueiredo": dictfetch.FILES["figueiredo.txt"],
+    "calderon": dictfetch.FILES["calderon.txt"],
+    "radak": "https://www.sefaria.org/Sefer_HaShorashim",
+    "swe1917": dictfetch.FILES["Swe1917Of.zip"],
+}
+
+
 def build(name):
     convert, meta = WORKS[name]
     entries = [[w, d, pos] for w, d, pos in convert() if w and d]
@@ -328,7 +338,7 @@ def build(name):
         meta = {**meta, "absent": sorted((PT_CLOSED | {"filho", "filhos", "dia", "dias", "pai", "pais"}) - have)}
         print(f"  {name}: no entry in the source for {len(meta['absent'])} basic words, e.g. filho, de, para")
     meta = {"id": name, "type": "lexicon", "kind": "dictionary", "license": "Public domain", **meta,
-            "source": "scripts/dictionaries.py", "managed": "dictionaries", "file": "dictionary.json.gz"}
+            "source_url": SOURCE_URL[name], "managed": "dictionaries", "file": "dictionary.json.gz"}
     (d / "meta.json").write_text(json.dumps(meta, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"  {name}: {len(entries)} entries, {(d / 'dictionary.json.gz').stat().st_size / 1e6:.1f} MB")
 

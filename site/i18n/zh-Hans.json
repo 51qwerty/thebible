@@ -1081,7 +1081,7 @@
   "Filter sources": "筛选来源",
   "Sermons ({0})": "讲道（{0}）",
   "Study helps ({0})": "研读辅助（{0}）",
-  "Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.": "书库中的全部内容，以及其来源和使用方式。凡显示提交版本（commit）的，都是从该代码库的该提交版本获取，并在不改动文字的情况下转换的；没有显示的，是从本项目较早的代码库复制而来，其上游来源未经核实。带有署名信息的完整清单在代码库的 NOTICE.md 中。",
+  "Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording. The other entries name their source without a commit. The full list with credit lines is in NOTICE.md in the repository.": "书库中的全部内容，以及其来源和使用方式。凡显示提交版本（commit）的，都是从该代码库的该提交版本获取，并在不改动文字的情况下转换的。其他条目注明来源，但没有提交版本。带有署名信息的完整清单在代码库的 NOTICE.md 中。",
   "All articles": "所有文章",
   "Back to the notes": "返回注释",
   "Introduction": "简介",

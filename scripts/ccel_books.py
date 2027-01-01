@@ -147,6 +147,30 @@ BOOKS = {
 }
 
 
+# Schaff's Creeds of Christendom, in David Schaff's revision of 1931 (public domain in the United States from 2027-01-01).
+# Not "books": they are listed with the creeds and catechisms. The descriptions name the creeds so the Library finds them.
+def creeds(volume, order, short, description, **more):
+    return book(f"schaff/creeds{volume}", order, f"Schaff: Creeds of Christendom, {short}", f"Creeds {volume}", "Philip Schaff",
+                f"The Creeds of Christendom, volume {volume}", "1931", description, book=False, **more)
+
+
+SHARP_NOTE = ("These are historic statements, to be tested by Scripture. Christians disagree with them on several points, "
+              "and they use the sharp language of their century about other churches.")
+
+BOOKS.update({
+    "ccel-schaff-creeds-history": creeds(1, 10, "volume 1: history",
+        "Philip Schaff's history of the creeds and confessions of the churches, volume 1 of Creeds of Christendom."),
+    "ccel-schaff-creeds-greek-latin": creeds(2, 11, "volume 2: Greek and Latin creeds",
+        "Apostles' Creed, Nicene Creed, Chalcedon Definition (Chalcedonian Creed), Athanasian Creed, Canons and Decrees of the "
+        "Council of Trent, and the Orthodox (Philaret) Longer Catechism, with translations. Facsimile pictures are left out.",
+        depth=3, notice=SHARP_NOTE),
+    "ccel-schaff-creeds-protestant": creeds(3, 12, "volume 3: Protestant creeds",
+        "Augsburg Confession, Formula of Concord, Second Helvetic Confession, Belgic Confession, Thirty-Nine Articles, "
+        "Arminian Articles, Methodist Articles of Religion, Westminster Confession, Baptist confessions and others, with "
+        "translations. Facsimile pictures are left out.", notice=SHARP_NOTE),
+})
+
+
 def sermons(work, order, name, short, category, author, title, year, description, split=(), skip=None, levels=()):
     return {"works": [work] if isinstance(work, str) else work, "order": order, "name": name, "short": short, "category": category, "author": author, "title": title, "year": year,
             "description": description, "split": split, "skip": skip}
@@ -214,7 +238,7 @@ def plain(text):
 def note_paragraphs(body):
     """Put a blank line between the paragraphs of a footnote, which the parser would otherwise run into one."""
     for note in body.iter("note"):
-        paras = [c for c in note.iter() if c.tag in ("p", "li")]
+        paras = [c for c in note.iter() if c.tag in ("p", "li", "td")]  # a table in a footnote: each cell apart
         for p in paras[:-1]:
             p.append(ET.Element("br"))
             p.append(ET.Element("br"))
@@ -224,7 +248,7 @@ def convert_book(spec_id, data):
     w = Plain(BOOKS[spec_id].get("skip"))
     w.depth = BOOKS[spec_id].get("depth", w.depth)
     body = ccel.parse(data).find("ThML.body")
-    if BOOKS[spec_id]["order"] >= 80:  # a footnote of several paragraphs keeps them (books added from 2026-12-29 on)
+    if BOOKS[spec_id]["order"] >= 80 or BOOKS[spec_id].get("book") is False:  # a footnote of several paragraphs keeps them (books added from 2026-12-29 on)
         note_paragraphs(body)
     w.walk(body)
     pages = [p for p in w.pages if p["blocks"]]
@@ -240,7 +264,8 @@ def convert_book(spec_id, data):
         if spec_id == oldwords.GUIDE and p["title"] == oldwords.TITLE:  # a table the word look-up reads: left as plain words
             blocks = [[k, [[unlinked(c) for c in row] for row in v] if k == "table" else unlinked(v)] for k, v in blocks]
         out.append({"id": f"{n:03d}", "title": title, "group": p["group"], "part": f"p{part:02d}", "blocks": blocks})
-    return {"pages": out}, w.dropped
+    notice = BOOKS[spec_id].get("notice")
+    return {**({"notice": notice} if notice else {}), "pages": out}, w.dropped
 
 
 def units(root, spec):
@@ -327,6 +352,7 @@ def convert_sermons(spec_id, data, first=1, vol=0):
                     blocks.append(["p", per_line(value)])
         if not blocks:
             continue
+        blocks = [[*b[:-1], unlinked(b[-1])] for b in blocks]  # the sermon page prints a mark as it stands
         ref, osis = reference(div, counts)
         title = " ".join(div.get("title", "").split()).rstrip(".")
         if title == title.upper():
@@ -350,7 +376,7 @@ def import_book(spec_id):
     guide, dropped = convert_book(spec_id, ccel.raw(spec["work"]))
     d = ccel.CONTENT / "guide" / spec_id
     d.mkdir(parents=True, exist_ok=True)
-    meta = {"id": spec_id, "type": "guide", "lang": "en", "book": True, **{k: spec[k] for k in ("name", "short", "order", "description", "category") if k in spec}}
+    meta = {"id": spec_id, "type": "guide", "lang": "en", **({"book": True} if spec.get("book", True) else {}), **{k: spec[k] for k in ("name", "short", "order", "description", "category") if k in spec}}
     meta.update(ccel.credit_fields(pin, spec["author"], spec["title"], spec["year"]))
     meta.update(managed="ccel", file="guide.json")
     dump = lambda name, obj: (d / name).write_text(json.dumps(obj, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")  # noqa: E731

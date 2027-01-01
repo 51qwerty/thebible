@@ -18,8 +18,7 @@ HEADING = re.compile(r"h[1-6]")
 SHARP = ("These are historic statements, to be tested by Scripture. Christians disagree with them on several points, "
          "and they use the sharp language of their century about other churches.")
 
-# Schaff's Creeds of Christendom is not here: CCEL's text mentions events of 1929, so it is the 1931 revision, which the
-# United States releases on 2027-01-01. Add it after that date, or when the owner decides otherwise.
+# Schaff's Creeds of Christendom, whole volumes, is in scripts/ccel_books.py.
 WORKS = {
     "ccel-heidelberg": {
         "work": "anonymous/heidelberg", "order": 4, "name": "Heidelberg Catechism", "short": "Heidelberg",
@@ -79,8 +78,8 @@ class Pages:
             row = []
             for td in tr:
                 cell = []
-                for p in self.paragraphs(td):
-                    (notes if re.match(r"\[\w*\] ", p) else cell).append(p)
+                for text in ccel.blocks(td, self.ctx):  # a footnote of several paragraphs goes after the table whole
+                    (notes if re.match(r"\[\w*\] ", text) else cell).extend(p for p in text.split("\n\n") if p)
                 row.append("\n\n".join(cell))
             if any(row):
                 rows.append(row)

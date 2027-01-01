@@ -1121,7 +1121,7 @@
   "Filter sources": "Filtrar las fuentes",
   "Sermons ({0})": "Sermones ({0})",
   "Study helps ({0})": "Ayudas de estudio ({0})",
-  "Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.": "Todo lo que hay en la biblioteca, con su procedencia y lo que puede hacer con ello. Donde aparece un commit, el elemento se obtuvo de ese repositorio en ese commit y se convirtió sin cambiar sus palabras; los elementos sin commit se copiaron del repositorio anterior de este proyecto y su origen no está verificado. La lista completa, con los créditos, está en NOTICE.md en el repositorio.",
+  "Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording. The other entries name their source without a commit. The full list with credit lines is in NOTICE.md in the repository.": "Todo lo que hay en la biblioteca, con su procedencia y lo que puede hacer con ello. Donde aparece un commit, el elemento se obtuvo de ese repositorio en ese commit y se convirtió sin cambiar sus palabras. Las demás entradas indican su fuente sin un commit. La lista completa, con los créditos, está en NOTICE.md en el repositorio.",
   "All articles": "Todos los artículos",
   "Back to the notes": "Volver a las notas",
   "Introduction": "Introducción",

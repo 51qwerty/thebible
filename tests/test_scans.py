@@ -45,12 +45,15 @@ class Books(unittest.TestCase):
                         shown += letters("".join(v for v in value if isinstance(v, str)) if kind == "sp" else value)
                 read = collections.Counter()
                 for leaf in scans.raw(b)["leaves"]:
+                    if leaf["leaf"] in b.get("image_only", ()):  # shown as its page image
+                        continue
                     for words in scans.readings(leaf):
                         read += letters("".join(w["t"] for w in words))
-                added = shown - read  # only from lines corrected against the image
+                added = shown - read  # only from lines and margin notes read against the image
                 checked = letters("".join(v for leaf in b.get("checked", {}).values() for v in leaf.values()))
+                checked += letters("".join(n[3] for leaf in b.get("sidenotes", {}).values() for n in leaf))
                 self.assertFalse(added - checked)
-                # left out: running heads, page numbers, stamps and the table of contents
+                # left out: running heads, page numbers and stamps
                 self.assertGreater(sum(shown.values()), 0.95 * sum(read.values()))
 
     def test_every_page_of_text_links_its_image(self):

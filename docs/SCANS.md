@@ -34,6 +34,8 @@ A book with a `chapters` list (the leaf each chapter begins on, and its title fr
 | `margin_marks` | Leave out pencil strokes and specks standing off from the end of a line. |
 | `pictures` | Leaves with an engraving or handwriting, where lines the software hardly believes are left out. |
 | `specks` | Browned paper: drop lines read without confidence that are only a letter or two. |
+| `sidenotes` | Notes cut into the margin: box and text of each. |
+| `drop` | Patterns of whole lines to leave out (signatures, stray heads). |
 | `plates` | Leaves bound in outside the page numbering. |
 | `lists` | Numbered and lettered outlines: each item its own paragraph. |
 | `footnotes` | `false` for a book with no footnotes, so that a list item at the foot of a page is not taken for one. |
@@ -110,7 +112,7 @@ The layout rules were developed on a single-column English book in clear print. 
 - `[?]` marks: 1,422.
 - Corrected after comparing with the image: chapter numerals and some running heads read badly. Some chapter numerals stand in the text and not as headings.
 - The paper is browned, so this book uses `specks`, which drops marks read as a letter or two.
-- A 1847 printing (`undesignedcoinc03blungoog`) was read first and left: broken print gave about one wrong word in 40 on its worst page.
+- An 1847 printing (`undesignedcoinc03blungoog`) was read first and left: broken print gave about one wrong word in 40 on its worst page.
 
 ### W. M. Ramsay, *The Bearing of Recent Discovery on the Trustworthiness of the New Testament* (1915)
 
@@ -120,6 +122,16 @@ The layout rules were developed on a single-column English book in clear print. 
 - `[?]` marks: 1,758. Greek is weak.
 - Plates are bound in outside the page numbering; `plates` names them so that later page numbers stay right.
 - The index, the map and the illustrations are not converted.
+
+### F. G. Kenyon, *Our Bible and the Ancient Manuscripts* (fourth edition, 1903)
+
+[Internet Archive scan](https://archive.org/details/ourbibleancientm00keny), 349 page images read, about 100,000 words.
+
+- Three pages (printed 33, 101, 223), compared with their images by an AI: four wrong words or marks (`¢Llant` for `extant`, `intc`, and two lines of small capitals), besides stray spacing.
+- `[?]` marks: 756.
+- The notes cut into the margin (`sidenotes`) were each read from the image by an AI and stand as headings before their paragraph. Each entry is the box the note fills on the image and its words.
+- Corrected after comparing with the image: chapter headings and the lines beside large initials.
+- Plates, the table of contents, the table of translations and the index are shown as page images only.
 
 ## Books tried and held
 
@@ -134,6 +146,5 @@ Read or sampled on 2026-12-31 and left out:
 
 - Newman Hall, *Come to Jesus* (an 1861 printing): about one wrong word in 75 to 170 on the pages checked.
 - Matthew Henry, *A Method for Prayer* (1834): wrong words and wrong verse numerals.
-- F. G. Kenyon, *Our Bible and the Ancient Manuscripts*: notes in the margin run into the text. It needs a layout rule first.
 - J. L. Hurlbut, *Story of the Bible*: pronunciation marks spoil the proper names.
 - Gesenius's Hebrew grammar, Trench's *Synonyms* and Burton's *Moods and Tenses*: full of Greek or Hebrew, which this method does not read.

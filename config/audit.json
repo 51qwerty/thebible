@@ -17,6 +17,7 @@
   "guide/scan-alexander-family-worship": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
  "guide/scan-stalker-life-of-jesus": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
  "guide/scan-stalker-imago-christi": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
+ "guide/scan-kenyon-manuscripts": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
  "guide/scan-ryle-old-paths": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
  "guide/scan-orr-resurrection": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",
  "guide/scan-blunt-undesigned-coincidences": "Read by software from page images, so there is no source text to compare with; tests/test_scans.py checks the pages against what was read (docs/SCANS.md)",

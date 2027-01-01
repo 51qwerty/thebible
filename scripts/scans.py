@@ -277,9 +277,33 @@ def measures(leaves):
     return statistics.median(gaps), statistics.median(widths)
 
 
+def without_sidenotes(lines, notes):
+    """The lines without the words of the notes cut into the left of the text.
+
+    "sidenotes" in the config lists each note by leaf as [top, bottom, right edge, text]: the box it fills on
+    the page image, and its words as the image shows them. A line set beside a note is given back the margin,
+    so that it is not taken to begin a paragraph."""
+    out = []
+    for line in lines:
+        middle = sum(w["y"] + w["h"] / 2 for w in line) / len(line)
+        note = next((n for n in notes if n[0] <= middle <= n[1]), None)
+        if note:
+            right = note[2]
+            line = [w for w in line if w["x"] + w["w"] > right]
+            if line and line[0]["x"] < right + 60:
+                margin = right - 355
+                line[0] = {**line[0], "x": margin, "w": line[0]["w"] + line[0]["x"] - margin}
+        if line:
+            out.append(line)
+    return out
+
+
 def layout(leaf, b, pitch, width):
     """The page as [(kind, [line, ...])] in reading order: p, note, small (verse or quotation) or head."""
-    lines = [line_of(w) for w in readings(leaf)]
+    lines = readings(leaf)
+    if str(leaf["leaf"]) in b.get("sidenotes", {}):
+        lines = without_sidenotes(lines, b["sidenotes"][str(leaf["leaf"])])
+    lines = [line_of(w) for w in lines]
     # lines somebody has compared with the page image (config "checked"): the only changes to what the software read
     checked = b.get("checked", {}).get(str(leaf["leaf"]), {})
     for n, ln in enumerate(lines):
@@ -287,7 +311,8 @@ def layout(leaf, b, pitch, width):
             new = checked[ln["text"]]
             lines[n] = {**ln, "text": new, "words": [{**ln["words"][0], "t": new, "conf": 100}] if new else []}
             lines[n]["words"] and lines[n]["words"][0].pop("other", None)
-    lines = [ln for ln in lines if ln["words"] and not printed_rule(ln)]
+    lines = [ln for ln in lines if ln["words"] and not printed_rule(ln)
+             and not any(re.fullmatch(pattern, ln["text"]) for pattern in b.get("drop", ()))]  # signatures, stray heads
     if b.get("specks"):  # browned paper: the software reads its spots as a letter or two
         lines = [ln for ln in lines if not speck(ln)]
     if "chapters" in b:
@@ -472,9 +497,23 @@ def convert(b):
             continue
         mark = link(leaf, groups, b)
         marked = False
+        waiting = [(top, text) for top, _, _, text in b.get("sidenotes", {}).get(str(leaf["leaf"]), [])]
         for n, (kind, lines) in enumerate(groups):
             text = joined(lines, vocabulary)
             first = lines[0]
+            beside = []
+            while waiting and (waiting[0][0] < lines[-1]["y"] or n == len(groups) - 1):
+                beside.append(["h", waiting.pop(0)[1]])
+            if beside and kind == "p" and open_para and chapters[-1]["blocks"]:  # may carry on an earlier paragraph
+                at = next((i for i in reversed(range(len(chapters[-1]["blocks"])))
+                           if chapters[-1]["blocks"][i][1] is open_para), None)
+                if at is not None and (not marked and first["indent"] <= 0.025 * (first["right"] - first["x"])):
+                    chapters[-1]["blocks"][at:at] = beside
+                    beside = []
+            if beside:
+                if kind == "p" and not (open_para and not marked and first["indent"] <= 0.025 * (first["right"] - first["x"])):
+                    close()
+                chapters[-1]["blocks"] += beside
             if kind == "head" and re.match(r"CHAPTER\b", text) and "chapters" not in b:
                 close()
                 chapters.append({"title": "", "words": [], "blocks": []})

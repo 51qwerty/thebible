@@ -568,6 +568,7 @@ def cmd_notices(a):
             "converted and reformatted here; the places data is also shortened. The translators' and study notes are kept in "
             "`sources/unfoldingword-*` and `sources/tyndale-notes*`, pinned by commit in `config/notes.json` (`scripts/studynotes.py`). Books are "
             "kept in `sources/books/`, pinned in `config/books.json` (`scripts/books.py`).", ""]
+    out += ["The grammar books read as page images keep only their lists of images, in `sources/grammar-books/` (`scripts/grammar_books.py`).", ""]
     extra += [m for m in words if m.get("managed") == "studynotes"]  # Biblica's dictionary (OB-03)
     for m in extra:
         lic = f"[{m['license']}]({m['license_url']})" if m.get("license_url") else m.get("license", "")

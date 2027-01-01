@@ -4,8 +4,8 @@
     python3 scripts/ccel_trim.py robertson_at/word    # downloads the file, checks it, cuts it, pins the cut file
 
 A. T. Robertson's Word Pictures in the New Testament is one file at CCEL, but only volumes 1 to 3 (Matthew, Mark, Luke,
-Acts; 1930) are public domain in the United States. Volume 4 (1931) is in copyright until 2027-01-01, and volumes 5 and 6
-(1932, 1933) were renewed. So the other books are cut out before the file is kept: each whole `<div1>` goes, and every
+Acts; 1930) and volume 4 (the Epistles of Paul; 1931, from 2027-01-01) are public domain in the United States. Volumes 5
+and 6 (John, Hebrews to Revelation; 1932, 1933) were renewed. So the other books are cut out before the file is kept: each whole `<div1>` goes, and every
 byte that stays is the file's own. The pin records the SHA-256 of the file as downloaded and of the file as kept.
 """
 import gzip
@@ -18,7 +18,9 @@ import ccel
 
 NOTE = "CCEL has given permission for its public-domain works, asking for references back to its site (owner, 2026-12-25)."
 # the divisions (div1 titles) that are kept
-KEEP = {"robertson_at/word": ("Title Page", "Preface", "Matthew", "Mark", "Luke", "Acts")}
+KEEP = {"robertson_at/word": ("Title Page", "Preface", "Matthew", "Mark", "Luke", "Acts",
+                             "Romans", "1 Corinthians", "2 Corinthians", "Galatians", "Ephesians", "Philippians", "Colossians",
+                             "1 Thessalonians", "2 Thessalonians", "1 Timothy", "2 Timothy", "Titus", "Philemon")}
 
 
 def cut(data, keep):

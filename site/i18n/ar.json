@@ -1282,7 +1282,7 @@
   "Filter sources": "تصفية المصادر",
   "Sermons ({0})": "العظات ({0})",
   "Study helps ({0})": "مساعدات الدراسة ({0})",
-  "Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording; items without one were copied from this project’s earlier repository and their upstream is not verified. The full list with credit lines is in NOTICE.md in the repository.": "كل ما في المكتبة، مع مصدره وما يمكنك أن تفعله به. حيث يظهر رقم إيداع (commit) فقد جُلب العنصر من ذلك المستودع عند ذلك الإيداع وحُوّل دون تغيير كلماته؛ أما العناصر التي بلا رقم فقد نُسخت من المستودع السابق لهذا المشروع ولم يُتحقق من أصلها. القائمة الكاملة مع بيانات النسب موجودة في NOTICE.md في المستودع.",
+  "Everything in the library, with where it came from and what you may do with it. Where a commit is shown, the item was fetched from that repository at that commit and converted without changing its wording. The other entries name their source without a commit. The full list with credit lines is in NOTICE.md in the repository.": "كل ما في المكتبة، مع مصدره وما يمكنك أن تفعله به. حيث يظهر رقم إيداع (commit) فقد جُلب العنصر من ذلك المستودع عند ذلك الإيداع وحُوّل دون تغيير كلماته. أما المدخلات الأخرى فتذكر مصدرها دون رقم إيداع. القائمة الكاملة مع بيانات النسب موجودة في NOTICE.md في المستودع.",
   "All articles": "كل المقالات",
   "Back to the notes": "الرجوع إلى الملاحظات",
   "Introduction": "مقدمة",

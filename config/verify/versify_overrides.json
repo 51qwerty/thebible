@@ -80,5 +80,10 @@
   {"book": "Ps", "own": "43:22-43:27", "kjv": "44:21", "as": "seq", "evidence": "Ukrainian 43:22 'хіба Бог не виявив би цього' = KJV 44:21 'Shall not God search this out'; 43:27 'Повстань, будь нам допомогою' = KJV 44:26."},
   {"book": "Ps", "own": "55:11-55:14", "kjv": "56:10", "as": "seq", "evidence": "Ukrainian 55:11 'На Бога, Чиє слово я прославляю' = KJV 56:10; 55:14 'Бо Ти визволив мою душу від смерті' = KJV 56:13."},
   {"book": "Ps", "own": "141:2-141:7", "kjv": "142:2", "as": "seq", "evidence": "Ukrainian 141:1 holds the title and KJV 142:1; 141:2 'Виливаю перед Ним скаргу мою' = KJV 142:2 'I poured out my complaint'; 7 verses in both."}
+ ],
+ "onkelos": [
+  {"book": "Exod", "own": "20:14-20:23", "kjv": "20:17", "as": "seq", "evidence": "Targum Onkelos (Etheridge) 20:13 holds four commandments, marked in the file with the alternate numbers 14, 15 and 16; its 20:14 'Thou shalt not covet' is KJV 20:17, and the file's alternate numbers run 17 to 26 for 20:14 to 20:23."},
+  {"book": "Deut", "own": "5:18-5:30", "kjv": "5:21", "as": "seq", "evidence": "Targum Onkelos (Etheridge) 5:17 holds KJV 5:17-20; its 5:18 'Nor shalt thou desire thy neighbour's wife' is KJV 5:21, and the file's alternate number at 5:28 is 31."},
+  {"book": "Num", "own": "25:19-25:19", "kjv": "26:1", "as": "seq", "evidence": "Targum Onkelos (Etheridge) 25:19 'And it came to pass after the plague,' is the opening of KJV 26:1."}
  ]
 }

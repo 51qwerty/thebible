@@ -3,3 +3,8 @@ p037 l32 Haeres->Hæres; p038 l31 causâ->caussâ; p039 l17 insbesondere->inbeso
 p049 l36 poenasque->pœnasque; p057 l23 præterrnissa->prætermissa
 p066 l32 gogá->gogâ; p068 l17 ossis->osseis; p069 l28 "i[?] is is"->it is
 p150 l14 two lines joined, ae->æ on l20,22; p151 l9 praetermissionis->prætermissionis
+p163 fn2 further->furthur; p168 l17 perfunctoriæ amicitiæ; p171 l3 whosesoever; p172 l17 trbes (printed misprint); p177 l39 signature letter [?]
+p179 l38 "[?]. 2"->L 2; p184 l10 Profangrücität->Profangräcität; p188 l19 3^x -> superscript æ; p190 l32-33 con-/founding
+p202 l24 Quast.->Quæst.; p205 l13-14 Chris-/tian; p207 l11 conterding? check; p216 l4 § l., l6 Vestiariâ; p219 l6 digit; p224 l8 voluit; p225 l36 O
+p226 l24 foedifragi->fœdifragi; p230 l32 nor; p237 l37 laedere->lædere; p248 De Cal.->De Cæl.; p252 l21 spurious ¶; p254 l13,33 ae->æ; p259 l4 Alex. 38?
+p263 l16 belligeranti; p272 l27 an (fixed); p291 l31 Pæn.->Pœn.; p297 l2 acciden-

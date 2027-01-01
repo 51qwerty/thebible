@@ -382,6 +382,7 @@ def convert_sermons(spec_id, data, first=1, vol=0):
                     blocks.append(["p", per_line(value)])
         if not blocks:
             continue
+        blocks = [[*b[:-1], unlinked(b[-1])] for b in blocks]  # the sermon page prints a mark as it stands
         ref, osis = reference(div, counts)
         title = " ".join(div.get("title", "").split()).rstrip(".")
         if title == title.upper():

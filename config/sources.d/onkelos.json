@@ -1,0 +1,38 @@
+{
+ "repos": {
+  "ebible-engoke": {
+   "url": "https://ebible.org/Scriptures/engoke_usfx.zip",
+   "download": "engoke_usfx.zip",
+   "extract": [
+    "engoke_usfx.xml",
+    "copr.htm",
+    "engokemetadata.xml"
+   ],
+   "ref": "3d070875997365768ed9b617b1c022ce912aca4a3d72f0ec9261b201b31da220",
+   "commit_date": "2027-01-01",
+   "license_note": "One file from eBible.org, pinned by its SHA-256 as downloaded on 2027-01-01 (ref). The copyright page inside the zip (copr.htm) and the metadata are kept beside it; both say public domain."
+  }
+ },
+ "items": [
+  {
+   "id": "onkelos",
+   "repo": "ebible-engoke",
+   "path": "engoke_usfx.xml",
+   "type": "translation",
+   "format": "usfx",
+   "lang": "en",
+   "enabled": true,
+   "order": 20,
+   "name": "Targum Onkelos in English (Aramaic paraphrase)",
+   "short": "Onkelos",
+   "year": 1865,
+   "license": "Public Domain",
+   "license_url": "http://en.wikipedia.org/wiki/Public_domain",
+   "attribution": "The Targum of Onkelos, translated from the Aramaic by J. W. Etheridge (first published 1862-65). Public domain, as stated on eBible.org's copyright page for engoke. Text from eBible.org.",
+   "description": "Genesis to Deuteronomy as the ancient Aramaic Targum of Onkelos gives them, in J. W. Etheridge's English. A targum is a paraphrase: it explains as it translates, so it is not the Bible's own wording. Verses follow the English numbering beside other Bibles.",
+   "versification": "org",
+   "tagging": "none",
+   "note": "Edition: eBible.org's engoke, \"The Targums of Onkelos and Jonathan Ben Uzziel on the Pentateuch ... by J. W. Etheridge\"; the file holds the Targum of Onkelos only, five books. Footnotes and book titles of the file are not shown."
+  }
+ ]
+}

@@ -1,4 +1,5 @@
 [
+ {"item": "onkelos", "match": "^text outside any verse after \\('Exod', 16\\): 'that we had died before the Lord", "reason": "The file marks the rest of Exodus 16:3 as verse 0; it is joined back to 16:3 (config/errata.tsv), and that verse is compared in full."},
  {"item": "kjv-ob", "match": "after \\('Wis', 19, 22\\)", "count": 2, "reason": "The prologue of Sirach, placed before its first chapter."},
  {"item": "web-ob", "match": "'A Prayer of Jesus the son of Sirach\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},
  {"item": "webbe", "match": "'A Prayer of Jesus the son of Sirach\\.'", "reason": "The title of Sirach 51, set as a plain paragraph."},

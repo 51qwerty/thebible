@@ -509,6 +509,8 @@ def files(folder, pattern="**/*.json*"):
 
 def plain(s):
     """Takes off the marks the site adds around the source's words: {ref|label} links, ## headings, - list items."""
+    s = re.sub(r"\{img\|data:image/png;base64,[A-Za-z0-9+/]+=*\}", "", s)  # a small picture the source holds (Swete)
+    s = re.sub(r"\{[\^_]\|([^{}]*)\}", r"\1", s)  # raised or lowered letters: the words stay
     s = re.sub(r"\{[^|{}]*\|([^{}]*)\}", r"\1", s)
     return re.sub(r"(?m)^[ \t]*(#{1,6}|-)[ \t]+", "", s)
 

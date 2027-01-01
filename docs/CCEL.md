@@ -376,3 +376,16 @@ Chosen by the owner. Library section Books, category Theology (`BOOKS` in `scrip
 | `ccel-butler-analogy` | Butler, *The Analogy of Religion*, with Halifax's account (Carter printing) | Rights field empty (tier B). Used instead of Project Gutenberg 53346, whose editor (Malcom) changed Butler's wording |
 
 CCEL's Hodge has a few scanning errors ("arid" for "and", "must he" for "must be"); they are shown as in the file.
+
+## Study aids (2027-01-01)
+
+Chosen by the owner. Library section Books; check: `scripts/verify/ccel_library.py`.
+
+| Id | Work | Notes |
+|---|---|---|
+| `ccel-bruce-training-twelve` | A. B. Bruce, *The Training of the Twelve*, second edition | Rights field empty (tier B). The modern foreword by Olan Hendrix and CCEL's indexes are left out. 1,153 paragraphs and 685 footnotes, none missing |
+| `ccel-swete-greek-ot` | H. B. Swete, *An Introduction to the Old Testament in Greek*, revised by R. R. Ottley (Cambridge, 1914; CCEL's file is the Hendrickson reprint) | Rights field: Public Domain. The reprint's title page (with the dedication) and CCEL's indexes are left out; the book's own indices stay. 11,190 paragraphs and 1,027 footnotes, none missing |
+
+Swete's file holds symbols, manuscript sigla and uncial lettering as small pictures. They are kept in `sources/ccel/swete--greekot-pictures/` (pinned by `SHA256SUMS`) and put into the page where the file has them, and raised and lowered letters are kept: 762 pictures, 794 raised and 22 lowered, as in the file outside the parts left out. The marks are `{img|…}`, `{^|…}` and `{_|…}`, which `bookText()` in `site/js/viewers/markup.js` draws; the site needs that viewer change. A Scripture reference that holds a raised letter is not linked.
+
+Kept as the files have them: some of CCEL's own page titles for Bruce are misspelled or cut short ("Matthew the Publica", "Docrine", "Sadduces"); the headings in the text are right.

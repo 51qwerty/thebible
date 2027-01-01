@@ -9,7 +9,9 @@ out, and whatever else `skip` names. A book's words are shown plain, except that
 Scripture reference CCEL marks becomes {Book.ch.v|the words printed} (ccel.quoting_linker), which the reader opens.
 A sermon collection is cut into sermons at the divisions `split` names; the rest of the front matter is left out.
 """
+import base64
 import collections
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -144,6 +146,14 @@ BOOKS = {
     "ccel-ramsay-bethlehem": book("ramsay/bethlehem", 99, "Ramsay: Was Christ Born in Bethlehem?", "Born in Bethlehem?", "W. M. Ramsay",
         "Was Christ Born in Bethlehem? A Study on the Credibility of St. Luke", "1898", "W. M. Ramsay on Luke's account of the birth of Jesus.",
         category="Bible history and study"),
+    # Bible study aids chosen by the owner 2027-01-01
+    "ccel-bruce-training-twelve": book("bruce/twelve", 100, "Bruce: The Training of the Twelve", "Training of the Twelve", "A. B. Bruce",
+        "The Training of the Twelve", "1871; second edition", "A. B. Bruce, Scottish Free Church, on how Jesus taught his disciples. The text of the second edition; a modern reprint's foreword is left out.",
+        category="Life of Jesus", skip=r"^forward by olan hendrix$"),
+    "ccel-swete-greek-ot": book("swete/greekot", 101, "Swete: Introduction to the Old Testament in Greek", "Swete", "H. B. Swete",
+        "An Introduction to the Old Testament in Greek", "1900; revised 1914",
+        "H. B. Swete on the Septuagint: its history, manuscripts, books and use. Revised by R. R. Ottley, with the Letter of Aristeas edited by H. St J. Thackeray (Cambridge, 1914).",
+        category="Text and translations", depth=2, pictures=True),
 }
 
 
@@ -226,6 +236,24 @@ class Plain(ccel_guides.Pages):
         super().walk(e)
 
 
+MARK = re.compile(r"\{([\^_])\|([^{}]*)\}")
+PICTURES = ccel.RAW  # a work's are in <author>--<work>-pictures/
+
+
+def pictures(work):
+    """{address in the ThML: data: URI} of the work's pictures, each file checked against its recorded SHA-256."""
+    folder = PICTURES / (ccel.slug(work) + "-pictures")
+    out = {}
+    for line in (folder / "SHA256SUMS").read_text(encoding="utf-8").splitlines():
+        want, name = line.split("  ")
+        data = (folder / name).read_bytes()
+        if hashlib.sha256(data).hexdigest() != want:
+            raise ccel.CcelError(f"{folder / name} differs from SHA256SUMS")
+        uri = "data:image/png;base64," + base64.b64encode(data).decode("ascii")
+        out[f"/ccel/{work}/files/{name}"] = out[f"files/{name}"] = uri  # the ThML writes one address the short way
+    return out
+
+
 def unlinked(text):
     return re.sub(r"\{[^{}|]+\|([^{}]*)\}", r"\1", text)
 
@@ -246,6 +274,8 @@ def note_paragraphs(body):
 
 def convert_book(spec_id, data):
     w = Plain(BOOKS[spec_id].get("skip"))
+    if BOOKS[spec_id].get("pictures"):
+        w.ctx.pictures = pictures(BOOKS[spec_id]["work"])
     w.depth = BOOKS[spec_id].get("depth", w.depth)
     body = ccel.parse(data).find("ThML.body")
     if BOOKS[spec_id]["order"] >= 80 or BOOKS[spec_id].get("book") is False:  # a footnote of several paragraphs keeps them (books added from 2026-12-29 on)

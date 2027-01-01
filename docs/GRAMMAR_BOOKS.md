@@ -1,6 +1,6 @@
 # Grammar books read as page images
 
-Gesenius's *Hebrew Grammar*, Burton's *Moods and Tenses* and Trench's *Synonyms of the New Testament* are on the site as links to the images of their printed pages, arranged by printed section. No typed copy was found that could be confirmed as complete and accurate (checked 2027-01-01), so no text is shown.
+Gesenius's *Hebrew Grammar*, Burton's *Moods and Tenses* and Trench's *Synonyms of the New Testament* are on the site arranged by printed section, with a link to the image of each printed page. No typed copy was found that could be confirmed as complete and accurate (checked 2027-01-01). Burton and Trench were therefore typed from the images by software ([GRAMMAR_TEXT.md](GRAMMAR_TEXT.md)); Gesenius is still links alone.
 
 ```bash
 python3 scripts/grammar_books.py fetch    # download the page lists into sources/grammar-books/

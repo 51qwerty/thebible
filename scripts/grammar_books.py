@@ -17,6 +17,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import extras  # noqa: E402
+import grammar_text  # noqa: E402
 import lang_rules  # noqa: E402
 import limits  # noqa: E402
 
@@ -79,16 +80,18 @@ def guide_of(b):
         for lemma, headword in b.get("lemmas", {}).items():
             words.setdefault(lang_rules.fold(lemma, "grc"), []).extend(b["words"][headword])
         guide["words"] = {w: sorted(set(ids)) for w, ids in sorted(words.items())}
-    return guide
+    return grammar_text.add_text(b, guide, images)
 
 
 def meta(b, order):
     features = {"grammarPages": b["lang"]} if b.get("terms") or b.get("words") else {}
+    typed = {"attribution": f"{b['author']}. Typed by software from page images at the Internet Archive.",
+             "caveat": grammar_text.CAVEAT} if grammar_text.typed(b) else {}
     return {"id": f"grammar-{b['id']}", "type": "guide", "lang": "en", "file": "guide.json", "book": True,
             "name": b["name"], "short": b["short"], "order": order, "year": b["year"], "category": "Grammar",
             "license": "Public domain", "description": f"{b['author']}, {b['name'].rsplit(' (', 1)[0]}.",
             "attribution": f"{b['author']}. Page images at the Internet Archive.",
-            "source_url": f"https://archive.org/details/{b['archive_id']}", "features": features}
+            "source_url": f"https://archive.org/details/{b['archive_id']}", "features": features, **typed}
 
 
 def build():

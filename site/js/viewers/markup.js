@@ -21,14 +21,23 @@ export function refButton(ctx, ref, ...kids) {
 }
 
 // A book's words are printed as they are, so an asterisk or a brace in them is not a mark of ours. Only the exact
-// shape of a reference, which the importer adds where the source marks one, is read.
+// shapes the importer writes are read: a reference it found marked in the source, and, in a book whose pictures and
+// raised letters carry meaning (Swete), {img|picture}, {^|raised} and {_|lowered}. A picture may stand inside the other two.
 const BOOK_REF = /\{((?:[1-3])?[A-Za-z]+\.\d+(?:\.\d+(?:-\d+)?)?)\|([^{}]*)\}/;
+const PICTURE = /\{img\|(data:image\/png;base64,[A-Za-z0-9+/]+=*)\}/;
+// A whole mark, kept by split(): a reference, a picture, or raised or lowered words.
+const BOOK_MARK = /(\{(?:[1-3])?[A-Za-z]+\.\d+(?:\.\d+(?:-\d+)?)?\|[^{}]*\}|\{img\|data:image\/png;base64,[A-Za-z0-9+/]+=*\}|\{[\^_]\|(?:[^{}]|\{img\|[^{}]*\})*\})/;
+
+// A small picture of a symbol or of lettering, as tall beside the words as it was made to be.
+const picture = (src) => el('img', { class: 'glyph', src, alt: '\u25a1', onload: (e) => { e.target.style.height = `${e.target.naturalHeight / 15}em`; } });
+
 export function bookText(ctx, text) {
-  const parts = text.split(BOOK_REF); // words, reference, label, words, ...
-  return parts.flatMap((s, i) => {
-    if (i % 3 === 1) return [];
-    if (i % 3 === 2) return [refButton(ctx, parts[i - 1], s)];
-    return s ? [s] : [];
+  return text.split(BOOK_MARK).flatMap((s, i) => {
+    if (i % 2 === 0) return s ? [s] : [];
+    if (s.startsWith('{img|')) return [picture(PICTURE.exec(s)[1])];
+    if (s[1] === '^' || s[1] === '_') return [el(s[1] === '^' ? 'sup' : 'sub', null, ...bookText(ctx, s.slice(3, -1)))];
+    const [, ref, label] = BOOK_REF.exec(s);
+    return [refButton(ctx, ref, label)];
   });
 }
 
